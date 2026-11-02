@@ -18,12 +18,11 @@ shutil.copy2(S5 / "Vitaliza_S5_EDA_Mini_Deck.pdf", TEC)
 
 # deck HTML autocontido
 d = TEC / "deck_html"
-if d.exists():
-    shutil.rmtree(d)
-(d / "vendor").mkdir(parents=True)
+# sobrescreve no lugar (o OneDrive pode travar a remoção de pastas sincronizadas)
+(d / "vendor").mkdir(parents=True, exist_ok=True)
 for f in ["reveal.js", "reveal.css", "reset.css"]:
     shutil.copy2(S5 / "vendor" / f, d / "vendor")
-(d / "fonts" / "static").mkdir(parents=True)
+(d / "fonts" / "static").mkdir(parents=True, exist_ok=True)
 for f in (REPO / "assets" / "fonts" / "static").glob("*.ttf"):
     shutil.copy2(f, d / "fonts" / "static")
 css = (S5 / "vitaliza-doc.css").read_text(encoding="utf-8").replace("../../assets/fonts/", "fonts/")
