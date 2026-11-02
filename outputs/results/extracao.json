@@ -1,0 +1,124 @@
+{
+  "amostra_n": 50,
+  "amostra_semente": 20261102,
+  "amostra_estratos": {
+    "regex_sem_evento": 30,
+    "regex_evento": 20
+  },
+  "amostra_distribuicao_regex": {
+    "estrato": {
+      "regex_sem_evento": 30,
+      "regex_evento": 20
+    },
+    "regex_objetivo_categoria": {
+      "vazio": 13,
+      "estetica": 12,
+      "evento": 6,
+      "bem_estar": 6,
+      "desempenho": 5,
+      "saude": 5,
+      "social": 3
+    },
+    "regex_tipo_evento": {
+      "(nenhum)": 30,
+      "prova_corrida": 8,
+      "casamento": 4,
+      "viagem": 4,
+      "outro": 4
+    },
+    "regex_canal_conheceu": {
+      "vazio": 16,
+      "anuncio": 10,
+      "busca_loja": 8,
+      "influenciador": 7,
+      "amigo": 4,
+      "empresa": 3,
+      "outro": 2
+    },
+    "regex_tem_evento_com_prazo": 19
+  },
+  "amostra_exclui_few_shot": [
+    "o_050594",
+    "o_007360",
+    "o_015759"
+  ],
+  "cobertura_regex_base": {
+    "respostas": 63929,
+    "objetivo_util_pct": 0.6991193355128346,
+    "objetivo_classificado_pct": 0.9801967808037041,
+    "objetivo_util_sem_categoria_pct": 0.01980321919629589,
+    "evento_pct": 0.1928389306887328,
+    "evento_com_prazo_pct": 0.18443898700120445,
+    "evento_regex_06_pct": 0.20762095449639445,
+    "dias_numericos_pct": 0.9003894945955669,
+    "canal_informativo_pct": 0.6381141578939136,
+    "canal_outro_pct": 0.11002831265935648
+  },
+  "tokens": {
+    "entrada_por_req": 1167.2,
+    "saida_por_req": 41.7,
+    "fixo_system_fewshot": 1137,
+    "usuario_medio": 30.2
+  },
+  "custo": {
+    "base_inteira_batch": {
+      "usd": 4.3979,
+      "brl": 24.19,
+      "n_textos": 63929,
+      "batch": true
+    },
+    "base_inteira_sem_batch": {
+      "usd": 8.7959,
+      "brl": 48.38,
+      "n_textos": 63929,
+      "batch": false
+    },
+    "ativas_14753_batch": {
+      "usd": 1.0149,
+      "brl": 5.58,
+      "n_textos": 14753,
+      "batch": true
+    },
+    "ativas_14753_sem_batch": {
+      "usd": 2.0298,
+      "brl": 11.16,
+      "n_textos": 14753,
+      "batch": false
+    },
+    "piloto_50_batch": {
+      "usd": 0.0034,
+      "brl": 0.02,
+      "n_textos": 50,
+      "batch": true
+    },
+    "piloto_50_sem_batch": {
+      "usd": 0.0069,
+      "brl": 0.04,
+      "n_textos": 50,
+      "batch": false
+    }
+  },
+  "onboarding_de_ativos_01_10_2026": 14753,
+  "premissas": {
+    "modelo": "Claude Haiku 5.5 (id exato da API a confirmar na S10)",
+    "preco_usd_por_mtok": {
+      "entrada": 0.1,
+      "saida": 0.5,
+      "fonte": "02_Plano_Elevado.md, seção 4 (preço oficial conferido em 02/11/2026)"
+    },
+    "batch": "Message Batches API = 50% do preço",
+    "cambio_brl_por_usd": 5.5,
+    "cambio_obs": "ilustrativo; parâmetro de estimar_custo",
+    "tokens": "chars/4; 1 requisição por resposta com system + 3 few-shot; sem cache de prompt",
+    "convencao_datas": "dia/mês sem ano = próxima ocorrência; em/até <mês> = dia 15; começo 05, meados 15, fim 25; daqui N semanas = 7N dias; verão sem data = 21/12"
+  },
+  "avaliacao": {
+    "regex_x_manual": "pendente",
+    "llm_x_manual": "pendente"
+  },
+  "status": "rótulos manuais pendentes; LLM pendente (chave só na S10)",
+  "arquivos": [
+    "outputs/piloto/onboarding_50_para_rotular.csv",
+    "outputs/piloto/prompt_extracao.md"
+  ]
+}

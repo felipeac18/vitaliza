@@ -75,8 +75,14 @@ def svg(name: str, cls: str = "", alvo: float = 657, piso: float = 12) -> str:
     s = (viz.FIG / f"{name}.svg").read_text(encoding="utf-8")
     s = re.sub(r"<\?xml[^>]*>", "", s)
     m = re.search(r'<svg[^>]*\swidth="([\d.]+)"[^>]*\sheight="([\d.]+)"', s)
+    pad = 0.0
     if m:
-        escala = min(1.0, alvo / float(m.group(1)))
+        w0 = float(m.group(1))
+        escala = min(1.0, alvo / w0)
+        if escala < 1:
+            # texto ampliado cresce para fora da área original: abre uma margem à esquerda e à direita
+            pad = w0 * 0.09
+            escala = alvo / (w0 + 2 * pad)
         s = re.sub(r'font-size="([\d.]+)px"',
                    lambda f: f'font-size="{max(float(f.group(1)), piso / escala):.1f}px"', s)
     if m:
@@ -85,6 +91,9 @@ def svg(name: str, cls: str = "", alvo: float = 657, piso: float = 12) -> str:
         s = re.sub(r'(<svg[^>]*?)\sheight="[\d.]+"', r"\1", s, count=1)
         if "viewBox" not in s[:400]:
             s = s.replace("<svg", f'<svg viewBox="0 0 {w} {h}"', 1)
+        if pad:
+            s = re.sub(r'viewBox="0 0 ([\d.]+) ([\d.]+)"',
+                       lambda v: f'viewBox="{-pad:.1f} 0 {float(v.group(1)) + 2 * pad:.1f} {v.group(2)}"', s, count=1)
     return f'<figure class="{cls}">{s}</figure>'
 
 

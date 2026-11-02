@@ -140,13 +140,17 @@ linha = base.mark_line(color=DATA["risco"], strokeWidth=2.5, point=alt.OverlayMa
     tooltip=["mes", alt.Tooltip("churn:Q", format=".1%"), "perdas", "ativos"])
 med = pd.DataFrame({"ini": pd.to_datetime(["2025-01-01", "2026-01-01"]), "fim": pd.to_datetime(["2025-12-01", "2026-09-01"]),
                     "v": [media_ano[2025], media_ano[2026]],
-                    "rot": [f"média 2025: {pct(media_ano[2025])}", f"média jan–set/26: {pct(media_ano[2026])}"]})
+                    "rot": [f"média 2025: {pct(media_ano[2025])} (tracejado)", f"média jan–set/26: {pct(media_ano[2026])} (tracejado)"]})
 rmed = alt.Chart(med).mark_rule(color=DATA["neutro"], strokeDash=[5, 4], strokeWidth=1.5).encode(x="ini:T", x2="fim:T", y="v:Q")
-tmed = alt.Chart(med).mark_text(align="left", dy=-8, color="#4A5A68", fontSize=12).encode(x="ini:T", y="v:Q", text="rot")
+med["meio"] = med["ini"] + (med["fim"] - med["ini"]) / 2
+med["y_rot"] = 0.043  # rótulo da média abaixo da série, centrado no período (não colide com os pontos)
+tmed = alt.Chart(med).mark_text(align="center", color="#4A5A68", fontSize=12).encode(x="meio:T", y="y_rot:Q", text="rot")
 marcos = pd.DataFrame({"d": [REAJUSTE, PESQUISA, CAMPANHA], "rot": ["reajuste do mensal 01/03", "pesquisa de saída 01/06", "campanha 10/08"],
-                       "y": [0.025, 0.012, 0.025]})
+                       "y": [0.03, 0.008, 0.019], "lado": ["left", "left", "right"], "dx": [5, 5, -5]})
 rm = alt.Chart(marcos).mark_rule(color="#4A5A68", strokeWidth=1).encode(x="d:T")
-tm = alt.Chart(marcos).mark_text(align="right", dx=-4, color="#4A5A68", fontSize=12).encode(x="d:T", y="y:Q", text="rot")
+# rótulo à direita da linha do marco; o da campanha fica à esquerda para não sair do gráfico
+tm = alt.layer(*[alt.Chart(marcos[marcos.lado == l]).mark_text(align=l, dx=dx, color="#4A5A68", fontSize=12)
+                 .encode(x="d:T", y="y:Q", text="rot") for l, dx in [("left", 5), ("right", -5)]])
 pico = alt.Chart(tot[tot["mes"] == "2026-04"]).mark_text(dx=10, align="left", color=DATA["risco"], fontSize=12, fontWeight=600).encode(
     x="data:T", y="churn:Q", text=alt.value(f"abr/26: {pct(abril.churn)}"))
 fa = (rmed + tmed + rm + tm + linha + pico).properties(width=W, height=320)

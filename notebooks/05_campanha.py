@@ -250,12 +250,12 @@ def cor_bar(r):
     t = linha(f"Anual ligado {r.uso}", r.grupo)
     if not t.sig_holm:
         return "n.s. após Holm"
-    return "aumenta o desligamento (Holm)" if t.efeito > 0 else "reduz o desligamento (Holm)"
+    return "aumenta (Holm)" if t.efeito > 0 else "reduz (Holm)"
 B["cor"] = B.apply(cor_bar, axis=1)
 B["braco"] = B["grupo"].map({"controle": "controle", **ROT})
 B["uso_rot"] = B["uso"].map({"parado": "Parado (0 treino jun–jul)", "ativo": "Ativo"})
-B["rot"] = B.apply(lambda r: f"{r['mean']*100:.0f}% (n={r['size']})".replace(".", ","), axis=1)
-esc_b = alt.Scale(domain=["controle", "aumenta o desligamento (Holm)", "reduz o desligamento (Holm)", "n.s. após Holm"],
+B["rot"] = B.apply(lambda r: f"{r['mean']*100:.0f}%", axis=1)
+esc_b = alt.Scale(domain=["controle", "aumenta (Holm)", "reduz (Holm)", "n.s. após Holm"],
                   range=[DATA["valor"], DATA["risco"], DATA["retencao"], DATA["neutro"]])
 ordem_b = ["controle", "desafio", "cupom", "conteúdo"]
 bb = alt.Chart(B).encode(x=alt.X("braco:N", sort=ordem_b, title=None, axis=alt.Axis(labelAngle=0)))
@@ -264,7 +264,7 @@ barras = bb.mark_bar(width=40).encode(
     color=alt.Color("cor:N", scale=esc_b, title=None, legend=alt.Legend(orient="top", labelLimit=320)))
 err = bb.mark_rule(color=viz.INK).encode(y="lo:Q", y2="hi:Q")
 lab = bb.mark_text(dy=-8, fontSize=12, color=viz.INK).encode(y="hi:Q", text="rot:N")
-fig2 = (barras + err + lab).properties(width=330, height=300).facet(
+fig2 = (barras + err + lab).properties(width=250, height=230).facet(
     column=alt.Column("uso_rot:N", sort=["Parado (0 treino jun–jul)", "Ativo"], title=None))
 viz.save_svg(fig2, "05_anual_parado_vs_ativo")
 fig2
@@ -440,3 +440,26 @@ print("religamento observado até 30/09 entre quem desligou na janela:", round(r
 viz.record("campanha", {"religamento_observado_anual_desligou_janela": religou_obs,
                         "n_anual_desligou_janela": int(len(desl_jan)),
                         "sensibilidade_religamento_dano_nao_perturbe": sens_relig})
+
+# %% [markdown]
+# ## 9. Base de hoje: o mesmo estrato em 30/09
+# O "por disparo" das seções 6 e 8 usa os sorteados de 10/08. Para decidir o próximo disparo, a base certa é a de 30/09:
+# anuais com renovação ligada (P2) e zero treino nos 2 meses anteriores (ago–set), pela mesma regra do `uso_mensal`.
+# O dano por pessoa é o do estrato na campanha; a conta só troca o n.
+
+# %%
+from vitaliza import asof
+s30 = asof.status_em("2026-10-01")
+um2 = io.uso_mensal()
+um2 = um2[um2["mes"].astype(str).isin(["2026-08", "2026-09"])].groupby("user_id")["atividades"].sum()
+p2 = s30[s30["publico"].eq("P2")].assign(treinos_ago_set=lambda d: d["user_id"].map(um2).fillna(0))
+n_p2_parado_3009 = int(p2["treinos_ago_set"].eq(0).sum())
+n_estr = out["n_estrato"]["anual_ligado_parado"]
+dano_pp = {k: v / n_estr for k, v in out["dano_nao_perturbe_anual_parado_estrato_inteiro"].items()}
+dano_3009 = {k: v * n_p2_parado_3009 for k, v in dano_pp.items()}
+print(n_p2_parado_3009, {k: round(v) for k, v in dano_3009.items()})
+
+# %%
+viz.record("campanha", {"n_P2_parado_30_09": n_p2_parado_3009, "dano_nao_perturbe_por_pessoa": dano_pp,
+                        "dano_nao_perturbe_base_30_09": dano_3009,
+                        "nota_base": "estrato = P2 em 30/09 com zero atividades no uso_mensal em ago–set; dano por pessoa do estrato sorteado em 10/08"})

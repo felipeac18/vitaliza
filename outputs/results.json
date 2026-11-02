@@ -1030,7 +1030,19 @@
         "cupom": -22285.837138459585,
         "conteudo": -21392.743597458764
       }
-    }
+    },
+    "n_P2_parado_30_09": 721,
+    "dano_nao_perturbe_por_pessoa": {
+      "desafio": -47.83398447780575,
+      "cupom": -49.63438115469841,
+      "conteudo": -47.64530868030905
+    },
+    "dano_nao_perturbe_base_30_09": {
+      "desafio": -34488.302808497945,
+      "cupom": -35786.38881253755,
+      "conteudo": -34352.26755850283
+    },
+    "nota_base": "estrato = P2 em 30/09 com zero atividades no uso_mensal em ago–set; dano por pessoa do estrato sorteado em 10/08"
   },
   "churn": {
     "regra": "perdas no mês / ativos no início do mês; ativo em D = inicio < D <= data_fim; sem canal interno",
@@ -3254,6 +3266,7 @@
     }
   },
   "clusters": {
+    "versao": 2,
     "coorte_ajuste": "ativos em 31/07/2026 (corte 2026-08-01 00:00)",
     "n_ajuste": 14032,
     "coorte_atual": "ativos em 30/09/2026 (corte 2026-10-01 00:00)",
@@ -3277,55 +3290,62 @@
       "treinos_companhia_3m"
     ],
     "preenchimento_sem_treino": {
-      "pct_ar_livre": 0.5480442702637127
+      "pct_ar_livre": 0.5474403789677729
     },
     "nota_qualidade": "uso_mensal conta só treinos do app; frequência/minutos/mix vêm de atividades.parquet",
     "qualidade_treinos_3m_por_relogio": {
       "apple_watch": {
         "atividades_uso_mensal": 7.8,
-        "treinos_3m": 26.3
+        "treinos_3m": 25.8
       },
       "garmin": {
         "atividades_uso_mensal": 3.7,
-        "treinos_3m": 24.8
+        "treinos_3m": 24.3
       },
       "nenhum": {
         "atividades_uso_mensal": 24.6,
-        "treinos_3m": 24.7
+        "treinos_3m": 24.1
       }
     },
     "k_testados": [
+      3,
       4,
       5,
-      6
+      6,
+      7,
+      8
     ],
     "silhuetas": {
-      "4": 0.22062320528153104,
-      "5": 0.22472584773805662,
-      "6": 0.2363113928412503
+      "3": 0.33714041199006634,
+      "4": 0.22614808914981852,
+      "5": 0.2427434785265293,
+      "6": 0.23617622155280796,
+      "7": 0.22607895177639573,
+      "8": 0.2249046076339561
     },
-    "k_escolhido": 6,
+    "k_escolhido": 5,
     "mapa_cluster_persona": {
       "0": 1,
       "1": 0,
-      "2": 3,
-      "3": 2,
-      "4": 0,
-      "5": 0
+      "2": 2,
+      "3": 0,
+      "4": 3
     },
     "arvore": {
       "max_depth": 3,
-      "acuracia": 0.8693700114025086,
-      "regras": "|--- Dias ativos/mês <= 4.17\n|   |--- Dias ativos/mês <= 0.83\n|   |   |--- Tendência (último mês) <= 0.50\n|   |   |   |--- class: Em pausa\n|   |   |--- Tendência (último mês) >  0.50\n|   |   |   |--- class: Começando agora\n|   |--- Dias ativos/mês >  0.83\n|   |   |--- Tendência (último mês) <= -0.26\n|   |   |   |--- class: Perdendo o ritmo\n|   |   |--- Tendência (último mês) >  -0.26\n|   |   |   |--- class: Começando agora\n|--- Dias ativos/mês >  4.17\n|   |--- Tendência (último mês) <= -0.79\n|   |   |--- Tendência (último mês) <= -0.96\n|   |   |   |--- class: Perdendo o ritmo\n|   |   |--- Tendência (último mês) >  -0.96\n|   |   |   |--- class: Perdendo o ritmo\n|   |--- Tendência (último mês) >  -0.79\n|   |   |--- Conexões (seguidores + seguindo) <= 0.50\n|   |   |   |--- class: Rotina firme\n|   |   |--- Conexões (seguidores + seguindo) >  0.50\n|   |   |   |--- class: Rotina firme\n",
+      "acuracia": 0.9682155074116305,
+      "acuracia_holdout_30": 0.9610451306413301,
+      "acuracia_cv5": 0.9644383847427557,
+      "regras": "|--- Dias ativos/mês <= 1.94\n|   |--- Tendência (último mês) <= -0.58\n|   |   |--- Dias ativos/mês <= 1.04\n|   |   |   |--- class: Em pausa\n|   |   |--- Dias ativos/mês >  1.04\n|   |   |   |--- class: Perdendo o ritmo\n|   |--- Tendência (último mês) >  -0.58\n|   |   |--- Dias ativos/mês <= 1.34\n|   |   |   |--- class: Em pausa\n|   |   |--- Dias ativos/mês >  1.34\n|   |   |   |--- class: Em pausa\n|--- Dias ativos/mês >  1.94\n|   |--- Tendência (último mês) <= -0.67\n|   |   |--- Treinos com companhia (3 meses) <= 1.50\n|   |   |   |--- class: Perdendo o ritmo\n|   |   |--- Treinos com companhia (3 meses) >  1.50\n|   |   |   |--- class: Treina em companhia\n|   |--- Tendência (último mês) >  -0.67\n|   |   |--- Treinos com companhia (3 meses) <= 1.50\n|   |   |   |--- class: Rotina firme\n|   |   |--- Treinos com companhia (3 meses) >  1.50\n|   |   |   |--- class: Treina em companhia\n",
       "importancia": {
-        "Dias ativos/mês": 0.6699936691699567,
-        "Tendência (último mês)": 0.2826473547805909,
-        "Conexões (seguidores + seguindo)": 0.047358976049452356,
+        "Dias ativos/mês": 0.47062444696713723,
+        "Tendência (último mês)": 0.3039436082745596,
+        "Treinos com companhia (3 meses)": 0.22543194475830325,
         "Minutos/mês": 0.0,
         "% ao ar livre": 0.0,
         "Sessões no app/mês": 0.0,
-        "Posts no feed (3 meses)": 0.0,
-        "Treinos com companhia (3 meses)": 0.0
+        "Conexões (seguidores + seguindo)": 0.0,
+        "Posts no feed (3 meses)": 0.0
       }
     },
     "desfechos": {
@@ -3333,166 +3353,170 @@
       "campanha": "10/08 10h–30/09; mensal todos; anual só renovação ligada em 31/07; IC95% Wald; [H] se n_braco < 100"
     },
     "checagem_anual_zero_treino_jun_jul": {
-      "n_braco": 497,
-      "n_controle": 171,
-      "taxa_braco": 0.35412474849094566,
-      "taxa_controle": 0.10526315789473684,
-      "dif_pp": 24.886159059620883,
-      "ic_lo_pp": 18.654164094025564,
-      "ic_hi_pp": 31.118154025216207,
-      "z": 7.82684710532295
+      "n_braco": 518,
+      "n_controle": 178,
+      "taxa_braco": 0.34555984555984554,
+      "taxa_controle": 0.10112359550561797,
+      "dif_pp": 24.443625005422756,
+      "ic_lo_pp": 18.411280037058663,
+      "ic_hi_pp": 30.47596997378685,
+      "z": 7.942102990111515
     },
     "personas": [
       {
         "id": 0,
         "nome": "Rotina firme",
         "cor": "#C08000",
-        "clusters_k6": [
+        "clusters_k": [
           1,
-          4,
-          5
+          3
         ],
         "sotaques": [
-          "mais vídeo/indoor",
           "mais ao ar livre",
-          "treina com companhia"
+          "mais vídeo/indoor"
         ],
-        "n_0731": 8655,
-        "pct_0731": 0.6168044469783353,
-        "n_0930": 9243,
-        "pct_0930": 0.6265166406832509,
+        "n_0731": 9854,
+        "pct_0731": 0.7022519954389966,
+        "n_0930": 10799,
+        "pct_0930": 0.7319867145665289,
         "mix_plano_0731": {
-          "anual": 0.5052570768341998,
-          "mensal": 0.4947429231658001
+          "anual": 0.49299776740409984,
+          "mensal": 0.5070022325959002
         },
         "mix_plano_0930": {
-          "anual": 0.49702477550578816,
-          "mensal": 0.5029752244942118
+          "anual": 0.48643392906750627,
+          "mensal": 0.5135660709324937
+        },
+        "mix_canal_0930": {
+          "app_store": 0.3770719511065839,
+          "google_play": 0.3267895175479211,
+          "web_cartao": 0.19974071673303084,
+          "web_pix": 0.09639781461246412
         },
         "medias_features_0731": {
-          "dias_ativos_mes": 9.182476410552667,
-          "tendencia": -0.03652521990080947,
-          "minutos_mes": 530.9892432120162,
-          "pct_ar_livre": 0.5066833096390987,
-          "sessoes_app_mes": 11.030772193337183,
-          "conexoes": 3.929636048526863,
-          "posts_3m": 1.980473714615829,
-          "treinos_companhia_3m": 0.4273830155979203,
-          "relogio": 0.3460427498555748,
-          "tempo_casa_meses": 15.258466048883657,
-          "zero_treino_2m": 0.00023108030040439053,
-          "pct_companhia": 0.013673213147069884
+          "dias_ativos_mes": 8.938599678069034,
+          "tendencia": -0.0294597306947705,
+          "minutos_mes": 513.6215051567706,
+          "pct_ar_livre": 0.5205497091265926,
+          "sessoes_app_mes": 11.413922900075983,
+          "conexoes": 3.2424396184290645,
+          "posts_3m": 1.6976862187943982,
+          "treinos_companhia_3m": 0.020702252892226505,
+          "relogio": 0.3705094377917597,
+          "tempo_casa_meses": 13.142774787855382,
+          "zero_treino_2m": 0.0,
+          "pct_companhia": 0.0015121692369514056
         },
         "medias_z_0731": {
-          "dias_ativos_mes": 0.5800925668649791,
-          "tendencia": 0.05327414659910077,
-          "minutos_mes": 0.4878255110254476,
-          "pct_ar_livre": -0.1246826825832466,
-          "sessoes_app_mes": 0.5062652343891831,
-          "conexoes": 0.21552134145069474,
-          "posts_3m": 0.34465625863442784,
-          "treinos_companhia_3m": 0.1283012733391928
+          "dias_ativos_mes": 0.4284797265957219,
+          "tendencia": 0.26124207321273707,
+          "minutos_mes": 0.39218408213969375,
+          "pct_ar_livre": -0.08081873579595629,
+          "sessoes_app_mes": 0.3300299371216119,
+          "conexoes": -0.07536057813970992,
+          "posts_3m": 0.12420485561347519,
+          "treinos_companhia_3m": -0.21857783989596768
         },
         "churn_0801_0930": {
           "anual": {
-            "taxa": 0.0898696546992911,
-            "n": 4373
+            "taxa": 0.09324825030876904,
+            "n": 4858
           },
           "mensal": {
-            "taxa": 0.12891172349369454,
-            "n": 4282
+            "taxa": 0.13150520416333067,
+            "n": 4996
           }
         },
         "campanha": {
           "anual ligado": {
             "conteudo": {
-              "n_braco": 1074,
-              "n_controle": 1056,
-              "taxa_braco": 0.07262569832402235,
-              "taxa_controle": 0.08049242424242424,
-              "dif_pp": -0.7866725918401887,
-              "ic_lo_pp": -3.0453467046736673,
-              "ic_hi_pp": 1.47200152099329,
-              "z": -0.68264751928843,
+              "n_braco": 1178,
+              "n_controle": 1187,
+              "taxa_braco": 0.06876061120543293,
+              "taxa_controle": 0.08930075821398484,
+              "dif_pp": -2.0540147008551903,
+              "ic_lo_pp": -4.226620103397421,
+              "ic_hi_pp": 0.11859070168704008,
+              "z": -1.853014269855623,
               "H": false
             },
             "desafio": {
-              "n_braco": 1020,
-              "n_controle": 1056,
-              "taxa_braco": 0.04803921568627451,
-              "taxa_controle": 0.08049242424242424,
-              "dif_pp": -3.2453208556149726,
-              "ic_lo_pp": -5.346484694905022,
-              "ic_hi_pp": -1.144157016324924,
-              "z": -3.027288380878748,
+              "n_braco": 1152,
+              "n_controle": 1187,
+              "taxa_braco": 0.04513888888888889,
+              "taxa_controle": 0.08930075821398484,
+              "dif_pp": -4.416186932509595,
+              "ic_lo_pp": -6.4334487531371884,
+              "ic_hi_pp": -2.3989251118820007,
+              "z": -4.290829429878323,
               "H": false
             },
             "cupom": {
-              "n_braco": 1003,
-              "n_controle": 1056,
-              "taxa_braco": 0.08873379860418744,
-              "taxa_controle": 0.08049242424242424,
-              "dif_pp": 0.8241374361763198,
-              "ic_lo_pp": -1.5820106287152196,
-              "ic_hi_pp": 3.2302855010678586,
-              "z": 0.6713258416947834,
+              "n_braco": 1104,
+              "n_controle": 1187,
+              "taxa_braco": 0.09692028985507246,
+              "taxa_controle": 0.08930075821398484,
+              "dif_pp": 0.7619531641087627,
+              "ic_lo_pp": -1.6208417089616856,
+              "ic_hi_pp": 3.144748037179211,
+              "z": 0.6267548325419874,
               "H": false
             },
             "qualquer": {
-              "n_braco": 3097,
-              "n_controle": 1056,
-              "taxa_braco": 0.06974491443332256,
-              "taxa_controle": 0.08049242424242424,
-              "dif_pp": -1.0747509809101676,
-              "ic_lo_pp": -2.9448614188568434,
-              "ic_hi_pp": 0.7953594570365079,
-              "z": -1.1264104407100228,
+              "n_braco": 3434,
+              "n_controle": 1187,
+              "taxa_braco": 0.06988934187536401,
+              "taxa_controle": 0.08930075821398484,
+              "dif_pp": -1.9411416338620826,
+              "ic_lo_pp": -3.773964662165791,
+              "ic_hi_pp": -0.10831860555837458,
+              "z": -2.0758346788619866,
               "H": false
             }
           },
           "mensal": {
             "conteudo": {
-              "n_braco": 1048,
-              "n_controle": 1055,
-              "taxa_braco": 0.13263358778625955,
-              "taxa_controle": 0.12511848341232226,
-              "dif_pp": 0.7515104373937292,
-              "ic_lo_pp": -2.112572222034999,
-              "ic_hi_pp": 3.615593096822457,
-              "z": 0.5142869925358603,
+              "n_braco": 1233,
+              "n_controle": 1232,
+              "taxa_braco": 0.1281427412814274,
+              "taxa_controle": 0.1396103896103896,
+              "dif_pp": -1.1467648328962188,
+              "ic_lo_pp": -3.834963925104378,
+              "ic_hi_pp": 1.5414342593119406,
+              "z": -0.8361207616621509,
               "H": false
             },
             "desafio": {
-              "n_braco": 1065,
-              "n_controle": 1055,
-              "taxa_braco": 0.09859154929577464,
-              "taxa_controle": 0.12511848341232226,
-              "dif_pp": -2.652693411654762,
-              "ic_lo_pp": -5.334417461335103,
-              "ic_hi_pp": 0.029030638025578925,
-              "z": -1.9387822872614662,
+              "n_braco": 1233,
+              "n_controle": 1232,
+              "taxa_braco": 0.09813463098134631,
+              "taxa_controle": 0.1396103896103896,
+              "dif_pp": -4.147575862904329,
+              "ic_lo_pp": -6.697678509558888,
+              "ic_hi_pp": -1.597473216249771,
+              "z": -3.1878123423608558,
               "H": false
             },
             "cupom": {
-              "n_braco": 1025,
-              "n_controle": 1055,
-              "taxa_braco": 0.07609756097560975,
-              "taxa_controle": 0.12511848341232226,
-              "dif_pp": -4.902092243671251,
-              "ic_lo_pp": -7.4752156458269186,
-              "ic_hi_pp": -2.3289688415155827,
-              "z": -3.734022546118984,
+              "n_braco": 1196,
+              "n_controle": 1232,
+              "taxa_braco": 0.07775919732441472,
+              "taxa_controle": 0.1396103896103896,
+              "dif_pp": -6.185119228597488,
+              "ic_lo_pp": -8.644586634302021,
+              "ic_hi_pp": -3.7256518228929565,
+              "z": -4.929048321572859,
               "H": false
             },
             "qualquer": {
-              "n_braco": 3138,
-              "n_controle": 1055,
-              "taxa_braco": 0.10261312938177183,
-              "taxa_controle": 0.12511848341232226,
-              "dif_pp": -2.250535403055043,
-              "ic_lo_pp": -4.511783456958613,
-              "ic_hi_pp": 0.01071265084852703,
-              "z": -1.9507145102339098,
+              "n_braco": 3662,
+              "n_controle": 1232,
+              "taxa_braco": 0.10158383397050792,
+              "taxa_controle": 0.1396103896103896,
+              "dif_pp": -3.802655563988168,
+              "ic_lo_pp": -5.971282932231977,
+              "ic_hi_pp": -1.634028195744358,
+              "z": -3.436830602876942,
               "H": false
             }
           }
@@ -3504,301 +3528,313 @@
       },
       {
         "id": 1,
-        "nome": "Começando agora",
+        "nome": "Treina em companhia",
         "cor": "#6A4BC9",
-        "clusters_k6": [
+        "clusters_k": [
           0
         ],
         "sotaques": [],
-        "n_0731": 2150,
-        "pct_0731": 0.1532212086659065,
-        "n_0930": 2634,
-        "pct_0930": 0.17853995797464922,
+        "n_0731": 735,
+        "pct_0731": 0.05238027366020524,
+        "n_0930": 778,
+        "pct_0930": 0.05273503694163899,
         "mix_plano_0731": {
-          "anual": 0.4702325581395349,
-          "mensal": 0.5297674418604651
+          "anual": 0.48707482993197276,
+          "mensal": 0.5129251700680272
         },
         "mix_plano_0930": {
-          "anual": 0.48101746393318146,
-          "mensal": 0.5189825360668185
+          "anual": 0.4691516709511568,
+          "mensal": 0.5308483290488432
+        },
+        "mix_canal_0930": {
+          "app_store": 0.36503856041131105,
+          "google_play": 0.3508997429305913,
+          "web_cartao": 0.17737789203084833,
+          "web_pix": 0.10668380462724936
         },
         "medias_features_0731": {
-          "dias_ativos_mes": 3.697829457364341,
-          "tendencia": 0.47735888436811874,
-          "minutos_mes": 203.72082170542635,
-          "pct_ar_livre": 0.5942603745251451,
-          "sessoes_app_mes": 3.8017054263565893,
-          "conexoes": 0.8981395348837209,
-          "posts_3m": 0.5832558139534884,
-          "treinos_companhia_3m": 0.04976744186046512,
-          "relogio": 0.46093023255813953,
-          "tempo_casa_meses": 5.925174953396693,
-          "zero_treino_2m": 0.0009302325581395349,
-          "pct_companhia": 0.006263336057251949
+          "dias_ativos_mes": 9.58952450118852,
+          "tendencia": -0.09409995453984876,
+          "minutos_mes": 555.1733132358877,
+          "pct_ar_livre": 0.5379761284094937,
+          "sessoes_app_mes": 11.818388029334786,
+          "conexoes": 5.019047619047619,
+          "posts_3m": 1.8789115646258503,
+          "treinos_companhia_3m": 4.761904761904762,
+          "relogio": 0.3523809523809524,
+          "tempo_casa_meses": 17.837163774839766,
+          "zero_treino_2m": 0.0027210884353741495,
+          "pct_companhia": 0.15440191178024468
         },
         "medias_z_0731": {
-          "dias_ativos_mes": -0.48663565129656033,
-          "tendencia": 1.0828364525247114,
-          "minutos_mes": -0.1710039849812788,
-          "pct_ar_livre": 0.13931852091542576,
-          "sessoes_app_mes": -0.6054432590031066,
-          "conexoes": -1.1231121985282155,
-          "posts_3m": -0.7564960960384645,
-          "treinos_companhia_3m": -0.17806363235847603
+          "dias_ativos_mes": 0.5205150307725585,
+          "tendencia": 0.10867468803694096,
+          "minutos_mes": 0.45366560104281695,
+          "pct_ar_livre": -0.02844439241914869,
+          "sessoes_app_mes": 0.37906382853702775,
+          "conexoes": 0.5311817900388136,
+          "posts_3m": 0.2583846074195344,
+          "treinos_companhia_3m": 3.941409942395104
         },
         "churn_0801_0930": {
           "anual": {
-            "taxa": 0.13155291790306628,
-            "n": 1011
+            "taxa": 0.09776536312849161,
+            "n": 358
           },
           "mensal": {
-            "taxa": 0.14837576821773485,
-            "n": 1139
+            "taxa": 0.1273209549071618,
+            "n": 377
           }
         },
         "campanha": {
           "anual ligado": {
             "conteudo": {
-              "n_braco": 203,
-              "n_controle": 216,
-              "taxa_braco": 0.07389162561576355,
-              "taxa_controle": 0.13425925925925927,
-              "dif_pp": -6.0367633643495715,
-              "ic_lo_pp": -11.835252919937368,
-              "ic_hi_pp": -0.23827380876177695,
-              "z": -2.0405410893123084,
-              "H": false
+              "n_braco": 82,
+              "n_controle": 81,
+              "taxa_braco": 0.13414634146341464,
+              "taxa_controle": 0.09876543209876543,
+              "dif_pp": 3.5380909364649216,
+              "ic_lo_pp": -6.291999566866558,
+              "ic_hi_pp": 13.3681814397964,
+              "z": 0.7054521250970219,
+              "H": true
             },
             "desafio": {
-              "n_braco": 225,
-              "n_controle": 216,
-              "taxa_braco": 0.044444444444444446,
-              "taxa_controle": 0.13425925925925927,
-              "dif_pp": -8.981481481481483,
-              "ic_lo_pp": -14.265747423142042,
-              "ic_hi_pp": -3.6972155398209217,
-              "z": -3.331343255251042,
-              "H": false
+              "n_braco": 90,
+              "n_controle": 81,
+              "taxa_braco": 0.05555555555555555,
+              "taxa_controle": 0.09876543209876543,
+              "dif_pp": -4.320987654320987,
+              "ic_lo_pp": -12.359113325257946,
+              "ic_hi_pp": 3.71713801661597,
+              "z": -1.0536207256737176,
+              "H": true
             },
             "cupom": {
-              "n_braco": 201,
-              "n_controle": 216,
-              "taxa_braco": 0.12935323383084577,
-              "taxa_controle": 0.13425925925925927,
-              "dif_pp": -0.49060254284135074,
-              "ic_lo_pp": -6.9865239115290505,
-              "ic_hi_pp": 6.0053188258463495,
-              "z": -0.14802842112654838,
-              "H": false
+              "n_braco": 85,
+              "n_controle": 81,
+              "taxa_braco": 0.07058823529411765,
+              "taxa_controle": 0.09876543209876543,
+              "dif_pp": -2.817719680464778,
+              "ic_lo_pp": -11.29509664993353,
+              "ic_hi_pp": 5.659657289003974,
+              "z": -0.6514669093519213,
+              "H": true
             },
             "qualquer": {
-              "n_braco": 629,
-              "n_controle": 216,
-              "taxa_braco": 0.08108108108108109,
-              "taxa_controle": 0.13425925925925927,
-              "dif_pp": -5.317817817817819,
-              "ic_lo_pp": -10.340055492798445,
-              "ic_hi_pp": -0.29558014283719225,
-              "z": -2.0753543733796174,
+              "n_braco": 257,
+              "n_controle": 81,
+              "taxa_braco": 0.08560311284046693,
+              "taxa_controle": 0.09876543209876543,
+              "dif_pp": -1.3162319258298498,
+              "ic_lo_pp": -8.65896816009478,
+              "ic_hi_pp": 6.026504308435081,
+              "z": -0.3513424004784188,
               "H": false
             }
           },
           "mensal": {
             "conteudo": {
-              "n_braco": 293,
-              "n_controle": 273,
-              "taxa_braco": 0.11945392491467577,
-              "taxa_controle": 0.17216117216117216,
-              "dif_pp": -5.270724724649639,
-              "ic_lo_pp": -11.088490801787982,
-              "ic_hi_pp": 0.5470413524887037,
-              "z": -1.775702275295803,
-              "H": false
+              "n_braco": 86,
+              "n_controle": 97,
+              "taxa_braco": 0.11627906976744186,
+              "taxa_controle": 0.08247422680412371,
+              "dif_pp": 3.380484296331815,
+              "ic_lo_pp": -5.329922890008887,
+              "ic_hi_pp": 12.090891482672516,
+              "z": 0.7606704346957031,
+              "H": true
             },
             "desafio": {
-              "n_braco": 272,
-              "n_controle": 273,
-              "taxa_braco": 0.10661764705882353,
-              "taxa_controle": 0.17216117216117216,
-              "dif_pp": -6.554352510234864,
-              "ic_lo_pp": -12.34296799834177,
-              "ic_hi_pp": -0.7657370221279581,
-              "z": -2.2192752215887173,
-              "H": false
+              "n_braco": 92,
+              "n_controle": 97,
+              "taxa_braco": 0.09782608695652174,
+              "taxa_controle": 0.08247422680412371,
+              "dif_pp": 1.5351860152398034,
+              "ic_lo_pp": -6.639287600402705,
+              "ic_hi_pp": 9.709659630882312,
+              "z": 0.3680927642988682,
+              "H": true
             },
             "cupom": {
-              "n_braco": 273,
-              "n_controle": 273,
-              "taxa_braco": 0.09523809523809523,
-              "taxa_controle": 0.17216117216117216,
-              "dif_pp": -7.6923076923076925,
-              "ic_lo_pp": -13.365112802114826,
-              "ic_hi_pp": -2.0195025825005604,
-              "z": -2.657754459228315,
-              "H": false
+              "n_braco": 93,
+              "n_controle": 97,
+              "taxa_braco": 0.11827956989247312,
+              "taxa_controle": 0.08247422680412371,
+              "dif_pp": 3.5805343088349413,
+              "ic_lo_pp": -4.9663213581399885,
+              "ic_hi_pp": 12.127389975809871,
+              "z": 0.8211028147384614,
+              "H": true
             },
             "qualquer": {
-              "n_braco": 838,
-              "n_controle": 273,
-              "taxa_braco": 0.10739856801909307,
-              "taxa_controle": 0.17216117216117216,
-              "dif_pp": -6.476260414207909,
-              "ic_lo_pp": -11.420955621421985,
-              "ic_hi_pp": -1.5315652069938326,
-              "z": -2.5670885423490466,
+              "n_braco": 271,
+              "n_controle": 97,
+              "taxa_braco": 0.11070110701107011,
+              "taxa_controle": 0.08247422680412371,
+              "dif_pp": 2.82268802069464,
+              "ic_lo_pp": -3.804885594091191,
+              "ic_hi_pp": 9.450261635480471,
+              "z": 0.8347653066001102,
               "H": false
             }
           }
         },
         "selo": {
-          "anual ligado": "[H] persuadível",
-          "mensal": "[H] persuadível"
+          "anual ligado": "[H] garantido",
+          "mensal": "[H] garantido"
         }
       },
       {
         "id": 2,
         "nome": "Perdendo o ritmo",
         "cor": "#1C86B8",
-        "clusters_k6": [
-          3
+        "clusters_k": [
+          2
         ],
         "sotaques": [],
-        "n_0731": 1451,
-        "pct_0731": 0.10340649942987458,
-        "n_0930": 913,
-        "pct_0930": 0.061885718159018506,
+        "n_0731": 1397,
+        "pct_0731": 0.0995581527936146,
+        "n_0930": 867,
+        "pct_0930": 0.058767708262726225,
         "mix_plano_0731": {
-          "anual": 0.80289455547898,
-          "mensal": 0.19710544452102
+          "anual": 0.8017179670722978,
+          "mensal": 0.19828203292770222
         },
         "mix_plano_0930": {
-          "anual": 0.7579408543263965,
-          "mensal": 0.2420591456736035
+          "anual": 0.7520184544405998,
+          "mensal": 0.24798154555940022
+        },
+        "mix_canal_0930": {
+          "app_store": 0.3633217993079585,
+          "google_play": 0.3494809688581315,
+          "web_cartao": 0.1972318339100346,
+          "web_pix": 0.08996539792387544
         },
         "medias_features_0731": {
-          "dias_ativos_mes": 4.388467723409144,
-          "tendencia": -1.0489254655997728,
-          "minutos_mes": 254.42922122674017,
-          "pct_ar_livre": 0.6669382908282077,
-          "sessoes_app_mes": 4.846083161038364,
-          "conexoes": 3.6326671261199173,
-          "posts_3m": 1.4217780840799448,
-          "treinos_companhia_3m": 0.03445899379738112,
-          "relogio": 0.4583046175051689,
-          "tempo_casa_meses": 12.687996225359102,
-          "zero_treino_2m": 0.0957960027567195,
-          "pct_companhia": 0.0030719497779966485
+          "dias_ativos_mes": 4.609713747928552,
+          "tendencia": -1.1044079413304102,
+          "minutos_mes": 267.4984431029247,
+          "pct_ar_livre": 0.6518693405056595,
+          "sessoes_app_mes": 5.33163795011327,
+          "conexoes": 3.633500357909807,
+          "posts_3m": 1.565497494631353,
+          "treinos_companhia_3m": 0.046528274874731566,
+          "relogio": 0.4366499642090193,
+          "tempo_casa_meses": 12.656697240284934,
+          "zero_treino_2m": 0.09663564781675017,
+          "pct_companhia": 0.003977394985129393
         },
         "medias_z_0731": {
-          "dias_ativos_mes": -0.2944763463851587,
-          "tendencia": -1.9750608861887649,
-          "minutos_mes": -0.026489851783539763,
-          "pct_ar_livre": 0.3584062169549096,
-          "sessoes_app_mes": -0.379742779932363,
-          "conexoes": 0.11490741340303409,
-          "posts_3m": -0.02531566465138048,
-          "treinos_companhia_3m": -0.20335089138651266
+          "dias_ativos_mes": -0.3511595066949613,
+          "tendencia": -2.275909377393937,
+          "minutos_mes": -0.05038122378555394,
+          "pct_ar_livre": 0.31385669088286733,
+          "sessoes_app_mes": -0.45417277727347516,
+          "conexoes": 0.10861158789436004,
+          "posts_3m": 0.07799522140662843,
+          "treinos_companhia_3m": -0.1840071352271724
         },
         "churn_0801_0930": {
           "anual": {
-            "taxa": 0.1742489270386266,
-            "n": 1165
+            "taxa": 0.1705357142857143,
+            "n": 1120
           },
           "mensal": {
-            "taxa": 0.44405594405594406,
-            "n": 286
+            "taxa": 0.48375451263537905,
+            "n": 277
           }
         },
         "campanha": {
           "anual ligado": {
             "conteudo": {
               "n_braco": 97,
-              "n_controle": 108,
-              "taxa_braco": 0.23711340206185566,
-              "taxa_controle": 0.1111111111111111,
-              "dif_pp": 12.600229095074456,
-              "ic_lo_pp": 2.267205263376944,
-              "ic_hi_pp": 22.933252926771967,
-              "z": 2.3900505242799577,
+              "n_controle": 94,
+              "taxa_braco": 0.2268041237113402,
+              "taxa_controle": 0.10638297872340426,
+              "dif_pp": 12.042114498793595,
+              "ic_lo_pp": 1.6352471691853387,
+              "ic_hi_pp": 22.448981828401852,
+              "z": 2.267977833299035,
               "H": true
             },
             "desafio": {
-              "n_braco": 103,
-              "n_controle": 108,
-              "taxa_braco": 0.21359223300970873,
-              "taxa_controle": 0.1111111111111111,
-              "dif_pp": 10.248112189859762,
-              "ic_lo_pp": 0.35976712640427705,
-              "ic_hi_pp": 20.13645725331525,
-              "z": 2.031310574542791,
-              "H": false
+              "n_braco": 92,
+              "n_controle": 94,
+              "taxa_braco": 0.25,
+              "taxa_controle": 0.10638297872340426,
+              "dif_pp": 14.361702127659576,
+              "ic_lo_pp": 3.538348435184857,
+              "ic_hi_pp": 25.185055820134295,
+              "z": 2.600759151923882,
+              "H": true
             },
             "cupom": {
-              "n_braco": 93,
-              "n_controle": 108,
-              "taxa_braco": 0.17204301075268819,
-              "taxa_controle": 0.1111111111111111,
-              "dif_pp": 6.093189964157708,
-              "ic_lo_pp": -3.6006953072934818,
-              "ic_hi_pp": 15.7870752356089,
-              "z": 1.2319778907349574,
+              "n_braco": 90,
+              "n_controle": 94,
+              "taxa_braco": 0.18888888888888888,
+              "taxa_controle": 0.10638297872340426,
+              "dif_pp": 8.250591016548462,
+              "ic_lo_pp": -1.9596142472072504,
+              "ic_hi_pp": 18.460796280304177,
+              "z": 1.5838230451487123,
               "H": true
             },
             "qualquer": {
-              "n_braco": 293,
-              "n_controle": 108,
-              "taxa_braco": 0.20819112627986347,
-              "taxa_controle": 0.1111111111111111,
-              "dif_pp": 9.708001516875237,
-              "ic_lo_pp": 2.175085110453566,
-              "ic_hi_pp": 17.240917923296905,
-              "z": 2.5259384209885454,
+              "n_braco": 279,
+              "n_controle": 94,
+              "taxa_braco": 0.2222222222222222,
+              "taxa_controle": 0.10638297872340426,
+              "dif_pp": 11.583924349881796,
+              "ic_lo_pp": 3.6687438686969607,
+              "ic_hi_pp": 19.49910483106663,
+              "z": 2.868474291867271,
               "H": false
             }
           },
           "mensal": {
             "conteudo": {
-              "n_braco": 55,
-              "n_controle": 52,
-              "taxa_braco": 0.16363636363636364,
-              "taxa_controle": 0.3076923076923077,
-              "dif_pp": -14.405594405594407,
-              "ic_lo_pp": -30.31042359376801,
-              "ic_hi_pp": 1.4992347825791925,
-              "z": -1.7752447826324216,
+              "n_braco": 60,
+              "n_controle": 40,
+              "taxa_braco": 0.21666666666666667,
+              "taxa_controle": 0.375,
+              "dif_pp": -15.833333333333332,
+              "ic_lo_pp": -34.10246663191872,
+              "ic_hi_pp": 2.4357999652520554,
+              "z": -1.6986757295014263,
               "H": true
             },
             "desafio": {
-              "n_braco": 61,
-              "n_controle": 52,
-              "taxa_braco": 0.3114754098360656,
-              "taxa_controle": 0.3076923076923077,
-              "dif_pp": 0.3783102143757877,
-              "ic_lo_pp": -16.72229159173032,
-              "ic_hi_pp": 17.478912020481893,
-              "z": 0.04336034652954618,
+              "n_braco": 58,
+              "n_controle": 40,
+              "taxa_braco": 0.3448275862068966,
+              "taxa_controle": 0.375,
+              "dif_pp": -3.0172413793103425,
+              "ic_lo_pp": -22.375229434258827,
+              "ic_hi_pp": 16.340746675638144,
+              "z": -0.30549626782812933,
               "H": true
             },
             "cupom": {
-              "n_braco": 54,
-              "n_controle": 52,
-              "taxa_braco": 0.2777777777777778,
-              "taxa_controle": 0.3076923076923077,
-              "dif_pp": -2.991452991452992,
-              "ic_lo_pp": -20.314604617440985,
-              "ic_hi_pp": 14.331698634535,
-              "z": -0.33846311513269256,
+              "n_braco": 52,
+              "n_controle": 40,
+              "taxa_braco": 0.28846153846153844,
+              "taxa_controle": 0.375,
+              "dif_pp": -8.653846153846157,
+              "ic_lo_pp": -28.06330847172803,
+              "ic_hi_pp": 10.755616164035715,
+              "z": -0.873879872803682,
               "H": true
             },
             "qualquer": {
               "n_braco": 170,
-              "n_controle": 52,
-              "taxa_braco": 0.2529411764705882,
-              "taxa_controle": 0.3076923076923077,
-              "dif_pp": -5.4751131221719485,
-              "ic_lo_pp": -19.619790996241093,
-              "ic_hi_pp": 8.669564751897196,
-              "z": -0.7586755820809553,
+              "n_controle": 40,
+              "taxa_braco": 0.2823529411764706,
+              "taxa_controle": 0.375,
+              "dif_pp": -9.264705882352942,
+              "ic_lo_pp": -25.723238851621765,
+              "ic_hi_pp": 7.193827086915883,
+              "z": -1.1033075404301043,
               "H": false
             }
           }
@@ -3812,153 +3848,159 @@
         "id": 3,
         "nome": "Em pausa",
         "cor": "#C2417F",
-        "clusters_k6": [
-          2
+        "clusters_k": [
+          4
         ],
         "sotaques": [],
-        "n_0731": 1776,
-        "pct_0731": 0.1265678449258837,
-        "n_0930": 1963,
-        "pct_0930": 0.1330576831830814,
+        "n_0731": 2046,
+        "pct_0731": 0.1458095781071836,
+        "n_0930": 2309,
+        "pct_0930": 0.15651054022910593,
         "mix_plano_0731": {
-          "anual": 0.9780405405405406,
-          "mensal": 0.02195945945945946
+          "anual": 0.9530791788856305,
+          "mensal": 0.0469208211143695
         },
         "mix_plano_0930": {
-          "anual": 0.9806418746816098,
-          "mensal": 0.01935812531839022
+          "anual": 0.9562581203984409,
+          "mensal": 0.04374187960155912
+        },
+        "mix_canal_0930": {
+          "app_store": 0.31355565179731487,
+          "google_play": 0.37202252057167606,
+          "web_cartao": 0.22867042009527935,
+          "web_pix": 0.08575140753572975
         },
         "medias_features_0731": {
-          "dias_ativos_mes": 0.3761261261261261,
-          "tendencia": -0.04158048602598873,
-          "minutos_mes": 19.79251126126126,
-          "pct_ar_livre": 0.6326211525867714,
-          "sessoes_app_mes": 1.2646396396396395,
-          "conexoes": 3.9132882882882885,
-          "posts_3m": 0.5884009009009009,
-          "treinos_companhia_3m": 0.009572072072072071,
-          "relogio": 0.3997747747747748,
-          "tempo_casa_meses": 17.027607847663695,
-          "zero_treino_2m": 0.5681306306306306,
-          "pct_companhia": 0.007768500327439424
+          "dias_ativos_mes": 0.499765877810942,
+          "tendencia": -0.03136716751725741,
+          "minutos_mes": 26.780309934075422,
+          "pct_ar_livre": 0.6513559811993448,
+          "sessoes_app_mes": 1.81647863607773,
+          "conexoes": 3.639784946236559,
+          "posts_3m": 0.5894428152492669,
+          "treinos_companhia_3m": 0.010263929618768328,
+          "relogio": 0.41104594330400784,
+          "tempo_casa_meses": 16.203245202651754,
+          "zero_treino_2m": 0.5327468230694037,
+          "pct_companhia": 0.007090841282927021
         },
         "medias_z_0731": {
-          "dias_ativos_mes": -1.997268771015722,
-          "tendencia": 0.04314596515571555,
-          "minutos_mes": -2.14866804914278,
-          "pct_ar_livre": 0.14614097803393106,
-          "sessoes_app_mes": -1.4239953958895513,
-          "conexoes": 0.2154410809302375,
-          "posts_3m": -0.7431307897461267,
-          "treinos_companhia_3m": -0.2435521214967119
+          "dias_ativos_mes": -2.010873872257681,
+          "tendencia": 0.2567400366929948,
+          "minutos_mes": -2.0174211107246296,
+          "pct_ar_livre": 0.18515965483776156,
+          "sessoes_app_mes": -1.415565759784965,
+          "conexoes": 0.09797367205364459,
+          "posts_3m": -0.744275003897166,
+          "treinos_companhia_3m": -0.23754267126743703
         },
         "churn_0801_0930": {
           "anual": {
-            "taxa": 0.3310305123776626,
-            "n": 1737
+            "taxa": 0.32051282051282054,
+            "n": 1950
           },
           "mensal": {
-            "taxa": 0.3076923076923077,
-            "n": 39
+            "taxa": 0.21875,
+            "n": 96
           }
         },
         "campanha": {
           "anual ligado": {
             "conteudo": {
-              "n_braco": 184,
-              "n_controle": 198,
-              "taxa_braco": 0.358695652173913,
-              "taxa_controle": 0.09595959595959595,
-              "dif_pp": 26.273605621431706,
-              "ic_lo_pp": 18.22013297798193,
-              "ic_hi_pp": 34.327078264881486,
-              "z": 6.394293405825397,
+              "n_braco": 201,
+              "n_controle": 216,
+              "taxa_braco": 0.3383084577114428,
+              "taxa_controle": 0.09722222222222222,
+              "dif_pp": 24.108623548922058,
+              "ic_lo_pp": 16.467002176042165,
+              "ic_hi_pp": 31.75024492180195,
+              "z": 6.1836225390056265,
               "H": false
             },
             "desafio": {
-              "n_braco": 172,
-              "n_controle": 198,
-              "taxa_braco": 0.32558139534883723,
-              "taxa_controle": 0.09595959595959595,
-              "dif_pp": 22.962179938924127,
-              "ic_lo_pp": 14.845897576949154,
-              "ic_hi_pp": 31.0784623008991,
-              "z": 5.54513392623514,
+              "n_braco": 186,
+              "n_controle": 216,
+              "taxa_braco": 0.3064516129032258,
+              "taxa_controle": 0.09722222222222222,
+              "dif_pp": 20.92293906810036,
+              "ic_lo_pp": 13.208836734813245,
+              "ic_hi_pp": 28.637041401387474,
+              "z": 5.316102742961937,
               "H": false
             },
             "cupom": {
-              "n_braco": 218,
-              "n_controle": 198,
-              "taxa_braco": 0.3256880733944954,
-              "taxa_controle": 0.09595959595959595,
-              "dif_pp": 22.972847743489943,
-              "ic_lo_pp": 15.520856567274699,
-              "ic_hi_pp": 30.424838919705188,
-              "z": 6.042248375300508,
+              "n_braco": 236,
+              "n_controle": 216,
+              "taxa_braco": 0.3050847457627119,
+              "taxa_controle": 0.09722222222222222,
+              "dif_pp": 20.78625235404897,
+              "ic_lo_pp": 13.706657344706874,
+              "ic_hi_pp": 27.86584736339106,
+              "z": 5.754715426542743,
               "H": false
             },
             "qualquer": {
-              "n_braco": 574,
-              "n_controle": 198,
-              "taxa_braco": 0.3362369337979094,
-              "taxa_controle": 0.09595959595959595,
-              "dif_pp": 24.027733783831344,
-              "ic_lo_pp": 18.39139139249177,
-              "ic_hi_pp": 29.664076175170923,
-              "z": 8.355482145419595,
+              "n_braco": 623,
+              "n_controle": 216,
+              "taxa_braco": 0.3162118780096308,
+              "taxa_controle": 0.09722222222222222,
+              "dif_pp": 21.89896557874086,
+              "ic_lo_pp": 16.519100929371078,
+              "ic_hi_pp": 27.27883022811064,
+              "z": 7.978262527359331,
               "H": false
             }
           },
           "mensal": {
             "conteudo": {
-              "n_braco": 11,
-              "n_controle": 9,
-              "taxa_braco": 0.5454545454545454,
-              "taxa_controle": 0.2222222222222222,
-              "dif_pp": 32.32323232323232,
-              "ic_lo_pp": -7.722130849637376,
-              "ic_hi_pp": 72.36859549610202,
-              "z": 1.5820442202021703,
+              "n_braco": 28,
+              "n_controle": 20,
+              "taxa_braco": 0.2857142857142857,
+              "taxa_controle": 0.1,
+              "dif_pp": 18.57142857142857,
+              "ic_lo_pp": -2.709360887611714,
+              "ic_hi_pp": 39.852218030468855,
+              "z": 1.7104628599451195,
               "H": true
             },
             "desafio": {
-              "n_braco": 8,
-              "n_controle": 9,
-              "taxa_braco": 0.125,
-              "taxa_controle": 0.2222222222222222,
-              "dif_pp": -9.722222222222221,
-              "ic_lo_pp": -45.260575868726136,
-              "ic_hi_pp": 25.81613142428169,
-              "z": -0.5361969140466962,
+              "n_braco": 23,
+              "n_controle": 20,
+              "taxa_braco": 0.17391304347826086,
+              "taxa_controle": 0.1,
+              "dif_pp": 7.391304347826086,
+              "ic_lo_pp": -12.927009166304929,
+              "ic_hi_pp": 27.709617861957103,
+              "z": 0.7129999501023407,
               "H": true
             },
             "cupom": {
-              "n_braco": 11,
-              "n_controle": 9,
-              "taxa_braco": 0.2727272727272727,
-              "taxa_controle": 0.2222222222222222,
-              "dif_pp": 5.05050505050505,
-              "ic_lo_pp": -32.770865301432465,
-              "ic_hi_pp": 42.87187540244257,
-              "z": 0.2617300697165985,
+              "n_braco": 22,
+              "n_controle": 20,
+              "taxa_braco": 0.13636363636363635,
+              "taxa_controle": 0.1,
+              "dif_pp": 3.636363636363635,
+              "ic_lo_pp": -15.81915947184331,
+              "ic_hi_pp": 23.09188674457058,
+              "z": 0.3663367305845515,
               "H": true
             },
             "qualquer": {
-              "n_braco": 30,
-              "n_controle": 9,
-              "taxa_braco": 0.3333333333333333,
-              "taxa_controle": 0.2222222222222222,
-              "dif_pp": 11.11111111111111,
-              "ic_lo_pp": -20.86260923649531,
-              "ic_hi_pp": 43.08483145871753,
-              "z": 0.6811149137797498,
+              "n_braco": 73,
+              "n_controle": 20,
+              "taxa_braco": 0.2054794520547945,
+              "taxa_controle": 0.1,
+              "dif_pp": 10.54794520547945,
+              "ic_lo_pp": -5.538874789379594,
+              "ic_hi_pp": 26.634765200338496,
+              "z": 1.2851497442842414,
               "H": true
             }
           }
         },
         "selo": {
           "anual ligado": "[H] não perturbe",
-          "mensal": "[H] perdido"
+          "mensal": "[H] garantido"
         }
       }
     ],
@@ -3966,177 +4008,177 @@
       "Rotina firme": {
         "churn_controle": {
           "anual": {
-            "taxa": 0.09107142857142857,
-            "n": 1120
+            "taxa": 0.10328262610088071,
+            "n": 1249
           },
           "mensal": {
-            "taxa": 0.12701421800947868,
-            "n": 1055
+            "taxa": 0.14204545454545456,
+            "n": 1232
           }
         },
         "holm": {
           "anual ligado|conteudo": {
-            "p": 0.49482959929518355,
+            "p": 0.06388031336322274,
             "p_holm": 1.0,
             "sig_holm": false
           },
           "anual ligado|desafio": {
-            "p": 0.0024675842327247367,
-            "p_holm": 0.04688410042177,
+            "p": 1.780070055558906e-05,
+            "p_holm": 0.0003560140111117812,
             "sig_holm": true
           },
           "anual ligado|cupom": {
-            "p": 0.502012975748227,
+            "p": 0.530819954958389,
             "p_holm": 1.0,
             "sig_holm": false
           },
           "mensal|conteudo": {
-            "p": 0.6070513545134312,
+            "p": 0.40308696957315826,
             "p_holm": 1.0,
             "sig_holm": false
           },
           "mensal|desafio": {
-            "p": 0.05252785382448269,
-            "p_holm": 0.6828620997182749,
-            "sig_holm": false
+            "p": 0.0014335353890154528,
+            "p_holm": 0.027237172391293602,
+            "sig_holm": true
           },
           "mensal|cupom": {
-            "p": 0.00018844561350795177,
-            "p_holm": 0.0039573578836669876,
+            "p": 8.263113701430972e-07,
+            "p_holm": 1.735253877300504e-05,
             "sig_holm": true
           },
           "anual ligado|qualquer": {
-            "p": 0.25999182950967026,
-            "p_holm": 0.7799754885290108,
+            "p": 0.037909243793729924,
+            "p_holm": 0.18954621896864962,
             "sig_holm": false
           },
           "mensal|qualquer": {
-            "p": 0.05109101629615633,
-            "p_holm": 0.20436406518462533,
-            "sig_holm": false
+            "p": 0.0005885635790070032,
+            "p_holm": 0.0041199450530490225,
+            "sig_holm": true
           }
         },
         "selo_v2": {
           "anual ligado": "[H] persuadível",
           "mensal": "[H] persuadível"
         },
-        "tempo_casa_mediana": 9.724047306176084,
-        "tempo_casa_media": 15.258466048883657,
-        "pct_menos_3m_casa": 0.10098209127671866,
-        "pct_post_lesao_90d": 0.018948584633160022
+        "tempo_casa_mediana": 8.114323258869907,
+        "tempo_casa_media": 13.142774787855382,
+        "pct_menos_3m_casa": 0.21493809620458698,
+        "pct_post_lesao_90d": 0.01654150598741628
       },
-      "Começando agora": {
+      "Treina em companhia": {
         "churn_controle": {
           "anual": {
-            "taxa": 0.1482889733840304,
-            "n": 263
+            "taxa": 0.09090909090909091,
+            "n": 88
           },
           "mensal": {
-            "taxa": 0.17582417582417584,
-            "n": 273
+            "taxa": 0.08247422680412371,
+            "n": 97
           }
         },
         "holm": {
           "anual ligado|conteudo": {
-            "p": 0.04129646287729458,
-            "p_holm": 0.6194469431594187,
+            "p": 0.4805289153650658,
+            "p_holm": 1.0,
             "sig_holm": false
           },
           "anual ligado|desafio": {
-            "p": 0.0008642795788659098,
-            "p_holm": 0.017285591577318196,
-            "sig_holm": true
+            "p": 0.2920565963942018,
+            "p_holm": 1.0,
+            "sig_holm": false
           },
           "anual ligado|cupom": {
-            "p": 0.8823203385123645,
+            "p": 0.5147451311947395,
             "p_holm": 1.0,
             "sig_holm": false
           },
           "mensal|conteudo": {
-            "p": 0.07578200218425374,
-            "p_holm": 0.9093840262110449,
+            "p": 0.4468539381238873,
+            "p_holm": 1.0,
             "sig_holm": false
           },
           "mensal|desafio": {
-            "p": 0.02646800627711756,
-            "p_holm": 0.42348810043388097,
+            "p": 0.7128040659750807,
+            "p_holm": 1.0,
             "sig_holm": false
           },
           "mensal|cupom": {
-            "p": 0.00786631816044239,
-            "p_holm": 0.141593726887963,
+            "p": 0.4115877068813095,
+            "p_holm": 1.0,
             "sig_holm": false
           },
           "anual ligado|qualquer": {
-            "p": 0.03795370356143858,
-            "p_holm": 0.1897685178071929,
+            "p": 0.725331488940938,
+            "p_holm": 0.8096808994827179,
             "sig_holm": false
           },
           "mensal|qualquer": {
-            "p": 0.010255642140034058,
-            "p_holm": 0.0717894949802384,
+            "p": 0.40384986320112015,
+            "p_holm": 0.8096808994827179,
             "sig_holm": false
           }
         },
         "selo_v2": {
-          "anual ligado": "[H] persuadível",
-          "mensal": "[H] persuadível"
+          "anual ligado": "[H] sem leitura (n pequeno)",
+          "mensal": "[H] sem leitura (n pequeno)"
         },
-        "tempo_casa_mediana": 1.445466491458607,
-        "tempo_casa_media": 5.925174953396693,
-        "pct_menos_3m_casa": 0.6595348837209303,
-        "pct_post_lesao_90d": 0.009302325581395349
+        "tempo_casa_mediana": 8.180026281208935,
+        "tempo_casa_media": 17.837163774839766,
+        "pct_menos_3m_casa": 0.13877551020408163,
+        "pct_post_lesao_90d": 0.010884353741496598
       },
       "Perdendo o ritmo": {
         "churn_controle": {
           "anual": {
-            "taxa": 0.15605095541401273,
-            "n": 314
+            "taxa": 0.14285714285714285,
+            "n": 301
           },
           "mensal": {
-            "taxa": 0.3269230769230769,
-            "n": 52
+            "taxa": 0.4,
+            "n": 40
           }
         },
         "holm": {
           "anual ligado|conteudo": {
-            "p": 0.016846055152071156,
-            "p_holm": 0.28638293758520966,
+            "p": 0.023330557768259177,
+            "p_holm": 0.396619482060406,
             "sig_holm": false
           },
           "anual ligado|desafio": {
-            "p": 0.04222349935313081,
-            "p_holm": 0.6194469431594187,
+            "p": 0.009301773314440336,
+            "p_holm": 0.16743191965992604,
             "sig_holm": false
           },
           "anual ligado|cupom": {
-            "p": 0.217957343149363,
+            "p": 0.11323399347271756,
             "p_holm": 1.0,
             "sig_holm": false
           },
           "mensal|conteudo": {
-            "p": 0.07585747830980329,
-            "p_holm": 0.9093840262110449,
+            "p": 0.0893802988782116,
+            "p_holm": 1.0,
             "sig_holm": false
           },
           "mensal|desafio": {
-            "p": 0.9654142868389378,
+            "p": 0.7599882120435407,
             "p_holm": 1.0,
             "sig_holm": false
           },
           "mensal|cupom": {
-            "p": 0.735014218448212,
+            "p": 0.3821836767556315,
             "p_holm": 1.0,
             "sig_holm": false
           },
           "anual ligado|qualquer": {
-            "p": 0.011538970494378546,
-            "p_holm": 0.0717894949802384,
-            "sig_holm": false
+            "p": 0.004124567163590909,
+            "p_holm": 0.024747402981545454,
+            "sig_holm": true
           },
           "mensal|qualquer": {
-            "p": 0.44804664714441733,
-            "p_holm": 0.8960932942888347,
+            "p": 0.269893633160906,
+            "p_holm": 0.8096808994827179,
             "sig_holm": false
           }
         },
@@ -4144,61 +4186,61 @@
           "anual ligado": "[H] não perturbe",
           "mensal": "[H] sem leitura (n pequeno)"
         },
-        "tempo_casa_mediana": 8.47568988173456,
-        "tempo_casa_media": 12.687996225359102,
-        "pct_menos_3m_casa": 0.0833907649896623,
-        "pct_post_lesao_90d": 0.09028256374913853
+        "tempo_casa_mediana": 8.31143232588699,
+        "tempo_casa_media": 12.656697240284934,
+        "pct_menos_3m_casa": 0.08804581245526127,
+        "pct_post_lesao_90d": 0.09735146743020759
       },
       "Em pausa": {
         "churn_controle": {
           "anual": {
-            "taxa": 0.20437956204379562,
-            "n": 411
+            "taxa": 0.2,
+            "n": 470
           },
           "mensal": {
-            "taxa": 0.2222222222222222,
-            "n": 9
+            "taxa": 0.1,
+            "n": 20
           }
         },
         "holm": {
           "anual ligado|conteudo": {
-            "p": 1.6129145815071256e-10,
-            "p_holm": 3.870994995617101e-09,
+            "p": 6.264706174810103e-10,
+            "p_holm": 1.503529481954425e-08,
             "sig_holm": true
           },
           "anual ligado|desafio": {
-            "p": 2.937292586948682e-08,
-            "p_holm": 6.462043691287101e-07,
+            "p": 1.0601330459753651e-07,
+            "p_holm": 2.3322927011458034e-06,
             "sig_holm": true
           },
           "anual ligado|cupom": {
-            "p": 1.5198126058347591e-09,
-            "p_holm": 3.495568993419946e-08,
+            "p": 8.678786714162339e-09,
+            "p_holm": 1.996120944257338e-07,
             "sig_holm": true
           },
           "mensal|conteudo": {
-            "p": 0.11363947596055989,
+            "p": 0.0871803156556983,
             "p_holm": 1.0,
             "sig_holm": false
           },
           "mensal|desafio": {
-            "p": 0.591822466060969,
+            "p": 0.475845788012903,
             "p_holm": 1.0,
             "sig_holm": false
           },
           "mensal|cupom": {
-            "p": 0.7935295561277662,
+            "p": 0.714113824640475,
             "p_holm": 1.0,
             "sig_holm": false
           },
           "anual ligado|qualquer": {
-            "p": 6.516599110402694e-17,
-            "p_holm": 5.213279288322155e-16,
+            "p": 1.4840748238651814e-15,
+            "p_holm": 1.1872598590921451e-14,
             "sig_holm": true
           },
           "mensal|qualquer": {
-            "p": 0.4957987809989771,
-            "p_holm": 0.8960932942888347,
+            "p": 0.19873996139871553,
+            "p_holm": 0.7949598455948621,
             "sig_holm": false
           }
         },
@@ -4206,14 +4248,756 @@
           "anual ligado": "[H] não perturbe",
           "mensal": "[H] sem leitura (n pequeno)"
         },
-        "tempo_casa_mediana": 11.76084099868594,
-        "tempo_casa_media": 17.027607847663695,
-        "pct_menos_3m_casa": 0.03322072072072072,
-        "pct_post_lesao_90d": 0.030968468468468468
+        "tempo_casa_mediana": 11.399474375821287,
+        "tempo_casa_media": 16.203245202651754,
+        "pct_menos_3m_casa": 0.06304985337243402,
+        "pct_post_lesao_90d": 0.030791788856304986
       }
     },
     "n_testes_holm_personas": 32,
-    "nota_tendencia": "tendência inflada para quem tem < 3 meses de casa (meses antes da assinatura contam como zero)"
+    "nota_tendencia": "corrigida na v2: média e tendência só com o tempo como assinante (proporcional)",
+    "v2": {
+      "mudancas": [
+        "tendência e médias mensais proporcionais ao tempo de assinante (features.py)",
+        "k de 3 a 8 com silhueta e estabilidade (ARI sementes e bootstrap 80%)",
+        "fusão k→4 por Ward dos centróides, sem churn nem campanha; validação depois",
+        "árvore com holdout 30% estratificado e CV 5 folds",
+        "subgrupos da Rotina firme, cartões padronizados, lesão com ressalva de viés de quem posta"
+      ],
+      "features": {
+        "regra_tendencia": "média = dias ativos / meses como assinante (proporcional, piso de 0.25 mês); tendência = log((taxa do último mês + 1) / (média + 1)); treinos antes do início da assinatura vigente não entram",
+        "tendencia_por_tempo_casa": [
+          {
+            "tempo_casa_meses": "< 1 m",
+            "tendencia": 0.0,
+            "dias_ativos_mes": 7.818,
+            "meses_assinante_3m": 0.494,
+            "n": 898
+          },
+          {
+            "tempo_casa_meses": "1–2 m",
+            "tendencia": -0.045,
+            "dias_ativos_mes": 8.696,
+            "meses_assinante_3m": 1.492,
+            "n": 742
+          },
+          {
+            "tempo_casa_meses": "2–3 m",
+            "tendencia": -0.152,
+            "dias_ativos_mes": 8.557,
+            "meses_assinante_3m": 2.494,
+            "n": 832
+          },
+          {
+            "tempo_casa_meses": "3–6 m",
+            "tendencia": -0.223,
+            "dias_ativos_mes": 8.149,
+            "meses_assinante_3m": 3.0,
+            "n": 2495
+          },
+          {
+            "tempo_casa_meses": "6–12 m",
+            "tendencia": -0.164,
+            "dias_ativos_mes": 6.487,
+            "meses_assinante_3m": 3.0,
+            "n": 3827
+          },
+          {
+            "tempo_casa_meses": "12+ m",
+            "tendencia": -0.119,
+            "dias_ativos_mes": 7.034,
+            "meses_assinante_3m": 3.0,
+            "n": 5238
+          }
+        ]
+      },
+      "estabilidade": {
+        "regra": "entre k com ARI sementes ≥ 0,95 e p10 do bootstrap ≥ 0,90, maior silhueta",
+        "n_sementes": 10,
+        "n_bootstrap": 20,
+        "frac_bootstrap": 0.8,
+        "por_k": {
+          "3": {
+            "silhueta": 0.33714041199006634,
+            "ari_sementes_media": 1.0,
+            "ari_sementes_min": 1.0,
+            "ari_boot_media": 0.8997837076528556,
+            "ari_boot_p10": 0.34960941956799435,
+            "ari_boot_min": 0.34622498761477055,
+            "estavel": false
+          },
+          "4": {
+            "silhueta": 0.22614808914981852,
+            "ari_sementes_media": 0.9986699491561317,
+            "ari_sementes_min": 0.9976321827568694,
+            "ari_boot_media": 0.996438329493939,
+            "ari_boot_p10": 0.9944178911253524,
+            "ari_boot_min": 0.9908626295328488,
+            "estavel": true
+          },
+          "5": {
+            "silhueta": 0.2427434785265293,
+            "ari_sementes_media": 0.9999811005160161,
+            "ari_sementes_min": 0.9999468452012951,
+            "ari_boot_media": 0.9965990063190929,
+            "ari_boot_p10": 0.9945887964672996,
+            "ari_boot_min": 0.9935357031331864,
+            "estavel": true
+          },
+          "6": {
+            "silhueta": 0.23617622155280796,
+            "ari_sementes_media": 0.9996998334934633,
+            "ari_sementes_min": 0.9992371841668759,
+            "ari_boot_media": 0.9922373486278016,
+            "ari_boot_p10": 0.9848422865459824,
+            "ari_boot_min": 0.9729382944032287,
+            "estavel": true
+          },
+          "7": {
+            "silhueta": 0.22607895177639573,
+            "ari_sementes_media": 0.9934605539800941,
+            "ari_sementes_min": 0.9849247421431943,
+            "ari_boot_media": 0.8531782465473846,
+            "ari_boot_p10": 0.7233768791240482,
+            "ari_boot_min": 0.7138403109540923,
+            "estavel": false
+          },
+          "8": {
+            "silhueta": 0.2249046076339561,
+            "ari_sementes_media": 0.9972005972277634,
+            "ari_sementes_min": 0.9947373746333753,
+            "ari_boot_media": 0.7802038617361251,
+            "ari_boot_p10": 0.7206703628388379,
+            "ari_boot_min": 0.7151806654745657,
+            "estavel": false
+          }
+        },
+        "k_escolhido": 5
+      },
+      "fusao": {
+        "metodo": "Ward sobre os centróides padronizados do k escolhido, corte em 4; nomes por regra sobre os centróides fundidos",
+        "cluster_para_persona": {
+          "0": 1,
+          "1": 0,
+          "2": 2,
+          "3": 0,
+          "4": 3
+        },
+        "reproduziu_v1": false,
+        "robustez_ari": {
+          "5": 1.0,
+          "6": 0.9655631221093706,
+          "7": 0.9350690102624319,
+          "8": 0.8606668908397765,
+          "k=4 direto": 0.3778564697959279
+        },
+        "centroides_fundidos_z": {
+          "Rotina firme": {
+            "dias_ativos_mes": 0.4284797265957219,
+            "tendencia": 0.26124207321273707,
+            "minutos_mes": 0.39218408213969375,
+            "pct_ar_livre": -0.08081873579595629,
+            "sessoes_app_mes": 0.3300299371216119,
+            "conexoes": -0.07536057813970992,
+            "posts_3m": 0.12420485561347519,
+            "treinos_companhia_3m": -0.21857783989596768
+          },
+          "Perdendo o ritmo": {
+            "dias_ativos_mes": -0.3511595066949613,
+            "tendencia": -2.275909377393937,
+            "minutos_mes": -0.05038122378555394,
+            "pct_ar_livre": 0.31385669088286733,
+            "sessoes_app_mes": -0.45417277727347516,
+            "conexoes": 0.10861158789436004,
+            "posts_3m": 0.07799522140662843,
+            "treinos_companhia_3m": -0.1840071352271724
+          },
+          "Em pausa": {
+            "dias_ativos_mes": -2.010873872257681,
+            "tendencia": 0.2567400366929948,
+            "minutos_mes": -2.0174211107246296,
+            "pct_ar_livre": 0.18515965483776156,
+            "sessoes_app_mes": -1.415565759784965,
+            "conexoes": 0.09797367205364459,
+            "posts_3m": -0.744275003897166,
+            "treinos_companhia_3m": -0.23754267126743703
+          },
+          "Treina em companhia": {
+            "dias_ativos_mes": 0.5205150307725585,
+            "tendencia": 0.10867468803694096,
+            "minutos_mes": 0.45366560104281695,
+            "pct_ar_livre": -0.02844439241914869,
+            "sessoes_app_mes": 0.37906382853702775,
+            "conexoes": 0.5311817900388136,
+            "posts_3m": 0.2583846074195344,
+            "treinos_companhia_3m": 3.941409942395104
+          }
+        },
+        "cruzamento_v1_v2_0731": {
+          "Rotina firme": {
+            "Rotina firme": 7842,
+            "Treina em companhia": 725,
+            "Perdendo o ritmo": 84,
+            "Em pausa": 4
+          },
+          "Começando agora": {
+            "Rotina firme": 1892,
+            "Treina em companhia": 9,
+            "Perdendo o ritmo": 5,
+            "Em pausa": 244
+          },
+          "Perdendo o ritmo": {
+            "Rotina firme": 104,
+            "Treina em companhia": 0,
+            "Perdendo o ritmo": 1306,
+            "Em pausa": 41
+          },
+          "Em pausa": {
+            "Rotina firme": 16,
+            "Treina em companhia": 1,
+            "Perdendo o ritmo": 2,
+            "Em pausa": 1757
+          }
+        },
+        "ari_v1_v2": 0.5198495487565109
+      },
+      "arvore_validacao": {
+        "acuracia_treino_cheio": 0.9682155074116305,
+        "acuracia_treino_70": 0.9663001425371615,
+        "acuracia_holdout_30": 0.9610451306413301,
+        "n_holdout": 4210,
+        "cv5_media": 0.9644383847427557,
+        "cv5_dp": 0.0008268358648687313,
+        "cv5_folds": [
+          0.9647310295689348,
+          0.9647310295689348,
+          0.9654312188168211,
+          0.9643620812544548,
+          0.9629365645046329
+        ]
+      },
+      "subgrupos_rotina_firme": [
+        {
+          "cluster": 1,
+          "sotaque": "mais ao ar livre",
+          "n_0731": 5571,
+          "pct_da_persona": 0.565354170895068,
+          "pct_da_base": 0.39702109464082097,
+          "distingue": {
+            "% ao ar livre": 0.8549228557952185,
+            "Minutos/mês": 0.06011480761353011,
+            "Sessões no app/mês": 0.04152135365140691
+          },
+          "medias": {
+            "dias_ativos_mes": 9.175127876306757,
+            "tendencia": -0.019407415751725655,
+            "minutos_mes": 568.1462307729191,
+            "pct_ar_livre": 0.8050066240789592,
+            "sessoes_app_mes": 11.809086838910211,
+            "conexoes": 3.1843475139113266,
+            "posts_3m": 1.7576736672051696,
+            "treinos_companhia_3m": 0.021540118470651588
+          },
+          "tempo_casa_mediana": 7.982917214191852,
+          "churn_controle": {
+            "anual": {
+              "taxa": 0.11724137931034483,
+              "n": 725
+            },
+            "mensal": {
+              "taxa": 0.15226939970717424,
+              "n": 683
+            }
+          }
+        },
+        {
+          "cluster": 3,
+          "sotaque": "mais vídeo/indoor",
+          "n_0731": 4283,
+          "pct_da_persona": 0.434645829104932,
+          "pct_da_base": 0.3052309007981756,
+          "distingue": {
+            "% ao ar livre": -1.112018498630671,
+            "Minutos/mês": -0.07819276049847684,
+            "Sessões no app/mês": -0.054007812559418056
+          },
+          "medias": {
+            "dias_ativos_mes": 8.630941823205067,
+            "tendencia": -0.042535015903199844,
+            "minutos_mes": 442.6998973100361,
+            "pct_ar_livre": 0.15054983212457662,
+            "sessoes_app_mes": 10.89992376319868,
+            "conexoes": 3.3180014008872285,
+            "posts_3m": 1.619659117441046,
+            "treinos_companhia_3m": 0.01961242120009339
+          },
+          "tempo_casa_mediana": 8.21287779237845,
+          "churn_controle": {
+            "anual": {
+              "taxa": 0.08396946564885496,
+              "n": 524
+            },
+            "mensal": {
+              "taxa": 0.12932604735883424,
+              "n": 549
+            }
+          }
+        }
+      ],
+      "cartoes": {
+        "Rotina firme": {
+          "n_0930": 10799,
+          "pct_0930": 0.7319867145665289,
+          "mix_plano_0930": {
+            "anual": 0.48643392906750627,
+            "mensal": 0.5135660709324937
+          },
+          "mix_canal_0930": {
+            "app_store": 0.3770719511065839,
+            "google_play": 0.3267895175479211,
+            "web_cartao": 0.19974071673303084,
+            "web_pix": 0.09639781461246412
+          },
+          "mix_plano_0731": {
+            "anual": 0.49299776740409984,
+            "mensal": 0.5070022325959002
+          },
+          "mix_canal_0731": {
+            "app_store": 0.37832352344225695,
+            "google_play": 0.3214938096204587,
+            "web_cartao": 0.20133955754008526,
+            "web_pix": 0.0988431093971991
+          },
+          "tempo_casa_mediana_0731": 8.114323258869907,
+          "tempo_casa_mediana_0930": 8.180026281208935,
+          "dias_ativos_mes_media_0731": 8.938599678069034
+        },
+        "Treina em companhia": {
+          "n_0930": 778,
+          "pct_0930": 0.05273503694163899,
+          "mix_plano_0930": {
+            "anual": 0.4691516709511568,
+            "mensal": 0.5308483290488432
+          },
+          "mix_canal_0930": {
+            "app_store": 0.36503856041131105,
+            "google_play": 0.3508997429305913,
+            "web_cartao": 0.17737789203084833,
+            "web_pix": 0.10668380462724936
+          },
+          "mix_plano_0731": {
+            "anual": 0.48707482993197276,
+            "mensal": 0.5129251700680272
+          },
+          "mix_canal_0731": {
+            "app_store": 0.3768707482993197,
+            "google_play": 0.3401360544217687,
+            "web_cartao": 0.1891156462585034,
+            "web_pix": 0.09387755102040816
+          },
+          "tempo_casa_mediana_0731": 8.180026281208935,
+          "tempo_casa_mediana_0930": 7.900788436268067,
+          "dias_ativos_mes_media_0731": 9.58952450118852
+        },
+        "Perdendo o ritmo": {
+          "n_0930": 867,
+          "pct_0930": 0.058767708262726225,
+          "mix_plano_0930": {
+            "anual": 0.7520184544405998,
+            "mensal": 0.24798154555940022
+          },
+          "mix_canal_0930": {
+            "app_store": 0.3633217993079585,
+            "google_play": 0.3494809688581315,
+            "web_cartao": 0.1972318339100346,
+            "web_pix": 0.08996539792387544
+          },
+          "mix_plano_0731": {
+            "anual": 0.8017179670722978,
+            "mensal": 0.19828203292770222
+          },
+          "mix_canal_0731": {
+            "app_store": 0.28489620615604866,
+            "google_play": 0.4015748031496063,
+            "web_cartao": 0.21546170365068004,
+            "web_pix": 0.09806728704366499
+          },
+          "tempo_casa_mediana_0731": 8.31143232588699,
+          "tempo_casa_mediana_0930": 8.409986859395532,
+          "dias_ativos_mes_media_0731": 4.609713747928552
+        },
+        "Em pausa": {
+          "n_0930": 2309,
+          "pct_0930": 0.15651054022910593,
+          "mix_plano_0930": {
+            "anual": 0.9562581203984409,
+            "mensal": 0.04374187960155912
+          },
+          "mix_canal_0930": {
+            "app_store": 0.31355565179731487,
+            "google_play": 0.37202252057167606,
+            "web_cartao": 0.22867042009527935,
+            "web_pix": 0.08575140753572975
+          },
+          "mix_plano_0731": {
+            "anual": 0.9530791788856305,
+            "mensal": 0.0469208211143695
+          },
+          "mix_canal_0731": {
+            "app_store": 0.34995112414467255,
+            "google_play": 0.35826001955034215,
+            "web_cartao": 0.21652003910068426,
+            "web_pix": 0.07526881720430108
+          },
+          "tempo_casa_mediana_0731": 11.399474375821287,
+          "tempo_casa_mediana_0930": 11.202365308804204,
+          "dias_ativos_mes_media_0731": 0.499765877810942
+        }
+      },
+      "lesao": {
+        "ressalva": "viés de quem posta: só quem posta entra no numerador; regex do notebook 06, posts 03/05–31/07",
+        "por_persona": {
+          "Rotina firme": {
+            "pct_post_lesao_90d": 0.01654150598741628,
+            "pct_postou_90d": 0.7793789324132332,
+            "pct_lesao_entre_quem_postou": 0.021223958333333334
+          },
+          "Treina em companhia": {
+            "pct_post_lesao_90d": 0.010884353741496598,
+            "pct_postou_90d": 0.819047619047619,
+            "pct_lesao_entre_quem_postou": 0.013289036544850499
+          },
+          "Perdendo o ritmo": {
+            "pct_post_lesao_90d": 0.09735146743020759,
+            "pct_postou_90d": 0.80386542591267,
+            "pct_lesao_entre_quem_postou": 0.12110418521816564
+          },
+          "Em pausa": {
+            "pct_post_lesao_90d": 0.030791788856304986,
+            "pct_postou_90d": 0.44819159335288367,
+            "pct_lesao_entre_quem_postou": 0.06870229007633588
+          }
+        }
+      },
+      "campanha_v1_v2": {
+        "Rotina firme|anual ligado|conteudo": {
+          "dif_pp": -2.0540147008551903,
+          "ic_lo_pp": -4.226620103397421,
+          "ic_hi_pp": 0.11859070168704008,
+          "v1_dif_pp": -0.7866725918401887
+        },
+        "Rotina firme|anual ligado|desafio": {
+          "dif_pp": -4.416186932509595,
+          "ic_lo_pp": -6.4334487531371884,
+          "ic_hi_pp": -2.3989251118820007,
+          "v1_dif_pp": -3.2453208556149726
+        },
+        "Rotina firme|anual ligado|cupom": {
+          "dif_pp": 0.7619531641087627,
+          "ic_lo_pp": -1.6208417089616856,
+          "ic_hi_pp": 3.144748037179211,
+          "v1_dif_pp": 0.8241374361763198
+        },
+        "Rotina firme|anual ligado|qualquer": {
+          "dif_pp": -1.9411416338620826,
+          "ic_lo_pp": -3.773964662165791,
+          "ic_hi_pp": -0.10831860555837458,
+          "v1_dif_pp": -1.0747509809101676
+        },
+        "Rotina firme|mensal|conteudo": {
+          "dif_pp": -1.1467648328962188,
+          "ic_lo_pp": -3.834963925104378,
+          "ic_hi_pp": 1.5414342593119406,
+          "v1_dif_pp": 0.7515104373937292
+        },
+        "Rotina firme|mensal|desafio": {
+          "dif_pp": -4.147575862904329,
+          "ic_lo_pp": -6.697678509558888,
+          "ic_hi_pp": -1.597473216249771,
+          "v1_dif_pp": -2.652693411654762
+        },
+        "Rotina firme|mensal|cupom": {
+          "dif_pp": -6.185119228597488,
+          "ic_lo_pp": -8.644586634302021,
+          "ic_hi_pp": -3.7256518228929565,
+          "v1_dif_pp": -4.902092243671251
+        },
+        "Rotina firme|mensal|qualquer": {
+          "dif_pp": -3.802655563988168,
+          "ic_lo_pp": -5.971282932231977,
+          "ic_hi_pp": -1.634028195744358,
+          "v1_dif_pp": -2.250535403055043
+        },
+        "Treina em companhia|anual ligado|conteudo": {
+          "dif_pp": 3.5380909364649216,
+          "ic_lo_pp": -6.291999566866558,
+          "ic_hi_pp": 13.3681814397964,
+          "v1_dif_pp": null
+        },
+        "Treina em companhia|anual ligado|desafio": {
+          "dif_pp": -4.320987654320987,
+          "ic_lo_pp": -12.359113325257946,
+          "ic_hi_pp": 3.71713801661597,
+          "v1_dif_pp": null
+        },
+        "Treina em companhia|anual ligado|cupom": {
+          "dif_pp": -2.817719680464778,
+          "ic_lo_pp": -11.29509664993353,
+          "ic_hi_pp": 5.659657289003974,
+          "v1_dif_pp": null
+        },
+        "Treina em companhia|anual ligado|qualquer": {
+          "dif_pp": -1.3162319258298498,
+          "ic_lo_pp": -8.65896816009478,
+          "ic_hi_pp": 6.026504308435081,
+          "v1_dif_pp": null
+        },
+        "Treina em companhia|mensal|conteudo": {
+          "dif_pp": 3.380484296331815,
+          "ic_lo_pp": -5.329922890008887,
+          "ic_hi_pp": 12.090891482672516,
+          "v1_dif_pp": null
+        },
+        "Treina em companhia|mensal|desafio": {
+          "dif_pp": 1.5351860152398034,
+          "ic_lo_pp": -6.639287600402705,
+          "ic_hi_pp": 9.709659630882312,
+          "v1_dif_pp": null
+        },
+        "Treina em companhia|mensal|cupom": {
+          "dif_pp": 3.5805343088349413,
+          "ic_lo_pp": -4.9663213581399885,
+          "ic_hi_pp": 12.127389975809871,
+          "v1_dif_pp": null
+        },
+        "Treina em companhia|mensal|qualquer": {
+          "dif_pp": 2.82268802069464,
+          "ic_lo_pp": -3.804885594091191,
+          "ic_hi_pp": 9.450261635480471,
+          "v1_dif_pp": null
+        },
+        "Perdendo o ritmo|anual ligado|conteudo": {
+          "dif_pp": 12.042114498793595,
+          "ic_lo_pp": 1.6352471691853387,
+          "ic_hi_pp": 22.448981828401852,
+          "v1_dif_pp": 12.600229095074456
+        },
+        "Perdendo o ritmo|anual ligado|desafio": {
+          "dif_pp": 14.361702127659576,
+          "ic_lo_pp": 3.538348435184857,
+          "ic_hi_pp": 25.185055820134295,
+          "v1_dif_pp": 10.248112189859762
+        },
+        "Perdendo o ritmo|anual ligado|cupom": {
+          "dif_pp": 8.250591016548462,
+          "ic_lo_pp": -1.9596142472072504,
+          "ic_hi_pp": 18.460796280304177,
+          "v1_dif_pp": 6.093189964157708
+        },
+        "Perdendo o ritmo|anual ligado|qualquer": {
+          "dif_pp": 11.583924349881796,
+          "ic_lo_pp": 3.6687438686969607,
+          "ic_hi_pp": 19.49910483106663,
+          "v1_dif_pp": 9.708001516875237
+        },
+        "Perdendo o ritmo|mensal|conteudo": {
+          "dif_pp": -15.833333333333332,
+          "ic_lo_pp": -34.10246663191872,
+          "ic_hi_pp": 2.4357999652520554,
+          "v1_dif_pp": -14.405594405594407
+        },
+        "Perdendo o ritmo|mensal|desafio": {
+          "dif_pp": -3.0172413793103425,
+          "ic_lo_pp": -22.375229434258827,
+          "ic_hi_pp": 16.340746675638144,
+          "v1_dif_pp": 0.3783102143757877
+        },
+        "Perdendo o ritmo|mensal|cupom": {
+          "dif_pp": -8.653846153846157,
+          "ic_lo_pp": -28.06330847172803,
+          "ic_hi_pp": 10.755616164035715,
+          "v1_dif_pp": -2.991452991452992
+        },
+        "Perdendo o ritmo|mensal|qualquer": {
+          "dif_pp": -9.264705882352942,
+          "ic_lo_pp": -25.723238851621765,
+          "ic_hi_pp": 7.193827086915883,
+          "v1_dif_pp": -5.4751131221719485
+        },
+        "Em pausa|anual ligado|conteudo": {
+          "dif_pp": 24.108623548922058,
+          "ic_lo_pp": 16.467002176042165,
+          "ic_hi_pp": 31.75024492180195,
+          "v1_dif_pp": 26.273605621431706
+        },
+        "Em pausa|anual ligado|desafio": {
+          "dif_pp": 20.92293906810036,
+          "ic_lo_pp": 13.208836734813245,
+          "ic_hi_pp": 28.637041401387474,
+          "v1_dif_pp": 22.962179938924127
+        },
+        "Em pausa|anual ligado|cupom": {
+          "dif_pp": 20.78625235404897,
+          "ic_lo_pp": 13.706657344706874,
+          "ic_hi_pp": 27.86584736339106,
+          "v1_dif_pp": 22.972847743489943
+        },
+        "Em pausa|anual ligado|qualquer": {
+          "dif_pp": 21.89896557874086,
+          "ic_lo_pp": 16.519100929371078,
+          "ic_hi_pp": 27.27883022811064,
+          "v1_dif_pp": 24.027733783831344
+        },
+        "Em pausa|mensal|conteudo": {
+          "dif_pp": 18.57142857142857,
+          "ic_lo_pp": -2.709360887611714,
+          "ic_hi_pp": 39.852218030468855,
+          "v1_dif_pp": 32.32323232323232
+        },
+        "Em pausa|mensal|desafio": {
+          "dif_pp": 7.391304347826086,
+          "ic_lo_pp": -12.927009166304929,
+          "ic_hi_pp": 27.709617861957103,
+          "v1_dif_pp": -9.722222222222221
+        },
+        "Em pausa|mensal|cupom": {
+          "dif_pp": 3.636363636363635,
+          "ic_lo_pp": -15.81915947184331,
+          "ic_hi_pp": 23.09188674457058,
+          "v1_dif_pp": 5.05050505050505
+        },
+        "Em pausa|mensal|qualquer": {
+          "dif_pp": 10.54794520547945,
+          "ic_lo_pp": -5.538874789379594,
+          "ic_hi_pp": 26.634765200338496,
+          "v1_dif_pp": 11.11111111111111
+        }
+      }
+    }
+  },
+  "extracao": {
+    "amostra_n": 50,
+    "amostra_semente": 20261102,
+    "amostra_estratos": {
+      "regex_sem_evento": 30,
+      "regex_evento": 20
+    },
+    "amostra_distribuicao_regex": {
+      "estrato": {
+        "regex_sem_evento": 30,
+        "regex_evento": 20
+      },
+      "regex_objetivo_categoria": {
+        "vazio": 13,
+        "estetica": 12,
+        "evento": 6,
+        "bem_estar": 6,
+        "desempenho": 5,
+        "saude": 5,
+        "social": 3
+      },
+      "regex_tipo_evento": {
+        "(nenhum)": 30,
+        "prova_corrida": 8,
+        "casamento": 4,
+        "viagem": 4,
+        "outro": 4
+      },
+      "regex_canal_conheceu": {
+        "vazio": 16,
+        "anuncio": 10,
+        "busca_loja": 8,
+        "influenciador": 7,
+        "amigo": 4,
+        "empresa": 3,
+        "outro": 2
+      },
+      "regex_tem_evento_com_prazo": 19
+    },
+    "amostra_exclui_few_shot": [
+      "o_050594",
+      "o_007360",
+      "o_015759"
+    ],
+    "cobertura_regex_base": {
+      "respostas": 63929,
+      "objetivo_util_pct": 0.6991193355128346,
+      "objetivo_classificado_pct": 0.9801967808037041,
+      "objetivo_util_sem_categoria_pct": 0.01980321919629589,
+      "evento_pct": 0.1928389306887328,
+      "evento_com_prazo_pct": 0.18443898700120445,
+      "evento_regex_06_pct": 0.20762095449639445,
+      "dias_numericos_pct": 0.9003894945955669,
+      "canal_informativo_pct": 0.6381141578939136,
+      "canal_outro_pct": 0.11002831265935648
+    },
+    "tokens": {
+      "entrada_por_req": 1167.2,
+      "saida_por_req": 41.7,
+      "fixo_system_fewshot": 1137,
+      "usuario_medio": 30.2
+    },
+    "custo": {
+      "base_inteira_batch": {
+        "usd": 4.3979,
+        "brl": 24.19,
+        "n_textos": 63929,
+        "batch": true
+      },
+      "base_inteira_sem_batch": {
+        "usd": 8.7959,
+        "brl": 48.38,
+        "n_textos": 63929,
+        "batch": false
+      },
+      "ativas_14753_batch": {
+        "usd": 1.0149,
+        "brl": 5.58,
+        "n_textos": 14753,
+        "batch": true
+      },
+      "ativas_14753_sem_batch": {
+        "usd": 2.0298,
+        "brl": 11.16,
+        "n_textos": 14753,
+        "batch": false
+      },
+      "piloto_50_batch": {
+        "usd": 0.0034,
+        "brl": 0.02,
+        "n_textos": 50,
+        "batch": true
+      },
+      "piloto_50_sem_batch": {
+        "usd": 0.0069,
+        "brl": 0.04,
+        "n_textos": 50,
+        "batch": false
+      }
+    },
+    "onboarding_de_ativos_01_10_2026": 14753,
+    "premissas": {
+      "modelo": "Claude Haiku 5.5 (id exato da API a confirmar na S10)",
+      "preco_usd_por_mtok": {
+        "entrada": 0.1,
+        "saida": 0.5,
+        "fonte": "02_Plano_Elevado.md, seção 4 (preço oficial conferido em 02/11/2026)"
+      },
+      "batch": "Message Batches API = 50% do preço",
+      "cambio_brl_por_usd": 5.5,
+      "cambio_obs": "ilustrativo; parâmetro de estimar_custo",
+      "tokens": "chars/4; 1 requisição por resposta com system + 3 few-shot; sem cache de prompt",
+      "convencao_datas": "dia/mês sem ano = próxima ocorrência; em/até <mês> = dia 15; começo 05, meados 15, fim 25; daqui N semanas = 7N dias; verão sem data = 21/12"
+    },
+    "avaliacao": {
+      "regex_x_manual": "pendente",
+      "llm_x_manual": "pendente"
+    },
+    "status": "rótulos manuais pendentes; LLM pendente (chave só na S10)",
+    "arquivos": [
+      "outputs/piloto/onboarding_50_para_rotular.csv",
+      "outputs/piloto/prompt_extracao.md"
+    ]
   },
   "qualidade": {
     "inventario": [

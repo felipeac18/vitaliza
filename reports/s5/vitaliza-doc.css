@@ -1,7 +1,12 @@
 /* Vitaliza · estilos compartilhados do report (A4) e do deck (16:9). Tokens de Marca Vitaliza/vitaliza.css. */
-@font-face { font-family: "Archivo"; src: url("../../assets/fonts/Archivo.ttf") format("truetype"); font-weight: 100 900; font-stretch: 62% 125%; font-style: normal; }
-@font-face { font-family: "Archivo"; src: url("../../assets/fonts/Archivo-Italic.ttf") format("truetype"); font-weight: 100 900; font-stretch: 62% 125%; font-style: italic; }
-@font-face { font-family: "JetBrains Mono"; src: url("../../assets/fonts/JetBrainsMono.ttf") format("truetype"); font-weight: 100 900; }
+@font-face { font-family: "Archivo"; src: url("../../assets/fonts/static/Archivo-Regular.ttf") format("truetype"); font-weight: 400; font-stretch: 100%; font-style: normal; }
+@font-face { font-family: "Archivo"; src: url("../../assets/fonts/static/Archivo-SemiBold.ttf") format("truetype"); font-weight: 600; font-stretch: 100%; font-style: normal; }
+@font-face { font-family: "Archivo"; src: url("../../assets/fonts/static/Archivo-Bold.ttf") format("truetype"); font-weight: 700; font-stretch: 100%; font-style: normal; }
+@font-face { font-family: "Archivo"; src: url("../../assets/fonts/static/Archivo-ExtraBold.ttf") format("truetype"); font-weight: 800; font-stretch: 100%; font-style: normal; }
+@font-face { font-family: "Archivo"; src: url("../../assets/fonts/static/Archivo-ExtraBoldCond.ttf") format("truetype"); font-weight: 800; font-stretch: 75%; font-style: normal; }
+@font-face { font-family: "Archivo"; src: url("../../assets/fonts/static/Archivo-Italic.ttf") format("truetype"); font-weight: 400; font-stretch: 100%; font-style: italic; }
+@font-face { font-family: "Archivo"; src: url("../../assets/fonts/static/Archivo-ExtraBoldItalic.ttf") format("truetype"); font-weight: 800; font-stretch: 100%; font-style: italic; }
+@font-face { font-family: "JetBrains Mono"; src: url("../../assets/fonts/static/JetBrainsMono-Regular.ttf") format("truetype"); font-weight: 400; }
 :root {
   --surface: #F5F8F6; --surface-raised: #FFFFFF; --line: #DCE3DF; --ink: #0D1B2A; --ink-muted: #4A5A68;
   --asfalto: #0D1B2A; --on-asfalto: #FFFFFF; --vital: #00C389; --vital-strong: #007653; --vital-soft: #D6F6E9;

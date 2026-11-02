@@ -74,13 +74,13 @@
       </ul>
     </div>
   </div>
-  {{ dfoot("Painel assinatura-mês, MQO com erros robustos, referência fev/26. Cruzamento aponta suspeito, não causa. Notebook 03.") }}
+  {{ dfoot("Painel assinatura-mês, regressão linear com erros robustos, referência fev/26. Cruzamento aponta suspeito, não causa. Notebook 03.") }}
 </section>
 
 <!-- 5 · Personas -->
 <section>
   <div class="title">Quatro personas: sem mensagem, o anual desliga de {{ pct(R("clusters.revisao.Rotina firme.churn_controle.anual.taxa"), 0) }} a {{ pct(R("clusters.revisao.Em pausa.churn_controle.anual.taxa"), 0) }}</div>
-  <div class="subhead">O k-means usa só comportamento; a fusão de 6 em 4 grupos olhou churn e campanha. Dias de treino por mês e a tendência do último mês reconhecem {{ pct(R("clusters.arvore.acuracia"), 0) }} deles.</div>
+  <div class="subhead">Os grupos nascem só do comportamento, sem olhar quem saiu. Dias de treino, tendência e companhia reconhecem {{ pct(R("clusters.v2.arvore_validacao.acuracia_holdout_30"), 0) }} deles.</div>
   <div class="content">
     <div class="main">{{ svg("04_perfil_personas", alvo=676) }}</div>
     <div class="side" style="font-size:16px;line-height:23px">
@@ -88,7 +88,7 @@
       <div style="display:flex;gap:10px;align-items:center;margin-bottom:12px">{{ glyph(i) | replace('class="glyph"', 'class="glyph" width="18" height="18"') }}<div><b>{{ R(P ~ ".nome") }}</b> · {{ n(R(P ~ ".n_0930")) }} ({{ pct(R(P ~ ".pct_0930"), 0) }})<br>
         {% set V = "clusters.revisao." ~ R(P ~ ".nome") %}<span style="color:var(--ink-muted)">sem mensagem: mensal {{ pct(R(V ~ ".churn_controle.mensal.taxa"), 0) }}{% if R(V ~ ".churn_controle.mensal.n") < 100 %} [H]{% endif %} · anual {{ pct(R(V ~ ".churn_controle.anual.taxa"), 0) }}</span></div></div>
       {% endfor %}
-      <div class="source">Saída no grupo controle da campanha (01/08–30/09). k-means k = {{ R("clusters.k_escolhido") }} (silhueta {{ num(R("clusters.silhuetas.6"), 3) }}), log1p + padronização, sem plano e canal; 3 grupos de uso regular unidos.</div>
+      <div class="source">Saída no grupo controle da campanha (01/08–30/09). k-means k = {{ R("clusters.k_escolhido") }} (silhueta {{ num(R("clusters.silhuetas." ~ R("clusters.k_escolhido")), 3) }}), estável em 20 reamostragens; 4 personas por proximidade (Ward), sem churn.</div>
     </div>
   </div>
   {{ dfoot("atividades.parquet, uso_mensal.csv, amizades.csv, feed_posts.csv até 31/07/2026; tamanhos em 30/09. Notebook 04.") }}
@@ -126,17 +126,17 @@
       <ul>
         <li><b>Mensal:</b> cupom {{ efic("mensal_cupom") }}; desafio {{ pp(R("campanha.mensal_desafio.efeito")) }}, n.s. após Holm.</li>
         <li><b>Anual ativo:</b> desafio {{ efic("anual_ligado_ativo_desafio") }}.</li>
-        <li><b>Anual parado:</b> qualquer mensagem {{ pp(R("campanha.anual_ligado_parado_qualquer.efeito")) }} (z = {{ num(R("campanha.anual_ligado_parado_qualquer.z")) }}). Contando relógio, {{ pp(R("campanha.sensibilidade_parado_relogio.parado_todas_origens.efeito")) }}</li>
+        <li><b>Anual parado:</b> qualquer mensagem {{ pp(R("campanha.anual_ligado_parado_qualquer.efeito")) }} (z = {{ num(R("campanha.anual_ligado_parado_qualquer.z")) }}). IC {{ ic(R("campanha.anual_ligado_parado_qualquer.ic_lo"), R("campanha.anual_ligado_parado_qualquer.ic_hi")) }}</li>
       </ul>
     </div>
   </div>
-  {{ dfoot("campanha_ago26.csv (SRM p = " ~ num(R("campanha.srm_p"), 2) ~ "). Mensal = saiu; anual = desligou ou saiu. Cheio = significativo após Holm (" ~ R("campanha.n_testes_holm") ~ " testes); oco = n.s.; * = p < 0,05 sem ajuste. Notebook 05.") }}
+  {{ dfoot("campanha_ago26.csv (grupos balanceados, p = " ~ num(R("campanha.srm_p"), 2) ~ "). Mensal = saiu; anual = desligou ou saiu. Cheio = significativo após Holm (" ~ R("campanha.n_testes_holm") ~ " testes); oco = n.s.; * = p < 0,05 sem ajuste. Notebook 05.") }}
 </section>
 
 <!-- 8 · Imediato x monitorar (duas colunas) -->
 <section>
   <div class="title">Primeiro calar o anual parado, depois desafiar quem ainda responde</div>
-  <div class="subhead">Disparar qualquer mensagem ao anual parado custaria cerca de {{ brl(-R("campanha.dano_nao_perturbe_anual_parado_estrato_inteiro.desafio") / 1000) }} mil por disparo (prelim.). O desafio não tem custo de oferta.</div>
+  <div class="subhead">Hoje são {{ n(R("campanha.n_P2_parado_30_09")) }} anuais ligados e parados: um disparo a eles custaria cerca de {{ brl(-R("campanha.dano_nao_perturbe_base_30_09.desafio") / 1000) }} mil (prelim.). O desafio não tem custo de oferta.</div>
   <div class="content">
     <div style="flex:1">
       <div class="label" style="margin-bottom:10px">Imediato</div>
@@ -146,7 +146,7 @@
     </div>
     <div style="flex:1">
       <div class="label" style="margin-bottom:10px">Monitorar</div>
-      <div class="card" style="margin-bottom:12px"><h3>Perdendo o ritmo</h3>Sem mensagem, o mensal sai {{ pct(R("clusters.revisao.Perdendo o ritmo.churn_controle.mensal.taxa"), 0) }} [H]; no anual, mensagem {{ pp(R("clusters.personas.2.campanha.anual ligado.qualquer.dif_pp") / 100) }}, n.s. após Holm. Não contatar até testar.</div>
+      <div class="card" style="margin-bottom:12px"><h3>Perdendo o ritmo</h3>Sem mensagem, o mensal sai {{ pct(R("clusters.revisao.Perdendo o ritmo.churn_controle.mensal.taxa"), 0) }} [H]; no anual, mensagem {{ pp(R("clusters.personas.2.campanha.anual ligado.qualquer.dif_pp") / 100) }}{% if R("clusters.revisao.Perdendo o ritmo.holm.anual ligado|qualquer.sig_holm") %} ✓{% else %}, n.s. após Holm{% endif %}. Não contatar no anual [H].</div>
       <div class="card" style="margin-bottom:12px"><h3>Posts de lesão ou pausa</h3>{{ pct(R("texto.posts_lesao_sai_90d"), 0) }} saem em 90 dias contra {{ pct(R("texto.posts_demais_sai_90d"), 0) }}; {{ pct(R("texto.posts_lesao_renovacao_ligada_pct"), 0) }} postam antes de desligar. Pausa da assinatura [H].</div>
       <div class="card"><h3>Intenção de sair: fora</h3>{{ pct(R("texto.posts_intencao_depois_desligar_pct"), 0) }} dos posts vêm depois do desligamento: eco, não sinal.</div>
     </div>
@@ -162,7 +162,7 @@
     <table>
       <tr><th style="width:22%">Peça</th><th>O que a S10 constrói</th><th style="width:34%">Limitação que endereça</th></tr>
       <tr><td><b>Modelo</b></td><td>Backtest fora do tempo; logística → árvore → RF → LightGBM; calibração e SHAP</td><td>Leakage e campanha contaminando o rótulo</td></tr>
-      <tr><td><b>Texto e imagem</b></td><td>Extração com LLM conferida em 100 rótulos; heatmaps por pixels</td><td>Sinais de lesão e prazo só por regex</td></tr>
+      <tr><td><b>Texto e imagem</b></td><td>Extração com LLM conferida em 100 rótulos (piloto pronto: regex acha prazo em {{ pct(R("extracao.cobertura_regex_base.evento_com_prazo_pct"), 0) }}; base inteira ~{{ brl(R("extracao.custo.base_inteira_batch.brl")) }}); heatmaps por pixels</td><td>Sinais de lesão e prazo só por regex</td></tr>
       <tr><td><b>Regra de decisão</b></td><td>Estrato decide se e com qual oferta; risco ordena; persona decide como falar</td><td>Heterogeneidade achada, não pré-registrada</td></tr>
       <tr><td><b>ROI</b></td><td>Cenários de resgate, persistência e churn posterior; P(lucro &gt; 0); payback</td><td>Janela de 51 dias; resgate não observado</td></tr>
       <tr><td><b>App</b></td><td>Marimo: carteira por lucro, ficha com mensagem de IA e guardrails</td><td>Mensagem genérica que acorda o anual parado</td></tr>

@@ -974,5 +974,17 @@
       "cupom": -22285.837138459585,
       "conteudo": -21392.743597458764
     }
-  }
+  },
+  "n_P2_parado_30_09": 721,
+  "dano_nao_perturbe_por_pessoa": {
+    "desafio": -47.83398447780575,
+    "cupom": -49.63438115469841,
+    "conteudo": -47.64530868030905
+  },
+  "dano_nao_perturbe_base_30_09": {
+    "desafio": -34488.302808497945,
+    "cupom": -35786.38881253755,
+    "conteudo": -34352.26755850283
+  },
+  "nota_base": "estrato = P2 em 30/09 com zero atividades no uso_mensal em ago–set; dano por pessoa do estrato sorteado em 10/08"
 }

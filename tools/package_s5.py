@@ -21,11 +21,11 @@ d = TEC / "deck_html"
 if d.exists():
     shutil.rmtree(d)
 (d / "vendor").mkdir(parents=True)
-(d / "fonts").mkdir()
 for f in ["reveal.js", "reveal.css", "reset.css"]:
     shutil.copy2(S5 / "vendor" / f, d / "vendor")
-for f in (REPO / "assets" / "fonts").glob("*.ttf"):
-    shutil.copy2(f, d / "fonts")
+(d / "fonts" / "static").mkdir(parents=True)
+for f in (REPO / "assets" / "fonts" / "static").glob("*.ttf"):
+    shutil.copy2(f, d / "fonts" / "static")
 css = (S5 / "vitaliza-doc.css").read_text(encoding="utf-8").replace("../../assets/fonts/", "fonts/")
 (d / "vitaliza-doc.css").write_text(css, encoding="utf-8")
 shutil.copy2(S5 / "deck-layout.css", d)
