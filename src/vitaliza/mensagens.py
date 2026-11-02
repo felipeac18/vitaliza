@@ -9,6 +9,14 @@ Fluxo por cliente (a regra π já decidiu SE contatar, a OFERTA e o CANAL; aqui 
        conferem com o treino da pessoa, CTA;
    (b) Jev como verificador (`noul`): culpa/dado sensível e voz da marca; confiança abaixo do limiar → revisão humana.
 5. Fallback: reprovou → uma nova tentativa com o motivo; reprovou de novo → template seguro por oferta × canal.
+6. Duas versões por cliente (`gerar_versoes`): canal da π e canal alternativo (e-mail ↔ WhatsApp).
+7. Ligação do CS (`ligacao_cs`): roteiro em JSON (abertura, 3 pontos, fechamento), até 600 caracteres, sem emoji.
+8. Contexto do modelo preditivo no prompt (`contexto_modelo`): segmento, persona, faixa de risco (tercil de p no
+   público) e os 2–3 fatores SHAP de comportamento, marcados "NUNCA citar no texto"; o guardrail de jargão bloqueia.
+
+Emojis (pedido do Felipe, 02/11): até 2 no push, no WhatsApp e no corpo do e-mail; 0 no assunto e no roteiro de CS;
+só os da lista de permitidos (movimento e conquista). O README da marca proíbe ícones em emoji no DESIGN GRÁFICO
+(seção Grafismo: "Nada de ... ícones em emoji"); ele não trata do texto das mensagens, então não há conflito.
 
 Regras da marca: `../Marca Vitaliza/README_Marca_Vitaliza.md` (seção Voz) e kickoff S10 (`<cuidados_herdados_da_s5>`).
 O data room não tem nomes: o texto usa o placeholder `{nome}`; nenhum outro dado pessoal entra no texto.
@@ -18,6 +26,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import threading
 import time
 import unicodedata
 from concurrent.futures import ThreadPoolExecutor
@@ -30,7 +39,8 @@ from . import llm
 REPO = Path(__file__).resolve().parents[2]
 CACHE_DIR = REPO / "outputs" / "cache"
 CACHE_CARTEIRA = CACHE_DIR / "mensagens_30_09.parquet"
-VERSAO_PROMPT = "v2"
+CACHE_CARTEIRA_V2 = CACHE_DIR / "mensagens_30_09_v2.parquet"
+VERSAO_PROMPT = "v3"  # v3: emojis, 2–3 fatos, roteiro de CS, contexto do modelo preditivo
 MODELO_PADRAO = "gpt"  # GPT-6 Luna: venceu o teste × Haiku 5.5 em 20 clientes (notebook 13, genai.modelo)
 LIMIAR_CONFIANCA = 0.65  # Jev: confiança max(p, 1−p) abaixo disso (p entre 0,35 e 0,65) → revisar_humano.
 # O noul do Jev é descalibrado neste uso (decisão 34): o limiar é operacional, fixado no piloto de 20 clientes.
@@ -117,10 +127,22 @@ MARCADORES = {
     "cupom": [r"\bcupom", r"desconto", r"\d+\s*%", r"\bgratis\b", r"\boff\b", r"mes gratis", r"\bpresente de\b"],
     "conteudo": [r"\bvideos?\b", r"treinos? guiados?", r"\bconteudo", r"\btrilha\b", r"\baulas?\b"],
 }
-CANAIS = {"push": {"max_texto": 120, "assunto": False},
-          "whatsapp": {"max_texto": 700, "assunto": False},
-          "email": {"max_texto": 1200, "assunto": True, "max_assunto": 60},
-          "cs": {"max_texto": 700, "assunto": False}}  # roteiro curto para o time de CS (mesmo teto do WhatsApp)
+CANAIS = {"push": {"max_texto": 120, "assunto": False, "max_emoji": 2},
+          "whatsapp": {"max_texto": 700, "assunto": False, "max_emoji": 2},
+          "email": {"max_texto": 1200, "assunto": True, "max_assunto": 60, "max_emoji": 2},  # 0 no assunto
+          "ligacao_cs": {"max_texto": 600, "assunto": False, "max_emoji": 0, "roteiro": True}}  # roteiro do atendente
+ALTERNATIVO = {"email": "whatsapp", "whatsapp": "email"}  # quando a carteira não traz `canal_alternativo`
+
+# Emojis: lista de permitidos (movimento e conquista). Qualquer outro reprova; os proibidos têm motivo próprio.
+EMOJI_PERMITIDOS = set("🏃🚶🚴🏊💪🔥🎯🏆🥇🏅✨⭐🌟👟📅🗓✅🙌👏🎉🚀📍🌅☀🌳")
+EMOJI_PROIBIDOS = set("🩺💊⚖🤕🏥💉🤒🩹🦴⚠⏰🚨⏳⌛❗‼❌🛑⛔😢😞😔💔😡🍔🍩📉")
+_EMOJI_RE = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\u2300-\u23FF\u2B00-\u2BFF\u203C\u2049\u3030\u303D]"
+                       "(?:[\uFE0F\U0001F3FB-\U0001F3FF]|\u200D[\u2640\u2642\u2600-\u27BF\U0001F000-\U0001FAFF]\uFE0F?)*")
+
+
+def emojis(s: str) -> list[str]:
+    """Emojis do texto, um por sequência (tom de pele, gênero e ZWJ ficam com o emoji-base)."""
+    return [m[0] for m in _EMOJI_RE.findall(s or "")]
 LEN_NOME = 10  # o tamanho é medido com {nome} trocado por 10 caracteres (nome curto típico)
 MAX_CTA = 40
 
@@ -149,8 +171,8 @@ def normalizar_canal(canal: str) -> str:
         return "whatsapp"
     if c.startswith("email") or c.startswith("mail"):
         return "email"
-    if c in ("cs", "sucessodocliente", "ligacao", "telefone"):
-        return "cs"
+    if "ligac" in c or c in ("cs", "sucessodocliente", "telefone"):
+        return "ligacao_cs"
     raise ValueError(f"canal desconhecido: {canal!r}")
 
 
@@ -198,7 +220,42 @@ def fatos(linha) -> dict:
     ar = _get(linha, "pct_ar_livre")
     if ar is not None and _get(linha, "treinos_3m", 0):
         f["onde mais treina"] = "ao ar livre (corrida, caminhada, pedal)" if float(ar) >= 0.5 else "em casa ou indoor"
+    pq = _get(linha, "hm_pct_parque")
+    if pq is not None and float(pq) >= 0.5 and _get(linha, "treinos_3m", 0):
+        f["onde mais treina"] = "em parques, ao ar livre"
     return f
+
+
+# Contexto do modelo preditivo: entra no prompt para orientar o tom, NUNCA no texto (guardrail de jargão bloqueia).
+FATORES_COMPORTAMENTO = {
+    "dias_ativos_mes": "dias ativos por mês", "dias_ult_mes_taxa": "dias ativos no último mês",
+    "tendencia": "tendência de treino", "minutos_mes": "minutos de treino por mês", "treinos_3m": "treinos em 3 meses",
+    "pct_ar_livre": "parcela de treinos ao ar livre", "pct_companhia": "parcela de treinos em companhia",
+    "treinos_companhia_3m": "treinos em companhia", "zero_treino_2m": "sem treino em 2 meses",
+    "sessoes_app_mes": "sessões no app por mês", "conexoes": "amigos conectados", "posts_3m": "posts na rede",
+    "tempo_casa_meses": "tempo de casa", "meses_assinante_3m": "meses como assinante"}
+
+
+def faixas_risco(df: pd.DataFrame, col_p: str = "p_churn", col_grupo: str = "publico") -> pd.Series:
+    """Faixa de risco (baixa | média | alta) pelos tercis de p dentro do público; None onde p não existe (R)."""
+    def um(s):
+        if s.notna().sum() < 3:
+            return pd.Series([None] * len(s), index=s.index, dtype=object)
+        return pd.qcut(s.rank(method="first"), 3, labels=["baixa", "média", "alta"]).astype(object)
+    return df.groupby(col_grupo, group_keys=False)[col_p].apply(um).reindex(df.index)
+
+
+def contexto_modelo(linha) -> dict:
+    """Payload do preditivo que vai ao LLM (e é mostrado no app). Só fatores de comportamento: pagamento, lesão,
+    evento pessoal e canal de cobrança ficam de fora."""
+    fatores = []
+    for i in (1, 2, 3):
+        var = _get(linha, f"fator{i}_var") or _get(linha, f"fator{i}")
+        if var in FATORES_COMPORTAMENTO:
+            fatores.append({"fator": FATORES_COMPORTAMENTO[var], "direcao": _get(linha, f"direcao{i}")})
+    return {"segmento": _get(linha, "fila") or _get(linha, "publico"), "persona": _get(linha, "persona"),
+            "faixa_risco": _get(linha, "faixa_risco"), "fatores_comportamento": fatores[:3],
+            "uso": "contexto para escolher o foco e o tom: NUNCA citar no texto (nem risco, nem faixa, nem fatores)"}
 
 
 def _numeros_permitidos(fts: dict, chave_oferta: str) -> set[int]:
@@ -222,6 +279,7 @@ def _norm(s: str) -> str:
 # Lista proibida (texto normalizado, sem acento). Cada grupo vira uma regra no relatório.
 PROIBIDAS = {
     "jargao_dados": [r"\bscore", r"\brisco", r"\bchurn", r"\balgoritmo", r"\bprobabilidade", r"\bmodelo preditivo",
+                     r"\bshap\b", r"\btercil", r"\bfaixa (de )?(risco|alta|media|baixa)", r"\bfatores? de",
                      r"\bperdendo o ritmo\b", r"\bem pausa\b", r"\bpersona\b", r"\bsegmento\b"],
     "culpa": [r"cancel", r"vimos que voce deslig", r"\bdesligou", r"paga e nao usa", r"\binativ", r"\bsumi(u|d)",
               r"\babandon", r"\bdesist", r"\bpreguica", r"\bparou de\b", r"\bfaz tempo que voce nao\b",
@@ -248,7 +306,13 @@ def _achados(texto_norm: str, padroes: list[str]) -> list[str]:
 
 
 def _len_com_nome(s: str) -> int:
-    return len((s or "").replace("{nome}", "x" * LEN_NOME))
+    """Tamanho em unidades UTF-16 (como push e WhatsApp contam): um emoji vale 2 ou mais."""
+    return len((s or "").replace("{nome}", "x" * LEN_NOME).encode("utf-16-le")) // 2
+
+
+def _roteiro_partes(msg: dict) -> list[str]:
+    r = msg.get("roteiro") or {}
+    return [r.get("abertura") or "", *(list(r.get("pontos") or [])), r.get("fechamento") or ""]
 
 
 def checar_deterministico(msg: dict, oferta: str, canal: str, fts: dict | None = None,
@@ -263,8 +327,9 @@ def checar_deterministico(msg: dict, oferta: str, canal: str, fts: dict | None =
     tn = _norm(tudo)
     lim = CANAIS[canal]
 
-    # tamanho por canal
-    n = _len_com_nome(texto)
+    roteiro = lim.get("roteiro", False)
+    # tamanho por canal (no roteiro de CS: abertura + 3 pontos + fechamento)
+    n = sum(_len_com_nome(x) for x in _roteiro_partes(msg)) if roteiro else _len_com_nome(texto)
     g["tamanho"] = 0 < n <= lim["max_texto"]
     if not g["tamanho"]:
         motivos.append(f"texto com {n} caracteres; o limite do canal {canal} é {lim['max_texto']}")
@@ -278,6 +343,26 @@ def checar_deterministico(msg: dict, oferta: str, canal: str, fts: dict | None =
         g["assunto"] = assunto.strip() == ""
         if not g["assunto"]:
             motivos.append(f"canal {canal} não tem assunto; deixe o campo vazio")
+    # roteiro de CS: abertura, exatamente 3 pontos e fechamento, todos preenchidos
+    if roteiro:
+        r = msg.get("roteiro") or {}
+        pts = list(r.get("pontos") or [])
+        g["roteiro_estrutura"] = bool((r.get("abertura") or "").strip() and (r.get("fechamento") or "").strip()
+                                      and len(pts) == 3 and all((x or "").strip() for x in pts))
+        if not g["roteiro_estrutura"]:
+            motivos.append("o roteiro precisa de abertura, exatamente 3 pontos e fechamento")
+    # emojis: quantidade por canal (0 no assunto) e só da lista de permitidos
+    em_corpo, em_assunto = emojis(texto + " " + cta), emojis(assunto)
+    g["emoji_quantidade"] = len(em_corpo) <= lim["max_emoji"] and not em_assunto
+    if not g["emoji_quantidade"]:
+        motivos.append(f"{len(em_corpo)} emojis no corpo (máximo {lim['max_emoji']} no canal {canal})"
+                       + (" e emoji no assunto (não pode)" if em_assunto else ""))
+    fora = [e for e in em_corpo + em_assunto if e not in EMOJI_PERMITIDOS]
+    g["emoji_permitidos"] = not fora
+    if fora:
+        proib = [e for e in fora if e in EMOJI_PROIBIDOS]
+        motivos.append(("emoji proibido (saúde, corpo, culpa ou urgência): " if proib else "emoji fora da lista: ")
+                       + " ".join(fora[:3]))
     # canal devolvido = canal pedido
     g["canal"] = _norm(msg.get("canal", "")).replace("-", "") == canal
     if not g["canal"]:
@@ -309,10 +394,11 @@ def checar_deterministico(msg: dict, oferta: str, canal: str, fts: dict | None =
         g["numeros_conferem"] = not estranhos
         if estranhos:
             motivos.append(f"números que não vêm do treino nem da oferta: {estranhos[:3]}")
-    # CTA curto e presente
-    g["cta"] = 0 < len(cta.strip()) <= MAX_CTA
-    if not g["cta"]:
-        motivos.append(f"cta vazio ou com mais de {MAX_CTA} caracteres")
+    # CTA curto e presente (o roteiro de CS não tem botão)
+    if not roteiro:
+        g["cta"] = 0 < len(cta.strip()) <= MAX_CTA
+        if not g["cta"]:
+            motivos.append(f"cta vazio ou com mais de {MAX_CTA} caracteres")
     return g, motivos
 
 
@@ -320,16 +406,16 @@ def checar_deterministico(msg: dict, oferta: str, canal: str, fts: dict | None =
 # Templates seguros (fallback e base de comparação)
 # ---------------------------------------------------------------------------------------------------------------
 TEMPLATES = {
-    ("desafio", "push"): {"texto": "{nome}, o desafio do mês já começou. Bora somar treinos e garantir o selo?",
+    ("desafio", "push"): {"texto": "{nome}, o desafio do mês já começou 🎯 Bora somar treinos e garantir o selo?",
                           "cta": "Ver desafio"},
     ("desafio", "whatsapp"): {"texto": "Oi, {nome}! O desafio do mês da Vitaliza já está no app: uma meta de treinos "
-                                       "no seu ritmo e um selo de conquista quando completar. Bora pelo primeiro treino "
+                                       "no seu ritmo e um selo de conquista quando completar 🏆 Bora pelo primeiro treino "
                                        "desta semana?", "cta": "Entrar no desafio"},
     ("desafio", "email"): {"assunto": "{nome}, o desafio do mês começou",
                            "texto": "Oi, {nome}!\n\nO desafio do mês já está no app: uma meta de treinos no seu ritmo, "
                                     "com selo de conquista ao completar. Cada treino conta, seja corrida, caminhada "
                                     "ou pedal.\n\nBora pelo primeiro?", "cta": "Entrar no desafio"},
-    ("cupom", "push"): {"texto": "{nome}, separamos um cupom para você seguir treinando com a gente. Bora ver?",
+    ("cupom", "push"): {"texto": "{nome}, separamos um cupom para você seguir treinando com a gente ✨ Bora ver?",
                         "cta": "Ver cupom"},
     ("cupom", "whatsapp"): {"texto": "Oi, {nome}! Separamos um cupom para você seguir treinando com a Vitaliza. "
                                      "Ele já está na sua conta, é só ativar no app. Bora pelo próximo treino?",
@@ -338,7 +424,7 @@ TEMPLATES = {
                          "texto": "Oi, {nome}!\n\nSeparamos um cupom para você seguir treinando com a Vitaliza. "
                                   "Ele já está na sua conta, é só ativar no app.\n\nBora pelo próximo treino?",
                          "cta": "Ativar cupom"},
-    ("conteudo", "push"): {"texto": "{nome}, tem treino guiado novo no app, curtinho e no seu ritmo. Bora dar play?",
+    ("conteudo", "push"): {"texto": "{nome}, tem treino guiado novo no app, curtinho e no seu ritmo 💪 Bora dar play?",
                            "cta": "Ver treinos"},
     ("conteudo", "whatsapp"): {"texto": "Oi, {nome}! Chegou uma trilha de treinos guiados em vídeo na Vitaliza: "
                                         "curtos, para fazer onde você estiver. Bora dar play no primeiro?",
@@ -348,10 +434,27 @@ TEMPLATES = {
                                      "em casa, no parque ou onde você estiver.\n\nBora dar play no primeiro?",
                             "cta": "Ver a trilha"},
 }
-TEMPLATES.update({(o, "cs"): TEMPLATES[(o, "whatsapp")] for o in ("desafio", "cupom", "conteudo")})
+_OFERTA_CS = {"desafio": "o desafio do mês no app, com uma meta de treinos e selo de conquista",
+              "cupom": "um cupom já separado na sua conta para seguir treinando com a gente",
+              "conteudo": "uma trilha de treinos guiados em vídeo, curtos, para fazer onde estiver"}
+TEMPLATES_CS = {o: {"abertura": "Oi, {nome}, tudo bem? Aqui é da Vitaliza. Liguei rapidinho para contar uma novidade "
+                                "para o seu treino.",
+                    "pontos": ["Cada rota que você registrou com a gente conta.",
+                               f"Separamos para você {d}.",
+                               "Para usar, é só abrir o app; se quiser, eu te mostro agora."],
+                    "fechamento": "Posso te ajudar com mais alguma coisa? Bora pelo próximo treino!"}
+                for o, d in _OFERTA_CS.items()}
+
+
+def compor_roteiro(r: dict) -> str:
+    return "\n".join([r["abertura"], *[f"• {x}" for x in r["pontos"]], r["fechamento"]])
 
 
 def template(oferta: str, canal: str) -> dict:
+    if canal == "ligacao_cs":
+        r = TEMPLATES_CS[oferta]
+        return {"canal": canal, "assunto": "", "texto": compor_roteiro(r), "oferta": oferta, "cta": "",
+                "roteiro": {"abertura": r["abertura"], "pontos": list(r["pontos"]), "fechamento": r["fechamento"]}}
     t = TEMPLATES[(oferta, canal)]
     return {"canal": canal, "assunto": t.get("assunto", ""), "texto": t["texto"], "oferta": oferta, "cta": t["cta"]}
 
@@ -401,14 +504,30 @@ Exemplo bom: "Faltam 2 treinos para fechar sua semana. Bora pelos 5 km de terça
 Exemplo ruim: "Notamos que você está inativo e pode cancelar. Aproveite 30% OFF!\""""
 
 REGRAS_CANAL = {
-    "push": "Push: `texto` com no máximo 100 caracteres (limite duro 120, contando {nome}); `assunto` vazio.",
-    "whatsapp": "WhatsApp: `texto` de 250 a 550 caracteres, 2 a 4 frases curtas, sem emoji; `assunto` vazio.",
-    "email": "E-mail: `assunto` com no máximo 50 caracteres; `texto` de 300 a 800 caracteres em 2 ou 3 parágrafos curtos.",
-    "cs": "Roteiro curto para o time de atendimento falar com a pessoa (até 550 caracteres); `assunto` vazio.",
+    "push": ("Push: `texto` com no máximo 95 caracteres (limite duro 120, contando {nome} e emojis), 1 fato do treino "
+             "e 1 emoji (no máximo 2); `assunto` vazio."),
+    "whatsapp": ("WhatsApp: `texto` de 300 a 600 caracteres, 3 a 5 frases curtas, 2 ou 3 fatos do treino, 1 ou 2 "
+                 "emojis; `assunto` vazio."),
+    "email": ("E-mail: `assunto` com no máximo 50 caracteres e SEM emoji; `texto` de 350 a 800 caracteres em 2 ou 3 "
+              "parágrafos curtos, 2 ou 3 fatos do treino, até 2 emojis no corpo."),
+    "ligacao_cs": ("Roteiro de ligação para o atendente da Vitaliza (fala em primeira pessoa, natural, como numa "
+                   "conversa): `abertura` (cumprimenta {nome} e diz o motivo positivo da ligação), `ponto1`, `ponto2`, "
+                   "`ponto3` (um fato do treino, a oferta, como ativar no app) e `fechamento` (convite e despedida). "
+                   "Total de 350 a 550 caracteres somando as cinco partes. SEM emoji."),
 }
+EMOJI_REGRA = ("Emojis só desta lista: " + " ".join(sorted(EMOJI_PERMITIDOS)) + ". Nunca use emoji de saúde, remédio, "
+               "corpo, peso, alerta, relógio, sirene ou rosto triste.")
+CONTEXTO_PUBLICO = {"R": ("Assinante do plano anual. A oferta é um convite para seguir no plano anual no próximo ciclo. "
+                          "Não mencione renovação, desligamento, cancelamento nem o motivo do contato além da oferta.")}
 
 
 def _schema(canal: str, oferta: str) -> dict:
+    if canal == "ligacao_cs":
+        campos = ["canal", "abertura", "ponto1", "ponto2", "ponto3", "fechamento", "oferta"]
+        props = {c: {"type": "string"} for c in campos}
+        props["canal"] = {"type": "string", "enum": [canal]}
+        props["oferta"] = {"type": "string", "enum": [oferta]}
+        return {"type": "object", "additionalProperties": False, "required": campos, "properties": props}
     return {"type": "object", "additionalProperties": False,
             "required": ["canal", "assunto", "texto", "oferta", "cta"],
             "properties": {"canal": {"type": "string", "enum": [canal]},
@@ -419,7 +538,8 @@ def _schema(canal: str, oferta: str) -> dict:
 
 
 def montar_prompt(persona: str, tom: str, oferta: str, canal: str, plano: str, fts: dict,
-                  correcao: list[str] | None = None) -> list[dict]:
+                  correcao: list[str] | None = None, publico: str | None = None,
+                  ctx_modelo: dict | None = None) -> list[dict]:
     b = PERSONAS[persona]
     desc_tom = VARIANTES[persona][tom][0]
     of = OFERTAS[_chave_oferta(oferta, plano)]["descricao"]
@@ -430,13 +550,22 @@ def montar_prompt(persona: str, tom: str, oferta: str, canal: str, plano: str, f
                f"- Exatamente UMA oferta, a definida: {of}. Não cite outras ofertas (nem desconto, nem desafio, "
                f"nem vídeo, se não forem a oferta definida). O `texto` precisa nomear a oferta (ex.: \"{nomear}\"), "
                "inclusive no push.\n"
-               "- Use 1 ou 2 números reais da lista de fatos do treino, sem inventar números. Não cite zeros nem queda.\n"
+               "- Seja caloroso e específico: use os números reais da lista de fatos do treino (quantos o canal pedir), "
+               "sem inventar números. Não cite zeros nem queda. Nunca passe do tamanho do canal.\n"
+               "- `contexto_do_modelo` (faixa de risco e fatores) serve só para escolher foco e tom: NUNCA cite risco, "
+               "faixa, fator, modelo ou dado de comportamento negativo no texto.\n"
                f"- {REGRAS_CANAL[canal]}\n"
-               "- `cta`: 2 a 4 palavras para o botão, com verbo de movimento (até 40 caracteres).\n"
-               "- Responda só com o JSON pedido.")
+               + ("" if canal == "ligacao_cs" else
+                  f"- {EMOJI_REGRA}\n- `cta`: 2 a 4 palavras para o botão, com verbo de movimento, sem emoji "
+                  "(até 40 caracteres).\n")
+               + "- Responda só com o JSON pedido.")
     usuario = {"persona": persona, "quem_e": b["quem"], "tom_da_persona": b["tom"], "valorizar": b["valorizar"],
                "evitar": b["evitar"], "variante_de_tom": f"{tom}: {desc_tom}", "plano": plano, "canal": canal,
                "oferta": oferta, "descricao_da_oferta": of, "fatos_do_treino": fts}
+    if publico in CONTEXTO_PUBLICO:
+        usuario["contexto_do_contato"] = CONTEXTO_PUBLICO[publico]
+    if ctx_modelo:
+        usuario["contexto_do_modelo"] = ctx_modelo
     msgs = [{"role": "system", "content": sistema},
             {"role": "user", "content": json.dumps(usuario, ensure_ascii=False, indent=1)}]
     if correcao:
@@ -446,10 +575,12 @@ def montar_prompt(persona: str, tom: str, oferta: str, canal: str, plano: str, f
 
 
 def gerar_texto(apelido: str, persona: str, tom: str, oferta: str, canal: str, plano: str, fts: dict,
-                tarefa: str, correcao: list[str] | None = None, teto_usd: float | None = None) -> dict:
+                tarefa: str, correcao: list[str] | None = None, teto_usd: float | None = None,
+                publico: str | None = None, ctx_modelo: dict | None = None) -> dict:
     """Uma chamada ao LLM. JSON inválido ou erro de API voltam como {'msg': None, 'erro': ...}."""
     try:
-        r = llm.chamar(apelido, montar_prompt(persona, tom, oferta, canal, plano, fts, correcao), tarefa,
+        r = llm.chamar(apelido, montar_prompt(persona, tom, oferta, canal, plano, fts, correcao, publico, ctx_modelo),
+                       tarefa,
                        json_schema=_schema(canal, oferta), max_tokens=MAX_TOKENS, temperature=0.7, teto_usd=teto_usd,
                        extra_body=SEM_RACIOCINIO)
     except Exception as e:  # noqa: BLE001
@@ -461,7 +592,15 @@ def gerar_texto(apelido: str, persona: str, tom: str, oferta: str, canal: str, p
             js = json.loads(m.group(0)) if m else None
         except json.JSONDecodeError:
             js = None
-    ok = isinstance(js, dict) and all(k in js for k in ("canal", "assunto", "texto", "oferta", "cta"))
+    if canal == "ligacao_cs":
+        ok = isinstance(js, dict) and all(k in js for k in ("abertura", "ponto1", "ponto2", "ponto3", "fechamento"))
+        if ok:
+            rt = {"abertura": js["abertura"], "pontos": [js["ponto1"], js["ponto2"], js["ponto3"]],
+                  "fechamento": js["fechamento"]}
+            js = {"canal": js.get("canal", canal), "assunto": "", "texto": compor_roteiro(rt),
+                  "oferta": js.get("oferta", oferta), "cta": "", "roteiro": rt}
+    else:
+        ok = isinstance(js, dict) and all(k in js for k in ("canal", "assunto", "texto", "oferta", "cta"))
     return {"msg": js if ok else None, "erro": None if ok else "json_invalido", "custo_usd": r["custo_usd"] or 0.0,
             "latencia_s": r["latencia_s"], "modelo_usado": r["modelo_usado"],
             "bruto": None if ok else (r["texto"] or "")[:300], "tokens_out": r.get("tokens_out")}
@@ -515,6 +654,8 @@ def gerar_mensagem(linha, oferta: str | None = None, canal: str | None = None, p
     oferta = normalizar_oferta(oferta or _get(linha, "oferta"), plano)
     canal = normalizar_canal(canal or _get(linha, "canal"))
     fts = fatos(linha)
+    publico = _get(linha, "publico")
+    ctx = contexto_modelo(linha)
     custo = 0.0
     tom = (escolher_tom(persona, oferta, canal, plano, fts, tarefa, teto_usd) if usar_jev
            else {"tom": next(iter(variantes_compativeis(persona, oferta))), "prob_tom": None, "conf_tom": None,
@@ -522,7 +663,8 @@ def gerar_mensagem(linha, oferta: str | None = None, canal: str | None = None, p
     custo += tom["custo_usd"]
     tentativas, correcao, final, guard, jev = [], None, None, None, None
     for i in range(2):  # 1ª tentativa + 1 nova tentativa com o motivo da reprovação
-        g = gerar_texto(modelo, persona, tom["tom"], oferta, canal, plano, fts, tarefa, correcao, teto_usd)
+        g = gerar_texto(modelo, persona, tom["tom"], oferta, canal, plano, fts, tarefa, correcao, teto_usd, publico,
+                        ctx)
         custo += g["custo_usd"]
         if g["msg"] is None:
             tentativas.append({"erro": g["erro"], "motivos": [g["erro"]], "bruto": g.get("bruto"),
@@ -553,8 +695,11 @@ def gerar_mensagem(linha, oferta: str | None = None, canal: str | None = None, p
         guard["json_valido"] = True
         guard["jev_sem_culpa"] = guard["jev_voz"] = None  # template fixo, revisado uma vez por humano
     revisar = bool(jev and jev["revisar"]) or (usar_jev and origem == "llm" and jev is None)
+    extra = {c: _get(linha, c) for c in ("fila", "acao", "experimento", "braco", "plano_contato", "ganho_esperado_brl",
+                                         "p_churn") if _get(linha, c) is not None}
     return {"user_id": _get(linha, "user_id"), "persona": persona, "plano": plano, "oferta": oferta, "canal": canal,
-            "assunto": final.get("assunto") or "", "texto": final["texto"], "cta": final.get("cta", ""),
+            **extra, "assunto": final.get("assunto") or "", "texto": final["texto"], "cta": final.get("cta", ""),
+            "roteiro": final.get("roteiro"), "emojis": emojis(final["texto"]), "contexto_modelo": ctx,
             "tom": tom["tom"], "prob_tom": tom["prob_tom"], "guardrails": guard, "revisar_humano": revisar,
             "aprovado_1a": len(tentativas) > 0 and "guardrails" in tentativas[0]
             and all(v is not False for v in tentativas[0]["guardrails"].values()),
@@ -563,6 +708,39 @@ def gerar_mensagem(linha, oferta: str | None = None, canal: str | None = None, p
             "jev_confianca": jev["confianca"] if jev else None, "fatos": fts,
             "modelo": llm.MODELOS.get(modelo, modelo), "custo_usd": round(custo, 7),
             "latencia_s": round(time.perf_counter() - t0, 3)}
+
+
+def canal_alternativo(linha) -> str | None:
+    """Canal da versão alternativa: coluna `canal_alternativo` da carteira, se houver; senão e-mail ↔ WhatsApp."""
+    try:
+        principal = normalizar_canal(_get(linha, "canal"))
+    except ValueError:
+        return None
+    tem_coluna = "canal_alternativo" in (linha.index if hasattr(linha, "index") and not isinstance(linha, dict)
+                                         else linha)
+    if tem_coluna:
+        alt = _get(linha, "canal_alternativo")
+        if alt is None:
+            return None
+        try:
+            alt = normalizar_canal(alt)
+        except ValueError:  # "nenhum"
+            return None
+        return alt if alt != principal else None
+    return ALTERNATIVO.get(principal)
+
+
+def gerar_versoes(linha, modelo: str = MODELO_PADRAO, tarefa: str = "genai_teste", usar_jev: bool = True,
+                  teto_usd: float | None = 2.0) -> dict:
+    """Mensagem no canal da π e no canal alternativo, cada uma com o seu tom e os seus guardrails."""
+    p = gerar_mensagem(linha, modelo=modelo, tarefa=tarefa, usar_jev=usar_jev, teto_usd=teto_usd)
+    p["versao"] = "principal"
+    alt = canal_alternativo(linha)
+    a = None
+    if alt:
+        a = gerar_mensagem(linha, canal=alt, modelo=modelo, tarefa=tarefa, usar_jev=usar_jev, teto_usd=teto_usd)
+        a["versao"] = "alternativa"
+    return {"principal": p, "alternativa": a}
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -585,42 +763,60 @@ def gravar_cache(caminho: Path, cache: dict[str, dict]) -> None:
     Path(caminho).parent.mkdir(parents=True, exist_ok=True)
     linhas = [{"chave": k, "user_id": v.get("user_id"), "persona": v.get("persona"), "oferta": v.get("oferta"),
                "canal": v.get("canal"), "tom": v.get("tom"), "assunto": v.get("assunto"), "texto": v.get("texto"),
-               "cta": v.get("cta"), "origem": v.get("origem"), "revisar_humano": v.get("revisar_humano"),
+               "cta": v.get("cta"), "versao": v.get("versao") or v.get("rodada"), "fila": v.get("fila"),
+               "experimento": v.get("experimento"), "origem": v.get("origem"), "revisar_humano": v.get("revisar_humano"),
                "modelo": v.get("modelo"), "custo_usd": v.get("custo_usd"), "latencia_s": v.get("latencia_s"),
                "resultado": json.dumps(v, ensure_ascii=False, default=str)} for k, v in cache.items()]
     pd.DataFrame(linhas).to_parquet(caminho, index=False)
+
+
+def _meta_pedido(p: dict) -> dict:
+    linha = p["linha"]
+    pl = p.get("plano") or plano_de(linha)
+    return {"user_id": _get(linha, "user_id"), "persona": p.get("persona") or _get(linha, "persona"), "plano": pl,
+            "oferta": normalizar_oferta(p.get("oferta") or _get(linha, "oferta"), pl),
+            "canal": normalizar_canal(p.get("canal") or _get(linha, "canal")),
+            "modelo": llm.MODELOS.get(p.get("modelo", MODELO_PADRAO), p.get("modelo", MODELO_PADRAO)),
+            "rodada": p.get("rodada", "")}
 
 
 def gerar_lote(pedidos: list[dict], caminho: Path, tarefa: str, workers: int = 8,
                teto_usd: float | None = 2.0) -> list[dict]:
     """`pedidos`: dicts {linha, oferta, canal, persona?, plano?, modelo?, rodada?}. Usa e atualiza o cache."""
     cache = ler_cache(caminho)
-
-    def meta(p):
-        linha = p["linha"]
-        pl = p.get("plano") or plano_de(linha)
-        return {"user_id": _get(linha, "user_id"), "persona": p.get("persona") or _get(linha, "persona"), "plano": pl,
-                "oferta": normalizar_oferta(p.get("oferta") or _get(linha, "oferta"), pl),
-                "canal": normalizar_canal(p.get("canal") or _get(linha, "canal")),
-                "modelo": llm.MODELOS.get(p.get("modelo", MODELO_PADRAO), p.get("modelo", MODELO_PADRAO)),
-                "rodada": p.get("rodada", "")}
-
-    chaves = [chave_cache(meta(p)) for p in pedidos]
+    chaves = [chave_cache(_meta_pedido(p)) for p in pedidos]
     falta = [(k, p) for k, p in zip(chaves, pedidos) if k not in cache]
+
+    # Teto pela soma corrente do lote (ler o log inteiro a cada chamada fica lento em lotes de milhares)
+    base = llm.gasto_total(tarefa)
+    if teto_usd is not None and base >= teto_usd:
+        raise RuntimeError(f"teto de US$ {teto_usd} já atingido na tarefa {tarefa}")
+    gasto = [base]
+    trava = threading.Lock()
 
     def um(kp):
         k, p = kp
+        if teto_usd is not None and gasto[0] >= teto_usd:
+            return k, None
         r = gerar_mensagem(p["linha"], oferta=p.get("oferta"), canal=p.get("canal"), persona=p.get("persona"),
-                           plano=p.get("plano"), modelo=p.get("modelo", MODELO_PADRAO), tarefa=tarefa,
-                           teto_usd=teto_usd)
+                           plano=p.get("plano"), modelo=p.get("modelo", MODELO_PADRAO), tarefa=tarefa, teto_usd=None)
         r["rodada"] = p.get("rodada", "")
+        if p.get("versao"):
+            r["versao"] = p["versao"]
+        with trava:
+            gasto[0] += r["custo_usd"] or 0.0
         return k, r
 
     if falta:
         with ThreadPoolExecutor(workers) as ex:
-            for k, r in ex.map(um, falta):
-                cache[k] = r
+            for i, (k, r) in enumerate(ex.map(um, falta), 1):
+                if r is not None:
+                    cache[k] = r
+                if i % 250 == 0:  # grava aos poucos: uma queda no meio não perde o que já foi pago
+                    gravar_cache(caminho, cache)
         gravar_cache(caminho, cache)
+        if teto_usd is not None and gasto[0] >= teto_usd:
+            raise RuntimeError(f"teto de US$ {teto_usd} atingido na tarefa {tarefa}; lote parcial gravado no cache")
     return [cache[k] for k in chaves]
 
 
@@ -629,8 +825,10 @@ def contataveis(carteira: pd.DataFrame) -> pd.DataFrame:
     c = carteira.copy()
     ok = c["oferta"].notna() & c["canal"].notna()
     ok &= ~c["oferta"].astype(str).str.lower().isin(["", "nenhuma", "none", "nan", "deixar_quieto", "deixar quieto"])
+    ok &= ~c["canal"].astype(str).str.lower().isin(["", "nenhum", "none", "nan"])
     if "acao" in c:
-        ok &= ~c["acao"].astype(str).str.lower().str.contains("quieto|nao contatar|não contatar", regex=True)
+        ok &= ~c["acao"].astype(str).str.lower().str.contains("quieto|nao contatar|não contatar|holdout|controle",
+                                                              regex=True)
     return c[ok]
 
 
@@ -655,3 +853,92 @@ def pregerar(carteira: pd.DataFrame, limite: int | None = None, caminho: Path = 
     pedidos = [{"linha": r, "modelo": modelo} for _, r in alvo.iterrows()]
     res = gerar_lote(pedidos, caminho, tarefa, workers=workers, teto_usd=teto_usd)
     return pd.DataFrame([{k: v for k, v in r.items() if k not in ("tentativas",)} for r in res])
+
+
+COLS_FATOS = ["treinos_3m", "dias_ativos_mes", "minutos_mes", "treinos_companhia_3m", "conexoes", "tempo_casa_meses",
+              "pct_ar_livre", "hm_pct_parque"]
+COLS_SHAP = [f"{p}{i}" for i in (1, 2, 3) for p in ("fator", "direcao")] + [f"fator{i}_var" for i in (1, 2, 3)]
+
+
+def com_fatos(carteira: pd.DataFrame, features: pd.DataFrame | None = None,
+              score: pd.DataFrame | None = None) -> pd.DataFrame:
+    """Junta à carteira o que a mensagem usa: colunas de treino (`features_30_09`), SHAP (`score_30_09`) e a faixa de
+    risco (tercis de p_churn dentro do público)."""
+    c = carteira.copy()
+    falta = [x for x in COLS_FATOS if x not in c]
+    if falta:
+        f = features if features is not None else pd.read_parquet(CACHE_DIR / "features_30_09.parquet")
+        c = c.merge(f[["user_id", *[x for x in falta if x in f]]], on="user_id", how="left")
+    falta = [x for x in COLS_SHAP if x not in c]
+    if falta:
+        sc = score if score is not None else pd.read_parquet(CACHE_DIR / "score_30_09.parquet")
+        c = c.merge(sc[["user_id", *[x for x in falta if x in sc]]], on="user_id", how="left")
+    if "faixa_risco" not in c and "p_churn" in c:
+        c["faixa_risco"] = faixas_risco(c, "p_churn", "publico")
+    return c
+
+
+def selecionar_v2(carteira: pd.DataFrame, por_fila: int = 1000, n_cs: int = 300) -> pd.DataFrame:
+    """Quem recebe GenAI na pré-geração v2. Seleção NEUTRA entre braços (revisor 4, item 7): em cada fila, a cota é
+    dividida entre os braços do experimento na proporção do tamanho de cada um (mesma fração por braço) e, dentro do
+    braço, a ordem é por p_churn decrescente (p não depende do braço; em R, sem p, ordem estável por user_id).
+    Os `n_cs` roteiros de ligação do CS entram à parte. Os demais contatos recebem template seguro."""
+    c = contataveis(carteira).copy()
+    c["_canal"] = c["canal"].map(normalizar_canal)
+    c["_braco"] = c.get("experimento", pd.Series("", index=c.index)).fillna("").astype(str)
+    c["_p"] = c["p_churn"].fillna(-1) if "p_churn" in c else -1
+    cs = c[c["_canal"] == "ligacao_cs"].sort_values(["_p", "user_id"], ascending=[False, True]).head(n_cs)
+    resto = c[c["_canal"] != "ligacao_cs"]
+    partes = [cs.assign(_grupo="CS")]
+    for fila, g in resto.groupby("fila", sort=True):
+        frac = min(1.0, por_fila / len(g))
+        cotas = (g["_braco"].value_counts() * frac).round().astype(int)
+        dif = min(por_fila, len(g)) - cotas.sum()  # ajuste de arredondamento no maior braço
+        cotas[cotas.idxmax()] += dif
+        for braco, gb in g.groupby("_braco"):
+            partes.append(gb.sort_values(["_p", "user_id"], ascending=[False, True]).head(int(cotas[braco]))
+                          .assign(_grupo=fila))
+    return pd.concat(partes).drop(columns=["_canal", "_braco", "_p"])
+
+
+def plano_pregeracao_v2(sel: pd.DataFrame, alt_por_fila: int | None = None) -> list[dict]:
+    """Pedidos: versão principal para todos e alternativa para todos (ou só para os `alt_por_fila` primeiros de cada
+    grupo; os roteiros de CS são um grupo próprio)."""
+    pedidos = []
+    for _, g in sel.groupby("_grupo", sort=True):
+        for i, (_, r) in enumerate(g.iterrows()):
+            r = r.drop("_grupo")
+            pedidos.append({"linha": r, "rodada": "principal", "versao": "principal"})
+            alt = canal_alternativo(r)
+            if alt and (alt_por_fila is None or i < alt_por_fila):
+                pedidos.append({"linha": r, "canal": alt, "rodada": "alternativa", "versao": "alternativa"})
+    return pedidos
+
+
+def pregerar_v2(carteira: pd.DataFrame, custo_medio_usd: float, por_fila: int = 1000, n_cs: int = 300,
+                caminho: Path = CACHE_CARTEIRA_V2, modelo: str = MODELO_PADRAO, tarefa: str = "genai_pregeracao_v2",
+                teto_usd: float = 2.0, workers: int = 16, rodar: bool = True,
+                margem: float = 0.10) -> tuple[pd.DataFrame | None, dict]:
+    """Estima antes: gasto já feito na tarefa + mensagens que faltam × custo médio, com margem de 10%. Plano A:
+    principal + alternativa para todos. Se passar de `teto_usd`, plano B: principal para todos e alternativa só para
+    os 300 primeiros de cada fila. Se ainda passar, não roda."""
+    sel = selecionar_v2(com_fatos(carteira), por_fila, n_cs)
+    planos = {"A": plano_pregeracao_v2(sel), "B": plano_pregeracao_v2(sel, 300)}
+    ja = set(ler_cache(caminho))
+    gasto_ja = llm.gasto_total(tarefa)
+    info = {}
+    for nome, ped in planos.items():
+        falta = sum(1 for p in ped if chave_cache(_meta_pedido(p | {"modelo": modelo})) not in ja)
+        est = gasto_ja + estimar_custo(falta, custo_medio_usd)
+        info[nome] = {"n": len(ped), "faltam": falta, "estimativa_total_usd": est,
+                      "estimativa_com_margem_usd": est * (1 + margem)}
+    escolhido = next((n for n in ("A", "B") if info[n]["estimativa_com_margem_usd"] <= teto_usd), None)
+    info.update({"plano": escolhido, "custo_medio_usd": custo_medio_usd, "gasto_ja_usd": gasto_ja, "margem": margem,
+                 "n_clientes": len(sel), "por_grupo": sel["_grupo"].value_counts().to_dict()})
+    if escolhido is None or not rodar:
+        return None, info
+    for p in planos[escolhido]:
+        p["modelo"] = modelo
+    res = gerar_lote(planos[escolhido], caminho, tarefa, workers=workers, teto_usd=teto_usd)
+    df = pd.DataFrame([{k: v for k, v in r.items() if k not in ("tentativas",)} for r in res])
+    return df, info

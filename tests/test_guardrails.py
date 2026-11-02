@@ -1,4 +1,5 @@
 """Camada determinística dos guardrails das mensagens de retenção (sem API e sem data room)."""
+import pandas as pd
 import pytest
 
 from vitaliza import mensagens as M
@@ -143,3 +144,122 @@ def test_variantes_tres_por_persona_e_oferta():
     for p in M.PERSONAS:
         for o in ("desafio", "cupom", "conteudo"):
             assert len(M.variantes_compativeis(p, o)) == 3
+
+
+# ------------------------------------------------------------------ v3: emojis, versões, roteiro de CS, contexto
+def test_emojis_quantidade_e_lista():
+    ok = msg("{nome}, 24 treinos em 3 meses 🏃 O desafio do mês começou 🎯")
+    g, motivos = checa(ok)
+    assert g["emoji_quantidade"] and g["emoji_permitidos"], motivos
+    g, _ = checa(msg("{nome}, desafio do mês 🏃🔥💪"))  # 3 > 2
+    assert g["emoji_quantidade"] is False
+    for proibido in ["🩺", "💊", "⚖️", "🤕", "⚠️", "⏰", "🚨"]:
+        g, motivos = checa(msg(f"{{nome}}, desafio do mês {proibido}"))
+        assert g["emoji_permitidos"] is False and "proibido" in " ".join(motivos), proibido
+    g, _ = checa(msg("{nome}, desafio do mês 😀"))  # fora da lista
+    assert g["emoji_permitidos"] is False
+    # variações de pele e gênero contam como o emoji-base
+    assert M.emojis("🏃‍♀️ 💪🏽") == ["🏃", "💪"]
+
+
+def test_emoji_no_assunto_reprova_e_corpo_ate_2():
+    corpo = "Oi, {nome}! O desafio do mês começou 🎯 Bora pelo primeiro treino? 🏃"
+    g, _ = checa(msg(corpo, canal="email", assunto="Bora 🏃"), canal="email")
+    assert g["emoji_quantidade"] is False
+    g, _ = checa(msg(corpo, canal="email", assunto="O desafio do mês começou"), canal="email")
+    assert g["emoji_quantidade"] is True
+
+
+def test_emoji_conta_no_tamanho_utf16():
+    t = "{nome}, " + "a" * (120 - M.LEN_NOME - 2 - 9) + " desafio🏃"  # 🏃 = 2 unidades UTF-16
+    assert M._len_com_nome(t) == 121 and checa(msg(t))[0]["tamanho"] is False
+
+
+def roteiro(abertura="Oi, {nome}, aqui é da Vitaliza. Liguei para contar uma novidade.",
+            pontos=("Você fez 24 treinos em 3 meses.", "Separamos o desafio do mês para você.",
+                    "É só abrir o app e entrar."), fechamento="Bora pelo próximo treino?"):
+    r = {"abertura": abertura, "pontos": list(pontos), "fechamento": fechamento}
+    return {"canal": "ligacao_cs", "assunto": "", "texto": M.compor_roteiro(r), "oferta": "desafio", "cta": "",
+            "roteiro": r}
+
+
+def test_roteiro_cs_bom_passa():
+    g, motivos = checa(roteiro(), canal="ligacao_cs")
+    assert all(g.values()), motivos
+    assert "cta" not in g and g["roteiro_estrutura"]
+
+
+def test_roteiro_cs_estrutura_tamanho_emoji_proibidos():
+    assert checa(roteiro(pontos=("a desafio", "b")), canal="ligacao_cs")[0]["roteiro_estrutura"] is False
+    assert checa(roteiro(fechamento=""), canal="ligacao_cs")[0]["roteiro_estrutura"] is False
+    longo = roteiro(abertura="Oi, {nome}! " + "Cada rota conta. " * 40)
+    assert checa(longo, canal="ligacao_cs")[0]["tamanho"] is False
+    assert checa(roteiro(fechamento="Bora? 🏃"), canal="ligacao_cs")[0]["emoji_quantidade"] is False
+    g, _ = checa(roteiro(abertura="Oi, {nome}, vimos que você desligou a renovação."), canal="ligacao_cs")
+    assert g["proibido_culpa"] is False
+    g, _ = checa(roteiro(pontos=("Como está o joelho?", "Separamos o desafio do mês.", "Abra o app.")),
+                 canal="ligacao_cs")
+    assert g["proibido_saude_lesao"] is False
+
+
+def test_templates_cs_passam():
+    for o in ("desafio", "cupom", "conteudo"):
+        for plano in ("mensal", "anual"):
+            g, motivos = M.checar_deterministico(M.template(o, "ligacao_cs"), o, "ligacao_cs", {}, plano)
+            assert all(g.values()), (o, motivos)
+
+
+def test_canais_novos_da_carteira():
+    assert M.normalizar_canal("ligacao_cs") == "ligacao_cs" and M.normalizar_canal("e-mail") == "email"
+    with pytest.raises(ValueError):
+        M.normalizar_canal("nenhum")
+    s = pd.Series({"canal": "e-mail", "canal_alternativo": "whatsapp"})
+    assert M.canal_alternativo(s) == "whatsapp"
+    assert M.canal_alternativo(pd.Series({"canal": "push", "canal_alternativo": "nenhum"})) is None
+    assert M.canal_alternativo({"canal": "whatsapp"}) == "email"  # sem coluna: e-mail ↔ WhatsApp
+
+
+def test_gerar_versoes_duas_mensagens(monkeypatch):
+    def falso(apelido, persona, tom, oferta, canal, plano, fts, tarefa, correcao=None, teto_usd=None, publico=None,
+              ctx_modelo=None):
+        t = M.template(oferta, canal)
+        return {"msg": t, "erro": None, "custo_usd": 0.0, "latencia_s": 0.0, "modelo_usado": "x"}
+    monkeypatch.setattr(M, "gerar_texto", falso)
+    linha = pd.Series({"user_id": "u_t", "persona": "Rotina firme", "publico": "P1", "oferta": "desafio",
+                       "canal": "e-mail", "canal_alternativo": "whatsapp"})
+    v = M.gerar_versoes(linha, usar_jev=False)
+    assert v["principal"]["canal"] == "email" and v["alternativa"]["canal"] == "whatsapp"
+    assert v["principal"]["oferta"] == v["alternativa"]["oferta"] == "desafio"
+    assert all(x is not False for x in v["alternativa"]["guardrails"].values())
+
+
+def test_contexto_modelo_so_comportamento_e_jargao_bloqueado():
+    linha = {"fila": "P1", "persona": "Rotina firme", "faixa_risco": "alta",
+             "fator1_var": "lesao_posts_90d", "direcao1": "aumenta risco",
+             "fator2_var": "tendencia", "direcao2": "aumenta risco",
+             "fator3_var": "recusas_pagto_90d", "direcao3": "aumenta risco"}
+    ctx = M.contexto_modelo(linha)
+    assert [f["fator"] for f in ctx["fatores_comportamento"]] == ["tendência de treino"]
+    assert ctx["faixa_risco"] == "alta" and "NUNCA" in ctx["uso"]
+    for frase in ["{nome}, sua faixa de risco é alta. Desafio do mês!", "{nome}, você está no tercil alto: desafio!",
+                  "{nome}, os fatores de tendência pedem o desafio do mês."]:
+        assert checa(msg(frase))[0]["proibido_jargao_dados"] is False, frase
+
+
+def test_faixas_risco_tercis_por_publico():
+    df = pd.DataFrame({"publico": ["P1"] * 6 + ["R"] * 3, "p_churn": [.1, .2, .3, .4, .5, .6, None, None, None]})
+    f = M.faixas_risco(df)
+    assert list(f[:6]) == ["baixa", "baixa", "média", "média", "alta", "alta"] and f[6:].isna().all()
+
+
+def test_selecao_neutra_entre_bracos():
+    n = 100
+    df = pd.DataFrame({"user_id": [f"u{i:03d}" for i in range(n)], "fila": "P1", "acao": "contatar",
+                       "oferta": ["desafio"] * 80 + ["cupom"] * 20, "canal": "push",
+                       "experimento": ["E1-A"] * 80 + ["E1-B"] * 20, "p_churn": [i / n for i in range(n)],
+                       "ganho_esperado_brl": [1.0] * 80 + [0.1] * 20})
+    sel = M.selecionar_v2(df, por_fila=50, n_cs=0)
+    frac = sel["experimento"].value_counts() / df["experimento"].value_counts()
+    assert len(sel) == 50 and abs(frac["E1-A"] - frac["E1-B"]) < 0.01
+    # dentro do braço, os de maior p primeiro
+    assert sel[sel.experimento == "E1-A"].p_churn.min() >= df[df.experimento == "E1-A"].p_churn.quantile(0.5) - 1e-9

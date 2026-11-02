@@ -7,13 +7,17 @@
 # 2. **Guardrails determinísticos em 100%** das saídas do LLM (todas as tentativas): aprovação por regra.
 # 3. **20 pares contrafactuais:** mesmo cliente com um atributo trocado (persona, canal ou plano). A oferta não pode mudar.
 # 4. **30 avaliações cegas** por um juiz LLM de outra família (Gemini), com 10 templates fixos misturados; kappa juiz × Jev.
-# 5. **Custo** por mensagem, por mil e em ~3.000 mensagens/mês, ao lado da linha de R$ 500/mês.
-# 6. **Pré-geração** em lote (`mensagens.pregerar`), com estimativa de custo antes.
+# 5. **Formatos v3** (n pequeno): emojis, duas versões por cliente (canal da π e alternativo) e roteiro de ligação do CS.
+# 6. **Pré-geração real** na carteira de 30/09 (`mensagens.pregerar_v2`), com estimativa antes, seleção neutra entre
+#    braços, custo por mil e projeção de ~3.000 mensagens/mês ao lado da linha de R$ 500/mês.
 #
 # Premissas:
-# - A carteira de 30/09 (`carteira_30_09.parquet`) é feita por outro passo. Enquanto ela não existe, os testes usam a
-#   arena (coorte de 31/07) com **oferta e canal sintéticos de cobertura** (rodízio entre desafio, cupom e conteúdo e
-#   entre push, WhatsApp e e-mail). Não é a π: serve para testar todas as combinações.
+# - As seções 1 a 5 usam a arena (coorte de 31/07) com **oferta e canal sintéticos de cobertura** (rodízio entre
+#   desafio, cupom e conteúdo e entre os canais). Não é a π: serve para testar todas as combinações. A seção 6 usa a
+#   carteira real de 30/09.
+# - Emojis: o README da marca proíbe ícones em emoji no **design gráfico**; o texto das mensagens pode ter até 2, da
+#   lista de permitidos (pedido do Felipe, 02/11).
+# - O prompt recebe a faixa de risco (tercil de p no público) e os fatores SHAP de comportamento **só como contexto**.
 # - O data room não tem nomes: o texto usa `{nome}`.
 # - Todas as chamadas ficam em cache: rodar de novo não gasta.
 
@@ -29,8 +33,7 @@ from vitaliza import mensagens as M
 
 CACHE = io.REPO / "outputs" / "cache"
 C_AVAL = CACHE / "genai_avaliacao.parquet"   # cache das gerações deste notebook
-C_JUIZ = CACHE / "genai_juiz.parquet"
-C_TESTE_ARENA = CACHE / "mensagens_teste_arena.parquet"
+C_JUIZ = CACHE / f"genai_juiz_{M.VERSAO_PROMPT}.parquet"  # juiz refeito a cada versão do prompt
 CAMBIO = 5.50            # R$/US$ (mesmo do notebook 10)
 MSG_MES = 3_000          # volume mensal do plano (seção 4)
 LINHA_ROI_BRL = 500      # linha conservadora de GenAI no ROI
@@ -39,9 +42,10 @@ SEMENTE = 42
 OFERTAS_T = ["desafio", "cupom", "conteudo"]
 CANAIS_T = ["push", "whatsapp", "email"]
 PERSONAS = list(M.PERSONAS)
-gasto_ini = {t: llm.gasto_total(t) for t in ("genai_teste", "genai_avaliacao", "genai_pregeracao")}
+gasto_ini = {t: llm.gasto_total(t) for t in ("genai_teste", "genai_avaliacao", "genai_pregeracao", "genai_pregeracao_v2")}
 
 arena = pd.read_parquet(CACHE / "arena_teste.parquet")
+arena["faixa_risco"] = M.faixas_risco(arena, "p_lgbm_recal", "publico")  # contexto do preditivo para o prompt
 # "deixar quieto" (anual ligado parado, decisão 28) nunca recebe mensagem: fora da amostra de teste
 elegivel = arena[~((arena.publico == "P2") & (arena.zero_treino_2m == 1))]
 
@@ -236,52 +240,129 @@ concord = {
 concord
 
 # %% [markdown]
-# ## 5. Pré-geração em lote e custo
-# Com a carteira de 30/09 disponível, estima o custo dos contatáveis antes de rodar e só roda abaixo de US$ 2. Sem a
-# carteira, testa a função com 50 clientes da arena (cache à parte, para não misturar com a carteira de 30/09).
+# ## 5. Novos formatos (v3): emojis, duas versões por cliente e roteiro de ligação do CS
+# n pequeno, para não gastar: 12 clientes da arena, 3 por canal da π (e-mail, push, WhatsApp e ligação do CS), cada um
+# com a versão principal e a alternativa (`gerar_versoes`; alternativa como na carteira: e-mail → push,
+# WhatsApp → e-mail, ligação → WhatsApp). Mede a aprovação por regra, incluindo **emojis** e **estrutura do roteiro**.
 
 # %%
-venc = [r for r in todas if r["modelo"] == llm.MODELOS[VENCEDOR]]
-custo_msg = float(np.mean([r["custo_usd"] for r in venc]))  # inclui Jev (tom + verificação) e nova tentativa
-cart_path = CACHE / "carteira_30_09.parquet"
-pregeracao = {"carteira_existe": cart_path.exists()}
-if cart_path.exists():
-    cart = pd.read_parquet(cart_path)
-    n_cont = len(M.contataveis(cart))
-    est = M.estimar_custo(n_cont, custo_msg)
-    pregeracao.update({"n_contataveis": n_cont, "estimativa_usd": est, "rodou": est <= TETO_RODADA})
-    if est <= TETO_RODADA:
-        pre = M.pregerar(cart, caminho=M.CACHE_CARTEIRA, modelo=VENCEDOR, custo_medio_usd=custo_msg)
-else:
-    teste50 = amostra(13, SEMENTE + 1, excluir=set(base20.user_id)).head(50)
-    pregeracao.update({"n_teste_arena": len(teste50), "estimativa_usd": M.estimar_custo(len(teste50), custo_msg)})
-    pre = M.pregerar(teste50, caminho=C_TESTE_ARENA, modelo=VENCEDOR, custo_medio_usd=custo_msg)
-pregeracao.update({"n_geradas": len(pre), "via_template": float((pre.origem == "template").mean()),
-                   "revisar_humano": float(pre.revisar_humano.mean()), "custo_real_usd": float(pre.custo_usd.sum()),
-                   "custo_medio_usd": float(pre.custo_usd.mean()), "lat_p50_s": float(pre.latencia_s.median())})
+ALT_CARTEIRA = {"e-mail": "push", "whatsapp": "e-mail", "ligacao_cs": "whatsapp", "push": "e-mail"}
+novos = amostra(3, SEMENTE + 2, excluir=set(base20.user_id)).head(12).copy()
+novos["canal"] = ["e-mail", "push", "whatsapp", "ligacao_cs"] * 3
+novos["canal_alternativo"] = novos["canal"].map(ALT_CARTEIRA)
+novos.loc[novos.canal == "ligacao_cs", "oferta"] = "desafio"  # na carteira, a ligação leva o desafio
+ped_v3 = []
+for _, r in novos.iterrows():
+    ped_v3.append({"linha": r, "modelo": VENCEDOR, "rodada": "v3_principal", "versao": "principal"})
+    ped_v3.append({"linha": r, "modelo": VENCEDOR, "rodada": "v3_alternativa", "versao": "alternativa",
+                   "canal": r["canal_alternativo"]})
+res_v3 = M.gerar_lote(ped_v3, C_AVAL, "genai_avaliacao", workers=8, teto_usd=TETO_RODADA)
+saidas_v3 = [(r, t) for r in res_v3 for t in r["tentativas"]]
+det_v3 = pd.DataFrame([{"canal": r["canal"], **({k: v for k, v in t["guardrails"].items() if not k.startswith("jev_")}
+                                                if "guardrails" in t else {"json_valido": False})}
+                       for r, t in saidas_v3])
+regras_v3 = [c for c in det_v3.columns if c != "canal"]
+taxa_v3 = det_v3[regras_v3].apply(lambda s: s.dropna().astype(bool).mean()).round(3)
+fin_v3 = pd.DataFrame([{"canal": r["canal"], "versao": r.get("versao"), "origem": r["origem"],
+                        "aprovado_1a": r["aprovado_1a"], "revisar_humano": r["revisar_humano"],
+                        "n_emojis": len(r["emojis"]), "tamanho": M._len_com_nome(r["texto"]) if r["canal"] != "ligacao_cs"
+                        else sum(M._len_com_nome(x) for x in M._roteiro_partes(r)), "custo_usd": r["custo_usd"]}
+                       for r in res_v3])
+emoji_ok = det_v3[["emoji_quantidade", "emoji_permitidos"]].dropna().astype(bool).all(axis=1)
+print(len(det_v3), "saídas do LLM v3; aprovação dos emojis:", round(emoji_ok.mean(), 3))
+fin_v3.groupby("canal").agg(n=("canal", "size"), aprov_1a=("aprovado_1a", "mean"), template=("origem", lambda s: (s == "template").mean()),
+                            revisar=("revisar_humano", "mean"), emojis=("n_emojis", "mean"), tamanho_max=("tamanho", "max"),
+                            custo=("custo_usd", "mean")).round(3)
+
+# %%
+taxa_v3
+
+# %% [markdown]
+# ## 6. Pré-geração na carteira real de 30/09 (v2)
+# **Escopo:** ~3.000 clientes com mensagem escrita pela GenAI (1.000 por fila P1 e P2, toda a fila R de WhatsApp e os
+# roteiros de ligação do CS), cada um com a versão principal e a alternativa. **Os demais contatos recebem template
+# seguro** por oferta × canal.
+#
+# **Seleção neutra entre braços** (revisor 4, item 7): em cada fila, a cota é dividida entre os braços do experimento na
+# proporção do tamanho de cada um, e dentro do braço a ordem é por p_churn (p não depende do braço). Antes, a seleção por
+# ganho cobria 20% do braço A do E1 e 11% do braço B. Estima o custo antes; acima de US$ 2, só a principal para todos e
+# a alternativa para os 300 primeiros de cada fila.
+
+# %%
+cart = pd.read_parquet(CACHE / "carteira_30_09.parquet")
+# custo médio por mensagem no formato novo (inclui Jev e nova tentativa): o do próprio lote, se já houver, senão o da seção 5
+custo_v3 = (float(pd.read_parquet(M.CACHE_CARTEIRA_V2).custo_usd.mean()) if M.CACHE_CARTEIRA_V2.exists()
+            else float(fin_v3.custo_usd.mean()))
+pre, info_pre = M.pregerar_v2(cart, custo_medio_usd=custo_v3, workers=16)
+info_pre
+
+# %%
+assert pre is not None, f"pré-geração não rodou: {info_pre}"
+cartf = M.com_fatos(cart)
+cont = M.contataveis(cartf)
+sel = M.selecionar_v2(cartf)
+cobertura = (sel["experimento"].fillna("").replace("", "sem experimento").value_counts()
+             / cont["experimento"].fillna("").replace("", "sem experimento").value_counts()).dropna().round(3)
+prin = pre[pre.versao == "principal"]
+pregeracao = {
+    "arquivo": "outputs/cache/mensagens_30_09_v2.parquet", "plano": info_pre["plano"],
+    "estimativa_total_usd": info_pre[info_pre["plano"]]["estimativa_total_usd"], "estimativa_antes": info_pre,
+    "escopo": ("GenAI escreve a mensagem de ~3.000 clientes (1.000 por fila P1 e P2, toda a fila R de WhatsApp e os "
+               "roteiros de ligação do CS), com versão principal e alternativa; os demais contatos recebem template "
+               "seguro por oferta × canal"),
+    "selecao": "neutra entre braços: cota proporcional ao braço dentro da fila; p_churn decrescente dentro do braço",
+    "n_clientes": int(prin.user_id.nunique()), "n_mensagens": len(pre),
+    "por_versao": pre.versao.value_counts().to_dict(), "por_fila": prin.fila.value_counts().to_dict(),
+    "por_canal": pre.canal.value_counts().to_dict(), "n_contataveis": len(cont),
+    "cobertura_por_braco": cobertura.to_dict(),
+    "aprovacao_1a": float(pre.aprovado_1a.mean()), "revisar_humano": float(pre.revisar_humano.mean()),
+    "n_template": int((pre.origem == "template").sum()), "taxa_template": float((pre.origem == "template").mean()),
+    "custo_total_usd": float(pre.custo_usd.sum()), "custo_por_mil_usd": float(pre.custo_usd.mean() * 1000),
+    "custo_por_mil_brl": float(pre.custo_usd.mean() * 1000 * CAMBIO), "lat_p50_s": float(pre.latencia_s.median()),
+    "emojis_media": float(pre.emojis.map(len).mean()),
+}
+gr = pd.DataFrame(list(pre.guardrails))
+pregeracao["guardrails_final"] = gr.apply(lambda s: s.dropna().astype(bool).mean()).round(4).to_dict()
 pregeracao
 
 # %%
-c_all = [r["custo_usd"] for r in venc] + list(pre.custo_usd)
-c_med = float(np.mean(c_all))
-custo = {"modelo": llm.MODELOS[VENCEDOR], "n_mensagens": len(c_all), "por_mensagem_usd": c_med,
+c_med = float(pre.custo_usd.mean())
+custo = {"modelo": llm.MODELOS[VENCEDOR], "n_mensagens": len(pre), "por_mensagem_usd": c_med,
          "por_mil_usd": c_med * 1000, "por_mil_brl": c_med * 1000 * CAMBIO,
          "mes_3000_usd": c_med * MSG_MES, "mes_3000_brl": c_med * MSG_MES * CAMBIO, "linha_roi_brl": LINHA_ROI_BRL,
          "fracao_da_linha_roi": c_med * MSG_MES * CAMBIO / LINHA_ROI_BRL, "cambio": CAMBIO,
-         "nota": "inclui Jev (tom + verificação) e a nova tentativa quando há; sem desconto de lote no OpenRouter"}
+         "nota": "pré-geração real de 30/09; inclui Jev (tom + verificação) e a nova tentativa; sem desconto de lote"}
 gasto_rodada = {t: llm.gasto_total(t) - gasto_ini[t] for t in gasto_ini}
 gasto_acum = {t: llm.gasto_total(t) for t in gasto_ini}
 custo, gasto_acum
 
 # %% [markdown]
-# ## Exemplos (um por canal, do modelo vencedor, aprovados sem template)
+# ## Exemplos reais da carteira (coerentes com a π, 3 personas diferentes)
+# P1 com desafio por e-mail ou push; E1-B com cupom; R com WhatsApp no E2.
 
 # %%
-exemplos = {}
-for canal in ("push", "whatsapp", "email"):
-    r = next(x for x in res_mod if x["modelo"] == llm.MODELOS[VENCEDOR] and x["canal"] == canal and x["origem"] == "llm")
-    exemplos[canal] = {k: r[k] for k in ("persona", "plano", "oferta", "tom", "assunto", "texto", "cta")}
-    print(f"[{canal}] {r['persona']} · {r['oferta']} · tom {r['tom']}\n  {r['assunto']}\n  {r['texto']}\n  CTA: {r['cta']}\n")
+p_llm = prin[prin.origem == "llm"]
+criterios = [("P1_desafio", (p_llm.fila == "P1") & (p_llm.oferta == "desafio") & p_llm.canal.isin(["email", "push"])
+              & (p_llm.experimento == "E1-A")),
+             ("E1B_cupom", (p_llm.experimento == "E1-B") & (p_llm.oferta == "cupom")),
+             ("R_E2_whatsapp", (p_llm.fila == "R") & (p_llm.experimento == "E2-WhatsApp") & (p_llm.canal == "whatsapp"))]
+exemplos_reais, usadas = {}, set()
+for nome, filtro in criterios:
+    cand = p_llm[filtro & ~p_llm.persona.isin(usadas) & ~p_llm.revisar_humano]
+    if not len(cand):
+        cand = p_llm[filtro & ~p_llm.persona.isin(usadas)]
+    r = cand.sort_values("user_id").iloc[0]
+    usadas.add(r.persona)
+    exemplos_reais[nome] = {k: (r[k] if not isinstance(r[k], (np.floating, np.integer)) else r[k].item())
+                            for k in ("user_id", "fila", "experimento", "persona", "plano", "oferta", "canal", "tom",
+                                      "assunto", "texto", "cta", "revisar_humano")}
+    exemplos_reais[nome]["contexto_modelo"] = r["contexto_modelo"]
+cs_ex = prin[(prin.canal == "ligacao_cs") & (prin.origem == "llm")].sort_values("user_id").iloc[0]
+exemplos_reais["roteiro_cs"] = {"user_id": cs_ex.user_id, "persona": cs_ex.persona, "experimento": cs_ex.experimento,
+                                "oferta": cs_ex.oferta, "roteiro": cs_ex.roteiro}
+for k, v in exemplos_reais.items():
+    print(f"[{k}] {v.get('persona')} · {v.get('oferta')} · {v.get('canal', 'ligacao_cs')}\n  {v.get('assunto') or ''}\n"
+          f"  {v.get('texto') or v.get('roteiro')}\n")
 
 # %%
 viz.record("genai", {
@@ -295,6 +376,15 @@ viz.record("genai", {
                            "confianca_media": float(jev_ok.conf.mean()),
                            "abaixo_limiar": float((jev_ok.conf < M.LIMIAR_CONFIANCA).mean()),
                            "limiar": M.LIMIAR_CONFIANCA}},
+    "formatos_v3": {"n_clientes": len(novos), "n_saidas_llm": len(det_v3), "taxa_por_regra": taxa_v3.to_dict(),
+                    "aprovacao_emojis": float(emoji_ok.mean()),
+                    "por_canal": fin_v3.groupby("canal").agg(aprov_1a=("aprovado_1a", "mean"),
+                                                             emojis=("n_emojis", "mean"),
+                                                             tamanho_max=("tamanho", "max")).round(3)
+                    .to_dict(orient="index"),
+                    "regra_emoji": "até 2 no push, WhatsApp e corpo do e-mail; 0 no assunto e no roteiro de CS; só a "
+                                   "lista de permitidos (movimento e conquista)",
+                    "nota_marca": "o README proíbe ícones em emoji no design gráfico, não no texto das mensagens"},
     "contrafactuais": {"n": len(cf), "oferta_igual": float(cf.oferta_igual.mean()),
                        "guardrails_ok": float(cf.guardrails_ok.mean()),
                        "mudou_tom_ou_canal": float(cf.mudou_tom_ou_canal.mean()),
@@ -305,10 +395,13 @@ viz.record("genai", {
     "juiz": {"modelo": llm.MODELOS[JUIZ], "n": len(juiz), "notas": notas.to_dict(orient="index"),
              "rubrica": "1–5: voz, clareza, personalização, respeito", "kappa_jev": concord},
     "custo": custo, "pregeracao": pregeracao, "gasto_rodada_usd": gasto_rodada, "gasto_acumulado_usd": gasto_acum,
-    "exemplos": exemplos,
-    "premissas": ["oferta e canal sintéticos de cobertura na arena enquanto a carteira de 30/09 não existe",
-                  "texto usa {nome}; tamanho medido com nome de 10 caracteres",
+    "exemplos_reais": exemplos_reais,
+    "premissas": ["seções 1–5 usam a arena (coorte de 31/07) com oferta e canal sintéticos de cobertura; a seção 6 usa a "
+                  "carteira real de 30/09",
+                  "texto usa {nome}; tamanho medido em UTF-16 com nome de 10 caracteres",
                   f"câmbio R$ {CAMBIO:.2f}/US$; ~{MSG_MES} mensagens/mês",
-                  "Jev noul descalibrado neste uso (decisão 34): o limiar de revisão é operacional, não probabilístico"],
+                  "Jev noul descalibrado neste uso (decisão 34): o limiar de revisão é operacional, não probabilístico",
+                  "o prompt recebe faixa de risco e fatores SHAP de comportamento só como contexto; o guardrail de "
+                  "jargão bloqueia a citação"],
 })
 viz.merge_results()

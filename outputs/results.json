@@ -8996,62 +8996,64 @@
     }
   },
   "genai": {
-    "versao_prompt": "v2",
+    "versao_prompt": "v3",
     "modelo": {
       "vencedor": "openai/gpt-6-luna",
-      "motivo": "aprovação empatada; menor custo",
+      "motivo": "maior aprovação na 1ª tentativa",
       "regra": "maior aprovação na 1ª tentativa; empate (≤10 p.p.) → menor custo; empate de custo (±10%) → Haiku",
       "placar": [
         {
           "apelido": "gpt",
-          "aprov_1a": 1.0,
+          "aprov_1a": 0.95,
           "via_template": 0.0,
-          "revisar_humano": 0.2,
-          "custo_medio_usd": 0.000182965,
-          "lat_p50_s": 3.8025,
+          "revisar_humano": 0.25,
+          "custo_medio_usd": 0.000245505,
+          "lat_p50_s": 4.6015,
           "json_invalido": 0,
-          "chamadas_llm": 20,
+          "chamadas_llm": 21,
           "taxa_json_invalido": 0.0
         },
         {
           "apelido": "haiku",
-          "aprov_1a": 0.95,
-          "via_template": 0.0,
-          "revisar_humano": 0.3,
-          "custo_medio_usd": 0.00030679000000000004,
-          "lat_p50_s": 5.4015,
+          "aprov_1a": 0.65,
+          "via_template": 0.05,
+          "revisar_humano": 0.25,
+          "custo_medio_usd": 0.00046026499999999996,
+          "lat_p50_s": 7.338,
           "json_invalido": 0,
-          "chamadas_llm": 21,
+          "chamadas_llm": 27,
           "taxa_json_invalido": 0.0
         }
       ],
       "n_clientes": 20
     },
     "guardrails": {
-      "n_saidas_llm": 63,
+      "n_saidas_llm": 70,
       "taxa_por_regra": {
         "tamanho": 1.0,
         "assunto": 1.0,
+        "emoji_quantidade": 0.9,
+        "emoji_permitidos": 1.0,
         "canal": 1.0,
-        "oferta_unica": 0.984,
+        "oferta_unica": 0.986,
         "proibido_jargao_dados": 1.0,
         "proibido_culpa": 1.0,
         "proibido_urgencia_falsa": 1.0,
-        "proibido_promessa_resultado": 1.0,
-        "proibido_saude_lesao": 1.0,
+        "proibido_promessa_resultado": 0.986,
+        "proibido_saude_lesao": 0.971,
         "pii": 1.0,
         "numeros_conferem": 1.0,
         "cta": 1.0,
         "json_valido": 1.0
       },
-      "aprovacao_deterministica_json_valido": 0.9841269841269841,
+      "aprovacao_deterministica_json_valido": 0.8571428571428571,
       "aprovacao_final_pos_fallback": 1.0,
       "jev": {
-        "n": 62,
-        "sem_culpa": 0.967741935483871,
+        "n": 60,
+        "sem_culpa": 0.9833333333333333,
         "na_voz": 1.0,
-        "confianca_media": 0.7154838709677418,
-        "abaixo_limiar": 0.2903225806451613,
+        "confianca_media": 0.7121666666666667,
+        "abaixo_limiar": 0.21666666666666667,
         "limiar": 0.65
       }
     },
@@ -9061,28 +9063,28 @@
       "guardrails_ok": 1.0,
       "mudou_tom_ou_canal": 0.7,
       "texto_mudou": 1.0,
-      "similaridade_media": 0.3493334247372988,
+      "similaridade_media": 0.3688478455418599,
       "por_atributo": {
         "canal": {
           "oferta_igual": 1.0,
           "guardrails_ok": 1.0,
-          "tom_mudou": 0.0,
+          "tom_mudou": 0.143,
           "canal_mudou": 1.0,
-          "similaridade": 0.326
+          "similaridade": 0.273
         },
         "persona": {
           "oferta_igual": 1.0,
           "guardrails_ok": 1.0,
           "tom_mudou": 1.0,
           "canal_mudou": 0.0,
-          "similaridade": 0.286
+          "similaridade": 0.32
         },
         "plano": {
           "oferta_igual": 1.0,
           "guardrails_ok": 1.0,
           "tom_mudou": 0.0,
           "canal_mudou": 0.0,
-          "similaridade": 0.45
+          "similaridade": 0.539
         }
       }
     },
@@ -9091,18 +9093,18 @@
       "n": 30,
       "notas": {
         "llm": {
-          "voz": 4.9,
+          "voz": 4.8,
           "clareza": 4.85,
-          "personalizacao": 4.6,
+          "personalizacao": 4.8,
           "respeito": 5.0,
-          "media": 4.84
+          "media": 4.86
         },
         "template": {
-          "voz": 4.4,
+          "voz": 4.5,
           "clareza": 5.0,
           "personalizacao": 1.1,
           "respeito": 5.0,
-          "media": 3.88
+          "media": 3.9
         }
       },
       "rubrica": "1–5: voz, clareza, personalização, respeito",
@@ -9124,37 +9126,115 @@
     },
     "custo": {
       "modelo": "openai/gpt-6-luna",
-      "n_mensagens": 90,
-      "por_mensagem_usd": 0.00018894222222222223,
-      "por_mil_usd": 0.18894222222222223,
-      "por_mil_brl": 1.0391822222222222,
-      "mes_3000_usd": 0.5668266666666667,
-      "mes_3000_brl": 3.1175466666666667,
+      "n_mensagens": 6056,
+      "por_mensagem_usd": 0.00024597103698811097,
+      "por_mil_usd": 0.24597103698811099,
+      "por_mil_brl": 1.3528407034346104,
+      "mes_3000_usd": 0.7379131109643329,
+      "mes_3000_brl": 4.058522110303831,
       "linha_roi_brl": 500,
-      "fracao_da_linha_roi": 0.006235093333333334,
+      "fracao_da_linha_roi": 0.008117044220607663,
       "cambio": 5.5,
-      "nota": "inclui Jev (tom + verificação) e a nova tentativa quando há; sem desconto de lote no OpenRouter"
+      "nota": "pré-geração real de 30/09; inclui Jev (tom + verificação) e a nova tentativa; sem desconto de lote"
     },
     "pregeracao": {
-      "carteira_existe": false,
-      "n_teste_arena": 50,
-      "estimativa_usd": 0.009547375,
-      "n_geradas": 50,
-      "via_template": 0.0,
-      "revisar_humano": 0.1,
-      "custo_real_usd": 0.0093669,
-      "custo_medio_usd": 0.00018733799999999997,
-      "lat_p50_s": 4.541
+      "arquivo": "outputs/cache/mensagens_30_09_v2.parquet",
+      "plano": "A",
+      "estimativa_total_usd": 1.5521014000000048,
+      "estimativa_antes": {
+        "A": {
+          "n": 6056,
+          "faltam": 0,
+          "estimativa_total_usd": 1.5521014000000048,
+          "estimativa_com_margem_usd": 1.7073115400000054
+        },
+        "B": {
+          "n": 4083,
+          "faltam": 0,
+          "estimativa_total_usd": 1.5521014000000048,
+          "estimativa_com_margem_usd": 1.7073115400000054
+        },
+        "plano": "A",
+        "custo_medio_usd": 0.00024597103698811097,
+        "gasto_ja_usd": 1.5521014000000048,
+        "margem": 0.1,
+        "n_clientes": 3028,
+        "por_grupo": {
+          "P1": 1000,
+          "P2": 1000,
+          "R": 873,
+          "CS": 155
+        }
+      },
+      "escopo": "GenAI escreve a mensagem de ~3.000 clientes (1.000 por fila P1 e P2, toda a fila R de WhatsApp e os roteiros de ligação do CS), com versão principal e alternativa; os demais contatos recebem template seguro por oferta × canal",
+      "selecao": "neutra entre braços: cota proporcional ao braço dentro da fila; p_churn decrescente dentro do braço",
+      "n_clientes": 3028,
+      "n_mensagens": 6056,
+      "por_versao": {
+        "principal": 3028,
+        "alternativa": 3028
+      },
+      "por_fila": {
+        "R": 1028,
+        "P1": 1000,
+        "P2": 1000
+      },
+      "por_canal": {
+        "email": 2873,
+        "push": 2000,
+        "whatsapp": 1028,
+        "ligacao_cs": 155
+      },
+      "n_contataveis": 11633,
+      "cobertura_por_braco": {
+        "E1-A": 0.185,
+        "E1-B": 0.185,
+        "E1-excedente": 0.185,
+        "E2-WhatsApp": 1.0,
+        "E3-ligação": 1.0,
+        "sem experimento": 0.192
+      },
+      "aprovacao_1a": 0.9625165125495376,
+      "revisar_humano": 0.13556803170409512,
+      "n_template": 19,
+      "taxa_template": 0.0031373844121532365,
+      "custo_total_usd": 1.4896006000000002,
+      "custo_por_mil_usd": 0.24597103698811099,
+      "custo_por_mil_brl": 1.3528407034346104,
+      "lat_p50_s": 4.586,
+      "emojis_media": 1.4554161162483488,
+      "guardrails_final": {
+        "tamanho": 1.0,
+        "assunto": 1.0,
+        "roteiro_estrutura": 1.0,
+        "emoji_quantidade": 1.0,
+        "emoji_permitidos": 1.0,
+        "canal": 1.0,
+        "oferta_unica": 1.0,
+        "proibido_jargao_dados": 1.0,
+        "proibido_culpa": 1.0,
+        "proibido_urgencia_falsa": 1.0,
+        "proibido_promessa_resultado": 1.0,
+        "proibido_saude_lesao": 1.0,
+        "pii": 1.0,
+        "numeros_conferem": 1.0,
+        "json_valido": 1.0,
+        "jev_sem_culpa": 1.0,
+        "jev_voz": 1.0,
+        "cta": 1.0
+      }
     },
     "gasto_rodada_usd": {
       "genai_teste": 0.0,
-      "genai_avaliacao": 0.012736136,
-      "genai_pregeracao": 0.009367038000000003
+      "genai_avaliacao": 0.0,
+      "genai_pregeracao": 0.0,
+      "genai_pregeracao_v2": 0.0
     },
     "gasto_acumulado_usd": {
-      "genai_teste": 0.05081871199999998,
-      "genai_avaliacao": 0.012736136,
-      "genai_pregeracao": 0.009367038000000003
+      "genai_teste": 0.06493437699999995,
+      "genai_avaliacao": 0.03285425699999997,
+      "genai_pregeracao": 0.49694676999999315,
+      "genai_pregeracao_v2": 1.5521014000000048
     },
     "exemplos": {
       "push": {
@@ -9186,11 +9266,156 @@
       }
     },
     "premissas": [
-      "oferta e canal sintéticos de cobertura na arena enquanto a carteira de 30/09 não existe",
-      "texto usa {nome}; tamanho medido com nome de 10 caracteres",
+      "seções 1–5 usam a arena (coorte de 31/07) com oferta e canal sintéticos de cobertura; a seção 6 usa a carteira real de 30/09",
+      "texto usa {nome}; tamanho medido em UTF-16 com nome de 10 caracteres",
       "câmbio R$ 5.50/US$; ~3000 mensagens/mês",
-      "Jev noul descalibrado neste uso (decisão 34): o limiar de revisão é operacional, não probabilístico"
-    ]
+      "Jev noul descalibrado neste uso (decisão 34): o limiar de revisão é operacional, não probabilístico",
+      "o prompt recebe faixa de risco e fatores SHAP de comportamento só como contexto; o guardrail de jargão bloqueia a citação"
+    ],
+    "formatos_v3": {
+      "n_clientes": 12,
+      "n_saidas_llm": 25,
+      "taxa_por_regra": {
+        "tamanho": 0.96,
+        "assunto": 1.0,
+        "emoji_quantidade": 1.0,
+        "emoji_permitidos": 1.0,
+        "oferta_unica": 1.0,
+        "proibido_jargao_dados": 1.0,
+        "proibido_culpa": 1.0,
+        "proibido_urgencia_falsa": 1.0,
+        "proibido_promessa_resultado": 1.0,
+        "proibido_saude_lesao": 1.0,
+        "pii": 1.0,
+        "numeros_conferem": 1.0,
+        "cta": 1.0,
+        "json_valido": 1.0,
+        "roteiro_estrutura": 1.0
+      },
+      "aprovacao_emojis": 1.0,
+      "por_canal": {
+        "email": {
+          "aprov_1a": 1.0,
+          "emojis": 1.889,
+          "tamanho_max": 519
+        },
+        "ligacao_cs": {
+          "aprov_1a": 0.667,
+          "emojis": 0.0,
+          "tamanho_max": 594
+        },
+        "push": {
+          "aprov_1a": 1.0,
+          "emojis": 1.0,
+          "tamanho_max": 93
+        },
+        "whatsapp": {
+          "aprov_1a": 1.0,
+          "emojis": 2.0,
+          "tamanho_max": 335
+        }
+      },
+      "regra_emoji": "até 2 no push, WhatsApp e corpo do e-mail; 0 no assunto e no roteiro de CS; só a lista de permitidos (movimento e conquista)",
+      "nota_marca": "o README proíbe ícones em emoji no design gráfico, não no texto das mensagens"
+    },
+    "exemplos_reais": {
+      "P1_desafio": {
+        "user_id": "u_003a5b4f",
+        "fila": "P1",
+        "experimento": "E1-A",
+        "persona": "Rotina firme",
+        "plano": "mensal",
+        "oferta": "desafio",
+        "canal": "email",
+        "tom": "conquista",
+        "assunto": "26 treinos e o próximo marco",
+        "texto": "Oi, {nome}! Em 3 meses na Vitaliza, você somou 26 treinos e manteve uma média de 8 dias ativos por mês. Uma sequência construída treino a treino — e que já faz parte da sua rotina. 👏\n\nTambém foram, em média, 359 minutos de treino por mês, muitas vezes em casa ou indoor. Bora transformar essa constância no próximo marco com o desafio do mês no app: uma meta de treinos que rende um selo de conquista ao completar. ✨\n\nToda rota conta. Escolha sua meta e siga no seu ritmo: cada treino aproxima você de mais uma conquista.",
+        "cta": "Começar o desafio",
+        "revisar_humano": false,
+        "contexto_modelo": {
+          "segmento": "P1",
+          "persona": "Rotina firme",
+          "faixa_risco": "alta",
+          "fatores_comportamento": [
+            {
+              "fator": "posts na rede",
+              "direcao": "aumenta risco"
+            },
+            {
+              "fator": "tendência de treino",
+              "direcao": "aumenta risco"
+            },
+            {
+              "fator": "tempo de casa",
+              "direcao": "aumenta risco"
+            }
+          ],
+          "uso": "contexto para escolher o foco e o tom: NUNCA citar no texto (nem risco, nem faixa, nem fatores)"
+        }
+      },
+      "E1B_cupom": {
+        "user_id": "u_0ef1b183",
+        "fila": "P1",
+        "experimento": "E1-B",
+        "persona": "Perdendo o ritmo",
+        "plano": "mensal",
+        "oferta": "cupom",
+        "canal": "email",
+        "tom": "recomeco_leve",
+        "assunto": "Bora por um treino ao ar livre?",
+        "texto": "{nome}, você já completou 9 treinos nos últimos 3 meses e soma, em média, 128 minutos de treino por mês. Cada rota conta — e seus treinos ao ar livre já fazem parte dessa história. 👏\n\nQue tal um próximo passo leve? Bora reservar 15 minutos para uma corrida, caminhada ou pedal ao ar livre, no ritmo que cabe hoje. E, para seguir com a Vitaliza, aproveite o cupom de 30% por 3 meses na assinatura mensal. 🚶",
+        "cta": "Começar um treino",
+        "revisar_humano": false,
+        "contexto_modelo": {
+          "segmento": "P1",
+          "persona": "Perdendo o ritmo",
+          "faixa_risco": "alta",
+          "fatores_comportamento": [
+            {
+              "fator": "tendência de treino",
+              "direcao": "aumenta risco"
+            }
+          ],
+          "uso": "contexto para escolher o foco e o tom: NUNCA citar no texto (nem risco, nem faixa, nem fatores)"
+        }
+      },
+      "R_E2_whatsapp": {
+        "user_id": "u_006c80c3",
+        "fila": "R",
+        "experimento": "E2-WhatsApp",
+        "persona": "Em pausa",
+        "plano": "anual",
+        "oferta": "desafio",
+        "canal": "whatsapp",
+        "tom": "primeiro_passo",
+        "assunto": "",
+        "texto": "{nome}, são 11 meses de Vitaliza e 7 amigos conectados por aqui. Nos últimos 3 meses, você fez 4 treinos — cada rota conta, até em casa ou indoor. Que tal começar com 10 minutos e entrar no desafio do mês? Complete a meta de treinos e conquiste o selo. Bora dar esse primeiro passo no seu ritmo? ✨🏅",
+        "cta": "Começar com 10 minutos",
+        "revisar_humano": false,
+        "contexto_modelo": {
+          "segmento": "R",
+          "persona": "Em pausa",
+          "faixa_risco": null,
+          "fatores_comportamento": [],
+          "uso": "contexto para escolher o foco e o tom: NUNCA citar no texto (nem risco, nem faixa, nem fatores)"
+        }
+      },
+      "roteiro_cs": {
+        "user_id": "u_0296e4a7",
+        "persona": "Perdendo o ritmo",
+        "experimento": "E3-ligação",
+        "oferta": "desafio",
+        "roteiro": {
+          "abertura": "Oi, {nome}! Estou ligando para celebrar suas conquistas na Vitaliza e contar uma novidade para o próximo ciclo.",
+          "pontos": [
+            "Você completou 22 treinos nos últimos 3 meses. Cada rota conta!",
+            "Quero te convidar a seguir no plano anual e participar do desafio do mês no app: uma meta de treinos com selo de conquista ao completar.",
+            "Para ativar, abra o app e entre no desafio. Que tal começar com uma corrida curta ao ar livre?"
+          ],
+          "fechamento": "Bora dar esse próximo passo? Obrigado por treinar com a gente. Até mais!"
+        }
+      }
+    }
   },
   "plano_s10": {
     "fila": {
