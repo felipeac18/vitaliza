@@ -1,0 +1,504 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+  "config": {
+    "axis": {
+      "domainColor": "#DCE3DF",
+      "gridColor": "#DCE3DF",
+      "labelColor": "#4A5A68",
+      "labelFont": "Archivo",
+      "labelFontSize": 12,
+      "tickColor": "#DCE3DF",
+      "titleColor": "#4A5A68",
+      "titleFont": "Archivo",
+      "titleFontSize": 12,
+      "titleFontWeight": 600
+    },
+    "background": "#FFFFFF",
+    "font": "Archivo",
+    "header": {
+      "labelColor": "#0D1B2A",
+      "labelFont": "Archivo",
+      "labelFontSize": 13,
+      "titleFontSize": 13
+    },
+    "legend": {
+      "labelColor": "#0D1B2A",
+      "labelFont": "Archivo",
+      "labelFontSize": 12,
+      "titleColor": "#4A5A68",
+      "titleFont": "Archivo",
+      "titleFontSize": 12
+    },
+    "range": {
+      "category": [
+        "#00876A",
+        "#C43B15",
+        "#3A5BD9",
+        "#8A939C"
+      ]
+    },
+    "text": {
+      "color": "#0D1B2A",
+      "font": "Archivo",
+      "fontSize": 12
+    },
+    "title": {
+      "anchor": "start",
+      "color": "#0D1B2A",
+      "font": "Archivo",
+      "fontSize": 18,
+      "fontWeight": 700,
+      "subtitleColor": "#4A5A68",
+      "subtitleFontSize": 13
+    },
+    "view": {
+      "stroke": null
+    }
+  },
+  "datasets": {
+    "data-1bd3d42e9511e23ede0a0dcf04d6399e": [
+      {
+        "Modelo": "Logística",
+        "Público": "Total",
+        "auc": 0.6200684162306287,
+        "auc_hi": 0.6528368316751038,
+        "auc_lo": 0.5885999916659655,
+        "brier": 0.10252188600788294,
+        "brier_hi": 0.10975250117454957,
+        "brier_lo": 0.09434193817051803,
+        "captura_top10": 0.1986350059527163,
+        "lift_top10": 1.9906318419626388,
+        "modelo": "logistica",
+        "n": 2949,
+        "p_media": 0.15524633222841874,
+        "peso": "ipw",
+        "pr_auc": 0.19378748078976304,
+        "publico": "total",
+        "taxa_base": 0.1166328514178146
+      },
+      {
+        "Modelo": "Árvore",
+        "Público": "Total",
+        "auc": 0.6450472218453059,
+        "auc_hi": 0.675482335618684,
+        "auc_lo": 0.6154028639939211,
+        "brier": 0.10154367333397267,
+        "brier_hi": 0.10885751508267802,
+        "brier_lo": 0.09358805609376293,
+        "captura_top10": 0.19200283092225257,
+        "lift_top10": 1.924257192861887,
+        "modelo": "arvore",
+        "n": 2949,
+        "p_media": 0.15249689315441162,
+        "peso": "ipw",
+        "pr_auc": 0.1817450986758264,
+        "publico": "total",
+        "taxa_base": 0.1166328514178146
+      },
+      {
+        "Modelo": "Random Forest",
+        "Público": "Total",
+        "auc": 0.6514804842160294,
+        "auc_hi": 0.6812433339939451,
+        "auc_lo": 0.6217155631891225,
+        "brier": 0.1009626133778967,
+        "brier_hi": 0.10794510901464492,
+        "brier_lo": 0.09323101739230283,
+        "captura_top10": 0.20779930905775187,
+        "lift_top10": 2.0844734720159557,
+        "modelo": "rf",
+        "n": 2949,
+        "p_media": 0.15342390941052836,
+        "peso": "ipw",
+        "pr_auc": 0.22176921154968665,
+        "publico": "total",
+        "taxa_base": 0.1166328514178146
+      },
+      {
+        "Modelo": "LightGBM",
+        "Público": "Total",
+        "auc": 0.6709769602107976,
+        "auc_hi": 0.70148079404263,
+        "auc_lo": 0.6409128751723321,
+        "brier": 0.09953879339420722,
+        "brier_hi": 0.10649133101379832,
+        "brier_lo": 0.09204439292784738,
+        "captura_top10": 0.240450935317496,
+        "lift_top10": 2.405660074446394,
+        "modelo": "lgbm",
+        "n": 2949,
+        "p_media": 0.15397161763349382,
+        "peso": "ipw",
+        "pr_auc": 0.24213921231176888,
+        "publico": "total",
+        "taxa_base": 0.1166328514178146
+      }
+    ],
+    "data-424cd2e7d2727ca633838b09a8c27075": [
+      {
+        "Modelo": "Logística",
+        "Público": "P2",
+        "auc": 0.5781100763984013,
+        "auc_hi": 0.6218831279097969,
+        "auc_lo": 0.5322684170660039,
+        "brier": 0.09129750722565762,
+        "brier_hi": 0.10195789576620054,
+        "brier_lo": 0.08028887902066888,
+        "captura_top10": 0.1511678405493801,
+        "lift_top10": 1.5151533845350111,
+        "modelo": "logistica",
+        "n": 1578,
+        "p_media": 0.12667629537069663,
+        "peso": "ipw",
+        "pr_auc": 0.13421551519125857,
+        "publico": "P2",
+        "taxa_base": 0.10075310773203891
+      },
+      {
+        "Modelo": "Árvore",
+        "Público": "P2",
+        "auc": 0.6489741376353158,
+        "auc_hi": 0.6935565255775029,
+        "auc_lo": 0.6076806174946215,
+        "brier": 0.08905270845491799,
+        "brier_hi": 0.09902055737762194,
+        "brier_lo": 0.07872279407064761,
+        "captura_top10": 0.20760278106542454,
+        "lift_top10": 2.0836731355233753,
+        "modelo": "arvore",
+        "n": 1578,
+        "p_media": 0.12790676671195808,
+        "peso": "ipw",
+        "pr_auc": 0.16676522011273584,
+        "publico": "P2",
+        "taxa_base": 0.10075310773203891
+      },
+      {
+        "Modelo": "Random Forest",
+        "Público": "P2",
+        "auc": 0.6589398084534752,
+        "auc_hi": 0.7028965624519676,
+        "auc_lo": 0.6191254442559866,
+        "brier": 0.08808585323144173,
+        "brier_hi": 0.09788817235819067,
+        "brier_lo": 0.07740606429548484,
+        "captura_top10": 0.21234612090078187,
+        "lift_top10": 2.1336845479605793,
+        "modelo": "rf",
+        "n": 1578,
+        "p_media": 0.12338472006570127,
+        "peso": "ipw",
+        "pr_auc": 0.20784257891068494,
+        "publico": "P2",
+        "taxa_base": 0.10075310773203891
+      },
+      {
+        "Modelo": "LightGBM",
+        "Público": "P2",
+        "auc": 0.6716702010027221,
+        "auc_hi": 0.715819673075011,
+        "auc_lo": 0.6306905925410146,
+        "brier": 0.08729262722208023,
+        "brier_hi": 0.09719338504122169,
+        "brier_lo": 0.0769084444997582,
+        "captura_top10": 0.22369253789266655,
+        "lift_top10": 2.2458485405784443,
+        "modelo": "lgbm",
+        "n": 1578,
+        "p_media": 0.1252692003763568,
+        "peso": "ipw",
+        "pr_auc": 0.2187234705963621,
+        "publico": "P2",
+        "taxa_base": 0.10075310773203891
+      }
+    ],
+    "data-8235b98a39405868413d09db220faeb9": [
+      {
+        "Modelo": "Logística",
+        "Público": "P1",
+        "auc": 0.6474396298713874,
+        "auc_hi": 0.6897123309502614,
+        "auc_lo": 0.6037833780006172,
+        "brier": 0.11520093441811767,
+        "brier_hi": 0.1264049457953325,
+        "brier_lo": 0.10506776797638512,
+        "captura_top10": 0.204153325749531,
+        "lift_top10": 2.048164841833779,
+        "modelo": "logistica",
+        "n": 1371,
+        "p_media": 0.18751902076017846,
+        "peso": "ipw",
+        "pr_auc": 0.23785361183352455,
+        "publico": "P1",
+        "taxa_base": 0.13457059593271886
+      },
+      {
+        "Modelo": "Árvore",
+        "Público": "P1",
+        "auc": 0.6201728471328507,
+        "auc_hi": 0.6628437132959161,
+        "auc_lo": 0.5818302226877793,
+        "brier": 0.11565345628631511,
+        "brier_hi": 0.12672971778868217,
+        "brier_lo": 0.10534489375974802,
+        "captura_top10": 0.1583580619574177,
+        "lift_top10": 1.5921693656244142,
+        "modelo": "arvore",
+        "n": 1371,
+        "p_media": 0.1802738783779849,
+        "peso": "ipw",
+        "pr_auc": 0.18687765203668172,
+        "publico": "P1",
+        "taxa_base": 0.13457059593271886
+      },
+      {
+        "Modelo": "Random Forest",
+        "Público": "P1",
+        "auc": 0.6363981608376259,
+        "auc_hi": 0.6806139473375988,
+        "auc_lo": 0.5917842213940112,
+        "brier": 0.11550819032532006,
+        "brier_hi": 0.12656544313985804,
+        "brier_lo": 0.1051716204276376,
+        "captura_top10": 0.2014867763455992,
+        "lift_top10": 2.030100689697839,
+        "modelo": "rf",
+        "n": 1371,
+        "p_media": 0.1873561513008685,
+        "peso": "ipw",
+        "pr_auc": 0.23678009406656433,
+        "publico": "P1",
+        "taxa_base": 0.13457059593271886
+      },
+      {
+        "Modelo": "LightGBM",
+        "Público": "P1",
+        "auc": 0.6654068944920948,
+        "auc_hi": 0.7074517183382039,
+        "auc_lo": 0.6215691895174285,
+        "brier": 0.11337205194229358,
+        "brier_hi": 0.1240574653319869,
+        "brier_lo": 0.10301986249207135,
+        "captura_top10": 0.21365139186166385,
+        "lift_top10": 2.1369956504218526,
+        "modelo": "lgbm",
+        "n": 1371,
+        "p_media": 0.18639384294811814,
+        "peso": "ipw",
+        "pr_auc": 0.2612862609188794,
+        "publico": "P1",
+        "taxa_base": 0.13457059593271886
+      }
+    ]
+  },
+  "hconcat": [
+    {
+      "data": {
+        "name": "data-8235b98a39405868413d09db220faeb9"
+      },
+      "height": 120,
+      "layer": [
+        {
+          "encoding": {
+            "x": {
+              "field": "auc_lo",
+              "scale": {
+                "domain": [
+                  0.5,
+                  0.8
+                ]
+              },
+              "title": "AUC (IC95% bootstrap)",
+              "type": "quantitative"
+            },
+            "x2": {
+              "field": "auc_hi"
+            },
+            "y": {
+              "field": "Modelo",
+              "sort": [
+                "Logística",
+                "Árvore",
+                "Random Forest",
+                "LightGBM"
+              ],
+              "title": null,
+              "type": "nominal"
+            }
+          },
+          "mark": {
+            "color": "#8A939C",
+            "type": "rule"
+          }
+        },
+        {
+          "encoding": {
+            "x": {
+              "field": "auc",
+              "type": "quantitative"
+            },
+            "y": {
+              "field": "Modelo",
+              "sort": [
+                "Logística",
+                "Árvore",
+                "Random Forest",
+                "LightGBM"
+              ],
+              "title": null,
+              "type": "nominal"
+            }
+          },
+          "mark": {
+            "color": "#3A5BD9",
+            "filled": true,
+            "size": 70,
+            "type": "point"
+          }
+        }
+      ],
+      "title": "P1",
+      "width": 220
+    },
+    {
+      "data": {
+        "name": "data-424cd2e7d2727ca633838b09a8c27075"
+      },
+      "height": 120,
+      "layer": [
+        {
+          "encoding": {
+            "x": {
+              "field": "auc_lo",
+              "scale": {
+                "domain": [
+                  0.5,
+                  0.8
+                ]
+              },
+              "title": "AUC (IC95% bootstrap)",
+              "type": "quantitative"
+            },
+            "x2": {
+              "field": "auc_hi"
+            },
+            "y": {
+              "field": "Modelo",
+              "sort": [
+                "Logística",
+                "Árvore",
+                "Random Forest",
+                "LightGBM"
+              ],
+              "title": null,
+              "type": "nominal"
+            }
+          },
+          "mark": {
+            "color": "#8A939C",
+            "type": "rule"
+          }
+        },
+        {
+          "encoding": {
+            "x": {
+              "field": "auc",
+              "type": "quantitative"
+            },
+            "y": {
+              "field": "Modelo",
+              "sort": [
+                "Logística",
+                "Árvore",
+                "Random Forest",
+                "LightGBM"
+              ],
+              "title": null,
+              "type": "nominal"
+            }
+          },
+          "mark": {
+            "color": "#3A5BD9",
+            "filled": true,
+            "size": 70,
+            "type": "point"
+          }
+        }
+      ],
+      "title": "P2",
+      "width": 220
+    },
+    {
+      "data": {
+        "name": "data-1bd3d42e9511e23ede0a0dcf04d6399e"
+      },
+      "height": 120,
+      "layer": [
+        {
+          "encoding": {
+            "x": {
+              "field": "auc_lo",
+              "scale": {
+                "domain": [
+                  0.5,
+                  0.8
+                ]
+              },
+              "title": "AUC (IC95% bootstrap)",
+              "type": "quantitative"
+            },
+            "x2": {
+              "field": "auc_hi"
+            },
+            "y": {
+              "field": "Modelo",
+              "sort": [
+                "Logística",
+                "Árvore",
+                "Random Forest",
+                "LightGBM"
+              ],
+              "title": null,
+              "type": "nominal"
+            }
+          },
+          "mark": {
+            "color": "#8A939C",
+            "type": "rule"
+          }
+        },
+        {
+          "encoding": {
+            "x": {
+              "field": "auc",
+              "type": "quantitative"
+            },
+            "y": {
+              "field": "Modelo",
+              "sort": [
+                "Logística",
+                "Árvore",
+                "Random Forest",
+                "LightGBM"
+              ],
+              "title": null,
+              "type": "nominal"
+            }
+          },
+          "mark": {
+            "color": "#3A5BD9",
+            "filled": true,
+            "size": 70,
+            "type": "point"
+          }
+        }
+      ],
+      "title": "Total",
+      "width": 220
+    }
+  ],
+  "title": {
+    "subtitle": "Braço controle da coorte de 31/07, ponderado por IPW; barra = IC95% bootstrap",
+    "text": "AUC no teste fora do tempo, por modelo e público"
+  }
+}

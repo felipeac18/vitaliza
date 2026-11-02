@@ -64,7 +64,7 @@ def _um(motor: str, uid, estado: dict, taxa_base: float) -> dict:
         else:
             r = llm.chamar(motor, [{"role": "system", "content": SISTEMA},
                                    {"role": "user", "content": _pergunta_texto(estado, taxa_base)}],
-                           TAREFA, json_schema=SCHEMA, max_tokens=60, teto_usd=TETO_USD)
+                           TAREFA, json_schema=SCHEMA, max_tokens=400, teto_usd=TETO_USD)
             p = (r["json"] or {}).get("p_churn")
         return {"user_id": uid, "motor": motor, "p": None if p is None else float(np.clip(p, 0, 1)),
                 "custo_usd": r["custo_usd"], "latencia_s": r["latencia_s"], "modelo_usado": r["modelo_usado"],
@@ -75,7 +75,7 @@ def _um(motor: str, uid, estado: dict, taxa_base: float) -> dict:
 
 
 def rodar(arena: pd.DataFrame, dicionario: dict, taxa_base: dict, motores=("jev", "gpt", "gemini", "haiku"),
-          workers: int = 8, limite: int | None = None) -> pd.DataFrame:
+          workers: int = 16, limite: int | None = None) -> pd.DataFrame:
     """Roda os motores na amostra da arena, com cache por (user_id, motor)."""
     cache = pd.read_parquet(CACHE) if CACHE.exists() else pd.DataFrame(columns=["user_id", "motor"])
     feitos = set(zip(cache["user_id"], cache["motor"])) if len(cache) else set()

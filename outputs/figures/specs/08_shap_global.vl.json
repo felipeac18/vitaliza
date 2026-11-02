@@ -1,0 +1,148 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+  "config": {
+    "axis": {
+      "domainColor": "#DCE3DF",
+      "gridColor": "#DCE3DF",
+      "labelColor": "#4A5A68",
+      "labelFont": "Archivo",
+      "labelFontSize": 12,
+      "tickColor": "#DCE3DF",
+      "titleColor": "#4A5A68",
+      "titleFont": "Archivo",
+      "titleFontSize": 12,
+      "titleFontWeight": 600
+    },
+    "background": "#FFFFFF",
+    "font": "Archivo",
+    "header": {
+      "labelColor": "#0D1B2A",
+      "labelFont": "Archivo",
+      "labelFontSize": 13,
+      "titleFontSize": 13
+    },
+    "legend": {
+      "labelColor": "#0D1B2A",
+      "labelFont": "Archivo",
+      "labelFontSize": 12,
+      "titleColor": "#4A5A68",
+      "titleFont": "Archivo",
+      "titleFontSize": 12
+    },
+    "range": {
+      "category": [
+        "#00876A",
+        "#C43B15",
+        "#3A5BD9",
+        "#8A939C"
+      ]
+    },
+    "text": {
+      "color": "#0D1B2A",
+      "font": "Archivo",
+      "fontSize": 12
+    },
+    "title": {
+      "anchor": "start",
+      "color": "#0D1B2A",
+      "font": "Archivo",
+      "fontSize": 18,
+      "fontWeight": 700,
+      "subtitleColor": "#4A5A68",
+      "subtitleFontSize": 13
+    },
+    "view": {
+      "stroke": null
+    }
+  },
+  "data": {
+    "name": "data-8e28bf7e56e579ea985b250eadfc975f"
+  },
+  "datasets": {
+    "data-8e28bf7e56e579ea985b250eadfc975f": [
+      {
+        "Feature": "Meses desde o início da assinatura vigente",
+        "feature": "x_tempo_casa_meses",
+        "shap_abs_medio": 0.2907220998675227
+      },
+      {
+        "Feature": "Dias do corte até a próxima cobrança",
+        "feature": "x_dias_ate_renovacao",
+        "shap_abs_medio": 0.24948167581582203
+      },
+      {
+        "Feature": "Posts no feed nos 3 meses antes do corte",
+        "feature": "x_posts_3m",
+        "shap_abs_medio": 0.16267182152261964
+      },
+      {
+        "Feature": "% dos treinos ao ar livre",
+        "feature": "x_pct_ar_livre",
+        "shap_abs_medio": 0.1251556413507377
+      },
+      {
+        "Feature": "1 = cobrança pela App Store",
+        "feature": "x_canal_app_store",
+        "shap_abs_medio": 0.08372788849925471
+      },
+      {
+        "Feature": "Dias com treino no último mês completo antes do corte",
+        "feature": "x_dias_ult_mes_taxa",
+        "shap_abs_medio": 0.08114037051825196
+      },
+      {
+        "Feature": "1 = anual com renovação ligada",
+        "feature": "x_publico_P2",
+        "shap_abs_medio": 0.05776715042341292
+      },
+      {
+        "Feature": "Tendência",
+        "feature": "x_tendencia",
+        "shap_abs_medio": 0.0498540125061824
+      },
+      {
+        "Feature": "Vezes que desligou a renovação automática antes do corte",
+        "feature": "x_desligou_antes",
+        "shap_abs_medio": 0.02961423037928999
+      },
+      {
+        "Feature": "Minutos de treino por mês",
+        "feature": "x_minutos_mes",
+        "shap_abs_medio": 0.02714676490096136
+      },
+      {
+        "Feature": "% dos treinos feitos com companhia; vazio se não treinou",
+        "feature": "x_pct_companhia",
+        "shap_abs_medio": 0.025467631959124885
+      },
+      {
+        "Feature": "Treinos nos 3 meses antes do corte",
+        "feature": "x_treinos_3m",
+        "shap_abs_medio": 0.024902420875760566
+      }
+    ]
+  },
+  "encoding": {
+    "x": {
+      "field": "shap_abs_medio",
+      "title": "|SHAP| médio (log-odds)",
+      "type": "quantitative"
+    },
+    "y": {
+      "field": "Feature",
+      "sort": "-x",
+      "title": null,
+      "type": "nominal"
+    }
+  },
+  "height": 300,
+  "mark": {
+    "color": "#3A5BD9",
+    "type": "bar"
+  },
+  "title": {
+    "subtitle": "Importância global por SHAP no teste (controle da coorte de 31/07)",
+    "text": "O que mais move o risco no LightGBM"
+  },
+  "width": 420
+}

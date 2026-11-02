@@ -1,0 +1,646 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+  "config": {
+    "axis": {
+      "domainColor": "#DCE3DF",
+      "gridColor": "#DCE3DF",
+      "labelColor": "#4A5A68",
+      "labelFont": "Archivo",
+      "labelFontSize": 12,
+      "tickColor": "#DCE3DF",
+      "titleColor": "#4A5A68",
+      "titleFont": "Archivo",
+      "titleFontSize": 12,
+      "titleFontWeight": 600
+    },
+    "background": "#FFFFFF",
+    "font": "Archivo",
+    "header": {
+      "labelColor": "#0D1B2A",
+      "labelFont": "Archivo",
+      "labelFontSize": 13,
+      "titleFontSize": 13
+    },
+    "legend": {
+      "labelColor": "#0D1B2A",
+      "labelFont": "Archivo",
+      "labelFontSize": 12,
+      "titleColor": "#4A5A68",
+      "titleFont": "Archivo",
+      "titleFontSize": 12
+    },
+    "range": {
+      "category": [
+        "#00876A",
+        "#C43B15",
+        "#3A5BD9",
+        "#8A939C"
+      ]
+    },
+    "text": {
+      "color": "#0D1B2A",
+      "font": "Archivo",
+      "fontSize": 12
+    },
+    "title": {
+      "anchor": "start",
+      "color": "#0D1B2A",
+      "font": "Archivo",
+      "fontSize": 18,
+      "fontWeight": 700,
+      "subtitleColor": "#4A5A68",
+      "subtitleFontSize": 13
+    },
+    "view": {
+      "stroke": null
+    }
+  },
+  "datasets": {
+    "data-3a67e9534a94bafe3ba8ebf835ddf4bd": [
+      {
+        "Modelo": "Logística",
+        "Público": "P2",
+        "bin": 0,
+        "modelo": "logistica",
+        "n": 158,
+        "p_media": 0.05154423592669483,
+        "publico": "P2",
+        "taxa_obs": 0.05659863842551165
+      },
+      {
+        "Modelo": "Logística",
+        "Público": "P2",
+        "bin": 1,
+        "modelo": "logistica",
+        "n": 158,
+        "p_media": 0.07324036461107689,
+        "publico": "P2",
+        "taxa_obs": 0.06969829306990077
+      },
+      {
+        "Modelo": "Logística",
+        "Público": "P2",
+        "bin": 2,
+        "modelo": "logistica",
+        "n": 158,
+        "p_media": 0.08827651376761494,
+        "publico": "P2",
+        "taxa_obs": 0.07426617081564835
+      },
+      {
+        "Modelo": "Logística",
+        "Público": "P2",
+        "bin": 3,
+        "modelo": "logistica",
+        "n": 157,
+        "p_media": 0.10190920440310279,
+        "publico": "P2",
+        "taxa_obs": 0.10255225012814267
+      },
+      {
+        "Modelo": "Logística",
+        "Público": "P2",
+        "bin": 4,
+        "modelo": "logistica",
+        "n": 158,
+        "p_media": 0.11266593302597801,
+        "publico": "P2",
+        "taxa_obs": 0.1119781555165544
+      },
+      {
+        "Modelo": "Logística",
+        "Público": "P2",
+        "bin": 5,
+        "modelo": "logistica",
+        "n": 158,
+        "p_media": 0.12599664971234345,
+        "publico": "P2",
+        "taxa_obs": 0.09463089487352205
+      },
+      {
+        "Modelo": "Logística",
+        "Público": "P2",
+        "bin": 6,
+        "modelo": "logistica",
+        "n": 157,
+        "p_media": 0.1417385009449537,
+        "publico": "P2",
+        "taxa_obs": 0.1180105408958341
+      },
+      {
+        "Modelo": "Logística",
+        "Público": "P2",
+        "bin": 7,
+        "modelo": "logistica",
+        "n": 158,
+        "p_media": 0.15644722894332805,
+        "publico": "P2",
+        "taxa_obs": 0.1217313914555237
+      },
+      {
+        "Modelo": "Logística",
+        "Público": "P2",
+        "bin": 8,
+        "modelo": "logistica",
+        "n": 158,
+        "p_media": 0.17836467003272505,
+        "publico": "P2",
+        "taxa_obs": 0.10698886047153279
+      },
+      {
+        "Modelo": "Logística",
+        "Público": "P2",
+        "bin": 9,
+        "modelo": "logistica",
+        "n": 158,
+        "p_media": 0.23164593913562279,
+        "publico": "P2",
+        "taxa_obs": 0.14877311871578697
+      },
+      {
+        "Modelo": "LightGBM",
+        "Público": "P2",
+        "bin": 0,
+        "modelo": "lgbm",
+        "n": 158,
+        "p_media": 0.021494666170481305,
+        "publico": "P2",
+        "taxa_obs": 0.006401180936380299
+      },
+      {
+        "Modelo": "LightGBM",
+        "Público": "P2",
+        "bin": 1,
+        "modelo": "lgbm",
+        "n": 158,
+        "p_media": 0.052921581625487914,
+        "publico": "P2",
+        "taxa_obs": 0.06194172544959708
+      },
+      {
+        "Modelo": "LightGBM",
+        "Público": "P2",
+        "bin": 2,
+        "modelo": "lgbm",
+        "n": 158,
+        "p_media": 0.0744266834290882,
+        "publico": "P2",
+        "taxa_obs": 0.06246679922166077
+      },
+      {
+        "Modelo": "LightGBM",
+        "Público": "P2",
+        "bin": 3,
+        "modelo": "lgbm",
+        "n": 157,
+        "p_media": 0.08768850822143995,
+        "publico": "P2",
+        "taxa_obs": 0.07049024087407522
+      },
+      {
+        "Modelo": "LightGBM",
+        "Público": "P2",
+        "bin": 4,
+        "modelo": "lgbm",
+        "n": 158,
+        "p_media": 0.10162702194849323,
+        "publico": "P2",
+        "taxa_obs": 0.09356576408704784
+      },
+      {
+        "Modelo": "LightGBM",
+        "Público": "P2",
+        "bin": 5,
+        "modelo": "lgbm",
+        "n": 158,
+        "p_media": 0.11696259512195865,
+        "publico": "P2",
+        "taxa_obs": 0.08955009821522074
+      },
+      {
+        "Modelo": "LightGBM",
+        "Público": "P2",
+        "bin": 6,
+        "modelo": "lgbm",
+        "n": 157,
+        "p_media": 0.1356121338990827,
+        "publico": "P2",
+        "taxa_obs": 0.12346251926475703
+      },
+      {
+        "Modelo": "LightGBM",
+        "Público": "P2",
+        "bin": 7,
+        "modelo": "lgbm",
+        "n": 158,
+        "p_media": 0.15795009602815352,
+        "publico": "P2",
+        "taxa_obs": 0.12754335533940508
+      },
+      {
+        "Modelo": "LightGBM",
+        "Público": "P2",
+        "bin": 8,
+        "modelo": "lgbm",
+        "n": 158,
+        "p_media": 0.1952856690820358,
+        "publico": "P2",
+        "taxa_obs": 0.14539166564611156
+      },
+      {
+        "Modelo": "LightGBM",
+        "Público": "P2",
+        "bin": 9,
+        "modelo": "lgbm",
+        "n": 158,
+        "p_media": 0.3061068363564303,
+        "publico": "P2",
+        "taxa_obs": 0.22481126824098985
+      }
+    ],
+    "data-924976154110050faa3e03de19bf10e4": [
+      {
+        "x": 0.0,
+        "y": 0.0
+      },
+      {
+        "x": 0.3614658836645837,
+        "y": 0.3614658836645837
+      }
+    ],
+    "data-ae766937ab545e9cc5fc86df9fa6b73e": [
+      {
+        "Modelo": "Logística",
+        "Público": "P1",
+        "bin": 0,
+        "modelo": "logistica",
+        "n": 138,
+        "p_media": 0.08445121226715314,
+        "publico": "P1",
+        "taxa_obs": 0.06547571398664383
+      },
+      {
+        "Modelo": "Logística",
+        "Público": "P1",
+        "bin": 1,
+        "modelo": "logistica",
+        "n": 137,
+        "p_media": 0.11865425602365975,
+        "publico": "P1",
+        "taxa_obs": 0.06836534284802999
+      },
+      {
+        "Modelo": "Logística",
+        "Público": "P1",
+        "bin": 2,
+        "modelo": "logistica",
+        "n": 137,
+        "p_media": 0.1406777609018505,
+        "publico": "P1",
+        "taxa_obs": 0.07887291705674034
+      },
+      {
+        "Modelo": "Logística",
+        "Público": "P1",
+        "bin": 3,
+        "modelo": "logistica",
+        "n": 137,
+        "p_media": 0.15820818093457523,
+        "publico": "P1",
+        "taxa_obs": 0.08820227376215703
+      },
+      {
+        "Modelo": "Logística",
+        "Público": "P1",
+        "bin": 4,
+        "modelo": "logistica",
+        "n": 137,
+        "p_media": 0.17604685681908327,
+        "publico": "P1",
+        "taxa_obs": 0.09560385966549671
+      },
+      {
+        "Modelo": "Logística",
+        "Público": "P1",
+        "bin": 5,
+        "modelo": "logistica",
+        "n": 137,
+        "p_media": 0.19431841482460588,
+        "publico": "P1",
+        "taxa_obs": 0.18361921679035498
+      },
+      {
+        "Modelo": "Logística",
+        "Público": "P1",
+        "bin": 6,
+        "modelo": "logistica",
+        "n": 137,
+        "p_media": 0.2114318283638863,
+        "publico": "P1",
+        "taxa_obs": 0.13909656063904996
+      },
+      {
+        "Modelo": "Logística",
+        "Público": "P1",
+        "bin": 7,
+        "modelo": "logistica",
+        "n": 137,
+        "p_media": 0.2297724641911634,
+        "publico": "P1",
+        "taxa_obs": 0.15487200448826607
+      },
+      {
+        "Modelo": "Logística",
+        "Público": "P1",
+        "bin": 8,
+        "modelo": "logistica",
+        "n": 137,
+        "p_media": 0.25448152170442956,
+        "publico": "P1",
+        "taxa_obs": 0.1881448149079638
+      },
+      {
+        "Modelo": "Logística",
+        "Público": "P1",
+        "bin": 9,
+        "modelo": "logistica",
+        "n": 137,
+        "p_media": 0.3040568495556706,
+        "publico": "P1",
+        "taxa_obs": 0.2813267149891731
+      },
+      {
+        "Modelo": "LightGBM",
+        "Público": "P1",
+        "bin": 0,
+        "modelo": "lgbm",
+        "n": 138,
+        "p_media": 0.07571908788196711,
+        "publico": "P1",
+        "taxa_obs": 0.02934923352598899
+      },
+      {
+        "Modelo": "LightGBM",
+        "Público": "P1",
+        "bin": 1,
+        "modelo": "lgbm",
+        "n": 137,
+        "p_media": 0.1102539203637902,
+        "publico": "P1",
+        "taxa_obs": 0.0946133033567301
+      },
+      {
+        "Modelo": "LightGBM",
+        "Público": "P1",
+        "bin": 2,
+        "modelo": "lgbm",
+        "n": 137,
+        "p_media": 0.1303186959120166,
+        "publico": "P1",
+        "taxa_obs": 0.0670482033244243
+      },
+      {
+        "Modelo": "LightGBM",
+        "Público": "P1",
+        "bin": 3,
+        "modelo": "lgbm",
+        "n": 137,
+        "p_media": 0.1493820010043784,
+        "publico": "P1",
+        "taxa_obs": 0.05829072429581481
+      },
+      {
+        "Modelo": "LightGBM",
+        "Público": "P1",
+        "bin": 4,
+        "modelo": "lgbm",
+        "n": 137,
+        "p_media": 0.16896051662334907,
+        "publico": "P1",
+        "taxa_obs": 0.12457012753527053
+      },
+      {
+        "Modelo": "LightGBM",
+        "Público": "P1",
+        "bin": 5,
+        "modelo": "lgbm",
+        "n": 137,
+        "p_media": 0.18570464634078293,
+        "publico": "P1",
+        "taxa_obs": 0.13437979774016806
+      },
+      {
+        "Modelo": "LightGBM",
+        "Público": "P1",
+        "bin": 6,
+        "modelo": "lgbm",
+        "n": 137,
+        "p_media": 0.2046922953370284,
+        "publico": "P1",
+        "taxa_obs": 0.20454902292621788
+      },
+      {
+        "Modelo": "LightGBM",
+        "Público": "P1",
+        "bin": 7,
+        "modelo": "lgbm",
+        "n": 137,
+        "p_media": 0.2269227107244293,
+        "publico": "P1",
+        "taxa_obs": 0.16200001728242466
+      },
+      {
+        "Modelo": "LightGBM",
+        "Público": "P1",
+        "bin": 8,
+        "modelo": "lgbm",
+        "n": 137,
+        "p_media": 0.26040387385955943,
+        "publico": "P1",
+        "taxa_obs": 0.17478005599290394
+      },
+      {
+        "Modelo": "LightGBM",
+        "Público": "P1",
+        "bin": 9,
+        "modelo": "lgbm",
+        "n": 137,
+        "p_media": 0.34425322253769874,
+        "publico": "P1",
+        "taxa_obs": 0.2890571679242196
+      }
+    ]
+  },
+  "hconcat": [
+    {
+      "height": 300,
+      "layer": [
+        {
+          "data": {
+            "name": "data-924976154110050faa3e03de19bf10e4"
+          },
+          "encoding": {
+            "x": {
+              "field": "x",
+              "type": "quantitative"
+            },
+            "y": {
+              "field": "y",
+              "type": "quantitative"
+            }
+          },
+          "mark": {
+            "color": "#8A939C",
+            "strokeDash": [
+              4,
+              4
+            ],
+            "type": "line"
+          }
+        },
+        {
+          "data": {
+            "name": "data-ae766937ab545e9cc5fc86df9fa6b73e"
+          },
+          "encoding": {
+            "color": {
+              "field": "Modelo",
+              "scale": {
+                "domain": [
+                  "Logística",
+                  "LightGBM"
+                ],
+                "range": [
+                  "#8A939C",
+                  "#3A5BD9"
+                ]
+              },
+              "type": "nominal"
+            },
+            "x": {
+              "axis": {
+                "format": "%"
+              },
+              "field": "p_media",
+              "scale": {
+                "domain": [
+                  0,
+                  0.3614658836645837
+                ]
+              },
+              "title": "Probabilidade prevista (média do decil)",
+              "type": "quantitative"
+            },
+            "y": {
+              "axis": {
+                "format": "%"
+              },
+              "field": "taxa_obs",
+              "scale": {
+                "domain": [
+                  0,
+                  0.3614658836645837
+                ]
+              },
+              "title": "Taxa observada no controle (IPW)",
+              "type": "quantitative"
+            }
+          },
+          "mark": {
+            "point": true,
+            "type": "line"
+          }
+        }
+      ],
+      "title": "P1",
+      "width": 300
+    },
+    {
+      "height": 300,
+      "layer": [
+        {
+          "data": {
+            "name": "data-924976154110050faa3e03de19bf10e4"
+          },
+          "encoding": {
+            "x": {
+              "field": "x",
+              "type": "quantitative"
+            },
+            "y": {
+              "field": "y",
+              "type": "quantitative"
+            }
+          },
+          "mark": {
+            "color": "#8A939C",
+            "strokeDash": [
+              4,
+              4
+            ],
+            "type": "line"
+          }
+        },
+        {
+          "data": {
+            "name": "data-3a67e9534a94bafe3ba8ebf835ddf4bd"
+          },
+          "encoding": {
+            "color": {
+              "field": "Modelo",
+              "scale": {
+                "domain": [
+                  "Logística",
+                  "LightGBM"
+                ],
+                "range": [
+                  "#8A939C",
+                  "#3A5BD9"
+                ]
+              },
+              "type": "nominal"
+            },
+            "x": {
+              "axis": {
+                "format": "%"
+              },
+              "field": "p_media",
+              "scale": {
+                "domain": [
+                  0,
+                  0.3614658836645837
+                ]
+              },
+              "title": "Probabilidade prevista (média do decil)",
+              "type": "quantitative"
+            },
+            "y": {
+              "axis": {
+                "format": "%"
+              },
+              "field": "taxa_obs",
+              "scale": {
+                "domain": [
+                  0,
+                  0.3614658836645837
+                ]
+              },
+              "title": "Taxa observada no controle (IPW)",
+              "type": "quantitative"
+            }
+          },
+          "mark": {
+            "point": true,
+            "type": "line"
+          }
+        }
+      ],
+      "title": "P2",
+      "width": 300
+    }
+  ],
+  "title": {
+    "subtitle": "Decis da probabilidade calibrada (platt); linha tracejada = calibração perfeita",
+    "text": "Calibração no teste fora do tempo (coorte de 31/07, controle)"
+  }
+}

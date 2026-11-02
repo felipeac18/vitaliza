@@ -6,7 +6,7 @@ pytestmark = pytest.mark.sem_dados
 
 
 def test_importa_modulos():
-    import vitaliza.asof, vitaliza.campaign, vitaliza.clusters, vitaliza.extracao, vitaliza.features, vitaliza.io, vitaliza.viz  # noqa: F401
+    import vitaliza.asof, vitaliza.campaign, vitaliza.clusters, vitaliza.extracao, vitaliza.features, vitaliza.io, vitaliza.modelo, vitaliza.viz  # noqa: F401
 
 
 def test_fuso_e_valor():
