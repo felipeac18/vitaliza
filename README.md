@@ -2,7 +2,7 @@
 
 Case do MBA em IA e Dados (Inteli, Módulo 2). Este repositório guarda:
 - a EDA da Semana 5;
-- o motor de retenção da Semana 10: um modelo preditivo de churn, uma regra de decisão π com lucro, uma GenAI com guardrails e um app Marimo.
+- o motor de retenção da Semana 10: um modelo preditivo de churn, uma regra de decisão π com lucro e canal por cliente, uma GenAI com guardrails, três experimentos com holdout e um app Marimo.
 
 > **Ideia central:** a mesma mensagem segura um assinante e acorda outro. O lucro da retenção está em saber a quem falar, com o quê, e a quem calar.
 
@@ -11,14 +11,15 @@ Case do MBA em IA e Dados (Inteli, Módulo 2). Este repositório guarda:
 | Camada | O que decide | Onde |
 |---|---|---|
 | **Estrato** (campanha de 10/08) | **Se** contatar e **qual** oferta. O desafio é o padrão no mensal (P1) e no anual ativo (P2 ativo); o anual parado fica quieto ("não perturbe") | `notebooks/05`, decisões 28–30 |
-| **Risco** (LightGBM calibrado) | **A ordem** da fila e o ganho esperado (p em nível, [H]) | `notebooks/08`, `docs/model_card.md` |
+| **Risco** (LightGBM do backtest + Platt de produção) | **A ordem** da fila e o ganho esperado (p em nível, [H]); horizonte de 60 dias | `notebooks/08` e `11`, decisão 51, `docs/model_card.md` |
+| **Canal** (regra π) | P1 e P2: e-mail no dia 0 e push no dia 3. R: WhatsApp (E2) ou ligação do CS (E3), dentro dos tetos | `notebooks/12`, decisão 59 |
 | **Persona** (k-means + Ward) | **Como falar**: o tom do briefing da GenAI | `notebooks/04` |
-| **GenAI** (Claude Haiku 5.5 + Jev) | Texto em JSON com guardrails; o Jev faz triagem, tom e revisão humana | `notebooks/13` ⏳ |
+| **GenAI** (GPT-6 Luna + Jev) | Texto em JSON com guardrails, com versão principal e alternativa; o Jev verifica culpa e voz e manda para revisão humana abaixo de 0,65 | `notebooks/13`, decisões 44–46 e 58 |
 
 **Os três públicos em 30/09** (`results.json: base.publico_*`)
 - **P1:** mensal com renovação ligada, 6.107.
 - **P2:** anual com renovação ligada, 6.396.
-- **R:** renovação desligada, 2.250. Fica fora do modelo de risco e é o alvo do experimento E2.
+- **R:** renovação desligada, 2.250. Fica fora do modelo de risco e é o alvo dos experimentos E2 e E3.
 
 ## Arquitetura
 
@@ -26,29 +27,44 @@ Case do MBA em IA e Dados (Inteli, Módulo 2). Este repositório guarda:
 flowchart LR
   A[Data room<br/>CSVs · parquet · heatmaps] --> B[Base as-of<br/>fusos em BRT · P1 · P2 · R]
   B --> C[Extração do onboarding<br/>torneio: regex vence · posts por regex]
-  B --> D[Features por corte<br/>31/01–31/05 · 31/07 · 30/09]
+  B --> D[Features por corte<br/>31/01–31/05 · 31/07 · 30/09<br/>heatmaps só para o texto]
   C --> D
-  D --> E[Modelo de risco<br/>logística → árvore → RF → LightGBM<br/>Platt de produção · SHAP]
-  D --> T{{Torneio de motores<br/>LightGBM × Jev × GPT × Gemini × Haiku}}
+  D --> E[Modelo de risco<br/>LightGBM do backtest<br/>+ Platt de produção · SHAP · 60 dias]
+  D --> T{{Torneio de motores<br/>LightGBM × Jev × GPT × Gemini × Haiku<br/>AUC e lucro π}}
   T -->|LightGBM vence o risco| E
-  T -->|Jev fica com as decisões de texto| J
+  T -->|Jev fica com a verificação do texto| J
   F[Campanha 10/08<br/>uplift por estrato + IC] --> G
-  E --> G[Regra π<br/>estrato escolhe oferta · risco ordena<br/>tetos WhatsApp/CS · R$ 40 mil]
-  G --> H[GenAI · Claude Haiku 5.5<br/>briefing da persona · JSON]
-  H --> J[Jev · Decisions API<br/>guardrails · tom · revisão humana]
-  J --> I[App Marimo · HF Space privado<br/>Carteira · Ficha · ROI]
+  E --> G[Regra π<br/>estrato escolhe oferta · risco ordena<br/>R$ 40 mil · fadiga]
+  G --> CH{Canal por cliente}
+  CH -->|P1 · P2| EM[E-mail dia 0 + push dia 3<br/>1 push/semana]
+  CH -->|R · E2| WA[WhatsApp<br/>873 de 1.500/mês]
+  CH -->|R · E3| CS[Ligação do CS<br/>155 de 300/mês]
+  G --> X[Experimentos<br/>E1 cupom × desafio 80/20 · E2 WhatsApp R<br/>E3 ligação CS · holdout 10%]
+  EM --> H[GenAI · GPT-6 Luna<br/>briefing da persona · JSON<br/>principal + alternativa]
+  WA --> H
+  CS --> H
+  H --> J[Jev · Decisions API<br/>culpa · voz · revisão humana]
+  J --> I[App Marimo · HF Space privado<br/>Carteira · Ficha com re-score ao vivo · ROI]
   G --> I
-  G --> X[Experimentos<br/>E1 cupom × desafio · E2 WhatsApp R<br/>holdout permanente 10%]
-  K[GitHub Actions<br/>CI · cron /health] -.-> I
+  K[GitHub Actions<br/>CI: 90 testes] -.-> I
   H -.-> L[(custos_api.jsonl)]
   T -.-> L
   E -.-> M[(model card · results.json)]
 ```
 
-**Padrões de uso da API**
-- **Mensagens pré-geradas em lote:** visitar o app não custa nada.
-- **Geração ao vivo:** até 5 por sessão e US$ 0,50 por dia.
-- **Falhas:** sem chave, o app entra em modo demo; se a API cair, usa o cache e depois um template (plano, seção 4).
+**O app** (`app/app.py`)
+- **Carteira:** filas P1, P2, R e "deixar quieto", com canal e braço de cada cliente.
+- **Ficha:**
+  - re-score ao vivo (dias de uso, posts e conexões mexem no p̂ e na posição da fila);
+  - 3 fatores SHAP;
+  - mensagem pré-gerada no canal da regra e uma **versão alternativa** em outro canal;
+  - roteiro de ligação para o E3.
+- **ROI:** cenários e curva.
+
+**Uso da API**
+- As mensagens são pré-geradas para os 3.000 de maior ganho (decisão 58): visitar o app não custa nada.
+- Geração ao vivo: até 5 por sessão e US$ 0,50 por dia.
+- Sem chave, o app entra em modo demo. Se a API cair, usa as mensagens pré-geradas e depois um template.
 
 ## Como rodar
 
@@ -58,14 +74,16 @@ python -m playwright install chromium
 ```
 
 - **Dados.** Os dados brutos **não** estão no repositório. Coloque o data room em `../Case/Exhibits - Módulo 2-.../Exhibits - Módulo 2/` (o caminho fica em `src/vitaliza/io.py`).
-- **Chaves.** As chamadas de LLM (notebooks 09, 10 e 13) usam a chave do OpenRouter, lida por `src/vitaliza/llm.py`. Sem chave, os notebooks 09 e 10 leem as respostas em cache e não gastam.
+- **Chaves.** As chamadas de LLM (notebooks 09, 10 e 13) usam a chave do OpenRouter, lida por `src/vitaliza/llm.py`. Sem chave, os notebooks leem as respostas em cache e não gastam.
 
 ```bash
 python tools/build_nb.py notebooks/0*.py notebooks/1*.py   # executa os notebooks e grava outputs/
 python tools/gerar_premissas.py                            # premissas.json (Excel + app)
+python tools/gerar_excel.py                                # reports/s10/Vitaliza_ROI_S10.xlsx
 python tools/export_app_data.py                            # app/data/ só com agregados e a amostra da arena
-PYTHONPATH=src python -m pytest -q tests                   # leakage, fusos, regras puras
-python reports/s5/build.py --pdf                           # report e deck da S5 a partir de results.json
+PYTHONPATH=src python -m pytest -q tests                   # 90 testes
+python reports/s5/build.py --pdf                           # report e deck da S5
+python reports/s10/build.py                                # Plano de Intervenção da S10
 marimo run app/app.py                                      # app local
 ```
 
@@ -83,10 +101,11 @@ marimo run app/app.py                                      # app local
 | 08 | `08_backtest` | Backtest do risco: teste fora do tempo com IPW, os 254, calibração de produção, SHAP, pontos de operação, uplift por tercil | `backtest` |
 | 09 | `09_torneio_extracao` | Torneio de extração (regex × Jev × GPT × Gemini × Haiku) nos 50 rótulos; McNemar | `extracao_torneio` |
 | 10 | `10_torneio_risco` | Torneio de motores de risco na arena de 2.000; AUC, empilhamento, custo e latência | `torneio_risco` |
-| 11 | `11_treino_final` ⏳ | Treino final na coorte de 31/07 (sorteados, braço como covariável, 50 dias); pontuação de 30/09 | a completar quando o notebook 11 fechar |
-| 12 | `12_regra_pi` | Regra π: curva de lucro de 3 políticas, lucro de cada motor, carteira de 30/09, sensibilidade | `politica` |
-| 13 | `13_genai` ⏳ | Mensagens pré-geradas, guardrails, contrafactuais, avaliação cega, custo | a completar quando o notebook 13 fechar |
-| 14 | `14_experimentos` | E1 (cupom × desafio no P1), E2 (WhatsApp no R) e holdout de 10%: MDE, poder, guardrails, critério | `experimentos` |
+| 11 | `11_treino_final` | Modelo do plano (sorteados, braço, 50 dias) × modelo do backtest; heatmaps (pixels) testados e deixados fora; score de 30/09 | `treino_final` |
+| 12 | `12_regra_pi` | Regra π: curva de lucro de 3 políticas, lucro de cada motor, onde o modelo paga, carteira de 30/09 com canal, dano evitado, sensibilidade | `politica` |
+| 13 | `13_avaliacao_genai` | Gerador (GPT-6 Luna × Haiku), guardrails em 100%, 20 contrafactuais, juiz cego, pré-geração e custo | `genai` |
+| 14 | `14_experimentos` | E1 (cupom × desafio no P1), E2 (WhatsApp no R), E3 (ligação do CS) e holdout de 10%: MDE, poder, gates, critério | `experimentos` |
+| 15 | `15_roi_bootstrap` | ROI: valor de uma onda, fluxo de caixa, payback e bootstrap de P(lucro > 0) por cenário | `roi` |
 
 ## Código
 
@@ -96,67 +115,75 @@ marimo run app/app.py                                      # app local
 | `src/vitaliza/asof.py` | Status de cada assinatura numa data, só com eventos anteriores; três públicos (P1, P2, R) |
 | `src/vitaliza/features.py` | Features de comportamento por data de corte |
 | `src/vitaliza/modelo.py` | Rótulo por público, features extras e de texto, a sequência de modelos, calibração, IPW, SHAP, pontos de operação, uplift por tercil |
+| `src/vitaliza/treino_final.py`, `heatmaps.py` | Modelo do plano para robustez; features de pixels dos mapas de calor |
+| `src/vitaliza/politica.py` | Regra π: ganho, corte no pico, canal, braços dos experimentos por hash, orçamento |
+| `src/vitaliza/roi.py` | P&L em dois blocos (política − aprendizado), fluxo de caixa e bootstrap |
+| `src/vitaliza/mensagens.py` | Prompt, guardrails determinísticos, Jev verificador, fallback de template, pré-geração |
 | `src/vitaliza/campaign.py` | Efeito contra o controle com IC95%, teste z e correção de Holm |
-| `src/vitaliza/clusters.py` | k-means (log1p + padronização, sem plano e canal), estabilidade, Ward e árvore rasa que explica os grupos |
+| `src/vitaliza/clusters.py` | k-means (log1p + padronização, sem plano e canal), estabilidade, Ward e árvore rasa |
 | `src/vitaliza/extracao.py` | Esquema de extração, regex, prompt, resolvedor de datas, avaliação e custo |
 | `src/vitaliza/llm.py` | Cliente único do OpenRouter (Jev pela Decisions API; GPT, Gemini e Haiku), com teto de gasto e log em JSONL |
 | `src/vitaliza/torneio.py` | Ficha tipada sem ids e rodada dos motores com cache |
 | `src/vitaliza/viz.py` | Tema Altair da marca Vitaliza, export SVG em pt-BR e registro em `results.json` |
-| `app/` | App Marimo (Docker, HF Space); `app/data/` só com agregados exportados |
+| `app/` | App Marimo (Docker, HF Space); `app/data/` só com agregados, a carteira e as mensagens |
 | `premissas.json` | JSON único de premissas, compartilhado entre o Excel e o app (`tools/gerar_premissas.py`) |
-| `outputs/results.json` | **Fonte única** de todo número citado no report, no deck, no model card e no Plano |
+| `outputs/results.json` | **Fonte única** de todo número citado no report, no deck, no model card, no Plano e no Excel |
 
 ## Testes e CI
 
-- **`tests/test_leakage.py`** tem 13 testes. Garantem que status, variáveis, texto e rótulo num corte não mudam quando os dados posteriores ao corte são apagados. Também cobrem:
-  - os fusos;
-  - a reconciliação com o enunciado;
-  - o braço da campanha fora das variáveis;
-  - os 254 nunca no controle;
-  - os campos estáticos declarados;
-  - pontos de operação em pessoas.
-- **`tests/test_pacote.py`:** importação, fuso e valor, Holm monotônico.
-- **`.github/workflows/ci.yml`:** a CI instala e roda os testes a cada push e PR. Os testes de dados são pulados sem o data room.
-- ⏳ **A completar quando os notebooks 12 e 13 fecharem:** testes da regra de decisão, dos guardrails e da igualdade entre o ROI em Python e o do Excel (plano, seção 2), mais o cron de `/health`.
+A rodada local de 02/11/2026 coletou e passou **90 testes**:
+
+| Arquivo | Testes | O que garante |
+|---|---|---|
+| `tests/test_leakage.py` | 30 | Status, variáveis, texto e rótulo num corte não mudam quando o dado posterior é apagado. Também cobre fusos, reconciliação, braço fora das variáveis, os 254 nunca no controle, campos estáticos e pontos de operação |
+| `tests/test_politica.py` | 12 | Regra de decisão: estrato, "não perturbe", canal, tetos, braços por hash, orçamento |
+| `tests/test_guardrails.py` | 36 | Guardrails determinísticos das mensagens: saúde, culpa, urgência, PII, números, tamanho, emojis |
+| `tests/test_roi.py` | 9 | ROI do Python = Excel = `results.json` |
+| `tests/test_pacote.py` | 3 | Importação, fuso e valor, Holm monotônico |
+
+- A CI (`.github/workflows/ci.yml`) instala e roda os testes a cada push e PR.
+- Os testes que dependem do data room são pulados quando ele não está presente.
 
 ## Custos de API
 
 Cada chamada grava uma linha em `outputs/custos_api.jsonl`: tarefa, modelo, tokens, custo em US$, latência e JSON válido. O teto por rodada está em `src/vitaliza/llm.py`.
 
-Retrato em 02/11/2026, 17:59, com 16.367 chamadas:
+Soma do log em 02/11/2026, 20:21, com 28.321 chamadas:
 
 | Tarefa | Chamadas | US$ |
 |---|---|---|
 | Torneio de risco (v1 + v2) | 16.002 | 2,26 |
+| Pré-geração de mensagens (v1 + v2) | 11.196 | 0,66 |
+| Avaliação e testes da GenAI | 763 | 0,10 |
 | Torneio de extração | 348 | 0,10 |
-| Teste de conexão, GenAI e debug | 17 | 0,004 |
-| **Total** | **16.367** | **2,36** |
+| Conexão, app ao vivo e debug | 12 | 0,004 |
+| **Total** | **28.321** | **3,12** |
 
 Para recalcular:
 
 ```bash
-python -c "import pandas as pd; d=pd.read_json('outputs/custos_api.jsonl', lines=True); print(d.groupby('tarefa').custo_usd.agg(['size','sum']), d.custo_usd.sum())"
+python -c "import pandas as pd; d=pd.read_json('outputs/custos_api.jsonl', lines=True); print(d.groupby('tarefa').custo_usd.agg(['size','sum']), len(d), d.custo_usd.sum())"
 ```
 
 **Custo em produção**
-- Re-score diário da base pelo melhor LLM: R$ 1,2 mil a 6,2 mil por ano (`torneio_risco.placar.*.brl_por_ano_base_diario`).
-- Pelo LightGBM, que venceu: zero.
-- A linha conservadora de GenAI no ROI é de R$ 500 por mês (`premissas.json: genai_mes`).
+- Mensagens: US$ 0,57 por mês para 3.000, cerca de 0,6% da linha de R$ 500 por mês do ROI (`genai.custo`).
+- Risco pelo LightGBM: R$ 0. Um LLM custaria de R$ 96 a R$ 511 por mês (`politica.torneio_lucro.placar.*.custo_inferencia_mes_brl`).
 
 ## Documentação e links
 
-- **Model card:** [`docs/model_card.md`](docs/model_card.md). Uso, dados, rótulo, backtest, métricas com IC, calibração, erros, torneio, limitações, LGPD e monitoramento.
-- **Decisões de execução:** [`decisoes.md`](decisoes.md). Cada escolha com o motivo, da 1 à 43.
-- **Experimentos:** `notebooks/14_experimentos.py` → `results.json: experimentos`.
+- **Model card:** [`docs/model_card.md`](docs/model_card.md). Uso, dados, rótulo, backtest, métricas com IC, calibração, erros, torneio em AUC e em R$, GenAI, limitações, LGPD e monitoramento.
+- **Decisões de execução:** [`decisoes.md`](decisoes.md). Da 1 à 63, cada escolha com o motivo.
+- **Pendências do Felipe:** [`NOTAS_REVISAO_FELIPE.md`](NOTAS_REVISAO_FELIPE.md).
+- **Plano de Intervenção e Excel de ROI:** `reports/s10/` (`Plano_Intervencao_S10.pdf`/`.html`, `Vitaliza_ROI_S10.xlsx`).
 - **Plano elevado:** `../02_Plano_Elevado.md`, fora do repo.
-- **App:** Hugging Face Space **privado** "Vitaliza Mod 2 MBA" (`FelipeCordeiro/vitaliza-mod2-mba`), até o professor autorizar a publicação (decisão 32).
+- **App:** Hugging Face Space **privado** "Vitaliza Mod 2 MBA" (`FelipeCordeiro/vitaliza-mod2-mba`, decisão 32). O acesso do professor está pendente com o Felipe.
 - **Código:** `github.com/felipeac18/vitaliza` (privado).
-- **Entregáveis da S5:** `reports/s5/` (report A4 e mini deck; `arquivo_v1/` guarda a v1). ⏳ S10 em `reports/s10/`.
+- **Entregáveis da S5:** `reports/s5/` (report A4 e mini deck; `arquivo_v1/` guarda a v1).
 
 ## Regras de honestidade
 
 - Cruzamento aponta suspeito, não causa. Só a campanha (sorteio) e os experimentos permitem atribuir efeito.
 - Efeito não significativo aparece oco, com "n.s."; Holm sobre todos os testes do notebook.
 - Hipóteses levam a marca **[H]**; premissas aparecem como premissas.
-- A heterogeneidade da campanha foi achada na análise, não pré-registrada. A S10 confirma com os experimentos E1 e E2 e com o holdout permanente.
+- A heterogeneidade da campanha foi achada na análise, não pré-registrada. A S10 confirma com os experimentos E1–E3 e com o holdout permanente.
 - Todo número citado vem de `outputs/results.json` ou de `premissas.json`. Nada é digitado sem fonte.

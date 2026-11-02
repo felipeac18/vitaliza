@@ -2,14 +2,13 @@
 
 **Versão:** S10, 02/11/2026.
 **Responsável:** trilha de tecnologia do grupo (Felipe Cordeiro).
-**Fonte única dos números:** `outputs/results.json`. Todo número traz a chave entre parênteses. Os prefixos de seção (`backtest.`, `campanha.`, `torneio_risco.`, `extracao_torneio.`, `experimentos.`, `base.`) são os blocos desse arquivo.
+**Fonte única dos números:** `outputs/results.json`. Todo número traz a chave entre parênteses. Os prefixos de seção (`backtest.`, `treino_final.`, `politica.`, `genai.`, `campanha.`, `torneio_risco.`, `extracao_torneio.`, `experimentos.`, `roi.`, `base.`) são os blocos desse arquivo.
 
-> **Status**
-> - Backtest, calibração, torneios e experimentos: fechados.
-> - Pendentes (marcados ⏳):
->   - treino final (notebook 11);
->   - lucro da regra π (notebook 12);
->   - avaliação da GenAI (notebook 13).
+> **Status:** notebooks 01–15 fechados. A única pendência é do Felipe: conferir 10 rótulos (seção 10, item 1, em `NOTAS_REVISAO_FELIPE.md`). Os números de `roi` podem mudar levemente enquanto o Excel alinha o E3.
+
+> **Score de produção (decisão 51).** É o LightGBM do backtest (cortes jan–mai/26, com texto e canal) mais o Platt de produção refeito no controle de 31/07, com horizonte de 60 dias (`treino_final.producao`). O "treino final" do plano (coorte de 31/07, sorteados, braço como covariável, 50 dias) virou exibição de robustez, porque ordena pior no mesmo controle e rótulo:
+> - AUC de 0,627 contra 0,689;
+> - diferença de −0,062 [−0,086; −0,039] (`treino_final.robustez.modelo_backtest.dif_auc_final_menos_backtest`, `treino_final.robustez.modelo_backtest.dif_auc_ic`).
 
 ---
 
@@ -119,7 +118,21 @@ Os pontos de operação seguem os tetos do enunciado. As contagens são de pesso
 - **Trade-off precisão × recall.**
   - Em canal escasso e caro, como CS e WhatsApp, vale a precisão: cada contato errado gasta capacidade.
   - Em canal de custo zero (push do desafio), vale o recall, limitado só pelo "não perturbe" do anual parado, que o estrato decide.
-- ⏳ **A completar quando o notebook 12 fechar:** precisão × recall em R$ (lucro por ponto de operação) e o ponto escolhido pela curva de lucro da π.
+- **Precisão × recall em R$: onde o modelo paga** (`politica.onde_o_modelo_paga`, arena de 2.000 com IPW)
+
+  | Contato | Lucro da π | Só estrato, sem modelo | Ganho do modelo sobre o estrato |
+  |---|---|---|---|
+  | 10% da base | R$ 11,1 mil | R$ 4,4 mil | R$ 6,6 mil |
+  | 20% da base | R$ 17,5 mil | R$ 8,1 mil | R$ 9,5 mil |
+  | Contato escasso (10,2%, teto de WhatsApp) | R$ 12,3 mil | R$ 3,9 mil | R$ 8,4 mil |
+  | Pico da curva | R$ 40,0 mil | R$ 40,0 mil | R$ 19 |
+
+  Chaves das linhas: `.10pct`, `.20pct`, `.escasso` e `.pico`.
+
+  **Leitura**
+  - No pico, quase todo elegível é contatado e o ganho vem do estrato.
+  - O modelo paga quando o contato é escasso ou quando a fadiga encurta a fila (decisão 56). Com fadiga pessimista de R$ 2,00, o pico cai para 84% da base e R$ 24,4 mil (`politica.onde_o_modelo_paga.fadiga`).
+  - **Ponto escolhido:** pico do lucro esperado (ganho marginal > 0, `politica.regra.corte`). Na carteira de 30/09, isso dá 11.633 contatados (`politica.carteira_30_09.resumo.contatados`).
 
 ## 6. Calibração
 
@@ -138,7 +151,11 @@ Os pontos de operação seguem os tetos do enunciado. As contagens são de pesso
   - ECE: 0,019 (`backtest.calibracao_producao.oof_global.total.ece`).
   - A ordenação não muda: AUC de 0,686 (`backtest.calibracao_producao.oof_global.total.auc`).
 - **Curva de calibração por decil:** `backtest.curva_calibracao`, com o gráfico no notebook 08.
-- ⏳ **A completar quando o notebook 11 fechar:** calibração do modelo final na coorte de 31/07 (janela de 50 dias) e coeficientes do Platt usados na pontuação de 30/09.
+- **Pontuação de 30/09.** Usa o Platt de produção com a = −1,021 e b = 0,321 (`treino_final.producao.coeficientes_platt`).
+  - p̂ média: 14,4% no P1 e 9,3% no P2 (`treino_final.producao.p_medio_por_publico.producao_60d`).
+- **Robustez: modelo do plano (50 dias)**
+  - Platt no controle fora da dobra: viés de 0,0 p.p. no total, −1,6 p.p. no P1 e +1,4 p.p. no P2 (`treino_final.calibracao.controle_oof`).
+  - Correlação de ordem com o score de produção em 30/09: 0,58 (`treino_final.producao.spearman_p_producao_vs_plano.total`).
 
 ## 7. Erros por plano e canal
 
@@ -162,7 +179,10 @@ Os números abaixo usam o LightGBM no teste com o Platt do treino, ou seja, **an
 
 **Por persona** (`backtest.erros_persona`). O modelo superestima todas as personas. O maior excesso é em "Perdendo o ritmo": p̂ média de 21,7% contra 15,4% observados.
 
-⏳ **A completar quando o notebook 11 fechar:** a mesma tabela com a calibração de produção.
+**Depois da calibração de produção.**
+- O nível é corrigido por público: +0,7 p.p. no P1 e −0,6 p.p. no P2 (`backtest.calibracao_producao.oof_global`).
+- O Platt é global e não muda a ordem dentro de cada canal: as AUCs da tabela continuam valendo.
+- `results.json` não guarda a tabela por canal recalculada. Ela é refeita a cada coorte rotulada (seção 12).
 
 ## 8. Torneio de motores (decisões 31, 34 e 36)
 
@@ -198,7 +218,13 @@ Fonte: `torneio_risco.placar.<motor>`, com os campos `auc_cru`, `dif_auc_vs_lgbm
   - o Haiku tem 8% de falha de formato (`extracao_torneio.falha_formato.haiku`).
 - **Vence o regex** (`extracao_torneio.vencedor`), que custa R$ 0 contra R$ 41 do GPT na base inteira de 63.929 respostas (`extracao_torneio.custo.gpt.brl_base_inteira`, `extracao_torneio.n_onboarding_base`).
 
-⏳ **A completar quando o notebook 12 fechar:** lucro líquido da π com as probabilidades de cada motor (critério final da decisão 31) e confirmação da decisão 36.
+**Lucro líquido da π por motor** (critério final da decisão 31, `politica.torneio_lucro.placar`, bootstrap B = 1.000). O custo de inferência já está descontado.
+- **Com contato escasso** (10,2% da base, `politica.torneio_lucro.fracao_contato_escasso`):
+  - LightGBM: R$ 12,3 mil [9,9; 15,5].
+  - Jev: R$ 5,8 mil. GPT: R$ 5,0 mil. Gemini: R$ 4,6 mil. Haiku: R$ 5,2 mil.
+  - As diferenças contra o LightGBM vão de −R$ 6,5 mil a −R$ 7,7 mil, com IC todo abaixo de zero (`.ic_dif_vs_lgbm_escasso`).
+- **Sem teto:** todos empatam perto de R$ 40 mil. Só o custo de inferência separa os motores (−R$ 116 a −R$ 530 por mês, `.dif_vs_lgbm_sem_teto_brl`).
+- **Decisão 36 confirmada em R$** (decisão 48).
 
 ## 9. Variáveis de texto (objetivo 5)
 
@@ -228,7 +254,7 @@ Fontes: `backtest.vars_texto.taxa_rotulo_treino_val`, `backtest.vars_texto.preva
    - Os 50 rótulos de referência foram feitos por um subagente Opus, às cegas: sem regex, LLM ou estrato (`extracao_torneio.rotulo`, `extracao_torneio.rotulador_viu`).
    - A concordância de 100% entre as versões v2 e v3 (`extracao_torneio.concordancia_rotulo_v2_v3`) mostra estabilidade do rotulador, não acerto.
    - n = 50: o IC do regex vai de 90% a 99,7%.
-   - ⏳ Felipe confere 10 rótulos no fim.
+   - **Pendência do Felipe:** conferir 10 dos 50 rótulos (item 1 de `NOTAS_REVISAO_FELIPE.md`).
 2. **Campos estáticos (decisão 43)**
    - `relogio_conectado` é o cadastro atual: entra em todos os cortes, embora o relógio possa ter sido conectado depois.
    - `plano_atual` é o fallback do plano.
@@ -242,11 +268,11 @@ Fontes: `backtest.vars_texto.taxa_rotulo_treino_val`, `backtest.vars_texto.preva
    - Somadas, dão 0,56: quase o mesmo que as 13 variáveis de uso e engajamento juntas (treinos, minutos, sessões, posts, conexões e proporções), que somam 0,60 (soma dos valores de `backtest.shap_global`).
    - Consequência: parte do score diz **quando** a pessoa pode sair, não **por quê**.
    - Na Ficha, o top-3 SHAP pode trazer fatores que o CRM não move. O briefing da GenAI deve priorizar os fatores de comportamento.
-5. **Janela de 50 × 60 dias**
-   - O backtest usa 2 meses-calendário (`backtest.rotulo.janela`).
-   - O treino final usa 10/08 a 29/09 (50 dias, declarado no plano, risco 2).
-   - A campanha mediu 51 dias (`campanha.janela_inicio`, `campanha.janela_fim`).
-   - As taxas não são diretamente comparáveis: a calibração de produção corrige o nível, não a forma.
+5. **Janela de 60 dias (decisão 51)**
+   - O score de produção usa o rótulo do backtest, 2 meses-calendário: para 30/09, a janela é 01/10 a 30/11 (`treino_final.producao.janela_rotulo`).
+   - Os uplifts da campanha têm 51 dias (`campanha.janela_inicio`, `campanha.janela_fim`). A π combina um p de 60 dias com um efeito de 51 dias; a premissa φ cobre o quanto o efeito persiste.
+   - O modelo de 50 dias do plano fica só como robustez.
+   - **Heatmaps fora do modelo (decisão 52).** O ganho de AUC foi de +0,004 [−0,005; 0,013] (`treino_final.regra_heatmaps`), e a correlação com o volume de treino ao ar livre é 0,73 (`treino_final.heatmaps.spearman_intensidade.ar_livre_3m`). As variáveis ficam para o texto da mensagem.
 6. **Teste pequeno e de uma coorte só**
    - Só o controle (2.949) sustenta o teste: os ICs de AUC por público têm ~0,09 de largura (`backtest.teste.lgbm.ipw.P1.auc_ic`).
    - Há um só corte fora do tempo; o segundo fold está na ordem de corte do plano.
@@ -256,7 +282,12 @@ Fontes: `backtest.vars_texto.taxa_rotulo_treino_val`, `backtest.vars_texto.preva
 8. **Heterogeneidade achada, não pré-registrada**
    - Estratos e tercis vieram da análise (`campanha.heterogeneidade_pre_registrada`).
    - As 9 interações por tercil têm menor p = 0,053 (`backtest.uplift_por_tercil.leitura.menor_p_Q`).
-   - Os experimentos confirmam (`experimentos`).
+   - Os experimentos confirmam (`experimentos`, decisões 53, 60 e 61):
+     - **E1 · cupom × desafio no P1.** Desenho 80/20: 1.009 × 4.373, MDE de 2,9 p.p. (`experimentos.e1.desenhos`). Objetivo primário: medir o resgate r com precisão de ±2,3 p.p. (`experimentos.gates.e1_resgate.meia_largura_ic95_no_clique_pp`). Break-even: 4,56 p.p. (`experimentos.e1.break_even.reducao_extra_necessaria`).
+     - **E2 · WhatsApp no R.** 873 × 846, MDE de 3,5 p.p. (`experimentos.e2.desenhos`).
+     - **E3 · ligação do CS** nos 300 R de maior valor. 155 × 145, MDE de 9,9 p.p. contra break-even de 15,0 p.p. (`experimentos.e3`). É teste de aprendizado.
+     - **Holdout de 10%.** Com P1 e P2 somados, MDE de 2,5 p.p. e 96% de poder no efeito de agosto (`experimentos.holdout.desenhos`).
+     - **Gate de valor esperado [H].** Estimativa ≥ break-even e IC80% unilateral > 0 (`experimentos.gates.regra`). No E1, o gate antigo exigia um efeito real de 7,4 p.p. para 80% de poder (`experimentos.gates.tabela`).
 
 ## 11. Riscos éticos e LGPD
 
@@ -264,7 +295,15 @@ Fontes: `backtest.vars_texto.taxa_rotulo_treino_val`, `backtest.vars_texto.preva
   - A lesão em posts entra no score, mas **nunca** aparece no texto ao cliente.
   - O texto também nunca menciona o score, "vimos que você desligou" ou "você paga e não usa" (plano, risco 5).
   - Os guardrails da GenAI reprovam a mensagem que fizer isso.
-  - ⏳ Taxa de reprovação e avaliação cega a completar quando o notebook 13 fechar.
+  - **Gerador: GPT-6 Luna (decisão 44).** Aprovação na 1ª tentativa de 100%, contra 95% do Haiku, em 20 clientes, com custo menor (`genai.modelo.placar`).
+  - **Guardrails determinísticos** em 100% das saídas (`genai.guardrails`):
+    - 98,4% aprovadas com JSON válido (`genai.guardrails.aprovacao_deterministica_json_valido`);
+    - 100% depois de nova tentativa e fallback (`genai.guardrails.aprovacao_final_pos_fallback`);
+    - a regra de saúde e lesão passou em 100% (`genai.guardrails.taxa_por_regra.proibido_saude_lesao`).
+  - **Jev como verificador (decisão 45).** Limiar de 0,65; 29% ficaram abaixo e foram para revisão humana nesta amostra (`genai.guardrails.jev.abaixo_limiar`).
+  - **Na carteira de 30/09 (decisão 58).** 3.000 mensagens: 2.998 pelo LLM, 2 por template e 235 (7,8%) para revisão humana (`outputs/cache/mensagens_30_09.parquet`).
+  - **20 contrafactuais.** A oferta nunca muda quando se troca persona, canal ou plano (`genai.contrafactuais.oferta_igual`).
+  - **Juiz cego (Gemini, decisão 46).** Nota de 4,84 para as mensagens do LLM contra 3,88 dos templates; personalização de 4,6 contra 1,1 (`genai.juiz.notas`).
 - **"Não perturbe" é também ética.**
   - Qualquer mensagem ao anual ligado parado elevou o desligamento em +22,0 p.p. [16,9; 27,0] (`campanha.anual_ligado_parado_qualquer`).
   - Contatar quem não quer ser lembrado destrói valor e confiança. A π deixa esse grupo quieto (decisão 28).
@@ -286,12 +325,22 @@ Fontes: `backtest.vars_texto.taxa_rotulo_treino_val`, `backtest.vars_texto.preva
 | Ordenação | AUC no holdout a cada 2 meses | AUC abaixo do limite inferior do IC do teste (0,656) [H] → retreinar | `backtest.teste.lgbm.ipw.total.auc_ic` |
 | Deriva das variáveis | PSI das 27 variáveis no corte de pontuação × treino | PSI > 0,2 [H] em variável do top-10 SHAP → revisão | `backtest.features_modelo`, `backtest.shap_global` |
 | Erro por canal e persona | Tabela da seção 7 refeita a cada coorte | Excesso > 5 p.p. num grupo [H] | `backtest.erros_plano_canal` |
-| Experimentos | Guardrails de E1, E2 e holdout | Os de `experimentos.*.guardrails` | `experimentos` |
 | Custo de API | `outputs/custos_api.jsonl`, uma linha por chamada | Teto por tarefa em `src/vitaliza/llm.py`; até 5 gerações ao vivo por sessão e US$ 0,50 por dia (plano, seção 4) | log JSONL |
-| Disponibilidade | Cron de `/health` no GitHub Actions | 2 falhas seguidas → vídeo + cache (plano, seção 4) | ⏳ notebook 13 / app |
+| GenAI | Reprovação final e na 1ª tentativa por lote | Final > 1% pausa o lote; 1ª tentativa > 5% gera alerta (decisão 62) | `genai.guardrails` |
+| Experimentos e holdout | Gate de valor esperado em E1–E3; holdout pausa se o churn do tratado superar o do holdout (IC95% unilateral > 0) em 2 ondas | Decisões 61 e 62 | `experimentos.gates`, `experimentos.holdout.guardrails` |
+| Disponibilidade | O app tem fallback próprio: sem chave, entra em modo demo; se a API cai, usa as mensagens pré-geradas e depois o template. Vídeo de demo como garantia. O cron de `/health` do plano não está no repositório: a CI só tem `ci.yml` | Space dormindo → vídeo | `app/app.py`, `.github/workflows/` |
 
-⏳ **A completar quando o notebook 11 fechar:**
-- versão do modelo final;
-- data de treino;
-- hash do artefato;
-- top-3 SHAP por cliente na carteira de 30/09.
+**Artefato de produção** (`treino_final.score_30_09`)
+- Modelo: `outputs/cache/modelo_final.pkl` (`modelo_score` = "producao"), gerado em 02/11/2026. SHA-256: `034f6caa…0eec877`.
+- Treino: 60.326 linhas (`treino_final.producao.n_treino`). Platt: 2.949 controles (`treino_final.producao.n_controle_platt`).
+- Pontuação de 30/09: 14.753 clientes (`treino_final.score_30_09.n`).
+- **Fator SHAP nº 1 mais frequente na carteira** (`treino_final.score_30_09.fator1_mais_frequente`):
+  - tempo de casa: 4.864;
+  - dias até a próxima cobrança: 3.453;
+  - posts no feed: 1.482.
+  - É a limitação 4 vista por cliente.
+
+**ROI da política** (`roi`; valores atuais, o Excel ainda alinha o E3)
+- Valor de uma onda: R$ 33,8 mil no base, de −R$ 30,3 mil a R$ 155,1 mil entre os cenários (`roi.lucro_cenarios_brl`).
+- P(lucro > 0): 99,98% no base e 98,3% no integrado (`roi.p_lucro_positivo`).
+- Payback: 3 meses no base (`roi.payback_meses.base`).
