@@ -7,15 +7,15 @@
 2. **O churn subiu por decisão do assinante** (5,6% → 6,6%; 92% voluntário), quase toda a alta dentro do mensal (+0,85 p.p. de +0,99 p.p.). Principal suspeito [H]: o reajuste de 01/03 (DiD +1,4 p.p. [0,9; 1,8] no painel; IC agregado cruza zero).
 3. **Quatro personas de comportamento** saem no mesmo ritmo com a renovação ligada (anual entre 10% e 11%) e reagem à mensagem em direções opostas; dias de treino e tendência reconhecem 97% delas.
 4. **A mesma mensagem tem efeitos opostos:** mensal com cupom −5,6 p.p. [−8,0; −3,3]; anual ativo com desafio −3,4 p.p.; anual parado com qualquer mensagem +22,0 p.p. [16,9; 27,0].
-5. **Calar vale dinheiro:** qualquer mensagem aos 721 anuais ligados e parados de hoje custa ~R$ 34 mil por disparo (prelim.). Posts de lesão antecedem saída (39% × 18% em 90 dias).
+5. **Calar vale dinheiro:** deixar quietos os 609 anuais ligados e parados de hoje (todas as origens) evita ~R$ 25,1 mil (faixa 9,7–30,8 mil; mesma chave da S10, decisão 57). Posts de lesão antecedem saída (39% × 18% em 90 dias).
 
 ## Para o grupo decidir
-- **Desafio no mensal:** −3,5 p.p. com p = 0,005 sem ajuste, mas **n.s. após Holm** (30 testes). O plano mantém o desafio como padrão do mensal; o report o trata como "Imediato · teste" [H]. Manter assim?
+- **Desafio no mensal:** −3,5 p.p. com p = 0,005 sem ajuste, mas **n.s. após Holm** (30 testes). A S10 manteve o desafio como padrão do mensal (decisão 29), com o cupom só no braço B do E1 (80/20).
 - **Personas mudaram na v2:** com a tendência corrigida e a fusão só por comportamento, "Começando agora" (artefato da tendência inflada) saiu e entrou "Treina em companhia". A v1 fica em `vitaliza/reports/s5/arquivo_v1/`. Conferir se o grupo concorda com os nomes.
 
 ## 3 perguntas ao professor
 1. Aceita "desligou a renovação ou saiu" como desfecho do anual?
-2. Aceita o desenho de treino (coorte de 31/07, só sorteados, braço como covariável, janela de 50 dias)?
+2. Aceita o score de produção do backtest recalibrado no controle de 31/07 (60 dias) no lugar do treino na coorte sorteada (decisão 51)?
 3. Qual horizonte de LTV usar no ROI (3 meses, 12 meses ou vida útil)?
 
 ## O que mudou da v1 para a v2
@@ -26,8 +26,8 @@
 - Piloto de extração preparado (regex, prompt, custo, 50 respostas para rotular); glossário; fontes embutidas como TrueType; rótulos do gráfico de churn; CI no GitHub.
 
 ## O que fica para depois
-- **Grupo:** rotular as 50 respostas em `vitaliza/outputs/piloto/onboarding_50_para_rotular.csv` (instruções em `prompt_extracao.md`).
+- **Rótulos do piloto:** feitos na S10 por um rotulador cego (decisão 33); Felipe confere 10.
 - **Professor:** as 3 perguntas acima e se o material do case pode ficar público (aí o repositório vira público e o deck vai para o GitHub Pages).
 - **Melhorias sugeridas pelo revisor (não bloqueiam):** gráfico de churn × uso, tendência, tempo de casa e canal na EDA; usar o gráfico de estabilidade por k (`04_estabilidade_k.svg`); testar "o risco é o parceiro sair" com `amizades.csv`; trocar canal e tempo de casa nos cartões por atributos que distinguem (relógio, % ao ar livre); mostrar que a queda de Perdendo o ritmo vem antes do desligamento.
-- **S10:** chave de API para rodar o piloto com o LLM; Treina em companhia e o mensal de 3 personas sem amostra para ler a reação (próximo experimento).
+- **S10:** o torneio de extração já rodou e o regex venceu (decisão 38); Treina em companhia e o mensal de 3 personas sem amostra para ler a reação (próximo experimento).
 - **Entrega:** subir `Entregaveis Semana 5/` para o Google Drive, deixar pública e enviar o link na Adalove.

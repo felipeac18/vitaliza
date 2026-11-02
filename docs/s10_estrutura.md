@@ -1,43 +1,26 @@
-# S10 · estrutura registrada (nada construído ainda)
+# S10 · o que foi entregue
 
-Entrega em 20/12/2026, com nota. Fonte: `../../02_Plano_Elevado.md`, seções 2 a 5. O código de `src/vitaliza/` da S5 é a base.
+Entrega em 20/12/2026, com nota. O plano de partida é `../../02_Plano_Elevado.md`; cada desvio do plano, com o motivo, está em `../decisoes.md` (decisões 28 a 58). Os números ficam em `outputs/results.json` (seções `backtest`, `torneio_risco`, `treino_final`, `extracao_torneio`, `genai`, `politica`, `experimentos`, `roi`, `plano_s10`); este resumo não repete valores.
 
-## Modelagem
-- **Backtest:** treino empilhado com cortes de 31/01 a 31/05; teste fora do tempo em 31/07, só com não tratados (IPW), reportado também sem peso.
-- **Treino final:** coorte de 31/07, só os sorteados, rótulo de 10/08 a 29/09 (50 dias, declarado), braço como covariável e pontuação como controle. Os 254 que saíram entre 01 e 09/08 nunca entram como controle.
-- **Pontuação:** 30/09.
-- **Sequência de modelos:** regressão logística → árvore → RF → LightGBM.
-- **Avaliação:** calibração, SHAP com top-3 por cliente, erros por plano e canal, precisão × recall em R$.
-- **Objetivo 5:** onboarding (LLM × regex), posts (regex), heatmaps (pixels); 100 rótulos por fonte.
+## Modelagem (notebooks 08 a 11)
+- **Backtest:** treino empilhado com cortes de jan a mai/26; teste fora do tempo em 31/07, só com não tratados (IPW).
+- **Torneio de motores** no mesmo teste: LightGBM calibrado × Jev (Decisions API) × GPT × Gemini × Claude Haiku, todos via OpenRouter. **Venceu o LightGBM**: AUC maior e mais lucro na regra π com contato escasso; nenhum LLM zero-shot entra no score (decisões 31, 34, 36 e 48).
+- **Score de produção** = modelo do backtest (com texto e canal de cobrança) + Platt de produção no controle de 31/07; horizonte de 60 dias. O "treino final" do plano (coorte de 31/07, sorteados, braço como covariável, 50 dias) ordenou pior e virou exibição de robustez (decisões 41 e 51).
+- **Objetivo 5:** a extração do onboarding é por **regex** (empata com GPT e Gemini nos 50 rótulos, a custo zero; GPT-6 Luna fica de reserva); as variáveis de texto entram no modelo; os **heatmaps ficam fora** (ganho de AUC n.s.) e servem só ao texto da mensagem (decisões 33, 38, 40 e 52).
 
-## Regra de decisão π
-- O estrato decide **se** contatar e **com qual** oferta; o risco **ordena** a fila; a persona decide **como falar**.
-- Desafio é o padrão no mensal; nenhum contato com P2; cupom só como braço de teste.
-- Restrições que mandam: pico da curva de lucro, WhatsApp 1.500/mês, CS 300/mês, 1 push por semana; orçamento de R$ 40 mil não aperta com cupom opt-in (prelim.).
+## Regra de decisão π (notebook 12)
+- O estrato decide **se** contatar e **com qual** oferta; o risco ordena a fila; a persona só muda o tom.
+- P1: desafio como padrão; cupom opt-in só no braço B do E1. **P2 ativo recebe o desafio**; P2 parado (zero atividade em `atividades.parquet`, todas as origens, nos 2 meses antes do corte) fica em "deixar quieto". R só no E2 (decisões 28 a 30).
+- "Não perturbe": φ_dano = 1 [H] e uma só manchete de dano evitado, com a ponte 721 → 609 → 549 pessoas (decisão 57).
+- Restrições: pico da curva de lucro, WhatsApp 1.500/mês, CS 300/mês, 1 push por semana, orçamento de cupom de R$ 40 mil reservado com resgate de 100% (decisões 49 e 54).
 
-## Plano de Intervenção (negócios)
-- Página de decisão do CFO; matriz em 3 camadas com a aba "deixar quieto".
-- Curva de lucro de 3 políticas (por risco, por uplift, todos).
-- ROI em cenários (r, φ, k) com P(lucro > 0); payback; KPIs.
-- 2 experimentos (cupom opt-in × desafio no mensal; WhatsApp para anual desligado) + holdout de 10%, com MDE.
+## Plano de Intervenção e ROI (negócios; notebooks 14 e 15)
+- PDF em `reports/s10/` e Excel de ROI de 6 abas, com fórmulas vivas e a mesma `premissas.json` do app.
+- **P&L em dois blocos:** Política × Custo do aprendizado (E1, E2 e custo de oportunidade do holdout); cenários pessimista, base e otimista e P(lucro > 0) (decisões 55 e 56).
+- **Experimentos:** E1 = 80/20 dentro do P1 (desafio × cupom opt-in); E2 = 50/50 por hash dentro do R (WhatsApp × nada); holdout permanente de 10% (decisão 53).
 
-## Excel (6 abas)
-Premissas · Economia unitária · Break-even · P&L e payback · Sensibilidade · Checks. JSON único de premissas compartilhado com o app.
-
-## App (Marimo, HF Space PRO)
-- **Telas:** Carteira (abas P1, P2, R e "deixar quieto", ordenada por lucro, toggle "por risco"); Ficha (re-score ao vivo, 3 fatores SHAP, briefing, mensagem em JSON com guardrails, custo em R$); ROI.
-- **Mensagens:** pré-geradas em lote (Claude Haiku 5.5) + geração ao vivo limitada (5 por sessão, US$ 0,50/dia).
-- **Engenharia:** CI com 4 testes (leakage, regra de decisão, guardrails, ROI Python = Excel); `experiments.csv`; log de custo JSONL; cron de `/health`.
-- **Documentação:** model card; vídeo de 3 minutos; cache de uma chamada real.
-- **Chaves de API e deploy:** só quando o app for montado.
-
-## Atualizações depois da S5 (02/11)
-O kickoff completo da S10 está em `../04_Kickoff_Entregavel_Semana_10.md` (fora do repo, na pasta do módulo).
-
-- **Personas v2:** Rotina firme, Treina em companhia, Perdendo o ritmo e Em pausa. "Começando agora" saiu; ver decisões 21 e 26. Com a renovação ligada, saem no mesmo ritmo; o que difere é a reação à mensagem.
-- **Decisões abertas para o início da S10:**
-  - contato com o P2 ativo (o desafio reduziu o desligamento, ✓ Holm);
-  - desafio como padrão no mensal (n.s. após Holm);
-  - "parado" medido por todas as origens.
-- **"Parado" na regra π:** usar `atividades.parquet` (todas as origens), não `uso_mensal` (decisão 14).
-- **Piloto de extração:** pronto em `notebooks/07_piloto_extracao.py`. Faltam os 50 rótulos do grupo e a chamada ao LLM.
+## GenAI e app (notebook 13 e `app/`)
+- Mensagens geradas pelo **GPT-6 Luna** (no lugar do Haiku do plano), com guardrails conferidos pelo Jev (limiar 0,65; abaixo, revisão humana) e juiz cego Gemini (decisões 44 a 46).
+- 3.000 mensagens pré-geradas (1.000 por fila: P1, P2 e R); o restante usa template seguro (decisão 58).
+- App Marimo no Hugging Face Space "Vitaliza Mod 2 MBA", privado até o professor confirmar: Carteira, Ficha e ROI (decisão 32).
+- Todas as chamadas de LLM passam pelo OpenRouter (`src/vitaliza/llm.py`), com teto de gasto e log em `outputs/custos_api.jsonl`.

@@ -46,10 +46,10 @@
       <li><b>O churn subiu por decisão do assinante, não por falha de cobrança.</b> A alta está dentro do mensal; o principal suspeito <span class="h">[H]</span> é o reajuste de 01/03: o desligamento do mensal saltou em março e abril e voltou em junho. É evidência de diferença em diferenças, não prova.</li>
       <li><b>Quatro jeitos de usar o app</b> com o mesmo ritmo de saída e reações opostas à mensagem. Com a renovação ligada e sem mensagem, o anual das quatro desliga entre 10% e 11%; o que separa Em pausa e Perdendo o ritmo é que a maioria já desligou (57% e 67%) e que a mensagem acelera a saída de quem ainda não desligou.</li>
       <li><b>A mesma mensagem tem efeitos opostos.</b> No mensal, o cupom reduz a saída; no anual ativo, o desafio reduz; no anual parado, qualquer mensagem leva o desligamento de 8% para 30%. O efeito médio do cupom (−1,9 p.p. [−3,2; −0,6], n.s. após Holm) esconde os dois sinais.</li>
-      <li><b>Disparar para todos destrói valor no anual.</b> Mandar qualquer mensagem aos 721 anuais ligados e parados de hoje custaria cerca de R$ 34 mil por disparo (prelim.).</li>
+      <li><b>Disparar para todos destrói valor no anual.</b> Deixar quietos os 609 anuais ligados e parados de hoje (zero atividade em todas as origens) evita cerca de R$ 25,1 mil (faixa 9,7–30,8 mil, prelim.).</li>
     </ol>
     <div class="callout">
-      <b>O que fazer já:</b> tirar o anual com renovação ligada e zero treino em 2 meses de toda comunicação de retenção (aba "deixar quieto"); usar o desafio no anual ativo e, no mensal, testar desafio × cupom opt-in em sorteio contínuo <span class="h">[H]</span>; o cupom não vira regra. <b>Monitorar:</b> quem está perdendo o ritmo e quem posta sobre lesão.
+      <b>O que fazer já:</b> tirar o anual com renovação ligada e zero treino em 2 meses, em todas as origens, de toda comunicação de retenção (aba "deixar quieto"); usar o desafio no anual ativo e, no mensal, testar desafio × cupom opt-in em sorteio contínuo <span class="h">[H]</span>; o cupom não vira regra. <b>Monitorar:</b> quem está perdendo o ritmo e quem posta sobre lesão.
     </div>
   </div>
   <footer><div class="source">Fonte: outputs/results.json (notebooks 01 a 06). Campanha: sorteio de 10/08/2026, desfecho até 30/09; mensal = saiu; anual = desligou a renovação ou saiu. IC95% Wald.</div><div style="display:flex;gap:10px;align-items:center"><span class="pgnum">2</span><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="1 0 50 47" role="img" aria-label="Vitaliza" xmlns:c2pa="http://c2pa.org/manifest"><g transform="skewX(-9) translate(5 0)"><path d="M9.0 13.0 L19.6 33.6 Q22.6 39.2 25.8 33.7 L36.2 13.6" fill="none" stroke="#00B87F" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.0" cy="13.0" r="5.2" fill="#FF5A47"/><circle cx="39.42" cy="7.38" r="3.6" fill="none" stroke="#0D1B2A" stroke-width="3.0"/></g></svg></span></div></footer>
@@ -471,7 +471,7 @@
       <div>
         <h2>Como ler</h2>
         <p>O cupom do mensal segura mais gente, mas o desconto vai também para quem ficaria de qualquer jeito: com resgate igual ao clique (16,4%), quase empata; com 100%, perde. O desafio não tem custo de oferta.</p>
-        <p><b>Na base de hoje:</b> em 30/09 há 721 anuais com renovação ligada e zero treino em ago–set; um disparo a eles custaria cerca de R$ 34 mil (R$ 47,83 por pessoa).</p>
+        <p><b>Na base de hoje:</b> 721 anuais ligados sem treino no app em ago–set; contando relógio, 609 estão de fato parados, 549 fora do holdout. Deixá-los quietos evita cerca de R$ 25,1 mil (faixa 9,7–30,8 mil), já descontado o religamento.</p>
         
       </div>
       <div class="box">
@@ -498,10 +498,10 @@
   <div class="body">
     <table>
       <tr><th style="width:17%">Prioridade</th><th style="width:30%">Quem</th><th>O quê</th><th style="width:26%">Por quê</th></tr>
-      <tr><td><span class="pill naoperturbe">Imediato</span></td><td>Anual com renovação ligada e zero treino nos últimos 2 meses (898 na campanha); no anual, a persona Em pausa</td><td><b>Deixar quieto:</b> fora de push e e-mail de retenção</td><td>Qualquer mensagem: +22,0 p.p. [16,9; 27,0]</td></tr>
-      <tr><td><span class="pill vital">Imediato · teste</span></td><td>Mensal (P1), sobretudo Rotina firme</td><td>Desafio × cupom opt-in em sorteio contínuo <span class="h">[H]</span>; nada de cupom para todos</td><td>Cupom −5,6 p.p. (Holm ✓) com custo; desafio −3,5 p.p. sem custo, <span class="ns">n.s. após Holm</span></td></tr>
+      <tr><td><span class="pill naoperturbe">Imediato</span></td><td>Anual ligado com zero treino em 2 meses, todas as origens (609 em 30/09; 583 são Em pausa)</td><td><b>Deixar quieto:</b> fora de push e e-mail de retenção</td><td>Qualquer mensagem: +22,0 p.p. [16,9; 27,0]</td></tr>
+      <tr><td><span class="pill vital">Imediato · teste</span></td><td>Mensal (P1), sobretudo Rotina firme</td><td>Desafio padrão; cupom opt-in só num braço de 20% <span class="h">[H]</span>; nada de cupom para todos</td><td>Cupom −5,6 p.p. (Holm ✓) com custo; desafio −3,5 p.p. sem custo, <span class="ns">n.s. após Holm</span></td></tr>
       <tr><td><span class="pill persuadivel">Imediato</span></td><td>Anual ativo (Rotina firme)</td><td>Desafio; nunca cupom</td><td>Desafio −3,4 p.p.; cupom <span class="ns">n.s.</span> e com custo</td></tr>
-      <tr><td><span class="pill neutro">Monitorar</span></td><td>Perdendo o ritmo (867)</td><td>Sinal de queda no mês, só para quem ainda tem a renovação ligada (a queda pode ser eco da decisão); no anual, não contatar <span class="h">[H]</span></td><td>Sem mensagem, o mensal sai 40% (n=40) <span class="h">[H]</span>; no anual, qualquer mensagem +11,6 p.p. [3,7; 19,5]✓</td></tr>
+      <tr><td><span class="pill neutro">Monitorar</span></td><td>Perdendo o ritmo (867)</td><td>Sinal de queda no mês, só com a renovação ligada (pode ser eco da decisão); no anual, o estrato decide: parado quieto, ativo com desafio <span class="h">[H]</span></td><td>Sem mensagem, o mensal sai 40% (n=40) <span class="h">[H]</span>; no anual, qualquer mensagem +11,6 p.p. [3,7; 19,5]✓</td></tr>
       <tr><td><span class="pill neutro">Monitorar</span></td><td>Autores de posts de lesão ou pausa</td><td>Oferta de pausa da assinatura <span class="h">[H]</span></td><td>39% saem em 90 dias contra 18%; 87% postam com a renovação ainda ligada</td></tr>
       <tr><td><span class="pill neutro">Monitorar</span></td><td>Renovação desligada (R, 2.250)</td><td>Não usar push/e-mail; testar WhatsApp na S10</td><td>Push e e-mail não mudaram o religamento (<span class="ns">n.s.</span>)</td></tr>
       <tr><td><span class="pill neutro">Monitorar · fora</span></td><td>Posts de "intenção de sair"</td><td>Não entram na prevenção</td><td>93% vêm depois do desligamento: eco, não sinal</td></tr>
@@ -531,8 +531,8 @@
       <tr><td>Diferença em diferenças com controle imperfeito</td><td>Anual sai no calendário de renovação; magnitude varia por especificação; IC agregado cruza zero</td><td>Reajuste fica como suspeito, não causa</td></tr>
       <tr><td>Pesquisa de saída com viés</td><td>Só site, 10% de resposta</td><td>Motivo inferido de uso e texto (objetivo 5)</td></tr>
       <tr><td>Personas exploratórias</td><td>Silhueta baixa (0,24): grupos com fronteiras suaves; Rotina firme reúne 73% da base; n pequeno no mensal de 3 personas</td><td>Nova coorte e interação contínua com o uso</td></tr>
-      <tr><td>Texto lido só por regex</td><td>Sinais de lesão e prazo são pilotos</td><td>Extração com LLM conferida em 50 rótulos (piloto) e 100 por fonte (S10)</td></tr>
-      <tr><td>No anual, desligar ≠ sair</td><td>A conta em R$ trata cada desligamento como um ciclo perdido; só 3,8% religaram até 30/09. Com 50% de religamento, o dano de um disparo na base de hoje cai de R$ 34 para R$ 17 mil</td><td>Cenário de religamento até o aniversário</td></tr>
+      <tr><td>Texto lido só por regex</td><td>Sinais de lesão e prazo são pilotos</td><td>Torneio regex × LLMs em 50 rótulos; o regex empata com o melhor e vence pelo custo</td></tr>
+      <tr><td>No anual, desligar ≠ sair</td><td>A conta em R$ trata cada desligamento como um ciclo perdido; só 3,8% religaram até 30/09. Descontado o religamento, o dano evitado na base de hoje cai de R$ 26,1 para R$ 25,1 mil</td><td>Fator de dano φ = 1 <span class="h">[H]</span> com faixa pelo IC do efeito</td></tr>
       <tr><td>Uplift sem testar WhatsApp, CS e pausa</td><td>Efeito desses canais e ofertas é desconhecido</td><td>Efeito zero no cenário base</td></tr>
     </table>
   </div>
@@ -544,40 +544,38 @@
   <header>
     <div class="kicker">9 · Próximos passos</div>
     <h1>A S10 transforma o diagnóstico em decisão: quem contatar, com o quê e quanto rende</h1>
-    <p class="subhead">O plano já está desenhado; três respostas do professor mudam o desenho do modelo e da conta de ROI.</p>
+    <p class="subhead">O que a S10 entrega em 20/12. Onde ela mudou o plano original, o motivo está em decisoes.md (28 a 58).</p>
   </header>
   <div class="body">
     <div class="grid2" style="font-size:14px;line-height:21px">
       <div>
         <h2>Modelo (tecnologia)</h2>
         <ul>
-          <li>Backtest: treino empilhado de 31/01 a 31/05; teste fora do tempo em 31/07 só com não tratados.</li>
-          <li>Treino final: coorte de 31/07, só sorteados, rótulo de 10/08 a 29/09, braço como covariável.</li>
-          <li>Logística → árvore → RF → LightGBM; calibração, SHAP, precisão × recall em R$.</li>
-          <li>Objetivo 5: onboarding, posts e heatmaps viram variáveis; vale se pagar o custo.</li>
-          <li>App Marimo: carteira ordenada por lucro, ficha com mensagem gerada por IA e guardrails.</li>
+          <li><b>Torneio de motores</b> no mesmo teste fora do tempo: LightGBM calibrado × Jev × GPT × Gemini × Haiku, via OpenRouter. Venceu o LightGBM (AUC 0,687); com contato escasso, rende mais que cada LLM, com IC da diferença abaixo de zero.</li>
+          <li><b>Score de produção</b> = modelo do backtest (jan–mai/26, com texto e canal) recalibrado no controle de 31/07, horizonte de 60 dias. O treino na coorte sorteada ordenou pior (−0,062 de AUC) e ficou como robustez.</li>
+          <li><b>Objetivo 5:</b> o regex vence a extração do onboarding (empata com o melhor LLM, a custo zero) e o texto entra no modelo; os heatmaps ficam fora (ganho de AUC n.s.).</li>
+          <li><b>App Marimo</b> no Hugging Face Space, privado: carteira, ficha e ROI. Mensagens pelo GPT-6 Luna, com guardrails conferidos pelo Jev.</li>
         </ul>
       </div>
       <div>
         <h2>Decisão e ROI (negócios)</h2>
         <ul>
-          <li>Regra em 3 camadas: o estrato decide se contatar e com qual oferta; o risco ordena; a persona decide como falar.</li>
-          <li>Curva de lucro de 3 políticas (por risco, por uplift, todos).</li>
-          <li>ROI em cenários de resgate, persistência e churn posterior, com P(lucro &gt; 0), payback e custo de IA.</li>
-          <li>2 experimentos (cupom opt-in × desafio no mensal; WhatsApp para renovação desligada) e holdout de 10%.</li>
+          <li><b>Regra π:</b> o estrato decide se e com qual oferta; o risco ordena; a persona só muda o tom. P1 e P2 ativo recebem o desafio; o P2 parado (zero atividade em todas as origens) fica quieto.</li>
+          <li><b>"Não perturbe":</b> R$ 25,1 mil evitados (faixa 9,7–30,8 mil), com a ponte 721 → 609 → 549 pessoas.</li>
+          <li><b>P&amp;L em dois blocos</b> (cenário base): política R$ 42,4 mil − custo do aprendizado R$ 8,6 mil = R$ 33,8 mil.</li>
+          <li><b>Experimentos:</b> E1 80/20 no P1 (cupom só no braço B; MDE 2,9 p.p.); E2 50/50 no R (WhatsApp; MDE 3,2 p.p.); holdout permanente de 10%.</li>
         </ul>
       </div>
     </div>
-    <div class="callout" style="font-size:14px;line-height:21px;margin-top:4mm"><b>Piloto de extração já preparado (objetivo 5):</b> o regex lê 70% de objetivos úteis e acha evento com prazo em 18% das respostas. Extrair a base inteira com Claude Haiku 5.5 custaria cerca de R$ 24 em lote (prelim.; câmbio de R$ 5,50). Pendentes: 50 rótulos manuais do grupo e a chamada ao modelo (chave de API só na S10).</div>
     <h2 style="margin-top:6mm">Três perguntas ao professor</h2>
     <ol style="font-size:15px;line-height:23px">
       <li><b>Desfecho do anual:</b> aceita "desligou a renovação ou saiu" como desfecho do anual? Para 84% dos anuais, "sair em 60 dias" é impossível por construção.</li>
-      <li><b>Desenho de treino:</b> aceita treinar o modelo final na coorte de 31/07 só com sorteados, com o braço como covariável e janela de 50 dias, em vez de excluir os tratados?</li>
+      <li><b>Score de produção:</b> aceita usar o modelo do backtest recalibrado no controle de 31/07 (60 dias) no lugar do treino na coorte sorteada, que ordenou pior?</li>
       <li><b>Horizonte de LTV:</b> qual horizonte usar na conta de ROI (3 meses, 12 meses ou vida útil)? Ele muda o valor de reter um mensal mais do que qualquer outra premissa.</li>
     </ol>
     <p class="source" style="margin-top:3mm"><b>Glossário:</b> p.p. = pontos percentuais · IC95% = intervalo de confiança de 95% · n.s. = não significativo · Holm = correção para muitos testes ao mesmo tempo · DiD = diferença em diferenças · k-means e Ward = métodos de agrupamento · silhueta = quão separados estão os grupos · "não perturbe" = cliente que sai porque foi contatado (Siegel, 2013) · [H] = hipótese a testar.</p>
   </div>
-  <footer><div class="source">Fonte: 02_Plano_Elevado.md; docs/s10_estrutura.md; notebook 07 (piloto de extração).</div><div style="display:flex;gap:10px;align-items:center"><span class="pgnum">13</span><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="1 0 50 47" role="img" aria-label="Vitaliza" xmlns:c2pa="http://c2pa.org/manifest"><g transform="skewX(-9) translate(5 0)"><path d="M9.0 13.0 L19.6 33.6 Q22.6 39.2 25.8 33.7 L36.2 13.6" fill="none" stroke="#00B87F" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.0" cy="13.0" r="5.2" fill="#FF5A47"/><circle cx="39.42" cy="7.38" r="3.6" fill="none" stroke="#0D1B2A" stroke-width="3.0"/></g></svg></span></div></footer>
+  <footer><div class="source">Fonte: decisoes.md (28 a 58); docs/s10_estrutura.md; notebooks 08 a 15 e outputs/results.json (seções backtest, treino_final, politica, experimentos).</div><div style="display:flex;gap:10px;align-items:center"><span class="pgnum">13</span><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="1 0 50 47" role="img" aria-label="Vitaliza" xmlns:c2pa="http://c2pa.org/manifest"><g transform="skewX(-9) translate(5 0)"><path d="M9.0 13.0 L19.6 33.6 Q22.6 39.2 25.8 33.7 L36.2 13.6" fill="none" stroke="#00B87F" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.0" cy="13.0" r="5.2" fill="#FF5A47"/><circle cx="39.42" cy="7.38" r="3.6" fill="none" stroke="#0D1B2A" stroke-width="3.0"/></g></svg></span></div></footer>
 </section>
 
 </body>

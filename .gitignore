@@ -7,3 +7,4 @@ outputs/cache/
 *.pyc
 app/data/*.parquet
 app/custos_app.jsonl
+outputs/video/

@@ -254,12 +254,12 @@
 <!-- 8 · Imediato x monitorar (duas colunas) -->
 <section>
   <div class="title">Primeiro calar o anual parado, depois desafiar quem ainda responde</div>
-  <div class="subhead">Hoje são 721 anuais ligados e parados: um disparo a eles custaria cerca de R$ 34 mil (prelim.). O desafio não tem custo de oferta.</div>
+  <div class="subhead">Hoje são 609 anuais ligados e parados em todas as origens: deixá-los quietos evita cerca de R$ 25,1 mil (prelim.). O desafio não tem custo de oferta.</div>
   <div class="content">
     <div style="flex:1;display:flex;flex-direction:column;gap:10px">
       <div class="label">Imediato</div>
       <div class="cards">
-        <div class="card" style="border-left-color:var(--data-risco)"><h3>Deixar quieto o anual parado</h3>Renovação ligada e zero treino em 2 meses: fora de push e e-mail de retenção. Qualquer mensagem: +22,0 p.p. [16,9; 27,0].</div>
+        <div class="card" style="border-left-color:var(--data-risco)"><h3>Deixar quieto o anual parado</h3>Renovação ligada e zero treino em 2 meses (todas as origens): fora de push e e-mail de retenção. Qualquer mensagem: +22,0 p.p. [16,9; 27,0].</div>
         <div class="card" style="border-left-color:var(--data-retencao)"><h3>Desafio no anual ativo; testar no mensal</h3>Anual ativo −3,4 p.p.. Mensal −3,5 p.p., n.s. após Holm: sorteio contínuo × cupom opt-in [H].</div>
         <div class="card" style="border-left-color:var(--data-valor)"><h3>Cupom só como braço de teste</h3>Segura mais no mensal (−5,6 p.p.), mas o desconto vai também para quem ficaria de qualquer jeito.</div>
       </div>
@@ -267,7 +267,7 @@
     <div style="flex:1;display:flex;flex-direction:column;gap:10px">
       <div class="label">Monitorar</div>
       <div class="cards">
-        <div class="card"><h3>Perdendo o ritmo</h3>No anual, mensagem +11,6 p.p. ✓: não contatar [H]. A queda pode ser eco de quem já desligou (67%).</div>
+        <div class="card"><h3>Perdendo o ritmo</h3>No anual, mensagem +11,6 p.p. ✓: o estrato decide (parado quieto, ativo com desafio) [H]. A queda pode ser eco de quem já desligou (67%).</div>
         <div class="card"><h3>Posts de lesão ou pausa</h3>39% saem em 90 dias contra 18%; 87% postam antes de desligar. Pausa da assinatura [H].</div>
         <div class="card"><h3>Intenção de sair: fora da prevenção</h3>93% desses posts vêm depois do desligamento: eco, não sinal.</div>
       </div>
@@ -279,19 +279,19 @@
 <!-- 9 · S10 (tabela) -->
 <section>
   <div class="title">A S10 transforma o diagnóstico em decisão de contato e ROI</div>
-  <div class="subhead">O mesmo código segue: base por data, personas e efeitos por estrato alimentam o modelo, a regra de contato e o app.</div>
+  <div class="subhead">O mesmo código segue: base por data, personas e efeitos por estrato alimentam o modelo, a regra π e o app. Mudanças do plano em decisoes.md (28 a 58).</div>
   <div class="content col">
     <table class="compact">
-      <tr><th style="width:18%">Peça</th><th>O que a S10 constrói</th><th style="width:33%">Limitação que endereça</th></tr>
-      <tr><td><b>Modelo</b></td><td>Backtest fora do tempo; logística → árvore → RF → LightGBM; calibração e SHAP</td><td>Leakage e campanha contaminando o rótulo</td></tr>
-      <tr><td><b>Texto e imagem</b></td><td>Extração com LLM conferida em rótulos manuais (piloto pronto com 50: regex acha prazo em 18%; base inteira ~R$ 24); heatmaps por pixels</td><td>Sinais de lesão e prazo só por regex</td></tr>
-      <tr><td><b>Regra de decisão</b></td><td>Estrato decide se e com qual oferta; risco ordena a fila; persona decide como falar</td><td>Heterogeneidade achada, não pré-registrada</td></tr>
-      <tr><td><b>ROI</b></td><td>Cenários de resgate, persistência e churn posterior; P(lucro &gt; 0); payback</td><td>Janela de 51 dias; resgate não observado</td></tr>
-      <tr><td><b>App</b></td><td>Marimo: carteira ordenada por lucro, ficha com mensagem de IA e guardrails</td><td>Mensagem genérica que acorda o anual parado</td></tr>
+      <tr><th style="width:18%">Peça</th><th>O que a S10 entrega</th><th style="width:33%">Limitação que endereça</th></tr>
+      <tr><td><b>Modelo</b></td><td>Torneio LightGBM × Jev × GPT × Gemini × Haiku: vence o LightGBM (AUC 0,687); score = backtest recalibrado no controle de 31/07</td><td>Leakage e campanha contaminando o rótulo</td></tr>
+      <tr><td><b>Texto e imagem</b></td><td>Regex vence a extração (empata com o melhor LLM, custo zero); texto entra no modelo; heatmaps ficam fora</td><td>Sinais de lesão e prazo só por regex</td></tr>
+      <tr><td><b>Regra π</b></td><td>Estrato decide se e com qual oferta; risco ordena; persona dá o tom. P2 ativo recebe o desafio; P2 parado fica quieto</td><td>Heterogeneidade achada, não pré-registrada</td></tr>
+      <tr><td><b>ROI</b></td><td>P&amp;L em dois blocos: política R$ 42,4 mil − aprendizado R$ 8,6 mil (base); E1 80/20, E2 50/50, holdout de 10%</td><td>Janela de 51 dias; resgate não observado</td></tr>
+      <tr><td><b>App</b></td><td>Marimo no Hugging Face Space (privado): carteira, ficha com mensagem do GPT-6 Luna e guardrails do Jev, ROI</td><td>Mensagem genérica que acorda o anual parado</td></tr>
     </table>
-    <div class="callout" style="font-size:17px;line-height:24px"><b>Três perguntas ao professor:</b> aceita "desligou ou saiu" como desfecho do anual? Aceita o desenho de treino (coorte de 31/07, só sorteados)? Qual horizonte de LTV usar no ROI?</div>
+    <div class="callout" style="font-size:17px;line-height:24px"><b>Três perguntas ao professor:</b> aceita "desligou ou saiu" como desfecho do anual? Aceita o score de produção do backtest recalibrado no lugar do treino na coorte sorteada? Qual horizonte de LTV usar no ROI?</div>
   </div>
-  <div class="foot"><div class="source">Fonte: 02_Plano_Elevado.md; docs/s10_estrutura.md no repositório.</div><div class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="1 0 50 47" role="img" aria-label="Vitaliza" xmlns:c2pa="http://c2pa.org/manifest"><g transform="skewX(-9) translate(5 0)"><path d="M9.0 13.0 L19.6 33.6 Q22.6 39.2 25.8 33.7 L36.2 13.6" fill="none" stroke="#00B87F" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.0" cy="13.0" r="5.2" fill="#FF5A47"/><circle cx="39.42" cy="7.38" r="3.6" fill="none" stroke="#0D1B2A" stroke-width="3.0"/></g></svg></div></div>
+  <div class="foot"><div class="source">Fonte: decisoes.md (28 a 58); docs/s10_estrutura.md; outputs/results.json (backtest, politica, experimentos).</div><div class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="1 0 50 47" role="img" aria-label="Vitaliza" xmlns:c2pa="http://c2pa.org/manifest"><g transform="skewX(-9) translate(5 0)"><path d="M9.0 13.0 L19.6 33.6 Q22.6 39.2 25.8 33.7 L36.2 13.6" fill="none" stroke="#00B87F" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.0" cy="13.0" r="5.2" fill="#FF5A47"/><circle cx="39.42" cy="7.38" r="3.6" fill="none" stroke="#0D1B2A" stroke-width="3.0"/></g></svg></div></div>
 </section>
 
 </div></div>

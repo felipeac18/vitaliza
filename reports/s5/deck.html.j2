@@ -152,12 +152,12 @@
 <!-- 8 · Imediato x monitorar (duas colunas) -->
 <section>
   <div class="title">Primeiro calar o anual parado, depois desafiar quem ainda responde</div>
-  <div class="subhead">Hoje são {{ n(R("campanha.n_P2_parado_30_09")) }} anuais ligados e parados: um disparo a eles custaria cerca de {{ brl(-R("campanha.dano_nao_perturbe_base_30_09.desafio") / 1000) }} mil (prelim.). O desafio não tem custo de oferta.</div>
+  <div class="subhead">Hoje são {{ n(R("politica.dano_evitado.ponte_n.parados_todas_origens")) }} anuais ligados e parados em todas as origens: deixá-los quietos evita cerca de {{ brl(R("politica.dano_evitado.dano_evitado_brl") / 1000, 1) }} mil (prelim.). O desafio não tem custo de oferta.</div>
   <div class="content">
     <div style="flex:1;display:flex;flex-direction:column;gap:10px">
       <div class="label">Imediato</div>
       <div class="cards">
-        <div class="card" style="border-left-color:var(--data-risco)"><h3>Deixar quieto o anual parado</h3>Renovação ligada e zero treino em 2 meses: fora de push e e-mail de retenção. Qualquer mensagem: {{ pp(R("campanha.anual_ligado_parado_qualquer.efeito")) }} {{ ic(R("campanha.anual_ligado_parado_qualquer.ic_lo"), R("campanha.anual_ligado_parado_qualquer.ic_hi")) }}.</div>
+        <div class="card" style="border-left-color:var(--data-risco)"><h3>Deixar quieto o anual parado</h3>Renovação ligada e zero treino em 2 meses (todas as origens): fora de push e e-mail de retenção. Qualquer mensagem: {{ pp(R("campanha.anual_ligado_parado_qualquer.efeito")) }} {{ ic(R("campanha.anual_ligado_parado_qualquer.ic_lo"), R("campanha.anual_ligado_parado_qualquer.ic_hi")) }}.</div>
         <div class="card" style="border-left-color:var(--data-retencao)"><h3>Desafio no anual ativo; testar no mensal</h3>Anual ativo {{ pp(R("campanha.anual_ligado_ativo_desafio.efeito")) }}. Mensal {{ pp(R("campanha.mensal_desafio.efeito")) }}, n.s. após Holm: sorteio contínuo × cupom opt-in [H].</div>
         <div class="card" style="border-left-color:var(--data-valor)"><h3>Cupom só como braço de teste</h3>Segura mais no mensal ({{ pp(R("campanha.mensal_cupom.efeito")) }}), mas o desconto vai também para quem ficaria de qualquer jeito.</div>
       </div>
@@ -165,7 +165,7 @@
     <div style="flex:1;display:flex;flex-direction:column;gap:10px">
       <div class="label">Monitorar</div>
       <div class="cards">
-        <div class="card"><h3>Perdendo o ritmo</h3>No anual, mensagem {{ pp(R("clusters.personas.2.campanha.anual ligado.qualquer.dif_pp") / 100) }}{% if R("clusters.revisao.Perdendo o ritmo.holm.anual ligado|qualquer.sig_holm") %} ✓{% else %}, n.s. após Holm{% endif %}: não contatar [H]. A queda pode ser eco de quem já desligou ({{ pct(R("clusters.revisao.Perdendo o ritmo.pct_anual_ja_desligado_0731"), 0) }}).</div>
+        <div class="card"><h3>Perdendo o ritmo</h3>No anual, mensagem {{ pp(R("clusters.personas.2.campanha.anual ligado.qualquer.dif_pp") / 100) }}{% if R("clusters.revisao.Perdendo o ritmo.holm.anual ligado|qualquer.sig_holm") %} ✓{% else %}, n.s. após Holm{% endif %}: o estrato decide (parado quieto, ativo com desafio) [H]. A queda pode ser eco de quem já desligou ({{ pct(R("clusters.revisao.Perdendo o ritmo.pct_anual_ja_desligado_0731"), 0) }}).</div>
         <div class="card"><h3>Posts de lesão ou pausa</h3>{{ pct(R("texto.posts_lesao_sai_90d"), 0) }} saem em 90 dias contra {{ pct(R("texto.posts_demais_sai_90d"), 0) }}; {{ pct(R("texto.posts_lesao_renovacao_ligada_pct"), 0) }} postam antes de desligar. Pausa da assinatura [H].</div>
         <div class="card"><h3>Intenção de sair: fora da prevenção</h3>{{ pct(R("texto.posts_intencao_depois_desligar_pct"), 0) }} desses posts vêm depois do desligamento: eco, não sinal.</div>
       </div>
@@ -177,19 +177,19 @@
 <!-- 9 · S10 (tabela) -->
 <section>
   <div class="title">A S10 transforma o diagnóstico em decisão de contato e ROI</div>
-  <div class="subhead">O mesmo código segue: base por data, personas e efeitos por estrato alimentam o modelo, a regra de contato e o app.</div>
+  <div class="subhead">O mesmo código segue: base por data, personas e efeitos por estrato alimentam o modelo, a regra π e o app. Mudanças do plano em decisoes.md (28 a 58).</div>
   <div class="content col">
     <table class="compact">
-      <tr><th style="width:18%">Peça</th><th>O que a S10 constrói</th><th style="width:33%">Limitação que endereça</th></tr>
-      <tr><td><b>Modelo</b></td><td>Backtest fora do tempo; logística → árvore → RF → LightGBM; calibração e SHAP</td><td>Leakage e campanha contaminando o rótulo</td></tr>
-      <tr><td><b>Texto e imagem</b></td><td>Extração com LLM conferida em rótulos manuais (piloto pronto com 50: regex acha prazo em {{ pct(R("extracao.cobertura_regex_base.evento_com_prazo_pct"), 0) }}; base inteira ~{{ brl(R("extracao.custo.base_inteira_batch.brl")) }}); heatmaps por pixels</td><td>Sinais de lesão e prazo só por regex</td></tr>
-      <tr><td><b>Regra de decisão</b></td><td>Estrato decide se e com qual oferta; risco ordena a fila; persona decide como falar</td><td>Heterogeneidade achada, não pré-registrada</td></tr>
-      <tr><td><b>ROI</b></td><td>Cenários de resgate, persistência e churn posterior; P(lucro &gt; 0); payback</td><td>Janela de 51 dias; resgate não observado</td></tr>
-      <tr><td><b>App</b></td><td>Marimo: carteira ordenada por lucro, ficha com mensagem de IA e guardrails</td><td>Mensagem genérica que acorda o anual parado</td></tr>
+      <tr><th style="width:18%">Peça</th><th>O que a S10 entrega</th><th style="width:33%">Limitação que endereça</th></tr>
+      <tr><td><b>Modelo</b></td><td>Torneio LightGBM × Jev × GPT × Gemini × Haiku: vence o LightGBM (AUC {{ num(R("backtest.teste.lgbm.ipw.total.auc"), 3) }}); score = backtest recalibrado no controle de 31/07</td><td>Leakage e campanha contaminando o rótulo</td></tr>
+      <tr><td><b>Texto e imagem</b></td><td>Regex vence a extração (empata com o melhor LLM, custo zero); texto entra no modelo; heatmaps ficam fora</td><td>Sinais de lesão e prazo só por regex</td></tr>
+      <tr><td><b>Regra π</b></td><td>Estrato decide se e com qual oferta; risco ordena; persona dá o tom. P2 ativo recebe o desafio; P2 parado fica quieto</td><td>Heterogeneidade achada, não pré-registrada</td></tr>
+      <tr><td><b>ROI</b></td><td>P&amp;L em dois blocos: política {{ brl(R("politica.carteira_30_09.lucro_politica_cenarios_brl.base") / 1000, 1) }} mil − aprendizado {{ brl(R("politica.carteira_30_09.custo_aprendizado_brl.base.total") / 1000, 1) }} mil (base); E1 80/20, E2 50/50, holdout de {{ pct(R("experimentos.convencoes.holdout"), 0) }}</td><td>Janela de 51 dias; resgate não observado</td></tr>
+      <tr><td><b>App</b></td><td>Marimo no Hugging Face Space (privado): carteira, ficha com mensagem do GPT-6 Luna e guardrails do Jev, ROI</td><td>Mensagem genérica que acorda o anual parado</td></tr>
     </table>
-    <div class="callout" style="font-size:17px;line-height:24px"><b>Três perguntas ao professor:</b> aceita "desligou ou saiu" como desfecho do anual? Aceita o desenho de treino (coorte de 31/07, só sorteados)? Qual horizonte de LTV usar no ROI?</div>
+    <div class="callout" style="font-size:17px;line-height:24px"><b>Três perguntas ao professor:</b> aceita "desligou ou saiu" como desfecho do anual? Aceita o score de produção do backtest recalibrado no lugar do treino na coorte sorteada? Qual horizonte de LTV usar no ROI?</div>
   </div>
-  {{ dfoot("02_Plano_Elevado.md; docs/s10_estrutura.md no repositório.") }}
+  {{ dfoot("decisoes.md (28 a 58); docs/s10_estrutura.md; outputs/results.json (backtest, politica, experimentos).") }}
 </section>
 
 </div></div>
