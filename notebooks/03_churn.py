@@ -12,6 +12,7 @@
 # mas depende de premissas declaradas na seção 3.
 
 # %%
+import sys; sys.path.insert(0, "../src")
 import warnings
 warnings.filterwarnings("ignore")
 import numpy as np
@@ -51,7 +52,8 @@ for m in MESES:
     s["desligou"] = s["user_id"].isin(du).astype(int)
     s["aniv_mes"] = (s["plano"].eq("anual") & (s["inicio"].dt.month == m.month)).astype(int)
     idx = pd.MultiIndex.from_arrays([s["user_id"], pd.PeriodIndex([m - 1] * len(s), freq="M")])
-    s["ativ_mes_ant"] = uso_key.reindex(idx).to_numpy()
+    # uso_mensal de 2025 só grava meses com atividade (não há zeros); de 2026 grava zeros. Ausente = 0 a partir de jan/25.
+    s["ativ_mes_ant"] = uso_key.reindex(idx).fillna(0).to_numpy() if m > pd.Period("2025-01", "M") else np.nan
     rows.append(s[["assinatura_id", "user_id", "mes", "plano", "canal_cobranca", "canal_aquisicao", "inicio",
                    "renovacao_ligada", "perdeu", "motivo", "desligou", "aniv_mes", "tempo_casa_meses", "ativ_mes_ant"]])
 P = pd.concat(rows, ignore_index=True)
@@ -60,6 +62,7 @@ P["mensal"] = P["plano"].eq("mensal").astype(int)
 P["post"] = (P["mes"] >= pd.Period("2026-03", "M")).astype(int)
 print(P.shape, "linhas assinatura-mês")
 print("atividades do mês anterior ausentes:", f"{P['ativ_mes_ant'].isna().mean():.1%}", "(jan/25 não tem dez/24 em uso_mensal)")
+print("zeros gravados em uso_mensal por ano:", uso.assign(z=uso.atividades.eq(0)).groupby(uso.mes.dt.year)["z"].mean().round(3).to_dict())
 
 # %% [markdown]
 # ## 1. Série mensal: total, por plano e por canal de cobrança
@@ -118,6 +121,13 @@ print("não renovação ponderada:", nr_ano.map(pct).to_dict())
 # %%
 mix = P.groupby("ano")["mensal"].mean()
 print("participação do mensal na base (média de ativos):", mix.map(pct).to_dict())
+# decomposição da variação 2025 → jan–set/26 (taxa agregada de ativos-mês): dentro do plano × mix
+rp = P.groupby(["ano", "plano"])["perdeu"].mean().unstack()
+sp = P.groupby(["ano", "plano"]).size().unstack().pipe(lambda x: x.div(x.sum(axis=1), axis=0))
+decomp = {f"dentro_{pl}": sp.loc[2026, pl] * (rp.loc[2026, pl] - rp.loc[2025, pl]) for pl in rp.columns}
+decomp["mix"] = ((sp.loc[2026] - sp.loc[2025]) * rp.loc[2025]).sum()
+decomp["total"] = (sp.loc[2026] * rp.loc[2026]).sum() - (sp.loc[2025] * rp.loc[2025]).sum()
+print({k: f"{v*100:+.2f} p.p." for k, v in decomp.items()})
 
 # %% [markdown]
 # ### Gráfico (a): série de churn mensal com médias anuais e marcos
@@ -126,7 +136,7 @@ print("participação do mensal na base (média de ativos):", mix.map(pct).to_di
 tot["data"] = pd.to_datetime(tot["mes"])
 base = alt.Chart(tot).encode(x=alt.X("data:T", title=None, axis=alt.Axis(format="%b/%y", labelAngle=0, tickCount=11)))
 linha = base.mark_line(color=DATA["risco"], strokeWidth=2.5, point=alt.OverlayMarkDef(color=DATA["risco"], size=40)).encode(
-    y=alt.Y("churn:Q", title="Churn mensal", axis=alt.Axis(format=".0%"), scale=alt.Scale(domain=[0.04, 0.09])),
+    y=alt.Y("churn:Q", title="Churn mensal", axis=alt.Axis(format=".0%")),
     tooltip=["mes", alt.Tooltip("churn:Q", format=".1%"), "perdas", "ativos"])
 med = pd.DataFrame({"ini": pd.to_datetime(["2025-01-01", "2026-01-01"]), "fim": pd.to_datetime(["2025-12-01", "2026-09-01"]),
                     "v": [media_ano[2025], media_ano[2026]],
@@ -134,10 +144,10 @@ med = pd.DataFrame({"ini": pd.to_datetime(["2025-01-01", "2026-01-01"]), "fim": 
 rmed = alt.Chart(med).mark_rule(color=DATA["neutro"], strokeDash=[5, 4], strokeWidth=1.5).encode(x="ini:T", x2="fim:T", y="v:Q")
 tmed = alt.Chart(med).mark_text(align="left", dy=-8, color="#4A5A68", fontSize=12).encode(x="ini:T", y="v:Q", text="rot")
 marcos = pd.DataFrame({"d": [REAJUSTE, PESQUISA, CAMPANHA], "rot": ["reajuste do mensal 01/03", "pesquisa de saída 01/06", "campanha 10/08"],
-                       "y": [0.088, 0.084, 0.088]})
+                       "y": [0.025, 0.012, 0.025]})
 rm = alt.Chart(marcos).mark_rule(color="#4A5A68", strokeWidth=1).encode(x="d:T")
 tm = alt.Chart(marcos).mark_text(align="right", dx=-4, color="#4A5A68", fontSize=12).encode(x="d:T", y="y:Q", text="rot")
-pico = alt.Chart(tot[tot["mes"] == "2026-04"]).mark_text(dy=-12, color=DATA["risco"], fontSize=12, fontWeight=600).encode(
+pico = alt.Chart(tot[tot["mes"] == "2026-04"]).mark_text(dx=10, align="left", color=DATA["risco"], fontSize=12, fontWeight=600).encode(
     x="data:T", y="churn:Q", text=alt.value(f"abr/26: {pct(abril.churn)}"))
 fa = (rmed + tmed + rm + tm + linha + pico).properties(width=W, height=320)
 viz.save_svg(fa, "03_churn_mensal")
@@ -178,7 +188,7 @@ tcl = tc.melt(["mes", "data"], var_name="componente", value_name="taxa")
 ordem = ["voluntário", "pagamento (falha + chargeback)", "reembolso"]
 cores = [DATA["risco"], DATA["valor"], DATA["neutro"]]
 tcl["ordem"] = tcl["componente"].map({k: i for i, k in enumerate(ordem)})
-barras = alt.Chart(tcl).mark_bar(width=26).encode(
+barras = alt.Chart(tcl).mark_bar(width=22).encode(
     x=alt.X("data:T", title=None, axis=alt.Axis(format="%b/%y", labelAngle=0, tickCount=11)),
     y=alt.Y("taxa:Q", stack="zero", title="Churn mensal (contribuição)", axis=alt.Axis(format=".0%")),
     color=alt.Color("componente:N", scale=alt.Scale(domain=ordem, range=cores), legend=None),
@@ -210,78 +220,96 @@ fc
 # entre quem estava com a renovação ligada, que o anual pode fazer a qualquer momento; (E) anual medido pela não renovação.
 
 # %%
-def did(df, y="perdeu", label=""):
-    m = smf.ols(f"{y} ~ C(mes_s) + mensal + mensal:post", data=df.assign(mes_s=df["mes"].astype(str))).fit(
-        cov_type="cluster", cov_kwds={"groups": pd.factorize(df["assinatura_id"])[0]})
+P["t"] = (P["mes"] - pd.Period("2025-01", "M")).apply(lambda x: x.n)
+
+def did(df, y="perdeu", label="", trend=False):
+    df = df.assign(mes_s=df["mes"].astype(str))
+    f = f"{y} ~ C(mes_s) + mensal + mensal:post" + (" + mensal:t" if trend else "")
+    m = smf.ols(f, data=df).fit(cov_type="cluster", cov_kwds={"groups": pd.factorize(df["assinatura_id"])[0]})
     b, (lo, hi), p = m.params["mensal:post"], m.conf_int().loc["mensal:post"], m.pvalues["mensal:post"]
+    # mesma conta no agregado mês × plano (WLS por ativos, HC1): capta choques comuns ao mês-plano
+    ag = df.groupby(["mes_s", "mensal", "post", "t"])[y].agg(["mean", "size"]).reset_index()
+    w = smf.wls(f.replace(y, "mean", 1), data=ag, weights=ag["size"]).fit(cov_type="HC1")
     g = df.groupby(["mensal", "post"])[y].mean()
     out = {"spec": label, "desfecho": y, "coef": b, "ic95_lo": lo, "ic95_hi": hi, "p": p, "n": int(m.nobs),
+           "agg_coef": w.params["mensal:post"], "agg_ic95_lo": w.conf_int().loc["mensal:post", 0],
+           "agg_ic95_hi": w.conf_int().loc["mensal:post", 1], "agg_p": w.pvalues["mensal:post"], "agg_celulas": int(w.nobs),
            "mensal_pre": g[(1, 0)], "mensal_pos": g[(1, 1)], "anual_pre": g[(0, 0)], "anual_pos": g[(0, 1)]}
-    print(f"{label:55s} DiD = {b*100:+.2f} p.p. [IC95 {lo*100:+.2f}; {hi*100:+.2f}] p={p:.3g} n={int(m.nobs):,}")
+    print(f"{label:58s} painel {b*100:+.2f} p.p. [{lo*100:+.2f}; {hi*100:+.2f}] | "
+          f"agregado {out['agg_coef']*100:+.2f} [{out['agg_ic95_lo']*100:+.2f}; {out['agg_ic95_hi']*100:+.2f}] p={out['agg_p']:.3g}")
     return out
 
 mar_set = P["mes"].dt.month.between(3, 9)
+ligada = P[P["renovacao_ligada"]]
+E_df = P[(P["plano"].eq("mensal")) | (P["aniv_mes"] == 1)]
 specs = [
     did(P, label="A. principal: pré jan/25–fev/26, pós mar–set/26"),
     did(P[mar_set], label="B. sazonal: mar–set/25 × mar–set/26"),
     did(P[P["mes"] <= pd.Period("2026-07", "M")], label="C. pós só mar–jul/26 (antes da campanha)"),
-    did(P[P["renovacao_ligada"]], y="desligou", label="D. desfecho: desligou a renovação no mês"),
-    did(P[(P["plano"].eq("mensal")) | (P["aniv_mes"] == 1)], label="E. anual só no mês de renovação (não renovação)"),
+    did(ligada, y="desligou", label="D. desfecho: desligou a renovação no mês"),
+    did(E_df, label="E. anual só no mês de renovação (não renovação)"),
+    did(P, label="F. A + tendência linear própria do mensal", trend=True),
+    did(ligada, y="desligou", label="G. D + tendência linear própria do mensal", trend=True),
+    did(ligada[ligada["mes"] <= pd.Period("2026-07", "M")], y="desligou", label="H. D com pós só mar–jul/26 (antes da campanha)"),
 ]
 did_tab = pd.DataFrame(specs)
 did_tab
 
 # %% [markdown]
-# **Checagem agregada (mês × plano).** Mesma conta em 42 células, WLS ponderado por ativos, erros robustos HC1.
-
-# %%
-agg = P.groupby(["mes", "mensal"]).agg(churn=("perdeu", "mean"), ativos=("perdeu", "size")).reset_index()
-agg["post"] = (agg["mes"] >= pd.Period("2026-03", "M")).astype(int)
-agg["mes_s"] = agg["mes"].astype(str)
-wls = smf.wls("churn ~ C(mes_s) + mensal + mensal:post", data=agg, weights=agg["ativos"]).fit(cov_type="HC1")
-did_agg = {"coef": wls.params["mensal:post"], "ic95_lo": wls.conf_int().loc["mensal:post", 0],
-           "ic95_hi": wls.conf_int().loc["mensal:post", 1], "p": wls.pvalues["mensal:post"], "n_celulas": int(wls.nobs)}
-print({k: (round(v * 100, 2) if k.startswith(("coef", "ic")) else v) for k, v in did_agg.items()})
-
-# %% [markdown]
-# **Tendências paralelas (estudo de evento).** Coeficiente mensal × mês, referência fev/26. No pré-período os coeficientes
-# deveriam oscilar em torno de zero sem tendência.
+# **Tendências paralelas (estudo de evento).** Coeficiente mensal × mês, referência fev/26, para o desfecho principal (A),
+# para "desligou" (D) e para a não renovação do anual (E). No pré-período os coeficientes deveriam oscilar em torno de zero
+# sem tendência. Teste de Wald (todos os coeficientes pré = 0) e inclinação da diferença mensal − anual no pré.
 
 # %%
 ref = "2026-02"
-Pe = P.assign(mes_s=P["mes"].astype(str))
-for m in MESES.astype(str):
-    if m != ref:
-        Pe[f"i_{m.replace('-', '_')}"] = ((Pe["mes_s"] == m) & (Pe["mensal"] == 1)).astype(int)
-inter = [c for c in Pe.columns if c.startswith("i_")]
-es = smf.ols("perdeu ~ C(mes_s) + mensal + " + " + ".join(inter), data=Pe).fit(
-    cov_type="cluster", cov_kwds={"groups": pd.factorize(Pe["assinatura_id"])[0]})
-ev = pd.DataFrame({"mes": [c[2:].replace("_", "-") for c in inter], "coef": es.params[inter].to_numpy(),
-                   "lo": es.conf_int().loc[inter, 0].to_numpy(), "hi": es.conf_int().loc[inter, 1].to_numpy()})
-ev = pd.concat([ev, pd.DataFrame([{"mes": ref, "coef": 0.0, "lo": 0.0, "hi": 0.0}])]).sort_values("mes").reset_index(drop=True)
-ev["data"] = pd.to_datetime(ev["mes"])
-ev["periodo"] = np.where(ev["mes"] >= "2026-03", "pós", "pré")
-pre = ev[(ev["periodo"] == "pré") & (ev["mes"] != ref)]
-# teste conjunto: coeficientes pré = 0 e tendência linear no pré
-pre_names = [f"i_{m.replace('-', '_')}" for m in pre["mes"]]
-wald_pre = es.wald_test(", ".join(f"{c} = 0" for c in pre_names), scalar=True)
-pre_tr = smf.ols("d ~ t", data=agg[agg["post"] == 0].pivot(index="mes", columns="mensal", values="churn")
-                 .pipe(lambda x: pd.DataFrame({"d": x[1] - x[0], "t": range(len(x))}))).fit(cov_type="HC1")
-print(ev.assign(coef=lambda x: (x.coef * 100).round(2), lo=lambda x: (x.lo * 100).round(2), hi=lambda x: (x.hi * 100).round(2)).to_string(index=False))
-print("Wald pré = 0: p =", f"{float(wald_pre.pvalue):.3g}", "| tendência linear da diferença no pré:",
-      f"{pre_tr.params['t']*100:+.3f} p.p./mês (p={pre_tr.pvalues['t']:.3g})")
+
+def event_study(df, y="perdeu", nome=""):
+    Pe = df.assign(mes_s=df["mes"].astype(str))
+    inter = []
+    for m in MESES.astype(str):
+        if m != ref:
+            c = f"i_{m.replace('-', '_')}"
+            Pe[c] = ((Pe["mes_s"] == m) & (Pe["mensal"] == 1)).astype(int)
+            inter.append(c)
+    es = smf.ols(f"{y} ~ C(mes_s) + mensal + " + " + ".join(inter), data=Pe).fit(
+        cov_type="cluster", cov_kwds={"groups": pd.factorize(Pe["assinatura_id"])[0]})
+    ev = pd.DataFrame({"mes": [c[2:].replace("_", "-") for c in inter], "coef": es.params[inter].to_numpy(),
+                       "lo": es.conf_int().loc[inter, 0].to_numpy(), "hi": es.conf_int().loc[inter, 1].to_numpy()})
+    ev = pd.concat([ev, pd.DataFrame([{"mes": ref, "coef": 0.0, "lo": 0.0, "hi": 0.0}])]).sort_values("mes").reset_index(drop=True)
+    ev["data"] = pd.to_datetime(ev["mes"])
+    ev["periodo"] = np.where(ev["mes"] >= "2026-03", "pós", "pré")
+    ev["desfecho"] = nome
+    pre_names = [f"i_{m.replace('-', '_')}" for m in ev.loc[(ev.periodo == "pré") & (ev.mes != ref), "mes"]]
+    wp = float(es.wald_test(", ".join(f"{c} = 0" for c in pre_names), scalar=True).pvalue)
+    pr = ev[ev.periodo == "pré"].reset_index(drop=True)
+    tr = smf.ols("coef ~ t", data=pr.assign(t=range(len(pr)))).fit(cov_type="HC1")
+    res = {"wald_pre_p": wp, "tendencia_pre_pp_mes": tr.params["t"], "tendencia_pre_p": tr.pvalues["t"],
+           "media_pre": pr["coef"].mean(), "media_pos": ev.loc[ev.periodo == "pós", "coef"].mean()}
+    print(f"{nome:28s} Wald pré=0 p={wp:.3g} | tendência pré {tr.params['t']*100:+.3f} p.p./mês (p={tr.pvalues['t']:.3g})")
+    print(ev.assign(coef=(ev.coef * 100).round(2), lo=(ev.lo * 100).round(2), hi=(ev.hi * 100).round(2))
+          [["mes", "coef", "lo", "hi"]].T.to_string(header=False))
+    return ev, res
+
+ev, pre_A = event_study(P, nome="perdeu (churn)")
+ev_D, pre_D = event_study(ligada, y="desligou", nome="desligou a renovação")
+ev_E, pre_E = event_study(E_df, nome="anual = não renovação")
 
 # %%
-ce = alt.Chart(ev).encode(x=alt.X("data:T", title=None, axis=alt.Axis(format="%b/%y", labelAngle=0, tickCount=11)))
-fe = (alt.Chart(pd.DataFrame({"y": [0]})).mark_rule(color="#4A5A68").encode(y="y:Q")
-      + alt.Chart(pd.DataFrame({"d": [REAJUSTE]})).mark_rule(color="#4A5A68", strokeDash=[4, 3]).encode(x="d:T")
-      + alt.Chart(pd.DataFrame({"d": [REAJUSTE], "y": [ev["hi"].max()], "t": ["reajuste 01/03"]})).mark_text(
-          align="left", dx=4, fontSize=12, color="#4A5A68").encode(x="d:T", y="y:Q", text="t")
-      + ce.mark_rule(strokeWidth=2).encode(y=alt.Y("lo:Q", title="Mensal − anual vs. fev/26 (p.p.)", axis=alt.Axis(format=".0%")), y2="hi:Q",
-          color=alt.Color("periodo:N", scale=alt.Scale(domain=["pré", "pós"], range=[DATA["neutro"], DATA["risco"]]), legend=None))
-      + ce.mark_point(filled=True, size=60).encode(y="coef:Q",
-          color=alt.Color("periodo:N", scale=alt.Scale(domain=["pré", "pós"], range=[DATA["neutro"], DATA["risco"]]), legend=None))
-      ).properties(width=W, height=280)
+def painel_es(ev, rotulo, h=230):
+    ce = alt.Chart(ev).encode(x=alt.X("data:T", title=None, axis=alt.Axis(format="%b/%y", labelAngle=0, tickCount=11)))
+    cor = alt.Color("periodo:N", scale=alt.Scale(domain=["pré", "pós"], range=[DATA["neutro"], DATA["risco"]]), legend=None)
+    topo = ev["hi"].max()
+    return (alt.Chart(pd.DataFrame({"y": [0]})).mark_rule(color="#4A5A68").encode(y="y:Q")
+            + alt.Chart(pd.DataFrame({"d": [REAJUSTE]})).mark_rule(color="#4A5A68", strokeDash=[4, 3]).encode(x="d:T")
+            + alt.Chart(pd.DataFrame({"d": [REAJUSTE], "y": [topo], "t": ["reajuste 01/03"]})).mark_text(
+                align="left", dx=4, fontSize=12, color="#4A5A68").encode(x="d:T", y="y:Q", text="t")
+            + alt.Chart(pd.DataFrame({"d": [pd.Timestamp("2025-01-01")], "y": [topo], "t": [rotulo]})).mark_text(
+                align="left", fontSize=12, fontWeight=600, color="#0D1B2A").encode(x="d:T", y="y:Q", text="t")
+            + ce.mark_rule(strokeWidth=2).encode(y=alt.Y("lo:Q", title="Mensal − anual, vs. fev/26", axis=alt.Axis(format="+.0%")), y2="hi:Q", color=cor)
+            + ce.mark_point(filled=True, size=55).encode(y="coef:Q", color=cor)).properties(width=W, height=h)
+
+fe = alt.vconcat(painel_es(ev, "Desfecho: saiu no mês (churn)"),
+                 painel_es(ev_D, "Desfecho: desligou a renovação no mês"), spacing=24)
 viz.save_svg(fe, "03_did_tendencias")
 fe
 
@@ -301,7 +329,7 @@ seg = did_tab.iloc[0]
 ms = pd.DataFrame({"plano": ["mensal", "mensal", "anual", "anual"],
                    "ini": pd.to_datetime(["2025-01-01", "2026-03-01"] * 2), "fim": pd.to_datetime(["2026-02-01", "2026-09-01"] * 2),
                    "v": [seg.mensal_pre, seg.mensal_pos, seg.anual_pre, seg.anual_pos]})
-ms["t"] = ms["v"].map(lambda x: pct(x))
+ms["t"] = ms["v"].map(lambda x: pct(x)) + np.where(ms["ini"] < REAJUSTE, " antes", " depois")
 rseg = alt.Chart(ms).mark_rule(strokeDash=[6, 4], strokeWidth=2, opacity=0.7).encode(x="ini:T", x2="fim:T", y="v:Q",
                                                                                     color=alt.Color("plano:N", scale=cor_plano, legend=None))
 tseg = alt.Chart(ms).mark_text(align="left", dy=-8, fontSize=12, fontWeight=600).encode(x="ini:T", y="v:Q", text="t",
@@ -435,7 +463,7 @@ viz.record("churn", {
     "serie_por_plano": recs(por_plano[["mes", "plano", "ativos", "perdas", "churn"]]),
     "serie_por_canal": recs(por_canal[["mes", "canal_cobranca", "ativos", "perdas", "churn"]]),
     "media_por_plano": med_plano, "media_por_canal": med_canal,
-    "mix_mensal_na_base": {str(k): v for k, v in mix.items()},
+    "mix_mensal_na_base": {str(k): v for k, v in mix.items()}, "decomposicao_plano_pp": decomp,
     "anual_nao_renovacao_mensal": recs(nr[["mes", "com_renovacao", "saidas", "nao_renovacao"]]),
     "anual_nao_renovacao_ano": {str(k): v for k, v in nr_ano.items()},
     "anual_share_saidas_no_aniversario": share_aniv,
@@ -443,9 +471,11 @@ viz.record("churn", {
     "composicao_perdas_share": {str(k): v for k, v in comp_share.to_dict(orient="index").items()},
     "composicao_taxa_media_mensal": {str(k): v for k, v in taxa_cat_ano.to_dict(orient="index").items()},
     "composicao_por_plano_n": {f"{k[0]}_{k[1]}": v for k, v in comp_plano.to_dict(orient="index").items()},
-    "did": recs(did_tab), "did_principal": specs[0], "did_agregado_wls": did_agg,
+    "did": recs(did_tab), "did_principal": specs[0],
     "did_estudo_evento": recs(ev[["mes", "coef", "lo", "hi"]]),
-    "did_pre_wald_p": float(wald_pre.pvalue), "did_pre_tendencia_pp_mes": pre_tr.params["t"], "did_pre_tendencia_p": pre_tr.pvalues["t"],
+    "did_estudo_evento_desligou": recs(ev_D[["mes", "coef", "lo", "hi"]]),
+    "did_estudo_evento_nao_renovacao": recs(ev_E[["mes", "coef", "lo", "hi"]]),
+    "did_pre_tendencias": {"A_perdeu": pre_A, "D_desligou": pre_D, "E_nao_renovacao": pre_E},
     "tempo_casa": recs(tc_tab.assign(casa=tc_tab.casa.astype(str))), "tempo_casa_padronizado": casa_pad,
     "aquisicao": recs(aq), "cupom_primeira_renovacao": recs(cup),
     "cupom_share_primeiras_renovacoes": {str(k): v for k, v in share_cup.items()},
@@ -457,3 +487,35 @@ viz.record("churn", {
     "pesquisa_motivos_todas": {k: {"n": int(r.n), "share": r.share} for k, r in dist_all.iterrows()},
 })
 print("ok")
+
+# %% [markdown]
+# ## 7. Achados (chaves em `outputs/results/churn.json`)
+#
+# 1. **A série bate com o enunciado** (`media_2025` 5,62%, `media_2026_jan_set` 6,62%, `abril_2026` 1.154/14.237 = 8,1%).
+#    A alta de +0,99 p.p. vem de dentro dos planos: mensal +0,85 p.p., anual +0,34 p.p.; o mix até ajudou (−0,20 p.p.,
+#    o mensal caiu de 46,8% para 43,6% da base) (`decomposicao_plano_pp`).
+# 2. **O anual subiu por calendário, não por piora.** A taxa mensal do anual foi de 2,6% para 3,3%, mas a não renovação ficou
+#    estável (43,5% → 44,3%, `anual_nao_renovacao_ano`): 97% das saídas do anual ocorrem no aniversário e há mais anuais
+#    fazendo aniversário em 2026 (a coorte de 2024–25).
+# 3. **A subida é voluntária.** `renovacao_desligada` é 91% das perdas em 2025 e 92% em 2026; a parcela voluntária da taxa
+#    sobe de 5,12% para 6,09% ao mês, enquanto falha de pagamento + chargeback fica em ~0,5% (`composicao_taxa_media_mensal`).
+#    Problema de cobrança não explica 2026.
+# 4. **Reajuste: principal suspeito, com evidência de DiD.** No desfecho "desligou a renovação" (mensal × anual), as tendências
+#    pré são paralelas (inclinação +0,01 p.p./mês, p = 0,77) e o efeito aparece exatamente em mar/26 (+4,4 p.p.) e abr/26
+#    (+6,4 p.p.), sumindo a partir de jun/26. DiD agrupado mar–jul/26 (spec H): +2,9 p.p. [IC95 2,4; 3,4] no painel e
+#    [0,7; 5,1] no agregado. Com o desfecho "saiu no mês" (spec A) o DiD é +1,6 p.p. [1,2; 2,0], mas as tendências pré
+#    **não** são paralelas (Wald p < 0,001), porque a taxa mensal do anual depende do calendário de renovações; no agregado o
+#    IC cruza zero. Usando a não renovação do anual como controle (spec E), o resultado é inconclusivo (+0,2 p.p. [−1,9; 2,2]).
+#    **Leitura:** evidência consistente com um choque de saída do mensal concentrado em mar–mai/26, transitório; magnitude
+#    sensível à especificação. Não é prova: o anual é controle imperfeito e a campanha de ago/26 contamina o fim do pós.
+# 5. **Tempo de casa não explica por mix.** Reponderando 2026 com o mix de tempo de casa de 2025, o churn fica em 6,69%
+#    (observado 6,61%) (`tempo_casa_padronizado`); a alta é dentro das faixas, sobretudo nos primeiros meses (0–3m: 5,3% → 7,4%).
+# 6. **Aquisição e cupom são secundários.** Todos os canais sobem 0,7–1,5 p.p.; influenciador é o pior (7,5% → 9,0%) mas sua
+#    fatia da base mal muda. Na 1ª renovação do anual, quem entrou com cupom R$ 239,90 não renova mais (54,6% × 47,6% em
+#    2026), mas a fatia com cupom é estável (~9%) e responde por 179 das 8.320 perdas de 2026 (`cupom_*`).
+# 7. **Uso baixo prediz saída, mas pouco explica a subida.** Sem atividade no mês anterior, o mensal sai 34,6% no mês (vs.
+#    5,9% com 12+). A fatia sem atividade sobe de 13,4% para 15,6%; reponderar pelo uso de 2025 tira só ~0,14 p.p. dos ~1 p.p.
+#    (`uso_padronizado`). Atenção: `uso_mensal` de 2025 não grava meses zerados (ausente = 0).
+# 8. **Pesquisa de saída: "preço" lidera, com viés de seleção.** Das 3.389 assinaturas encerradas em jun–set/26, 354
+#    responderam (10,4%; 31,7% das 1.118 do site). Preço 43,8% (n = 155), outro 31,9%, não uso 12,4% (`pesquisa_motivos_encerradas`).
+#    Só site e só quem quis responder: não generalizar para a loja (70% da base).

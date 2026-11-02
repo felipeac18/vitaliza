@@ -1,0 +1,4102 @@
+{
+  "base": {
+    "reconciliacao": [
+      {
+        "data": "2025-01-01",
+        "ativos": 8540,
+        "enunciado": 8540,
+        "bate": true
+      },
+      {
+        "data": "2026-04-01",
+        "ativos": 14237,
+        "enunciado": 14237,
+        "bate": true
+      },
+      {
+        "data": "2026-09-01",
+        "ativos": 14319,
+        "enunciado": 14319,
+        "bate": true
+      },
+      {
+        "data": "2026-10-01",
+        "ativos": 14753,
+        "enunciado": 14753,
+        "bate": true
+      }
+    ],
+    "churn_medio_2025": 0.05622263425763091,
+    "churn_medio_2026": 0.0661549414146094,
+    "churn_abr26": 0.08105640233195195,
+    "perdas_abr26": 1154,
+    "ativos_abr26": 14237,
+    "ativos_30_09": 14753,
+    "publico_P1": 6107,
+    "publico_P2": 6396,
+    "publico_R": 2250,
+    "publico_R_anual": 2082,
+    "publico_R_mensal": 168,
+    "P2_renova_ate_29_11": 821,
+    "anual_total": 8478,
+    "anual_renova_ate_29_11": 1353,
+    "anual_rotulo_60d_vazio_pct": 0.840410474168436,
+    "P2_sem_renovacao_60d_pct": 0.8716385240775485,
+    "plano_pct": {
+      "anual": 0.5746627804514336,
+      "mensal": 0.4253372195485664
+    },
+    "canal_pct": {
+      "app_store": 0.36568833457601846,
+      "google_play": 0.33647393750423643,
+      "web_cartao": 0.20294177455432794,
+      "web_pix": 0.0948959533654172
+    },
+    "retrato_bate_renovacao": true
+  },
+  "campanha": {
+    "n_sorteados": 14120,
+    "n_novos_no_dia_10_08": 48,
+    "n_por_grupo": {
+      "controle": 3579,
+      "desafio": 3515,
+      "cupom": 3472,
+      "conteudo": 3554
+    },
+    "srm_chi2": 1.8600566572237962,
+    "srm_p": 0.60195393618631,
+    "n_testes_holm": 30,
+    "janela_inicio": "2026-08-10",
+    "janela_fim": "2026-09-30",
+    "taxa_clique_por_grupo": {
+      "conteudo": 0.14912774338773213,
+      "controle": 0.0,
+      "cupom": 0.1644585253456221,
+      "desafio": 0.14310099573257468
+    },
+    "taxa_clique_cupom": 0.1644585253456221,
+    "taxa_clique_cupom_por_plano": {
+      "anual": 0.1652046783625731,
+      "mensal": 0.16338028169014085
+    },
+    "cobrancas_com_desconto": 0,
+    "n_estrato": {
+      "mensal": 5779,
+      "anual_ligado": 6216,
+      "renovacao_desligada": 2353,
+      "anual_ligado_parado": 898,
+      "anual_ligado_ativo": 5318,
+      "mensal_parado": 182,
+      "mensal_ativo": 5597
+    },
+    "sensibilidade_anual_inicio_janela_pp": {
+      "janela desde 10/08 00:00": {
+        "desafio": -0.02,
+        "cupom": 4.55,
+        "conteudo": 2.86
+      },
+      "desde o envio (10/08 10:00)": {
+        "desafio": -0.02,
+        "cupom": 4.55,
+        "conteudo": 2.86
+      },
+      "desde 11/08 00:00": {
+        "desafio": -0.15,
+        "cupom": 4.42,
+        "conteudo": 2.73
+      }
+    },
+    "mensal_desafio": {
+      "n_t": 1456,
+      "n_c": 1440.0,
+      "p_t": 0.11126373626373626,
+      "p_c": 0.14583333333333334,
+      "efeito": -0.034569597069597086,
+      "ic_lo": -0.05892562861636967,
+      "ic_hi": -0.0102135655228245,
+      "z": -2.7799653617956954,
+      "p": 0.005436469695325854,
+      "p_holm": 0.09241998482053952,
+      "sig_holm": false
+    },
+    "anual_ligado_desafio": {
+      "n_t": 1526,
+      "n_c": 1592.0,
+      "p_t": 0.08650065530799476,
+      "p_c": 0.08668341708542714,
+      "efeito": -0.00018276177743237199,
+      "ic_lo": -0.019930269278626546,
+      "ic_hi": 0.019564745723761802,
+      "z": -0.018139292855754885,
+      "p": 0.9855277319354399,
+      "p_holm": 1.0,
+      "sig_holm": false
+    },
+    "mensal_cupom": {
+      "n_t": 1420,
+      "n_c": 1440.0,
+      "p_t": 0.08943661971830986,
+      "p_c": 0.14583333333333334,
+      "efeito": -0.05639671361502348,
+      "ic_lo": -0.07990484019817284,
+      "ic_hi": -0.03288858703187412,
+      "z": -4.677229243329687,
+      "p": 2.907771299868361e-06,
+      "p_holm": 6.68787398969723e-05,
+      "sig_holm": true
+    },
+    "anual_ligado_cupom": {
+      "n_t": 1528,
+      "n_c": 1592.0,
+      "p_t": 0.13219895287958114,
+      "p_c": 0.08668341708542714,
+      "efeito": 0.045515535794154,
+      "ic_lo": 0.02361876333676831,
+      "ic_hi": 0.0674123082515397,
+      "z": 4.078573647289244,
+      "p": 4.531284850295587e-05,
+      "p_holm": 0.0009515698185620732,
+      "sig_holm": true
+    },
+    "mensal_conteudo": {
+      "n_t": 1463,
+      "n_c": 1440.0,
+      "p_t": 0.13533834586466165,
+      "p_c": 0.14583333333333334,
+      "efeito": -0.010494987468671696,
+      "ic_lo": -0.03578519796891101,
+      "ic_hi": 0.014795223031567616,
+      "z": -0.8134736593752655,
+      "p": 0.41594654245137175,
+      "p_holm": 1.0,
+      "sig_holm": false
+    },
+    "anual_ligado_conteudo": {
+      "n_t": 1570,
+      "n_c": 1592.0,
+      "p_t": 0.11528662420382166,
+      "p_c": 0.08668341708542714,
+      "efeito": 0.028603207118394522,
+      "ic_lo": 0.007612450233485366,
+      "ic_hi": 0.04959396400330368,
+      "z": 2.670135188703809,
+      "p": 0.00758207131351609,
+      "p_holm": 0.12131314101625744,
+      "sig_holm": false
+    },
+    "mensal_parado_desafio": {
+      "n_t": 50,
+      "n_c": 42.0,
+      "p_t": 0.14,
+      "p_c": 0.14285714285714285,
+      "efeito": -0.002857142857142836,
+      "ic_lo": -0.14586264205210386,
+      "ic_hi": 0.1401483563378182,
+      "z": -0.03918774694165297,
+      "p": 0.9687407026577046,
+      "p_holm": 1.0,
+      "sig_holm": false
+    },
+    "anual_ligado_parado_desafio": {
+      "n_t": 203,
+      "n_c": 226.0,
+      "p_t": 0.3054187192118227,
+      "p_c": 0.084070796460177,
+      "efeito": 0.22134792275164566,
+      "ic_lo": 0.14838598669797337,
+      "ic_hi": 0.29430985880531796,
+      "z": 5.848900103659551,
+      "p": 4.948341433058083e-09,
+      "p_holm": 1.2370853582645208e-07,
+      "sig_holm": true
+    },
+    "mensal_parado_cupom": {
+      "n_t": 47,
+      "n_c": 42.0,
+      "p_t": 0.02127659574468085,
+      "p_c": 0.14285714285714285,
+      "efeito": -0.121580547112462,
+      "ic_lo": -0.23516780879351779,
+      "ic_hi": -0.007993285431406191,
+      "z": -2.127045228654644,
+      "p": 0.033416325418825256,
+      "p_holm": 0.5012448812823789,
+      "sig_holm": false
+    },
+    "anual_ligado_parado_cupom": {
+      "n_t": 249,
+      "n_c": 226.0,
+      "p_t": 0.30120481927710846,
+      "p_c": 0.084070796460177,
+      "efeito": 0.21713402281693145,
+      "ic_lo": 0.1496341752193296,
+      "ic_hi": 0.2846338704145333,
+      "z": 5.932013925334784,
+      "p": 2.9924123736017094e-09,
+      "p_holm": 8.378754646084787e-08,
+      "sig_holm": true
+    },
+    "mensal_parado_conteudo": {
+      "n_t": 43,
+      "n_c": 42.0,
+      "p_t": 0.09302325581395349,
+      "p_c": 0.14285714285714285,
+      "efeito": -0.04983388704318936,
+      "ic_lo": -0.18671913196327183,
+      "ic_hi": 0.08705135787689311,
+      "z": -0.7129555721365333,
+      "p": 0.4758732494596357,
+      "p_holm": 1.0,
+      "sig_holm": false
+    },
+    "anual_ligado_parado_conteudo": {
+      "n_t": 220,
+      "n_c": 226.0,
+      "p_t": 0.30454545454545456,
+      "p_c": 0.084070796460177,
+      "efeito": 0.22047465808527755,
+      "ic_lo": 0.1497125017532594,
+      "ic_hi": 0.2912368144172957,
+      "z": 5.900532286847073,
+      "p": 3.623307029735797e-09,
+      "p_holm": 9.420598277313073e-08,
+      "sig_holm": true
+    },
+    "mensal_ativo_desafio": {
+      "n_t": 1406,
+      "n_c": 1398.0,
+      "p_t": 0.11024182076813656,
+      "p_c": 0.1459227467811159,
+      "efeito": -0.03568092601297933,
+      "ic_lo": -0.06038878824340172,
+      "ic_hi": -0.010973063782556934,
+      "z": -2.8273834503756015,
+      "p": 0.004693009524581776,
+      "p_holm": 0.08916718096705374,
+      "sig_holm": false
+    },
+    "anual_ligado_ativo_desafio": {
+      "n_t": 1323,
+      "n_c": 1366.0,
+      "p_t": 0.05291005291005291,
+      "p_c": 0.08711566617862372,
+      "efeito": -0.034205613268570814,
+      "ic_lo": -0.05341911428257143,
+      "ic_hi": -0.0149921122545702,
+      "z": -3.4689428715565436,
+      "p": 0.0005225105489432111,
+      "p_holm": 0.010450210978864222,
+      "sig_holm": true
+    },
+    "mensal_ativo_cupom": {
+      "n_t": 1373,
+      "n_c": 1398.0,
+      "p_t": 0.09176984705025491,
+      "p_c": 0.1459227467811159,
+      "efeito": -0.05415289973086097,
+      "ic_lo": -0.07814616681589417,
+      "ic_hi": -0.030159632645827765,
+      "z": -4.400357630527113,
+      "p": 1.0807261466698573e-05,
+      "p_holm": 0.0002377597522673686,
+      "sig_holm": true
+    },
+    "anual_ligado_ativo_cupom": {
+      "n_t": 1279,
+      "n_c": 1366.0,
+      "p_t": 0.09929632525410477,
+      "p_c": 0.08711566617862372,
+      "efeito": 0.012180659075481048,
+      "ic_lo": -0.010006808239559066,
+      "ic_hi": 0.03436812639052116,
+      "z": 1.077858052109308,
+      "p": 0.28109710792488973,
+      "p_holm": 1.0,
+      "sig_holm": false
+    },
+    "mensal_ativo_conteudo": {
+      "n_t": 1420,
+      "n_c": 1398.0,
+      "p_t": 0.13661971830985917,
+      "p_c": 0.1459227467811159,
+      "efeito": -0.009303028471256719,
+      "ic_lo": -0.03502424986816867,
+      "ic_hi": 0.016418192925655228,
+      "z": -0.7089953442916928,
+      "p": 0.4783273659955245,
+      "p_holm": 1.0,
+      "sig_holm": false
+    },
+    "anual_ligado_ativo_conteudo": {
+      "n_t": 1350,
+      "n_c": 1366.0,
+      "p_t": 0.08444444444444445,
+      "p_c": 0.08711566617862372,
+      "efeito": -0.0026712217341792743,
+      "ic_lo": -0.023734416209100093,
+      "ic_hi": 0.018391972740741544,
+      "z": -0.24854254215605645,
+      "p": 0.8037146585581256,
+      "p_holm": 1.0,
+      "sig_holm": false
+    },
+    "anual_ligado_parado_qualquer": {
+      "n_t": 672,
+      "n_c": 226.0,
+      "p_t": 0.30357142857142855,
+      "p_c": 0.084070796460177,
+      "efeito": 0.21950063211125154,
+      "ic_lo": 0.1693258703119966,
+      "ic_hi": 0.2696753939105065,
+      "z": 6.607063514331826,
+      "p": 3.9201788450500704e-11,
+      "p_holm": 1.1368518650645205e-09,
+      "sig_holm": true
+    },
+    "religamento_desligados_desafio": {
+      "n_t": 589,
+      "n_c": 595.0,
+      "p_t": 0.057724957555178265,
+      "p_c": 0.05546218487394958,
+      "efeito": 0.0022627726812286877,
+      "ic_lo": -0.024061975800284824,
+      "ic_hi": 0.0285875211627422,
+      "z": 0.16848797874879298,
+      "p": 0.8661994000495339,
+      "p_holm": 1.0,
+      "sig_holm": false
+    },
+    "base_toda_desafio": {
+      "n_t": 3515,
+      "n_c": 3579.0,
+      "p_t": 0.08705547652916074,
+      "p_c": 0.09835149483095837,
+      "efeito": -0.011296018301797633,
+      "ic_lo": -0.02478848027941026,
+      "ic_hi": 0.0021964436758149953,
+      "z": -1.6398099933693218,
+      "p": 0.10104467969884137,
+      "p_holm": 1.0,
+      "sig_holm": false
+    },
+    "religamento_desligados_cupom": {
+      "n_t": 574,
+      "n_c": 595.0,
+      "p_t": 0.06097560975609756,
+      "p_c": 0.05546218487394958,
+      "efeito": 0.0055134248821479825,
+      "ic_lo": -0.021346142753308588,
+      "ic_hi": 0.03237299251760455,
+      "z": 0.4026197090760125,
+      "p": 0.6872280083305136,
+      "p_holm": 1.0,
+      "sig_holm": false
+    },
+    "base_toda_cupom": {
+      "n_t": 3472,
+      "n_c": 3579.0,
+      "p_t": 0.07920506912442396,
+      "p_c": 0.09835149483095837,
+      "efeito": -0.01914642570653441,
+      "ic_lo": -0.032408414657325024,
+      "ic_hi": -0.005884436755743794,
+      "z": -2.823886512546877,
+      "p": 0.004744518117173339,
+      "p_holm": 0.08916718096705374,
+      "sig_holm": false
+    },
+    "religamento_desligados_conteudo": {
+      "n_t": 595,
+      "n_c": 595.0,
+      "p_t": 0.05714285714285714,
+      "p_c": 0.05546218487394958,
+      "efeito": 0.001680672268907564,
+      "ic_lo": -0.024512615746630495,
+      "ic_hi": 0.027873960284445623,
+      "z": 0.1257610634674419,
+      "p": 0.8999210638514046,
+      "p_holm": 1.0,
+      "sig_holm": false
+    },
+    "base_toda_conteudo": {
+      "n_t": 3554,
+      "n_c": 3579.0,
+      "p_t": 0.09144625773776027,
+      "p_c": 0.09835149483095837,
+      "efeito": -0.006905237093198097,
+      "ic_lo": -0.02050642310006222,
+      "ic_hi": 0.006695948913666028,
+      "z": -0.994897117357367,
+      "p": 0.3197863050310994,
+      "p_holm": 1.0,
+      "sig_holm": false
+    },
+    "mensal_cupom_vs_desafio": {
+      "n_t": 1420,
+      "n_c": 1456.0,
+      "p_t": 0.08943661971830986,
+      "p_c": 0.11126373626373626,
+      "efeito": -0.021827116545426392,
+      "ic_lo": -0.043763835147653536,
+      "ic_hi": 0.00010960205680075191,
+      "z": -1.9465633049986608,
+      "p": 0.05158711149866686,
+      "p_holm": 0.7222195609813361,
+      "sig_holm": false
+    },
+    "interacao_anual_parado_menos_ativo_desafio": {
+      "n_t": 1526,
+      "n_c": 1592.0,
+      "p_t": null,
+      "p_c": null,
+      "efeito": 0.25555353602021647,
+      "ic_lo": 0.180104197163503,
+      "ic_hi": 0.3310028748769299,
+      "z": 6.638692110355793,
+      "p": 3.16478676363844e-11,
+      "p_holm": 9.49436029091532e-10,
+      "sig_holm": true
+    },
+    "interacao_anual_parado_menos_ativo_cupom": {
+      "n_t": 1528,
+      "n_c": 1592.0,
+      "p_t": null,
+      "p_c": null,
+      "efeito": 0.2049533637414504,
+      "ic_lo": 0.13390047406372196,
+      "ic_hi": 0.27600625341917884,
+      "z": 5.653655956221559,
+      "p": 1.5707045970816927e-08,
+      "p_holm": 3.7696910329960624e-07,
+      "sig_holm": true
+    },
+    "interacao_anual_parado_menos_ativo_conteudo": {
+      "n_t": 1570,
+      "n_c": 1592.0,
+      "p_t": null,
+      "p_c": null,
+      "efeito": 0.22314587981945683,
+      "ic_lo": 0.1493153920095736,
+      "ic_hi": 0.29697636762934004,
+      "z": 5.923920285781832,
+      "p": 3.1435588151879628e-09,
+      "p_holm": 8.4876088010075e-08,
+      "sig_holm": true
+    },
+    "srm_todos": {
+      "n_t": 14120,
+      "n_c": null,
+      "p_t": null,
+      "p_c": null,
+      "efeito": null,
+      "ic_lo": null,
+      "ic_hi": null,
+      "z": null,
+      "p": 0.60195393618631,
+      "p_holm": 1.0,
+      "sig_holm": false
+    },
+    "agosto_revisto": [
+      {
+        "estrato": "Mensal",
+        "braco": "desafio",
+        "cenario_resgate": "r = clique",
+        "r": 0.0,
+        "n_braco": 1456,
+        "n_estrato": 5779,
+        "efeito": -0.034569597069597086,
+        "sig_holm": false,
+        "incrementais_amostra": 50.33333333333336,
+        "margem_unit": 93.6862303408894,
+        "valor_retencao_amostra": 4715.540260491435,
+        "custo_oferta_amostra": 0.0,
+        "custo_envio_amostra": 14.56,
+        "resultado_amostra": 4700.980260491436,
+        "resultado_amostra_lo": 1378.6433783640373,
+        "resultado_amostra_hi": 8023.317142618833,
+        "resultado_estrato_inteiro": 18658.62975644231
+      },
+      {
+        "estrato": "Mensal",
+        "braco": "desafio",
+        "cenario_resgate": "r = 100%",
+        "r": 0.0,
+        "n_braco": 1456,
+        "n_estrato": 5779,
+        "efeito": -0.034569597069597086,
+        "sig_holm": false,
+        "incrementais_amostra": 50.33333333333336,
+        "margem_unit": 93.6862303408894,
+        "valor_retencao_amostra": 4715.540260491435,
+        "custo_oferta_amostra": 0.0,
+        "custo_envio_amostra": 14.56,
+        "resultado_amostra": 4700.980260491436,
+        "resultado_amostra_lo": 1378.6433783640373,
+        "resultado_amostra_hi": 8023.317142618833,
+        "resultado_estrato_inteiro": 18658.62975644231
+      },
+      {
+        "estrato": "Mensal",
+        "braco": "cupom",
+        "cenario_resgate": "r = clique",
+        "r": 0.16338028169014085,
+        "n_braco": 1420,
+        "n_estrato": 5779,
+        "efeito": -0.05639671361502348,
+        "sig_holm": true,
+        "incrementais_amostra": 80.08333333333334,
+        "margem_unit": 93.6862303408894,
+        "valor_retencao_amostra": 7502.705613132893,
+        "custo_oferta_amostra": 8331.119999999999,
+        "custo_envio_amostra": 14.200000000000001,
+        "resultado_amostra": -842.6143868671071,
+        "resultado_amostra_lo": -3970.0050088385433,
+        "resultado_amostra_hi": 2284.7762351043307,
+        "resultado_estrato_inteiro": -3429.2031983838115
+      },
+      {
+        "estrato": "Mensal",
+        "braco": "cupom",
+        "cenario_resgate": "r = 100%",
+        "r": 1.0,
+        "n_braco": 1420,
+        "n_estrato": 5779,
+        "efeito": -0.05639671361502348,
+        "sig_holm": true,
+        "incrementais_amostra": 80.08333333333334,
+        "margem_unit": 93.6862303408894,
+        "valor_retencao_amostra": 7502.705613132893,
+        "custo_oferta_amostra": 50992.2,
+        "custo_envio_amostra": 14.200000000000001,
+        "resultado_amostra": -43503.69438686711,
+        "resultado_amostra_lo": -46631.085008838534,
+        "resultado_amostra_hi": -40376.30376489567,
+        "resultado_estrato_inteiro": -177047.78159275002
+      },
+      {
+        "estrato": "Mensal",
+        "braco": "conteudo",
+        "cenario_resgate": "r = clique",
+        "r": 0.0,
+        "n_braco": 1463,
+        "n_estrato": 5779,
+        "efeito": -0.010494987468671696,
+        "sig_holm": false,
+        "incrementais_amostra": 15.354166666666691,
+        "margem_unit": 93.6862303408894,
+        "valor_retencao_amostra": 1438.4739950257415,
+        "custo_oferta_amostra": 0.0,
+        "custo_envio_amostra": 14.63,
+        "resultado_amostra": 1423.8439950257416,
+        "resultado_amostra_lo": -2042.5069884238433,
+        "resultado_amostra_hi": 4890.194978475327,
+        "resultado_estrato_inteiro": 5624.329765723691
+      },
+      {
+        "estrato": "Mensal",
+        "braco": "conteudo",
+        "cenario_resgate": "r = 100%",
+        "r": 0.0,
+        "n_braco": 1463,
+        "n_estrato": 5779,
+        "efeito": -0.010494987468671696,
+        "sig_holm": false,
+        "incrementais_amostra": 15.354166666666691,
+        "margem_unit": 93.6862303408894,
+        "valor_retencao_amostra": 1438.4739950257415,
+        "custo_oferta_amostra": 0.0,
+        "custo_envio_amostra": 14.63,
+        "resultado_amostra": 1423.8439950257416,
+        "resultado_amostra_lo": -2042.5069884238433,
+        "resultado_amostra_hi": 4890.194978475327,
+        "resultado_estrato_inteiro": 5624.329765723691
+      },
+      {
+        "estrato": "Anual ligado",
+        "braco": "desafio",
+        "cenario_resgate": "r = clique",
+        "r": 0.0,
+        "n_braco": 1526,
+        "n_estrato": 6216,
+        "efeito": -0.00018276177743237199,
+        "sig_holm": false,
+        "incrementais_amostra": 0.27889447236179965,
+        "margem_unit": 215.21999708011575,
+        "valor_retencao_amostra": 60.02366752736694,
+        "custo_oferta_amostra": 0.0,
+        "custo_envio_amostra": 15.26,
+        "resultado_amostra": 44.763667527366934,
+        "resultado_amostra_lo": -6440.8256137679045,
+        "resultado_amostra_hi": 6530.3529488226395,
+        "resultado_estrato_inteiro": 182.34007690046715
+      },
+      {
+        "estrato": "Anual ligado",
+        "braco": "desafio",
+        "cenario_resgate": "r = 100%",
+        "r": 0.0,
+        "n_braco": 1526,
+        "n_estrato": 6216,
+        "efeito": -0.00018276177743237199,
+        "sig_holm": false,
+        "incrementais_amostra": 0.27889447236179965,
+        "margem_unit": 215.21999708011575,
+        "valor_retencao_amostra": 60.02366752736694,
+        "custo_oferta_amostra": 0.0,
+        "custo_envio_amostra": 15.26,
+        "resultado_amostra": 44.763667527366934,
+        "resultado_amostra_lo": -6440.8256137679045,
+        "resultado_amostra_hi": 6530.3529488226395,
+        "resultado_estrato_inteiro": 182.34007690046715
+      },
+      {
+        "estrato": "Anual ligado",
+        "braco": "cupom",
+        "cenario_resgate": "r = clique",
+        "r": 0.1551047120418848,
+        "n_braco": 1528,
+        "n_estrato": 6216,
+        "efeito": 0.045515535794154,
+        "sig_holm": true,
+        "incrementais_amostra": -69.54773869346731,
+        "margem_unit": 215.21999708011575,
+        "valor_retencao_amostra": -14968.064118536688,
+        "custo_oferta_amostra": 5924.999999999999,
+        "custo_envio_amostra": 15.280000000000001,
+        "resultado_amostra": -20908.344118536686,
+        "resultado_amostra_lo": -28109.23252757204,
+        "resultado_amostra_hi": -13707.455709501335,
+        "resultado_estrato_inteiro": -85056.45748745029
+      },
+      {
+        "estrato": "Anual ligado",
+        "braco": "cupom",
+        "cenario_resgate": "r = 100%",
+        "r": 1.0,
+        "n_braco": 1528,
+        "n_estrato": 6216,
+        "efeito": 0.045515535794154,
+        "sig_holm": true,
+        "incrementais_amostra": -69.54773869346731,
+        "margem_unit": 215.21999708011575,
+        "valor_retencao_amostra": -14968.064118536688,
+        "custo_oferta_amostra": 38200.0,
+        "custo_envio_amostra": 15.280000000000001,
+        "resultado_amostra": -53183.34411853668,
+        "resultado_amostra_lo": -60384.23252757204,
+        "resultado_amostra_hi": -45982.45570950134,
+        "resultado_estrato_inteiro": -216353.18523614138
+      },
+      {
+        "estrato": "Anual ligado",
+        "braco": "conteudo",
+        "cenario_resgate": "r = clique",
+        "r": 0.0,
+        "n_braco": 1570,
+        "n_estrato": 6216,
+        "efeito": 0.028603207118394522,
+        "sig_holm": false,
+        "incrementais_amostra": -44.9070351758794,
+        "margem_unit": 215.21999708011575,
+        "valor_retencao_amostra": -9664.89197942942,
+        "custo_oferta_amostra": 0.0,
+        "custo_envio_amostra": 15.700000000000001,
+        "resultado_amostra": -9680.591979429419,
+        "resultado_amostra_lo": -16773.272077132344,
+        "resultado_amostra_hi": -2587.911881726498,
+        "resultado_estrato_inteiro": -38327.745059957495
+      },
+      {
+        "estrato": "Anual ligado",
+        "braco": "conteudo",
+        "cenario_resgate": "r = 100%",
+        "r": 0.0,
+        "n_braco": 1570,
+        "n_estrato": 6216,
+        "efeito": 0.028603207118394522,
+        "sig_holm": false,
+        "incrementais_amostra": -44.9070351758794,
+        "margem_unit": 215.21999708011575,
+        "valor_retencao_amostra": -9664.89197942942,
+        "custo_oferta_amostra": 0.0,
+        "custo_envio_amostra": 15.700000000000001,
+        "resultado_amostra": -9680.591979429419,
+        "resultado_amostra_lo": -16773.272077132344,
+        "resultado_amostra_hi": -2587.911881726498,
+        "resultado_estrato_inteiro": -38327.745059957495
+      },
+      {
+        "estrato": "Anual ligado parado",
+        "braco": "desafio",
+        "cenario_resgate": "r = clique",
+        "r": 0.0,
+        "n_braco": 203,
+        "n_estrato": 898,
+        "efeito": 0.22134792275164566,
+        "sig_holm": true,
+        "incrementais_amostra": -44.93362831858407,
+        "margem_unit": 216.05797733853,
+        "valor_retencao_amostra": -9708.268848994567,
+        "custo_oferta_amostra": 0.0,
+        "custo_envio_amostra": 2.0300000000000002,
+        "resultado_amostra": -9710.298848994567,
+        "resultado_amostra_lo": -12910.392539265866,
+        "resultado_amostra_hi": -6510.205158723268,
+        "resultado_estrato_inteiro": -42954.91806106956
+      },
+      {
+        "estrato": "Anual ligado parado",
+        "braco": "desafio",
+        "cenario_resgate": "r = 100%",
+        "r": 0.0,
+        "n_braco": 203,
+        "n_estrato": 898,
+        "efeito": 0.22134792275164566,
+        "sig_holm": true,
+        "incrementais_amostra": -44.93362831858407,
+        "margem_unit": 216.05797733853,
+        "valor_retencao_amostra": -9708.268848994567,
+        "custo_oferta_amostra": 0.0,
+        "custo_envio_amostra": 2.0300000000000002,
+        "resultado_amostra": -9710.298848994567,
+        "resultado_amostra_lo": -12910.392539265866,
+        "resultado_amostra_hi": -6510.205158723268,
+        "resultado_estrato_inteiro": -42954.91806106956
+      },
+      {
+        "estrato": "Anual ligado parado",
+        "braco": "cupom",
+        "cenario_resgate": "r = clique",
+        "r": 0.10843373493975904,
+        "n_braco": 249,
+        "n_estrato": 898,
+        "efeito": 0.21713402281693145,
+        "sig_holm": true,
+        "incrementais_amostra": -54.06637168141593,
+        "margem_unit": 216.05797733853,
+        "valor_retencao_amostra": -11681.470907519904,
+        "custo_oferta_amostra": 675.0,
+        "custo_envio_amostra": 2.49,
+        "resultado_amostra": -12358.960907519904,
+        "resultado_amostra_lo": -15990.347162626531,
+        "resultado_amostra_hi": -8727.574652413276,
+        "resultado_estrato_inteiro": -44571.67427691917
+      },
+      {
+        "estrato": "Anual ligado parado",
+        "braco": "cupom",
+        "cenario_resgate": "r = 100%",
+        "r": 1.0,
+        "n_braco": 249,
+        "n_estrato": 898,
+        "efeito": 0.21713402281693145,
+        "sig_holm": true,
+        "incrementais_amostra": -54.06637168141593,
+        "margem_unit": 216.05797733853,
+        "valor_retencao_amostra": -11681.470907519904,
+        "custo_oferta_amostra": 6225.0,
+        "custo_envio_amostra": 2.49,
+        "resultado_amostra": -17908.960907519908,
+        "resultado_amostra_lo": -21540.34716262653,
+        "resultado_amostra_hi": -14277.574652413277,
+        "resultado_estrato_inteiro": -64587.33692752159
+      },
+      {
+        "estrato": "Anual ligado parado",
+        "braco": "conteudo",
+        "cenario_resgate": "r = clique",
+        "r": 0.0,
+        "n_braco": 220,
+        "n_estrato": 898,
+        "efeito": 0.22047465808527755,
+        "sig_holm": true,
+        "incrementais_amostra": -48.50442477876106,
+        "margem_unit": 216.05797733853,
+        "valor_retencao_amostra": -10479.767909667991,
+        "custo_oferta_amostra": 0.0,
+        "custo_envio_amostra": 2.2,
+        "resultado_amostra": -10481.96790966799,
+        "resultado_amostra_lo": -13845.488150893903,
+        "resultado_amostra_hi": -7118.447668442077,
+        "resultado_estrato_inteiro": -42785.48719491753
+      },
+      {
+        "estrato": "Anual ligado parado",
+        "braco": "conteudo",
+        "cenario_resgate": "r = 100%",
+        "r": 0.0,
+        "n_braco": 220,
+        "n_estrato": 898,
+        "efeito": 0.22047465808527755,
+        "sig_holm": true,
+        "incrementais_amostra": -48.50442477876106,
+        "margem_unit": 216.05797733853,
+        "valor_retencao_amostra": -10479.767909667991,
+        "custo_oferta_amostra": 0.0,
+        "custo_envio_amostra": 2.2,
+        "resultado_amostra": -10481.96790966799,
+        "resultado_amostra_lo": -13845.488150893903,
+        "resultado_amostra_hi": -7118.447668442077,
+        "resultado_estrato_inteiro": -42785.48719491753
+      },
+      {
+        "estrato": "Anual ligado ativo",
+        "braco": "desafio",
+        "cenario_resgate": "r = clique",
+        "r": 0.0,
+        "n_braco": 1323,
+        "n_estrato": 5318,
+        "efeito": -0.034205613268570814,
+        "sig_holm": true,
+        "incrementais_amostra": 45.25402635431919,
+        "margem_unit": 215.07849533659265,
+        "valor_retencao_amostra": 9733.16789620948,
+        "custo_oferta_amostra": 0.0,
+        "custo_envio_amostra": 13.23,
+        "resultado_amostra": 9719.93789620948,
+        "resultado_amostra_lo": 4252.758291068822,
+        "resultado_amostra_hi": 15187.11750135014,
+        "resultado_estrato_inteiro": 39070.77077251853
+      },
+      {
+        "estrato": "Anual ligado ativo",
+        "braco": "desafio",
+        "cenario_resgate": "r = 100%",
+        "r": 0.0,
+        "n_braco": 1323,
+        "n_estrato": 5318,
+        "efeito": -0.034205613268570814,
+        "sig_holm": true,
+        "incrementais_amostra": 45.25402635431919,
+        "margem_unit": 215.07849533659265,
+        "valor_retencao_amostra": 9733.16789620948,
+        "custo_oferta_amostra": 0.0,
+        "custo_envio_amostra": 13.23,
+        "resultado_amostra": 9719.93789620948,
+        "resultado_amostra_lo": 4252.758291068822,
+        "resultado_amostra_hi": 15187.11750135014,
+        "resultado_estrato_inteiro": 39070.77077251853
+      },
+      {
+        "estrato": "Anual ligado ativo",
+        "braco": "cupom",
+        "cenario_resgate": "r = clique",
+        "r": 0.1641907740422205,
+        "n_braco": 1279,
+        "n_estrato": 5318,
+        "efeito": 0.012180659075481048,
+        "sig_holm": false,
+        "incrementais_amostra": -15.57906295754026,
+        "margem_unit": 215.07849533659265,
+        "valor_retencao_amostra": -3350.721419661806,
+        "custo_oferta_amostra": 5250.0,
+        "custo_envio_amostra": 12.790000000000001,
+        "resultado_amostra": -8613.511419661805,
+        "resultado_amostra_lo": -14716.959641950638,
+        "resultado_amostra_hi": -2510.0631973729733,
+        "resultado_estrato_inteiro": -35814.428248445256
+      },
+      {
+        "estrato": "Anual ligado ativo",
+        "braco": "cupom",
+        "cenario_resgate": "r = 100%",
+        "r": 1.0,
+        "n_braco": 1279,
+        "n_estrato": 5318,
+        "efeito": 0.012180659075481048,
+        "sig_holm": false,
+        "incrementais_amostra": -15.57906295754026,
+        "margem_unit": 215.07849533659265,
+        "valor_retencao_amostra": -3350.721419661806,
+        "custo_oferta_amostra": 31975.0,
+        "custo_envio_amostra": 12.790000000000001,
+        "resultado_amostra": -35338.51141966181,
+        "resultado_amostra_lo": -41441.959641950634,
+        "resultado_amostra_hi": -29235.063197372972,
+        "resultado_estrato_inteiro": -146935.26483953206
+      },
+      {
+        "estrato": "Anual ligado ativo",
+        "braco": "conteudo",
+        "cenario_resgate": "r = clique",
+        "r": 0.0,
+        "n_braco": 1350,
+        "n_estrato": 5318,
+        "efeito": -0.0026712217341792743,
+        "sig_holm": false,
+        "incrementais_amostra": 3.6061493411420202,
+        "margem_unit": 215.07849533659265,
+        "valor_retencao_amostra": 775.6051742518707,
+        "custo_oferta_amostra": 0.0,
+        "custo_envio_amostra": 13.5,
+        "resultado_amostra": 762.1051742518707,
+        "resultado_amostra_lo": -5353.719061522931,
+        "resultado_amostra_hi": 6877.929410026673,
+        "resultado_estrato_inteiro": 3002.129864201073
+      },
+      {
+        "estrato": "Anual ligado ativo",
+        "braco": "conteudo",
+        "cenario_resgate": "r = 100%",
+        "r": 0.0,
+        "n_braco": 1350,
+        "n_estrato": 5318,
+        "efeito": -0.0026712217341792743,
+        "sig_holm": false,
+        "incrementais_amostra": 3.6061493411420202,
+        "margem_unit": 215.07849533659265,
+        "valor_retencao_amostra": 775.6051742518707,
+        "custo_oferta_amostra": 0.0,
+        "custo_envio_amostra": 13.5,
+        "resultado_amostra": 762.1051742518707,
+        "resultado_amostra_lo": -5353.719061522931,
+        "resultado_amostra_hi": 6877.929410026673,
+        "resultado_estrato_inteiro": 3002.129864201073
+      }
+    ],
+    "dano_cupom_anual_ligado_estrato_inteiro_r_clique": -85056.45748745029,
+    "dano_cupom_anual_ligado_estrato_inteiro_r_100": -216353.18523614138,
+    "dano_nao_perturbe_anual_parado_amostra": {
+      "desafio": -9710.298848994567,
+      "cupom": -12358.960907519904,
+      "conteudo": -10481.96790966799
+    },
+    "dano_cupom_anual_ligado_estrato_inteiro_so_retencao": -60891.0252361414,
+    "dano_nao_perturbe_anual_parado_estrato_inteiro": {
+      "desafio": -42954.91806106956,
+      "cupom": -44571.67427691917,
+      "conteudo": -42785.48719491753
+    },
+    "margem_ciclo_anual": 215.21999708011575,
+    "margem_mensal_3m": 93.6862303408894,
+    "premissas_agosto_revisto": [
+      "valores prelim.",
+      "receita líquida por canal: loja 15%, cartão 3,5%, Pix 0,99%; custo de servir R$ 4,20/mês",
+      "mensal: retido vale 3 meses de margem; efeito persiste no horizonte",
+      "anual: desligamento incremental custa 1 ciclo anual de margem; religamento posterior ignorado",
+      "custo da oferta só no braço cupom (mensal R$ 35,91; anual R$ 25,00) para todos que resgatam",
+      "resgate não observado (0 cobranças com desconto); cenários r = clique observado e r = 100%",
+      "e-mail R$ 0,01 por envio; push sem custo; sem desconto temporal",
+      "estrato inteiro = efeito por pessoa aplicado a todos os sorteados do estrato (4 grupos)"
+    ],
+    "heterogeneidade_pre_registrada": false,
+    "sensibilidade_parado_relogio": {
+      "parado_uso_mensal": {
+        "n_t": 672,
+        "n_c": 226,
+        "p_t": 0.30357142857142855,
+        "p_c": 0.084070796460177,
+        "efeito": 0.21950063211125154,
+        "ic_lo": 0.1693258703119966,
+        "ic_hi": 0.2696753939105065,
+        "z": 6.607063514331826,
+        "p": 3.9201788450500704e-11
+      },
+      "parado_todas_origens": {
+        "n_t": 545,
+        "n_c": 183,
+        "p_t": 0.3229357798165138,
+        "p_c": 0.07650273224043716,
+        "efeito": 0.24643304757607662,
+        "ic_lo": 0.19143922674713923,
+        "ic_hi": 0.301426868405014,
+        "z": 6.567808708992882,
+        "p": 5.106107643985372e-11
+      },
+      "parado_uso_mensal_mas_treinou_com_relogio": {
+        "n_t": 127,
+        "n_c": 43,
+        "p_t": 0.2204724409448819,
+        "p_c": 0.11627906976744186,
+        "efeito": 0.10419337117744003,
+        "ic_lo": -0.01571937820111889,
+        "ic_hi": 0.22410612055599893,
+        "z": 1.4930810562311723,
+        "p": 0.13541597066462785
+      }
+    },
+    "parados_uso_mensal_que_treinaram_com_relogio": 170,
+    "parados_uso_mensal_anual_ligado": 898
+  },
+  "churn": {
+    "regra": "perdas no mês / ativos no início do mês; ativo em D = inicio < D <= data_fim; sem canal interno",
+    "serie_mensal": [
+      {
+        "mes": "2025-01",
+        "ativos": 8540,
+        "perdas": 534,
+        "churn": 0.06252927400468385
+      },
+      {
+        "mes": "2025-02",
+        "ativos": 9418,
+        "perdas": 529,
+        "churn": 0.05616903801231684
+      },
+      {
+        "mes": "2025-03",
+        "ativos": 10014,
+        "perdas": 552,
+        "churn": 0.05512282804074296
+      },
+      {
+        "mes": "2025-04",
+        "ativos": 10577,
+        "perdas": 522,
+        "churn": 0.049352368346412025
+      },
+      {
+        "mes": "2025-05",
+        "ativos": 10937,
+        "perdas": 543,
+        "churn": 0.049647983907835785
+      },
+      {
+        "mes": "2025-06",
+        "ativos": 11317,
+        "perdas": 562,
+        "churn": 0.049659803834938586
+      },
+      {
+        "mes": "2025-07",
+        "ativos": 11640,
+        "perdas": 679,
+        "churn": 0.058333333333333334
+      },
+      {
+        "mes": "2025-08",
+        "ativos": 11811,
+        "perdas": 774,
+        "churn": 0.06553213106426213
+      },
+      {
+        "mes": "2025-09",
+        "ativos": 12020,
+        "perdas": 704,
+        "churn": 0.05856905158069883
+      },
+      {
+        "mes": "2025-10",
+        "ativos": 12413,
+        "perdas": 742,
+        "churn": 0.05977604124707967
+      },
+      {
+        "mes": "2025-11",
+        "ativos": 12771,
+        "perdas": 723,
+        "churn": 0.05661263800798685
+      },
+      {
+        "mes": "2025-12",
+        "ativos": 13023,
+        "perdas": 695,
+        "churn": 0.053367119711280046
+      },
+      {
+        "mes": "2026-01",
+        "ativos": 13140,
+        "perdas": 959,
+        "churn": 0.07298325722983257
+      },
+      {
+        "mes": "2026-02",
+        "ativos": 13728,
+        "perdas": 830,
+        "churn": 0.06046037296037296
+      },
+      {
+        "mes": "2026-03",
+        "ativos": 14111,
+        "perdas": 989,
+        "churn": 0.07008716604067748
+      },
+      {
+        "mes": "2026-04",
+        "ativos": 14237,
+        "perdas": 1154,
+        "churn": 0.08105640233195195
+      },
+      {
+        "mes": "2026-05",
+        "ativos": 14119,
+        "perdas": 1026,
+        "churn": 0.07266803597988526
+      },
+      {
+        "mes": "2026-06",
+        "ativos": 14102,
+        "perdas": 866,
+        "churn": 0.061409729116437384
+      },
+      {
+        "mes": "2026-07",
+        "ativos": 14059,
+        "perdas": 948,
+        "churn": 0.06743011593996728
+      },
+      {
+        "mes": "2026-08",
+        "ativos": 14032,
+        "perdas": 834,
+        "churn": 0.05943557582668187
+      },
+      {
+        "mes": "2026-09",
+        "ativos": 14319,
+        "perdas": 714,
+        "churn": 0.04986381730567777
+      }
+    ],
+    "media_2025": 0.05622263425763091,
+    "media_2026_jan_set": 0.06615494141460938,
+    "abril_2026": {
+      "perdas": 1154,
+      "ativos": 14237,
+      "churn": 0.08105640233195195
+    },
+    "serie_por_plano": [
+      {
+        "mes": "2025-01",
+        "plano": "anual",
+        "ativos": 4358,
+        "perdas": 88,
+        "churn": 0.020192748967416244
+      },
+      {
+        "mes": "2025-01",
+        "plano": "mensal",
+        "ativos": 4182,
+        "perdas": 446,
+        "churn": 0.10664753706360593
+      },
+      {
+        "mes": "2025-02",
+        "plano": "anual",
+        "ativos": 4799,
+        "perdas": 92,
+        "churn": 0.019170660554282144
+      },
+      {
+        "mes": "2025-02",
+        "plano": "mensal",
+        "ativos": 4619,
+        "perdas": 437,
+        "churn": 0.09460922277549252
+      },
+      {
+        "mes": "2025-03",
+        "plano": "anual",
+        "ativos": 5143,
+        "perdas": 91,
+        "churn": 0.017693952945751507
+      },
+      {
+        "mes": "2025-03",
+        "plano": "mensal",
+        "ativos": 4871,
+        "perdas": 461,
+        "churn": 0.09464175733935537
+      },
+      {
+        "mes": "2025-04",
+        "plano": "anual",
+        "ativos": 5517,
+        "perdas": 84,
+        "churn": 0.015225666122892877
+      },
+      {
+        "mes": "2025-04",
+        "plano": "mensal",
+        "ativos": 5060,
+        "perdas": 438,
+        "churn": 0.08656126482213439
+      },
+      {
+        "mes": "2025-05",
+        "plano": "anual",
+        "ativos": 5774,
+        "perdas": 100,
+        "churn": 0.017319016279875303
+      },
+      {
+        "mes": "2025-05",
+        "plano": "mensal",
+        "ativos": 5163,
+        "perdas": 443,
+        "churn": 0.08580282781328685
+      },
+      {
+        "mes": "2025-06",
+        "plano": "anual",
+        "ativos": 6032,
+        "perdas": 111,
+        "churn": 0.01840185676392573
+      },
+      {
+        "mes": "2025-06",
+        "plano": "mensal",
+        "ativos": 5285,
+        "perdas": 451,
+        "churn": 0.08533585619678336
+      },
+      {
+        "mes": "2025-07",
+        "plano": "anual",
+        "ativos": 6261,
+        "perdas": 192,
+        "churn": 0.030666027791087687
+      },
+      {
+        "mes": "2025-07",
+        "plano": "mensal",
+        "ativos": 5379,
+        "perdas": 487,
+        "churn": 0.09053727458635434
+      },
+      {
+        "mes": "2025-08",
+        "plano": "anual",
+        "ativos": 6417,
+        "perdas": 233,
+        "churn": 0.03630980208820321
+      },
+      {
+        "mes": "2025-08",
+        "plano": "mensal",
+        "ativos": 5394,
+        "perdas": 541,
+        "churn": 0.10029662588060809
+      },
+      {
+        "mes": "2025-09",
+        "plano": "anual",
+        "ativos": 6562,
+        "perdas": 257,
+        "churn": 0.039164888753428835
+      },
+      {
+        "mes": "2025-09",
+        "plano": "mensal",
+        "ativos": 5458,
+        "perdas": 447,
+        "churn": 0.08189813118358373
+      },
+      {
+        "mes": "2025-10",
+        "plano": "anual",
+        "ativos": 6731,
+        "perdas": 260,
+        "churn": 0.038627247065814885
+      },
+      {
+        "mes": "2025-10",
+        "plano": "mensal",
+        "ativos": 5682,
+        "perdas": 482,
+        "churn": 0.0848292854628652
+      },
+      {
+        "mes": "2025-11",
+        "plano": "anual",
+        "ativos": 6890,
+        "perdas": 218,
+        "churn": 0.031640058055152395
+      },
+      {
+        "mes": "2025-11",
+        "plano": "mensal",
+        "ativos": 5881,
+        "perdas": 505,
+        "churn": 0.08586975004250978
+      },
+      {
+        "mes": "2025-12",
+        "plano": "anual",
+        "ativos": 7048,
+        "perdas": 220,
+        "churn": 0.031214528944381384
+      },
+      {
+        "mes": "2025-12",
+        "plano": "mensal",
+        "ativos": 5975,
+        "perdas": 475,
+        "churn": 0.0794979079497908
+      },
+      {
+        "mes": "2026-01",
+        "plano": "anual",
+        "ativos": 7125,
+        "perdas": 295,
+        "churn": 0.041403508771929824
+      },
+      {
+        "mes": "2026-01",
+        "plano": "mensal",
+        "ativos": 6015,
+        "perdas": 664,
+        "churn": 0.11039068994181214
+      },
+      {
+        "mes": "2026-02",
+        "plano": "anual",
+        "ativos": 7425,
+        "perdas": 254,
+        "churn": 0.03420875420875421
+      },
+      {
+        "mes": "2026-02",
+        "plano": "mensal",
+        "ativos": 6303,
+        "perdas": 576,
+        "churn": 0.09138505473584008
+      },
+      {
+        "mes": "2026-03",
+        "plano": "anual",
+        "ativos": 7628,
+        "perdas": 265,
+        "churn": 0.03474042999475616
+      },
+      {
+        "mes": "2026-03",
+        "plano": "mensal",
+        "ativos": 6483,
+        "perdas": 724,
+        "churn": 0.11167669288909456
+      },
+      {
+        "mes": "2026-04",
+        "plano": "anual",
+        "ativos": 7807,
+        "perdas": 222,
+        "churn": 0.02843601895734597
+      },
+      {
+        "mes": "2026-04",
+        "plano": "mensal",
+        "ativos": 6430,
+        "perdas": 932,
+        "churn": 0.14494556765163297
+      },
+      {
+        "mes": "2026-05",
+        "plano": "anual",
+        "ativos": 7970,
+        "perdas": 215,
+        "churn": 0.026976160602258468
+      },
+      {
+        "mes": "2026-05",
+        "plano": "mensal",
+        "ativos": 6149,
+        "perdas": 811,
+        "churn": 0.13189136444950397
+      },
+      {
+        "mes": "2026-06",
+        "plano": "anual",
+        "ativos": 8114,
+        "perdas": 199,
+        "churn": 0.024525511461671187
+      },
+      {
+        "mes": "2026-06",
+        "plano": "mensal",
+        "ativos": 5988,
+        "perdas": 667,
+        "churn": 0.11138944555778223
+      },
+      {
+        "mes": "2026-07",
+        "plano": "anual",
+        "ativos": 8212,
+        "perdas": 267,
+        "churn": 0.03251339503166099
+      },
+      {
+        "mes": "2026-07",
+        "plano": "mensal",
+        "ativos": 5847,
+        "perdas": 681,
+        "churn": 0.11646998460749101
+      },
+      {
+        "mes": "2026-08",
+        "plano": "anual",
+        "ativos": 8286,
+        "perdas": 303,
+        "churn": 0.036567704561911656
+      },
+      {
+        "mes": "2026-08",
+        "plano": "mensal",
+        "ativos": 5746,
+        "perdas": 531,
+        "churn": 0.09241211277410373
+      },
+      {
+        "mes": "2026-09",
+        "plano": "anual",
+        "ativos": 8369,
+        "perdas": 334,
+        "churn": 0.03990918867248178
+      },
+      {
+        "mes": "2026-09",
+        "plano": "mensal",
+        "ativos": 5950,
+        "perdas": 380,
+        "churn": 0.06386554621848739
+      }
+    ],
+    "serie_por_canal": [
+      {
+        "mes": "2025-01",
+        "canal_cobranca": "app_store",
+        "ativos": 2870,
+        "perdas": 180,
+        "churn": 0.0627177700348432
+      },
+      {
+        "mes": "2025-01",
+        "canal_cobranca": "google_play",
+        "ativos": 2930,
+        "perdas": 174,
+        "churn": 0.059385665529010236
+      },
+      {
+        "mes": "2025-01",
+        "canal_cobranca": "web_cartao",
+        "ativos": 1885,
+        "perdas": 121,
+        "churn": 0.06419098143236074
+      },
+      {
+        "mes": "2025-01",
+        "canal_cobranca": "web_pix",
+        "ativos": 855,
+        "perdas": 59,
+        "churn": 0.06900584795321638
+      },
+      {
+        "mes": "2025-02",
+        "canal_cobranca": "app_store",
+        "ativos": 3162,
+        "perdas": 175,
+        "churn": 0.05534471853257432
+      },
+      {
+        "mes": "2025-02",
+        "canal_cobranca": "google_play",
+        "ativos": 3237,
+        "perdas": 161,
+        "churn": 0.049737411183194316
+      },
+      {
+        "mes": "2025-02",
+        "canal_cobranca": "web_cartao",
+        "ativos": 2074,
+        "perdas": 143,
+        "churn": 0.06894889103182257
+      },
+      {
+        "mes": "2025-02",
+        "canal_cobranca": "web_pix",
+        "ativos": 945,
+        "perdas": 50,
+        "churn": 0.05291005291005291
+      },
+      {
+        "mes": "2025-03",
+        "canal_cobranca": "app_store",
+        "ativos": 3389,
+        "perdas": 158,
+        "churn": 0.046621422248450874
+      },
+      {
+        "mes": "2025-03",
+        "canal_cobranca": "google_play",
+        "ativos": 3442,
+        "perdas": 206,
+        "churn": 0.05984892504357931
+      },
+      {
+        "mes": "2025-03",
+        "canal_cobranca": "web_cartao",
+        "ativos": 2180,
+        "perdas": 129,
+        "churn": 0.05917431192660551
+      },
+      {
+        "mes": "2025-03",
+        "canal_cobranca": "web_pix",
+        "ativos": 1003,
+        "perdas": 59,
+        "churn": 0.058823529411764705
+      },
+      {
+        "mes": "2025-04",
+        "canal_cobranca": "app_store",
+        "ativos": 3575,
+        "perdas": 187,
+        "churn": 0.052307692307692305
+      },
+      {
+        "mes": "2025-04",
+        "canal_cobranca": "google_play",
+        "ativos": 3622,
+        "perdas": 140,
+        "churn": 0.03865267807840972
+      },
+      {
+        "mes": "2025-04",
+        "canal_cobranca": "web_cartao",
+        "ativos": 2315,
+        "perdas": 130,
+        "churn": 0.056155507559395246
+      },
+      {
+        "mes": "2025-04",
+        "canal_cobranca": "web_pix",
+        "ativos": 1065,
+        "perdas": 65,
+        "churn": 0.06103286384976526
+      },
+      {
+        "mes": "2025-05",
+        "canal_cobranca": "app_store",
+        "ativos": 3692,
+        "perdas": 170,
+        "churn": 0.04604550379198267
+      },
+      {
+        "mes": "2025-05",
+        "canal_cobranca": "google_play",
+        "ativos": 3771,
+        "perdas": 198,
+        "churn": 0.05250596658711217
+      },
+      {
+        "mes": "2025-05",
+        "canal_cobranca": "web_cartao",
+        "ativos": 2373,
+        "perdas": 113,
+        "churn": 0.047619047619047616
+      },
+      {
+        "mes": "2025-05",
+        "canal_cobranca": "web_pix",
+        "ativos": 1101,
+        "perdas": 62,
+        "churn": 0.05631244323342416
+      },
+      {
+        "mes": "2025-06",
+        "canal_cobranca": "app_store",
+        "ativos": 3837,
+        "perdas": 183,
+        "churn": 0.04769351055512119
+      },
+      {
+        "mes": "2025-06",
+        "canal_cobranca": "google_play",
+        "ativos": 3883,
+        "perdas": 185,
+        "churn": 0.04764357455575586
+      },
+      {
+        "mes": "2025-06",
+        "canal_cobranca": "web_cartao",
+        "ativos": 2465,
+        "perdas": 128,
+        "churn": 0.051926977687626774
+      },
+      {
+        "mes": "2025-06",
+        "canal_cobranca": "web_pix",
+        "ativos": 1132,
+        "perdas": 66,
+        "churn": 0.05830388692579505
+      },
+      {
+        "mes": "2025-07",
+        "canal_cobranca": "app_store",
+        "ativos": 3958,
+        "perdas": 242,
+        "churn": 0.06114199090449722
+      },
+      {
+        "mes": "2025-07",
+        "canal_cobranca": "google_play",
+        "ativos": 4006,
+        "perdas": 218,
+        "churn": 0.054418372441337994
+      },
+      {
+        "mes": "2025-07",
+        "canal_cobranca": "web_cartao",
+        "ativos": 2511,
+        "perdas": 153,
+        "churn": 0.06093189964157706
+      },
+      {
+        "mes": "2025-07",
+        "canal_cobranca": "web_pix",
+        "ativos": 1165,
+        "perdas": 66,
+        "churn": 0.05665236051502146
+      },
+      {
+        "mes": "2025-08",
+        "canal_cobranca": "app_store",
+        "ativos": 3993,
+        "perdas": 247,
+        "churn": 0.06185825194089657
+      },
+      {
+        "mes": "2025-08",
+        "canal_cobranca": "google_play",
+        "ativos": 4100,
+        "perdas": 271,
+        "churn": 0.06609756097560976
+      },
+      {
+        "mes": "2025-08",
+        "canal_cobranca": "web_cartao",
+        "ativos": 2542,
+        "perdas": 172,
+        "churn": 0.06766325727773406
+      },
+      {
+        "mes": "2025-08",
+        "canal_cobranca": "web_pix",
+        "ativos": 1176,
+        "perdas": 84,
+        "churn": 0.07142857142857142
+      },
+      {
+        "mes": "2025-09",
+        "canal_cobranca": "app_store",
+        "ativos": 4090,
+        "perdas": 246,
+        "churn": 0.060146699266503664
+      },
+      {
+        "mes": "2025-09",
+        "canal_cobranca": "google_play",
+        "ativos": 4144,
+        "perdas": 227,
+        "churn": 0.05477799227799228
+      },
+      {
+        "mes": "2025-09",
+        "canal_cobranca": "web_cartao",
+        "ativos": 2582,
+        "perdas": 148,
+        "churn": 0.05731990704879938
+      },
+      {
+        "mes": "2025-09",
+        "canal_cobranca": "web_pix",
+        "ativos": 1204,
+        "perdas": 83,
+        "churn": 0.06893687707641195
+      },
+      {
+        "mes": "2025-10",
+        "canal_cobranca": "app_store",
+        "ativos": 4217,
+        "perdas": 235,
+        "churn": 0.05572682001422812
+      },
+      {
+        "mes": "2025-10",
+        "canal_cobranca": "google_play",
+        "ativos": 4282,
+        "perdas": 236,
+        "churn": 0.05511443250817375
+      },
+      {
+        "mes": "2025-10",
+        "canal_cobranca": "web_cartao",
+        "ativos": 2674,
+        "perdas": 190,
+        "churn": 0.07105459985041136
+      },
+      {
+        "mes": "2025-10",
+        "canal_cobranca": "web_pix",
+        "ativos": 1240,
+        "perdas": 81,
+        "churn": 0.06532258064516129
+      },
+      {
+        "mes": "2025-11",
+        "canal_cobranca": "app_store",
+        "ativos": 4387,
+        "perdas": 212,
+        "churn": 0.04832459539548666
+      },
+      {
+        "mes": "2025-11",
+        "canal_cobranca": "google_play",
+        "ativos": 4407,
+        "perdas": 239,
+        "churn": 0.05423190378942591
+      },
+      {
+        "mes": "2025-11",
+        "canal_cobranca": "web_cartao",
+        "ativos": 2708,
+        "perdas": 187,
+        "churn": 0.0690546528803545
+      },
+      {
+        "mes": "2025-11",
+        "canal_cobranca": "web_pix",
+        "ativos": 1269,
+        "perdas": 85,
+        "churn": 0.06698187549251379
+      },
+      {
+        "mes": "2025-12",
+        "canal_cobranca": "app_store",
+        "ativos": 4518,
+        "perdas": 228,
+        "churn": 0.05046480743691899
+      },
+      {
+        "mes": "2025-12",
+        "canal_cobranca": "google_play",
+        "ativos": 4465,
+        "perdas": 223,
+        "churn": 0.04994400895856663
+      },
+      {
+        "mes": "2025-12",
+        "canal_cobranca": "web_cartao",
+        "ativos": 2744,
+        "perdas": 166,
+        "churn": 0.060495626822157436
+      },
+      {
+        "mes": "2025-12",
+        "canal_cobranca": "web_pix",
+        "ativos": 1296,
+        "perdas": 78,
+        "churn": 0.06018518518518518
+      },
+      {
+        "mes": "2026-01",
+        "canal_cobranca": "app_store",
+        "ativos": 4588,
+        "perdas": 330,
+        "churn": 0.07192676547515257
+      },
+      {
+        "mes": "2026-01",
+        "canal_cobranca": "google_play",
+        "ativos": 4499,
+        "perdas": 332,
+        "churn": 0.07379417648366304
+      },
+      {
+        "mes": "2026-01",
+        "canal_cobranca": "web_cartao",
+        "ativos": 2733,
+        "perdas": 208,
+        "churn": 0.0761068422978412
+      },
+      {
+        "mes": "2026-01",
+        "canal_cobranca": "web_pix",
+        "ativos": 1320,
+        "perdas": 89,
+        "churn": 0.06742424242424243
+      },
+      {
+        "mes": "2026-02",
+        "canal_cobranca": "app_store",
+        "ativos": 4793,
+        "perdas": 268,
+        "churn": 0.055914875860630084
+      },
+      {
+        "mes": "2026-02",
+        "canal_cobranca": "google_play",
+        "ativos": 4686,
+        "perdas": 287,
+        "churn": 0.061246265471617586
+      },
+      {
+        "mes": "2026-02",
+        "canal_cobranca": "web_cartao",
+        "ativos": 2858,
+        "perdas": 186,
+        "churn": 0.06508047585724283
+      },
+      {
+        "mes": "2026-02",
+        "canal_cobranca": "web_pix",
+        "ativos": 1391,
+        "perdas": 89,
+        "churn": 0.06398274622573688
+      },
+      {
+        "mes": "2026-03",
+        "canal_cobranca": "app_store",
+        "ativos": 4968,
+        "perdas": 322,
+        "churn": 0.06481481481481481
+      },
+      {
+        "mes": "2026-03",
+        "canal_cobranca": "google_play",
+        "ativos": 4798,
+        "perdas": 311,
+        "churn": 0.06481867444768653
+      },
+      {
+        "mes": "2026-03",
+        "canal_cobranca": "web_cartao",
+        "ativos": 2919,
+        "perdas": 235,
+        "churn": 0.08050702295306612
+      },
+      {
+        "mes": "2026-03",
+        "canal_cobranca": "web_pix",
+        "ativos": 1426,
+        "perdas": 121,
+        "churn": 0.08485273492286115
+      },
+      {
+        "mes": "2026-04",
+        "canal_cobranca": "app_store",
+        "ativos": 5025,
+        "perdas": 372,
+        "churn": 0.07402985074626865
+      },
+      {
+        "mes": "2026-04",
+        "canal_cobranca": "google_play",
+        "ativos": 4883,
+        "perdas": 381,
+        "churn": 0.07802580380913372
+      },
+      {
+        "mes": "2026-04",
+        "canal_cobranca": "web_cartao",
+        "ativos": 2908,
+        "perdas": 255,
+        "churn": 0.08768913342503439
+      },
+      {
+        "mes": "2026-04",
+        "canal_cobranca": "web_pix",
+        "ativos": 1421,
+        "perdas": 146,
+        "churn": 0.10274454609429978
+      },
+      {
+        "mes": "2026-05",
+        "canal_cobranca": "app_store",
+        "ativos": 5019,
+        "perdas": 342,
+        "churn": 0.06814106395696354
+      },
+      {
+        "mes": "2026-05",
+        "canal_cobranca": "google_play",
+        "ativos": 4848,
+        "perdas": 346,
+        "churn": 0.07136963696369637
+      },
+      {
+        "mes": "2026-05",
+        "canal_cobranca": "web_cartao",
+        "ativos": 2861,
+        "perdas": 230,
+        "churn": 0.08039147151345684
+      },
+      {
+        "mes": "2026-05",
+        "canal_cobranca": "web_pix",
+        "ativos": 1391,
+        "perdas": 108,
+        "churn": 0.07764198418404025
+      },
+      {
+        "mes": "2026-06",
+        "canal_cobranca": "app_store",
+        "ativos": 5021,
+        "perdas": 247,
+        "churn": 0.049193387771360286
+      },
+      {
+        "mes": "2026-06",
+        "canal_cobranca": "google_play",
+        "ativos": 4832,
+        "perdas": 340,
+        "churn": 0.07036423841059603
+      },
+      {
+        "mes": "2026-06",
+        "canal_cobranca": "web_cartao",
+        "ativos": 2859,
+        "perdas": 181,
+        "churn": 0.06330884924798881
+      },
+      {
+        "mes": "2026-06",
+        "canal_cobranca": "web_pix",
+        "ativos": 1390,
+        "perdas": 98,
+        "churn": 0.07050359712230216
+      },
+      {
+        "mes": "2026-07",
+        "canal_cobranca": "app_store",
+        "ativos": 5061,
+        "perdas": 263,
+        "churn": 0.051966014621616284
+      },
+      {
+        "mes": "2026-07",
+        "canal_cobranca": "google_play",
+        "ativos": 4769,
+        "perdas": 364,
+        "churn": 0.07632627385196059
+      },
+      {
+        "mes": "2026-07",
+        "canal_cobranca": "web_cartao",
+        "ativos": 2862,
+        "perdas": 205,
+        "churn": 0.0716282320055905
+      },
+      {
+        "mes": "2026-07",
+        "canal_cobranca": "web_pix",
+        "ativos": 1367,
+        "perdas": 116,
+        "churn": 0.08485735186539868
+      },
+      {
+        "mes": "2026-08",
+        "canal_cobranca": "app_store",
+        "ativos": 5119,
+        "perdas": 287,
+        "churn": 0.056065637819886695
+      },
+      {
+        "mes": "2026-08",
+        "canal_cobranca": "google_play",
+        "ativos": 4712,
+        "perdas": 279,
+        "churn": 0.05921052631578947
+      },
+      {
+        "mes": "2026-08",
+        "canal_cobranca": "web_cartao",
+        "ativos": 2867,
+        "perdas": 192,
+        "churn": 0.06696895709801186
+      },
+      {
+        "mes": "2026-08",
+        "canal_cobranca": "web_pix",
+        "ativos": 1334,
+        "perdas": 76,
+        "churn": 0.05697151424287856
+      },
+      {
+        "mes": "2026-09",
+        "canal_cobranca": "app_store",
+        "ativos": 5228,
+        "perdas": 240,
+        "churn": 0.045906656465187455
+      },
+      {
+        "mes": "2026-09",
+        "canal_cobranca": "google_play",
+        "ativos": 4810,
+        "perdas": 235,
+        "churn": 0.04885654885654886
+      },
+      {
+        "mes": "2026-09",
+        "canal_cobranca": "web_cartao",
+        "ativos": 2920,
+        "perdas": 173,
+        "churn": 0.05924657534246575
+      },
+      {
+        "mes": "2026-09",
+        "canal_cobranca": "web_pix",
+        "ativos": 1361,
+        "perdas": 66,
+        "churn": 0.048493754592211606
+      }
+    ],
+    "media_por_plano": {
+      "anual_2025": 0.02630220452768435,
+      "anual_2026": 0.03325340802919669,
+      "mensal_2025": 0.08971062009303087,
+      "mensal_2026": 0.10826960653619423
+    },
+    "media_por_canal": {
+      "app_store_2025": 0.05403281520243298,
+      "app_store_2026": 0.05977322972576449,
+      "google_play_2025": 0.05352987432734733,
+      "google_play_2026": 0.06711246051229913,
+      "web_cartao_2025": 0.061211305064824355,
+      "web_cartao_2026": 0.07232528441563314,
+      "web_pix_2025": 0.062158006218906964,
+      "web_pix_2026": 0.0730524968526635
+    },
+    "mix_mensal_na_base": {
+      "2025": 0.46808842884868496,
+      "2026": 0.4363314183095346
+    },
+    "decomposicao_plano_pp": {
+      "dentro_anual": 0.0033708705507949637,
+      "dentro_mensal": 0.00850022433568939,
+      "mix": -0.00196775372191893,
+      "total": 0.009903341164565427
+    },
+    "anual_nao_renovacao_mensal": [
+      {
+        "mes": "2025-01",
+        "com_renovacao": 224,
+        "saidas": 81,
+        "nao_renovacao": 0.36160714285714285
+      },
+      {
+        "mes": "2025-02",
+        "com_renovacao": 224,
+        "saidas": 86,
+        "nao_renovacao": 0.38392857142857145
+      },
+      {
+        "mes": "2025-03",
+        "com_renovacao": 230,
+        "saidas": 91,
+        "nao_renovacao": 0.39565217391304347
+      },
+      {
+        "mes": "2025-04",
+        "com_renovacao": 241,
+        "saidas": 82,
+        "nao_renovacao": 0.34024896265560167
+      },
+      {
+        "mes": "2025-05",
+        "com_renovacao": 207,
+        "saidas": 94,
+        "nao_renovacao": 0.45410628019323673
+      },
+      {
+        "mes": "2025-06",
+        "com_renovacao": 222,
+        "saidas": 108,
+        "nao_renovacao": 0.4864864864864865
+      },
+      {
+        "mes": "2025-07",
+        "com_renovacao": 408,
+        "saidas": 184,
+        "nao_renovacao": 0.45098039215686275
+      },
+      {
+        "mes": "2025-08",
+        "com_renovacao": 495,
+        "saidas": 228,
+        "nao_renovacao": 0.46060606060606063
+      },
+      {
+        "mes": "2025-09",
+        "com_renovacao": 549,
+        "saidas": 251,
+        "nao_renovacao": 0.45719489981785066
+      },
+      {
+        "mes": "2025-10",
+        "com_renovacao": 534,
+        "saidas": 252,
+        "nao_renovacao": 0.47191011235955055
+      },
+      {
+        "mes": "2025-11",
+        "com_renovacao": 523,
+        "saidas": 211,
+        "nao_renovacao": 0.40344168260038243
+      },
+      {
+        "mes": "2025-12",
+        "com_renovacao": 469,
+        "saidas": 215,
+        "nao_renovacao": 0.4584221748400853
+      },
+      {
+        "mes": "2026-01",
+        "com_renovacao": 670,
+        "saidas": 291,
+        "nao_renovacao": 0.4343283582089552
+      },
+      {
+        "mes": "2026-02",
+        "com_renovacao": 572,
+        "saidas": 239,
+        "nao_renovacao": 0.4178321678321678
+      },
+      {
+        "mes": "2026-03",
+        "com_renovacao": 600,
+        "saidas": 263,
+        "nao_renovacao": 0.43833333333333335
+      },
+      {
+        "mes": "2026-04",
+        "com_renovacao": 496,
+        "saidas": 213,
+        "nao_renovacao": 0.42943548387096775
+      },
+      {
+        "mes": "2026-05",
+        "com_renovacao": 467,
+        "saidas": 208,
+        "nao_renovacao": 0.44539614561027835
+      },
+      {
+        "mes": "2026-06",
+        "com_renovacao": 449,
+        "saidas": 194,
+        "nao_renovacao": 0.43207126948775054
+      },
+      {
+        "mes": "2026-07",
+        "com_renovacao": 569,
+        "saidas": 266,
+        "nao_renovacao": 0.46748681898066785
+      },
+      {
+        "mes": "2026-08",
+        "com_renovacao": 644,
+        "saidas": 294,
+        "nao_renovacao": 0.45652173913043476
+      },
+      {
+        "mes": "2026-09",
+        "com_renovacao": 717,
+        "saidas": 326,
+        "nao_renovacao": 0.45467224546722457
+      }
+    ],
+    "anual_nao_renovacao_ano": {
+      "2025": 0.43527508090614886,
+      "2026": 0.4425154320987654
+    },
+    "anual_share_saidas_no_aniversario": 0.9713953488372093,
+    "composicao_perdas_n": {
+      "2025": {
+        "chargeback": 51,
+        "falha de pagamento": 586,
+        "reembolso": 39,
+        "voluntário": 6883
+      },
+      "2026": {
+        "chargeback": 58,
+        "falha de pagamento": 575,
+        "reembolso": 32,
+        "voluntário": 7655
+      }
+    },
+    "composicao_perdas_share": {
+      "2025": {
+        "chargeback": 0.0067469241963222645,
+        "falha de pagamento": 0.07752348194205583,
+        "reembolso": 0.005159412620717026,
+        "voluntário": 0.9105701812409048
+      },
+      "2026": {
+        "chargeback": 0.0069711538461538465,
+        "falha de pagamento": 0.06911057692307693,
+        "reembolso": 0.0038461538461538464,
+        "voluntário": 0.9200721153846154
+      }
+    },
+    "composicao_taxa_media_mensal": {
+      "2025": {
+        "chargeback": 0.0003956122691786826,
+        "falha de pagamento": 0.004341532748529676,
+        "reembolso": 0.00027468137801603653,
+        "voluntário": 0.051210807861906515
+      },
+      "2026": {
+        "chargeback": 0.0004596371794063235,
+        "falha de pagamento": 0.004565182810846469,
+        "reembolso": 0.0002528481023561737,
+        "voluntário": 0.06087727332200042
+      }
+    },
+    "composicao_por_plano_n": {
+      "2025_anual": {
+        "chargeback": 12,
+        "falha de pagamento": 40,
+        "reembolso": 39,
+        "voluntário": 1855
+      },
+      "2025_mensal": {
+        "chargeback": 39,
+        "falha de pagamento": 546,
+        "reembolso": 0,
+        "voluntário": 5028
+      },
+      "2026_anual": {
+        "chargeback": 17,
+        "falha de pagamento": 70,
+        "reembolso": 32,
+        "voluntário": 2235
+      },
+      "2026_mensal": {
+        "chargeback": 41,
+        "falha de pagamento": 505,
+        "reembolso": 0,
+        "voluntário": 5420
+      }
+    },
+    "did": [
+      {
+        "spec": "A. principal: pré jan/25–fev/26, pós mar–set/26",
+        "desfecho": "perdeu",
+        "coef": 0.016338756072892254,
+        "ic95_lo": 0.012330979042588747,
+        "ic95_hi": 0.02034653310319576,
+        "p": 1.3460188449768124e-15,
+        "n": 260328,
+        "agg_coef": 0.01633875607288682,
+        "agg_ic95_lo": -0.007203583058550334,
+        "agg_ic95_hi": 0.03988109520432398,
+        "agg_p": 0.17375207928870662,
+        "agg_celulas": 42,
+        "mensal_pre": 0.09104919818778481,
+        "mensal_pos": 0.11095719953983049,
+        "anual_pre": 0.02898399200762064,
+        "anual_pos": 0.032011492214379454
+      },
+      {
+        "spec": "B. sazonal: mar–set/25 × mar–set/26",
+        "desfecho": "perdeu",
+        "coef": 0.014706347782089223,
+        "ic95_lo": 0.010104485939803167,
+        "ic95_hi": 0.01930820962437528,
+        "p": 3.7635225818371154e-10,
+        "n": 177295,
+        "agg_coef": 0.014706347782093235,
+        "agg_ic95_lo": -0.010007861875104329,
+        "agg_ic95_hi": 0.0394205574392908,
+        "agg_p": 0.24349760062170367,
+        "agg_celulas": 28,
+        "mensal_pre": 0.08926522807975963,
+        "mensal_pos": 0.11095719953983049,
+        "anual_pre": 0.02560782621205582,
+        "anual_pos": 0.032011492214379454
+      },
+      {
+        "spec": "C. pós só mar–jul/26 (antes da campanha)",
+        "desfecho": "perdeu",
+        "coef": 0.03170963625996032,
+        "ic95_lo": 0.02712385978065636,
+        "ic95_hi": 0.036295412739264274,
+        "p": 7.634764908310933e-42,
+        "n": 231977,
+        "agg_coef": 0.03170963625995273,
+        "agg_ic95_lo": 0.016548948441940332,
+        "agg_ic95_hi": 0.04687032407796513,
+        "agg_p": 4.142200715563857e-05,
+        "agg_celulas": 38,
+        "mensal_pre": 0.09104919818778481,
+        "mensal_pos": 0.123474771013367,
+        "anual_pre": 0.02898399200762064,
+        "anual_pos": 0.029397699529334777
+      },
+      {
+        "spec": "D. desfecho: desligou a renovação no mês",
+        "desfecho": "desligou",
+        "coef": 0.01372325361359804,
+        "ic95_lo": 0.009187001244404906,
+        "ic95_hi": 0.018259505982791174,
+        "p": 3.0411380415031142e-09,
+        "n": 223325,
+        "agg_coef": 0.013723253613598593,
+        "agg_ic95_lo": -0.011318387312560917,
+        "agg_ic95_hi": 0.03876489453975811,
+        "agg_p": 0.28278043597380875,
+        "agg_celulas": 42,
+        "mensal_pre": 0.08568623655319267,
+        "mensal_pos": 0.10175127466193748,
+        "anual_pre": 0.060152503499836175,
+        "anual_pos": 0.062393083360303296
+      },
+      {
+        "spec": "E. anual só no mês de renovação (não renovação)",
+        "desfecho": "perdeu",
+        "coef": 0.0016773007943563132,
+        "ic95_lo": -0.018520177314128947,
+        "ic95_hi": 0.021874778902841573,
+        "p": 0.8707032084485476,
+        "n": 127370,
+        "agg_coef": 0.001677300794355227,
+        "agg_ic95_lo": -0.04223412322931863,
+        "agg_ic95_hi": 0.045588724818029086,
+        "agg_p": 0.9403217549007785,
+        "agg_celulas": 42,
+        "mensal_pre": 0.09104919818778481,
+        "mensal_pos": 0.11095719953983049,
+        "anual_pre": 0.4333692528735632,
+        "anual_pos": 0.4474885844748858
+      },
+      {
+        "spec": "F. A + tendência linear própria do mensal",
+        "desfecho": "perdeu",
+        "coef": 0.04856171311939312,
+        "ic95_lo": 0.041571873991938964,
+        "ic95_hi": 0.055551552246847276,
+        "p": 3.182282612528524e-42,
+        "n": 260328,
+        "agg_coef": 0.048561713119380866,
+        "agg_ic95_lo": 0.020513175281465658,
+        "agg_ic95_hi": 0.07661025095729607,
+        "agg_p": 0.0006903704352827895,
+        "agg_celulas": 42,
+        "mensal_pre": 0.09104919818778481,
+        "mensal_pos": 0.11095719953983049,
+        "anual_pre": 0.02898399200762064,
+        "anual_pos": 0.032011492214379454
+      },
+      {
+        "spec": "G. D + tendência linear própria do mensal",
+        "desfecho": "desligou",
+        "coef": 0.030716161327528538,
+        "ic95_lo": 0.022737291147802492,
+        "ic95_hi": 0.03869503150725458,
+        "p": 4.514208106200151e-14,
+        "n": 223325,
+        "agg_coef": 0.03071616132754301,
+        "agg_ic95_lo": -0.003014596495202391,
+        "agg_ic95_hi": 0.06444691915028841,
+        "agg_p": 0.07429418003251664,
+        "agg_celulas": 42,
+        "mensal_pre": 0.08568623655319267,
+        "mensal_pos": 0.10175127466193748,
+        "anual_pre": 0.060152503499836175,
+        "anual_pos": 0.062393083360303296
+      },
+      {
+        "spec": "H. D com pós só mar–jul/26 (antes da campanha)",
+        "desfecho": "desligou",
+        "coef": 0.028826861703993505,
+        "ic95_lo": 0.023599507277588114,
+        "ic95_hi": 0.03405421613039889,
+        "p": 3.1392174979541755e-27,
+        "n": 199688,
+        "agg_coef": 0.02882686170399713,
+        "agg_ic95_lo": 0.007073736181755112,
+        "agg_ic95_hi": 0.050579987226239145,
+        "agg_p": 0.009395708129889125,
+        "agg_celulas": 38,
+        "mensal_pre": 0.08568623655319267,
+        "mensal_pos": 0.11703035891131373,
+        "anual_pre": 0.060152503499836175,
+        "anual_pos": 0.06261111290687527
+      }
+    ],
+    "did_principal": {
+      "spec": "A. principal: pré jan/25–fev/26, pós mar–set/26",
+      "desfecho": "perdeu",
+      "coef": 0.016338756072892254,
+      "ic95_lo": 0.012330979042588747,
+      "ic95_hi": 0.02034653310319576,
+      "p": 1.3460188449768124e-15,
+      "n": 260328,
+      "agg_coef": 0.01633875607288682,
+      "agg_ic95_lo": -0.007203583058550334,
+      "agg_ic95_hi": 0.03988109520432398,
+      "agg_p": 0.17375207928870662,
+      "agg_celulas": 42,
+      "mensal_pre": 0.09104919818778481,
+      "mensal_pos": 0.11095719953983049,
+      "anual_pre": 0.02898399200762064,
+      "anual_pos": 0.032011492214379454
+    },
+    "did_estudo_evento": [
+      {
+        "mes": "2025-01",
+        "coef": 0.02927848756915936,
+        "lo": 0.01617082105372101,
+        "hi": 0.04238615408459771
+      },
+      {
+        "mes": "2025-02",
+        "coef": 0.018262261694116214,
+        "lo": 0.005882704018391258,
+        "hi": 0.030641819369841172
+      },
+      {
+        "mes": "2025-03",
+        "coef": 0.019771503866429667,
+        "lo": 0.007598167717714368,
+        "hi": 0.031944840015144964
+      },
+      {
+        "mes": "2025-04",
+        "coef": 0.01415929817215604,
+        "lo": 0.0024046228776291746,
+        "hi": 0.025913973466682907
+      },
+      {
+        "mes": "2025-05",
+        "coef": 0.011307511006313007,
+        "lo": -0.00041964006669445095,
+        "hi": 0.023034662079320464
+      },
+      {
+        "mes": "2025-06",
+        "coef": 0.009757698905768554,
+        "lo": -0.0019095214631883826,
+        "hi": 0.021424919274725493
+      },
+      {
+        "mes": "2025-07",
+        "coef": 0.0026949462681728144,
+        "lo": -0.009341010722511589,
+        "hi": 0.014730903258857217
+      },
+      {
+        "mes": "2025-08",
+        "coef": 0.0068105232653117515,
+        "lo": -0.005558404894105021,
+        "hi": 0.019179451424728523
+      },
+      {
+        "mes": "2025-09",
+        "coef": -0.014443058096931853,
+        "lo": -0.026395700983492348,
+        "hi": -0.0024904152103713585
+      },
+      {
+        "mes": "2025-10",
+        "coef": -0.010974262130047598,
+        "lo": -0.02288884063308471,
+        "hi": 0.0009403163729895143
+      },
+      {
+        "mes": "2025-11",
+        "coef": -0.002946608539738053,
+        "lo": -0.014626533829825487,
+        "hi": 0.008733316750349381
+      },
+      {
+        "mes": "2025-12",
+        "coef": -0.008892921521689592,
+        "lo": -0.020362595196067257,
+        "hi": 0.0025767521526880704
+      },
+      {
+        "mes": "2026-01",
+        "coef": 0.0118108806427941,
+        "lo": -0.0005229042358967373,
+        "hi": 0.024144665521484938
+      },
+      {
+        "mes": "2026-02",
+        "coef": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+      },
+      {
+        "mes": "2026-03",
+        "coef": 0.01975996236724092,
+        "lo": 0.007768804301252572,
+        "hi": 0.031751120433229266
+      },
+      {
+        "mes": "2026-04",
+        "coef": 0.059333248167196276,
+        "lo": 0.046866251453471966,
+        "hi": 0.07180024488092059
+      },
+      {
+        "mes": "2026-05",
+        "coef": 0.04773890332014102,
+        "lo": 0.03543290643505363,
+        "hi": 0.0600449002052284
+      },
+      {
+        "mes": "2026-06",
+        "coef": 0.02968763356901851,
+        "lo": 0.01777243266117439,
+        "hi": 0.04160283447686263
+      },
+      {
+        "mes": "2026-07",
+        "coef": 0.026780289048733336,
+        "lo": 0.014570197738029643,
+        "hi": 0.03899038035943703
+      },
+      {
+        "mes": "2026-08",
+        "coef": -0.0013318923149037779,
+        "lo": -0.013128409237261645,
+        "hi": 0.01046462460745409
+      },
+      {
+        "mes": "2026-09",
+        "coef": -0.0332199429810898,
+        "lo": -0.04433399519924914,
+        "hi": -0.022105890762930465
+      }
+    ],
+    "did_estudo_evento_desligou": [
+      {
+        "mes": "2025-01",
+        "coef": -0.007572365955307955,
+        "lo": -0.023585764141631486,
+        "hi": 0.008441032231015576
+      },
+      {
+        "mes": "2025-02",
+        "coef": -0.00240212047949972,
+        "lo": -0.016605179776080597,
+        "hi": 0.011800938817081157
+      },
+      {
+        "mes": "2025-03",
+        "coef": 0.010620776304752264,
+        "lo": -0.0033940499202444793,
+        "hi": 0.024635602529749008
+      },
+      {
+        "mes": "2025-04",
+        "coef": 0.0024254522942402414,
+        "lo": -0.011190802901587743,
+        "hi": 0.016041707490068224
+      },
+      {
+        "mes": "2025-05",
+        "coef": -0.009490883903735687,
+        "lo": -0.023165485310225924,
+        "hi": 0.00418371750275455
+      },
+      {
+        "mes": "2025-06",
+        "coef": -0.011446299111812783,
+        "lo": -0.024913374470803856,
+        "hi": 0.002020776247178292
+      },
+      {
+        "mes": "2025-07",
+        "coef": 0.006533516498710403,
+        "lo": -0.0069750970003329945,
+        "hi": 0.020042129997753802
+      },
+      {
+        "mes": "2025-08",
+        "coef": -0.003971629550223384,
+        "lo": -0.017609284241625542,
+        "hi": 0.009666025141178772
+      },
+      {
+        "mes": "2025-09",
+        "coef": 0.004208205620705017,
+        "lo": -0.0089254723802576,
+        "hi": 0.017341883621667633
+      },
+      {
+        "mes": "2025-10",
+        "coef": 0.004685128178924704,
+        "lo": -0.00824132553692862,
+        "hi": 0.01761158189477803
+      },
+      {
+        "mes": "2025-11",
+        "coef": -0.008116201405758732,
+        "lo": -0.02100555550817147,
+        "hi": 0.004773152696654005
+      },
+      {
+        "mes": "2025-12",
+        "coef": -0.008289832304604535,
+        "lo": -0.021455743529152242,
+        "hi": 0.004876078919943174
+      },
+      {
+        "mes": "2026-01",
+        "coef": 0.006482590395512747,
+        "lo": -0.007465963010361088,
+        "hi": 0.02043114380138658
+      },
+      {
+        "mes": "2026-02",
+        "coef": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+      },
+      {
+        "mes": "2026-03",
+        "coef": 0.04426741084522182,
+        "lo": 0.030769263308226498,
+        "hi": 0.05776555838221715
+      },
+      {
+        "mes": "2026-04",
+        "coef": 0.06388614957136457,
+        "lo": 0.05022853181649659,
+        "hi": 0.07754376732623254
+      },
+      {
+        "mes": "2026-05",
+        "coef": 0.014979101110665667,
+        "lo": 0.001298555550887072,
+        "hi": 0.028659646670444263
+      },
+      {
+        "mes": "2026-06",
+        "coef": 0.002594502449616981,
+        "lo": -0.010981361697171987,
+        "hi": 0.01617036659640595
+      },
+      {
+        "mes": "2026-07",
+        "coef": 0.011376970200775799,
+        "lo": -0.0021177440586285633,
+        "hi": 0.024871684460180163
+      },
+      {
+        "mes": "2026-08",
+        "coef": -0.03862750236536264,
+        "lo": -0.051732597080312526,
+        "hi": -0.025522407650412745
+      },
+      {
+        "mes": "2026-09",
+        "coef": -0.013464338356829435,
+        "lo": -0.025339515555874877,
+        "hi": -0.0015891611577839929
+      }
+    ],
+    "did_estudo_evento_nao_renovacao": [
+      {
+        "mes": "2025-01",
+        "coef": 0.07148750730205902,
+        "lo": -0.004222188052278419,
+        "hi": 0.14719720265639646
+      },
+      {
+        "mes": "2025-02",
+        "coef": 0.03712776444363653,
+        "lo": -0.03792562630354931,
+        "hi": 0.11218115519082236
+      },
+      {
+        "mes": "2025-03",
+        "coef": 0.025436696522605474,
+        "lo": -0.050371670599295405,
+        "hi": 0.10124506364450636
+      },
+      {
+        "mes": "2025-04",
+        "coef": 0.07275941526285033,
+        "lo": -0.00020577146051299622,
+        "hi": 0.14572460198621368
+      },
+      {
+        "mes": "2025-05",
+        "coef": -0.04185633928370899,
+        "lo": -0.12151178372969167,
+        "hi": 0.03779910516227368
+      },
+      {
+        "mes": "2025-06",
+        "coef": -0.0747035171933696,
+        "lo": -0.15258669707902428,
+        "hi": 0.00317966269228509
+      },
+      {
+        "mes": "2025-07",
+        "coef": -0.03399600447433263,
+        "lo": -0.09783436195959622,
+        "hi": 0.029842353010930946
+      },
+      {
+        "mes": "2025-08",
+        "coef": -0.033862321629177364,
+        "lo": -0.09450455541684419,
+        "hi": 0.026779912158489454
+      },
+      {
+        "mes": "2025-09",
+        "coef": -0.04884965553791925,
+        "lo": -0.10779578103439214,
+        "hi": 0.010096469958553636
+      },
+      {
+        "mes": "2025-10",
+        "coef": -0.060633713800380226,
+        "lo": -0.12005575365867988,
+        "hi": -0.0012116739420805836
+      },
+      {
+        "mes": "2025-11",
+        "coef": 0.00887518053842572,
+        "lo": -0.05032529748157458,
+        "hi": 0.06807565855842602
+      },
+      {
+        "mes": "2025-12",
+        "coef": -0.05247715379390436,
+        "lo": -0.1138476476492857,
+        "hi": 0.00889334006147699
+      },
+      {
+        "mes": "2026-01",
+        "coef": 0.002509444829142169,
+        "lo": -0.05367698559558043,
+        "hi": 0.05869587525386477
+      },
+      {
+        "mes": "2026-02",
+        "coef": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+      },
+      {
+        "mes": "2026-03",
+        "coef": -0.00020952734794852678,
+        "lo": -0.05783578160083446,
+        "hi": 0.05741672690493741
+      },
+      {
+        "mes": "2026-04",
+        "coef": 0.041957196876960694,
+        "lo": -0.01851756289493807,
+        "hi": 0.10243195664885946
+      },
+      {
+        "mes": "2026-05",
+        "coef": 0.012942331935507733,
+        "lo": -0.04860794011613266,
+        "hi": 0.07449260398714813
+      },
+      {
+        "mes": "2026-06",
+        "coef": 0.005765289166324773,
+        "lo": -0.0562652359684834,
+        "hi": 0.06779581430113295
+      },
+      {
+        "mes": "2026-07",
+        "coef": -0.024569721276883113,
+        "lo": -0.08315736407989428,
+        "hi": 0.034017921526128064
+      },
+      {
+        "mes": "2026-08",
+        "coef": -0.03766251326004133,
+        "lo": -0.0944085918367621,
+        "hi": 0.019083565316679443
+      },
+      {
+        "mes": "2026-09",
+        "coef": -0.06435958615245058,
+        "lo": -0.11960010722318218,
+        "hi": -0.009119065081718974
+      }
+    ],
+    "did_pre_tendencias": {
+      "A_perdeu": {
+        "wald_pre_p": 6.575819568013484e-16,
+        "tendencia_pre_pp_mes": -0.002218026956335631,
+        "tendencia_pre_p": 0.0004959551131933714,
+        "media_pre": 0.006185447221558173,
+        "media_pos": 0.021249743025190927
+      },
+      "D_desligou": {
+        "wald_pre_p": 0.030691318917794325,
+        "tendencia_pre_pp_mes": 0.00013082187301507274,
+        "tendencia_pre_p": 0.7695322530933757,
+        "media_pre": -0.0011666902441498158,
+        "media_pos": 0.012144613350778965
+      },
+      "E_nao_renovacao": {
+        "wald_pre_p": 0.0006107624859453803,
+        "tendencia_pre_pp_mes": -0.005439000025005749,
+        "tendencia_pre_p": 0.05026913393894578,
+        "media_pre": -0.009155906915290942,
+        "media_pos": -0.009448075722647192
+      }
+    },
+    "tempo_casa": [
+      {
+        "ano": 2025,
+        "casa": "0–3m",
+        "n": 34381,
+        "churn": 0.05276169977603909,
+        "share_base": 0.255656932949636
+      },
+      {
+        "ano": 2025,
+        "casa": "3–6m",
+        "n": 27938,
+        "churn": 0.05895196506550218,
+        "share_base": 0.20774681925327743
+      },
+      {
+        "ano": 2025,
+        "casa": "6–12m",
+        "n": 33484,
+        "churn": 0.06773384302950664,
+        "share_base": 0.24898684572541846
+      },
+      {
+        "ano": 2025,
+        "casa": "12–24m",
+        "n": 13215,
+        "churn": 0.0522890654559213,
+        "share_base": 0.09826666964106454
+      },
+      {
+        "ano": 2025,
+        "casa": "24m+",
+        "n": 25463,
+        "churn": 0.04473157129953265,
+        "share_base": 0.18934273243060357
+      },
+      {
+        "ano": 2026,
+        "casa": "0–3m",
+        "n": 26724,
+        "churn": 0.07397844634036821,
+        "share_base": 0.21235309542539751
+      },
+      {
+        "ano": 2026,
+        "casa": "3–6m",
+        "n": 22305,
+        "churn": 0.0665321676754091,
+        "share_base": 0.17723902834394145
+      },
+      {
+        "ano": 2026,
+        "casa": "6–12m",
+        "n": 33237,
+        "churn": 0.09218641875018804,
+        "share_base": 0.26410641493241793
+      },
+      {
+        "ano": 2026,
+        "casa": "12–24m",
+        "n": 28039,
+        "churn": 0.04372481186918221,
+        "share_base": 0.222802291671633
+      },
+      {
+        "ano": 2026,
+        "casa": "24m+",
+        "n": 15542,
+        "churn": 0.03661047484236263,
+        "share_base": 0.12349916962661009
+      }
+    ],
+    "tempo_casa_padronizado": {
+      "churn_2025": 0.056208683754582434,
+      "churn_2026": 0.06611202491914785,
+      "churn_2026_mix_2025": 0.06691677351698305
+    },
+    "aquisicao": [
+      {
+        "canal_aquisicao": "google_ads",
+        "ano": 2025,
+        "n": 15885,
+        "churn": 0.05363550519357885,
+        "share_base": 0.1181207754255248
+      },
+      {
+        "canal_aquisicao": "google_ads",
+        "ano": 2026,
+        "n": 13850,
+        "churn": 0.06411552346570397,
+        "share_base": 0.1100542722512257
+      },
+      {
+        "canal_aquisicao": "indicacao",
+        "ano": 2025,
+        "n": 20623,
+        "churn": 0.05178683993599379,
+        "share_base": 0.15335251819959697
+      },
+      {
+        "canal_aquisicao": "indicacao",
+        "ano": 2026,
+        "n": 19261,
+        "churn": 0.058563937490265304,
+        "share_base": 0.15305092691919553
+      },
+      {
+        "canal_aquisicao": "influenciador",
+        "ano": 2025,
+        "n": 16205,
+        "churn": 0.07547053378586856,
+        "share_base": 0.12050029372178969
+      },
+      {
+        "canal_aquisicao": "influenciador",
+        "ano": 2026,
+        "n": 17369,
+        "churn": 0.09004548333237376,
+        "share_base": 0.1380167981755624
+      },
+      {
+        "canal_aquisicao": "meta_ads",
+        "ano": 2025,
+        "n": 24523,
+        "churn": 0.05598825592301105,
+        "share_base": 0.18235289743532543
+      },
+      {
+        "canal_aquisicao": "meta_ads",
+        "ano": 2026,
+        "n": 21695,
+        "churn": 0.06619036644388109,
+        "share_base": 0.17239187267078276
+      },
+      {
+        "canal_aquisicao": "organico",
+        "ano": 2025,
+        "n": 43936,
+        "churn": 0.053532410779315365,
+        "share_base": 0.32670786207717073
+      },
+      {
+        "canal_aquisicao": "organico",
+        "ano": 2026,
+        "n": 41037,
+        "churn": 0.06233399127616541,
+        "share_base": 0.32608643829411904
+      },
+      {
+        "canal_aquisicao": "parceria_corporativa",
+        "ano": 2025,
+        "n": 13309,
+        "churn": 0.05191975355022917,
+        "share_base": 0.09896565314059236
+      },
+      {
+        "canal_aquisicao": "parceria_corporativa",
+        "ano": 2026,
+        "n": 12635,
+        "churn": 0.0590423426988524,
+        "share_base": 0.10039969168911456
+      }
+    ],
+    "cupom_primeira_renovacao": [
+      {
+        "cupom": "com cupom R$ 239,90",
+        "ano": 2025,
+        "n": 220,
+        "nao_renov": 0.5318181818181819
+      },
+      {
+        "cupom": "com cupom R$ 239,90",
+        "ano": 2026,
+        "n": 328,
+        "nao_renov": 0.5457317073170732
+      },
+      {
+        "cupom": "sem cupom",
+        "ano": 2025,
+        "n": 2110,
+        "nao_renov": 0.46161137440758293
+      },
+      {
+        "cupom": "sem cupom",
+        "ano": 2026,
+        "n": 3283,
+        "nao_renov": 0.47578434358818156
+      }
+    ],
+    "cupom_share_primeiras_renovacoes": {
+      "2025": 0.0944206008583691,
+      "2026": 0.09083356410966491
+    },
+    "cupom_saidas_2026_primeira_renovacao": 179,
+    "uso_mes_anterior": [
+      {
+        "ano": 2025,
+        "freq": "0",
+        "n": 16822,
+        "churn": 0.10486267982403995,
+        "share_base": 0.1335704814159011
+      },
+      {
+        "ano": 2025,
+        "freq": "1–3",
+        "n": 40579,
+        "churn": 0.062446092806624116,
+        "share_base": 0.32220642999499766
+      },
+      {
+        "ano": 2025,
+        "freq": "4–7",
+        "n": 25031,
+        "churn": 0.05209540170188966,
+        "share_base": 0.1987517964761277
+      },
+      {
+        "ano": 2025,
+        "freq": "8–11",
+        "n": 18122,
+        "churn": 0.037413089063017324,
+        "share_base": 0.14389277518838187
+      },
+      {
+        "ano": 2025,
+        "freq": "12+",
+        "n": 25387,
+        "churn": 0.02934572812856974,
+        "share_base": 0.20157851692459167
+      },
+      {
+        "ano": 2026,
+        "freq": "0",
+        "n": 19601,
+        "churn": 0.1116779756134891,
+        "share_base": 0.1557526202452184
+      },
+      {
+        "ano": 2026,
+        "freq": "1–3",
+        "n": 39832,
+        "churn": 0.07504016870857602,
+        "share_base": 0.31651131930042037
+      },
+      {
+        "ano": 2026,
+        "freq": "4–7",
+        "n": 25052,
+        "churn": 0.0573606897652882,
+        "share_base": 0.19906712118683798
+      },
+      {
+        "ano": 2026,
+        "freq": "8–11",
+        "n": 17867,
+        "churn": 0.048245368556556784,
+        "share_base": 0.14197398428250177
+      },
+      {
+        "ano": 2026,
+        "freq": "12+",
+        "n": 23495,
+        "churn": 0.03587997446265163,
+        "share_base": 0.1866949549850215
+      }
+    ],
+    "uso_mes_anterior_por_plano": [
+      {
+        "plano": "anual",
+        "freq": "0",
+        "n": 32980,
+        "churn": 0.08371740448756822
+      },
+      {
+        "plano": "anual",
+        "freq": "1–3",
+        "n": 42192,
+        "churn": 0.027161547212741752
+      },
+      {
+        "plano": "anual",
+        "freq": "4–7",
+        "n": 23286,
+        "churn": 0.007042858369835953
+      },
+      {
+        "plano": "anual",
+        "freq": "8–11",
+        "n": 16492,
+        "churn": 0.004062575794324521
+      },
+      {
+        "plano": "anual",
+        "freq": "12+",
+        "n": 23160,
+        "churn": 0.0031951640759930915
+      },
+      {
+        "plano": "mensal",
+        "freq": "0",
+        "n": 3443,
+        "churn": 0.3462097008422887
+      },
+      {
+        "plano": "mensal",
+        "freq": "1–3",
+        "n": 38219,
+        "churn": 0.1145241895392344
+      },
+      {
+        "plano": "mensal",
+        "freq": "4–7",
+        "n": 26797,
+        "churn": 0.09616748143448893
+      },
+      {
+        "plano": "mensal",
+        "freq": "8–11",
+        "n": 19497,
+        "churn": 0.07555008462840437
+      },
+      {
+        "plano": "mensal",
+        "freq": "12+",
+        "n": 25722,
+        "churn": 0.05886011974185522
+      }
+    ],
+    "uso_padronizado": {
+      "churn_2026": 0.06611202491914786,
+      "churn_2026_mix_uso_2025": 0.06467063798108326,
+      "churn_2025": 0.055780087501290286
+    },
+    "uso_atividades_medias": {
+      "2025": 6.561334275573483,
+      "2026": 6.226306546838622
+    },
+    "pesquisa": {
+      "respostas_total": 643,
+      "respostas_encerradas_jun_set": 354,
+      "respostas_ainda_ativas_em_30_09": 289,
+      "encerradas_jun_set_total": 3389,
+      "encerradas_jun_set_loja": 2271,
+      "encerradas_jun_set_site": 1118,
+      "taxa_resposta_sobre_total": 0.10445559161994689,
+      "taxa_resposta_sobre_site": 0.31663685152057247
+    },
+    "pesquisa_motivos_encerradas": {
+      "preco": {
+        "n": 155,
+        "share": 0.4378531073446328
+      },
+      "outro": {
+        "n": 113,
+        "share": 0.3192090395480226
+      },
+      "nao_uso": {
+        "n": 44,
+        "share": 0.12429378531073447
+      },
+      "outro_app": {
+        "n": 21,
+        "share": 0.059322033898305086
+      },
+      "problema_tecnico": {
+        "n": 15,
+        "share": 0.0423728813559322
+      },
+      "saude": {
+        "n": 6,
+        "share": 0.01694915254237288
+      }
+    },
+    "pesquisa_motivos_todas": {
+      "preco": {
+        "n": 264,
+        "share": 0.4105754276827372
+      },
+      "outro": {
+        "n": 223,
+        "share": 0.3468118195956454
+      },
+      "nao_uso": {
+        "n": 81,
+        "share": 0.12597200622083982
+      },
+      "outro_app": {
+        "n": 34,
+        "share": 0.05287713841368585
+      },
+      "problema_tecnico": {
+        "n": 27,
+        "share": 0.041990668740279936
+      },
+      "saude": {
+        "n": 14,
+        "share": 0.02177293934681182
+      }
+    }
+  },
+  "clusters": {
+    "coorte_ajuste": "ativos em 31/07/2026 (corte 2026-08-01 00:00)",
+    "n_ajuste": 14032,
+    "coorte_atual": "ativos em 30/09/2026 (corte 2026-10-01 00:00)",
+    "n_atual": 14753,
+    "variaveis": [
+      "dias_ativos_mes",
+      "tendencia",
+      "minutos_mes",
+      "pct_ar_livre",
+      "sessoes_app_mes",
+      "conexoes",
+      "posts_3m",
+      "treinos_companhia_3m"
+    ],
+    "log1p": [
+      "dias_ativos_mes",
+      "minutos_mes",
+      "sessoes_app_mes",
+      "conexoes",
+      "posts_3m",
+      "treinos_companhia_3m"
+    ],
+    "preenchimento_sem_treino": {
+      "pct_ar_livre": 0.5480442702637127
+    },
+    "nota_qualidade": "uso_mensal conta só treinos do app; frequência/minutos/mix vêm de atividades.parquet",
+    "qualidade_treinos_3m_por_relogio": {
+      "apple_watch": {
+        "atividades_uso_mensal": 7.8,
+        "treinos_3m": 26.3
+      },
+      "garmin": {
+        "atividades_uso_mensal": 3.7,
+        "treinos_3m": 24.8
+      },
+      "nenhum": {
+        "atividades_uso_mensal": 24.6,
+        "treinos_3m": 24.7
+      }
+    },
+    "k_testados": [
+      4,
+      5,
+      6
+    ],
+    "silhuetas": {
+      "4": 0.22062320528153104,
+      "5": 0.22472584773805662,
+      "6": 0.2363113928412503
+    },
+    "k_escolhido": 6,
+    "mapa_cluster_persona": {
+      "0": 1,
+      "1": 0,
+      "2": 3,
+      "3": 2,
+      "4": 0,
+      "5": 0
+    },
+    "arvore": {
+      "max_depth": 3,
+      "acuracia": 0.8693700114025086,
+      "regras": "|--- Dias ativos/mês <= 4.17\n|   |--- Dias ativos/mês <= 0.83\n|   |   |--- Tendência (último mês) <= 0.50\n|   |   |   |--- class: Em pausa\n|   |   |--- Tendência (último mês) >  0.50\n|   |   |   |--- class: Começando agora\n|   |--- Dias ativos/mês >  0.83\n|   |   |--- Tendência (último mês) <= -0.26\n|   |   |   |--- class: Perdendo o ritmo\n|   |   |--- Tendência (último mês) >  -0.26\n|   |   |   |--- class: Começando agora\n|--- Dias ativos/mês >  4.17\n|   |--- Tendência (último mês) <= -0.79\n|   |   |--- Tendência (último mês) <= -0.96\n|   |   |   |--- class: Perdendo o ritmo\n|   |   |--- Tendência (último mês) >  -0.96\n|   |   |   |--- class: Perdendo o ritmo\n|   |--- Tendência (último mês) >  -0.79\n|   |   |--- Conexões (seguidores + seguindo) <= 0.50\n|   |   |   |--- class: Rotina firme\n|   |   |--- Conexões (seguidores + seguindo) >  0.50\n|   |   |   |--- class: Rotina firme\n",
+      "importancia": {
+        "Dias ativos/mês": 0.6699936691699567,
+        "Tendência (último mês)": 0.2826473547805909,
+        "Conexões (seguidores + seguindo)": 0.047358976049452356,
+        "Minutos/mês": 0.0,
+        "% ao ar livre": 0.0,
+        "Sessões no app/mês": 0.0,
+        "Posts no feed (3 meses)": 0.0,
+        "Treinos com companhia (3 meses)": 0.0
+      }
+    },
+    "desfechos": {
+      "churn": "01/08–30/09; mensal saiu; anual desligou ou saiu; plano em 31/07",
+      "campanha": "10/08 10h–30/09; mensal todos; anual só renovação ligada em 31/07; IC95% Wald; [H] se n_braco < 100"
+    },
+    "checagem_anual_zero_treino_jun_jul": {
+      "n_braco": 497,
+      "n_controle": 171,
+      "taxa_braco": 0.35412474849094566,
+      "taxa_controle": 0.10526315789473684,
+      "dif_pp": 24.886159059620883,
+      "ic_lo_pp": 18.654164094025564,
+      "ic_hi_pp": 31.118154025216207,
+      "z": 7.82684710532295
+    },
+    "personas": [
+      {
+        "id": 0,
+        "nome": "Rotina firme",
+        "cor": "#C08000",
+        "clusters_k6": [
+          1,
+          4,
+          5
+        ],
+        "sotaques": [
+          "mais vídeo/indoor",
+          "mais ao ar livre",
+          "treina com companhia"
+        ],
+        "n_0731": 8655,
+        "pct_0731": 0.6168044469783353,
+        "n_0930": 9243,
+        "pct_0930": 0.6265166406832509,
+        "mix_plano_0731": {
+          "anual": 0.5052570768341998,
+          "mensal": 0.4947429231658001
+        },
+        "mix_plano_0930": {
+          "anual": 0.49702477550578816,
+          "mensal": 0.5029752244942118
+        },
+        "medias_features_0731": {
+          "dias_ativos_mes": 9.182476410552667,
+          "tendencia": -0.03652521990080947,
+          "minutos_mes": 530.9892432120162,
+          "pct_ar_livre": 0.5066833096390987,
+          "sessoes_app_mes": 11.030772193337183,
+          "conexoes": 3.929636048526863,
+          "posts_3m": 1.980473714615829,
+          "treinos_companhia_3m": 0.4273830155979203,
+          "relogio": 0.3460427498555748,
+          "tempo_casa_meses": 15.258466048883657,
+          "zero_treino_2m": 0.00023108030040439053,
+          "pct_companhia": 0.013673213147069884
+        },
+        "medias_z_0731": {
+          "dias_ativos_mes": 0.5800925668649791,
+          "tendencia": 0.05327414659910077,
+          "minutos_mes": 0.4878255110254476,
+          "pct_ar_livre": -0.1246826825832466,
+          "sessoes_app_mes": 0.5062652343891831,
+          "conexoes": 0.21552134145069474,
+          "posts_3m": 0.34465625863442784,
+          "treinos_companhia_3m": 0.1283012733391928
+        },
+        "churn_0801_0930": {
+          "anual": {
+            "taxa": 0.0898696546992911,
+            "n": 4373
+          },
+          "mensal": {
+            "taxa": 0.12891172349369454,
+            "n": 4282
+          }
+        },
+        "campanha": {
+          "anual ligado": {
+            "conteudo": {
+              "n_braco": 1074,
+              "n_controle": 1056,
+              "taxa_braco": 0.07262569832402235,
+              "taxa_controle": 0.08049242424242424,
+              "dif_pp": -0.7866725918401887,
+              "ic_lo_pp": -3.0453467046736673,
+              "ic_hi_pp": 1.47200152099329,
+              "z": -0.68264751928843,
+              "H": false
+            },
+            "desafio": {
+              "n_braco": 1020,
+              "n_controle": 1056,
+              "taxa_braco": 0.04803921568627451,
+              "taxa_controle": 0.08049242424242424,
+              "dif_pp": -3.2453208556149726,
+              "ic_lo_pp": -5.346484694905022,
+              "ic_hi_pp": -1.144157016324924,
+              "z": -3.027288380878748,
+              "H": false
+            },
+            "cupom": {
+              "n_braco": 1003,
+              "n_controle": 1056,
+              "taxa_braco": 0.08873379860418744,
+              "taxa_controle": 0.08049242424242424,
+              "dif_pp": 0.8241374361763198,
+              "ic_lo_pp": -1.5820106287152196,
+              "ic_hi_pp": 3.2302855010678586,
+              "z": 0.6713258416947834,
+              "H": false
+            },
+            "qualquer": {
+              "n_braco": 3097,
+              "n_controle": 1056,
+              "taxa_braco": 0.06974491443332256,
+              "taxa_controle": 0.08049242424242424,
+              "dif_pp": -1.0747509809101676,
+              "ic_lo_pp": -2.9448614188568434,
+              "ic_hi_pp": 0.7953594570365079,
+              "z": -1.1264104407100228,
+              "H": false
+            }
+          },
+          "mensal": {
+            "conteudo": {
+              "n_braco": 1048,
+              "n_controle": 1055,
+              "taxa_braco": 0.13263358778625955,
+              "taxa_controle": 0.12511848341232226,
+              "dif_pp": 0.7515104373937292,
+              "ic_lo_pp": -2.112572222034999,
+              "ic_hi_pp": 3.615593096822457,
+              "z": 0.5142869925358603,
+              "H": false
+            },
+            "desafio": {
+              "n_braco": 1065,
+              "n_controle": 1055,
+              "taxa_braco": 0.09859154929577464,
+              "taxa_controle": 0.12511848341232226,
+              "dif_pp": -2.652693411654762,
+              "ic_lo_pp": -5.334417461335103,
+              "ic_hi_pp": 0.029030638025578925,
+              "z": -1.9387822872614662,
+              "H": false
+            },
+            "cupom": {
+              "n_braco": 1025,
+              "n_controle": 1055,
+              "taxa_braco": 0.07609756097560975,
+              "taxa_controle": 0.12511848341232226,
+              "dif_pp": -4.902092243671251,
+              "ic_lo_pp": -7.4752156458269186,
+              "ic_hi_pp": -2.3289688415155827,
+              "z": -3.734022546118984,
+              "H": false
+            },
+            "qualquer": {
+              "n_braco": 3138,
+              "n_controle": 1055,
+              "taxa_braco": 0.10261312938177183,
+              "taxa_controle": 0.12511848341232226,
+              "dif_pp": -2.250535403055043,
+              "ic_lo_pp": -4.511783456958613,
+              "ic_hi_pp": 0.01071265084852703,
+              "z": -1.9507145102339098,
+              "H": false
+            }
+          }
+        },
+        "selo": {
+          "anual ligado": "[H] garantido",
+          "mensal": "[H] persuadível"
+        }
+      },
+      {
+        "id": 1,
+        "nome": "Começando agora",
+        "cor": "#6A4BC9",
+        "clusters_k6": [
+          0
+        ],
+        "sotaques": [],
+        "n_0731": 2150,
+        "pct_0731": 0.1532212086659065,
+        "n_0930": 2634,
+        "pct_0930": 0.17853995797464922,
+        "mix_plano_0731": {
+          "anual": 0.4702325581395349,
+          "mensal": 0.5297674418604651
+        },
+        "mix_plano_0930": {
+          "anual": 0.48101746393318146,
+          "mensal": 0.5189825360668185
+        },
+        "medias_features_0731": {
+          "dias_ativos_mes": 3.697829457364341,
+          "tendencia": 0.47735888436811874,
+          "minutos_mes": 203.72082170542635,
+          "pct_ar_livre": 0.5942603745251451,
+          "sessoes_app_mes": 3.8017054263565893,
+          "conexoes": 0.8981395348837209,
+          "posts_3m": 0.5832558139534884,
+          "treinos_companhia_3m": 0.04976744186046512,
+          "relogio": 0.46093023255813953,
+          "tempo_casa_meses": 5.925174953396693,
+          "zero_treino_2m": 0.0009302325581395349,
+          "pct_companhia": 0.006263336057251949
+        },
+        "medias_z_0731": {
+          "dias_ativos_mes": -0.48663565129656033,
+          "tendencia": 1.0828364525247114,
+          "minutos_mes": -0.1710039849812788,
+          "pct_ar_livre": 0.13931852091542576,
+          "sessoes_app_mes": -0.6054432590031066,
+          "conexoes": -1.1231121985282155,
+          "posts_3m": -0.7564960960384645,
+          "treinos_companhia_3m": -0.17806363235847603
+        },
+        "churn_0801_0930": {
+          "anual": {
+            "taxa": 0.13155291790306628,
+            "n": 1011
+          },
+          "mensal": {
+            "taxa": 0.14837576821773485,
+            "n": 1139
+          }
+        },
+        "campanha": {
+          "anual ligado": {
+            "conteudo": {
+              "n_braco": 203,
+              "n_controle": 216,
+              "taxa_braco": 0.07389162561576355,
+              "taxa_controle": 0.13425925925925927,
+              "dif_pp": -6.0367633643495715,
+              "ic_lo_pp": -11.835252919937368,
+              "ic_hi_pp": -0.23827380876177695,
+              "z": -2.0405410893123084,
+              "H": false
+            },
+            "desafio": {
+              "n_braco": 225,
+              "n_controle": 216,
+              "taxa_braco": 0.044444444444444446,
+              "taxa_controle": 0.13425925925925927,
+              "dif_pp": -8.981481481481483,
+              "ic_lo_pp": -14.265747423142042,
+              "ic_hi_pp": -3.6972155398209217,
+              "z": -3.331343255251042,
+              "H": false
+            },
+            "cupom": {
+              "n_braco": 201,
+              "n_controle": 216,
+              "taxa_braco": 0.12935323383084577,
+              "taxa_controle": 0.13425925925925927,
+              "dif_pp": -0.49060254284135074,
+              "ic_lo_pp": -6.9865239115290505,
+              "ic_hi_pp": 6.0053188258463495,
+              "z": -0.14802842112654838,
+              "H": false
+            },
+            "qualquer": {
+              "n_braco": 629,
+              "n_controle": 216,
+              "taxa_braco": 0.08108108108108109,
+              "taxa_controle": 0.13425925925925927,
+              "dif_pp": -5.317817817817819,
+              "ic_lo_pp": -10.340055492798445,
+              "ic_hi_pp": -0.29558014283719225,
+              "z": -2.0753543733796174,
+              "H": false
+            }
+          },
+          "mensal": {
+            "conteudo": {
+              "n_braco": 293,
+              "n_controle": 273,
+              "taxa_braco": 0.11945392491467577,
+              "taxa_controle": 0.17216117216117216,
+              "dif_pp": -5.270724724649639,
+              "ic_lo_pp": -11.088490801787982,
+              "ic_hi_pp": 0.5470413524887037,
+              "z": -1.775702275295803,
+              "H": false
+            },
+            "desafio": {
+              "n_braco": 272,
+              "n_controle": 273,
+              "taxa_braco": 0.10661764705882353,
+              "taxa_controle": 0.17216117216117216,
+              "dif_pp": -6.554352510234864,
+              "ic_lo_pp": -12.34296799834177,
+              "ic_hi_pp": -0.7657370221279581,
+              "z": -2.2192752215887173,
+              "H": false
+            },
+            "cupom": {
+              "n_braco": 273,
+              "n_controle": 273,
+              "taxa_braco": 0.09523809523809523,
+              "taxa_controle": 0.17216117216117216,
+              "dif_pp": -7.6923076923076925,
+              "ic_lo_pp": -13.365112802114826,
+              "ic_hi_pp": -2.0195025825005604,
+              "z": -2.657754459228315,
+              "H": false
+            },
+            "qualquer": {
+              "n_braco": 838,
+              "n_controle": 273,
+              "taxa_braco": 0.10739856801909307,
+              "taxa_controle": 0.17216117216117216,
+              "dif_pp": -6.476260414207909,
+              "ic_lo_pp": -11.420955621421985,
+              "ic_hi_pp": -1.5315652069938326,
+              "z": -2.5670885423490466,
+              "H": false
+            }
+          }
+        },
+        "selo": {
+          "anual ligado": "[H] persuadível",
+          "mensal": "[H] persuadível"
+        }
+      },
+      {
+        "id": 2,
+        "nome": "Perdendo o ritmo",
+        "cor": "#1C86B8",
+        "clusters_k6": [
+          3
+        ],
+        "sotaques": [],
+        "n_0731": 1451,
+        "pct_0731": 0.10340649942987458,
+        "n_0930": 913,
+        "pct_0930": 0.061885718159018506,
+        "mix_plano_0731": {
+          "anual": 0.80289455547898,
+          "mensal": 0.19710544452102
+        },
+        "mix_plano_0930": {
+          "anual": 0.7579408543263965,
+          "mensal": 0.2420591456736035
+        },
+        "medias_features_0731": {
+          "dias_ativos_mes": 4.388467723409144,
+          "tendencia": -1.0489254655997728,
+          "minutos_mes": 254.42922122674017,
+          "pct_ar_livre": 0.6669382908282077,
+          "sessoes_app_mes": 4.846083161038364,
+          "conexoes": 3.6326671261199173,
+          "posts_3m": 1.4217780840799448,
+          "treinos_companhia_3m": 0.03445899379738112,
+          "relogio": 0.4583046175051689,
+          "tempo_casa_meses": 12.687996225359102,
+          "zero_treino_2m": 0.0957960027567195,
+          "pct_companhia": 0.0030719497779966485
+        },
+        "medias_z_0731": {
+          "dias_ativos_mes": -0.2944763463851587,
+          "tendencia": -1.9750608861887649,
+          "minutos_mes": -0.026489851783539763,
+          "pct_ar_livre": 0.3584062169549096,
+          "sessoes_app_mes": -0.379742779932363,
+          "conexoes": 0.11490741340303409,
+          "posts_3m": -0.02531566465138048,
+          "treinos_companhia_3m": -0.20335089138651266
+        },
+        "churn_0801_0930": {
+          "anual": {
+            "taxa": 0.1742489270386266,
+            "n": 1165
+          },
+          "mensal": {
+            "taxa": 0.44405594405594406,
+            "n": 286
+          }
+        },
+        "campanha": {
+          "anual ligado": {
+            "conteudo": {
+              "n_braco": 97,
+              "n_controle": 108,
+              "taxa_braco": 0.23711340206185566,
+              "taxa_controle": 0.1111111111111111,
+              "dif_pp": 12.600229095074456,
+              "ic_lo_pp": 2.267205263376944,
+              "ic_hi_pp": 22.933252926771967,
+              "z": 2.3900505242799577,
+              "H": true
+            },
+            "desafio": {
+              "n_braco": 103,
+              "n_controle": 108,
+              "taxa_braco": 0.21359223300970873,
+              "taxa_controle": 0.1111111111111111,
+              "dif_pp": 10.248112189859762,
+              "ic_lo_pp": 0.35976712640427705,
+              "ic_hi_pp": 20.13645725331525,
+              "z": 2.031310574542791,
+              "H": false
+            },
+            "cupom": {
+              "n_braco": 93,
+              "n_controle": 108,
+              "taxa_braco": 0.17204301075268819,
+              "taxa_controle": 0.1111111111111111,
+              "dif_pp": 6.093189964157708,
+              "ic_lo_pp": -3.6006953072934818,
+              "ic_hi_pp": 15.7870752356089,
+              "z": 1.2319778907349574,
+              "H": true
+            },
+            "qualquer": {
+              "n_braco": 293,
+              "n_controle": 108,
+              "taxa_braco": 0.20819112627986347,
+              "taxa_controle": 0.1111111111111111,
+              "dif_pp": 9.708001516875237,
+              "ic_lo_pp": 2.175085110453566,
+              "ic_hi_pp": 17.240917923296905,
+              "z": 2.5259384209885454,
+              "H": false
+            }
+          },
+          "mensal": {
+            "conteudo": {
+              "n_braco": 55,
+              "n_controle": 52,
+              "taxa_braco": 0.16363636363636364,
+              "taxa_controle": 0.3076923076923077,
+              "dif_pp": -14.405594405594407,
+              "ic_lo_pp": -30.31042359376801,
+              "ic_hi_pp": 1.4992347825791925,
+              "z": -1.7752447826324216,
+              "H": true
+            },
+            "desafio": {
+              "n_braco": 61,
+              "n_controle": 52,
+              "taxa_braco": 0.3114754098360656,
+              "taxa_controle": 0.3076923076923077,
+              "dif_pp": 0.3783102143757877,
+              "ic_lo_pp": -16.72229159173032,
+              "ic_hi_pp": 17.478912020481893,
+              "z": 0.04336034652954618,
+              "H": true
+            },
+            "cupom": {
+              "n_braco": 54,
+              "n_controle": 52,
+              "taxa_braco": 0.2777777777777778,
+              "taxa_controle": 0.3076923076923077,
+              "dif_pp": -2.991452991452992,
+              "ic_lo_pp": -20.314604617440985,
+              "ic_hi_pp": 14.331698634535,
+              "z": -0.33846311513269256,
+              "H": true
+            },
+            "qualquer": {
+              "n_braco": 170,
+              "n_controle": 52,
+              "taxa_braco": 0.2529411764705882,
+              "taxa_controle": 0.3076923076923077,
+              "dif_pp": -5.4751131221719485,
+              "ic_lo_pp": -19.619790996241093,
+              "ic_hi_pp": 8.669564751897196,
+              "z": -0.7586755820809553,
+              "H": false
+            }
+          }
+        },
+        "selo": {
+          "anual ligado": "[H] não perturbe",
+          "mensal": "[H] perdido"
+        }
+      },
+      {
+        "id": 3,
+        "nome": "Em pausa",
+        "cor": "#C2417F",
+        "clusters_k6": [
+          2
+        ],
+        "sotaques": [],
+        "n_0731": 1776,
+        "pct_0731": 0.1265678449258837,
+        "n_0930": 1963,
+        "pct_0930": 0.1330576831830814,
+        "mix_plano_0731": {
+          "anual": 0.9780405405405406,
+          "mensal": 0.02195945945945946
+        },
+        "mix_plano_0930": {
+          "anual": 0.9806418746816098,
+          "mensal": 0.01935812531839022
+        },
+        "medias_features_0731": {
+          "dias_ativos_mes": 0.3761261261261261,
+          "tendencia": -0.04158048602598873,
+          "minutos_mes": 19.79251126126126,
+          "pct_ar_livre": 0.6326211525867714,
+          "sessoes_app_mes": 1.2646396396396395,
+          "conexoes": 3.9132882882882885,
+          "posts_3m": 0.5884009009009009,
+          "treinos_companhia_3m": 0.009572072072072071,
+          "relogio": 0.3997747747747748,
+          "tempo_casa_meses": 17.027607847663695,
+          "zero_treino_2m": 0.5681306306306306,
+          "pct_companhia": 0.007768500327439424
+        },
+        "medias_z_0731": {
+          "dias_ativos_mes": -1.997268771015722,
+          "tendencia": 0.04314596515571555,
+          "minutos_mes": -2.14866804914278,
+          "pct_ar_livre": 0.14614097803393106,
+          "sessoes_app_mes": -1.4239953958895513,
+          "conexoes": 0.2154410809302375,
+          "posts_3m": -0.7431307897461267,
+          "treinos_companhia_3m": -0.2435521214967119
+        },
+        "churn_0801_0930": {
+          "anual": {
+            "taxa": 0.3310305123776626,
+            "n": 1737
+          },
+          "mensal": {
+            "taxa": 0.3076923076923077,
+            "n": 39
+          }
+        },
+        "campanha": {
+          "anual ligado": {
+            "conteudo": {
+              "n_braco": 184,
+              "n_controle": 198,
+              "taxa_braco": 0.358695652173913,
+              "taxa_controle": 0.09595959595959595,
+              "dif_pp": 26.273605621431706,
+              "ic_lo_pp": 18.22013297798193,
+              "ic_hi_pp": 34.327078264881486,
+              "z": 6.394293405825397,
+              "H": false
+            },
+            "desafio": {
+              "n_braco": 172,
+              "n_controle": 198,
+              "taxa_braco": 0.32558139534883723,
+              "taxa_controle": 0.09595959595959595,
+              "dif_pp": 22.962179938924127,
+              "ic_lo_pp": 14.845897576949154,
+              "ic_hi_pp": 31.0784623008991,
+              "z": 5.54513392623514,
+              "H": false
+            },
+            "cupom": {
+              "n_braco": 218,
+              "n_controle": 198,
+              "taxa_braco": 0.3256880733944954,
+              "taxa_controle": 0.09595959595959595,
+              "dif_pp": 22.972847743489943,
+              "ic_lo_pp": 15.520856567274699,
+              "ic_hi_pp": 30.424838919705188,
+              "z": 6.042248375300508,
+              "H": false
+            },
+            "qualquer": {
+              "n_braco": 574,
+              "n_controle": 198,
+              "taxa_braco": 0.3362369337979094,
+              "taxa_controle": 0.09595959595959595,
+              "dif_pp": 24.027733783831344,
+              "ic_lo_pp": 18.39139139249177,
+              "ic_hi_pp": 29.664076175170923,
+              "z": 8.355482145419595,
+              "H": false
+            }
+          },
+          "mensal": {
+            "conteudo": {
+              "n_braco": 11,
+              "n_controle": 9,
+              "taxa_braco": 0.5454545454545454,
+              "taxa_controle": 0.2222222222222222,
+              "dif_pp": 32.32323232323232,
+              "ic_lo_pp": -7.722130849637376,
+              "ic_hi_pp": 72.36859549610202,
+              "z": 1.5820442202021703,
+              "H": true
+            },
+            "desafio": {
+              "n_braco": 8,
+              "n_controle": 9,
+              "taxa_braco": 0.125,
+              "taxa_controle": 0.2222222222222222,
+              "dif_pp": -9.722222222222221,
+              "ic_lo_pp": -45.260575868726136,
+              "ic_hi_pp": 25.81613142428169,
+              "z": -0.5361969140466962,
+              "H": true
+            },
+            "cupom": {
+              "n_braco": 11,
+              "n_controle": 9,
+              "taxa_braco": 0.2727272727272727,
+              "taxa_controle": 0.2222222222222222,
+              "dif_pp": 5.05050505050505,
+              "ic_lo_pp": -32.770865301432465,
+              "ic_hi_pp": 42.87187540244257,
+              "z": 0.2617300697165985,
+              "H": true
+            },
+            "qualquer": {
+              "n_braco": 30,
+              "n_controle": 9,
+              "taxa_braco": 0.3333333333333333,
+              "taxa_controle": 0.2222222222222222,
+              "dif_pp": 11.11111111111111,
+              "ic_lo_pp": -20.86260923649531,
+              "ic_hi_pp": 43.08483145871753,
+              "z": 0.6811149137797498,
+              "H": true
+            }
+          }
+        },
+        "selo": {
+          "anual ligado": "[H] não perturbe",
+          "mensal": "[H] perdido"
+        }
+      }
+    ]
+  },
+  "qualidade": {
+    "inventario": [
+      {
+        "arquivo": "usuarios",
+        "linhas": 64948,
+        "esperado": 64948,
+        "bate": true,
+        "colunas": 12,
+        "nulos_pct": 0.010697019153784565
+      },
+      {
+        "arquivo": "assinaturas",
+        "linhas": 32643,
+        "esperado": 32643,
+        "bate": true,
+        "colunas": 9,
+        "nulos_pct": 0.10084176631368985
+      },
+      {
+        "arquivo": "amizades",
+        "linhas": 113480,
+        "esperado": 113480,
+        "bate": true,
+        "colunas": 3,
+        "nulos_pct": 0.0
+      },
+      {
+        "arquivo": "campanha_ago26",
+        "linhas": 14120,
+        "esperado": 14120,
+        "bate": true,
+        "colunas": 9,
+        "nulos_pct": 0.1682798237330815
+      },
+      {
+        "arquivo": "eventos_assinatura",
+        "linhas": 275565,
+        "esperado": 275565,
+        "bate": true,
+        "colunas": 6,
+        "nulos_pct": 0.20706971736855792
+      },
+      {
+        "arquivo": "pagamentos",
+        "linhas": 165548,
+        "esperado": 165548,
+        "bate": true,
+        "colunas": 7,
+        "nulos_pct": 0.0
+      },
+      {
+        "arquivo": "uso_mensal",
+        "linhas": 591662,
+        "esperado": 591662,
+        "bate": true,
+        "colunas": 8,
+        "nulos_pct": 0.0
+      },
+      {
+        "arquivo": "onboarding",
+        "linhas": 63929,
+        "esperado": 63929,
+        "bate": true,
+        "colunas": 7,
+        "nulos_pct": 0.04677957466206931
+      },
+      {
+        "arquivo": "pesquisa_saida",
+        "linhas": 643,
+        "esperado": 643,
+        "bate": true,
+        "colunas": 5,
+        "nulos_pct": 0.056920684292379474
+      },
+      {
+        "arquivo": "feed_posts",
+        "linhas": 119309,
+        "esperado": 119309,
+        "bate": true,
+        "colunas": 5,
+        "nulos_pct": 0.0
+      },
+      {
+        "arquivo": "tickets_suporte",
+        "linhas": 4422,
+        "esperado": 4422,
+        "bate": true,
+        "colunas": 8,
+        "nulos_pct": 0.04254296698326549
+      },
+      {
+        "arquivo": "atividades.parquet",
+        "linhas": 1254475,
+        "esperado": 1254475,
+        "bate": true,
+        "colunas": 11,
+        "nulos_pct": 0.21007792104266723
+      }
+    ],
+    "eventos_30_09_viram_01_10_crus": 44,
+    "pct_eventos_utc": 0.67614900295756,
+    "hora_media_treino": {
+      "hora_crua": {
+        "app": 12.18,
+        "apple_health": 12.12,
+        "garmin": 14.59
+      },
+      "hora_brt": {
+        "app": 12.18,
+        "apple_health": 12.12,
+        "garmin": 12.27
+      }
+    },
+    "cobrancas_formato_rs": 19750,
+    "cobrancas_valor_cupom": 0,
+    "valores_distintos": [
+      34.9,
+      39.9,
+      239.9,
+      299.9
+    ],
+    "sexo_grafias": {
+      "F": 19330,
+      "M": 17646,
+      "Fem": 6657,
+      "feminino": 6520,
+      "Masc": 5838,
+      "masculino": 5815,
+      "nan": 3142
+    },
+    "treinos_tipo_ingles": 376930,
+    "ativas_retrato": 14813,
+    "ativas_internas": 60,
+    "base_ativa": 14753
+  },
+  "texto": {
+    "posts_lesao_autores": 1715,
+    "posts_lesao_renovacao_ligada_pct": 0.8664723032069971,
+    "posts_lesao_sai_90d": 0.3889212827988338,
+    "posts_intencao_autores": 684,
+    "posts_intencao_sai_90d": 0.7017543859649122,
+    "posts_intencao_depois_desligar_pct": 0.9300291545189504,
+    "posts_demais_autores": 18088,
+    "posts_demais_sai_90d": 0.1812251216275984,
+    "onboarding_respostas": 63929,
+    "onboarding_objetivo_util_pct": 0.7854181983137544,
+    "onboarding_objetivo_evento_pct": 0.20762095449639445,
+    "onboarding_objetivo_evento_pct_entre_uteis": 0.2643444663519946,
+    "metodo": "regex (piloto); 1 autor por grupo; posts até 02/07/2026; saída = data_fim em até 90 dias do post"
+  }
+}

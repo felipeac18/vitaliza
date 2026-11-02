@@ -1,0 +1,37 @@
+/* Mini deck 16:9 em reveal.js (1280×720). Quatro tipos de slide: capa, gráfico+conclusão, tabela, duas colunas. */
+.reveal { font-family: var(--font-sans); color: var(--ink); }
+.reveal-viewport { background: var(--surface); }
+.reveal .slides { text-align: left; }
+.reveal .slides > section { width: 1280px; height: 720px; padding: 52px 64px 70px; background: var(--surface); overflow: hidden; box-sizing: border-box; }
+.reveal .slides > section.cover { background: var(--asfalto); color: var(--on-asfalto); padding: 56px 64px; }
+.reveal .slides > section.divider { background: var(--vital); color: var(--on-vital); }
+.reveal h1, .reveal h2, .reveal h3 { font-family: var(--font-sans); text-transform: none; color: inherit; margin: 0; }
+.reveal .title { font: 700 34px/40px var(--font-sans); letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: clip; }
+.reveal .subhead { font: 400 19px/27px var(--font-sans); color: var(--ink-muted); margin-top: 6px; max-width: 1120px; }
+.reveal .content { margin-top: 22px; height: 470px; display: flex; gap: 40px; }
+.reveal .content.col { flex-direction: column; gap: 14px; }
+.reveal .content > .main { flex: 1.55; min-width: 0; }
+.reveal .content > .side { flex: 1; min-width: 0; font: 400 18px/27px var(--font-sans); }
+.reveal .side ul { margin: 0; padding-left: 22px; }
+.reveal .side li { margin-bottom: 12px; }
+.reveal figure { margin: 0; }
+.reveal figure svg { max-width: 100%; max-height: 470px; height: auto; display: block; }
+.reveal table { font-size: 16px; }
+.reveal th { font-size: 15px; }
+.reveal .foot { position: absolute; left: 64px; right: 64px; bottom: 22px; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+.reveal .foot .source { max-width: 1060px; }
+.reveal .foot .mark svg { width: 24px; height: 24px; display: block; }
+.reveal .kpi { background: var(--surface-raised); border-radius: var(--radius-md); padding: 18px 20px; margin-bottom: 14px; }
+.reveal .kpi .v { font: 800 46px/1 var(--font-sans); font-stretch: 75%; }
+.reveal .kpi .t { font: 400 16px/22px var(--font-sans); color: var(--ink-muted); margin-top: 6px; }
+.reveal .cover .lockup svg { width: 230px; height: auto; }
+.reveal .cover .display { font: italic 800 60px/1.04 var(--font-sans); letter-spacing: -.02em; margin-top: 150px; max-width: 880px; }
+.reveal .cover .sub { font: 400 21px/30px var(--font-sans); color: #C9D3DC; margin-top: 18px; max-width: 820px; }
+.reveal .cover .meta { position: absolute; left: 64px; bottom: 44px; font: 400 16px/24px var(--font-sans); color: #C9D3DC; }
+.reveal .cover .route { position: absolute; right: -30px; top: 60px; width: 470px; }
+.reveal .card { background: var(--surface-raised); border-radius: var(--radius-md); padding: 16px 18px; border-left: 5px solid var(--line); font: 400 16px/23px var(--font-sans); }
+.reveal .card h3 { font: 700 18px/24px var(--font-sans); margin-bottom: 4px; }
+.reveal .grid4 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.reveal .callout { background: var(--vital-soft); border-radius: var(--radius-md); padding: 14px 18px; font: 400 18px/26px var(--font-sans); }
+.reveal .callout.risk { background: #FBE7E1; }
+.reveal .slide-number { display: none; }

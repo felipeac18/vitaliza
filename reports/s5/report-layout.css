@@ -1,0 +1,42 @@
+/* Report A4 (retrato). Cada .page é uma folha; o QA de build.py acusa qualquer .page que estoure. */
+@page { size: A4; margin: 0; }
+body { background: #E9EEEB; }
+.page { width: 210mm; height: 297mm; overflow: hidden; position: relative; background: var(--surface-raised);
+  padding: 18mm 18mm 20mm; margin: 0 auto 8mm; page-break-after: always; break-after: page; display: flex; flex-direction: column; }
+@media print { body { background: none; } .page { margin: 0; } }
+.page > header { margin-bottom: 6mm; }
+.page .kicker { font: 600 12px/16px var(--font-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--vital-strong); margin-bottom: 2mm; }
+.page h1 { font: 700 26px/31px var(--font-sans); letter-spacing: -.01em; margin: 0 0 2mm; color: var(--ink); }
+.page .subhead { font: 400 16px/23px var(--font-sans); color: var(--ink-muted); margin: 0; }
+.page .body { flex: 1; font: 400 15px/23px var(--font-sans); }
+.page .body p { margin: 0 0 3mm; max-width: 165mm; }
+.page .body h2 { font: 700 17px/22px var(--font-sans); margin: 4mm 0 2mm; }
+.page .body ul { margin: 0 0 3mm; padding-left: 5mm; }
+.page .body li { margin-bottom: 1.5mm; }
+.page footer { position: absolute; left: 18mm; right: 18mm; bottom: 9mm; display: flex; justify-content: space-between; align-items: flex-end; gap: 8mm; border-top: 1px solid var(--line); padding-top: 2.5mm; }
+.page footer .source { max-width: 150mm; }
+.page footer .mark { width: 22px; height: 22px; flex: none; }
+.page footer .mark svg { width: 22px; height: 22px; }
+.page .pgnum { font: 600 12px/16px var(--font-sans); color: var(--ink-muted); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; }
+.kpi { background: var(--surface); border-radius: var(--radius-md); padding: 4mm; }
+.kpi .v { font: 800 34px/1 var(--font-sans); font-stretch: 75%; font-variant-numeric: tabular-nums; }
+.kpi .t { font: 400 14px/19px var(--font-sans); color: var(--ink-muted); margin-top: 1.5mm; }
+.callout { background: var(--vital-soft); border-radius: var(--radius-md); padding: 4mm 5mm; margin: 3mm 0; }
+.callout.risk { background: #FBE7E1; }
+.box { border: 1px solid var(--line); border-radius: var(--radius-md); padding: 4mm; }
+/* capa */
+.page.cover { background: var(--asfalto); color: var(--on-asfalto); padding: 20mm; }
+.cover .lockup svg { width: 52mm; height: auto; }
+.cover .display { font: italic 800 48px/1.02 var(--font-sans); letter-spacing: -.02em; margin: 52mm 0 6mm; max-width: 150mm; }
+.cover .sub { font: 400 18px/26px var(--font-sans); color: #C9D3DC; max-width: 140mm; }
+.cover .meta { position: absolute; bottom: 20mm; left: 20mm; font: 400 14px/21px var(--font-sans); color: #C9D3DC; }
+.cover .route { right: -10mm; top: 40mm; width: 120mm; }
+/* persona */
+.persona { border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 4mm 5mm; position: relative; }
+.persona .bar { position: absolute; left: 0; top: 4mm; bottom: 4mm; width: 5px; border-radius: 0 4px 4px 0; }
+.persona h3 { font: 700 17px/22px var(--font-sans); margin: 0 0 1.5mm; display: flex; align-items: center; gap: 2.5mm; }
+.persona .glyph { width: 18px; height: 18px; flex: none; }
+.persona .row { display: grid; grid-template-columns: 30mm 1fr; gap: 3mm; font: 400 14px/20px var(--font-sans); padding: 1.2mm 0; border-top: 1px solid var(--line); }
+.persona .row b { color: var(--ink-muted); font-weight: 600; }

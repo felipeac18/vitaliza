@@ -14,6 +14,7 @@
 # no próximo teste.
 
 # %%
+import sys; sys.path.insert(0, "../src")
 import warnings
 warnings.filterwarnings("ignore")
 import numpy as np
@@ -110,7 +111,15 @@ T[["familia", "estrato", "braco", "ref", "n_t", "n_c", "p_t", "p_c", "efeito", "
 #
 # **Anual ligado:** o sinal se inverte. Cupom e conteúdo **aumentam** o desligamento da renovação. Quebrando por
 # uso, o efeito se concentra em quem estava parado: qualquer mensagem "lembra" quem paga e não usa que existe
-# uma cobrança vindo (o "não perturbe" de Siegel). No anual ativo, nenhuma mensagem muda o desfecho.
+# uma cobrança vindo (o "não perturbe" de Siegel), de ~8% para ~30%. No anual **ativo**, cupom e conteúdo não
+# mudam o desfecho e o **desafio reduz** o desligamento (−3,4 p.p., sobrevive a Holm): no agregado do anual, o
+# ganho do desafio nos ativos e o dano nos parados se anulam (efeito ≈ 0). Achado não previsto; a confirmar.
+#
+# **Holm (30 testes):** sobrevivem cupom no mensal, cupom no anual ligado, os três braços no anual parado, o
+# desafio no anual ativo e a interação parado × ativo. O desafio no mensal (p = 0,005) e o conteúdo no anual
+# (p = 0,008) ficam **n.s. após Holm** (p-Holm ≈ 0,09 e 0,12): o IC95% não ajustado exclui zero, mas a família
+# de 30 testes pede cautela. O mesmo vale para o efeito médio do cupom na base toda (−1,9 p.p., p-Holm 0,09).
+# O estrato "mensal parado" tem só ~45 por braço: sem poder estatístico.
 #
 # **Renovação já desligada:** push e e-mail não fazem ninguém religar.
 #
@@ -132,10 +141,12 @@ print(f"Mensal cupom − desafio: {r.efeito*100:+.1f} p.p. [{r.ic_lo*100:+.1f}; 
 
 # %% [markdown]
 # ### Conferência com os fatos verificados
-# O efeito do anual ligado sai **+4,5 p.p.** (cupom) e **+2,9 p.p.** (conteúdo) com a janela começando em
-# 10/08 00:00. O número de referência (+4,4 / +2,7) é reproduzido quando se excluem os eventos do próprio dia
-# 10/08 (ver sensibilidade abaixo): a diferença é de 0,1–0,2 p.p., muito dentro do IC, e vem só de onde a
-# janela começa. Mantemos a definição do desenho (janela inclusiva de 10/08).
+# Mensal (cupom −5,6; desafio −3,5; conteúdo −1,0 n.s.), anual parado (+22 p.p., z 6,6), religamento (n.s.),
+# base toda (−1,9) e cupom − desafio ([−4,4; 0,0]) batem com a referência. O anual ligado sai **+4,55 p.p.**
+# (cupom, z 4,1) e **+2,86 p.p.** (conteúdo) com a janela começando em 10/08 00:00; a referência (+4,4 / +2,7)
+# é reproduzida quando se excluem os eventos do próprio dia 10/08 (sensibilidade abaixo). A diferença, de
+# 0,1–0,2 p.p., vem só do início da janela e fica muito dentro do IC. Mantemos a definição do desenho (janela
+# inclusiva de 10/08). Os 48 que começaram a assinar em 10/08 entram com a assinatura nova (renovação ligada).
 
 # %%
 def efeito_anual(t0):
@@ -201,8 +212,33 @@ viz.save_svg(forest, "05_forest_estratos")
 forest
 
 # %% [markdown]
+# Versão resumida para o report e o deck: só os 9 estratos que mudam a decisão (plano × uso × braço).
+
+# %%
+SEL = [("Mensal", "cupom"), ("Mensal", "desafio"), ("Mensal", "conteudo"),
+       ("Anual ligado ativo", "desafio"), ("Anual ligado ativo", "cupom"), ("Anual ligado ativo", "conteudo"),
+       ("Anual ligado parado", "desafio"), ("Anual ligado parado", "cupom"), ("Anual ligado parado", "conteudo")]
+NOME = {"Mensal": "Mensal", "Anual ligado ativo": "Anual ativo", "Anual ligado parado": "Anual parado"}
+S = pd.concat([F[(F.estrato == e) & (F.braco == b) & (F.ref == "controle")] for e, b in SEL])
+S["rotulo"] = S.apply(lambda r: f"{NOME[r.estrato]} · {ROT[r.braco]}", axis=1)
+S["val"] = S.apply(lambda r: (f"{r.pp:+.1f}".replace(".", ",").replace("-", "−") + " p.p.") + ("" if r.sig_holm else "  n.s.*" if r.p < 0.05 else "  n.s."), axis=1)
+ordem_s = S["rotulo"].tolist()
+ys = alt.Y("rotulo:N", sort=ordem_s, title=None, axis=alt.Axis(labelLimit=240, labelFontSize=13))
+bs = alt.Chart(S).encode(y=ys)
+icS = bs.mark_rule(strokeWidth=2.5).encode(x=alt.X("lo:Q", title="Efeito vs. controle (p.p.); negativo = menos saída",
+                                                   scale=alt.Scale(domain=[-10, 30])), x2="hi:Q",
+                                          color=alt.Color("cor:N", scale=esc, title=None, legend=alt.Legend(orient="top", labelLimit=300)))
+chS = bs.transform_filter("datum.sig_holm").mark_point(filled=True, size=110, opacity=1).encode(x="pp:Q", color=alt.Color("cor:N", scale=esc))
+ocS = bs.transform_filter("!datum.sig_holm").mark_point(filled=False, size=110, strokeWidth=2.2, opacity=1).encode(x="pp:Q", color=alt.Color("cor:N", scale=esc))
+txS = bs.mark_text(align="left", dx=10, fontSize=12, color=viz.INK).encode(x="hi:Q", text="val:N")
+forest_s = (regra + icS + chS + ocS + txS).properties(width=470, height=alt.Step(30))
+viz.save_svg(forest_s, "05_forest_resumo")
+forest_s
+
+# %% [markdown]
 # O "não perturbe" em barras: no anual ligado **parado**, qualquer mensagem multiplica o desligamento; no
-# **ativo**, nada muda. Barras com IC95%; cor de risco quando o braço difere do controle após Holm.
+# **ativo**, só o desafio se mexe, e para baixo. Barras com IC95%; cor de risco quando o braço aumenta o
+# desligamento após Holm, de retenção quando reduz, cinza quando n.s.
 
 # %%
 B = (anual.groupby(["uso", "grupo"])["desligou_ou_saiu"].agg(["mean", "size"]).reset_index())
@@ -212,18 +248,20 @@ def cor_bar(r):
     if r.grupo == "controle":
         return "controle"
     t = linha(f"Anual ligado {r.uso}", r.grupo)
-    return "difere do controle (Holm)" if t.sig_holm else "n.s. após Holm"
+    if not t.sig_holm:
+        return "n.s. após Holm"
+    return "aumenta o desligamento (Holm)" if t.efeito > 0 else "reduz o desligamento (Holm)"
 B["cor"] = B.apply(cor_bar, axis=1)
 B["braco"] = B["grupo"].map({"controle": "controle", **ROT})
 B["uso_rot"] = B["uso"].map({"parado": "Parado (0 treino jun–jul)", "ativo": "Ativo"})
 B["rot"] = B.apply(lambda r: f"{r['mean']*100:.0f}% (n={r['size']})".replace(".", ","), axis=1)
-esc_b = alt.Scale(domain=["controle", "difere do controle (Holm)", "n.s. após Holm"],
-                  range=[DATA["valor"], DATA["risco"], DATA["neutro"]])
+esc_b = alt.Scale(domain=["controle", "aumenta o desligamento (Holm)", "reduz o desligamento (Holm)", "n.s. após Holm"],
+                  range=[DATA["valor"], DATA["risco"], DATA["retencao"], DATA["neutro"]])
 ordem_b = ["controle", "desafio", "cupom", "conteúdo"]
 bb = alt.Chart(B).encode(x=alt.X("braco:N", sort=ordem_b, title=None, axis=alt.Axis(labelAngle=0)))
 barras = bb.mark_bar(width=40).encode(
     y=alt.Y("mean:Q", title="Desligou a renovação ou saiu", axis=alt.Axis(format="%"), scale=alt.Scale(domain=[0, 0.45])),
-    color=alt.Color("cor:N", scale=esc_b, title=None, legend=alt.Legend(orient="top")))
+    color=alt.Color("cor:N", scale=esc_b, title=None, legend=alt.Legend(orient="top", labelLimit=320)))
 err = bb.mark_rule(color=viz.INK).encode(y="lo:Q", y2="hi:Q")
 lab = bb.mark_text(dy=-8, fontSize=12, color=viz.INK).encode(y="hi:Q", text="rot:N")
 fig2 = (barras + err + lab).properties(width=330, height=300).facet(
@@ -253,7 +291,8 @@ def margem(sub, plano):
 
 linhas = []
 for plano, est, sub in [("mensal", "Mensal", mensal), ("anual", "Anual ligado", anual),
-                        ("anual", "Anual ligado parado", anual[anual["uso"] == "parado"])]:
+                        ("anual", "Anual ligado parado", anual[anual["uso"] == "parado"]),
+                        ("anual", "Anual ligado ativo", anual[anual["uso"] == "ativo"])]:
     for b in cp.BRACOS:
         r = linha(est, b)
         arm = sub[sub["grupo"] == b]
@@ -282,7 +321,16 @@ AG
 # %% [markdown]
 # Leitura (prelim.): no **mensal**, o desafio é o melhor negócio (efeito grande sem custo de oferta); o cupom só
 # empata se poucos resgatarem; com r = 100% o desconto come o ganho. No **anual ligado**, cupom e conteúdo
-# **destroem** valor, e quase todo o dano vem do anual parado: é a conta do "não perturbe".
+# **destroem** valor, e quase todo o dano vem do anual parado: é a conta do "não perturbe". As linhas "Anual ligado
+# parado" e "Anual ligado ativo" são subconjuntos de "Anual ligado" (não somar as três). O desafio no anual ativo
+# gera valor; disparado ao anual inteiro, o dano nos parados o anula.
+#
+# **Por que o resultado difere do ≈ R$ 43 mil do plano (prelim.):** pelas premissas acima, disparar o cupom a
+# todo o anual ligado (6.216 sorteados) custa ≈ R$ 61 mil só em renovações perdidas (283 desligamentos extras ×
+# R$ 215 de margem de um ciclo) e ≈ R$ 85 mil somando o mês grátis com r = clique (R$ 216 mil com r = 100%).
+# Os ≈ R$ 43 mil coincidem com o dano de **qualquer** mensagem só no anual ligado **parado** (898 pessoas:
+# ≈ 197 desligamentos extras × R$ 216), isto é, o "não perturbe" puro. A diferença está no escopo (anual
+# inteiro vs. só parados) e em contar ou não o custo da oferta.
 #
 # **Conta do dano do cupom ao anual ligado** (referência do plano: ≈ R$ 43 mil, prelim.): efeito por pessoa ×
 # margem de um ciclo anual × pessoas, mais o custo do mês grátis para quem resgata, aplicado ao estrato inteiro.
@@ -291,6 +339,7 @@ AG
 ref = AG[(AG["estrato"] == "Anual ligado") & (AG["braco"] == "cupom")].set_index("cenario_resgate")
 np_ = AG[(AG["estrato"] == "Anual ligado parado")]
 nao_perturbe = np_[np_["cenario_resgate"] == "r = clique"].set_index("braco")
+print("Retenção perdida (sem oferta) cupom anual ligado, estrato inteiro: R$", round(-ref["efeito"].iloc[0] * ref["n_estrato"].iloc[0] * ref["margem_unit"].iloc[0]))
 mg_anual = ref["margem_unit"].iloc[0]
 print(f"Margem de um ciclo anual (mix de canal): R$ {mg_anual:,.2f}")
 for cen in ref.index:
@@ -332,6 +381,8 @@ out["agosto_revisto"] = AG.to_dict(orient="records")
 out["dano_cupom_anual_ligado_estrato_inteiro_r_clique"] = ref.loc["r = clique", "resultado_estrato_inteiro"]
 out["dano_cupom_anual_ligado_estrato_inteiro_r_100"] = ref.loc["r = 100%", "resultado_estrato_inteiro"]
 out["dano_nao_perturbe_anual_parado_amostra"] = nao_perturbe["resultado_amostra"].to_dict()
+out["dano_cupom_anual_ligado_estrato_inteiro_so_retencao"] = -ref["efeito"].iloc[0] * ref["n_estrato"].iloc[0] * mg_anual
+out["dano_nao_perturbe_anual_parado_estrato_inteiro"] = nao_perturbe["resultado_estrato_inteiro"].to_dict()
 out["margem_ciclo_anual"] = mg_anual
 out["margem_mensal_3m"] = AG.loc[AG["estrato"] == "Mensal", "margem_unit"].iloc[0]
 out["premissas_agosto_revisto"] = [
@@ -346,3 +397,28 @@ out["premissas_agosto_revisto"] = [
 out["heterogeneidade_pre_registrada"] = False
 viz.record("campanha", out)
 print("ok")
+
+# %% [markdown]
+# ## 7. Sensibilidade: "parado" contando treinos de relógio
+# `uso_mensal` só conta treinos gravados no app (achado do notebook 04): quem treina com Garmin ou Apple Watch
+# aparece "parado". Recalculamos o estrato com **todos** os treinos de `atividades.parquet` (qualquer origem) em
+# jun–jul. Se o "não perturbe" for mecanismo de uso, o efeito deve se manter ou crescer entre os de fato parados.
+
+# %%
+atv = io.atividades()
+jj = atv[(atv.inicio >= "2026-06-01") & (atv.inicio < "2026-08-01")].groupby("user_id").size()
+anual_s = anual.assign(treinos_todos=anual.user_id.map(jj).fillna(0))
+anual_s["parado_real"] = anual_s.treinos_todos.eq(0)
+sens_rel = {}
+for nome, m in {"parado_uso_mensal": anual_s.uso.eq("parado"),
+                "parado_todas_origens": anual_s.parado_real,
+                "parado_uso_mensal_mas_treinou_com_relogio": anual_s.uso.eq("parado") & ~anual_s.parado_real}.items():
+    sub = anual_s[m]
+    r = cp.efeito(sub[sub.grupo != "controle"]["desligou_ou_saiu"], sub[sub.grupo == "controle"]["desligou_ou_saiu"])
+    sens_rel[nome] = {k: r[k] for k in ["n_t", "n_c", "p_t", "p_c", "efeito", "ic_lo", "ic_hi", "z", "p"]}
+pd.DataFrame(sens_rel).T
+
+# %%
+viz.record("campanha", {"sensibilidade_parado_relogio": sens_rel,
+                        "parados_uso_mensal_que_treinaram_com_relogio": int((anual_s.uso.eq("parado") & ~anual_s.parado_real).sum()),
+                        "parados_uso_mensal_anual_ligado": int(anual_s.uso.eq("parado").sum())})

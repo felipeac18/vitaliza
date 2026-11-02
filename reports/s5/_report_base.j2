@@ -1,0 +1,36 @@
+{# Seções do report que dependem só de base, qualidade e texto #}
+{% from "_macros.j2" import foot %}
+{% macro base_auditada(pg) %}
+<section class="page">
+  <header>
+    <div class="kicker">2 · Base auditada</div>
+    <h1>A base fecha com o enunciado: {{ n(R("base.ativos_30_09")) }} pagantes em 30/09, em três públicos</h1>
+    <p class="subhead">Só dá para confiar no resto se a contagem bate. Bate, depois de corrigir fusos, formatos e contas internas.</p>
+  </header>
+  <div class="body">
+    <div class="grid3" style="margin-bottom:5mm">
+      <div class="kpi"><div class="v">{{ n(R("base.ativos_30_09")) }}</div><div class="t">pagantes ativos em 30/09 ({{ n(R("qualidade.ativas_retrato")) }} no retrato − {{ n(R("qualidade.ativas_internas")) }} contas internas)</div></div>
+      <div class="kpi"><div class="v">{{ pct(R("base.churn_medio_2025")) }} → {{ pct(R("base.churn_medio_2026")) }}</div><div class="t">churn médio mensal, 2025 → jan–set/2026</div></div>
+      <div class="kpi"><div class="v">{{ pct(R("base.churn_abr26")) }}</div><div class="t">pior mês: abril/26, {{ n(R("base.perdas_abr26")) }} perdas sobre {{ n(R("base.ativos_abr26")) }} ativos</div></div>
+    </div>
+    <h2>O que precisou de correção</h2>
+    <table>
+      <tr><th>Problema</th><th>Efeito se ignorado</th><th>Regra adotada</th></tr>
+      <tr><td>Lojas gravam em UTC ("Z"); site em horário de Brasília</td><td>{{ n(R("qualidade.eventos_30_09_viram_01_10_crus")) }} eventos de 30/09 caem em 01/10 e saem do corte</td><td>Tudo em BRT</td></tr>
+      <tr><td>Garmin grava em UTC sem "Z"</td><td>Treinos Garmin começam {{ num(R("qualidade.hora_media_treino.hora_crua.garmin") - R("qualidade.hora_media_treino.hora_crua.app")) }}h "mais tarde" que os do app</td><td>Garmin −3h; médias alinham ({{ num(R("qualidade.hora_media_treino.hora_brt.garmin")) }}h × {{ num(R("qualidade.hora_media_treino.hora_brt.app")) }}h)</td></tr>
+      <tr><td>Valor em dois formatos ("34.90" e "R$ 34,90")</td><td>{{ n(R("qualidade.cobrancas_formato_rs")) }} cobranças viram texto</td><td>Converte para número</td></tr>
+      <tr><td>Tipos de treino em inglês; sexo em 6 grafias</td><td>{{ n(R("qualidade.treinos_tipo_ingles")) }} treinos em categorias duplicadas</td><td>Tradução e padronização</td></tr>
+      <tr><td>{{ n(R("qualidade.ativas_internas")) }} assinaturas do canal "interno"</td><td>Base inflada</td><td>Fora de toda a análise</td></tr>
+      <tr><td><code class="mono">assinaturas.csv</code> é retrato de 01/10</td><td>Status do passado errado</td><td>Status por data a partir dos eventos</td></tr>
+    </table>
+    <h2>Três públicos, três decisões possíveis</h2>
+    <div class="grid2" style="align-items:center">
+      {{ svg("02_publicos") }}
+      <div style="font-size:14px;line-height:20px">
+        <p><b>P1</b> ainda decide todo mês. <b>P2</b> só pode sair na renovação: só {{ n(R("base.P2_renova_ate_29_11")) }} renovam até 29/11. Para {{ pct(R("base.anual_rotulo_60d_vazio_pct"), 0) }} dos anuais, "sair em 60 dias" é impossível por construção. <b>R</b> já desligou a renovação ({{ n(R("base.publico_R_anual")) }} são anuais) e segue usando até o fim do período pago.</p>
+      </div>
+    </div>
+  </div>
+  {{ foot("eventos_assinatura.csv, assinaturas.csv, pagamentos.csv, atividades.parquet. Ativo em D: início < D ≤ data_fim, sem canal interno; churn = perdas do mês ÷ ativos no início do mês. Notebooks 01 e 02.", pg) }}
+</section>
+{% endmacro %}
