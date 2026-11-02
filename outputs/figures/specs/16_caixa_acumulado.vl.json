@@ -1,0 +1,603 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+  "config": {
+    "axis": {
+      "domainColor": "#DCE3DF",
+      "gridColor": "#DCE3DF",
+      "labelColor": "#4A5A68",
+      "labelFont": "Archivo",
+      "labelFontSize": 12,
+      "tickColor": "#DCE3DF",
+      "titleColor": "#4A5A68",
+      "titleFont": "Archivo",
+      "titleFontSize": 12,
+      "titleFontWeight": 600
+    },
+    "background": "#FFFFFF",
+    "font": "Archivo",
+    "header": {
+      "labelColor": "#0D1B2A",
+      "labelFont": "Archivo",
+      "labelFontSize": 13,
+      "titleFontSize": 13
+    },
+    "legend": {
+      "labelColor": "#0D1B2A",
+      "labelFont": "Archivo",
+      "labelFontSize": 12,
+      "titleColor": "#4A5A68",
+      "titleFont": "Archivo",
+      "titleFontSize": 12
+    },
+    "range": {
+      "category": [
+        "#00876A",
+        "#C43B15",
+        "#3A5BD9",
+        "#8A939C"
+      ]
+    },
+    "text": {
+      "color": "#0D1B2A",
+      "font": "Archivo",
+      "fontSize": 12
+    },
+    "title": {
+      "anchor": "start",
+      "color": "#0D1B2A",
+      "font": "Archivo",
+      "fontSize": 18,
+      "fontWeight": 700,
+      "subtitleColor": "#4A5A68",
+      "subtitleFontSize": 13
+    },
+    "view": {
+      "stroke": null
+    }
+  },
+  "datasets": {
+    "data-55672ce95fe3912ed1dadf289adb32df": [
+      {
+        "x": 12
+      }
+    ],
+    "data-9672699a134c18eba499ce5c46121a87": [
+      {
+        "Cenário": "Pessimista",
+        "acum_mil": -30.32319746916203,
+        "mes": 23
+      },
+      {
+        "Cenário": "Base",
+        "acum_mil": 33.774315673347886,
+        "mes": 23
+      },
+      {
+        "Cenário": "Otimista",
+        "acum_mil": 155.11841182214906,
+        "mes": 23
+      }
+    ],
+    "data-a0a55d106695e8d630baff0f16eee66d": [
+      {
+        "y": 0
+      }
+    ],
+    "data-ab447765c8beaca0b791c40c07f2e445": [
+      {
+        "Cenário": "Pessimista",
+        "acum_mil": -27.80794051043311,
+        "mes": 1
+      },
+      {
+        "Cenário": "Pessimista",
+        "acum_mil": -31.30841929188831,
+        "mes": 2
+      },
+      {
+        "Cenário": "Pessimista",
+        "acum_mil": -34.919100117554436,
+        "mes": 3
+      },
+      {
+        "Cenário": "Pessimista",
+        "acum_mil": -34.28834206616823,
+        "mes": 4
+      },
+      {
+        "Cenário": "Pessimista",
+        "acum_mil": -33.73336902383613,
+        "mes": 5
+      },
+      {
+        "Cenário": "Pessimista",
+        "acum_mil": -33.27076004563645,
+        "mes": 6
+      },
+      {
+        "Cenário": "Pessimista",
+        "acum_mil": -32.80287666703479,
+        "mes": 7
+      },
+      {
+        "Cenário": "Pessimista",
+        "acum_mil": -32.28481547931271,
+        "mes": 8
+      },
+      {
+        "Cenário": "Pessimista",
+        "acum_mil": -31.809578705841513,
+        "mes": 9
+      },
+      {
+        "Cenário": "Pessimista",
+        "acum_mil": -31.205598952716336,
+        "mes": 10
+      },
+      {
+        "Cenário": "Pessimista",
+        "acum_mil": -30.54626175590112,
+        "mes": 11
+      },
+      {
+        "Cenário": "Pessimista",
+        "acum_mil": -29.903751180249433,
+        "mes": 12
+      },
+      {
+        "Cenário": "Pessimista",
+        "acum_mil": -29.96297649559908,
+        "mes": 13
+      },
+      {
+        "Cenário": "Pessimista",
+        "acum_mil": -30.018110926762947,
+        "mes": 14
+      },
+      {
+        "Cenário": "Pessimista",
+        "acum_mil": -30.069731535457848,
+        "mes": 15
+      },
+      {
+        "Cenário": "Pessimista",
+        "acum_mil": -30.117259766167134,
+        "mes": 16
+      },
+      {
+        "Cenário": "Pessimista",
+        "acum_mil": -30.1609850664291,
+        "mes": 17
+      },
+      {
+        "Cenário": "Pessimista",
+        "acum_mil": -30.20156279787194,
+        "mes": 18
+      },
+      {
+        "Cenário": "Pessimista",
+        "acum_mil": -30.23816276652696,
+        "mes": 19
+      },
+      {
+        "Cenário": "Pessimista",
+        "acum_mil": -30.269446831208533,
+        "mes": 20
+      },
+      {
+        "Cenário": "Pessimista",
+        "acum_mil": -30.295553562936913,
+        "mes": 21
+      },
+      {
+        "Cenário": "Pessimista",
+        "acum_mil": -30.31391809843386,
+        "mes": 22
+      },
+      {
+        "Cenário": "Pessimista",
+        "acum_mil": -30.32319746916203,
+        "mes": 23
+      },
+      {
+        "Cenário": "Base",
+        "acum_mil": -4.054229778105516,
+        "mes": 1
+      },
+      {
+        "Cenário": "Base",
+        "acum_mil": -1.2006862583125157,
+        "mes": 2
+      },
+      {
+        "Cenário": "Base",
+        "acum_mil": 1.0222025662611276,
+        "mes": 3
+      },
+      {
+        "Cenário": "Base",
+        "acum_mil": 5.871675033296544,
+        "mes": 4
+      },
+      {
+        "Cenário": "Base",
+        "acum_mil": 10.097021997548273,
+        "mes": 5
+      },
+      {
+        "Cenário": "Base",
+        "acum_mil": 13.786288753126405,
+        "mes": 6
+      },
+      {
+        "Cenário": "Base",
+        "acum_mil": 17.394588253016984,
+        "mes": 7
+      },
+      {
+        "Cenário": "Base",
+        "acum_mil": 21.058536602737387,
+        "mes": 8
+      },
+      {
+        "Cenário": "Base",
+        "acum_mil": 24.42955017920726,
+        "mes": 9
+      },
+      {
+        "Cenário": "Base",
+        "acum_mil": 28.318699587439298,
+        "mes": 10
+      },
+      {
+        "Cenário": "Base",
+        "acum_mil": 32.291953450572954,
+        "mes": 11
+      },
+      {
+        "Cenário": "Base",
+        "acum_mil": 36.0729086586927,
+        "mes": 12
+      },
+      {
+        "Cenário": "Base",
+        "acum_mil": 35.71158049476252,
+        "mes": 13
+      },
+      {
+        "Cenário": "Base",
+        "acum_mil": 35.38212042035859,
+        "mes": 14
+      },
+      {
+        "Cenário": "Base",
+        "acum_mil": 35.07823449706743,
+        "mes": 15
+      },
+      {
+        "Cenário": "Base",
+        "acum_mil": 34.8115481639711,
+        "mes": 16
+      },
+      {
+        "Cenário": "Base",
+        "acum_mil": 34.575415944885144,
+        "mes": 17
+      },
+      {
+        "Cenário": "Base",
+        "acum_mil": 34.364517778374434,
+        "mes": 18
+      },
+      {
+        "Cenário": "Base",
+        "acum_mil": 34.18075613669049,
+        "mes": 19
+      },
+      {
+        "Cenário": "Base",
+        "acum_mil": 34.02746388302131,
+        "mes": 20
+      },
+      {
+        "Cenário": "Base",
+        "acum_mil": 33.902566595316394,
+        "mes": 21
+      },
+      {
+        "Cenário": "Base",
+        "acum_mil": 33.81688067685311,
+        "mes": 22
+      },
+      {
+        "Cenário": "Base",
+        "acum_mil": 33.774315673347886,
+        "mes": 23
+      },
+      {
+        "Cenário": "Otimista",
+        "acum_mil": 13.671783718882594,
+        "mes": 1
+      },
+      {
+        "Cenário": "Otimista",
+        "acum_mil": 28.52666081142914,
+        "mes": 2
+      },
+      {
+        "Cenário": "Otimista",
+        "acum_mil": 41.25053873345411,
+        "mes": 3
+      },
+      {
+        "Cenário": "Otimista",
+        "acum_mil": 58.288462059820716,
+        "mes": 4
+      },
+      {
+        "Cenário": "Otimista",
+        "acum_mil": 73.09155137532665,
+        "mes": 5
+      },
+      {
+        "Cenário": "Otimista",
+        "acum_mil": 86.1159900948061,
+        "mes": 6
+      },
+      {
+        "Cenário": "Otimista",
+        "acum_mil": 98.80110639447338,
+        "mes": 7
+      },
+      {
+        "Cenário": "Otimista",
+        "acum_mil": 111.50802215922947,
+        "mes": 8
+      },
+      {
+        "Cenário": "Otimista",
+        "acum_mil": 123.23055450468937,
+        "mes": 9
+      },
+      {
+        "Cenário": "Otimista",
+        "acum_mil": 136.53349396953897,
+        "mes": 10
+      },
+      {
+        "Cenário": "Otimista",
+        "acum_mil": 149.958833194773,
+        "mes": 11
+      },
+      {
+        "Cenário": "Otimista",
+        "acum_mil": 162.69840624060728,
+        "mes": 12
+      },
+      {
+        "Cenário": "Otimista",
+        "acum_mil": 161.47497965549465,
+        "mes": 13
+      },
+      {
+        "Cenário": "Otimista",
+        "acum_mil": 160.36483827140776,
+        "mes": 14
+      },
+      {
+        "Cenário": "Otimista",
+        "acum_mil": 159.34451104770363,
+        "mes": 15
+      },
+      {
+        "Cenário": "Otimista",
+        "acum_mil": 158.45966691992774,
+        "mes": 16
+      },
+      {
+        "Cenário": "Otimista",
+        "acum_mil": 157.68400390606794,
+        "mes": 17
+      },
+      {
+        "Cenário": "Otimista",
+        "acum_mil": 156.99847913989709,
+        "mes": 18
+      },
+      {
+        "Cenário": "Otimista",
+        "acum_mil": 156.40707082316584,
+        "mes": 19
+      },
+      {
+        "Cenário": "Otimista",
+        "acum_mil": 155.91730062126527,
+        "mes": 20
+      },
+      {
+        "Cenário": "Otimista",
+        "acum_mil": 155.52118737431266,
+        "mes": 21
+      },
+      {
+        "Cenário": "Otimista",
+        "acum_mil": 155.25159093106674,
+        "mes": 22
+      },
+      {
+        "Cenário": "Otimista",
+        "acum_mil": 155.11841182214906,
+        "mes": 23
+      }
+    ],
+    "data-b7f145902252cb164e18a6530a06e22c": [
+      {
+        "t": "horizonte de 12 meses",
+        "x": 12
+      }
+    ]
+  },
+  "height": 215,
+  "layer": [
+    {
+      "data": {
+        "name": "data-a0a55d106695e8d630baff0f16eee66d"
+      },
+      "encoding": {
+        "y": {
+          "field": "y",
+          "type": "quantitative"
+        }
+      },
+      "mark": {
+        "color": "#4A5A68",
+        "type": "rule"
+      }
+    },
+    {
+      "data": {
+        "name": "data-55672ce95fe3912ed1dadf289adb32df"
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative"
+        }
+      },
+      "mark": {
+        "color": "#4A5A68",
+        "strokeDash": [
+          4,
+          3
+        ],
+        "type": "rule"
+      }
+    },
+    {
+      "data": {
+        "name": "data-ab447765c8beaca0b791c40c07f2e445"
+      },
+      "encoding": {
+        "color": {
+          "field": "Cenário",
+          "legend": {
+            "orient": "top",
+            "title": null
+          },
+          "scale": {
+            "domain": [
+              "Pessimista",
+              "Base",
+              "Otimista"
+            ],
+            "range": [
+              "#C43B15",
+              "#3A5BD9",
+              "#00876A"
+            ]
+          },
+          "type": "nominal"
+        },
+        "x": {
+          "axis": {
+            "values": [
+              1,
+              3,
+              6,
+              9,
+              12,
+              15,
+              18,
+              21,
+              23
+            ]
+          },
+          "field": "mes",
+          "title": "Mês depois de 30/09 (1 = outubro de 2026)",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "acum_mil",
+          "title": "Caixa acumulado da onda (R$ mil)",
+          "type": "quantitative"
+        }
+      },
+      "mark": {
+        "strokeWidth": 2.5,
+        "type": "line"
+      }
+    },
+    {
+      "data": {
+        "name": "data-9672699a134c18eba499ce5c46121a87"
+      },
+      "encoding": {
+        "color": {
+          "field": "Cenário",
+          "legend": null,
+          "scale": {
+            "domain": [
+              "Pessimista",
+              "Base",
+              "Otimista"
+            ],
+            "range": [
+              "#C43B15",
+              "#3A5BD9",
+              "#00876A"
+            ]
+          },
+          "type": "nominal"
+        },
+        "text": {
+          "field": "acum_mil",
+          "format": ",.0f",
+          "type": "quantitative"
+        },
+        "x": {
+          "field": "mes",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "acum_mil",
+          "type": "quantitative"
+        }
+      },
+      "mark": {
+        "align": "left",
+        "dx": 6,
+        "fontSize": 12,
+        "fontWeight": 600,
+        "type": "text"
+      }
+    },
+    {
+      "data": {
+        "name": "data-b7f145902252cb164e18a6530a06e22c"
+      },
+      "encoding": {
+        "text": {
+          "field": "t",
+          "type": "nominal"
+        },
+        "x": {
+          "field": "x",
+          "type": "quantitative"
+        },
+        "y": {
+          "value": 4
+        }
+      },
+      "mark": {
+        "align": "right",
+        "baseline": "top",
+        "color": "#4A5A68",
+        "dx": -5,
+        "dy": -4,
+        "fontSize": 12,
+        "type": "text"
+      }
+    }
+  ],
+  "width": 560
+}

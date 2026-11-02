@@ -1,0 +1,245 @@
+{% from "_macros.j2" import head, foot, cor, fig %}
+{% set CS = "politica.carteira_30_09." %}
+{% set CEN = ["pessimista", "base", "otimista"] %}
+{% set CENN = {"pessimista": "Pessimista", "base": "Base", "otimista": "Otimista"} %}
+
+{% macro fx(chave, cen) -%}
+{%- if chave == "persistencia_phi" -%}{{ num(P("persistencia_phi.faixa." ~ cen), 2) }}
+{%- elif chave == "uplift_mensal_desafio" -%}{{ num(P("uplift_mensal_desafio.faixa." ~ cen) * 100, 1) }}
+{%- elif chave == "uplift_anual_ativo_desafio" -%}{{ num(P("uplift_anual_ativo_desafio.faixa." ~ cen) * 100, 1) }}
+{%- elif chave == "custo_fadiga_contato" -%}{{ brl(P("custo_fadiga_contato.faixa." ~ cen), 2) }}
+{%- elif chave == "churn_pos_retencao_k" -%}{{ pct(P("churn_pos_retencao_k.faixa." ~ cen)) }}
+{%- else -%}—{%- endif -%}
+{%- endmacro %}
+
+<!-- 1 · Decisão -->
+<section class="page p1">
+  {{ head("Plano de Intervenção · Decisão",
+    "Aprovar a onda de outubro: no cenário base ela rende " ~ mil(R(CS ~ "lucro_cenarios_brl.base")) ~ " e perde " ~ mil(-R(CS ~ "lucro_cenarios_brl.pessimista")) ~ " se tudo der errado",
+    "Contatamos quem o desafio retém, calamos quem ele afasta e pagamos " ~ mil(R(CS ~ "custo_aprendizado_brl.base.total")) ~ " para descobrir o que ainda não se sabe.") }}
+  <div class="body">
+    <div class="card vital" style="margin-bottom:2.5mm">
+      <b>O pedido.</b> Para a base de 30/09 ({{ n(R("base.ativos_30_09")) }} pagantes): <b>{{ n(R(CS ~ "resumo.por_fila_acao.P1 | contatar") + R(CS ~ "resumo.por_fila_acao.P2 | contatar")) }}</b> contatos por push e e-mail, <b>{{ n(R(CS ~ "resumo.whatsapp")) }}</b> WhatsApp (só no teste E2), <b>{{ n(R(CS ~ "resumo.por_fila_acao.deixar quieto | deixar quieto")) }}</b> anuais parados deixados quietos e <b>{{ n(R("experimentos.convencoes.n_por_experimento.holdout")) }}</b> assinantes ({{ pct(P("controle_permanente.valor"), 0) }}) fora de contato. Caixa reservado de {{ mil(R(CS ~ "resumo.custo_reservado_brl")) }} no teto de {{ mil(R(CS ~ "resumo.orcamento_brl"), 0) }}; uso esperado de {{ mil(R(CS ~ "resumo.custo_esperado_brl")) }}.
+    </div>
+    <h2>Três recomendações</h2>
+    <ol style="margin-bottom:2mm">
+      <li><b>Desafio, que não custa nada, para o mensal e o anual ativo.</b> Reduz a saída em {{ pp(-R("campanha.mensal_desafio.efeito"), 1, False) }} no mensal <span class="nsv">(n.s. após Holm)</span> e em {{ pp(-R("campanha.anual_ligado_ativo_desafio.efeito"), 1, False) }} no anual ativo (✓ Holm) <span class="hm">[H]</span>.</li>
+      <li><b>Deixar quieto o anual parado.</b> Qualquer mensagem eleva o desligamento de {{ pct(R("campanha.anual_ligado_parado_qualquer.p_c"), 0) }} para {{ pct(R("campanha.anual_ligado_parado_qualquer.p_t"), 0) }}; calar evita {{ mil(R("politica.dano_evitado.dano_evitado_brl")) }}.</li>
+      <li><b>Cupom e WhatsApp só como teste.</b> O cupom só paga com resgate até {{ pct(R("politica.break_even.r_break_even")) }} (cliques: {{ pct(R("politica.break_even.r_base")) }}); o WhatsApp não foi medido. Viram regra só se passarem no gate.</li>
+    </ol>
+    <table class="tn">
+      <tr><th>P&amp;L da onda, 12 meses (R$ mil)</th>{% for c in CEN %}<th class="r">{{ CENN[c] }}</th>{% endfor %}</tr>
+      <tr class="strong"><td>Bloco 1 · Política (contatar se ganho &gt; 0)</td>{% for c in CEN %}<td class="r {{ cor(R(CS ~ 'lucro_politica_cenarios_brl.' ~ c)) }}">{{ k(R(CS ~ "lucro_politica_cenarios_brl." ~ c)) }}</td>{% endfor %}</tr>
+      <tr class="strong"><td>Bloco 2 · Custo do aprendizado</td>{% for c in CEN %}<td class="r">{{ k(-R(CS ~ "custo_aprendizado_brl." ~ c ~ ".total")) }}</td>{% endfor %}</tr>
+      <tr class="sub"><td>E1 · cupom no P1</td>{% for c in CEN %}<td class="r">{{ k(-R(CS ~ "custo_aprendizado_brl." ~ c ~ ".E1_cupom")) }}</td>{% endfor %}</tr>
+      <tr class="sub"><td>E2 · WhatsApp no R</td>{% for c in CEN %}<td class="r">{{ k(-R(CS ~ "custo_aprendizado_brl." ~ c ~ ".E2_whatsapp")) }}</td>{% endfor %}</tr>
+      <tr class="sub"><td>Holdout · ganho não capturado</td>{% for c in CEN %}<td class="r">{{ k(-R(CS ~ "custo_aprendizado_brl." ~ c ~ ".holdout_oportunidade")) }}</td>{% endfor %}</tr>
+      <tr class="hl"><td>Lucro realizado = Bloco 1 − Bloco 2</td>{% for c in CEN %}<td class="r">{{ k(R(CS ~ "lucro_cenarios_brl." ~ c)) }}</td>{% endfor %}</tr>
+      {% if has("roi.p_lucro_positivo") %}<tr><td>P(lucro &gt; 0), {{ n(R("roi.metodo.B")) }} sorteios</td>{% for c in CEN %}<td class="r">{{ pct(R("roi.p_lucro_positivo." ~ c), 1) }}</td>{% endfor %}</tr>
+{% endif %}
+    </table>
+    <h2>As quatro premissas [H] que mais movem o lucro da política</h2>
+    <table class="tn">
+      <tr><th>Premissa</th><th class="r">Pess. · base · otim.</th><th class="r" style="white-space:nowrap">R$ mil</th></tr>
+      {% for t in R("politica.sensibilidade.tabela") | sort(attribute="amplitude_brl", reverse=true) | list | batch(4) | first %}
+      <tr><td>{{ NOME_PREM[t.premissa] }}{% if t.premissa in ["uplift_mensal_desafio", "uplift_anual_ativo_desafio"] %} (p.p.){% endif %}</td><td class="r" style="white-space:nowrap">{{ fx(t.premissa, "pessimista") }} · {{ fx(t.premissa, "base") }} · {{ fx(t.premissa, "otimista") }}</td><td class="r">{{ k(t.pessimista_brl) }} → {{ k(t.otimista_brl) }}</td></tr>
+      {% endfor %}
+    </table>
+    <p class="small" style="margin:1mm 0 0">Sozinha, nenhuma zera o lucro da política (base {{ mil(R("politica.sensibilidade.lucro_base_brl")) }}); juntas, ele vai a {{ mil(R(CS ~ "lucro_politica_cenarios_brl.pessimista")) }}.</p>
+    <h2>Gates antes de escalar</h2>
+    <table>
+      <tr><td style="width:19mm"><b>Antes · dia 30</b></td><td>Sorteio íntegro (SRM), holdout sem contaminação, P2 parado fora das listas e, no dia 30, guardrails sem olhar eficácia (opt-out, saída do cupom) <span class="hm">[H]</span>.</td></tr>
+      <tr><td><b>Semana {{ num(R("experimentos.e1.duracao.semanas")) }}</b></td><td>Cupom vira padrão só se a redução cupom − desafio superar {{ pp(R("experimentos.e1.break_even.reducao_extra_necessaria"), 2, False) }} (limite inferior do IC95%); WhatsApp só se o religamento subir mais que {{ pp(R("experimentos.e2.break_even_aumento"), 2, False) }}.</td></tr>
+      <tr><td><b>6 meses</b></td><td>Holdout: o IC do lucro incremental exclui perda maior que a GenAI ({{ brl(P("genai_mes.valor")) }}/mês); senão, revisão.</td></tr>
+    </table>
+  </div>
+  {{ foot("outputs/results.json (politica.carteira_30_09, roi, experimentos, campanha); premissas.json; decisões 28 a 57. Lucro = p̂ em nível × uplift relativo × valor − custo [H]; pessimista com resgate = 2 × clique observado; resgate de 100% só no estresse de caixa.") }}
+</section>
+
+<!-- 2 · Matriz em 3 camadas -->
+<section class="page">
+  {{ head("Matriz de decisão · 1/3",
+    "Três camadas decidem cada contato: o estrato diz se e com quê, o risco ordena a fila, a persona dá o tom",
+    "A mesma pessoa cai em um só estrato; o modelo não decide se contatar, só quem entra primeiro.") }}
+  <div class="body">
+    <div class="grid3" style="margin-bottom:3mm">
+      <div class="card"><div class="camada"><div class="nn">1</div><div><h3>Estrato</h3><span class="small">Decide <b>se</b> contatar e <b>qual</b> oferta. Vem da campanha de agosto, lida por plano × uso.</span></div></div></div>
+      <div class="card"><div class="camada"><div class="nn">2</div><div><h3>Risco</h3><span class="small">Ordena a fila e corta no pico do lucro. Ganho = p̂ × uplift × valor − custo.</span></div></div></div>
+      <div class="card"><div class="camada"><div class="nn">3</div><div><h3>Persona</h3><span class="small">Decide <b>como falar</b>: tom e canal do texto. Não muda a oferta nem o ganho.</span></div></div></div>
+    </div>
+    <table class="tn">
+      <tr><th>Estrato (camada 1)</th><th>Oferta · canal</th><th class="r">Base</th><th class="r">Contatados</th><th class="r">p̂ médio</th><th class="r">Ganho (R$ mil)</th></tr>
+      <tr><td><b>P1</b> · mensal, renovação ligada</td><td>Desafio (padrão <span class="hm">[H]</span>) · push + e-mail; cupom só no braço B do E1</td><td class="r">{{ n(R("plano_s10.fila.P1.n")) }}</td><td class="r">{{ n(R("plano_s10.fila.P1.contatados")) }}</td><td class="r">{{ pct(R("plano_s10.fila.P1.p_medio_contatados")) }}</td><td class="r">{{ k(R("plano_s10.fila.P1.ganho_total_brl")) }}</td></tr>
+      <tr><td><b>P2 ativo</b> · anual ligado, com treino</td><td>Desafio · push + e-mail</td><td class="r">{{ n(R("plano_s10.fila.P2_ativo.n")) }}</td><td class="r">{{ n(R("plano_s10.fila.P2_ativo.contatados")) }}</td><td class="r">{{ pct(R("plano_s10.fila.P2_ativo.p_medio_contatados")) }}</td><td class="r">{{ k(R("plano_s10.fila.P2_ativo.ganho_total_brl")) }}</td></tr>
+      <tr><td><b>P2 parado</b> · anual ligado, zero atividade</td><td><b>Deixar quieto</b> · nenhum contato</td><td class="r">{{ n(R("plano_s10.fila.quieto.n")) }}</td><td class="r">0</td><td class="r">{{ pct(R("plano_s10.fila.quieto.p_medio")) }}</td><td class="r neg">evita {{ k(R("politica.dano_evitado.dano_evitado_brl")) }}</td></tr>
+      <tr><td><b>R</b> · renovação já desligada</td><td>WhatsApp só no E2 (50/50); efeito zero no base</td><td class="r">{{ n(R("plano_s10.fila.R.n")) }}</td><td class="r">{{ n(R("plano_s10.fila.R.contatados")) }}</td><td class="r"><span class="nsv">fora do modelo</span></td><td class="r neg">{{ k(R("plano_s10.fila.R.ganho_total_brl")) }}</td></tr>
+    </table>
+    <p class="small" style="margin-top:1.5mm">Em cada estrato, {{ pct(P("controle_permanente.valor"), 0) }} fica no holdout (P1 {{ n(R("plano_s10.fila.P1.holdout")) }}, P2 ativo {{ n(R("plano_s10.fila.P2_ativo.holdout")) }}, R {{ n(R("plano_s10.fila.R.holdout")) }}, quieto {{ n(R("plano_s10.fila.quieto.holdout")) }}); {{ n(R("plano_s10.fila.P1.abaixo_corte") + R("plano_s10.fila.P2_ativo.abaixo_corte")) }} ficam abaixo do corte da fila e {{ n(R("plano_s10.fila.R.controle_e2")) }} do R são o controle do E2. "Parado" = zero atividade em todas as origens nos 2 meses antes do corte (decisão 30).</p>
+    <h2>Camada 2 · o que ordena a fila e o que a limita</h2>
+    <ul>
+      <li><b>Ordem:</b> ganho esperado = p̂ calibrado × uplift relativo do estrato × valor de retenção − custo de canal − custo de fadiga <span class="hm">[H]</span>; p̂ entra em nível (decisão 42, <span class="hm">[H]</span>), com o uplift absoluto como sensibilidade.</li>
+      <li><b>Corte:</b> pico da curva de lucro, a {{ pct(R("politica.curva_arena.lucro_politicas.pi_pico.frac"), 0) }} da coorte; com a fadiga pessimista o pico recua a {{ pct(R("politica.onde_o_modelo_paga.fadiga.0.pico_frac"), 0) }}.</li>
+      <li><b>Tetos:</b> WhatsApp {{ n(R(CS ~ "resumo.teto_whatsapp")) }}/mês (usa {{ n(R(CS ~ "resumo.whatsapp")) }}), CS {{ n(R(CS ~ "resumo.teto_cs")) }}/mês (usa {{ n(R(CS ~ "resumo.cs")) }}: não testado, uplift zero), {{ n(R(CS ~ "resumo.push_max_por_cliente")) }} push por semana e R$ {{ n(R(CS ~ "resumo.orcamento_brl")/1000) }} mil de orçamento.</li>
+    </ul>
+    <h2>Camada 3 · quatro briefings de tom, nenhum com efeito no ganho</h2>
+    <table>
+      <tr><th>Persona</th><th class="r">Base</th><th>Tom</th></tr>
+      {% for nome in ["Rotina firme", "Treina em companhia", "Perdendo o ritmo", "Em pausa"] %}
+      <tr><td><b>{{ nome }}</b></td><td class="r">{{ pct(R("plano_s10.persona_fila." ~ nome ~ ".pct_da_base"), 0) }}</td><td>{{ personas()[nome]["tom"] }}</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+  {{ foot("outputs/cache/carteira_30_09.parquet via tools/resultados_s10.py (plano_s10); results.json (politica); src/vitaliza/politica.py e mensagens.py. Ganho = ganho esperado de contatar, cenário base, 12 meses.") }}
+</section>
+
+<!-- 3 · Estrato: evidência -->
+<section class="page">
+  {{ head("Matriz de decisão · 2/3 · camada do estrato",
+    "O estrato decide: a mesma mensagem reduz a saída no mensal e no anual ativo e a eleva no anual parado",
+    "Por isso a política lê plano × uso antes de qualquer score; o efeito médio do cupom esconde os dois sinais.") }}
+  <div class="body">
+    {{ fig("05_forest_resumo", "outputs/results.json (campanha); sorteio de 10/08/2026, desfecho até 30/09") }}
+    <table class="tn" style="margin-top:2mm">
+      <tr><th>Estrato · oferta</th><th class="r">Controle → tratado</th><th class="r">Efeito [IC95%]</th><th>Leitura</th></tr>
+      {% for chave, nome, leitura in [
+        ("mensal_desafio", "Mensal · desafio", "padrão [H]"),
+        ("mensal_cupom", "Mensal · cupom", "só no E1-B"),
+        ("mensal_cupom_vs_desafio", "Mensal · cupom − desafio", "IC encosta em 0"),
+        ("anual_ligado_ativo_desafio", "Anual ativo · desafio", "padrão"),
+        ("anual_ligado_parado_qualquer", "Anual parado · qualquer", "deixar quieto")] %}
+      {% set d = R("campanha." ~ chave) %}
+      <tr><td>{{ nome }}</td><td class="r">{{ pct(d.p_c) }} → {{ pct(d.p_t) }}</td><td class="r" style="white-space:nowrap">{{ pp(d.efeito) }} {{ ic(d.ic_lo, d.ic_hi) }}</td><td>{% if d.sig_holm %}✓ Holm{% else %}<span class="nsv">n.s. Holm</span>{% endif %} · {{ leitura }}</td></tr>
+      {% endfor %}
+    </table>
+    <h2>O que isso muda na regra</h2>
+    <ul>
+      <li><b>Efeito médio engana.</b> O cupom a toda a base dá {{ pp(R("campanha.base_toda_cupom.efeito")) }} {{ ic(R("campanha.base_toda_cupom.ic_lo"), R("campanha.base_toda_cupom.ic_hi")) }}, <span class="nsv">n.s.</span>: soma o ganho no mensal com o dano no anual parado.</li>
+      <li><b>Estratos "achados", não pré-registrados.</b> Têm razão de desenho (oferta por plano, uso como mecanismo de Siegel); Holm cobre {{ n(R("campanha.n_testes_holm")) }} testes e o E1 e o holdout confirmam.</li>
+      <li><b>O risco não substitui o estrato.</b> No anual, o p̂ do parado ({{ pct(R("politica.curva_arena.risco_P2_parado_x_ativo.parado.p_medio")) }}) é o do ativo ({{ pct(R("politica.curva_arena.risco_P2_parado_x_ativo.ativo.p_medio")) }}), e a saída sem contato também ({{ pct(R("politica.curva_arena.risco_P2_parado_x_ativo.parado.taxa_sem_contato")) }} × {{ pct(R("politica.curva_arena.risco_P2_parado_x_ativo.ativo.taxa_sem_contato")) }}): o modelo não vê o "não perturbe".</li>
+      <li><b>Interação com o risco é fraca:</b> {{ n(R("backtest.uplift_por_tercil.leitura.n_interacao_p_menor_005")) }} de {{ n(R("backtest.uplift_por_tercil.leitura.n_testes_interacao")) }} interações têm p &lt; 0,05 (menor p = {{ num(R("backtest.uplift_por_tercil.leitura.menor_p_Q"), 3) }}); p̂ entra em nível como <span class="hm">[H]</span>.</li>
+    </ul>
+  </div>
+  {{ foot("outputs/results.json (campanha, backtest.uplift_por_tercil); outputs/figures/05_forest_resumo.svg. Sorteio de 10/08/2026, desfecho até 30/09; mensal = saiu; anual = desligou a renovação ou saiu; IC95% Wald; n.s. aparece oco.") }}
+</section>
+
+<!-- 4 · Deixar quieto -->
+<section class="page">
+  {{ head("Matriz de decisão · 3/3 · aba \"deixar quieto\"",
+    "Calar " ~ n(R("politica.dano_evitado.ponte_n.fora_do_holdout_deixar_quieto")) ~ " anuais parados evita " ~ mil(R("politica.dano_evitado.dano_evitado_brl")) ~ " de dano por onda",
+    "Qualquer mensagem faz o anual parado desligar a renovação: de " ~ pct(R("campanha.anual_ligado_parado_qualquer.p_c"), 0) ~ " para " ~ pct(R("campanha.anual_ligado_parado_qualquer.p_t"), 0) ~ ".") }}
+  <div class="body">
+    <h2>Ponte entre os números: {{ n(R("politica.dano_evitado.ponte_n.parados_S5_uso_mensal")) }} → {{ n(R("politica.dano_evitado.ponte_n.parados_todas_origens")) }} → {{ n(R("politica.dano_evitado.ponte_n.fora_do_holdout_deixar_quieto")) }}</h2>
+    <div class="ponte">
+      <div class="bx"><div class="v">{{ n(R("politica.dano_evitado.ponte_n.parados_S5_uso_mensal")) }}</div><div class="t">parados na S5, pela definição de uso mensal (só treinos do app)</div></div>
+      <div class="ar">→</div>
+      <div class="bx"><div class="v">{{ n(R("politica.dano_evitado.ponte_n.parados_todas_origens")) }}</div><div class="t">parados com zero atividade em todas as origens (decisão 30): relógio conta</div></div>
+      <div class="ar">→</div>
+      <div class="bx fin"><div class="v">{{ n(R("politica.dano_evitado.ponte_n.fora_do_holdout_deixar_quieto")) }}</div><div class="t">ficam na aba "deixar quieto", fora do holdout de {{ pct(P("controle_permanente.valor"), 0) }}</div></div>
+    </div>
+    {{ fig("05_anual_parado_vs_ativo", "outputs/results.json (campanha.anual_ligado_parado_qualquer); parado = zero treino em jun–jul") }}
+    <div>
+      <div class="tight">
+        <h2 style="margin-top:0">Do efeito ao dano em R$</h2>
+        <table class="tn">
+          <tr><td>Efeito da mensagem no parado</td><td class="r">{{ pp(R("politica.dano_evitado.efeito_campanha")) }}</td></tr>
+          <tr><td>× margem de um ciclo anual</td><td class="r">{{ mil(R("politica.dano_evitado.ponte_brl.efeito_x_margem_ciclo")) }}</td></tr>
+          <tr><td>× (1 − religamento de {{ pct(P("religamento_anual.valor")) }})</td><td class="r">{{ mil(R("politica.dano_evitado.ponte_brl.x_1_menos_religamento")) }}</td></tr>
+          <tr><td>× φ do dano = {{ num(P("persistencia_phi_dano.valor"), 1) }} <span class="hm">[H]</span></td><td class="r">{{ mil(R("politica.dano_evitado.ponte_brl.x_phi_dano_base")) }}</td></tr>
+          <tr class="hl"><td>Dano evitado (manchete)</td><td class="r">{{ mil(R("politica.dano_evitado.dano_evitado_brl")) }}</td></tr>
+          <tr><td>Faixa (IC do efeito × φ do dano)</td><td class="r">{{ mil(R("politica.dano_evitado.faixa_brl.baixa")) }} a {{ mil(R("politica.dano_evitado.faixa_brl.alta")) }}</td></tr>
+        </table>
+      </div>
+    </div>
+    <h2>Por que o modelo não resolve</h2>
+    <p>O risco ordena quem salvar, não quem calar: o p̂ médio do parado ({{ pct(R("plano_s10.fila.quieto.p_medio")) }}) é o do anual comum. A trava é regra de estrato, aplicada antes do score; a política nunca contata esta aba (verificação no pipeline) e o <b>cupom ao anual ligado inteiro</b> custaria de {{ mil(-R("campanha.dano_cupom_anual_ligado_estrato_inteiro_r_clique"), 0) }} a {{ mil(-R("campanha.dano_cupom_anual_ligado_estrato_inteiro_r_100"), 0) }} conforme o resgate. {{ n(R("plano_s10.persona_fila.Em pausa.quieto.n")) }} dos {{ n(R("plano_s10.fila.quieto.n")) }} desta aba são da persona "Em pausa": o texto de retorno só vale para o R.</p>
+    <div class="callout risk"><b>Um só número de manchete.</b> A S5 citava R$ por pessoa × {{ n(R("campanha.n_P2_parado_30_09")) }}; a S10 usa só a conta acima, com a ponte de pessoas e φ do dano declarado <span class="hm">[H]</span>. Cruzamento aponta suspeito, não causa: o parado pode ser quem já decidiu sair e é acordado pela mensagem.</div>
+  </div>
+  {{ foot("results.json (politica.dano_evitado, campanha.anual_ligado_parado_qualquer, campanha.dano_cupom_*); figura 05_anual_parado_vs_ativo. Estrato parado = zero treino em jun–jul (n = " ~ n(R("campanha.anual_ligado_parado_qualquer.n_c")) ~ " no controle, " ~ n(R("campanha.anual_ligado_parado_qualquer.n_t")) ~ " tratados). Dano = desligamento induzido × margem do ciclo.") }}
+</section>
+
+<!-- 5 · Risco -->
+<section class="page">
+  {{ head("Camada do risco",
+    "O risco ordena a fila com AUC " ~ num(R("backtest.teste.lgbm.ipw.total.auc"), 2) ~ " fora do tempo, calibrado e sem LLM no score",
+    "O modelo vale onde o contato é escasso; a fila que ele ordena é a que o CRM consegue atender.") }}
+  <div class="body">
+    <table class="tn">
+      <tr><th>Teste fora do tempo (31/07, IPW)</th><th class="r">Total [IC95%]</th><th class="r">P1</th><th class="r">P2</th></tr>
+      {% for m, nome in [("logistica", "Regressão logística"), ("arvore", "Árvore"), ("rf", "Random Forest"), ("lgbm", "LightGBM + Platt")] %}
+      <tr {% if m == "lgbm" %}class="hl"{% endif %}><td>{{ nome }}</td><td class="r">{{ num(R("backtest.teste." ~ m ~ ".ipw.total.auc"), 3) }} {{ icn(R("backtest.teste." ~ m ~ ".ipw.total.auc_ic.0"), R("backtest.teste." ~ m ~ ".ipw.total.auc_ic.1")) }}</td><td class="r">{{ num(R("backtest.teste." ~ m ~ ".ipw.P1.auc"), 3) }}</td><td class="r">{{ num(R("backtest.teste." ~ m ~ ".ipw.P2.auc"), 3) }}</td></tr>
+      {% endfor %}
+    </table>
+    <p class="small" style="margin-top:1mm">AUC no braço controle da coorte de 31/07, ponderado por IPW; treino empilhado de janeiro a maio/26.</p>
+    <div class="grid2" style="margin-top:2mm">
+      <div>
+        <table class="tn">
+          <tr><th>Operação e calibração</th><th class="r">Valor</th></tr>
+          <tr><td>Ganho do LightGBM sobre a logística</td><td class="r">{{ num(R("backtest.dif_auc_lgbm_menos_logistica_ipw.dif_auc"), 3) }} {{ icn(R("backtest.dif_auc_lgbm_menos_logistica_ipw.ic.0"), R("backtest.dif_auc_lgbm_menos_logistica_ipw.ic.1")) }}</td></tr>
+          <tr><td>Lift no top 10%</td><td class="r">{{ num(R("backtest.teste.lgbm.ipw.total.lift_top10"), 1) }}×</td></tr>
+          <tr><td>Top {{ n(R("politica.carteira_30_09.resumo.teto_whatsapp")) }} (WhatsApp): precisão</td><td class="r">{{ pct(R("backtest.pontos_operacao.total.top_1500_whatsapp.precisao"), 0) }}</td></tr>
+          <tr><td>Top {{ n(R("politica.carteira_30_09.resumo.teto_cs")) }} (CS): precisão</td><td class="r">{{ pct(R("backtest.pontos_operacao.total.top_300_cs.precisao"), 0) }}</td></tr>
+          <tr><td>Viés de nível após o Platt (P1 · P2)</td><td class="r">{{ num(R("backtest.calibracao_producao.oof_global.P1.vies_pp"), 1) }} · {{ num(R("backtest.calibracao_producao.oof_global.P2.vies_pp"), 1) }} p.p.</td></tr>
+        </table>
+      </div>
+      <div class="tight">
+        <h2 style="margin-top:0">O que entrou, pela regra fixada antes</h2>
+        <ul>
+          <li><b>Texto do onboarding e posts:</b> ΔAUC {{ num(R("backtest.vars_texto.dif_auc"), 3) }} {{ icn(R("backtest.vars_texto.dif_auc_ic.0"), R("backtest.vars_texto.dif_auc_ic.1")) }} (decisão 40).</li>
+          <li><b>Canal de cobrança:</b> ΔAUC {{ num(R("backtest.canal.dif_auc"), 3) }} {{ icn(R("backtest.canal.dif_auc_ic.0"), R("backtest.canal.dif_auc_ic.1")) }} (decisão 39).</li>
+          <li><b>Mapas de calor:</b> fora; ΔAUC {{ num(R("treino_final.regra_heatmaps.dif_auc"), 3) }} {{ icn(R("treino_final.regra_heatmaps.dif_auc_ic.0"), R("treino_final.regra_heatmaps.dif_auc_ic.1")) }} inclui zero (decisão 52).</li>
+        </ul>
+      </div>
+    </div>
+    <h2>Calibração: o Platt de produção zera o viés de nível</h2>
+    <table class="tn">
+      <tr><th></th><th class="r">p̂ médio antes</th><th class="r">Observado</th><th class="r">Viés antes</th><th class="r">p̂ médio depois</th><th class="r">Viés depois</th><th class="r">ECE depois</th></tr>
+      {% for g, nome in [("P1", "P1"), ("P2", "P2"), ("total", "Total")] %}
+      <tr><td>{{ nome }}</td><td class="r">{{ pct(R("backtest.calibracao_producao.antes." ~ g ~ ".p_media")) }}</td><td class="r">{{ pct(R("backtest.calibracao_producao.antes." ~ g ~ ".taxa_base")) }}</td><td class="r">{{ num(R("backtest.calibracao_producao.antes." ~ g ~ ".vies_pp"), 1) }} p.p.</td><td class="r">{{ pct(R("backtest.calibracao_producao.oof_global." ~ g ~ ".p_media")) }}</td><td class="r">{{ num(R("backtest.calibracao_producao.oof_global." ~ g ~ ".vies_pp"), 1) }} p.p.</td><td class="r">{{ num(R("backtest.calibracao_producao.oof_global." ~ g ~ ".ece"), 3) }}</td></tr>
+      {% endfor %}
+    </table>
+    <div class="grid2" style="margin-top:2mm">
+      <div>{{ fig("08_shap_global", "outputs/results.json (backtest.shap_global); teste de 31/07", "f", 320) }}</div>
+      <div class="tight">
+        <h2 style="margin-top:0">Escolhas que protegem a decisão</h2>
+        <ul>
+          <li><b>Produção = backtest + Platt</b> (decisão 51): no mesmo controle, o modelo do plano ordena pior, AUC {{ num(R("treino_final.comparacao_auc.1.auc"), 2) }} × {{ num(R("treino_final.comparacao_auc.2.auc"), 2) }}.</li>
+          <li><b>Horizonte de 2 meses-calendário</b> e rótulo do anual = "desligou ou saiu", porque o anual só expira na renovação.</li>
+          <li><b>Nenhum LLM no score:</b> AUC zero-shot {{ num([R("torneio_risco.placar.jev.auc_cru"), R("torneio_risco.placar.gpt.auc_cru"), R("torneio_risco.placar.gemini.auc_cru"), R("torneio_risco.placar.haiku.auc_cru")] | min, 2) }} a {{ num([R("torneio_risco.placar.jev.auc_cru"), R("torneio_risco.placar.gpt.auc_cru"), R("torneio_risco.placar.gemini.auc_cru"), R("torneio_risco.placar.haiku.auc_cru")] | max, 2) }} contra {{ num(R("torneio_risco.placar.lgbm.auc_cru"), 2) }} do LightGBM.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  {{ foot("results.json (backtest, treino_final, torneio_risco); figura 08_shap_global. Coorte de teste: ativos em 31/07 não sorteados, peso IPW; treino empilhado de janeiro a maio/26. Platt global refeito no controle (decisão 41).") }}
+</section>
+
+<!-- 6 · Persona -->
+<section class="page">
+  {{ head("Camada da persona",
+    "A persona muda o tom e nunca a oferta: quatro briefings, e \"Em pausa\" é quase toda a aba \"deixar quieto\"",
+    "Mesmo ritmo de saída, reações opostas à mensagem; o texto respeita o briefing e os guardrails.") }}
+  <div class="body">
+    <table class="tn">
+      <tr><th>Persona</th><th class="r">Base</th><th class="r">P1 · p̂</th><th class="r">P2 · p̂</th><th class="r">Quieto</th><th>Tom</th></tr>
+      {% for nome in ["Rotina firme", "Treina em companhia", "Perdendo o ritmo", "Em pausa"] %}
+      {% set pf = R("plano_s10.persona_fila." ~ nome) %}
+      <tr><td><b>{{ nome }}</b></td><td class="r">{{ n(pf.n) }}</td><td class="r">{{ pct(pf.P1.p_medio) if pf.P1.p_medio else "—" }}</td><td class="r">{{ pct(pf.P2_ativo.p_medio) if pf.P2_ativo.p_medio else "—" }}</td><td class="r">{{ n(pf.quieto.n) }}</td><td>{{ personas()[nome]["tom"] }}</td></tr>
+      {% endfor %}
+    </table>
+    <h2>O que a persona não faz</h2>
+    <ul>
+      <li><b>Não escolhe a oferta.</b> No teste contrafactual (n = {{ n(R("genai.contrafactuais.n")) }}), trocar a persona mudou o tom em {{ pct(R("genai.contrafactuais.por_atributo.persona.tom_mudou"), 0) }} dos casos e a oferta em {{ pct(1 - R("genai.contrafactuais.por_atributo.persona.oferta_igual"), 0) }}.</li>
+      <li><b>Não vira estrato:</b> o uplift por persona não tem poder estatístico.</li>
+      <li><b>Nunca fala de dado ou saúde.</b> Nunca citar score, risco, saúde, renovação desligada ou "você paga e não usa".</li>
+    </ul>
+    <h2>Três mensagens reais, geradas pelo pipeline</h2>
+    <div style="display:grid;gap:2mm">
+      {% for canal, nome in [("push", "Push"), ("whatsapp", "WhatsApp"), ("email", "E-mail")] %}
+      {% set m = R("genai.exemplos." ~ canal) %}
+      <div class="msg"><div class="meta">{{ nome }} · {{ m.persona }} · plano {{ m.plano }} · oferta {{ m.oferta }} · tom {{ m.tom }}</div>
+        {% if m.assunto %}<div><b>Assunto:</b> {{ m.assunto }}</div>{% endif %}<div class="txt">{{ m.texto }}</div><div class="small"><b>CTA:</b> {{ m.cta }}</div></div>
+      {% endfor %}
+    </div>
+    <p class="small" style="margin-top:2mm">Oferta e canal dos exemplos são sintéticos, de cobertura da arena {% if not R("genai.pregeracao.carteira_existe") %}(a carteira de 30/09 ainda não foi pré-gerada){% endif %}; na política, o anual recebe desafio, não cupom. <span class="mono">&#123;nome&#125;</span> é trocado no envio.</p>
+  </div>
+  {{ foot("results.json (genai.exemplos, genai.contrafactuais, plano_s10.persona_fila); src/vitaliza/mensagens.py (briefings das personas). Personas v2: Ward sobre k-means, sem churn nem campanha (decisão 21).") }}
+</section>

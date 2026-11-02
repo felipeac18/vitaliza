@@ -1,0 +1,158 @@
+{% from "_macros.j2" import head, foot, cor, fig %}
+{% set TR = "torneio_risco.placar." %}
+{% set ET = "extracao_torneio." %}
+{% set NOMES_M = {"lgbm": "LightGBM", "jev": "Jev", "gpt": "GPT-6 Luna", "gemini": "Gemini 3.1 Flash Lite", "haiku": "Claude Haiku 5.5", "regex": "Regex"} %}
+
+<!-- 14 · Motor de decisão por teste -->
+<section class="page">
+  {{ head("Alinhamento ambidestro · 1/2 · motor de decisão",
+    "Cada motor vem de um teste, não de uma marca: LightGBM no risco, regex na extração, GPT-6 Luna no texto",
+    "A regra do torneio foi fixada antes: vence o maior lucro líquido ou acerto; empate estatístico vai para o mais barato e rápido.") }}
+  <div class="body">
+    <table>
+      <tr><th>Tarefa</th><th>Motor</th><th>Por que ele</th></tr>
+      <tr><td><b>Risco (p̂)</b></td><td>LightGBM + Platt</td><td>AUC {{ num(R(TR ~ "lgbm.auc_cru"), 2) }} contra {{ num([R(TR ~ "jev.auc_cru"), R(TR ~ "gpt.auc_cru"), R(TR ~ "gemini.auc_cru"), R(TR ~ "haiku.auc_cru")] | max, 2) }} no melhor LLM; vence em R$ com contato escasso.</td></tr>
+      <tr><td><b>Extração do onboarding</b></td><td>Regex (reserva: GPT-6 Luna)</td><td>Empata com o melhor (McNemar) e custa R$ 0.</td></tr>
+      <tr><td><b>Tom, guardrails, triagem</b></td><td>Jev (Decisions API)</td><td>Escolhe o tom entre variantes, verifica culpa e voz da marca e roteia para revisão humana.</td></tr>
+      <tr><td><b>Texto da mensagem</b></td><td>GPT-6 Luna</td><td>{{ pct(R("genai.modelo.placar.0.aprov_1a"), 0) }} de aprovação na 1ª tentativa e custo {{ pct(1 - R("genai.modelo.placar.0.custo_medio_usd") / R("genai.modelo.placar.1.custo_medio_usd"), 0) }} menor que o Haiku 5.5.</td></tr>
+      <tr><td><b>Juiz cego</b></td><td>Gemini 3.1 Flash Lite</td><td>Família diferente do gerador, para evitar autopreferência.</td></tr>
+    </table>
+    <h2>Torneio de risco: LLMs zero-shot não entram no score</h2>
+    <table class="tn">
+      <tr><th>Motor</th><th class="r">AUC cru</th><th class="r">Δ AUC vs LightGBM [IC95%]</th><th class="r">Ganho empilhado [IC95%]</th><th class="r">Latência p50</th></tr>
+      {% for m in ["lgbm", "jev", "gpt", "gemini", "haiku"] %}
+      {% set d = R(TR ~ m) %}
+      <tr {% if m == "lgbm" %}class="hl"{% endif %}><td>{{ NOMES_M[m] }}</td><td class="r">{{ num(d.auc_cru, 3) }}</td>
+        <td class="r">{% if m == "lgbm" %}—{% else %}{{ num(d.dif_auc_vs_lgbm, 3) }} {{ icn(d.ic_dif_auc_vs_lgbm.0, d.ic_dif_auc_vs_lgbm.1, 2) }}{% endif %}</td>
+        <td class="r">{% if m == "lgbm" %}—{% elif d.ic_ganho_empilhado.0 <= 0 <= d.ic_ganho_empilhado.1 %}{{ num(d.ganho_empilhado, 3) }} <span class="nsv">n.s.</span>{% else %}{{ num(d.ganho_empilhado, 3) }} {{ icn(d.ic_ganho_empilhado.0, d.ic_ganho_empilhado.1, 3) }}{% endif %}</td>
+        <td class="r">{{ (num(d.lat_p50_s, 1) ~ " s") if d.lat_p50_s else "local" }}</td></tr>
+      {% endfor %}
+    </table>
+    <p class="small" style="margin-top:1mm">Amostra da arena de {{ n(R("torneio_risco.arena_n")) }} (peso IPW × peso da amostra), mesma ficha tipada para todos. A probabilidade do Jev saiu descalibrada neste uso (média {{ num(R(TR ~ "jev.p_media_cru"), 2) }} contra {{ num(R(TR ~ "jev.taxa_obs"), 3) }} observado).</p>
+    <h2>Torneio de extração: regex empata com o melhor e custa zero</h2>
+    <table class="tn">
+      <tr><th>Motor</th><th class="r">Linha inteira [IC Wilson]</th><th class="r">Recall do evento com prazo</th><th class="r">Falha de formato</th><th class="r">p McNemar</th><th class="r">Base inteira</th></tr>
+      {% for m in ["regex", "gpt", "gemini", "jev", "haiku"] %}
+      <tr {% if m == R(ET ~ "vencedor") %}class="hl"{% endif %}><td>{{ NOMES_M[m] }}{% if m in R(ET ~ "empatados") %} <span class="small">(empate)</span>{% endif %}</td><td class="r">{{ pct(R(ET ~ "acerto." ~ m ~ ".linha_inteira"), 0) }} {{ ic(R(ET ~ "linha_inteira_ic_wilson." ~ m ~ ".0"), R(ET ~ "linha_inteira_ic_wilson." ~ m ~ ".1"), 0) }}</td><td class="r">{{ pct(R(ET ~ "evento_com_prazo." ~ m ~ ".recall"), 0) }}</td><td class="r">{{ pct(R(ET ~ "falha_formato." ~ m), 0) }}</td><td class="r">{{ num(R(ET ~ "p_mcnemar_vs_melhor." ~ m), 3) }}</td><td class="r">{{ brl(R(ET ~ "custo." ~ m ~ ".brl_base_inteira")) }}</td></tr>
+      {% endfor %}
+    </table>
+    <p class="small" style="margin-top:1mm">{{ n(R(ET ~ "n")) }} onboardings rotulados às cegas por IA (decisão 33; limitação <span class="hm">[H]</span>, o autor confere uma amostra); base inteira = {{ n(R(ET ~ "n_onboarding_base")) }} textos. Empate = p de McNemar &gt; 0,05 contra o melhor; vence o mais barato.</p>
+  </div>
+  {{ foot("results.json (torneio_risco, extracao_torneio, genai.modelo, politica.torneio_lucro); notebooks 09, 10 e 13; decisões 31, 34, 36, 38, 44 e 46. Todos os modelos via OpenRouter; câmbio R$ " ~ num(R("torneio_risco.cambio_brl_usd"), 2) ~ "/US$.") }}
+</section>
+
+<!-- 15 · GenAI -->
+<section class="page">
+  {{ head("Alinhamento ambidestro · 2/2 · GenAI com guardrails",
+    "A GenAI escreve sob guardrails e custa " ~ brl(R("genai.custo.por_mil_brl"), 2) ~ " por mil mensagens; a aprovação final é " ~ pct(R("genai.guardrails.aprovacao_final_pos_fallback"), 0),
+    "Gerador, verificador e juiz são três modelos diferentes; a oferta vem da π e o texto nunca a altera.") }}
+  <div class="body">
+    <div class="flow">
+      <div class="st out"><b>1 · π</b>oferta, canal e ordem</div><div class="ar">→</div>
+      <div class="st"><b>2 · Briefing</b>persona e tom</div><div class="ar">→</div>
+      <div class="st"><b>3 · Jev</b>escolhe o tom</div><div class="ar">→</div>
+      <div class="st"><b>4 · GPT-6 Luna</b>escreve em JSON</div>
+    </div>
+    <div class="flow" style="margin-top:0">
+      <div class="st"><b>5 · Regras</b>{{ R("genai.guardrails.taxa_por_regra") | length }} checagens determinísticas</div><div class="ar">→</div>
+      <div class="st"><b>6 · Jev</b>culpa e voz; limiar {{ num(R("genai.guardrails.jev.limiar"), 2) }}</div><div class="ar">→</div>
+      <div class="st warn"><b>7 · Humano</b>revisão do que o Jev duvida</div><div class="ar">→</div>
+      <div class="st out"><b>8 · Envio</b>cache; fallback de template</div>
+    </div>
+    <div class="grid2">
+      <div>
+        <h2 style="margin-top:0">Gerador: teste em {{ n(R("genai.modelo.n_clientes")) }} clientes</h2>
+        <table class="tn">
+          <tr><th>Modelo</th><th class="r">Aprov. 1ª</th><th class="r">US$/msg</th><th class="r">p50</th></tr>
+          {% for i, nome in [(0, "GPT-6 Luna"), (1, "Claude Haiku 5.5")] %}
+          <tr {% if i == 0 %}class="hl"{% endif %}><td>{{ nome }}</td><td class="r">{{ pct(R("genai.modelo.placar." ~ i ~ ".aprov_1a"), 0) }}</td><td class="r">{{ num(R("genai.modelo.placar." ~ i ~ ".custo_medio_usd") * 1000, 2) }} m</td><td class="r">{{ num(R("genai.modelo.placar." ~ i ~ ".lat_p50_s"), 1) }} s</td></tr>
+          {% endfor %}
+        </table>
+        <p class="small" style="margin-top:1mm">m = milésimo de dólar. Raciocínio desligado na geração: o JSON inválido do Haiku vinha do raciocínio consumindo o teto de tokens (decisão 44).</p>
+      </div>
+      <div>
+        <h2 style="margin-top:0">Juiz cego: Gemini, {{ n(R("genai.juiz.n")) }} textos</h2>
+        <table class="tn">
+          <tr><th>Nota (1 a 5)</th><th class="r">GenAI</th><th class="r">Template</th></tr>
+          {% for ch, nome in [("voz", "Voz"), ("clareza", "Clareza"), ("personalizacao", "Personalização"), ("respeito", "Respeito"), ("media", "Média")] %}
+          <tr {% if ch == "media" %}class="tot"{% endif %}><td>{{ nome }}</td><td class="r">{{ num(R("genai.juiz.notas.llm." ~ ch), 2) }}</td><td class="r">{{ num(R("genai.juiz.notas.template." ~ ch), 2) }}</td></tr>
+          {% endfor %}
+        </table>
+      </div>
+    </div>
+    <h2>Guardrails e robustez</h2>
+    <table class="tn">
+      <tr><th>Verificação</th><th class="r">Resultado</th><th>Leitura</th></tr>
+      <tr><td>Regras determinísticas, 1ª tentativa ({{ n(R("genai.guardrails.n_saidas_llm")) }} saídas)</td><td class="r">{{ pct(R("genai.guardrails.aprovacao_deterministica_json_valido"), 1) }}</td><td>a falha foi "oferta única"; refeita e aprovada ({{ pct(R("genai.guardrails.aprovacao_final_pos_fallback"), 0) }} final)</td></tr>
+      <tr><td>Jev: sem culpa · na voz da marca</td><td class="r">{{ pct(R("genai.guardrails.jev.sem_culpa"), 1) }} · {{ pct(R("genai.guardrails.jev.na_voz"), 0) }}</td><td>confiança média {{ num(R("genai.guardrails.jev.confianca_media"), 2) }}; abaixo de {{ num(R("genai.guardrails.jev.limiar"), 2) }} vai para revisão</td></tr>
+      <tr><td>Contrafactual: troca persona, canal ou plano (n = {{ n(R("genai.contrafactuais.n")) }})</td><td class="r">oferta igual {{ pct(R("genai.contrafactuais.oferta_igual"), 0) }}</td><td>texto mudou em {{ pct(R("genai.contrafactuais.texto_mudou"), 0) }}; guardrails ok em {{ pct(R("genai.contrafactuais.guardrails_ok"), 0) }}</td></tr>
+      <tr><td>Pré-geração de teste ({{ n(R("genai.pregeracao.n_geradas")) }} mensagens)</td><td class="r">{{ pct(R("genai.pregeracao.revisar_humano"), 0) }} a revisar</td><td>p50 de {{ num(R("genai.pregeracao.lat_p50_s"), 1) }} s; {{ pct(R("genai.pregeracao.via_template"), 0) }} caíram no template</td></tr>
+    </table>
+    <p class="small" style="margin-top:1.5mm">Custo por mensagem US$ {{ num(R("genai.custo.por_mensagem_usd") * 1000, 3) }} milésimos; {{ brl(R("genai.custo.mes_3000_brl"), 2) }}/mês no lote estimado, {{ pct(R("genai.custo.fracao_da_linha_roi"), 1) }} da linha de {{ brl(R("genai.custo.linha_roi_brl")) }} do ROI. O Jev (<span class="mono">noul</span>) é descalibrado neste uso: o limiar é operacional, não probabilístico (decisão 45). Efeito da redação no churn <b>não testado</b>: vira braço do próximo teste.</p>
+  </div>
+  {{ foot("results.json (genai); src/vitaliza/mensagens.py e llm.py; notebook 13; decisões 44 a 46. Gerador, Jev e juiz via OpenRouter; chaves só no deploy do app; texto nunca cita score, saúde ou renovação desligada.") }}
+</section>
+
+<!-- 16 · Experimentos -->
+{% set E1 = "experimentos.e1." %}
+{% set E2 = "experimentos.e2." %}
+<section class="page">
+  {{ head("Experimentos · 1/2",
+    "Dois experimentos pagam o aprendizado: o E1 detecta " ~ ppv(R(E1 ~ "desenhos.0.mde_pp")) ~ " no mensal e o E2, " ~ ppv(R(E2 ~ "desenhos.0.mde_pp")) ~ " no religamento",
+    "Cada um tem critério de parada em R$ fixado antes; o holdout de " ~ pct(P("controle_permanente.valor"), 0) ~ " mede a política inteira.") }}
+  <div class="body">
+    <table>
+      <tr><th style="width:27mm"></th><th>E1 · cupom opt-in × desafio (P1)</th><th>E2 · WhatsApp para quem desligou (R)</th></tr>
+      <tr><td><b>Hipótese</b></td><td>{{ R(E1 ~ "hipotese") | limpa }}.</td><td>{{ R(E2 ~ "hipotese") | limpa }}.</td></tr>
+      <tr><td><b>Braços</b></td><td>A: {{ R(E1 ~ "bracos.A") | limpa }}; B: {{ R(E1 ~ "bracos.B") | limpa }}. {{ R(E1 ~ "alocacao") | limpa }}.</td><td>A: {{ R(E2 ~ "bracos.A") | limpa }}; B: {{ R(E2 ~ "bracos.B") | limpa }}. {{ R(E2 ~ "alocacao") | limpa }}.</td></tr>
+      <tr><td><b>Amostra</b></td><td>B {{ n(R(E1 ~ "desenhos.0.n_t")) }} × A {{ n(R(E1 ~ "desenhos.0.n_c")) }} (de {{ n(R(E1 ~ "n_elegivel")) }} elegíveis)</td><td>B {{ n(R(E2 ~ "desenhos.0.n_t")) }} × A {{ n(R(E2 ~ "desenhos.0.n_c")) }}</td></tr>
+      <tr><td><b>Desfecho · base</b></td><td>saiu em 2 meses-calendário · {{ pct(R(E1 ~ "taxa_base")) }}</td><td>religou a renovação · {{ pct(R(E2 ~ "taxa_base")) }}</td></tr>
+      <tr><td><b>MDE (α {{ num(R("experimentos.convencoes.alfa"), 2) }}, poder {{ pct(R("experimentos.convencoes.poder"), 0) }})</b></td><td><b>{{ ppv(R(E1 ~ "desenhos.0.mde_pp")) }}</b> ({{ pct(R(E1 ~ "desenhos.0.mde_relativo"), 0) }} relativo); poder de {{ pct(R(E1 ~ "desenhos.0.poder_no_efeito_ref"), 0) }} para o efeito de agosto ({{ pp(-R(E1 ~ "efeito_observado_agosto.efeito"), 1, False) }})</td><td><b>{{ ppv(R(E2 ~ "desenhos.0.mde_pp")) }}</b> ({{ pct(R(E2 ~ "desenhos.0.mde_relativo"), 0) }} relativo); push e e-mail deram {{ pp(R(E2 ~ "push_email_agosto.efeito")) }}, <span class="nsv">n.s.</span></td></tr>
+      <tr><td><b>Parada · break-even</b></td><td>Cupom vira padrão só se o limite inferior do IC95% de cupom − desafio superar <b>{{ pp(R(E1 ~ "break_even.reducao_extra_necessaria"), 2, False) }}</b> (resgate de {{ pct(R(E1 ~ "break_even.r_base")) }}); no pessimista, {{ pp(R(E1 ~ "break_even_r_pessimista.reducao_extra_necessaria"), 2, False) }}.</td><td>WhatsApp entra se o religamento subir mais que <b>{{ pp(R(E2 ~ "break_even_aumento"), 2, False) }}</b> com IC95% acima disso e sem guardrail disparado. Valor de reter no R: {{ brl(R(E2 ~ "valor_retencao_R_brl")) }}.</td></tr>
+      <tr><td><b>Duração</b></td><td>1 onda, {{ num(R(E1 ~ "duracao.semanas")) }} semanas; guardrail no dia 30, sem olhar eficácia.</td><td>1 onda, {{ num(R(E2 ~ "duracao.semanas")) }} semanas; cabe no teto de {{ n(R(E2 ~ "teto_whatsapp_mes")) }} WhatsApp/mês.</td></tr>
+    </table>
+    <h2>Guardrails dos dois</h2>
+    <ul>
+      <li>{{ R(E1 ~ "guardrails.0") | limpa }}</li>
+      <li>{{ R(E1 ~ "guardrails.2") | limpa }}</li>
+      <li>{{ R(E2 ~ "guardrails.2") | limpa }}</li>
+    </ul>
+    <h2>Duas leituras honestas</h2>
+    <ul>
+      <li><b>O E1 em {{ n((1 - R(E1 ~ "fracao_efetiva")) * 100) }}/{{ n(R(E1 ~ "fracao_efetiva") * 100) }} tem poder de {{ pct(R(E1 ~ "desenhos.0.poder_no_efeito_ref"), 0) }} para o efeito de agosto.</b> Em 50/50 (referência) sobe a {{ pct(R(E1 ~ "desenhos.1.poder_no_efeito_ref"), 0) }} (MDE {{ ppv(R(E1 ~ "desenhos.1.mde_pp")) }}), ao custo de mais cupom; mantivemos o desenho da π para caber no orçamento (decisão 53). Um E1 inconclusivo mantém o desafio.</li>
+      <li><b>A regra do CFO (cupom se p̂ alto) é exploratória.</b> A interação braço × risco tem MDE de {{ ppv(R("experimentos.interacao_cfo.desenhos.0.mde_interacao_pp")) }} e poder de {{ pct(R("experimentos.interacao_cfo.desenhos.0.poder_na_interacao_observada"), 0) }} para o que agosto sugeriu ({{ pp(R("experimentos.interacao_cfo.interacao_observada_agosto")) }}): lemos, mas não decidimos por ela <span class="hm">[H]</span>.</li>
+    </ul>
+  </div>
+  {{ foot("results.json (experimentos.e1, experimentos.e2, experimentos.interacao_cfo, experimentos.convencoes); notebook 14. Teste z bicaudal para diferença de proporções; janela de " ~ n(R("experimentos.convencoes.janela_dias")) ~ " dias; as taxas-base da campanha têm janela de " ~ janela_dias() ~ " dias, então a taxa-base é piso e o MDE é conservador.") }}
+</section>
+
+<!-- 17 · Holdout -->
+<section class="page">
+  {{ head("Experimentos · 2/2 · holdout permanente",
+    "O holdout de " ~ pct(P("controle_permanente.valor"), 0) ~ " mede o lucro da política: detecta " ~ ppv(R("experimentos.holdout.desenhos.3.mde_pp")) ~ " de churn por onda e custa " ~ mil(R("experimentos.holdout.custo_oportunidade_base_brl")),
+    "Sem controle permanente, o lucro da π seria uma estimativa de modelo; com ele, vira medida.") }}
+  <div class="body">
+    {{ fig("14_poder_experimentos", "outputs/results.json (experimentos); base de 30/09, holdout de 10% fora, α = 5% bicaudal") }}
+    <table class="tn nw" style="margin-top:2mm">
+      <tr><th>Holdout 90/10</th><th class="r">Tratados × holdout</th><th class="r">Churn base</th><th class="r">MDE</th><th class="r">Poder (efeito de agosto)</th><th class="r">Ondas p/ poder</th></tr>
+      {% for i in [0, 1, 2, 3] %}
+      {% set d = R("experimentos.holdout.desenhos." ~ i) %}
+      <tr><td>{{ d.publico }}</td><td class="r">{{ n(d.n_t) }} × {{ n(d.n_c) }}</td><td class="r">{{ pct(d.p0) }}</td><td class="r">{{ ppv(d.mde_pp) }}</td><td class="r">{{ pct(d.poder_no_efeito_ref, 0) if d.poder_no_efeito_ref else "—" }}</td><td class="r">{{ n(d.ondas_para_80pct) if d.ondas_para_80pct else "—" }}</td></tr>
+      {% endfor %}
+    </table>
+    <p class="small" style="margin-top:1mm">R não tem efeito de referência (WhatsApp não testado) e o holdout dele é só para o E2. Ondas para 80% supõem ondas independentes <span class="hm">[H]</span>; como a mesma pessoa repete, é piso.</p>
+    <h2>Em dinheiro</h2>
+    <table class="tn">
+      <tr><th>Público</th><th class="r">Valor de reter</th><th class="r">MDE por cliente</th><th class="r">MDE por onda</th></tr>
+      {% for i in [0, 1, 2] %}
+      {% set d = R("experimentos.holdout.desenhos." ~ i) %}
+      <tr><td>{{ d.publico }}</td><td class="r">{{ brl(d.valor_retencao_brl) }}</td><td class="r">{{ brl(d.mde_lucro_por_cliente_brl, 2) }}</td><td class="r">{{ mil(d.mde_lucro_onda_brl) }}</td></tr>
+      {% endfor %}
+    </table>
+    <h2>Como lemos e quando paramos</h2>
+    <ul>
+      <li><b>Critério:</b> {{ R("experimentos.holdout.criterio") | limpa }}</li>
+    </ul>
+  </div>
+  {{ foot("results.json (experimentos.holdout); outputs/figures/14_poder_experimentos.svg; notebook 14. Sorteio por hash do user_id (90/10); efeito de referência: campanha.mensal_desafio e campanha.anual_ligado_ativo_desafio × fração de P2 ativo.") }}
+</section>

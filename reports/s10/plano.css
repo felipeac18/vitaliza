@@ -1,0 +1,59 @@
+/* Plano de Intervenção S10: complementa vitaliza-doc.css e report-layout.css (A4 retrato). */
+body { counter-reset: pg; }
+.page { counter-increment: pg; padding: 15mm 17mm 21mm; }
+.page > header { margin-bottom: 4mm; }
+.page h1 { font-size: 24px; line-height: 29px; }
+.page .subhead { font-size: 15px; line-height: 21px; }
+.page .kicker { margin-bottom: 1.5mm; }
+.page .body { font-size: 14px; line-height: 20px; }
+.page .body p { max-width: none; margin: 0 0 2.5mm; }
+.page .body h2 { font-size: 16px; line-height: 21px; margin: 3mm 0 1.5mm; }
+.page .body ul, .page .body ol { margin: 0 0 2.5mm; padding-left: 5mm; }
+.page .body li { margin-bottom: 1mm; }
+.pgnum::after { content: counter(pg); }
+.page footer .source { max-width: 148mm; }
+td, th { padding: 4px 7px; }
+table.tn td.r, table.tn th.r { text-align: right; font-variant-numeric: tabular-nums; }
+table .sub td { color: var(--ink-muted); }
+table .sub td:first-child { padding-left: 16px; }
+table .tot td { font-weight: 700; border-top: 2px solid var(--line); }
+table .hl td { background: var(--vital-soft); font-weight: 700; }
+th.c, td.c { text-align: center; }
+td.neg, .neg { color: var(--data-risco); }
+td.pos, .pos { color: var(--data-retencao); }
+.grid2 { gap: 5mm; }
+.card { border: 1px solid var(--line); border-radius: var(--radius-md); padding: 3mm 4mm; }
+.card h3 { font: 700 15px/20px var(--font-sans); margin: 0 0 1mm; }
+.card.vital { background: var(--vital-soft); border-color: transparent; }
+.card.risk { background: #FBE7E1; border-color: transparent; }
+.card.dark { background: var(--asfalto); color: var(--on-asfalto); border-color: transparent; }
+.card.dark h3 { color: var(--vital); }
+.camada { display: grid; grid-template-columns: 9mm 1fr; gap: 3mm; align-items: start; }
+.camada .nn { font: 800 28px/1 var(--font-sans); font-stretch: 75%; color: var(--vital-strong); }
+.flow { display: flex; align-items: stretch; gap: 2mm; margin: 2mm 0 3mm; }
+.flow .st { flex: 1; border: 1px solid var(--line); border-radius: var(--radius-md); padding: 2.5mm 3mm; font-size: 14px; line-height: 18px; background: var(--surface); }
+.flow .st b { display: block; font-size: 14px; }
+.flow .st.out { background: var(--vital-soft); border-color: transparent; }
+.flow .st.warn { background: #FBE7E1; border-color: transparent; }
+.flow .ar { align-self: center; font-weight: 800; color: var(--ink-muted); font-size: 16px; }
+.msg { border: 1px solid var(--line); border-radius: var(--radius-md); padding: 1.8mm 3.5mm; font-size: 14px; line-height: 19px; background: var(--surface); }
+.msg .meta { font: 600 12px/16px var(--font-sans); color: var(--ink-muted); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 1mm; }
+.msg .txt { white-space: pre-line; }
+.ponte { display: flex; gap: 2mm; align-items: stretch; margin: 2mm 0 3mm; }
+.ponte .bx { flex: 1; border-radius: var(--radius-md); padding: 3mm; background: var(--surface); }
+.ponte .bx .v { font: 800 34px/1 var(--font-sans); font-stretch: 75%; }
+.ponte .bx .t { font-size: 14px; line-height: 18px; color: var(--ink-muted); margin-top: 1mm; }
+.ponte .bx.fin { background: #FBE7E1; }
+.ponte .ar { align-self: center; font-weight: 800; font-size: 18px; color: var(--ink-muted); }
+.hm { font-weight: 700; color: var(--vital-strong); }
+.nsv { color: var(--data-neutro); font-weight: 600; }
+.small { font-size: 14px; line-height: 19px; color: var(--ink-muted); }
+figure.f { margin: 1mm 0 2mm; }
+.tight p { margin-bottom: 1.5mm; }
+.big { font: 800 40px/1 var(--font-sans); font-stretch: 75%; font-variant-numeric: tabular-nums; }
+.figsrc{margin:0 0 2mm}
+.p1 td, .p1 th { padding: 3px 7px; }
+.p1 .body { line-height: 19px; }
+.p1 .body h2 { margin: 2mm 0 1mm; }
+table.nw td { white-space: nowrap; }
+table.nw2 td.r { white-space: nowrap; }

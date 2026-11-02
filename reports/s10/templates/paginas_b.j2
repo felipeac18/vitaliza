@@ -1,0 +1,231 @@
+{% from "_macros.j2" import head, foot, cor, fig %}
+{% set CA = "politica.curva_arena." %}
+{% set LP = "politica.curva_arena.lucro_politicas." %}
+{% set OP = "politica.onde_o_modelo_paga." %}
+{% set TL = "politica.torneio_lucro.placar." %}
+
+<!-- 7 · Curva de lucro -->
+<section class="page">
+  {{ head("Curva de lucro · 1/2",
+    "No pico, a π lucra " ~ mil(R(LP ~ "pi_pico.lucro_brl")) ~ ", contra " ~ mil(R(LP ~ "risco_pico.lucro_brl")) ~ " de ordenar só por risco e " ~ mil(R(LP ~ "todos_100pct_brl")) ~ " de contatar todos",
+    "A diferença vem do estrato, que tira o \"não perturbe\" da fila e corta quem não rende; a ordem fina do modelo pesa pouco no pico.") }}
+  <div class="body">
+    {{ fig("12_curva_lucro_politicas") }}
+    <h2>Destinos de Siegel: implícitos pelas premissas <span class="hm">[H]</span>, não observados por pessoa</h2>
+    <table class="tn">
+      <tr><th>Destino</th><th>Significado</th><th class="r">Por risco, até o pico</th><th class="r">Contatar todos</th></tr>
+      {% for chave, nome, sig in [("garantido", "Garantido", "ficaria de qualquer jeito: o contato é custo"),
+                                  ("persuadivel", "Persuadível", "sairia sem contato e fica com o desafio"),
+                                  ("perdido", "Perdido", "sai com ou sem contato"),
+                                  ("nao_perturbe", "Não perturbe", "o contato o faz desligar")] %}
+      <tr><td><b>{{ nome }}</b></td><td>{{ sig }}</td>
+        <td class="r">{{ n(R(CA ~ "siegel_risco_ate_pico." ~ chave)) }} ({{ pct(R(CA ~ "siegel_risco_ate_pico." ~ chave) / R(LP ~ "risco_pico.n_ponderado"), 1) }})</td>
+        <td class="r">{{ n(R(CA ~ "siegel_contatar_todos." ~ chave)) }} ({{ pct(R(CA ~ "siegel_contatar_todos." ~ chave) / R(CA ~ "populacao_ponderada"), 1) }})</td></tr>
+      {% endfor %}
+    </table>
+    <p class="small" style="margin-top:1.5mm">Pessoas ponderadas por IPW na coorte de 31/07. O destino de uma pessoa não se observa; sai do uplift do estrato e da taxa sem contato (premissas base).</p>
+    <h2>Leitura para o CFO</h2>
+    <ul>
+      <li><b>A π sobe {{ mil(R(LP ~ "pi_menos_risco_no_pico_brl")) }} sobre o risco e {{ mil(R(LP ~ "pi_menos_todos_brl")) }} sobre "todos"</b>, em {{ pct(R(LP ~ "pi_pico.frac"), 0) }} da coorte contatada; o risco atinge o pico em {{ pct(R(LP ~ "risco_pico.frac"), 0) }}.</li>
+      <li><b>{{ pct(R(CA ~ "siegel_risco_ate_pico.garantido") / R(LP ~ "risco_pico.n_ponderado"), 0) }} dos contatados são garantidos.</b> O desafio é grátis, então o custo do contato desnecessário é a fadiga <span class="hm">[H]</span>, não o cupom.</li>
+      <li><b>Ordenar só por risco</b> contata {{ n(R(CA ~ "siegel_risco_ate_pico.nao_perturbe")) }} "não perturbe" no caminho até o pico.</li>
+    </ul>
+  </div>
+  {{ foot("outputs/figures/12_curva_lucro_politicas.svg; results.json (politica.curva_arena). Arena: coorte de 31/07, controle com peso IPW; lucro em 12 meses com p̂ em nível [H] e premissas base; políticas: por risco, π (uplift do estrato × risco) e todos.") }}
+</section>
+
+<!-- 8 · Onde o modelo paga -->
+<section class="page">
+  {{ head("Curva de lucro · 2/2",
+    "O modelo paga onde o contato é escasso: a 10% da base soma " ~ mil(R(OP ~ "10pct.modelo_sobre_estrato_brl")) ~ " ao estrato, no pico só R$ " ~ n(R(OP ~ "pico.modelo_sobre_estrato_brl")),
+    "Com WhatsApp e CS limitados a uma fração da base, a ordem da fila decide; no pico, quem decide é o estrato.") }}
+  <div class="body">
+    <table class="tn">
+      <tr><th>Contato disponível</th><th class="r">π (estrato + modelo)</th><th class="r">Só risco</th><th class="r">Só estrato</th><th class="r">Modelo sobre o estrato</th></tr>
+      <tr><td>10% da base</td><td class="r">{{ k(R(OP ~ "10pct.pi_brl")) }}</td><td class="r">{{ k(R(OP ~ "10pct.so_risco_brl")) }}</td><td class="r">{{ k(R(OP ~ "10pct.so_estrato_sem_modelo_brl")) }}</td><td class="r pos">{{ k(R(OP ~ "10pct.modelo_sobre_estrato_brl"), 1, True) }}</td></tr>
+      <tr><td>20% da base</td><td class="r">{{ k(R(OP ~ "20pct.pi_brl")) }}</td><td class="r">{{ k(R(OP ~ "20pct.so_risco_brl")) }}</td><td class="r">{{ k(R(OP ~ "20pct.so_estrato_sem_modelo_brl")) }}</td><td class="r pos">{{ k(R(OP ~ "20pct.modelo_sobre_estrato_brl"), 1, True) }}</td></tr>
+      <tr><td>Pico ({{ pct(R(LP ~ "pi_pico.frac"), 0) }} da base)</td><td class="r">{{ k(R(OP ~ "pico.pi_brl")) }}</td><td class="r">{{ k(R(LP ~ "risco_pico.lucro_brl")) }}</td><td class="r">{{ k(R(OP ~ "pico.so_estrato_sem_modelo_brl")) }}</td><td class="r">{{ k(R(OP ~ "pico.modelo_sobre_estrato_brl"), 2, True) }}</td></tr>
+    </table>
+    <p class="small" style="margin-top:1mm">R$ mil, 12 meses, arena de {{ n(R(CA ~ "n")) }} assinantes (peso IPW). "Só estrato" ordena ao acaso dentro do estrato; "só risco" ignora o estrato.</p>
+    <h2>Torneio em R$: o LightGBM vence os quatro LLMs quando o contato é escasso</h2>
+    {{ fig("12_lucro_motores") }}
+    <table class="tn" style="margin-top:2mm">
+      <tr><th>Motor de risco</th><th class="r">Sem teto (R$ mil)</th><th class="r">Contato escasso (R$ mil) [IC95%]</th><th class="r">Δ vs LightGBM [IC95%]</th><th class="r">Inferência/mês</th></tr>
+      {% for m in ["lgbm", "jev", "gpt", "gemini", "haiku"] %}
+      {% set d = R(TL ~ m) %}
+      <tr {% if m == "lgbm" %}class="hl"{% endif %}><td>{{ d.nome }}</td><td class="r">{{ k(d.lucro_liq_sem_teto_brl) }}</td><td class="r">{{ k(d.lucro_liq_escasso_brl) }} [{{ k(d.ic_escasso.0) }}; {{ k(d.ic_escasso.1) }}]</td><td class="r">{% if m == "lgbm" %}—{% else %}{{ k(d.dif_vs_lgbm_escasso_brl) }} [{{ k(d.ic_dif_vs_lgbm_escasso.0) }}; {{ k(d.ic_dif_vs_lgbm_escasso.1) }}]{% endif %}</td><td class="r">{{ brl(d.custo_inferencia_mes_brl) }}</td></tr>
+      {% endfor %}
+    </table>
+    <p class="small" style="margin-top:1.5mm">Contato escasso = {{ pct(R("politica.torneio_lucro.fracao_contato_escasso"), 1) }} da base (a capacidade do WhatsApp). Sem teto, os cinco empatam (IC largo) e só o custo de inferência separa. Mesmas probabilidades recalibradas, amostra de {{ n(R("politica.torneio_lucro.n")) }}, B = {{ n(R("politica.torneio_lucro.bootstrap_B")) }}; decisão 36 confirmada em R$ (decisão 48).</p>
+  </div>
+  {{ foot("results.json (politica.onde_o_modelo_paga, politica.torneio_lucro); outputs/figures/12_lucro_motores.svg. A coluna \"contato escasso\" usa a amostra do torneio (peso IPW × peso da amostra); a tabela de cima usa a arena inteira, por isso os valores a 10% diferem.") }}
+</section>
+
+<!-- 9 · ROI: horizonte e canal -->
+{% set CE = "plano_s10.canal_economia." %}
+{% set vm = [R(CE ~ "app_store.valor_retencao_anual_brl"), R(CE ~ "web_pix.valor_retencao_anual_brl"), R(CE ~ "app_store.valor_retencao_mensal_brl"), R(CE ~ "web_pix.valor_retencao_mensal_brl")] %}
+<section class="page">
+  {{ head("ROI · 1/4 · horizonte e receita por canal",
+    "Em 12 meses, uma saída evitada vale de " ~ brl(vm | min) ~ " a " ~ brl(vm | max) ~ ", e a loja leva " ~ pct(P("taxa_canal_app_store.valor"), 0) ~ " da receita",
+    "O valor de reter depende do plano e do canal; por isso o ganho é calculado cliente a cliente, não por média.") }}
+  <div class="body">
+    <table class="tn">
+      <tr><th>Canal</th><th class="r">Base</th><th class="r">Taxa</th><th class="r">Receita líq. mensal</th><th class="r">Margem mensal</th><th class="r">Valor de reter · mensal</th><th class="r">Valor de reter · anual</th></tr>
+      {% for c, nome in [("app_store", "App Store"), ("google_play", "Google Play"), ("web_cartao", "Site · cartão"), ("web_pix", "Site · Pix")] %}
+      <tr><td>{{ nome }}</td><td class="r">{{ pct(R(CE ~ c ~ ".pct_base"), 0) }}</td><td class="r">{{ pct(R(CE ~ c ~ ".taxa"), 2 if R(CE ~ c ~ ".taxa") < 0.02 else 1) }}</td><td class="r">{{ brl(R(CE ~ c ~ ".receita_liquida_mensal_brl"), 2) }}</td><td class="r">{{ brl(R(CE ~ c ~ ".margem_mensal_brl"), 2) }}</td><td class="r">{{ brl(R(CE ~ c ~ ".valor_retencao_mensal_brl")) }}</td><td class="r">{{ brl(R(CE ~ c ~ ".valor_retencao_anual_brl")) }}</td></tr>
+      {% endfor %}
+    </table>
+    <p class="small" style="margin-top:1.5mm">Preço de tabela {{ brl(P("preco_mensal.valor"), 2) }} (mensal) e {{ brl(P("preco_anual.valor"), 2) }} (anual); custo de servir {{ brl(P("custo_servir_mes.valor"), 2) }}/mês; CAC {{ brl(P("cac.valor")) }} fora do ganho da π.</p>
+    <h2>Como o valor de reter é medido <span class="hm">[H]</span></h2>
+    <table>
+      <tr><th style="width:30mm">Plano</th><th>Regra no horizonte de {{ n(P("horizonte_meses.valor")) }} meses</th></tr>
+      <tr><td><b>Mensal (P1)</b></td><td>φ × margem × Σ (1 − k)<sup>t</sup>, com φ = {{ num(P("persistencia_phi.valor"), 2) }} (fração do efeito de {{ janela_dias() }} dias que vira retenção real) e k = {{ pct(P("churn_pos_retencao_k.valor")) }} ao mês (quem foi retido sai depois na taxa do P1 controle): {{ num(R(CE ~ "meses_equivalentes_mensal"), 1) }} meses de margem equivalentes.</td></tr>
+      <tr><td><b>Anual (P2, R)</b></td><td>φ × (1 − religamento de {{ pct(P("religamento_anual.valor")) }}) × margem de um ciclo; o caixa só entra na renovação (mediana de dias até a renovação no P2) e o custo de servir corre nos 12 meses seguintes.</td></tr>
+      <tr><td><b>Dano (parado)</b></td><td>mesmo ciclo anual com φ próprio do dano = {{ num(P("persistencia_phi_dano.valor"), 1) }}: o desligamento induzido só se desfaz pelo religamento.</td></tr>
+      <tr><td><b>Desconto</b></td><td>taxa temporal de {{ pct(P("desconto_temporal.valor"), 0) }} <span class="hm">[H]</span>: com horizonte curto o efeito é pequeno; ondas seguidas na mesma pessoa não somam uplift.</td></tr>
+    </table>
+    <h2>Onde está a base por canal</h2>
+    <table class="tn">
+      <tr><th>Canal</th><th class="r">P1</th><th class="r">P2</th><th>Efeito na política</th></tr>
+      {% for c, nome, ef in [("app_store", "App Store", "valor 15% menor que no Pix; o ganho por contato é menor"),
+                              ("google_play", "Google Play", "igual à App Store"),
+                              ("web_cartao", "Site · cartão", "só o site mostra a tela de cancelamento (oferta na saída)"),
+                              ("web_pix", "Site · Pix", "maior valor por cliente; menor base")] %}
+      <tr><td>{{ nome }}</td><td class="r">{{ n(R(CE ~ c ~ ".n_P1")) }}</td><td class="r">{{ n(R(CE ~ c ~ ".n_P2")) }}</td><td>{{ ef }}</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+  {{ foot("premissas.json (preços, taxas por canal, φ, k, religamento); tools/resultados_s10.py (plano_s10.canal_economia, cenário base); src/vitaliza/politica.py (valor_retencao). Receita líquida = preço × (1 − taxa do canal); margem = receita líquida − custo de servir.") }}
+</section>
+
+<!-- 10 · ROI: P&L por linha e peso morto -->
+<section class="page">
+  {{ head("ROI · 2/4 · P&L por linha",
+    "Dos " ~ mil(R("plano_s10.peso_morto.total_custo_brl")) ~ " de custo de contato, " ~ mil(R("plano_s10.peso_morto.total_peso_morto_brl")) ~ " vão para quem ficaria de qualquer jeito: só o desafio se paga",
+    "O desafio carrega o lucro; o cupom mal empata e o WhatsApp só custa até ser testado.") }}
+  <div class="body">
+    {% if has("roi.por_linha") %}
+    <table class="tn">
+      <tr><th>Linha (base, R$ mil)</th><th class="r">n</th><th class="r">Benefício</th><th class="r">Contato</th><th class="r">Fadiga [H]</th><th class="r">Cupom</th><th class="r">Lucro</th><th class="r">Pess. · Otim.</th></tr>
+      {% for l in R("roi.por_linha.base") %}
+      {% set i = loop.index0 %}
+      <tr {% if loop.last %}class="sub"{% endif %}><td>{{ l.linha }}</td><td class="r">{{ n(l.n) if l.n else "—" }}</td><td class="r">{{ k(l.beneficio) }}</td><td class="r">{{ k(-l.custo_contato, 2) }}</td><td class="r">{{ k(-l.custo_fadiga) }}</td><td class="r">{{ k(-l.custo_cupom) }}</td><td class="r {{ cor(l.lucro) }}"><b>{{ k(l.lucro) }}</b></td><td class="r">{{ k(R("roi.por_linha.pessimista." ~ i ~ ".lucro")) }} · {{ k(R("roi.por_linha.otimista." ~ i ~ ".lucro")) }}</td></tr>
+      {% endfor %}
+      <tr class="hl"><td>Lucro realizado da onda</td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r">{{ k(R("roi.lucro_cenarios_brl.base")) }}</td><td class="r">{{ k(R("roi.lucro_cenarios_brl.pessimista")) }} · {{ k(R("roi.lucro_cenarios_brl.otimista")) }}</td></tr>
+    </table>
+    {% endif %}
+    <h2>Custo de quem ficaria de qualquer jeito</h2>
+    <table class="tn">
+      <tr><th>Linha</th><th class="r">Contatados</th><th class="r">p̂ médio</th><th class="r">Custo (R$ mil)</th><th class="r">Peso morto (R$ mil)</th><th class="r">Fração</th></tr>
+      {% for l in R("plano_s10.peso_morto.linhas") %}
+      <tr><td>{{ l.linha }}</td><td class="r">{{ n(l.n) }}</td><td class="r">{{ pct(l.p_medio) if l.p_medio else "—" }}</td><td class="r">{{ k(l.custo_total_brl) }}</td><td class="r">{{ k(l.peso_morto_brl) }}</td><td class="r">{{ pct(l.fracao, 0) }}</td></tr>
+      {% endfor %}
+      <tr class="tot"><td>Total</td><td class="r"></td><td class="r"></td><td class="r">{{ k(R("plano_s10.peso_morto.total_custo_brl")) }}</td><td class="r">{{ k(R("plano_s10.peso_morto.total_peso_morto_brl")) }}</td><td class="r">{{ pct(R("plano_s10.peso_morto.total_peso_morto_brl") / R("plano_s10.peso_morto.total_custo_brl"), 0) }}</td></tr>
+    </table>
+    <p class="small" style="margin-top:1.5mm">{{ R("plano_s10.peso_morto.nota") | limpa }}.</p>
+    <h2>O que isso diz sobre a política</h2>
+    <ul>
+      <li><b>O cupom desperdiça {{ mil(R("plano_s10.peso_morto.cupom_peso_morto_brl")) }} de {{ mil(R("plano_s10.peso_morto.linhas.1.custo_cupom_brl")) }} em descontos</b> concedidos a quem ficaria, e só se paga se reduzir a saída além do desafio em {{ pp(R("experimentos.e1.break_even.reducao_extra_necessaria"), 2, False) }}; agosto deu {{ pp(R("experimentos.e1.break_even.reducao_extra_observada_agosto"), 2, False) }}. Por isso é braço de teste (E1), não regra.</li>
+      <li><b>No WhatsApp do R todo o custo é peso morto no base</b> (efeito zero, não testado): é o preço do E2, {{ brl(R("plano_s10.peso_morto.linhas.3.custo_total_brl")) }}.</li>
+      {% if has("roi.por_linha") %}<li><b>O desafio custa só contato e fadiga</b>; mesmo desperdiçando {{ pct(R("plano_s10.peso_morto.linhas.0.fracao"), 0) }} do custo, o benefício é {{ num(R("roi.por_linha.base.0.beneficio") / R("plano_s10.peso_morto.linhas.0.custo_total_brl"), 1) }} vezes o custo no P1.</li>{% endif %}
+    </ul>
+  </div>
+  {{ foot("results.json (roi.por_linha, roi.lucro_cenarios_brl, plano_s10.peso_morto); src/vitaliza/roi.py. Benefício = p̂ × uplift relativo × valor de reter; custo de fadiga é econômico [H], os demais são caixa. Cenários pessimista e otimista mudam o mundo, não a decisão.") }}
+</section>
+
+<!-- 11 · ROI: caixa e GenAI -->
+{% if has("roi.fluxo_caixa_mensal") %}
+<section class="page">
+  {{ head("ROI · 3/4 · caixa e GenAI",
+    "O caixa acumulado " ~ (("vira positivo no mês " ~ R("roi.payback_meses.base")) if R("roi.payback_meses.base") else "não se paga") ~ " no base, e a linha de GenAI de " ~ brl(P("genai_mes.valor")) ~ " por mês é " ~ pct(P("genai_mes.valor") / R("politica.carteira_30_09.lucro_cenarios_brl.base"), 1) ~ " do lucro",
+    "O anual só entra em caixa na renovação, por isso a curva do base sobe devagar; a GenAI não decide nada.") }}
+  <div class="body">
+    {{ svg("16_caixa_acumulado", "f") }}<div class="source figsrc">Fonte: outputs/results.json (roi.fluxo_caixa_mensal), cenários pessimista, base e otimista; reports/s10/graficos.py</div>
+    <table class="tn" style="margin-top:2mm">
+      <tr><th>Cenário</th><th class="r">Caixa em 12 meses</th><th class="r">Valor total da onda</th><th class="r">Payback</th></tr>
+      {% for c in CEN %}
+      <tr><td>{{ CENN[c] }}</td><td class="r {{ cor(R('roi.caixa_12m_brl.' ~ c)) }}">{{ mil(R("roi.caixa_12m_brl." ~ c)) }}</td><td class="r">{{ mil(R("roi.valor_onda_cenarios_brl." ~ c)) }}</td><td class="r">{{ ("mês " ~ R("roi.payback_meses." ~ c)) if R("roi.payback_meses." ~ c) else "não se paga em 23 meses" }}</td></tr>
+      {% endfor %}
+    </table>
+    <p class="small" style="margin-top:1.5mm">Mês 1 = outubro de 2026. O valor total inclui o caixa que cai depois do mês 12 (anuidades dos anuais retidos, líquidas do custo de servir nos 12 meses seguintes).</p>
+    <h2>Linha de GenAI: irrelevante para o P&amp;L</h2>
+    <table class="tn">
+      <tr><th>Item</th><th class="r">Valor</th><th>Observação</th></tr>
+      <tr><td>Geração do lote mensal (GPT-6 Luna, Jev e verificação)</td><td class="r">{{ brl(R("genai.custo.mes_3000_brl"), 2) }}</td><td>US$ {{ num(R("genai.custo.por_mil_usd"), 2) }} por mil mensagens; {{ R("genai.premissas.2") }}</td></tr>
+      <tr><td>Linha conservadora no ROI</td><td class="r">{{ brl(R("genai.custo.linha_roi_brl")) }}</td><td>inclui extração incremental, hospedagem e folga; o gasto real é {{ pct(R("genai.custo.fracao_da_linha_roi"), 1) }} dela</td></tr>
+      <tr><td>Como fração do lucro base</td><td class="r">{{ pct(R("genai.custo.linha_roi_brl") / R("politica.carteira_30_09.lucro_cenarios_brl.base"), 1) }}</td><td>do orçamento de CRM: {{ pct(R("genai.custo.linha_roi_brl") / R("politica.carteira_30_09.resumo.orcamento_brl"), 2) }}</td></tr>
+      <tr><td>Custo de inferência do motor de risco</td><td class="r">{{ brl(R("politica.torneio_lucro.placar.lgbm.custo_inferencia_mes_brl")) }}</td><td>LightGBM roda local; o LLM de risco custaria até {{ brl(R("politica.torneio_lucro.placar.gemini.custo_inferencia_mes_brl")) }}/mês</td></tr>
+    </table>
+    <h2>Como ler</h2>
+    <ul>
+      <li>A GenAI não está no tornado porque move o lucro em {{ pct(R("genai.custo.linha_roi_brl") / R("politica.carteira_30_09.lucro_cenarios_brl.base"), 1) }}; o que decide é φ, o uplift e a fadiga.</li>
+      <li>O uplift da redação <b>não foi testado</b> (o sorteio de agosto usou textos fixos): vira braço do próximo teste.</li>
+    </ul>
+  </div>
+  {{ foot("results.json (roi.fluxo_caixa_mensal, roi.caixa_12m_brl, roi.payback_meses, genai.custo, politica.torneio_lucro); outputs/figures/16_caixa_acumulado.svg (reports/s10/graficos.py). Caixa, não competência: contato e fadiga no mês 1; cupom do mensal em 3 parcelas.") }}
+</section>
+
+{% endif %}
+<!-- 12 · ROI: bootstrap e estresse -->
+{% if has("roi.bootstrap") %}
+<section class="page">
+  {{ head("ROI · 4/4 · risco do resultado",
+    "A onda dá lucro em " ~ pct(R("roi.p_lucro_positivo.integrado"), 0) ~ " das simulações integradas; com todos os cupons resgatados, o caixa fecha em " ~ mil(R("politica.carteira_30_09.estresse_caixa_brl.caixa_total_brl"), 2),
+    "O risco está no pessimista conjunto, não no caixa: o braço cupom nasce dimensionado para o teto.") }}
+  <div class="body">
+    {{ fig("15_roi_bootstrap") }}
+    <table class="tn" style="margin-top:2mm">
+      <tr><th>P(lucro &gt; 0) · uplifts sorteados</th><th class="r">Valor da onda</th><th class="r">Só a política</th><th class="r">Média (R$ mil)</th><th class="r">P5 a P95 (R$ mil)</th></tr>
+      {% for c in ["pessimista", "base", "otimista", "integrado"] %}
+      <tr {% if c == "integrado" %}class="hl"{% endif %}><td>{{ CENN[c] if c in CENN else "Integrado (premissas [H] triangulares)" }}</td><td class="r">{{ pct(R("roi.bootstrap." ~ c ~ ".p_lucro_pos"), 1) }}</td><td class="r">{{ pct(R("roi.bootstrap." ~ c ~ ".p_politica_pos"), 1) }}</td><td class="r">{{ k(R("roi.bootstrap." ~ c ~ ".media_brl")) }}</td><td class="r">{{ k(R("roi.bootstrap." ~ c ~ ".p05_brl")) }} a {{ k(R("roi.bootstrap." ~ c ~ ".p95_brl")) }}</td></tr>
+      {% endfor %}
+    </table>
+    <p class="small" style="margin-top:1.5mm">Uplifts por taxa ~ normal com erro-padrão binomial (reproduz o IC95% da campanha); B = {{ n(R("roi.metodo.B")) }}. Nos cenários as <span class="hm">[H]</span> ficam fixas; no integrado variam na faixa. O pessimista tem P = {{ pct(R("roi.p_lucro_positivo.pessimista"), 0) }} porque junta φ, k, fadiga e resgate no extremo: é suposição, não sorteio.</p>
+    <h2>Estresse de caixa com resgate de {{ pct(P("resgate_estresse_caixa.valor"), 0) }} <span class="hm">[H]</span></h2>
+    {% set EC = "politica.carteira_30_09.estresse_caixa_brl." %}
+    <table class="tn">
+      <tr><td>Contatos (push, e-mail, WhatsApp)</td><td class="r">{{ brl(R(EC ~ "contatos_brl")) }}</td><td class="r">Teto de CRM</td><td class="r">{{ brl(R(EC ~ "orcamento_brl")) }}</td></tr>
+      <tr><td>Cupons do braço B, todos resgatados</td><td class="r">{{ brl(R(EC ~ "cupons_brl")) }}</td><td class="r">Folga</td><td class="r">{{ brl(R(EC ~ "folga_brl")) }}</td></tr>
+      <tr><td>GenAI</td><td class="r">{{ brl(R(EC ~ "genai_brl")) }}</td><td class="r">Lucro com r = {{ pct(P("resgate_estresse_caixa.valor"), 0) }}</td><td class="r {{ cor(R(EC ~ 'lucro_realizado_brl')) }}">{{ brl(R(EC ~ "lucro_realizado_brl")) }}</td></tr>
+      <tr class="tot"><td>Caixa total</td><td class="r">{{ brl(R(EC ~ "caixa_total_brl")) }}</td><td class="r">Uso esperado no base</td><td class="r">{{ brl(R("politica.carteira_30_09.uso_orcamento.esperado_no_base_brl")) }} ({{ pct(R("politica.carteira_30_09.uso_orcamento.fracao_orcamento_esperada_base"), 0) }})</td></tr>
+    </table>
+    <p class="small" style="margin-top:1mm">Reserva de caixa, não cenário de lucro: o braço cupom ({{ n(R("politica.carteira_30_09.resumo.cupons")) }} pessoas) é dimensionado antes do sorteio como se todos resgatassem (decisão 54). Resgate real não observado: {{ n(R("campanha.cobrancas_com_desconto")) }} cobranças com desconto no data room.</p>
+  </div>
+  {{ foot("results.json (roi.bootstrap, roi.p_lucro_positivo, politica.carteira_30_09.estresse_caixa_brl); outputs/figures/15_roi_bootstrap.svg. Simulação em src/vitaliza/roi.py, notebook 15, semente 42.") }}
+</section>
+
+{% endif %}
+<!-- 13 · Sensibilidade -->
+{% set TB = R("politica.sensibilidade.tabela") | sort(attribute="amplitude_brl", reverse=true) | list %}
+<section class="page">
+  {{ head("Sensibilidade",
+    "Quatro premissas movem o lucro em " ~ mil(TB[3].amplitude_brl, 0) ~ " a " ~ mil(TB[0].amplitude_brl, 0) ~ "; resgate, cupom e WhatsApp movem zero porque a política não depende deles",
+    "A fadiga é a única que muda a decisão, não só o valor: ela recua o corte da fila.") }}
+  <div class="body">
+    {{ fig("12_sensibilidade") }}
+    <table class="tn" style="margin-top:2mm">
+      <tr><th>Premissa [H]</th><th class="r">Pessimista</th><th class="r">Base</th><th class="r">Otimista</th><th class="r">Amplitude</th></tr>
+      {% for t in TB if t.amplitude_brl > 0 %}
+      <tr><td>{{ NOME_PREM[t.premissa] }}</td><td class="r">{{ k(t.pessimista_brl) }}</td><td class="r">{{ k(t.base_brl) }}</td><td class="r">{{ k(t.otimista_brl) }}</td><td class="r">{{ k(t.amplitude_brl) }}</td></tr>
+      {% endfor %}
+    </table>
+    <p class="small" style="margin-top:1mm">Lucro da política, R$ mil, carteira de 30/09, uma premissa por vez. Amplitude zero: {% for t in TB if t.amplitude_brl == 0 %}{{ NOME_PREM[t.premissa] | lower }}{{ ", " if not loop.last else "" }}{% endfor %}. O p̂ absoluto é alternativa de modelagem, não cenário.</p>
+    <h2>O que muda a decisão: o custo de fadiga move o corte da fila</h2>
+    <table class="tn">
+      <tr><th>Fadiga por contato <span class="hm">[H]</span></th><th class="r">Corte da fila (ganho &gt; 0)</th><th class="r">Pico da curva</th><th class="r">Lucro no pico (R$ mil)</th></tr>
+      {% for i in [2, 1, 0] %}
+      <tr><td>{{ brl(R(OP ~ "fadiga." ~ i ~ ".custo_fadiga_brl"), 2) }} ({{ R(OP ~ "fadiga." ~ i ~ ".cenario") }})</td><td class="r">{{ pct(R(OP ~ "fadiga." ~ i ~ ".corte_frac_ganho_esperado_pos"), 0) }} da coorte</td><td class="r">{{ pct(R(OP ~ "fadiga." ~ i ~ ".pico_frac"), 0) }} da coorte</td><td class="r">{{ k(R(OP ~ "fadiga." ~ i ~ ".pico_lucro_brl")) }}</td></tr>
+      {% endfor %}
+    </table>
+    <div>
+      <div class="tight">
+        <h2 style="margin-top:2mm">Leitura</h2>
+        <ul>
+          <li><b>Fadiga:</b> com custo maior, sai da fila quem tem p̂ baixo; é onde o modelo volta a pagar.</li>
+          <li><b>Cupom:</b> break-even de resgate de {{ pct(R("politica.break_even.r_break_even")) }}; o clique observado foi {{ pct(R("politica.break_even.r_base")) }}.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  {{ foot("results.json (politica.sensibilidade, politica.onde_o_modelo_paga.fadiga, politica.break_even); figura 12_sensibilidade. Faixas: premissas.json; uplifts na faixa do IC95% da campanha.") }}
+</section>

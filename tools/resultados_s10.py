@@ -1,0 +1,97 @@
+"""Números do Plano de Intervenção (S10) que não estavam em results.json: grava a seção `plano_s10`.
+
+Lê só artefatos já gerados (carteira_30_09, score_30_09, premissas.json) e funções de src/vitaliza; não treina nada.
+Uso: python tools/resultados_s10.py   (depois: python reports/s10/build.py --pdf)
+
+Seções gravadas:
+- fila: P1, P2 ativo, R e "deixar quieto" (n, contatados, holdout, abaixo do corte, p̂ médio, ganho esperado)
+- persona_fila: n e p̂ médio por persona × fila
+- canal_economia: receita líquida e valor de retenção por canal (cenário base)
+- peso_morto: custo pago a quem ficaria de qualquer jeito, por linha do P&L (cenário base) [H: resgate independe do risco]
+"""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO / "src"))
+from vitaliza import politica as pl, roi, viz  # noqa: E402
+
+CACHE = REPO / "outputs" / "cache"
+carteira = pd.read_parquet(CACHE / "carteira_30_09.parquet")
+score = pd.read_parquet(CACHE / "score_30_09.parquet")
+prem = pl.carregar_premissas()
+c = pl.cenario(prem, "base")
+
+
+def _fila(d: pd.DataFrame) -> dict:
+    ct = d[d.acao.eq("contatar")]
+    return {"n": int(len(d)), "contatados": int(len(ct)), "holdout": int(d.acao.eq("holdout").sum()),
+            "controle_e2": int(d.acao.eq("controle E2").sum()),
+            "abaixo_corte": int(d.acao.eq("não contatar").sum()),
+            "p_medio_contatados": float(ct.p_churn.mean()) if len(ct) else None,
+            "p_medio": float(d.p_churn.mean()),
+            "ganho_total_brl": float(ct.ganho_se_contatar_brl.sum()) if len(ct) else 0.0,
+            "ganho_medio_contato_brl": float(ct.ganho_se_contatar_brl.mean()) if len(ct) else None}
+
+
+filas = {"P1": carteira[carteira.fila.eq("P1")],
+         "P2_ativo": carteira[carteira.fila.eq("P2")],
+         "R": carteira[carteira.fila.eq("R")],
+         "quieto": carteira[carteira.fila.eq("deixar quieto")]}
+fila = {k: _fila(v) for k, v in filas.items()}
+p1 = filas["P1"]
+fila["P1"]["cupom_E1B"] = int(p1.braco.eq("teste cupom").sum())
+fila["P1"]["desafio"] = int((p1.acao.eq("contatar") & p1.oferta.eq("desafio")).sum())
+
+persona_fila = {}
+for nome, g in carteira.groupby("persona"):
+    persona_fila[nome] = {k: {"n": int(len(g[g.fila.eq(f)])),
+                              "p_medio": float(g[g.fila.eq(f)].p_churn.mean()) if g.fila.eq(f).any() else None}
+                          for k, f in [("P1", "P1"), ("P2_ativo", "P2"), ("R", "R"), ("quieto", "deixar quieto")]}
+    persona_fila[nome]["n"] = int(len(g))
+    persona_fila[nome]["pct_da_base"] = float(len(g) / len(carteira))
+
+# ---- economia por canal (base): receita líquida, margem e valor de retenção (12 meses)
+canal_economia = {}
+for canal in pl.CANAIS:
+    rec_m = float(pl.receita_liquida_mensal(["mensal"], [canal], c)[0])
+    rec_a = float(pl.receita_liquida_mensal(["anual"], [canal], c)[0]) * 12
+    v_m = float(pl.valor_retencao(["mensal"], [rec_m], c)[0])
+    v_a = float(pl.valor_retencao(["anual"], [rec_a / 12], c)[0])
+    canal_economia[canal] = {
+        "taxa": float(c[f"taxa_canal_{canal}"]), "receita_liquida_mensal_brl": rec_m, "margem_mensal_brl": rec_m - c["custo_servir_mes"],
+        "receita_liquida_anual_brl": rec_a, "margem_anual_ciclo_brl": rec_a - 12 * c["custo_servir_mes"],
+        "valor_retencao_mensal_brl": v_m, "valor_retencao_anual_brl": v_a,
+        "n_P1": int(((score.publico == "P1") & (score.canal_cobranca == canal)).sum()),
+        "n_P2": int(((score.publico == "P2") & (score.canal_cobranca == canal)).sum()),
+        "pct_base": float((score.canal_cobranca == canal).mean())}
+canal_economia["meses_equivalentes_mensal"] = float(roi.meses_mensal(c))
+
+# ---- custo de quem ficaria de qualquer jeito (cenário base): custo × (1 − p̂ médio do grupo) [H: o resgate não depende do risco]
+g = roi.ganho_grupos(roi.agregar_carteira(carteira, score), c)
+g = g[g.bloco.isin(roi.CONTATADOS)].copy()
+g["custo_cupom_real"] = np.where(g.bloco.eq("P1c"), g.custo_cupom, 0.0)
+g["custo_total"] = g.custo_contato + g.custo_fadiga + g.custo_cupom_real
+g["p_grupo"] = g.soma_p / g.n
+g["peso_morto"] = np.where(g.bloco.isin(["Rm", "Ra"]), g.custo_total, g.custo_total * (1 - g.p_grupo))
+nomes = {"P1d": "P1 · desafio", "P1c": "E1 · cupom no P1", "P2": "P2 ativo · desafio", "Rm": "E2 · WhatsApp em R", "Ra": "E2 · WhatsApp em R"}
+g["linha"] = g.bloco.map(nomes)
+pm = g.groupby("linha", sort=False).agg(n=("n", "sum"), custo_total=("custo_total", "sum"), soma_p=("soma_p", "sum"),
+                                         peso_morto=("peso_morto", "sum"), custo_cupom=("custo_cupom_real", "sum")).reset_index()
+peso_morto = {"linhas": [{"linha": r.linha, "n": int(r.n), "custo_total_brl": float(r.custo_total),
+                          "custo_cupom_brl": float(r.custo_cupom), "p_medio": float(r.soma_p / r.n),
+                          "peso_morto_brl": float(r.peso_morto),
+                          "fracao": float(r.peso_morto / r.custo_total) if r.custo_total else None} for r in pm.itertuples()],
+              "total_custo_brl": float(pm.custo_total.sum()), "total_peso_morto_brl": float(pm.peso_morto.sum()),
+              "cupom_peso_morto_brl": float(g.loc[g.bloco.eq("P1c"), "peso_morto"].sum()),
+              "nota": "custo (contato + fadiga [H] + cupom) × (1 − p̂ médio do grupo); no WhatsApp do E2 (uplift zero no base) todo o custo é peso morto. Hipótese [H]: o resgate não depende do risco"}
+
+viz.record("plano_s10", {"fila": fila, "persona_fila": persona_fila, "canal_economia": canal_economia, "peso_morto": peso_morto,
+                         "fonte": "tools/resultados_s10.py: carteira_30_09.parquet, score_30_09.parquet, premissas.json (base)"})
+viz.merge_results()
+print("plano_s10 gravado:", {k: fila[k]["n"] for k in fila}, "| peso morto", round(peso_morto["total_peso_morto_brl"]))

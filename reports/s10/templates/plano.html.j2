@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Vitaliza · Plano de Intervenção de Risco (Churn) com ROI · S10</title>
+<link rel="stylesheet" href="vitaliza-doc.css">
+<link rel="stylesheet" href="report-layout.css">
+<link rel="stylesheet" href="plano.css">
+</head>
+<body>
+{% set CS = "politica.carteira_30_09." %}
+{% set CEN = ["pessimista", "base", "otimista"] %}
+{% set NOME_PREM = {"persistencia_phi": "Persistência φ (efeito de " ~ janela_dias() ~ " dias que vira retenção)",
+  "uplift_mensal_desafio": "Efeito do desafio no mensal",
+  "uplift_anual_ativo_desafio": "Efeito do desafio no anual ativo",
+  "custo_fadiga_contato": "Custo de fadiga por contato",
+  "churn_pos_retencao_k": "Churn mensal de quem foi retido (k)",
+  "modo_p": "p̂ absoluto (alternativa de modelagem)",
+  "resgate_r": "Resgate do cupom (r)", "uplift_mensal_cupom": "Efeito do cupom no mensal",
+  "uplift_whatsapp_R": "Efeito do WhatsApp no R"} %}
+{% set CENN = {"pessimista": "Pessimista", "base": "Base", "otimista": "Otimista"} %}
+{% include "paginas_a.j2" %}
+{% include "paginas_b.j2" %}
+{% include "paginas_c.j2" %}
+{% include "paginas_d.j2" %}
+</body>
+</html>

@@ -1,0 +1,20 @@
+{# Componentes do Plano de Intervenção S10 #}
+{% macro head(kicker, title, sub) -%}
+<header>
+  <div class="kicker">{{ kicker }}</div>
+  <h1>{{ title }}</h1>
+  <p class="subhead">{{ sub }}</p>
+</header>
+{%- endmacro %}
+
+{% macro foot(source) -%}
+<footer><div class="source">Fonte: {{ source }}</div><div style="display:flex;gap:10px;align-items:center"><span class="pgnum"></span><span class="mark">{{ logo("vitaliza-mark-color") }}</span></div></footer>
+{%- endmacro %}
+
+{# Figura regerada no tamanho da coluna (outputs/figures/s10) com a fonte como legenda #}
+{% macro fig(name, fonte=None, cls="f", alvo=657) -%}
+{{ svg("s10/" ~ name, cls, alvo) }}<div class="source figsrc">Fonte: {{ fonte or caps[name].fonte }}</div>
+{%- endmacro %}
+
+{# sinal/cor de um valor em R$ #}
+{% macro cor(x) -%}{{ "neg" if x < 0 else "pos" }}{%- endmacro %}

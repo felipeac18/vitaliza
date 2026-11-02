@@ -1,0 +1,47 @@
+{
+ "05_forest_resumo": {
+  "fonte": null,
+  "largura": 640.0,
+  "fator": 0.9
+ },
+ "05_anual_parado_vs_ativo": {
+  "fonte": null,
+  "largura": 523.0,
+  "fator": 1.0
+ },
+ "08_auc_modelos": {
+  "fonte": null,
+  "largura": 521.0,
+  "fator": 1.0
+ },
+ "08_shap_global": {
+  "fonte": null,
+  "largura": 325.0,
+  "fator": 0.45
+ },
+ "12_curva_lucro_politicas": {
+  "fonte": "outputs/cache/arena_teste.parquet; premissas.json; results.json (campanha, backtest)",
+  "largura": 634.0,
+  "fator": 0.9
+ },
+ "12_lucro_motores": {
+  "fonte": "arena_teste.parquet (amostra 2.000), torneio_respostas.parquet, torneio_risco.placar",
+  "largura": 634.0,
+  "fator": 0.9
+ },
+ "12_sensibilidade": {
+  "fonte": "premissas.json; results.json (campanha, backtest)",
+  "largura": 647.0,
+  "fator": 0.85
+ },
+ "14_poder_experimentos": {
+  "fonte": null,
+  "largura": 627.0,
+  "fator": 1.0
+ },
+ "15_roi_bootstrap": {
+  "fonte": "carteira_30_09.parquet; premissas.json; results.json (campanha, politica)",
+  "largura": 609.0,
+  "fator": 1.0
+ }
+}

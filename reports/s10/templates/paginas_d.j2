@@ -1,0 +1,67 @@
+{% from "_macros.j2" import head, foot, cor %}
+{% set CS = "politica.carteira_30_09." %}
+{% set E1 = "experimentos.e1." %}
+{% set E2 = "experimentos.e2." %}
+{% set TB = R("politica.sensibilidade.tabela") | sort(attribute="amplitude_brl", reverse=true) | list %}
+{% set min_pess = TB | map(attribute="pessimista_brl") | min %}
+
+<!-- 18 · KPIs e gates -->
+<section class="page">
+  {{ head("Monitoramento",
+    "Os KPIs medem o lucro com controle, não com modelo, e cada um tem um gate que pausa ou escala a política",
+    "Quem decide a escala é o holdout e os experimentos; o painel do CRM só avisa quando parar.") }}
+  <div class="body">
+    <table class="tn">
+      <tr><th>KPI</th><th class="r">Ponto de partida</th><th>Gate · ação</th></tr>
+      <tr><td><b>Lucro incremental por cliente</b> (tratado − holdout, IC95% agrupado)</td><td class="r">base {{ mil(R(CS ~ "lucro_cenarios_brl.base")) }} por onda (esperado)</td><td>Em 6 meses o IC exclui perda maior que {{ brl(P("genai_mes.valor")) }}/mês de GenAI; senão a π volta para revisão.</td></tr>
+      <tr><td><b>Churn tratado − holdout</b> (P1 · P2)</td><td class="r">MDE {{ ppv(R("experimentos.holdout.desenhos.0.mde_pp")) }} · {{ ppv(R("experimentos.holdout.desenhos.1.mde_pp")) }}</td><td>{{ R("experimentos.holdout.guardrails.3") | limpa }}</td></tr>
+      <tr><td><b>Caixa reservado ÷ teto de CRM</b></td><td class="r">{{ mil(R(CS ~ "resumo.custo_reservado_brl"), 2) }} ÷ {{ mil(R(CS ~ "resumo.orcamento_brl"), 0) }}; esperado {{ pct(R(CS ~ "uso_orcamento.fracao_orcamento_esperada_base"), 0) }}</td><td>Nunca acima do teto: o braço cupom é cortado por hash antes do sorteio.</td></tr>
+      <tr><td><b>WhatsApp · CS usados</b></td><td class="r">{{ n(R(CS ~ "resumo.whatsapp")) }}/{{ n(R(CS ~ "resumo.teto_whatsapp")) }} · {{ n(R(CS ~ "resumo.cs")) }}/{{ n(R(CS ~ "resumo.teto_cs")) }}</td><td>Teto mensal duro; CS só entra depois de um teste com efeito acima do custo.</td></tr>
+      <tr><td><b>P2 parado contatado</b></td><td class="r">0 de {{ n(R(CS ~ "resumo.por_fila_acao.deixar quieto | deixar quieto")) }}</td><td>Qualquer valor acima de zero interrompe o envio; é checagem do pipeline.</td></tr>
+      <tr><td><b>Resgate do cupom</b> (observado ÷ clique)</td><td class="r">clique {{ pct(R("campanha.taxa_clique_cupom")) }}; resgate não observado</td><td>{{ R(E1 ~ "guardrails.3") | limpa }}</td></tr>
+      <tr><td><b>Saída e opt-out no braço cupom</b></td><td class="r">taxa-base {{ pct(R(E1 ~ "taxa_base")) }}</td><td>{{ R(E1 ~ "guardrails.2") | limpa }}</td></tr>
+      <tr><td><b>Integridade do sorteio</b> (SRM)</td><td class="r">campanha de agosto: p = {{ num(R("campanha.srm_p"), 2) }}</td><td>{{ R(E1 ~ "guardrails.0") | limpa }}</td></tr>
+      <tr><td><b>Calibração e AUC do risco</b></td><td class="r">AUC {{ num(R("backtest.teste.lgbm.ipw.total.auc"), 3) }}; viés {{ num(R("backtest.calibracao_producao.oof_global.P1.vies_pp"), 1) }} · {{ num(R("backtest.calibracao_producao.oof_global.P2.vies_pp"), 1) }} p.p.</td><td>Platt refeito no controle a cada nova coorte rotulada (decisão 41); AUC abaixo do limite inferior do IC revisa o modelo.</td></tr>
+      <tr><td><b>GenAI</b>: reprovação nos guardrails · revisão humana</td><td class="r">{{ pct(1 - R("genai.guardrails.aprovacao_deterministica_json_valido"), 1) }} · {{ pct(R("genai.pregeracao.revisar_humano"), 0) }}</td><td>{{ R(E2 ~ "guardrails.4") | limpa }}</td></tr>
+    </table>
+    <h2>Calendário de gates <span class="hm">[H]</span></h2>
+    <table>
+      <tr><td style="width:27mm"><b>Antes · dia 30</b></td><td>Sorteio e listas conferidos, teto de caixa; no dia 30, só guardrails (dano, opt-out, SRM), sem ler eficácia.</td></tr>
+      <tr><td><b>Semana {{ num(R(E1 ~ "duracao.semanas")) }}</b></td><td>Leitura do E1 e do E2 contra o break-even; o que não passa fica como está (desafio no P1, R sem contato).</td></tr>
+      <tr><td><b>Cada 2 meses</b></td><td>Leitura do holdout por onda; Platt refeito; revisão do r com o resgate observado.</td></tr>
+      <tr><td><b>6 e 12 meses</b></td><td>Lucro acumulado por cliente com IC; revisão do tamanho do holdout em 12 meses.</td></tr>
+    </table>
+  </div>
+  {{ foot("results.json (experimentos, politica.carteira_30_09, backtest, genai, campanha); decisões 41, 49, 53 e 54. Limites de guardrail citados do plano de experimentos (notebook 14); os marcados [H] são operacionais, sem base estatística no data room.") }}
+</section>
+
+<!-- 19 · Limitações e premissas -->
+<section class="page">
+  {{ head("Limitações e premissas [H]",
+    "Isoladas, as premissas [H] mantêm o lucro da política positivo; só o pessimista conjunto o inverte, e os gates existem para pegá-lo cedo",
+    "O que não foi testado entra com efeito zero no base, e o que foi estimado em " ~ janela_dias() ~ " dias entra com persistência declarada.") }}
+  <div class="body">
+    <table class="tn nw2">
+      <tr><th>Premissa <span class="hm">[H]</span></th><th class="r">Pess. · Base · Otim.</th><th>Origem e limite</th></tr>
+      <tr><td>Persistência φ</td><td class="r">{{ num(P("persistencia_phi.faixa.pessimista"), 2) }} · {{ num(P("persistencia_phi.faixa.base"), 2) }} · {{ num(P("persistencia_phi.faixa.otimista"), 2) }}</td><td>Janela de {{ janela_dias() }} dias: parte do efeito pode ser churn adiado.</td></tr>
+      <tr><td>Churn de quem foi retido (k)</td><td class="r">{{ pct(P("churn_pos_retencao_k.faixa.pessimista")) }} · {{ pct(P("churn_pos_retencao_k.faixa.base")) }} · {{ pct(P("churn_pos_retencao_k.faixa.otimista")) }}</td><td>Taxa do P1 controle; pessimista = o dobro; otimista = churn de 2025.</td></tr>
+      <tr><td>Resgate do cupom (r)</td><td class="r">{{ pct(P("resgate_r.faixa.pessimista")) }} · {{ pct(P("resgate_r.faixa.base")) }} · {{ pct(P("resgate_r.faixa.otimista")) }}</td><td>Ancorado no clique; {{ n(R("campanha.cobrancas_com_desconto")) }} cobranças com desconto observadas. Reserva de caixa usa {{ pct(P("resgate_reserva_orcamento.valor"), 0) }}.</td></tr>
+      <tr><td>Custo de fadiga por contato</td><td class="r">{{ brl(P("custo_fadiga_contato.faixa.pessimista"), 2) }} · {{ brl(P("custo_fadiga_contato.faixa.base"), 2) }} · {{ brl(P("custo_fadiga_contato.faixa.otimista"), 2) }}</td><td>Sem medida no data room; move o corte da fila.</td></tr>
+      <tr><td>Efeito do WhatsApp no R · CS</td><td class="r">{{ num(P("uplift_whatsapp_R.valor"), 1) }} · {{ num(P("uplift_cs.valor"), 1) }}</td><td>Não testados: zero no base; faixa do WhatsApp = IC do religamento por push e e-mail.</td></tr>
+      <tr><td>φ do dano (não perturbe)</td><td class="r">{{ num(P("persistencia_phi_dano.faixa.pessimista"), 1) }} · {{ num(P("persistencia_phi_dano.faixa.base"), 1) }} · {{ num(P("persistencia_phi_dano.faixa.otimista"), 1) }}</td><td>Fração do dano de {{ janela_dias() }} dias que vira perda real; não entra no lucro da π.</td></tr>
+      <tr><td>p̂ em nível</td><td class="r">{{ P("modo_p.valor") }} (alt.: {{ P("modo_p.alternativa") }})</td><td>Nenhuma das {{ n(R("backtest.uplift_por_tercil.leitura.n_testes_interacao")) }} interações com o risco é significativa; a alternativa muda o lucro em {{ mil(R("politica.sensibilidade.pico_arena_p_absoluto.pi.lucro_brl") - R("politica.curva_arena.lucro_politicas.pi_pico.lucro_brl")) }} no pico da arena.</td></tr>
+    </table>
+    <p class="small" style="margin-top:1.5mm">Pior caso isolado: {{ mil(min_pess) }} (política); pessimista conjunto: {{ mil(R(CS ~ "lucro_politica_cenarios_brl.pessimista")) }}. Desconto temporal de {{ pct(P("desconto_temporal.valor"), 0) }} e ondas não aditivas também são [H].</p>
+    <h2>Limitações que o leitor deve pesar</h2>
+    <ul>
+      <li><b>Estratos "achados", não pré-registrados.</b> O desafio no mensal é significativo sem ajuste (p = {{ num(R("campanha.mensal_desafio.p"), 3) }}) e <span class="nsv">n.s.</span> após Holm (p = {{ num(R("campanha.mensal_desafio.p_holm"), 2) }}); fica como padrão por custo marginal zero, e o E1 e o holdout confirmam.</li>
+      <li><b>Cruzamento aponta suspeito, não causa.</b> O reajuste de 01/03 é o suspeito da alta de 2026 (diferença em diferenças), e "parado" é uma seleção: quem já decidiu sair pode ser o mais sensível à mensagem.</li>
+      <li><b>Siegel é implícito, e o teste fora do tempo é de um mês</b>, só com não tratados (peso IPW).</li>
+      <li><b>Rótulos de extração feitos por IA</b> às cegas (decisão 33), com {{ n(R("extracao_torneio.n")) }} casos; o Jev saiu descalibrado, e o limiar de revisão é operacional.</li>
+      <li><b>R fica fora do modelo</b> (a renovação já foi desligada): é ordenado por data de renovação; os {{ n(R("campanha.n_P2_parado_30_09")) }} parados da definição antiga viram {{ n(R("politica.dano_evitado.ponte_n.parados_todas_origens")) }} na definição por todas as origens.</li>
+      <li><b>Saúde e LGPD:</b> lesão entra como variável do modelo e nunca no texto; o repositório não leva dados brutos e o app fica privado até o professor confirmar (decisão 32).</li>
+    </ul>
+    <div class="callout"><b>O que não é afirmado:</b> que o desafio reduz churn por si (é a campanha de agosto, uma onda), que a persona tem efeito próprio, ou que a GenAI melhora a retenção. Cada um tem teste previsto.</div>
+  </div>
+  {{ foot("premissas.json; results.json (campanha, backtest, politica, extracao_torneio); docs/model_card.md; decisoes.md (9, 14, 29, 32, 33, 34, 42 e 57). [H] = hipótese declarada, sem medida direta no data room.") }}
+</section>
