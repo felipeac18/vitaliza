@@ -422,3 +422,21 @@ pd.DataFrame(sens_rel).T
 viz.record("campanha", {"sensibilidade_parado_relogio": sens_rel,
                         "parados_uso_mensal_que_treinaram_com_relogio": int((anual_s.uso.eq("parado") & ~anual_s.parado_real).sum()),
                         "parados_uso_mensal_anual_ligado": int(anual_s.uso.eq("parado").sum())})
+
+# %% [markdown]
+# ## 8. Sensibilidade: desligar ≠ sair no anual
+# A conta do "agosto revisto" trata cada desligamento incremental do anual como um ciclo anual perdido. Parte de quem
+# desliga religa antes do aniversário. Medimos o religamento observado até 30/09 e recalculamos o dano com 25% e 50%
+# de religamento (o dano escala por 1 − religamento).
+
+# %%
+desl_jan = anual[anual["desligou"]]
+religou_obs = float(desl_jan["religou"].mean()) if "religou" in desl_jan else float("nan")
+dano_base = {k: float(v) for k, v in out["dano_nao_perturbe_anual_parado_estrato_inteiro"].items()}
+sens_relig = {f"{int(r*100)}pct": {k: v * (1 - r) for k, v in dano_base.items()} for r in [0.25, 0.5]}
+print("religamento observado até 30/09 entre quem desligou na janela:", round(religou_obs, 3)); sens_relig
+
+# %%
+viz.record("campanha", {"religamento_observado_anual_desligou_janela": religou_obs,
+                        "n_anual_desligou_janela": int(len(desl_jan)),
+                        "sensibilidade_religamento_dano_nao_perturbe": sens_relig})

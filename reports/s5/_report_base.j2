@@ -24,9 +24,9 @@
       <tr><td><code class="mono">assinaturas.csv</code> é retrato de 01/10</td><td>Status do passado errado</td><td>Status por data a partir dos eventos</td></tr>
     </table>
     <h2>Três públicos, três decisões possíveis</h2>
-    <div class="grid2" style="align-items:center">
+    <div>
       {{ svg("02_publicos") }}
-      <div style="font-size:14px;line-height:20px">
+      <div style="font-size:14px;line-height:20px;margin-top:2mm">
         <p><b>P1</b> ainda decide todo mês. <b>P2</b> só pode sair na renovação: só {{ n(R("base.P2_renova_ate_29_11")) }} renovam até 29/11. Para {{ pct(R("base.anual_rotulo_60d_vazio_pct"), 0) }} dos anuais, "sair em 60 dias" é impossível por construção. <b>R</b> já desligou a renovação ({{ n(R("base.publico_R_anual")) }} são anuais) e segue usando até o fim do período pago.</p>
       </div>
     </div>

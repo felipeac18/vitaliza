@@ -960,5 +960,19 @@
     }
   },
   "parados_uso_mensal_que_treinaram_com_relogio": 170,
-  "parados_uso_mensal_anual_ligado": 898
+  "parados_uso_mensal_anual_ligado": 898,
+  "religamento_observado_anual_desligou_janela": 0.03779527559055118,
+  "n_anual_desligou_janela": 635,
+  "sensibilidade_religamento_dano_nao_perturbe": {
+    "25pct": {
+      "desafio": -32216.18854580217,
+      "cupom": -33428.75570768938,
+      "conteudo": -32089.115396188146
+    },
+    "50pct": {
+      "desafio": -21477.45903053478,
+      "cupom": -22285.837138459585,
+      "conteudo": -21392.743597458764
+    }
+  }
 }

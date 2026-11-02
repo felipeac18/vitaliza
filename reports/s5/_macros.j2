@@ -29,6 +29,7 @@
 {% if "não perturbe" in s or "nao perturbe" in s %}<span class="pill naoperturbe">[H] não perturbe</span>
 {% elif "persuad" in s %}<span class="pill persuadivel">[H] persuadível</span>
 {% elif "garantid" in s %}<span class="pill neutro">[H] garantido</span>
+{% elif "sem leitura" in s %}<span class="pill neutro">[H] sem leitura</span>
 {% elif "perdid" in s %}<span class="pill neutro">[H] perdido</span>
-{% else %}<span class="pill neutro">[H] {{ s }}</span>{% endif %}
+{% else %}<span class="pill neutro">{{ s if s.startswith("[H]") else "[H] " ~ s }}</span>{% endif %}
 {%- endmacro %}

@@ -101,7 +101,7 @@ def to_pdf(html: Path, pdf: Path, deck: bool = False) -> dict:
     with sync_playwright() as pw:
         b = pw.chromium.launch()
         page = b.new_page(viewport={"width": 1280, "height": 720} if deck else {"width": 794, "height": 1123})
-        url = html.as_uri() + ("?print-pdf" if deck else "")
+        url = html.as_uri() + ("?static" if deck else "")
         page.goto(url)
         page.wait_for_load_state("networkidle")
         page.evaluate("document.fonts.ready")
@@ -109,7 +109,16 @@ def to_pdf(html: Path, pdf: Path, deck: bool = False) -> dict:
         # QA: elementos que estouram a caixa da página/slide
         overflow = page.evaluate("""() => [...document.querySelectorAll('.page, .slides > section')]
             .map((el, i) => ({i: i + 1, over: el.scrollHeight - el.clientHeight}))
-            .filter(o => o.over > 2)""")
+            .filter(o => o.over > 2)
+            .concat([...document.querySelectorAll('.title, .page h1')]
+            .filter(el => el.scrollWidth > el.clientWidth + 1).map(el => ({title: el.textContent.slice(0, 60)})))
+            .concat([...document.querySelectorAll('.page, .slides > section')].map((pg, i) => {
+                const f = pg.querySelector('footer, .foot'); if (!f) return null;
+                const top = f.getBoundingClientRect().top;
+                const els = [...pg.querySelectorAll('.body *, .content *')].filter(e => e.children.length === 0 && e.getBoundingClientRect().height > 0);
+                const low = Math.max(0, ...els.map(e => e.getBoundingClientRect().bottom));
+                return low > top - 2 ? {pagina: i + 1, encosta_rodape: Math.round(low - top)} : null;
+            }).filter(Boolean))""")
         if deck:
             page.pdf(path=str(pdf), width="1280px", height="720px", print_background=True)
         else:

@@ -706,5 +706,257 @@
         "mensal": "[H] perdido"
       }
     }
-  ]
+  ],
+  "revisao": {
+    "Rotina firme": {
+      "churn_controle": {
+        "anual": {
+          "taxa": 0.09107142857142857,
+          "n": 1120
+        },
+        "mensal": {
+          "taxa": 0.12701421800947868,
+          "n": 1055
+        }
+      },
+      "holm": {
+        "anual ligado|conteudo": {
+          "p": 0.49482959929518355,
+          "p_holm": 1.0,
+          "sig_holm": false
+        },
+        "anual ligado|desafio": {
+          "p": 0.0024675842327247367,
+          "p_holm": 0.04688410042177,
+          "sig_holm": true
+        },
+        "anual ligado|cupom": {
+          "p": 0.502012975748227,
+          "p_holm": 1.0,
+          "sig_holm": false
+        },
+        "mensal|conteudo": {
+          "p": 0.6070513545134312,
+          "p_holm": 1.0,
+          "sig_holm": false
+        },
+        "mensal|desafio": {
+          "p": 0.05252785382448269,
+          "p_holm": 0.6828620997182749,
+          "sig_holm": false
+        },
+        "mensal|cupom": {
+          "p": 0.00018844561350795177,
+          "p_holm": 0.0039573578836669876,
+          "sig_holm": true
+        },
+        "anual ligado|qualquer": {
+          "p": 0.25999182950967026,
+          "p_holm": 0.7799754885290108,
+          "sig_holm": false
+        },
+        "mensal|qualquer": {
+          "p": 0.05109101629615633,
+          "p_holm": 0.20436406518462533,
+          "sig_holm": false
+        }
+      },
+      "selo_v2": {
+        "anual ligado": "[H] persuadível",
+        "mensal": "[H] persuadível"
+      },
+      "tempo_casa_mediana": 9.724047306176084,
+      "tempo_casa_media": 15.258466048883657,
+      "pct_menos_3m_casa": 0.10098209127671866,
+      "pct_post_lesao_90d": 0.018948584633160022
+    },
+    "Começando agora": {
+      "churn_controle": {
+        "anual": {
+          "taxa": 0.1482889733840304,
+          "n": 263
+        },
+        "mensal": {
+          "taxa": 0.17582417582417584,
+          "n": 273
+        }
+      },
+      "holm": {
+        "anual ligado|conteudo": {
+          "p": 0.04129646287729458,
+          "p_holm": 0.6194469431594187,
+          "sig_holm": false
+        },
+        "anual ligado|desafio": {
+          "p": 0.0008642795788659098,
+          "p_holm": 0.017285591577318196,
+          "sig_holm": true
+        },
+        "anual ligado|cupom": {
+          "p": 0.8823203385123645,
+          "p_holm": 1.0,
+          "sig_holm": false
+        },
+        "mensal|conteudo": {
+          "p": 0.07578200218425374,
+          "p_holm": 0.9093840262110449,
+          "sig_holm": false
+        },
+        "mensal|desafio": {
+          "p": 0.02646800627711756,
+          "p_holm": 0.42348810043388097,
+          "sig_holm": false
+        },
+        "mensal|cupom": {
+          "p": 0.00786631816044239,
+          "p_holm": 0.141593726887963,
+          "sig_holm": false
+        },
+        "anual ligado|qualquer": {
+          "p": 0.03795370356143858,
+          "p_holm": 0.1897685178071929,
+          "sig_holm": false
+        },
+        "mensal|qualquer": {
+          "p": 0.010255642140034058,
+          "p_holm": 0.0717894949802384,
+          "sig_holm": false
+        }
+      },
+      "selo_v2": {
+        "anual ligado": "[H] persuadível",
+        "mensal": "[H] persuadível"
+      },
+      "tempo_casa_mediana": 1.445466491458607,
+      "tempo_casa_media": 5.925174953396693,
+      "pct_menos_3m_casa": 0.6595348837209303,
+      "pct_post_lesao_90d": 0.009302325581395349
+    },
+    "Perdendo o ritmo": {
+      "churn_controle": {
+        "anual": {
+          "taxa": 0.15605095541401273,
+          "n": 314
+        },
+        "mensal": {
+          "taxa": 0.3269230769230769,
+          "n": 52
+        }
+      },
+      "holm": {
+        "anual ligado|conteudo": {
+          "p": 0.016846055152071156,
+          "p_holm": 0.28638293758520966,
+          "sig_holm": false
+        },
+        "anual ligado|desafio": {
+          "p": 0.04222349935313081,
+          "p_holm": 0.6194469431594187,
+          "sig_holm": false
+        },
+        "anual ligado|cupom": {
+          "p": 0.217957343149363,
+          "p_holm": 1.0,
+          "sig_holm": false
+        },
+        "mensal|conteudo": {
+          "p": 0.07585747830980329,
+          "p_holm": 0.9093840262110449,
+          "sig_holm": false
+        },
+        "mensal|desafio": {
+          "p": 0.9654142868389378,
+          "p_holm": 1.0,
+          "sig_holm": false
+        },
+        "mensal|cupom": {
+          "p": 0.735014218448212,
+          "p_holm": 1.0,
+          "sig_holm": false
+        },
+        "anual ligado|qualquer": {
+          "p": 0.011538970494378546,
+          "p_holm": 0.0717894949802384,
+          "sig_holm": false
+        },
+        "mensal|qualquer": {
+          "p": 0.44804664714441733,
+          "p_holm": 0.8960932942888347,
+          "sig_holm": false
+        }
+      },
+      "selo_v2": {
+        "anual ligado": "[H] não perturbe",
+        "mensal": "[H] sem leitura (n pequeno)"
+      },
+      "tempo_casa_mediana": 8.47568988173456,
+      "tempo_casa_media": 12.687996225359102,
+      "pct_menos_3m_casa": 0.0833907649896623,
+      "pct_post_lesao_90d": 0.09028256374913853
+    },
+    "Em pausa": {
+      "churn_controle": {
+        "anual": {
+          "taxa": 0.20437956204379562,
+          "n": 411
+        },
+        "mensal": {
+          "taxa": 0.2222222222222222,
+          "n": 9
+        }
+      },
+      "holm": {
+        "anual ligado|conteudo": {
+          "p": 1.6129145815071256e-10,
+          "p_holm": 3.870994995617101e-09,
+          "sig_holm": true
+        },
+        "anual ligado|desafio": {
+          "p": 2.937292586948682e-08,
+          "p_holm": 6.462043691287101e-07,
+          "sig_holm": true
+        },
+        "anual ligado|cupom": {
+          "p": 1.5198126058347591e-09,
+          "p_holm": 3.495568993419946e-08,
+          "sig_holm": true
+        },
+        "mensal|conteudo": {
+          "p": 0.11363947596055989,
+          "p_holm": 1.0,
+          "sig_holm": false
+        },
+        "mensal|desafio": {
+          "p": 0.591822466060969,
+          "p_holm": 1.0,
+          "sig_holm": false
+        },
+        "mensal|cupom": {
+          "p": 0.7935295561277662,
+          "p_holm": 1.0,
+          "sig_holm": false
+        },
+        "anual ligado|qualquer": {
+          "p": 6.516599110402694e-17,
+          "p_holm": 5.213279288322155e-16,
+          "sig_holm": true
+        },
+        "mensal|qualquer": {
+          "p": 0.4957987809989771,
+          "p_holm": 0.8960932942888347,
+          "sig_holm": false
+        }
+      },
+      "selo_v2": {
+        "anual ligado": "[H] não perturbe",
+        "mensal": "[H] sem leitura (n pequeno)"
+      },
+      "tempo_casa_mediana": 11.76084099868594,
+      "tempo_casa_media": 17.027607847663695,
+      "pct_menos_3m_casa": 0.03322072072072072,
+      "pct_post_lesao_90d": 0.030968468468468468
+    }
+  },
+  "n_testes_holm_personas": 32,
+  "nota_tendencia": "tendência inflada para quem tem < 3 meses de casa (meses antes da assinatura contam como zero)"
 }

@@ -351,3 +351,81 @@ viz.record("clusters", {
     "personas": personas,
 })
 print("ok")
+
+# %% [markdown]
+# ## Revisão (ponto de aprovação 1)
+# 1. **Churn sem a campanha.** Quase toda a coorte de 31/07 foi sorteada em 10/08, então o churn de 01/08–30/09 mistura
+#    o comportamento da persona com o efeito da mensagem. A taxa limpa é a do **grupo controle**.
+# 2. **Holm nas células persona × plano × braço**, como no notebook 05: a tabela por persona é exploratória.
+# 3. **Selo revisto:** persuadível quando algum braço tem IC inteiro abaixo de zero (sem o corte de 10% no controle);
+#    "sem leitura" quando todo braço tem n < 100.
+# 4. **Tempo de casa:** a tendência de quem chegou há menos de 3 meses é inflada, porque a média de 3 meses conta como
+#    zero os meses antes da assinatura. "Começando agora" é descrita como persona de recém-chegados.
+
+# %%
+ctrl = f0[f0["grupo"].eq("controle")]
+churn_ctrl = ctrl.groupby(["persona_id", "plano"])["y_churn"].agg(taxa="mean", n="size").reset_index()
+churn_ctrl.pivot(index="persona_id", columns="plano", values=["taxa", "n"]).round(3)
+
+# %%
+from scipy import stats as _st
+from vitaliza.campaign import holm
+efh = ef[ef["braco"] != "qualquer"].copy()
+efh["p"] = 2 * _st.norm.sf(efh["z"].abs())
+efh["p_holm"] = holm(efh["p"].values)
+efh["sig_holm"] = efh["p_holm"] < 0.05
+efq = ef[ef["braco"] == "qualquer"].copy()
+efq["p"] = 2 * _st.norm.sf(efq["z"].abs())
+efq["p_holm"] = holm(efq["p"].values)
+efq["sig_holm"] = efq["p_holm"] < 0.05
+efall = pd.concat([efh, efq])
+efall[["persona", "plano_camp", "braco", "dif_pp", "ic_lo_pp", "ic_hi_pp", "p", "p_holm", "sig_holm"]].round(3)
+
+# %%
+def selo_v2(g):
+    q = g[g["braco"] == "qualquer"].iloc[0]
+    br = g[g["braco"] != "qualquer"]
+    if (br["n_braco"] < 100).all():
+        return "[H] sem leitura (n pequeno)"
+    if q["ic_lo_pp"] > 0:
+        return "[H] não perturbe"
+    if (br["ic_hi_pp"] < 0).any():
+        return "[H] persuadível"
+    return "[H] garantido" if q["taxa_controle"] <= 0.12 else "[H] perdido"
+
+selos2 = ef.groupby(["persona_id", "plano_camp"]).apply(selo_v2).unstack()
+selos2
+
+# %%
+casa = f0.groupby("persona_id")["tempo_casa_meses"].agg(mediana="median", media="mean")
+casa["pct_menos_3m"] = f0.assign(n3=f0["tempo_casa_meses"] < 3).groupby("persona_id")["n3"].mean()
+casa
+
+# %% [markdown]
+# Sinal de lesão por persona (regex do notebook 06, posts nos 90 dias até 31/07): apoia a hipótese de driver
+# "quebra de rotina" em Perdendo o ritmo. Cruzamento, não causa.
+
+# %%
+LES = r"les[aã]o|lesion|machuc|fisio|tor[cç]i|doendo|joelho|tornozelo|panturrilha|fascite|repouso|vou ter que dar uma pausa"
+fp_ = io.tabela("feed_posts"); fp_["data_hora"] = pd.to_datetime(fp_["data_hora"])
+fp_ = fp_[(fp_["data_hora"] >= "2026-05-03") & (fp_["data_hora"] < "2026-08-01")]
+les_users = set(fp_.loc[fp_["texto"].str.contains(LES, case=False), "user_id"])
+les_persona = f0.assign(lesao=f0["user_id"].isin(les_users)).groupby("persona_id")["lesao"].mean()
+les_persona
+
+# %%
+rev = {}
+for i, nome in enumerate(NOMES):
+    rev[nome] = {
+        "churn_controle": {pl: {"taxa": float(r.taxa), "n": int(r.n)} for pl, r in
+                           churn_ctrl[churn_ctrl.persona_id == i].set_index("plano").iterrows()},
+        "holm": {f"{r.plano_camp}|{r.braco}": {"p": float(r.p), "p_holm": float(r.p_holm), "sig_holm": bool(r.sig_holm)}
+                 for r in efall[efall.persona_id == i].itertuples()},
+        "selo_v2": {k: v for k, v in selos2.loc[i].items()},
+        "tempo_casa_mediana": float(casa.loc[i, "mediana"]), "tempo_casa_media": float(casa.loc[i, "media"]),
+        "pct_menos_3m_casa": float(casa.loc[i, "pct_menos_3m"]),
+        "pct_post_lesao_90d": float(les_persona.loc[i]),
+    }
+viz.record("clusters", {"revisao": rev, "n_testes_holm_personas": int(len(efall)),
+                        "nota_tendencia": "tendência inflada para quem tem < 3 meses de casa (meses antes da assinatura contam como zero)"})
+rev

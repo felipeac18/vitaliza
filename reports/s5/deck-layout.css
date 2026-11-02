@@ -15,7 +15,7 @@
 .reveal .side ul { margin: 0; padding-left: 22px; }
 .reveal .side li { margin-bottom: 12px; }
 .reveal figure { margin: 0; }
-.reveal figure svg { max-width: 100%; max-height: 470px; height: auto; display: block; }
+.reveal figure svg { width: 100%; max-height: 470px; height: auto; display: block; }
 .reveal table { font-size: 16px; }
 .reveal th { font-size: 15px; }
 .reveal .foot { position: absolute; left: 64px; right: 64px; bottom: 22px; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
@@ -35,3 +35,12 @@
 .reveal .callout { background: var(--vital-soft); border-radius: var(--radius-md); padding: 14px 18px; font: 400 18px/26px var(--font-sans); }
 .reveal .callout.risk { background: #FBE7E1; }
 .reveal .slide-number { display: none; }
+
+/* PDF: layout estático, um slide por página, sem reveal.js (html.static via ?static) */
+@page { size: 1280px 720px; margin: 0; }
+html.static, html.static body { width: 1280px; height: auto; overflow: visible; }
+html.static .reveal, html.static .reveal .slides { position: static !important; width: 1280px !important; height: auto !important; transform: none !important; zoom: 1 !important; inset: auto !important; overflow: visible !important; }
+html.static .reveal .slides > section { width: 1280px !important; height: 720px !important; overflow: hidden !important; display: block !important; position: relative !important; left: auto !important; top: auto !important; transform: none !important; opacity: 1 !important; visibility: visible !important; break-after: page; page-break-after: always; }
+html.static .reveal .controls, html.static .reveal .progress { display: none !important; }
+html.static ul { margin: 0; }
+html.static body { background: var(--surface); }
