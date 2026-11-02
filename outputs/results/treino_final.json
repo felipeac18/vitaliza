@@ -1,0 +1,515 @@
+{
+  "desenho": {
+    "coorte": "ativos em 31/07 (corte 2026-08-01), só sorteados da campanha de 10/08, P1 e P2",
+    "rotulo": "[10/08, 29/09), 50 dias; P1 = saiu; P2 = desligou ou saiu",
+    "braco": "covariável one-hot (controle = referência); pontuação como controle",
+    "modelo": "LightGBM, hiperparâmetros do backtest, 550 árvores",
+    "calibracao": "Platt global no OOF do controle (decisão 41)",
+    "os_254": "não sorteados: fora do treino, nunca controle"
+  },
+  "coorte": {
+    "corte": "2026-08-01",
+    "janela_rotulo": "[2026-08-10, 2026-09-29)",
+    "dias_janela": 50,
+    "ativos_no_corte": 14032,
+    "publicos_no_corte": {
+      "P2": 6177,
+      "P1": 5511,
+      "R": 2344
+    },
+    "nao_sorteados": 254,
+    "nao_sorteados_na_coorte": 0,
+    "n": 11634,
+    "n_por_publico_braco": {
+      "P1": {
+        "conteudo": 1368,
+        "controle": 1371,
+        "cupom": 1339,
+        "desafio": 1385
+      },
+      "P2": {
+        "conteudo": 1558,
+        "controle": 1578,
+        "cupom": 1515,
+        "desafio": 1520
+      }
+    },
+    "taxa_rotulo_por_publico_braco": {
+      "P1": {
+        "conteudo": 0.11038011695906433,
+        "controle": 0.12837345003646974,
+        "cupom": 0.07169529499626587,
+        "desafio": 0.09675090252707581
+      },
+      "P2": {
+        "conteudo": 0.11489088575096278,
+        "controle": 0.08998732572877059,
+        "cupom": 0.1306930693069307,
+        "desafio": 0.0875
+      }
+    },
+    "R_fora": 2344
+  },
+  "heatmaps": {
+    "n_imagens": {
+      "2026-07-31": 12426,
+      "2026-09-30": 13047
+    },
+    "fora_dos_ativos": {
+      "2026-07-31": 0,
+      "2026-09-30": 0
+    },
+    "vazamento": {
+      "2026-07-31": {
+        "n_ativos": 14032,
+        "n_com_imagem": 12426,
+        "sem_treino_antes_n": 775,
+        "sem_treino_antes_com_imagem": 0,
+        "sem_treino_antes_mas_ar_livre_depois_n": 205,
+        "sem_treino_antes_mas_ar_livre_depois_com_imagem": 0,
+        "pct_imagem_com_ar_livre_antes": 0.9745694511508128,
+        "pct_imagem_entre_ar_livre_antes": 0.9578422842679744
+      },
+      "2026-09-30": {
+        "n_ativos": 14753,
+        "n_com_imagem": 13047,
+        "sem_treino_antes_n": 754,
+        "sem_treino_antes_com_imagem": 0,
+        "sem_treino_antes_mas_ar_livre_depois_n": 0,
+        "sem_treino_antes_mas_ar_livre_depois_com_imagem": 0,
+        "pct_imagem_com_ar_livre_antes": 0.9732505556832989,
+        "pct_imagem_entre_ar_livre_antes": 0.9541629095281033
+      }
+    },
+    "spearman_intensidade": {
+      "ar_livre_3m": 0.7301899613504048,
+      "treinos_3m": 0.42002381345897266,
+      "dias_ativos_mes": 0.3932566684927631,
+      "pct_ar_livre": null
+    },
+    "taxa_por_quintil_controle": [
+      {
+        "publico": "P1",
+        "q": "Q1",
+        "mean": 0.15979381443298968,
+        "size": 194
+      },
+      {
+        "publico": "P1",
+        "q": "Q2",
+        "mean": 0.14285714285714285,
+        "size": 301
+      },
+      {
+        "publico": "P1",
+        "q": "Q3",
+        "mean": 0.12837837837837837,
+        "size": 296
+      },
+      {
+        "publico": "P1",
+        "q": "Q4",
+        "mean": 0.09688581314878893,
+        "size": 289
+      },
+      {
+        "publico": "P1",
+        "q": "Q5",
+        "mean": 0.12371134020618557,
+        "size": 291
+      },
+      {
+        "publico": "P2",
+        "q": "Q1",
+        "mean": 0.08196721311475409,
+        "size": 366
+      },
+      {
+        "publico": "P2",
+        "q": "Q2",
+        "mean": 0.10915492957746478,
+        "size": 284
+      },
+      {
+        "publico": "P2",
+        "q": "Q3",
+        "mean": 0.09230769230769231,
+        "size": 260
+      },
+      {
+        "publico": "P2",
+        "q": "Q4",
+        "mean": 0.07386363636363637,
+        "size": 352
+      },
+      {
+        "publico": "P2",
+        "q": "Q5",
+        "mean": 0.0981012658227848,
+        "size": 316
+      }
+    ],
+    "arquivos_macosx_ignorados": {
+      "2026-07-31": 5,
+      "2026-09-30": 0
+    },
+    "fonte": "dicionário de dados, seção 14: 90 dias até a data da pasta; só pagantes que treinaram ao ar livre"
+  },
+  "regra_heatmaps": {
+    "auc_sem": 0.6839553072182453,
+    "auc_com": 0.6882192905725047,
+    "dif_auc": 0.004263983354259482,
+    "dif_auc_ic": [
+      -0.0047388560610480135,
+      0.012726975731249434
+    ],
+    "regra": "entram se o IC95% do ganho pareado de AUC (OOF, 5 dobras, bootstrap 1.000) excluir zero",
+    "variaveis": [
+      "x_hm_tem",
+      "x_hm_pct_px",
+      "x_hm_intensidade_total",
+      "x_hm_intensidade_media",
+      "x_hm_pct_celulas",
+      "x_hm_concentracao",
+      "x_hm_dispersao",
+      "x_hm_pct_parque",
+      "x_hm_pct_agua_praia",
+      "x_hm_pct_avenida"
+    ],
+    "dif_auc_outras_sementes": [
+      0.001640613067858454,
+      0.0008990921406794028,
+      0.004802113644072348,
+      0.0060416579887455635
+    ],
+    "entram": false,
+    "decisao": "heatmaps ficam fora do modelo: o IC do ganho inclui zero; o que o mapa mede (volume ao ar livre) já está nas features de treino. Ficam no arquivo de features para a mensagem (o 'onde' treina)"
+  },
+  "features_modelo": [
+    "x_dias_ativos_mes",
+    "x_dias_ult_mes_taxa",
+    "x_tendencia",
+    "x_minutos_mes",
+    "x_treinos_3m",
+    "x_pct_ar_livre",
+    "x_pct_companhia",
+    "x_treinos_companhia_3m",
+    "x_zero_treino_2m",
+    "x_sessoes_app_mes",
+    "x_conexoes",
+    "x_posts_3m",
+    "x_relogio",
+    "x_tempo_casa_meses",
+    "x_meses_assinante_3m",
+    "x_dias_ate_renovacao",
+    "x_recusas_pagto_90d",
+    "x_desligou_antes",
+    "x_sem_treino_3m",
+    "x_publico_P2",
+    "x_canal_app_store",
+    "x_canal_google_play",
+    "x_canal_web_cartao",
+    "x_evento_futuro",
+    "x_dias_ate_evento",
+    "x_evento_passou_90d",
+    "x_lesao_posts_90d",
+    "x_braco_desafio",
+    "x_braco_cupom",
+    "x_braco_conteudo"
+  ],
+  "n_arvores": 550,
+  "auc_cv": {
+    "todos_sorteados": {
+      "total": {
+        "n": 11634,
+        "n_pos": 1209,
+        "taxa_base": 0.1039195461578133,
+        "auc": 0.6839553072182453,
+        "auc_ic": [
+          0.6675912308146393,
+          0.7005737589364924
+        ],
+        "pr_auc": 0.23762469335807884,
+        "lift_top10": 2.8794019061680562,
+        "captura_top10": 0.2878411910669975
+      },
+      "P1": {
+        "n": 5463,
+        "n_pos": 557,
+        "taxa_base": 0.10195863078894381,
+        "auc": 0.6638644945075133,
+        "auc_ic": [
+          0.6406220371719654,
+          0.6887130800421818
+        ],
+        "pr_auc": 0.20931171637355866,
+        "lift_top10": 2.6585515023576063,
+        "captura_top10": 0.26570915619389585
+      },
+      "P2": {
+        "n": 6171,
+        "n_pos": 652,
+        "taxa_base": 0.10565548533462972,
+        "auc": 0.6997686186147797,
+        "auc_ic": [
+          0.6756883076441449,
+          0.7216273758144017
+        ],
+        "pr_auc": 0.2596205845735743,
+        "lift_top10": 3.083321732905112,
+        "captura_top10": 0.30828220858895705
+      }
+    },
+    "controle": {
+      "total": {
+        "n": 2949,
+        "n_pos": 318,
+        "taxa_base": 0.10783316378433368,
+        "auc": 0.6267758152076475,
+        "auc_ic": [
+          0.5930632802314777,
+          0.6607084508364544
+        ],
+        "pr_auc": 0.20754227387427476,
+        "lift_top10": 2.586510075728404,
+        "captura_top10": 0.2578616352201258
+      },
+      "P1": {
+        "n": 1371,
+        "n_pos": 176,
+        "taxa_base": 0.12837345003646974,
+        "auc": 0.6491726892354508,
+        "auc_ic": [
+          0.6053754157047816,
+          0.6927434066713358
+        ],
+        "pr_auc": 0.2514337977465419,
+        "lift_top10": 2.729263437292634,
+        "captura_top10": 0.2727272727272727
+      },
+      "P2": {
+        "n": 1578,
+        "n_pos": 142,
+        "taxa_base": 0.08998732572877059,
+        "auc": 0.5926085762485778,
+        "auc_ic": [
+          0.5436371602491554,
+          0.6411469905306014
+        ],
+        "pr_auc": 0.17788117600950437,
+        "lift_top10": 2.406566789270656,
+        "captura_top10": 0.23943661971830985
+      }
+    }
+  },
+  "calibracao": {
+    "metodo": "Platt global no OOF do braço controle (decisão 41)",
+    "coeficientes": {
+      "a": -0.6681766825484431,
+      "b": 0.6192866299651192
+    },
+    "controle_oof": {
+      "P1": {
+        "p_media": 0.11192583530476044,
+        "taxa_base": 0.12837345003646974,
+        "vies_pp": -1.6447614731709304,
+        "brier": 0.10720601945255477,
+        "ece": 0.02909863993133281
+      },
+      "P2": {
+        "p_media": 0.104326683067596,
+        "taxa_base": 0.08998732572877059,
+        "vies_pp": 1.433935733882541,
+        "brier": 0.08009022053198474,
+        "ece": 0.03194721279545128
+      },
+      "total": {
+        "p_media": 0.10785955445354121,
+        "taxa_base": 0.10783316378433368,
+        "vies_pp": 0.0026390669207537742,
+        "brier": 0.09269644647979806,
+        "ece": 0.02284702603325016
+      }
+    },
+    "sens_platt_todos_sorteados": {
+      "coeficientes": {
+        "a": -0.8211675513087107,
+        "b": 0.3300270652322146
+      }
+    }
+  },
+  "curva_calibracao_controle": [
+    {
+      "bin": 0,
+      "p_media": 0.047079730401782975,
+      "taxa_obs": 0.05084745762711865,
+      "n": 295
+    },
+    {
+      "bin": 1,
+      "p_media": 0.06093577137189556,
+      "taxa_obs": 0.05423728813559322,
+      "n": 295
+    },
+    {
+      "bin": 2,
+      "p_media": 0.07092134876149846,
+      "taxa_obs": 0.08813559322033898,
+      "n": 295
+    },
+    {
+      "bin": 3,
+      "p_media": 0.08001494208175403,
+      "taxa_obs": 0.1288135593220339,
+      "n": 295
+    },
+    {
+      "bin": 4,
+      "p_media": 0.08964986503103095,
+      "taxa_obs": 0.08813559322033898,
+      "n": 295
+    },
+    {
+      "bin": 5,
+      "p_media": 0.10024732388807962,
+      "taxa_obs": 0.09863945578231292,
+      "n": 294
+    },
+    {
+      "bin": 6,
+      "p_media": 0.11231847857470342,
+      "taxa_obs": 0.07796610169491526,
+      "n": 295
+    },
+    {
+      "bin": 7,
+      "p_media": 0.12791681945238834,
+      "taxa_obs": 0.09152542372881356,
+      "n": 295
+    },
+    {
+      "bin": 8,
+      "p_media": 0.15241343745024777,
+      "taxa_obs": 0.11864406779661017,
+      "n": 295
+    },
+    {
+      "bin": 9,
+      "p_media": 0.23707202335062277,
+      "taxa_obs": 0.28135593220338984,
+      "n": 295
+    }
+  ],
+  "p_medio_por_braco": {
+    "P1": {
+      "controle": 0.11418704253665747,
+      "desafio": 0.1032102956673531,
+      "cupom": 0.09889410328047027,
+      "conteudo": 0.11331133093101071
+    },
+    "P2": {
+      "controle": 0.10584005595738331,
+      "desafio": 0.09587607298326101,
+      "cupom": 0.11420435070107994,
+      "conteudo": 0.1130694826117933
+    }
+  },
+  "robustez": {
+    "auc_controle_modelo_so_controle": {
+      "n": 2949,
+      "n_pos": 318,
+      "taxa_base": 0.10783316378433368,
+      "auc": 0.6266706348352612,
+      "auc_ic": [
+        0.595051608840087,
+        0.6581314819008226
+      ],
+      "pr_auc": 0.1703357366799064,
+      "lift_top10": 2.08182518290335,
+      "captura_top10": 0.20754716981132076
+    },
+    "auc_controle_modelo_final": {
+      "n": 2949,
+      "n_pos": 318,
+      "taxa_base": 0.10783316378433368,
+      "auc": 0.6267758152076475,
+      "auc_ic": [
+        0.5930632802314777,
+        0.6607084508364544
+      ],
+      "pr_auc": 0.20754227387427476,
+      "lift_top10": 2.586510075728404,
+      "captura_top10": 0.2578616352201258
+    },
+    "dif_auc_final_menos_so_controle": 0.00010518037238627098,
+    "dif_auc_ic": [
+      -0.028978273101789367,
+      0.031221599171761465
+    ],
+    "spearman_base_0930": {
+      "total": 0.5799988287997342,
+      "P1": 0.680702463326109,
+      "P2": 0.4555096162964053
+    },
+    "sobreposicao_top10": 0.434052757793765,
+    "p_media_base_0930_platt_todos_sorteados": 0.10483230878612791
+  },
+  "score_30_09": {
+    "arquivo": "outputs/cache/score_30_09.parquet",
+    "features": "outputs/cache/features_30_09.parquet",
+    "modelo": "outputs/cache/modelo_final.pkl",
+    "n": 14753,
+    "por_publico": {
+      "P2": 6396,
+      "P1": 6107,
+      "R": 2250
+    },
+    "persona_igual_notebook_04": 1.0,
+    "p_churn_por_publico": {
+      "P1": {
+        "count": 6107.0,
+        "mean": 0.11322231023970622,
+        "std": 0.052736412500695995,
+        "min": 0.024576229104450786,
+        "10%": 0.0630199999044223,
+        "50%": 0.10025284888985549,
+        "90%": 0.18075594487350305,
+        "max": 0.48835676663177047
+      },
+      "P2": {
+        "count": 6396.0,
+        "mean": 0.10174693830203042,
+        "std": 0.052490338661105564,
+        "min": 0.02476598209800617,
+        "10%": 0.05507370761514264,
+        "50%": 0.08817369206711285,
+        "90%": 0.15747162184466013,
+        "max": 0.42283028427246894
+      }
+    },
+    "p_churn_por_persona": {
+      "Em pausa|P1": 0.12770055759362772,
+      "Em pausa|P2": 0.1681231558115688,
+      "Perdendo o ritmo|P1": 0.1795874442507513,
+      "Perdendo o ritmo|P2": 0.14430438472746399,
+      "Rotina firme|P1": 0.1109556930580227,
+      "Rotina firme|P2": 0.09013390470240742,
+      "Treina em companhia|P1": 0.11087598689146594,
+      "Treina em companhia|P2": 0.09242007270127782
+    },
+    "fator1_mais_frequente": {
+      "Tempo de casa (meses)": 5247,
+      "Dias até a próxima cobrança": 1975,
+      "Dias com treino no último mês": 1632,
+      "% de treinos ao ar livre": 649,
+      "Posts no feed (3 meses)": 630,
+      "Dias até o evento-alvo": 421,
+      "Treinos nos últimos 3 meses": 362,
+      "Posts sobre lesão ou pausa (90 dias)": 265,
+      "Evento-alvo passou há menos de 90 dias": 223,
+      "Tem evento-alvo marcado (onboarding)": 216
+    },
+    "horizonte": "p_churn = risco na janela de 50 dias, braço controle",
+    "valor_mensal_brl": "preço de tabela × (1 − taxa do canal), campaign.PRECO e TAXA_CANAL; sem custo de servir"
+  }
+}

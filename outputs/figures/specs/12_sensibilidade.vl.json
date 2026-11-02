@@ -56,155 +56,155 @@
     }
   },
   "datasets": {
-    "data-15308d3e64fc092578e06b7f1b99dca9": [
+    "data-40f354f9871c43e17b9af8bfe67c0b48": [
       {
         "Premissa": "Persistência φ [H]",
-        "base_brl": 8897.969741599272,
-        "base_mil": 8.897969741599272,
+        "base_brl": 33961.91861661244,
+        "base_mil": 33.961918616612444,
         "lado": "Pessimista",
-        "lucro": 3409.9095784609262,
-        "mil": 3.409909578460926,
+        "lucro": 13188.653259919123,
+        "mil": 13.188653259919123,
         "premissa": "persistencia_phi"
       },
       {
         "Premissa": "Resgate do cupom r",
-        "base_brl": 8897.969741599272,
-        "base_mil": 8.897969741599272,
+        "base_brl": 33961.91861661244,
+        "base_mil": 33.961918616612444,
         "lado": "Pessimista",
-        "lucro": 1006.8403262766919,
-        "mil": 1.0068403262766918,
+        "lucro": 1557.280713386634,
+        "mil": 1.557280713386634,
         "premissa": "resgate_r"
       },
       {
-        "Premissa": "Uplift desafio mensal (IC)",
-        "base_brl": 8897.969741599272,
-        "base_mil": 8.897969741599272,
-        "lado": "Pessimista",
-        "lucro": 5864.5605702679895,
-        "mil": 5.864560570267989,
-        "premissa": "uplift_mensal_desafio"
-      },
-      {
         "Premissa": "Uplift desafio anual ativo (IC)",
-        "base_brl": 8897.969741599272,
-        "base_mil": 8.897969741599272,
+        "base_brl": 33961.91861661244,
+        "base_mil": 33.961918616612444,
         "lado": "Pessimista",
-        "lucro": 6206.160784537487,
-        "mil": 6.206160784537487,
+        "lucro": 22742.012248096613,
+        "mil": 22.742012248096614,
         "premissa": "uplift_anual_ativo_desafio"
       },
       {
-        "Premissa": "Churn após retido k [H]",
-        "base_brl": 8897.969741599272,
-        "base_mil": 8.897969741599272,
+        "Premissa": "Uplift desafio mensal (IC)",
+        "base_brl": 33961.91861661244,
+        "base_mil": 33.961918616612444,
         "lado": "Pessimista",
-        "lucro": 7166.16574705811,
-        "mil": 7.16616574705811,
+        "lucro": 23262.70529797201,
+        "mil": 23.262705297972012,
+        "premissa": "uplift_mensal_desafio"
+      },
+      {
+        "Premissa": "Uplift WhatsApp em R [H]",
+        "base_brl": 33961.91861661244,
+        "base_mil": 33.961918616612444,
+        "lado": "Pessimista",
+        "lucro": 30124.90116846483,
+        "mil": 30.124901168464827,
+        "premissa": "uplift_whatsapp_R"
+      },
+      {
+        "Premissa": "Churn após retido k [H]",
+        "base_brl": 33961.91861661244,
+        "base_mil": 33.961918616612444,
+        "lado": "Pessimista",
+        "lucro": 27920.733606054597,
+        "mil": 27.920733606054597,
         "premissa": "churn_pos_retencao_k"
       },
       {
         "Premissa": "Uplift cupom mensal (IC)",
-        "base_brl": 8897.969741599272,
-        "base_mil": 8.897969741599272,
+        "base_brl": 33961.91861661244,
+        "base_mil": 33.961918616612444,
         "lado": "Pessimista",
-        "lucro": 8114.959247232437,
-        "mil": 8.114959247232436,
+        "lucro": 31300.022748603646,
+        "mil": 31.300022748603645,
         "premissa": "uplift_mensal_cupom"
       },
       {
         "Premissa": "p em nível × absoluto [H]",
-        "base_brl": 8897.969741599272,
-        "base_mil": 8.897969741599272,
+        "base_brl": 33961.91861661244,
+        "base_mil": 33.961918616612444,
         "lado": "Pessimista",
-        "lucro": 8669.227420577206,
-        "mil": 8.669227420577206,
+        "lucro": 38298.30160438936,
+        "mil": 38.29830160438936,
         "premissa": "modo_p"
       },
       {
-        "Premissa": "Uplift WhatsApp em R [H]",
-        "base_brl": 8897.969741599272,
-        "base_mil": 8.897969741599272,
-        "lado": "Pessimista",
-        "lucro": 8897.969741599272,
-        "mil": 8.897969741599272,
-        "premissa": "uplift_whatsapp_R"
-      },
-      {
         "Premissa": "Persistência φ [H]",
-        "base_brl": 8897.969741599272,
-        "base_mil": 8.897969741599272,
+        "base_brl": 33961.91861661244,
+        "base_mil": 33.961918616612444,
         "lado": "Otimista",
-        "lucro": 19874.09006787596,
-        "mil": 19.87409006787596,
+        "lucro": 75508.44932999906,
+        "mil": 75.50844932999905,
         "premissa": "persistencia_phi"
       },
       {
         "Premissa": "Resgate do cupom r",
-        "base_brl": 8897.969741599272,
-        "base_mil": 8.897969741599272,
+        "base_brl": 33961.91861661244,
+        "base_mil": 33.961918616612444,
         "lado": "Otimista",
-        "lucro": 8897.969741599272,
-        "mil": 8.897969741599272,
+        "lucro": 33961.91861661244,
+        "mil": 33.961918616612444,
         "premissa": "resgate_r"
       },
       {
-        "Premissa": "Uplift desafio mensal (IC)",
-        "base_brl": 8897.969741599272,
-        "base_mil": 8.897969741599272,
-        "lado": "Otimista",
-        "lucro": 11931.378912930555,
-        "mil": 11.931378912930555,
-        "premissa": "uplift_mensal_desafio"
-      },
-      {
         "Premissa": "Uplift desafio anual ativo (IC)",
-        "base_brl": 8897.969741599272,
-        "base_mil": 8.897969741599272,
+        "base_brl": 33961.91861661244,
+        "base_mil": 33.961918616612444,
         "lado": "Otimista",
-        "lucro": 11589.778698661057,
-        "mil": 11.589778698661057,
+        "lucro": 45181.82498512826,
+        "mil": 45.18182498512826,
         "premissa": "uplift_anual_ativo_desafio"
       },
       {
-        "Premissa": "Churn após retido k [H]",
-        "base_brl": 8897.969741599272,
-        "base_mil": 8.897969741599272,
+        "Premissa": "Uplift desafio mensal (IC)",
+        "base_brl": 33961.91861661244,
+        "base_mil": 33.961918616612444,
         "lado": "Otimista",
-        "lucro": 9334.845872233418,
-        "mil": 9.334845872233418,
+        "lucro": 44661.13193525287,
+        "mil": 44.661131935252875,
+        "premissa": "uplift_mensal_desafio"
+      },
+      {
+        "Premissa": "Uplift WhatsApp em R [H]",
+        "base_brl": 33961.91861661244,
+        "base_mil": 33.961918616612444,
+        "lado": "Otimista",
+        "lucro": 38520.597355680584,
+        "mil": 38.520597355680586,
+        "premissa": "uplift_whatsapp_R"
+      },
+      {
+        "Premissa": "Churn após retido k [H]",
+        "base_brl": 33961.91861661244,
+        "base_mil": 33.961918616612444,
+        "lado": "Otimista",
+        "lucro": 35485.90720895702,
+        "mil": 35.485907208957016,
         "premissa": "churn_pos_retencao_k"
       },
       {
         "Premissa": "Uplift cupom mensal (IC)",
-        "base_brl": 8897.969741599272,
-        "base_mil": 8.897969741599272,
+        "base_brl": 33961.91861661244,
+        "base_mil": 33.961918616612444,
         "lado": "Otimista",
-        "lucro": 9680.980235966108,
-        "mil": 9.680980235966109,
+        "lucro": 36623.81448462123,
+        "mil": 36.62381448462123,
         "premissa": "uplift_mensal_cupom"
       },
       {
         "Premissa": "p em nível × absoluto [H]",
-        "base_brl": 8897.969741599272,
-        "base_mil": 8.897969741599272,
+        "base_brl": 33961.91861661244,
+        "base_mil": 33.961918616612444,
         "lado": "Otimista",
-        "lucro": 8897.969741599272,
-        "mil": 8.897969741599272,
+        "lucro": 33961.91861661244,
+        "mil": 33.961918616612444,
         "premissa": "modo_p"
-      },
-      {
-        "Premissa": "Uplift WhatsApp em R [H]",
-        "base_brl": 8897.969741599272,
-        "base_mil": 8.897969741599272,
-        "lado": "Otimista",
-        "lucro": 8897.969741599272,
-        "mil": 8.897969741599272,
-        "premissa": "uplift_whatsapp_R"
       }
     ],
-    "data-52b7cfb073036850126c0f36f4d84d93": [
+    "data-60d3fca5b3c719a5ef0020396e8f8f1f": [
       {
-        "x": 8.897969741599272
+        "x": 33.961918616612444
       }
     ]
   },
@@ -212,7 +212,7 @@
   "layer": [
     {
       "data": {
-        "name": "data-15308d3e64fc092578e06b7f1b99dca9"
+        "name": "data-40f354f9871c43e17b9af8bfe67c0b48"
       },
       "encoding": {
         "color": {
@@ -235,7 +235,7 @@
         },
         "x": {
           "field": "base_mil",
-          "title": "Lucro esperado da π (R$ mil, arena, 2.949 clientes sem peso)",
+          "title": "Lucro esperado da π (R$ mil, carteira de 30/09)",
           "type": "quantitative"
         },
         "x2": {
@@ -246,12 +246,12 @@
           "sort": [
             "Persistência φ [H]",
             "Resgate do cupom r",
-            "Uplift desafio mensal (IC)",
             "Uplift desafio anual ativo (IC)",
+            "Uplift desafio mensal (IC)",
+            "Uplift WhatsApp em R [H]",
             "Churn após retido k [H]",
             "Uplift cupom mensal (IC)",
-            "p em nível × absoluto [H]",
-            "Uplift WhatsApp em R [H]"
+            "p em nível × absoluto [H]"
           ],
           "title": null,
           "type": "nominal"
@@ -264,7 +264,7 @@
     },
     {
       "data": {
-        "name": "data-52b7cfb073036850126c0f36f4d84d93"
+        "name": "data-60d3fca5b3c719a5ef0020396e8f8f1f"
       },
       "encoding": {
         "x": {
