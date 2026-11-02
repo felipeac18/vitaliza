@@ -13,7 +13,7 @@ from playwright.sync_api import sync_playwright
 from pypdf import PdfReader, PdfWriter
 
 REPO = Path(__file__).resolve().parents[1]
-NBS = sorted((REPO / "notebooks").glob("0*.ipynb"))
+NBS = sorted((REPO / "notebooks").glob("0[1-7]_*.ipynb"))  # S5; a S10 passa a lista dela
 TITULOS = {
     "01_qualidade": "Qualidade dos dados: inventário, fusos, formatos, contas internas",
     "02_status_por_data": "Status por data e os três públicos (reconciliação com o enunciado)",
@@ -22,7 +22,18 @@ TITULOS = {
     "05_campanha": "Campanha de 10/08 por estrato, com IC, Holm e agosto revisto em R$",
     "06_sinais_texto": "Sinais de texto por regex: lesão, intenção de sair, objetivo com prazo",
     "07_piloto_extracao": "Piloto de extração do onboarding: regex, prompt e custo",
+    "08_backtest": "Backtest do risco: logística → árvore → RF → LightGBM, IPW, calibração, SHAP",
+    "09_torneio_extracao": "Torneio de extração: regex × Jev × GPT × Gemini × Haiku nos 50 rótulos cegos",
+    "10_torneio_risco": "Torneio de motores de decisão no risco: LightGBM × LLMs, custo e latência",
+    "11_treino_final": "Score de produção de 30/09, treino do plano como robustez, heatmaps",
+    "12_regra_pi": "Regra π, curva de lucro de 3 políticas, torneio em R$, carteira de 30/09",
+    "13_avaliacao_genai": "GenAI: mensagens, guardrails, contrafactuais, juiz cego e custo",
+    "14_experimentos": "Desenho dos 2 experimentos e do holdout, com MDE e poder",
+    "15_roi_bootstrap": "ROI: fluxo de caixa por renovação e bootstrap de P(lucro > 0)",
 }
+CAPA_S5 = ("Vitaliza · EDA em código", "Notebooks executados da Semana 5 (MBA em IA e Dados · Inteli · Módulo 2). O código-fonte "
+           "completo e reproduzível está em Vitaliza_S5_Codigo.zip. Todo número do report e do deck vem de outputs/results.json, "
+           "gravado por estes notebooks.")
 CSS = """
 @page { size: A4; margin: 14mm 12mm; }
 body { font-family: Archivo, Arial, sans-serif; }
@@ -32,30 +43,30 @@ pre { white-space: pre-wrap !important; word-break: break-word; }
 """
 
 
-def capa(out: Path, paginas: list[tuple[str, int]]):
+def capa(out: Path, paginas: list[tuple[str, int]], titulo: str = CAPA_S5[0], texto: str = CAPA_S5[1]):
     linhas = "".join(f"<tr><td>{n}</td><td>{TITULOS.get(n, '')}</td><td style='text-align:right'>{p}</td></tr>" for n, p in paginas)
     html = f"""<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><style>
     @page {{ size: A4; margin: 0; }} body {{ margin: 0; font-family: Archivo, Arial, sans-serif; color: #0D1B2A; }}
     .c {{ background: #0D1B2A; color: #fff; padding: 28mm 20mm 14mm; }} h1 {{ font: italic 800 34px/1.1 Archivo, Arial; margin: 0 0 4mm; }}
     p {{ color: #C9D3DC; font-size: 15px; }} .b {{ padding: 10mm 20mm; }} table {{ width: 100%; border-collapse: collapse; font-size: 14px; }}
     td {{ border-bottom: 1px solid #DCE3DF; padding: 3mm 2mm; vertical-align: top; }} td:first-child {{ font-family: monospace; white-space: nowrap; }}
-    </style></head><body><div class="c"><h1>Vitaliza · EDA em código</h1>
-    <p>Notebooks executados da Semana 5 (MBA em IA e Dados · Inteli · Módulo 2). O código-fonte completo e reproduzível está em
-    Vitaliza_S5_Codigo.zip. Todo número do report e do deck vem de outputs/results.json, gravado por estes notebooks.</p></div>
+    </style></head><body><div class="c"><h1>{titulo}</h1>
+    <p>{texto}</p></div>
     <div class="b"><table><tr><td><b>Notebook</b></td><td><b>Conteúdo</b></td><td style='text-align:right'><b>Página</b></td></tr>{linhas}</table></div></body></html>"""
     f = out.with_suffix(".html"); f.write_text(html, encoding="utf-8")
     return f
 
 
-def main(destino: Path):
+def main(destino: Path, nbs: list[Path] | None = None, capa_txt: tuple[str, str] = CAPA_S5):
+    nbs = nbs or NBS
     tmp = Path(tempfile.mkdtemp())
-    subprocess.run([sys.executable, "-m", "jupyter", "nbconvert", "--to", "html", "--output-dir", str(tmp), *map(str, NBS)],
+    subprocess.run([sys.executable, "-m", "jupyter", "nbconvert", "--to", "html", "--output-dir", str(tmp), *map(str, nbs)],
                    check=True, capture_output=True)
     partes = []
     with sync_playwright() as pw:
         b = pw.chromium.launch()
         pg = b.new_page()
-        for nb in NBS:
+        for nb in nbs:
             h = tmp / f"{nb.stem}.html"
             pg.goto(h.as_uri())
             pg.add_style_tag(content=CSS)
@@ -68,7 +79,7 @@ def main(destino: Path):
         ini, idx = 2, []
         for nome, pdf in partes:
             idx.append((nome, ini)); ini += len(PdfReader(str(pdf)).pages)
-        c = capa(tmp / "capa.pdf", idx)
+        c = capa(tmp / "capa.pdf", idx, *capa_txt)
         pg.goto(c.as_uri()); pg.pdf(path=str(tmp / "capa.pdf"), print_background=True, prefer_css_page_size=True)
         b.close()
     w = PdfWriter()
