@@ -30,3 +30,14 @@ Premissas · Economia unitária · Break-even · P&L e payback · Sensibilidade 
 - **Engenharia:** CI com 4 testes (leakage, regra de decisão, guardrails, ROI Python = Excel); `experiments.csv`; log de custo JSONL; cron de `/health`.
 - **Documentação:** model card; vídeo de 3 minutos; cache de uma chamada real.
 - **Chaves de API e deploy:** só quando o app for montado.
+
+## Atualizações depois da S5 (02/11)
+O kickoff completo da S10 está em `../04_Kickoff_Entregavel_Semana_10.md` (fora do repo, na pasta do módulo).
+
+- **Personas v2:** Rotina firme, Treina em companhia, Perdendo o ritmo e Em pausa. "Começando agora" saiu; ver decisões 21 e 26. Com a renovação ligada, saem no mesmo ritmo; o que difere é a reação à mensagem.
+- **Decisões abertas para o início da S10:**
+  - contato com o P2 ativo (o desafio reduziu o desligamento, ✓ Holm);
+  - desafio como padrão no mensal (n.s. após Holm);
+  - "parado" medido por todas as origens.
+- **"Parado" na regra π:** usar `atividades.parquet` (todas as origens), não `uso_mensal` (decisão 14).
+- **Piloto de extração:** pronto em `notebooks/07_piloto_extracao.py`. Faltam os 50 rótulos do grupo e a chamada ao LLM.
