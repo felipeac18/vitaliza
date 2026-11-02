@@ -7,7 +7,7 @@ Case do MBA em IA e Dados (Inteli, Módulo 2). Este repositório guarda a EDA da
 ## Como rodar
 
 ```bash
-pip install pandas pyarrow altair vl-convert-python scikit-learn statsmodels nbformat nbclient ipykernel jinja2 playwright pytest
+pip install -r requirements.txt playwright pypdfium2 fonttools
 python -m playwright install chromium
 ```
 
@@ -35,9 +35,12 @@ python reports/s5/build.py --pdf                    # report e deck a partir de 
 | `notebooks/04_clusters` | Clusters de comportamento e as 4 personas, validadas por churn e por resposta à campanha |
 | `notebooks/05_campanha` | Campanha de 10/08 por estrato, com IC e Holm; "agosto revisto" em R$ |
 | `notebooks/06_sinais_texto` | Piloto por regex: posts de lesão, intenção de sair, objetivos com prazo |
-| `tests/test_leakage.py` | Nenhum resultado num corte muda quando os dados posteriores ao corte são apagados |
+| `notebooks/07_piloto_extracao` | Piloto de extração do onboarding: esquema, regex de base, prompt para Claude Haiku 5.5, custo e 50 respostas para rotular (`outputs/piloto/`) |
+| `src/vitaliza/extracao.py` | Esquema de extração, regex, prompt e estimativa de custo |
+| `tests/test_leakage.py` | Status e variáveis num corte não mudam quando os dados posteriores ao corte são apagados |
+| `tests/test_pacote.py` + `.github/workflows/ci.yml` | CI no GitHub: instala, importa e testa regras puras; os testes de dados são pulados sem o data room |
 | `outputs/results.json` | **Fonte única** de todo número citado no report e no deck |
-| `reports/s5/` | Report A4 e mini deck (reveal.js), HTML → PDF |
+| `reports/s5/` | Report A4 e mini deck (reveal.js), HTML → PDF; `arquivo_v1/` guarda a v1 |
 | `decisoes.md` | Escolhas de execução e o motivo de cada uma |
 | `docs/s10_estrutura.md` | O que a Semana 10 vai construir |
 

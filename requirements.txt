@@ -1,0 +1,13 @@
+pandas>=3.0
+pyarrow
+numpy
+scipy
+scikit-learn
+statsmodels
+altair>=6
+vl-convert-python
+jinja2
+nbformat
+nbclient
+ipykernel
+pytest
