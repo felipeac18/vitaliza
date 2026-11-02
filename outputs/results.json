@@ -6869,5 +6869,141 @@
     "onboarding_objetivo_evento_pct": 0.20762095449639445,
     "onboarding_objetivo_evento_pct_entre_uteis": 0.2643444663519946,
     "metodo": "regex (piloto); 1 autor por grupo; posts até 02/07/2026; saída = data_fim em até 90 dias do post"
+  },
+  "torneio_risco": {
+    "arena_n": 2000,
+    "ponderacao": "peso_ipw × peso_amostra",
+    "taxa_treino_dada_aos_llms": {
+      "P1": 0.18546959004290808,
+      "P2": 0.12298726618914184
+    },
+    "taxa_observada_ipw": 0.11662280823993615,
+    "cobertura_respostas": {
+      "jev": 1.0,
+      "gpt": 0.992,
+      "gemini": 1.0,
+      "haiku": 1.0
+    },
+    "modelos": {
+      "jev": "~typesafe/jev-latest",
+      "gpt": "openai/gpt-6-luna",
+      "gemini": "google/gemini-3.1-flash-lite",
+      "haiku": "anthropic/claude-haiku-5.5"
+    },
+    "placar": {
+      "lgbm": {
+        "auc_cru": 0.68045,
+        "brier_cru": 0.09915,
+        "p_media_cru": 0.15394,
+        "brier_recal": 0.09763,
+        "auc_empilhado_lgbm": null,
+        "taxa_obs": 0.11662,
+        "usd_por_mil": 0.0,
+        "lat_p50_s": null,
+        "lat_p95_s": null,
+        "brl_por_dia_base": 0.0,
+        "brl_por_ano_base_diario": 0.0,
+        "dif_auc_vs_lgbm": null,
+        "ic_dif_auc_vs_lgbm": null,
+        "ganho_empilhado": null,
+        "ic_ganho_empilhado": null
+      },
+      "jev": {
+        "auc_cru": 0.53111,
+        "brier_cru": 0.19679,
+        "p_media_cru": 0.40459,
+        "brier_recal": 0.10336,
+        "auc_empilhado_lgbm": 0.66502,
+        "taxa_obs": 0.11662,
+        "usd_por_mil": 0.0343,
+        "lat_p50_s": 1.801,
+        "lat_p95_s": 2.3183,
+        "brl_por_dia_base": 2.7829,
+        "brl_por_ano_base_diario": 1015.76,
+        "dif_auc_vs_lgbm": -0.14934,
+        "ic_dif_auc_vs_lgbm": [
+          -0.1936122679700525,
+          -0.10327938110636131
+        ],
+        "ganho_empilhado": -0.01542,
+        "ic_ganho_empilhado": [
+          -0.0258549922130591,
+          -0.005676534331770173
+        ]
+      },
+      "gpt": {
+        "auc_cru": 0.54058,
+        "brier_cru": 0.10738,
+        "p_media_cru": 0.14623,
+        "brier_recal": 0.10307,
+        "auc_empilhado_lgbm": 0.67169,
+        "taxa_obs": 0.11662,
+        "usd_por_mil": 0.16167,
+        "lat_p50_s": 3.7505,
+        "lat_p95_s": 5.7222,
+        "brl_por_dia_base": 13.1178,
+        "brl_por_ano_base_diario": 4787.99605,
+        "dif_auc_vs_lgbm": -0.13986,
+        "ic_dif_auc_vs_lgbm": [
+          -0.18166870667037163,
+          -0.09860825874781584
+        ],
+        "ganho_empilhado": -0.00875,
+        "ic_ganho_empilhado": [
+          -0.01673019658686955,
+          -0.0009839289663356086
+        ]
+      },
+      "gemini": {
+        "auc_cru": 0.52678,
+        "brier_cru": 0.1417,
+        "p_media_cru": 0.21279,
+        "brier_recal": 0.10315,
+        "auc_empilhado_lgbm": 0.67342,
+        "taxa_obs": 0.11662,
+        "usd_por_mil": 0.18069,
+        "lat_p50_s": 1.283,
+        "lat_p95_s": 1.6141,
+        "brl_por_dia_base": 14.66158,
+        "brl_por_ano_base_diario": 5351.47646,
+        "dif_auc_vs_lgbm": -0.15367,
+        "ic_dif_auc_vs_lgbm": [
+          -0.19074403720026695,
+          -0.11498807300378992
+        ],
+        "ganho_empilhado": -0.00703,
+        "ic_ganho_empilhado": [
+          -0.015211187844541155,
+          0.001319838489672042
+        ]
+      },
+      "haiku": {
+        "auc_cru": 0.54026,
+        "brier_cru": 0.10476,
+        "p_media_cru": 0.12381,
+        "brier_recal": 0.10328,
+        "auc_empilhado_lgbm": 0.66892,
+        "taxa_obs": 0.11662,
+        "usd_por_mil": 0.14441,
+        "lat_p50_s": 1.6415,
+        "lat_p95_s": 2.9431,
+        "brl_por_dia_base": 11.71762,
+        "brl_por_ano_base_diario": 4276.93118,
+        "dif_auc_vs_lgbm": -0.14018,
+        "ic_dif_auc_vs_lgbm": [
+          -0.17988216134395787,
+          -0.10232110695793914
+        ],
+        "ganho_empilhado": -0.01153,
+        "ic_ganho_empilhado": [
+          -0.02090181131276931,
+          -0.0018384030713255257
+        ]
+      }
+    },
+    "n_base_projecao": 14753,
+    "cambio_brl_usd": 5.5,
+    "bootstrap_B": 1000,
+    "nota": "LLMs com a mesma ficha tipada do LightGBM; recalibrado e empilhado por validação cruzada em 2 dobras"
   }
 }

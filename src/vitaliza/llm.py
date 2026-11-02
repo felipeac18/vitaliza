@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import os
+import threading
 import time
 from datetime import datetime
 from pathlib import Path
@@ -27,6 +28,7 @@ MODELOS = {
 }
 CHAVE_POR_MODELO = {"jev": "TYPESAFE_API_KEY"}
 TETO_RODADA_USD = 2.0  # acima disso, avisar o Felipe antes (kickoff)
+_TRAVA = threading.Lock()  # chamadas em paralelo gravam no mesmo JSONL
 
 
 def _chave(nome: str) -> str:
@@ -53,7 +55,10 @@ def gasto_total(tarefa: str | None = None) -> float:
         return 0.0
     tot = 0.0
     for linha in LOG.read_text(encoding="utf-8").splitlines():
-        r = json.loads(linha)
+        try:
+            r = json.loads(linha)
+        except json.JSONDecodeError:
+            continue
         if tarefa is None or r.get("tarefa") == tarefa:
             tot += r.get("custo_usd") or 0.0
     return tot
@@ -64,7 +69,7 @@ JEV = "~typesafe/jev-latest"  # modelo de decisões (não gera texto); o jev-rou
 
 def _registrar(reg: dict) -> None:
     LOG.parent.mkdir(parents=True, exist_ok=True)
-    with LOG.open("a", encoding="utf-8") as f:
+    with _TRAVA, LOG.open("a", encoding="utf-8") as f:
         f.write(json.dumps(reg, ensure_ascii=False) + "\n")
 
 

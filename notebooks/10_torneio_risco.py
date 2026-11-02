@@ -133,7 +133,7 @@ viz.record("torneio_risco", {
     "arena_n": int(len(am)), "ponderacao": "peso_ipw × peso_amostra", "taxa_treino_dada_aos_llms": taxa_treino,
     "taxa_observada_ipw": float(np.average(y, weights=w)), "cobertura_respostas": cobertura,
     "modelos": {m: llm.MODELOS.get(m, llm.JEV) for m in MOTORES},
-    "placar": {m: {k: (None if pd.isna(v) else (v if isinstance(v, list) else round(float(v), 5)))
+    "placar": {m: {k: (v if isinstance(v, list) else (None if pd.isna(v) else round(float(v), 5)))
                    for k, v in r.items()} for m, r in placar_final.iterrows()},
     "n_base_projecao": N_BASE, "cambio_brl_usd": CAMBIO, "bootstrap_B": B,
     "nota": "LLMs com a mesma ficha tipada do LightGBM; recalibrado e empilhado por validação cruzada em 2 dobras",

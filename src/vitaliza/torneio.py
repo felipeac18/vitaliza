@@ -78,6 +78,8 @@ def rodar(arena: pd.DataFrame, dicionario: dict, taxa_base: dict, motores=("jev"
           workers: int = 16, limite: int | None = None) -> pd.DataFrame:
     """Roda os motores na amostra da arena, com cache por (user_id, motor)."""
     cache = pd.read_parquet(CACHE) if CACHE.exists() else pd.DataFrame(columns=["user_id", "motor"])
+    if len(cache) and "erro" in cache:  # falhas voltam para a fila (erro de rede/log não é resposta do motor)
+        cache = cache[cache["erro"].isna()]
     feitos = set(zip(cache["user_id"], cache["motor"])) if len(cache) else set()
     am = arena[arena["amostra_arena"]]
     if limite:
