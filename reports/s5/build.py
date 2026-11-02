@@ -156,7 +156,6 @@ if __name__ == "__main__":
     rep = render("report.html.j2", "report_s5.html")
     deck = render("deck.html.j2", "deck_s5.html")
     rev = render("Revisao_Grupo.md.j2", "Revisao_Grupo.md")
-    (REPO.parent / "Entregaveis Semana 5" / "Revisao_Grupo.md").write_text(rev.read_text(encoding="utf-8"), encoding="utf-8")
     (HERE / "numeros_usados.json").write_text(json.dumps(sorted(USED), ensure_ascii=False, indent=1), encoding="utf-8")
     print("html ok", rep.name, deck.name, "| números citados:", len(USED))
     if "--pdf" in sys.argv:

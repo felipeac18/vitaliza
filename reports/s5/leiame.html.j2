@@ -1,0 +1,48 @@
+{% from "_macros.j2" import foot %}
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Vitaliza · S5 · Leia-me</title>
+<link rel="stylesheet" href="vitaliza-doc.css">
+<link rel="stylesheet" href="report-layout.css">
+</head>
+<body>
+<section class="page">
+  <header>
+    <div class="kicker">Semana 5 · Leia-me</div>
+    <h1>Vitaliza: o que está nesta pasta e onde encontrar cada item do guia</h1>
+    <p class="subhead">Felipe Cordeiro · MBA em IA e Dados · Inteli · Módulo 2 · entrega da Semana 5 (v2, 02/11/2026). Dados até 30/09/2026.</p>
+  </header>
+  <div class="body" style="font-size:14px;line-height:21px">
+    <h2>Arquivos</h2>
+    <table>
+      <tr><th style="width:27%">Pasta</th><th style="width:38%">Arquivo</th><th>O que é</th></tr>
+      <tr><td>Trilha de Negócios</td><td>Vitaliza_S5_Customer_Segmentation_Report.pdf</td><td>Relatório executivo, {{ paginas_report }} páginas A4</td></tr>
+      <tr><td>Trilha de Tecnologia</td><td>Vitaliza_S5_EDA_Mini_Deck.pdf</td><td>Mini deck da EDA, {{ paginas_deck }} slides</td></tr>
+      <tr><td></td><td>Vitaliza_S5_EDA_Notebooks.pdf</td><td>Os 7 notebooks executados, com código e gráficos ({{ paginas_nb }} páginas)</td></tr>
+      <tr><td></td><td>Vitaliza_S5_Mini_Deck_HTML.zip</td><td>O mesmo deck em HTML (reveal.js): descompacte e abra <span class="mono">index.html</span></td></tr>
+      <tr><td></td><td>Vitaliza_S5_Codigo.zip</td><td>Código reproduzível: módulos, notebooks, testes, <span class="mono">results.json</span> e README. Os dados brutos do case não vão junto</td></tr>
+    </table>
+
+    <h2 style="margin-top:6mm">Onde está cada item do guia</h2>
+    <table>
+      <tr><th style="width:42%">Item do guia (Semana 5)</th><th>Onde</th></tr>
+      <tr><td>3–4 segmentos com cartões de persona</td><td>Report p. 6–8 · deck slides 5–6</td></tr>
+      <tr><td>Hipóteses de drivers de churn por segmento</td><td>Report p. 7–8 (linha "Por que sai [H]") e p. 11 · diagnóstico de 2026 nas p. 4–5</td></tr>
+      <tr><td>Priorização preliminar (imediato × monitorar)</td><td>Report p. 11 · deck slide 8</td></tr>
+      <tr><td>Visualizações vindas da EDA</td><td>Todos os gráficos do report e do deck saem dos notebooks</td></tr>
+      <tr><td>Limitações da análise</td><td>Report p. 12</td></tr>
+      <tr><td>EDA: carrega, limpa e visualiza</td><td>Notebooks 01 e 02 · report p. 3</td></tr>
+      <tr><td>Padrões e correlações com churn</td><td>Notebook 03 (churn, reajuste) e 05 (campanha) · report p. 4–5 e 9–10</td></tr>
+      <tr><td>Sustentação empírica da segmentação</td><td>Notebook 04 (estabilidade, árvore em holdout, validação no grupo controle)</td></tr>
+      <tr><td>História analítica em mini deck</td><td>Deck, 9 slides</td></tr>
+    </table>
+
+    <h2 style="margin-top:6mm">Como ler os números</h2>
+    <p>Todo número do report e do deck vem de <span class="mono">results.json</span>, gravado pelos notebooks; nada é digitado à mão. [H] marca hipótese; n.s. marca efeito não significativo; valores em R$ são preliminares. As três perguntas ao professor estão na p. 13 do report.</p>
+  </div>
+  {{ foot("vitaliza/reports/s5. Repositório no GitHub privado até a confirmação de que o material do case pode ser público.") }}
+</section>
+</body>
+</html>

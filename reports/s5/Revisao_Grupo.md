@@ -1,6 +1,6 @@
 # Vitaliza S5 · revisão com o grupo (v2 de 02/11)
 
-**Arquivos:** `Entregaveis Semana 5/Trilha de Negocios/Vitaliza_S5_Customer_Segmentation_Report.pdf` (12 p.) · `Entregaveis Semana 5/Trilha de Tecnologia/Vitaliza_S5_EDA_Mini_Deck.pdf` (9 slides) + `deck_html/index.html` + `notebooks/` + `vitaliza_repo.zip`. Repositório privado: https://github.com/felipeac18/vitaliza (CI ativo). Todo número vem de `results.json`.
+**Arquivos da entrega (`Entregaveis Semana 5/`):** `00_LEIA-ME.pdf`; Negócios: report (13 p.); Tecnologia: deck PDF (9 slides), notebooks em PDF, deck HTML (zip) e código (zip). Repositório privado: https://github.com/felipeac18/vitaliza (CI ativo). Todo número vem de `results.json`. Esta nota é interna e fica no repositório.
 
 ## 5 achados
 1. **A base fecha com o enunciado:** 14.753 pagantes em 30/09 em três públicos (P1 6.107, P2 6.396, R 2.250). Para 84% dos anuais, "sair em 60 dias" é impossível.
