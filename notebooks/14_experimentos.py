@@ -1,18 +1,24 @@
 # %% [markdown]
-# # 14 · Desenho dos experimentos: E1, E2 e holdout permanente (S10)
+# # 14 · Desenho dos experimentos: E1, E2, E3 e holdout permanente (S10)
 #
 # **Pergunta:** com a base de 30/09, quais efeitos os 2 experimentos do plano conseguem detectar, em quanto tempo, e
 # com que regra a decisão muda?
 #
-# - **E1 · cupom opt-in × desafio no mensal (P1), 80/20.** Confirma a decisão 29: o desafio é o padrão no mensal.
+# - **E1 · cupom opt-in × desafio no mensal (P1), 80/20.** Objetivo primário: **medir o resgate r**, o desconhecido
+#   que decide se o cupom paga; a saída entra como guardrail e como gate de valor esperado.
 # - **E2 · WhatsApp para o público com renovação desligada (R), 50/50.** O desfecho é o religamento.
+# - **E3 · ligação do CS nos R de maior valor com renovação em 60 dias, 50/50 [H].** Separado antes do E2.
 # - **Holdout permanente de 10%.** Ninguém dele recebe contato; mede o lucro incremental da política π.
 # - **Interação braço × tercil de p̂.** É a regra do CFO (cupom só para p̂ alto), tratada como hipótese **[H]**
 #   (plano, seção 6).
 #
 # **Mesmo desenho da π.** Os braços saem de `politica.decidir` na carteira de 30/09 (sorteios por hash do user_id,
 # holdout retirado antes): os tamanhos aqui são os da carteira gravada pelo notebook 12, não uma conta à parte.
-# O valor de um cliente retido é **um só**, `politica.valor_retencao` com `premissas.json`, no E1, no E2 e no holdout.
+# O valor de um cliente retido é **um só**, `politica.valor_retencao` com `premissas.json`, no E1, E2, E3 e holdout.
+#
+# **Gates.** Um gate "limite inferior do IC acima do break-even" quase nunca passa com efeitos do tamanho de agosto.
+# Por isso cada teste reporta o **poder contra o gate** e decide por **valor esperado**: estimativa pontual acima do
+# break-even, com o IC80% unilateral excluindo dano (efeito < 0) [H: tolerância de 20% de risco de dano].
 #
 # **Convenções**
 # - Teste z bicaudal para diferença de proporções, α = 5%, poder de 80%.
@@ -139,8 +145,9 @@ e1[["desenho", "n_t", "n_c", "mde_pp", "mde_relativo", "poder_no_efeito_ref", "p
 # %% [markdown]
 # **Leitura** (números em `results.json: experimentos.e1`)
 # - O 80/20 custa poder: o MDE sobe em relação ao 50/50, em troca de um braço cupom que cabe no orçamento.
-# - O break-even fica acima do MDE do 80/20: se o efeito real for o de agosto, o teste tem boa chance de **descartar**
-#   o cupom (`p_confirmar_desafio`). É isso que confirma a decisão 29.
+# - Com o r do clique, o break-even fica acima do efeito de agosto: se o efeito real for esse, o teste tende a
+#   **descartar** o cupom (`p_confirmar_desafio`). Mas o break-even depende de r, que ninguém observou: por isso o
+#   objetivo primário do E1 passa a ser medir r (seção "Poder contra o gate").
 
 # %% [markdown]
 # ### Interação braço × tercil de p̂ (regra do CFO) [H]
@@ -187,7 +194,7 @@ inter.round(3)
 # mexeram no religamento em agosto (`campanha.religamento_desligados_desafio`, n.s.).
 #
 # **Desenho (o mesmo de `politica.decidir`)**
-# - Unidade: assinante R em 30/09 fora do holdout.
+# - Unidade: assinante R em 30/09 fora do holdout e fora do grupo do E3 (separado antes do sorteio).
 # - Sorteio 50/50 por hash do user_id (`premissas.fracao_braco_whatsapp_R`): WhatsApp × nenhum contato.
 # - Teto de 1.500 mensagens por mês (`premissas.teto_whatsapp_mes`): o braço cabe com folga.
 #
@@ -198,7 +205,7 @@ inter.round(3)
 # %%
 p0_e2 = C["religamento_desligados_desafio"]["p_c"]
 push_e2 = C["religamento_desligados_desafio"]
-r_fora = cart[(cart.publico == "R") & (cart.braco != "holdout")]
+r_fora = cart[(cart.publico == "R") & cart.experimento.str.startswith("E2")]
 v_R = float(r_fora.valor_retencao_brl.mean())
 be_e2 = (c["custo_whatsapp"] + c["custo_fadiga_contato"]) / v_R
 nt2, nc2 = N_EXP.get("E2-WhatsApp", 0), N_EXP.get("E2-controle", 0)
@@ -218,6 +225,45 @@ e2.round(3)
 #   sim se ele funciona sem efeito colateral.
 # - Só um efeito grande em relação à taxa-base aparece em uma onda (ver `mde_relativo`).
 # - O braço WhatsApp usa menos que o teto mensal e deixa folga no canal.
+
+# %% [markdown]
+# ## E3 · ligação do CS nos R de maior valor [H]
+#
+# **Hipótese.** Uma ligação do time de CS aumenta o religamento entre os R de maior valor com renovação próxima.
+# A ligação nunca foi testada: uplift zero no base (`premissas.uplift_cs`); o custo entra no custo do aprendizado.
+#
+# **Desenho (o mesmo de `politica.decidir`).** Os `premissas.n_grupo_cs_E3` R fora do holdout de maior valor de
+# retenção, com renovação em até `premissas.janela_renovacao_cs_dias`, separados **antes** do sorteio do E2.
+# Duas opções de controle, escolhidas pelo MDE:
+# - **A · 50/50 dentro do grupo** (sorteio por hash): metade liga, metade é controle.
+# - **B · todos ligam, controle = holdout** com o mesmo perfil (R no holdout, renovação na janela, valor ≥ o menor
+#   valor do grupo).
+#
+# **Desfecho.** Religou a renovação até a data de renovação. **Break-even** = (custo do CS + fadiga) ÷ valor de
+# retenção médio do grupo.
+
+# %%
+g3 = cart[cart.experimento.isin(["E3-ligação", "E3-controle", "E3-excedente"])]
+nt3, nc3 = int((g3.experimento == "E3-ligação").sum()), int((g3.experimento == "E3-controle").sum())
+v_E3 = float(g3.valor_retencao_brl.mean())
+be_e3 = (c["custo_cs"] + c["custo_fadiga_contato"]) / v_E3
+sc = score.set_index("user_id")
+hold_R = cart[(cart.publico == "R") & (cart.braco == "holdout")]
+hold_R = hold_R[(hold_R.user_id.map(sc["dias_ate_renovacao"]) <= c["janela_renovacao_cs_dias"])
+                & (hold_R.valor_retencao_brl >= g3.valor_retencao_brl.min())]
+n_hold_e3 = int(len(hold_R))
+e3 = pd.DataFrame([linha("A · 50/50 dentro do grupo (desenho da π)", nt3, nc3, p0_e2, +1),
+                   linha("B · todos ligam, controle do holdout", len(g3), max(n_hold_e3, 1), p0_e2, +1)])
+e3_escolha = e3.loc[e3.mde_pp.idxmin(), "desenho"]
+print(f"grupo {len(g3)} | ligações {nt3} | controle {nc3} | holdout com o mesmo perfil {n_hold_e3} | "
+      f"break-even {be_e3*100:.1f} p.p. | escolha pelo MDE: {e3_escolha}")
+e3.round(3)
+
+# %% [markdown]
+# **Leitura**
+# - O holdout tem poucos R com o mesmo perfil: o controle interno (A) dá o menor MDE e é o desenho da π.
+# - Com R$ 18 por ligação, o break-even é alto: o E3 só paga se a ligação mudar muito o religamento. É um teste de
+#   aprendizado, com custo declarado no P&L; o CS usa só a parte do teto que o desenho pede.
 
 # %% [markdown]
 # ## Holdout permanente de 10%
@@ -271,6 +317,61 @@ hold.round(3)
 #   aprendizado (`politica.carteira_30_09.custo_aprendizado_brl`).
 
 # %% [markdown]
+# ## Poder contra o gate
+# - **Gate antigo (IC):** o limite inferior do IC95% bicaudal do efeito passa o break-even. Poder =
+#   Φ((δ − be)/se − z_0,975); efeito para 80% = be + (z_0,975 + z_0,80) × se.
+# - **Gate de valor esperado [H]:** estimativa pontual ≥ break-even **e** IC80% unilateral acima de zero (exclui dano).
+#   Poder = Φ((δ − max(be, z_0,80 × se))/se); efeito para 80% = max(be, z_0,80 × se) + z_0,80 × se.
+# - **E1, objetivo primário = r.** O cupom vira candidato a padrão se o limite superior do IC95% unilateral de r̂
+#   ficar abaixo do r de break-even (calculado com o efeito de agosto e refeito com o do teste). Reporta-se a precisão de
+#   r̂, o poder para afirmar r < r_be e o poder para afirmar r > r_be se o verdadeiro for o clique.
+
+# %%
+Z80, Z95U = norm.ppf(0.80), norm.ppf(0.95)
+
+
+def gates(nome, p0, delta_ref, be_, n_t, n_c, sentido):
+    p1 = p0 + sentido * delta_ref
+    se = se_dif(p1, p0, n_t, n_c)
+    lim = max(be_, Z80 * se)
+    return {"teste": nome, "n_t": n_t, "n_c": n_c, "efeito_ref_pp": 100 * delta_ref, "break_even_pp": 100 * be_,
+            "se_pp": 100 * se,
+            "poder_gate_ic_no_ref": float(norm.cdf((delta_ref - be_) / se - Z_A)),
+            "efeito_80pct_gate_ic_pp": 100 * (be_ + (Z_A + Z_B) * se),
+            "poder_gate_valor_no_ref": float(norm.cdf((delta_ref - lim) / se)),
+            "efeito_80pct_gate_valor_pp": 100 * (lim + Z80 * se),
+            "poder_gate_valor_no_break_even": float(norm.cdf((be_ - lim) / se))}
+
+
+ref_e1 = -obs_e1["efeito"]                        # redução extra cupom − desafio em agosto
+ref_e2 = max(push_e2["efeito"], 0.0)              # religamento por push/e-mail em agosto (n.s.)
+gate_tab = pd.DataFrame([
+    gates("E1 · cupom − desafio (saída)", p0_e1, ref_e1, be["reducao_extra_necessaria"], n_b, n_a, -1),
+    gates("E2 · WhatsApp (religamento)", p0_e2, ref_e2, be_e2, nt2, nc2, +1),
+    gates("E3 · ligação CS (religamento)", p0_e2, ref_e2, be_e3, nt3, nc3, +1)])
+
+# E1: medir r
+r_clique, r_be = c["resgate_r"], be["r_break_even"]
+se_r = lambda r: np.sqrt(r * (1 - r) / n_b)
+r_80 = r_be
+for _ in range(60):  # r verdadeiro com 80% de poder para concluir r < r_be
+    r_80 = r_be - (Z95U + Z_B) * se_r(max(r_80, 1e-4))
+e1_r = {"n_braco_B": n_b, "r_clique": r_clique, "r_break_even": r_be,
+        "meia_largura_ic95_no_clique_pp": 100 * Z_A * se_r(r_clique),
+        "poder_r_acima_break_even_se_r_igual_clique": float(norm.cdf((r_clique - r_be) / se_r(r_clique) - Z95U)),
+        "r_max_com_80pct_para_concluir_abaixo_do_break_even": float(r_80),
+        "nota": "r_be usa a redução extra de agosto; no fim do teste é refeito com a redução medida no E1"}
+gate_tab.round(3), e1_r
+
+# %% [markdown]
+# **Leitura**
+# - O gate antigo exigiria efeitos bem acima dos de agosto (`efeito_80pct_gate_ic_pp`): na prática nunca passaria.
+# - O gate de valor esperado tem ~50% de poder quando o efeito real é exatamente o break-even (é o ponto de
+#   indiferença) e passa a ter 80% logo acima dele; abaixo do break-even, não passar é a resposta certa.
+# - No E1, medir r é o que separa "cupom paga" de "cupom não paga": com o braço B, r̂ tem precisão de poucos p.p.,
+#   suficiente para distinguir o clique do r de break-even.
+
+# %% [markdown]
 # ## Duração, guardrails e critério de decisão
 
 # %%
@@ -279,6 +380,7 @@ duracao = {
            "nota": "sorteio + envio na semana 0; janela de 2 meses-calendário; +1 semana de fechamento [H]. "
                    "Leitura de guardrail no dia 30, sem olhar eficácia"},
     "E2": {"ondas": 1, "semanas": SEMANAS, "nota": "1 envio de WhatsApp na semana 0 (cabe no teto mensal); mesma janela do E1"},
+    "E3": {"ondas": 1, "semanas": SEMANAS, "nota": "ligações até o dia 7 (cabe no teto de 300/mês); desfecho até a renovação"},
     "holdout": {"ondas": "contínuo", "semanas": "leitura a cada 2 meses; leitura de lucro em 6 e 12 meses",
                 "nota": "permanente; revisão do tamanho em 12 meses"},
 }
@@ -299,22 +401,35 @@ guardrails = {
         "não perturbe: saída antecipada ou pedido de reembolso no braço WhatsApp acima do controle com IC95% "
         "unilateral acima de zero (o sinal de agosto no anual parado: campanha.anual_ligado_parado_qualquer)",
         "bloqueio ou denúncia do número de WhatsApp > 2% dos envios [H]",
-        "texto: mensagem reprovada nos guardrails da GenAI não sai; > 1% de reprovação pausa o lote [H]",
+        "texto: mensagem reprovada nos guardrails da GenAI não sai. O gate vale para a reprovação FINAL (depois de "
+        "retry e fallback de template): > 1% pausa o lote [H]. A reprovação na 1ª tentativa (genai.guardrails."
+        "aprovacao_deterministica_json_valido) é só alerta para revisar o prompt se passar de 5% [H]: com ~60 "
+        "mensagens, 1 reprovação já dá 1,6%, e o cliente só vê a versão final",
+    ],
+    "E3": [
+        "não perturbe: saída antecipada ou reembolso no braço ligação acima do controle (IC95% unilateral > 0)",
+        "reclamação sobre a ligação > 2% dos atendidos [H]",
     ],
     "holdout": [
         "nenhum de parada por eficácia: o holdout só é revisto na revisão anual",
-        "pausa se o churn do holdout passar o do tratado em mais de 2 MDE por 2 ondas seguidas [H] (sinal de dano da π)",
+        "pausa se o churn do TRATADO superar o do holdout com IC95% unilateral acima de zero em 2 ondas seguidas [H] "
+        "(sinal de dano da π)",
     ],
 }
 criterios = {
-    "E1": "Parada = break-even (politica.break_even_cupom). O cupom vira padrão no P1 (ou no T3) só se o limite "
-          "inferior do IC95% da redução cupom − desafio superar o break-even; caso contrário o desafio fica "
-          "confirmado (decisão 29). O break-even é recalculado com o resgate observado no teste.",
+    "E1": "Objetivo primário: medir o resgate r. O cupom vira candidato a padrão se o limite superior do IC95% "
+          "unilateral de r̂ ficar abaixo do r de break-even (refeito com a redução medida) E o gate de valor esperado "
+          "passar: redução cupom − desafio pontual ≥ break-even (politica.break_even_cupom com r̂) e IC80% unilateral "
+          "acima de zero. Guardrail: saída do braço cupom acima da do desafio (IC95% unilateral > 0) para o teste. "
+          "Caso contrário, o desafio fica confirmado (decisão 29).",
     "E1_interacao": "Exploratória [H]. Se a interação contínua braço × logit(p̂) tiver p < 0,05 e o cupom pagar no "
                     "T3, a π passa a oferecer cupom só acima do limiar de p̂. Caso contrário, a regra do cientista de "
                     "dados (limite inferior do IC > 0) continua.",
-    "E2": "WhatsApp entra na π para o R se o religamento subir com IC95% acima do break-even e nenhum guardrail "
-          "disparar. Com efeito n.s., o R fica fora de contato (efeito zero no base, premissas.uplift_whatsapp_R).",
+    "E2": "Gate de valor esperado: WhatsApp entra na π para o R se o aumento de religamento pontual ≥ break-even e o "
+          "IC80% unilateral ficar acima de zero, sem guardrail disparado. Caso contrário, o R fica fora de contato "
+          "(efeito zero no base, premissas.uplift_whatsapp_R).",
+    "E3": "Gate de valor esperado, como no E2, com o break-even da ligação (custo do CS + fadiga ÷ valor do grupo). "
+          "Sem passar, o CS volta para fora da π; o custo do teste fica no custo do aprendizado.",
     "holdout": "Lucro incremental acumulado (tratado − holdout) por cliente, com IC95% agrupado por usuário. A π "
                "segue se o IC do lucro em 6 meses excluir perda maior que o custo da IA (premissas.genai_mes) [H]; "
                "se o IC ficar todo abaixo de zero, a π volta para revisão.",
@@ -330,11 +445,14 @@ for d in np.linspace(0, 0.07, 71):
     curvas.append({"exp": "E1 · cupom − desafio (P1, 80/20)", "efeito_pp": d * 100, "poder": poder(p0_e1, -d, n_b, n_a)})
 for d in np.linspace(0, 0.07, 71):
     curvas.append({"exp": "E2 · WhatsApp − controle (R, 50/50)", "efeito_pp": d * 100, "poder": poder(p0_e2, d, nt2, nc2)})
+for d in np.linspace(0, 0.14, 141):
+    curvas.append({"exp": "E3 · ligação CS − controle (R de maior valor, 50/50)", "efeito_pp": d * 100,
+                   "poder": poder(p0_e2, d, nt3, nc3)})
 curvas = pd.DataFrame(curvas)
 base_ch = alt.Chart(curvas).encode(
     x=alt.X("efeito_pp:Q", title="Efeito real (p.p., em módulo)"),
     y=alt.Y("poder:Q", title="Poder", axis=alt.Axis(format="%")),
-    color=alt.Color("exp:N", title=None, scale=alt.Scale(range=[DATA["valor"], DATA["retencao"]]),
+    color=alt.Color("exp:N", title=None, scale=alt.Scale(range=[DATA["valor"], DATA["retencao"], viz.PERSONAS[0]]),
                     legend=alt.Legend(orient="bottom", direction="vertical", labelLimit=400)))
 regra = alt.Chart(pd.DataFrame({"y": [PODER]})).mark_rule(strokeDash=[4, 4], color=DATA["neutro"]).encode(y="y:Q")
 be_rule = alt.Chart(pd.DataFrame({"x": [100 * be["reducao_extra_necessaria"]], "rot": ["break-even do cupom (r base)"]})).mark_rule(
@@ -343,9 +461,9 @@ be_txt = be_rule.mark_text(align="left", dx=4, dy=-120, color=DATA["risco"], fon
 f = lambda v: f"{v:.1f}".replace(".", ",")
 mde_e1, mde_e2 = e1_rec["mde_pp"], e2.iloc[0]["mde_pp"]
 graf = (base_ch.mark_line(strokeWidth=2.5) + regra + be_rule + be_txt).properties(
-    width=560, height=300,
-    title=alt.Title(f"E1 e E2 têm 80% de poder a partir de {f(mde_e1)} e {f(mde_e2)} p.p.; o cupom só paga acima de "
-                    f"{f(100 * be['reducao_extra_necessaria'])} p.p.",
+    width=620, height=300,
+    title=alt.Title(f"E1, E2 e E3 têm 80% de poder a partir de {f(mde_e1)}, {f(mde_e2)} e {f(e3.iloc[0]['mde_pp'])} p.p.; "
+                    f"o cupom só paga acima de {f(100 * be['reducao_extra_necessaria'])} p.p.",
                     subtitle="Base de 30/09, braços de politica.decidir (holdout de 10% fora); α = 5% bicaudal"))
 viz.save_svg(graf, "14_poder_experimentos")
 graf
@@ -382,6 +500,8 @@ viz.record("experimentos", {
         "break_even_fonte": "politica.break_even_cupom (mesmo valor de retenção da π; = politica.break_even)",
         "n_elegivel": int(n_elig_P1), "desenhos": _df(e1),
         "recomendado": "P1 elegível (fora do holdout) · 80/20 (desenho da π)",
+        "objetivo_primario": "medir o resgate r (break-even r contra clique observado); saída como guardrail e gate "
+                             "de valor esperado",
         "duracao": duracao["E1"], "guardrails": guardrails["todos"] + guardrails["E1"], "criterio": criterios["E1"],
     },
     "interacao_cfo": {
@@ -405,9 +525,27 @@ viz.record("experimentos", {
         "break_even_aumento": be_e2,
         "break_even_fonte": "(premissas.custo_whatsapp + premissas.custo_fadiga_contato) ÷ politica.valor_retencao (R)",
         "teto_whatsapp_mes": c["teto_whatsapp_mes"], "n_whatsapp": int(nt2), "n_controle": int(nc2),
+        "nota_e3": "os R do E3 saem antes do sorteio; o E2 sorteia no restante do R fora do holdout",
         "desenhos": _df(e2), "recomendado": "R fora do holdout · 50/50 (desenho da π)",
         "duracao": duracao["E2"], "guardrails": guardrails["todos"] + guardrails["E2"], "criterio": criterios["E2"],
     },
+    "e3": {
+        "hipotese": "[H] a ligação do CS aumenta o religamento entre os R de maior valor com renovação próxima",
+        "unidade": "os n_grupo_cs_E3 R de maior valor de retenção, fora do holdout, renovação em até "
+                   "janela_renovacao_cs_dias; separados antes do sorteio do E2",
+        "bracos": {"A": "nenhum contato", "B": "ligação do time de CS (e-mail de apoio se não atender)"},
+        "alocacao": "50/50 por hash dentro do grupo (escolhido pelo MDE contra o controle do holdout)",
+        "n_grupo": int(len(g3)), "n_ligacao": nt3, "n_controle": nc3, "n_holdout_mesmo_perfil": n_hold_e3,
+        "desenhos": _df(e3), "escolha": e3_escolha,
+        "taxa_base": p0_e2, "taxa_base_fonte": "campanha.religamento_desligados_desafio.p_c",
+        "valor_retencao_grupo_brl": v_E3, "break_even_aumento": be_e3,
+        "break_even_fonte": "(premissas.custo_cs + premissas.custo_fadiga_contato) ÷ politica.valor_retencao (grupo)",
+        "uplift_base": "zero (premissas.uplift_cs, [H]); custo no custo do aprendizado",
+        "duracao": duracao["E3"], "guardrails": guardrails["todos"] + guardrails["E3"], "criterio": criterios["E3"],
+    },
+    "gates": {"regra": "valor esperado: estimativa pontual ≥ break-even e IC80% unilateral > 0 [H]; o gate antigo "
+                       "(limite inferior do IC95% > break-even) fica só como referência de poder",
+              "tabela": _df(gate_tab), "e1_resgate": e1_r},
     "holdout": {
         "hipotese": "a política π gera lucro incremental contra não contatar ninguém",
         "unidade": "assinante ativo (P1, P2, R), sorteio por hash; novos entram no 1º corte",

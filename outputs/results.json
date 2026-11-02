@@ -8259,11 +8259,13 @@
         "total": 14753
       },
       "n_por_experimento": {
-        "E1-A": 4301,
-        "E1-B": 1085,
-        "E1-excedente": 23,
-        "E2-WhatsApp": 1031,
-        "E2-controle": 988,
+        "E1-A": 4373,
+        "E1-B": 1009,
+        "E1-excedente": 27,
+        "E2-WhatsApp": 873,
+        "E2-controle": 846,
+        "E3-controle": 145,
+        "E3-ligação": 155,
         "holdout": 1504
       }
     },
@@ -8275,7 +8277,7 @@
         "B": "só cupom opt-in (uma oferta por cliente)"
       },
       "alocacao": "80/20 por hash do user_id; fração reduzida antes do sorteio se não couber no orçamento",
-      "fracao_efetiva": 0.2,
+      "fracao_efetiva": 0.1866519485789448,
       "uplift_braco_B": "cupom de agosto (campanha.mensal_cupom), premissa [H]",
       "desfecho": "saiu em 2 meses-calendário após o envio (rótulo P1 do modelo)",
       "taxa_base": 0.11126373626373626,
@@ -8302,82 +8304,83 @@
         "r_base": 0.3289170506912442
       },
       "break_even_fonte": "politica.break_even_cupom (mesmo valor de retenção da π; = politica.break_even)",
-      "n_elegivel": 5386,
+      "n_elegivel": 5382,
       "desenhos": [
         {
           "desenho": "P1 elegível (fora do holdout) · 80/20 (desenho da π)",
-          "n_t": 1085,
-          "n_c": 4301,
+          "n_t": 1009,
+          "n_c": 4373,
           "p0": 0.111264,
-          "mde_pp": 2.856786,
-          "mde_relativo": 0.256758,
-          "poder_no_efeito_ref": 0.550471,
-          "p_confirmar_desafio": 0.668655,
+          "mde_pp": 2.934649,
+          "mde_relativo": 0.263756,
+          "poder_no_efeito_ref": 0.525616,
+          "p_confirmar_desafio": 0.645885,
           "escopo": "P1 elegível (fora do holdout)",
           "alocacao": "80/20 (desenho da π)"
         },
         {
           "desenho": "P1 elegível (fora do holdout) · 50/50 (referência)",
-          "n_t": 2693,
-          "n_c": 2693,
+          "n_t": 2691,
+          "n_c": 2691,
           "p0": 0.111264,
-          "mde_pp": 2.288149,
-          "mde_relativo": 0.205651,
-          "poder_no_efeito_ref": 0.759956,
-          "p_confirmar_desafio": 0.826287,
+          "mde_pp": 2.288958,
+          "mde_relativo": 0.205724,
+          "poder_no_efeito_ref": 0.759648,
+          "p_confirmar_desafio": 0.826011,
           "escopo": "P1 elegível (fora do holdout)",
           "alocacao": "50/50 (referência)"
         },
         {
           "desenho": "2/3 do P1 (T2 + T3) · 80/20 (desenho da π)",
-          "n_t": 723,
-          "n_c": 2867,
+          "n_t": 673,
+          "n_c": 2915,
           "p0": 0.111264,
-          "mde_pp": 3.461346,
-          "mde_relativo": 0.311094,
-          "poder_no_efeito_ref": 0.390545,
-          "p_confirmar_desafio": 0.498454,
+          "mde_pp": 3.553594,
+          "mde_relativo": 0.319385,
+          "poder_no_efeito_ref": 0.370966,
+          "p_confirmar_desafio": 0.478566,
           "escopo": "2/3 do P1 (T2 + T3)",
           "alocacao": "80/20 (desenho da π)"
         },
         {
           "desenho": "2/3 do P1 (T2 + T3) · 50/50 (referência)",
-          "n_t": 1795,
-          "n_c": 1795,
+          "n_t": 1794,
+          "n_c": 1794,
           "p0": 0.111264,
-          "mde_pp": 2.771909,
-          "mde_relativo": 0.24913,
-          "poder_no_efeito_ref": 0.585708,
-          "p_confirmar_desafio": 0.658105,
+          "mde_pp": 2.772635,
+          "mde_relativo": 0.249195,
+          "poder_no_efeito_ref": 0.585472,
+          "p_confirmar_desafio": 0.657862,
           "escopo": "2/3 do P1 (T2 + T3)",
           "alocacao": "50/50 (referência)"
         },
         {
           "desenho": "1/3 do P1 (T3) · 80/20 (desenho da π)",
-          "n_t": 362,
-          "n_c": 1434,
+          "n_t": 336,
+          "n_c": 1458,
           "p0": 0.111264,
-          "mde_pp": 4.769543,
-          "mde_relativo": 0.42867,
-          "poder_no_efeito_ref": 0.211015,
-          "p_confirmar_desafio": 0.282304,
+          "mde_pp": 4.899206,
+          "mde_relativo": 0.440324,
+          "poder_no_efeito_ref": 0.19982,
+          "p_confirmar_desafio": 0.270004,
           "escopo": "1/3 do P1 (T3)",
           "alocacao": "80/20 (desenho da π)"
         },
         {
           "desenho": "1/3 do P1 (T3) · 50/50 (referência)",
-          "n_t": 898,
-          "n_c": 898,
+          "n_t": 897,
+          "n_c": 897,
           "p0": 0.111264,
-          "mde_pp": 3.821734,
-          "mde_relativo": 0.343484,
-          "poder_no_efeito_ref": 0.337131,
-          "p_confirmar_desafio": 0.387595,
+          "mde_pp": 3.82368,
+          "mde_relativo": 0.343659,
+          "poder_no_efeito_ref": 0.336818,
+          "p_confirmar_desafio": 0.387238,
           "escopo": "1/3 do P1 (T3)",
           "alocacao": "50/50 (referência)"
         }
       ],
       "recomendado": "P1 elegível (fora do holdout) · 80/20 (desenho da π)",
+      "objetivo_primario": "medir o resgate r (break-even r contra clique observado); saída como guardrail e gate de valor esperado",
       "duracao": {
         "ondas": 1,
         "semanas": 9.7,
@@ -8390,7 +8393,7 @@
         "orçamento: o braço B já nasce dimensionado para resgate de 100% (premissas.resgate_reserva_orcamento); resgate observado acima de 2 × o clique [H] dispara revisão do r no P&L",
         "opt-out de push/e-mail ou reclamação no braço cupom ≥ 2× o desafio [H]"
       ],
-      "criterio": "Parada = break-even (politica.break_even_cupom). O cupom vira padrão no P1 (ou no T3) só se o limite inferior do IC95% da redução cupom − desafio superar o break-even; caso contrário o desafio fica confirmado (decisão 29). O break-even é recalculado com o resgate observado no teste."
+      "criterio": "Objetivo primário: medir o resgate r. O cupom vira candidato a padrão se o limite superior do IC95% unilateral de r̂ ficar abaixo do r de break-even (refeito com a redução medida) E o gate de valor esperado passar: redução cupom − desafio pontual ≥ break-even (politica.break_even_cupom com r̂) e IC80% unilateral acima de zero. Guardrail: saída do braço cupom acima da do desafio (IC95% unilateral > 0) para o teste. Caso contrário, o desafio fica confirmado (decisão 29)."
     },
     "interacao_cfo": {
       "hipotese": "[H] o ganho do cupom sobre o desafio cresce com p̂ (regra do CFO: cupom se p̂ > 0,33)",
@@ -8418,23 +8421,23 @@
       "desenhos": [
         {
           "alocacao": "80/20 (desenho da π)",
-          "n_t": 1085,
-          "n_c": 4301,
-          "se_interacao_pp": 2.3753,
-          "mde_interacao_pp": 6.654607,
-          "poder_na_interacao_observada": 0.124644,
-          "mde_cupom_menos_desafio_T3_pp": 5.860694,
-          "poder_T3_no_efeito_observado": 0.325187
+          "n_t": 1009,
+          "n_c": 4373,
+          "se_interacao_pp": 2.438092,
+          "mde_interacao_pp": 6.830524,
+          "poder_na_interacao_observada": 0.12042,
+          "mde_cupom_menos_desafio_T3_pp": 6.018442,
+          "poder_T3_no_efeito_observado": 0.308477
         },
         {
           "alocacao": "50/50 (referência)",
-          "n_t": 2693,
-          "n_c": 2693,
-          "se_interacao_pp": 1.967218,
-          "mde_interacao_pp": 5.511328,
-          "poder_na_interacao_observada": 0.162437,
-          "mde_cupom_menos_desafio_T3_pp": 4.696121,
-          "poder_T3_no_efeito_observado": 0.498486
+          "n_t": 2691,
+          "n_c": 2691,
+          "se_interacao_pp": 1.967949,
+          "mde_interacao_pp": 5.513376,
+          "poder_na_interacao_observada": 0.162348,
+          "mde_cupom_menos_desafio_T3_pp": 4.697757,
+          "poder_T3_no_efeito_observado": 0.498196
         }
       ],
       "criterio": "Exploratória [H]. Se a interação contínua braço × logit(p̂) tiver p < 0,05 e o cupom pagar no T3, a π passa a oferecer cupom só acima do limiar de p̂. Caso contrário, a regra do cientista de dados (limite inferior do IC > 0) continua."
@@ -8457,28 +8460,29 @@
         "p": 0.8661994000495339
       },
       "push_email_fonte": "campanha.religamento_desligados_desafio",
-      "valor_retencao_R_brl": 105.86398803006168,
-      "break_even_aumento": 0.008501474550008747,
+      "valor_retencao_R_brl": 102.77914276093495,
+      "break_even_aumento": 0.008756640460539807,
       "break_even_fonte": "(premissas.custo_whatsapp + premissas.custo_fadiga_contato) ÷ politica.valor_retencao (R)",
       "teto_whatsapp_mes": 1500,
-      "n_whatsapp": 1031,
-      "n_controle": 988,
+      "n_whatsapp": 873,
+      "n_controle": 846,
+      "nota_e3": "os R do E3 saem antes do sorteio; o E2 sorteia no restante do R fora do holdout",
       "desenhos": [
         {
           "desenho": "R fora do holdout · 50/50 (desenho da π)",
-          "n_t": 1031,
-          "n_c": 988,
+          "n_t": 873,
+          "n_c": 846,
           "p0": 0.055462,
-          "mde_pp": 3.215478,
-          "mde_relativo": 0.57976
+          "mde_pp": 3.517087,
+          "mde_relativo": 0.634141
         },
         {
           "desenho": "R só anual · 50/50",
-          "n_t": 961,
-          "n_c": 905,
+          "n_t": 873,
+          "n_c": 846,
           "p0": 0.055462,
-          "mde_pp": 3.362436,
-          "mde_relativo": 0.606257
+          "mde_pp": 3.517087,
+          "mde_relativo": 0.634141
         }
       ],
       "recomendado": "R fora do holdout · 50/50 (desenho da π)",
@@ -8492,9 +8496,9 @@
         "contaminação: cliente do holdout ou do controle que recebe contato de retenção > 1% do braço [H] interrompe o envio e corrige a lista",
         "não perturbe: saída antecipada ou pedido de reembolso no braço WhatsApp acima do controle com IC95% unilateral acima de zero (o sinal de agosto no anual parado: campanha.anual_ligado_parado_qualquer)",
         "bloqueio ou denúncia do número de WhatsApp > 2% dos envios [H]",
-        "texto: mensagem reprovada nos guardrails da GenAI não sai; > 1% de reprovação pausa o lote [H]"
+        "texto: mensagem reprovada nos guardrails da GenAI não sai. O gate vale para a reprovação FINAL (depois de retry e fallback de template): > 1% pausa o lote [H]. A reprovação na 1ª tentativa (genai.guardrails.aprovacao_deterministica_json_valido) é só alerta para revisar o prompt se passar de 5% [H]: com ~60 mensagens, 1 reprovação já dá 1,6%, e o cliente só vê a versão final"
       ],
-      "criterio": "WhatsApp entra na π para o R se o religamento subir com IC95% acima do break-even e nenhum guardrail disparar. Com efeito n.s., o R fica fora de contato (efeito zero no base, premissas.uplift_whatsapp_R)."
+      "criterio": "Gate de valor esperado: WhatsApp entra na π para o R se o aumento de religamento pontual ≥ break-even e o IC80% unilateral ficar acima de zero, sem guardrail disparado. Caso contrário, o R fica fora de contato (efeito zero no base, premissas.uplift_whatsapp_R)."
     },
     "holdout": {
       "hipotese": "a política π gera lucro incremental contra não contatar ninguém",
@@ -8585,11 +8589,114 @@
         "SRM: qui-quadrado da alocação (80/20 no E1, 50/50 no E2, 90/10 no holdout) com p < 0,001 interrompe e audita o sorteio (a campanha de 10/08 passou: campanha.srm_p)",
         "contaminação: cliente do holdout ou do controle que recebe contato de retenção > 1% do braço [H] interrompe o envio e corrige a lista",
         "nenhum de parada por eficácia: o holdout só é revisto na revisão anual",
-        "pausa se o churn do holdout passar o do tratado em mais de 2 MDE por 2 ondas seguidas [H] (sinal de dano da π)"
+        "pausa se o churn do TRATADO superar o do holdout com IC95% unilateral acima de zero em 2 ondas seguidas [H] (sinal de dano da π)"
       ],
       "criterio": "Lucro incremental acumulado (tratado − holdout) por cliente, com IC95% agrupado por usuário. A π segue se o IC do lucro em 6 meses excluir perda maior que o custo da IA (premissas.genai_mes) [H]; se o IC ficar todo abaixo de zero, a π volta para revisão."
     },
-    "figura": "outputs/figures/14_poder_experimentos.svg"
+    "figura": "outputs/figures/14_poder_experimentos.svg",
+    "e3": {
+      "hipotese": "[H] a ligação do CS aumenta o religamento entre os R de maior valor com renovação próxima",
+      "unidade": "os n_grupo_cs_E3 R de maior valor de retenção, fora do holdout, renovação em até janela_renovacao_cs_dias; separados antes do sorteio do E2",
+      "bracos": {
+        "A": "nenhum contato",
+        "B": "ligação do time de CS (e-mail de apoio se não atender)"
+      },
+      "alocacao": "50/50 por hash dentro do grupo (escolhido pelo MDE contra o controle do holdout)",
+      "n_grupo": 300,
+      "n_ligacao": 155,
+      "n_controle": 145,
+      "n_holdout_mesmo_perfil": 30,
+      "desenhos": [
+        {
+          "desenho": "A · 50/50 dentro do grupo (desenho da π)",
+          "n_t": 155,
+          "n_c": 145,
+          "p0": 0.055462,
+          "mde_pp": 9.910851,
+          "mde_relativo": 1.786956
+        },
+        {
+          "desenho": "B · todos ligam, controle do holdout",
+          "n_t": 300,
+          "n_c": 30,
+          "p0": 0.055462,
+          "mde_pp": 20.092929,
+          "mde_relativo": 3.622816
+        }
+      ],
+      "escolha": "A · 50/50 dentro do grupo (desenho da π)",
+      "taxa_base": 0.05546218487394958,
+      "taxa_base_fonte": "campanha.religamento_desligados_desafio.p_c",
+      "valor_retencao_grupo_brl": 123.54015142215802,
+      "break_even_aumento": 0.149748885581193,
+      "break_even_fonte": "(premissas.custo_cs + premissas.custo_fadiga_contato) ÷ politica.valor_retencao (grupo)",
+      "uplift_base": "zero (premissas.uplift_cs, [H]); custo no custo do aprendizado",
+      "duracao": {
+        "ondas": 1,
+        "semanas": 9.7,
+        "nota": "ligações até o dia 7 (cabe no teto de 300/mês); desfecho até a renovação"
+      },
+      "guardrails": [
+        "SRM: qui-quadrado da alocação (80/20 no E1, 50/50 no E2, 90/10 no holdout) com p < 0,001 interrompe e audita o sorteio (a campanha de 10/08 passou: campanha.srm_p)",
+        "contaminação: cliente do holdout ou do controle que recebe contato de retenção > 1% do braço [H] interrompe o envio e corrige a lista",
+        "não perturbe: saída antecipada ou reembolso no braço ligação acima do controle (IC95% unilateral > 0)",
+        "reclamação sobre a ligação > 2% dos atendidos [H]"
+      ],
+      "criterio": "Gate de valor esperado, como no E2, com o break-even da ligação (custo do CS + fadiga ÷ valor do grupo). Sem passar, o CS volta para fora da π; o custo do teste fica no custo do aprendizado."
+    },
+    "gates": {
+      "regra": "valor esperado: estimativa pontual ≥ break-even e IC80% unilateral > 0 [H]; o gate antigo (limite inferior do IC95% > break-even) fica só como referência de poder",
+      "tabela": [
+        {
+          "teste": "E1 · cupom − desafio (saída)",
+          "n_t": 1009,
+          "n_c": 4373,
+          "efeito_ref_pp": 2.182712,
+          "break_even_pp": 4.555384,
+          "se_pp": 1.016483,
+          "poder_gate_ic_no_ref": 9e-06,
+          "efeito_80pct_gate_ic_pp": 7.403147,
+          "poder_gate_valor_no_ref": 0.009793,
+          "efeito_80pct_gate_valor_pp": 5.410878,
+          "poder_gate_valor_no_break_even": 0.5
+        },
+        {
+          "teste": "E2 · WhatsApp (religamento)",
+          "n_t": 873,
+          "n_c": 846,
+          "efeito_ref_pp": 0.226277,
+          "break_even_pp": 0.875664,
+          "se_pp": 1.114575,
+          "poder_gate_ic_no_ref": 0.005502,
+          "efeito_80pct_gate_ic_pp": 3.998241,
+          "poder_gate_valor_no_ref": 0.26154,
+          "efeito_80pct_gate_valor_pp": 1.8761,
+          "poder_gate_valor_no_break_even": 0.477682
+        },
+        {
+          "teste": "E3 · ligação CS (religamento)",
+          "n_t": 155,
+          "n_c": 145,
+          "efeito_ref_pp": 0.226277,
+          "break_even_pp": 14.974889,
+          "se_pp": 2.668717,
+          "poder_gate_ic_no_ref": 0.0,
+          "efeito_80pct_gate_ic_pp": 22.451526,
+          "poder_gate_valor_no_ref": 0.0,
+          "efeito_80pct_gate_valor_pp": 17.220937,
+          "poder_gate_valor_no_break_even": 0.5
+        }
+      ],
+      "e1_resgate": {
+        "n_braco_B": 1009,
+        "r_clique": 0.1644585253456221,
+        "r_break_even": 0.07880027657963144,
+        "meia_largura_ic95_no_clique_pp": 2.2872556545033897,
+        "poder_r_acima_break_even_se_r_igual_clique": 0.9999999938406687,
+        "r_max_com_80pct_para_concluir_abaixo_do_break_even": 0.06018371509381833,
+        "nota": "r_be usa a redução extra de agosto; no fim do teste é refeito com a redução medida no E1"
+      }
+    }
   },
   "extracao": {
     "amostra_n": 50,
@@ -9319,7 +9426,8 @@
       "P1": "desafio (padrão, decisão 29 [H]); cupom só no braço B do E1 (80/20 por hash)",
       "P2 ativo": "desafio (decisão 28)",
       "P2 parado": "deixar quieto (zero atividade em todas as origens, decisão 30)",
-      "R": "só no E2: WhatsApp × controle, 50/50 por hash fora do holdout (uplift zero no base)",
+      "R": "E3: ligação do CS × controle (50/50 por hash) nos 300 de maior valor com renovação em 60 dias, separados antes do E2; E2: WhatsApp × controle (50/50 por hash) no restante (uplift zero no base)",
+      "canal": "P1/P2: e-mail no dia 0 + 1 push no dia 3; R: WhatsApp (E2) ou ligação do CS (E3)",
       "holdout": "10% permanente, por hash",
       "ganho": "p × uplift relativo do estrato × valor − custo de canal − custo de fadiga [H] (p em nível, decisão 42 [H])",
       "corte": "pico da curva de lucro esperado (ganho marginal > 0)",
@@ -9547,38 +9655,50 @@
           "P2 | contatar": 5196,
           "P2 | holdout": 572,
           "P2 | não contatar": 19,
-          "R | contatar": 1031,
-          "R | controle E2": 988,
+          "R | contatar": 1028,
+          "R | controle E2": 846,
+          "R | controle E3": 145,
           "R | holdout": 231,
           "deixar quieto | deixar quieto": 549,
           "deixar quieto | holdout": 60
         },
+        "por_canal": {
+          "e-mail": 10605,
+          "ligacao_cs": 155,
+          "whatsapp": 873
+        },
         "por_braco_contatados": {
-          "padrão": 9520,
-          "teste cupom": 1085,
-          "teste whatsapp": 1031
+          "padrão": 9596,
+          "teste cs": 155,
+          "teste cupom": 1009,
+          "teste whatsapp": 873
         },
         "por_experimento": {
-          "E1-A": 4301,
-          "E1-B": 1085,
-          "E1-excedente": 23,
-          "E2-WhatsApp": 1031,
-          "E2-controle": 988,
+          "E1-A": 4373,
+          "E1-B": 1009,
+          "E1-excedente": 27,
+          "E2-WhatsApp": 873,
+          "E2-controle": 846,
+          "E3-controle": 145,
+          "E3-ligação": 155,
           "holdout": 1504
         },
-        "fracao_e1_efetiva": 0.2,
-        "contatados": 11636,
-        "whatsapp": 1031,
+        "fracao_e1_efetiva": 0.1866519485789448,
+        "contatados": 11633,
+        "email": 10605,
+        "push": 10605,
+        "whatsapp": 873,
         "teto_whatsapp": 1500,
-        "cs": 0,
+        "cs": 155,
         "teto_cs": 300,
         "push_max_por_cliente": 1,
-        "cupons": 1085,
-        "custo_esperado_brl": 7426.140624999997,
-        "custo_reservado_brl": 39980.799999999996,
+        "teto_push_semana": 1,
+        "cupons": 1009,
+        "custo_esperado_brl": 9704.10699596774,
+        "custo_reservado_brl": 39978.439999999995,
         "orcamento_brl": 40000.0,
         "genai_brl": 500.0,
-        "lucro_esperado_brl": 33774.3156733479,
+        "lucro_esperado_brl": 31301.00141402438,
         "dano_evitado_brl": 25068.91832981067
       },
       "lucro_politica_cenarios_brl": {
@@ -9588,53 +9708,78 @@
       },
       "custo_aprendizado_brl": {
         "pessimista": {
-          "E1_cupom": 11675.600989431761,
-          "E2_whatsapp": 3756.730630715634,
+          "E1_cupom": 10851.546757471093,
+          "E2_whatsapp": 3174.824345659252,
+          "E3_ligacao_cs": 3294.6645893638747,
           "holdout_oportunidade": -1639.9074282370448,
-          "total": 13792.424191910352
+          "total": 15681.128264257175
         },
         "base": {
-          "E1_cupom": 3359.815142120898,
-          "E2_whatsapp": 927.9000000000003,
+          "E1_cupom": 3107.8294014444173,
+          "E2_whatsapp": 785.7000000000002,
+          "E3_ligacao_cs": 2867.5,
           "holdout_oportunidade": 4355.36155846122,
-          "total": 8643.076700582118
+          "total": 11116.390959905637
         },
         "otimista": {
-          "E1_cupom": 134.81940543586427,
-          "E2_whatsapp": -5866.451202099601,
+          "E1_cupom": 91.12091412009345,
+          "E2_whatsapp": -4781.514798404911,
+          "E3_ligacao_cs": 1647.154878398886,
           "holdout_oportunidade": 16951.4251432323,
-          "total": 11219.793346568564
+          "total": 13908.186137346369
         }
       },
       "lucro_realizado_cenarios_brl": {
-        "pessimista": -30323.19746916203,
-        "base": 33774.3156733479,
-        "otimista": 155118.41182214895
+        "pessimista": -32211.901541508858,
+        "base": 31301.00141402438,
+        "otimista": 152430.01903137116
       },
       "lucro_cenarios_brl": {
-        "pessimista": -30323.19746916203,
-        "base": 33774.3156733479,
-        "otimista": 155118.41182214895
+        "pessimista": -32211.901541508858,
+        "base": 31301.00141402438,
+        "otimista": 152430.01903137116
       },
       "estresse_caixa_brl": {
-        "contatos_brl": 518.45,
-        "cupons_brl": 38962.35,
+        "contatos_brl": 3245.2500000000005,
+        "cupons_brl": 36233.189999999995,
         "genai_brl": 500.0,
-        "caixa_total_brl": 39980.799999999996,
+        "caixa_total_brl": 39978.439999999995,
         "orcamento_brl": 40000.0,
-        "folga_brl": 19.200000000004366,
-        "lucro_realizado_brl": 1219.6562983479039
+        "folga_brl": 21.560000000004948,
+        "lucro_realizado_brl": 1026.6684099921263
       },
       "uso_orcamento": {
-        "reservado_total_brl": 39980.799999999996,
-        "reserva_cupom_brl": 38973.19999999999,
-        "contatos_brl": 518.45,
+        "reservado_total_brl": 39978.439999999995,
+        "reserva_cupom_brl": 36243.28,
+        "contatos_brl": 3245.2500000000005,
         "genai_brl": 500.0,
-        "esperado_no_base_brl": 7426.140624999997,
-        "fracao_orcamento_reservada": 0.9995199999999999,
-        "fracao_orcamento_esperada_base": 0.18565351562499993,
-        "fracao_e1_efetiva": 0.2,
-        "leitura": "o orçamento aperta só pela reserva do braço cupom (resgate de 100%); os contatos da política custam pouco e nunca são cortados"
+        "esperado_no_base_brl": 9704.10699596774,
+        "fracao_orcamento_reservada": 0.9994609999999998,
+        "fracao_orcamento_esperada_base": 0.24260267489919352,
+        "fracao_e1_efetiva": 0.1866519485789448,
+        "canais": {
+          "e-mail": {
+            "usado": 10605,
+            "teto": null,
+            "custo_brl": 106.05
+          },
+          "push": {
+            "usado": 10605,
+            "teto_por_cliente_semana": 1,
+            "max_por_cliente": 1
+          },
+          "whatsapp": {
+            "usado": 873,
+            "teto": 1500,
+            "custo_brl": 349.20000000000005
+          },
+          "ligacao_cs": {
+            "usado": 155,
+            "teto": 300,
+            "custo_brl": 2790.0
+          }
+        },
+        "leitura": "o orçamento aperta só pela reserva do braço cupom (resgate de 100%); os contatos da política custam pouco e nunca são cortados; WhatsApp e CS ficam abaixo do teto por desenho dos testes"
       },
       "nota_cenarios": "pessimista: r = 2 × clique [H], φ, k, fadiga e uplift no extremo; r = 100% só no estresse de caixa; lucro_cenarios_brl = lucro realizado (compatibilidade)",
       "arquivo": "outputs/cache/carteira_30_09.parquet"

@@ -4,7 +4,8 @@
     "P1": "desafio (padrão, decisão 29 [H]); cupom só no braço B do E1 (80/20 por hash)",
     "P2 ativo": "desafio (decisão 28)",
     "P2 parado": "deixar quieto (zero atividade em todas as origens, decisão 30)",
-    "R": "só no E2: WhatsApp × controle, 50/50 por hash fora do holdout (uplift zero no base)",
+    "R": "E3: ligação do CS × controle (50/50 por hash) nos 300 de maior valor com renovação em 60 dias, separados antes do E2; E2: WhatsApp × controle (50/50 por hash) no restante (uplift zero no base)",
+    "canal": "P1/P2: e-mail no dia 0 + 1 push no dia 3; R: WhatsApp (E2) ou ligação do CS (E3)",
     "holdout": "10% permanente, por hash",
     "ganho": "p × uplift relativo do estrato × valor − custo de canal − custo de fadiga [H] (p em nível, decisão 42 [H])",
     "corte": "pico da curva de lucro esperado (ganho marginal > 0)",
@@ -232,38 +233,50 @@
         "P2 | contatar": 5196,
         "P2 | holdout": 572,
         "P2 | não contatar": 19,
-        "R | contatar": 1031,
-        "R | controle E2": 988,
+        "R | contatar": 1028,
+        "R | controle E2": 846,
+        "R | controle E3": 145,
         "R | holdout": 231,
         "deixar quieto | deixar quieto": 549,
         "deixar quieto | holdout": 60
       },
+      "por_canal": {
+        "e-mail": 10605,
+        "ligacao_cs": 155,
+        "whatsapp": 873
+      },
       "por_braco_contatados": {
-        "padrão": 9520,
-        "teste cupom": 1085,
-        "teste whatsapp": 1031
+        "padrão": 9596,
+        "teste cs": 155,
+        "teste cupom": 1009,
+        "teste whatsapp": 873
       },
       "por_experimento": {
-        "E1-A": 4301,
-        "E1-B": 1085,
-        "E1-excedente": 23,
-        "E2-WhatsApp": 1031,
-        "E2-controle": 988,
+        "E1-A": 4373,
+        "E1-B": 1009,
+        "E1-excedente": 27,
+        "E2-WhatsApp": 873,
+        "E2-controle": 846,
+        "E3-controle": 145,
+        "E3-ligação": 155,
         "holdout": 1504
       },
-      "fracao_e1_efetiva": 0.2,
-      "contatados": 11636,
-      "whatsapp": 1031,
+      "fracao_e1_efetiva": 0.1866519485789448,
+      "contatados": 11633,
+      "email": 10605,
+      "push": 10605,
+      "whatsapp": 873,
       "teto_whatsapp": 1500,
-      "cs": 0,
+      "cs": 155,
       "teto_cs": 300,
       "push_max_por_cliente": 1,
-      "cupons": 1085,
-      "custo_esperado_brl": 7426.140624999997,
-      "custo_reservado_brl": 39980.799999999996,
+      "teto_push_semana": 1,
+      "cupons": 1009,
+      "custo_esperado_brl": 9704.10699596774,
+      "custo_reservado_brl": 39978.439999999995,
       "orcamento_brl": 40000.0,
       "genai_brl": 500.0,
-      "lucro_esperado_brl": 33774.3156733479,
+      "lucro_esperado_brl": 31301.00141402438,
       "dano_evitado_brl": 25068.91832981067
     },
     "lucro_politica_cenarios_brl": {
@@ -273,53 +286,78 @@
     },
     "custo_aprendizado_brl": {
       "pessimista": {
-        "E1_cupom": 11675.600989431761,
-        "E2_whatsapp": 3756.730630715634,
+        "E1_cupom": 10851.546757471093,
+        "E2_whatsapp": 3174.824345659252,
+        "E3_ligacao_cs": 3294.6645893638747,
         "holdout_oportunidade": -1639.9074282370448,
-        "total": 13792.424191910352
+        "total": 15681.128264257175
       },
       "base": {
-        "E1_cupom": 3359.815142120898,
-        "E2_whatsapp": 927.9000000000003,
+        "E1_cupom": 3107.8294014444173,
+        "E2_whatsapp": 785.7000000000002,
+        "E3_ligacao_cs": 2867.5,
         "holdout_oportunidade": 4355.36155846122,
-        "total": 8643.076700582118
+        "total": 11116.390959905637
       },
       "otimista": {
-        "E1_cupom": 134.81940543586427,
-        "E2_whatsapp": -5866.451202099601,
+        "E1_cupom": 91.12091412009345,
+        "E2_whatsapp": -4781.514798404911,
+        "E3_ligacao_cs": 1647.154878398886,
         "holdout_oportunidade": 16951.4251432323,
-        "total": 11219.793346568564
+        "total": 13908.186137346369
       }
     },
     "lucro_realizado_cenarios_brl": {
-      "pessimista": -30323.19746916203,
-      "base": 33774.3156733479,
-      "otimista": 155118.41182214895
+      "pessimista": -32211.901541508858,
+      "base": 31301.00141402438,
+      "otimista": 152430.01903137116
     },
     "lucro_cenarios_brl": {
-      "pessimista": -30323.19746916203,
-      "base": 33774.3156733479,
-      "otimista": 155118.41182214895
+      "pessimista": -32211.901541508858,
+      "base": 31301.00141402438,
+      "otimista": 152430.01903137116
     },
     "estresse_caixa_brl": {
-      "contatos_brl": 518.45,
-      "cupons_brl": 38962.35,
+      "contatos_brl": 3245.2500000000005,
+      "cupons_brl": 36233.189999999995,
       "genai_brl": 500.0,
-      "caixa_total_brl": 39980.799999999996,
+      "caixa_total_brl": 39978.439999999995,
       "orcamento_brl": 40000.0,
-      "folga_brl": 19.200000000004366,
-      "lucro_realizado_brl": 1219.6562983479039
+      "folga_brl": 21.560000000004948,
+      "lucro_realizado_brl": 1026.6684099921263
     },
     "uso_orcamento": {
-      "reservado_total_brl": 39980.799999999996,
-      "reserva_cupom_brl": 38973.19999999999,
-      "contatos_brl": 518.45,
+      "reservado_total_brl": 39978.439999999995,
+      "reserva_cupom_brl": 36243.28,
+      "contatos_brl": 3245.2500000000005,
       "genai_brl": 500.0,
-      "esperado_no_base_brl": 7426.140624999997,
-      "fracao_orcamento_reservada": 0.9995199999999999,
-      "fracao_orcamento_esperada_base": 0.18565351562499993,
-      "fracao_e1_efetiva": 0.2,
-      "leitura": "o orçamento aperta só pela reserva do braço cupom (resgate de 100%); os contatos da política custam pouco e nunca são cortados"
+      "esperado_no_base_brl": 9704.10699596774,
+      "fracao_orcamento_reservada": 0.9994609999999998,
+      "fracao_orcamento_esperada_base": 0.24260267489919352,
+      "fracao_e1_efetiva": 0.1866519485789448,
+      "canais": {
+        "e-mail": {
+          "usado": 10605,
+          "teto": null,
+          "custo_brl": 106.05
+        },
+        "push": {
+          "usado": 10605,
+          "teto_por_cliente_semana": 1,
+          "max_por_cliente": 1
+        },
+        "whatsapp": {
+          "usado": 873,
+          "teto": 1500,
+          "custo_brl": 349.20000000000005
+        },
+        "ligacao_cs": {
+          "usado": 155,
+          "teto": 300,
+          "custo_brl": 2790.0
+        }
+      },
+      "leitura": "o orçamento aperta só pela reserva do braço cupom (resgate de 100%); os contatos da política custam pouco e nunca são cortados; WhatsApp e CS ficam abaixo do teto por desenho dos testes"
     },
     "nota_cenarios": "pessimista: r = 2 × clique [H], φ, k, fadiga e uplift no extremo; r = 100% só no estresse de caixa; lucro_cenarios_brl = lucro realizado (compatibilidade)",
     "arquivo": "outputs/cache/carteira_30_09.parquet"

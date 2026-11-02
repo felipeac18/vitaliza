@@ -486,14 +486,46 @@
     },
     "uplift_cs": {
       "valor": 0.0,
-      "unidade": "fração",
+      "unidade": "fração (religamento, ligação − controle)",
       "fonte": "premissa [H]",
       "faixa": {
-        "pessimista": 0.0,
+        "pessimista": -0.024061975800284824,
         "base": 0.0,
-        "otimista": 0.0
+        "otimista": 0.0285875211627422
       },
-      "nota": "CS não foi testado: efeito zero no base; com custo de R$ 18, a π não usa CS até haver teste"
+      "nota": "a ligação do CS nunca foi testada: efeito zero no base; só entra no E3 (R), como custo do aprendizado. Faixa = IC do religamento por push/e-mail (results.json: campanha.religamento_desligados_desafio)"
+    },
+    "n_grupo_cs_E3": {
+      "valor": 300,
+      "unidade": "clientes",
+      "fonte": "pedido do Felipe (02/11) e teto de CS do enunciado [H]",
+      "faixa": {
+        "pessimista": 300,
+        "base": 300,
+        "otimista": 300
+      },
+      "nota": "os 300 de maior valor de retenção do R fora do holdout, com renovação nos próximos janela_renovacao_cs_dias; separados ANTES do sorteio do E2"
+    },
+    "janela_renovacao_cs_dias": {
+      "valor": 60,
+      "unidade": "dias até a renovação",
+      "fonte": "pedido do Felipe (02/11) [H]",
+      "faixa": {
+        "pessimista": 60,
+        "base": 60,
+        "otimista": 60
+      }
+    },
+    "fracao_braco_cs_E3": {
+      "valor": 0.5,
+      "unidade": "fração do grupo E3 que recebe a ligação",
+      "fonte": "premissa [H] escolhida pelo MDE (notebook 14: 50/50 dentro dos 300 × controle do holdout)",
+      "faixa": {
+        "pessimista": 0.5,
+        "base": 0.5,
+        "otimista": 0.5
+      },
+      "nota": "o controle vem do próprio grupo: o holdout tem poucos clientes com o mesmo perfil (contagem no notebook 14)"
     },
     "cambio_brl_usd": {
       "valor": 5.5,

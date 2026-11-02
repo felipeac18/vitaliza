@@ -298,8 +298,12 @@ ch_mot
 #
 # **P&L em dois blocos** (decisões fixas no base; o mundo muda por cenário):
 # - **Política:** a π aplicada a todo elegível (P1 e P2 ativos com ganho > 0), com desafio, menos a GenAI.
-# - **Custo do aprendizado:** E1 (cupom no lugar do desafio no braço B), E2 (WhatsApp no R, uplift zero no base) e o
-#   custo de oportunidade do holdout (elegíveis que a π deixou de contatar).
+# - **Custo do aprendizado:** E1 (cupom no lugar do desafio no braço B), E2 (WhatsApp no R), E3 (ligação do CS nos R de
+#   maior valor com renovação em 60 dias), os dois com uplift zero no base, e o custo de oportunidade do holdout.
+#
+# **Canal explícito por cliente** (`canal`, `plano_contato`, `canal_alternativo`): P1 e P2 recebem o desafio por e-mail
+# no dia 0 e 1 push de lembrete no dia 3 (teto de 1 push por semana); WhatsApp (≤ 1.500/mês) e ligação do CS
+# (≤ 300/mês) ficam com os testes em R, porque nenhum dos dois foi testado.
 # - **Pessimista** usa r = 2 × o clique [H]; r = 100% fica só no **estresse de caixa**, que não é cenário de lucro.
 # - **Orçamento:** o braço cupom é dimensionado antes do sorteio para caber nos R$ 40 mil com resgate de 100%; é a
 #   reserva do cupom que ocupa o orçamento, não os contatos.
@@ -325,8 +329,16 @@ if ARQ_SCORE.exists():
            "fracao_orcamento_reservada": res_cart["custo_reservado_brl"] / c["orcamento_crm_mes"],
            "fracao_orcamento_esperada_base": res_cart["custo_esperado_brl"] / c["orcamento_crm_mes"],
            "fracao_e1_efetiva": res_cart["fracao_e1_efetiva"],
+           "canais": {"e-mail": {"usado": res_cart["email"], "teto": None,
+                                 "custo_brl": res_cart["email"] * (c["custo_email"] + c["custo_push"])},
+                      "push": {"usado": res_cart["push"], "teto_por_cliente_semana": c["teto_push_semana"],
+                               "max_por_cliente": res_cart["push_max_por_cliente"]},
+                      "whatsapp": {"usado": res_cart["whatsapp"], "teto": res_cart["teto_whatsapp"],
+                                   "custo_brl": res_cart["whatsapp"] * c["custo_whatsapp"]},
+                      "ligacao_cs": {"usado": res_cart["cs"], "teto": res_cart["teto_cs"],
+                                     "custo_brl": res_cart["cs"] * c["custo_cs"]}},
            "leitura": "o orçamento aperta só pela reserva do braço cupom (resgate de 100%); os contatos da política "
-                      "custam pouco e nunca são cortados"}
+                      "custam pouco e nunca são cortados; WhatsApp e CS ficam abaixo do teto por desenho dos testes"}
     print(json.dumps(res_cart, ensure_ascii=False, indent=1))
     print(json.dumps({"pnl": pnl_cen, "estresse": estresse, "uso": uso}, ensure_ascii=False, indent=1))
 else:
@@ -455,7 +467,9 @@ viz.record("politica", {
     "premissas": "premissas.json (tools/gerar_premissas.py)",
     "regra": {"P1": "desafio (padrão, decisão 29 [H]); cupom só no braço B do E1 (80/20 por hash)",
               "P2 ativo": "desafio (decisão 28)", "P2 parado": "deixar quieto (zero atividade em todas as origens, decisão 30)",
-              "R": "só no E2: WhatsApp × controle, 50/50 por hash fora do holdout (uplift zero no base)",
+              "R": "E3: ligação do CS × controle (50/50 por hash) nos 300 de maior valor com renovação em 60 dias, "
+                   "separados antes do E2; E2: WhatsApp × controle (50/50 por hash) no restante (uplift zero no base)",
+              "canal": "P1/P2: e-mail no dia 0 + 1 push no dia 3; R: WhatsApp (E2) ou ligação do CS (E3)",
               "holdout": "10% permanente, por hash",
               "ganho": "p × uplift relativo do estrato × valor − custo de canal − custo de fadiga [H] (p em nível, decisão 42 [H])",
               "corte": "pico da curva de lucro esperado (ganho marginal > 0)",

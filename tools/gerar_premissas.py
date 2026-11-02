@@ -158,8 +158,19 @@ P = {
     "custo_fadiga_contato": item(0.50, "R$ por contato", "premissa [H]", pess=2.00, otim=0.0,
                                  nota="custo de fadiga/opt-out de cada contato (canal perdido para ondas futuras, "
                                       "reclamação); sem medida no data room. Move o corte e o pico da curva"),
-    "uplift_cs": item(0.0, "fração", "premissa [H]", nota="CS não foi testado: efeito zero no base; com custo de R$ 18, "
-                                                          "a π não usa CS até haver teste"),
+    "uplift_cs": {
+        "valor": 0.0, "unidade": "fração (religamento, ligação − controle)", "fonte": "premissa [H]",
+        "faixa": {"pessimista": C["religamento_desligados_desafio"]["ic_lo"], "base": 0.0,
+                  "otimista": C["religamento_desligados_desafio"]["ic_hi"]},
+        "nota": "a ligação do CS nunca foi testada: efeito zero no base; só entra no E3 (R), como custo do aprendizado. "
+                "Faixa = IC do religamento por push/e-mail (results.json: campanha.religamento_desligados_desafio)"},
+    "n_grupo_cs_E3": item(300, "clientes", "pedido do Felipe (02/11) e teto de CS do enunciado [H]",
+                          nota="os 300 de maior valor de retenção do R fora do holdout, com renovação nos próximos "
+                               "janela_renovacao_cs_dias; separados ANTES do sorteio do E2"),
+    "janela_renovacao_cs_dias": item(60, "dias até a renovação", "pedido do Felipe (02/11) [H]"),
+    "fracao_braco_cs_E3": item(0.50, "fração do grupo E3 que recebe a ligação", "premissa [H] escolhida pelo MDE "
+                               "(notebook 14: 50/50 dentro dos 300 × controle do holdout)",
+                               nota="o controle vem do próprio grupo: o holdout tem poucos clientes com o mesmo perfil (contagem no notebook 14)"),
     # ---------------- motores do torneio
     "cambio_brl_usd": item(T["cambio_brl_usd"], "R$/US$", "results.json: torneio_risco.cambio_brl_usd"),
     "custo_inferencia_dia_base": {

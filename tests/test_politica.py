@@ -126,3 +126,25 @@ def test_pnl_fecha(c):
     r = pl.pnl(s, cart, c)
     assert r["lucro_realizado_brl"] == pytest.approx(r["lucro_politica_brl"] - r["custo_aprendizado_brl"]["total"])
     assert r["lucro_realizado_brl"] == pytest.approx(pl.resumo(s, c)["lucro_esperado_brl"])
+
+
+def test_canal_explicito_e_tetos(c):
+    cart = _carteira(6000, 5)
+    s = pl.decidir(cart, c, teto_cs=40)
+    assert set(s.canal) <= set(pl.CANAIS_CONTATO)
+    ct = s[s.acao == "contatar"]
+    assert (ct.canal != "nenhum").all() and (ct.plano_contato != "Sem contato").all()
+    assert (s.loc[s.acao != "contatar", "canal"] == "nenhum").all()
+    assert (s.canal == "ligacao_cs").sum() <= 40
+    assert (s.canal == "whatsapp").sum() <= c["teto_whatsapp_mes"]
+    assert (s.n_push <= c["teto_push_semana"]).all()
+    assert (s.loc[s.canal == "ligacao_cs", "publico"] == "R").all()
+
+
+def test_ligados_nunca_entram_no_e2(c):
+    s = pl.decidir(_carteira(6000, 5), c)
+    e3 = s.experimento.str.startswith("E3")
+    assert e3.sum() > 0
+    assert not s.loc[e3, "braco"].isin(["teste whatsapp", "controle E2"]).any()
+    assert not s.loc[s.experimento.str.startswith("E2"), "canal"].eq("ligacao_cs").any()
+    assert e3.sum() <= c["n_grupo_cs_E3"]

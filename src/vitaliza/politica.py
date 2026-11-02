@@ -5,7 +5,8 @@ Três camadas (plano elevado, seção 2; decisões 28–30 e 42):
    - P1 (mensal, renovação ligada) → desafio, padrão no mensal (decisão 29, [H]).
    - P2 ativo (anual ligado com atividade) → desafio (decisão 28).
    - P2 parado (zero atividade em todas as origens nos 2 meses antes do corte, decisão 30) → deixar quieto.
-   - R (renovação desligada) → só no E2 (WhatsApp × controle, 50/50 por hash; uplift zero no base).
+   - R (renovação desligada) → E3 (ligação do CS nos 300 de maior valor com renovação em 60 dias) e E2 (WhatsApp
+     × controle, 50/50 por hash no restante); uplift zero no base.
    - Cupom só no braço B do E1 (80/20 por hash; regra do cientista de dados: IC de cupom − desafio encosta em zero).
    - Holdout permanente de 10% fora de todo contato.
 2. **O risco ordena a fila.** Ganho esperado = p × uplift relativo do estrato × valor − custo (p em nível, [H],
@@ -30,8 +31,21 @@ REPO = Path(__file__).resolve().parents[2]
 PREMISSAS = REPO / "premissas.json"
 CANAIS = ["app_store", "google_play", "web_cartao", "web_pix"]
 CENARIOS = ["pessimista", "base", "otimista"]
-CANAL_PADRAO = "push+e-mail"
+CANAL_PADRAO = "e-mail"  # desafio por e-mail no dia 0 + 1 push de lembrete no dia 3 (custo de push + e-mail)
+CANAIS_CONTATO = ["e-mail", "push", "whatsapp", "ligacao_cs", "nenhum"]
 FILAS = ["P1", "P2", "R", "deixar quieto"]
+PLANO_CONTATO = {
+    "e-mail": "E-mail no dia 0 com {oferta}; push de lembrete no dia 3 (1 push/semana)",
+    "whatsapp": "WhatsApp no dia 0 com {oferta} (teto de 1.500/mês)",
+    "ligacao_cs": "Ligação do time de CS até o dia 7 (teto de 300/mês); e-mail de apoio se não atender",
+}
+
+
+def custo_canal(canal, c: dict) -> np.ndarray:
+    """Custo em caixa por contato, das premissas (e-mail inclui o push de lembrete, de custo desprezível)."""
+    tab = {"e-mail": c["custo_email"] + c["custo_push"], "push": c["custo_push"], "whatsapp": c["custo_whatsapp"],
+           "ligacao_cs": c["custo_cs"], "nenhum": 0.0}
+    return np.array([tab[k] for k in np.asarray(canal)], dtype=float)
 
 BRIEFING_PERSONA = {  # tom da mensagem; não muda o ganho nem a oferta
     "Rotina firme": "Tom de parceria: reconhecer a constância e propor o próximo passo do desafio.",
@@ -99,9 +113,16 @@ def uplift_relativo(c: dict, chave: str) -> float:
     return -c[chave] / c[f"{chave}__controle"]
 
 
-def ganho_contato(publico, parado, oferta, p, valor, c: dict, modo: str | None = None) -> np.ndarray:
+def ganho_contato(publico, parado, oferta, p, valor, c: dict, modo: str | None = None, canal=None) -> np.ndarray:
     """Ganho esperado em R$ de contatar cada cliente com a oferta/canal da π (inclui o custo de fadiga [H]).
-    modo 'nivel': p × uplift relativo × valor; 'absoluto': uplift absoluto do estrato × valor (p só ordena)."""
+    modo 'nivel': p × uplift relativo × valor; 'absoluto': uplift absoluto do estrato × valor (p só ordena).
+    canal 'ligacao_cs' (só em R, E3): uplift_cs × valor − custo do CS."""
+    if canal is not None:
+        cs = np.asarray(canal) == "ligacao_cs"
+        if cs.any():
+            base = ganho_contato(publico, parado, oferta, p, valor, c, modo)
+            g_cs = (c["uplift_cs"] * np.asarray(valor, float) - c["custo_cs"] - c.get("custo_fadiga_contato", 0.0))
+            return np.where(cs, g_cs, base)
     modo = modo or c.get("modo_p", "nivel")
     publico, parado, oferta = map(np.asarray, (publico, parado, oferta))
     p = np.nan_to_num(np.asarray(p, float), nan=0.0)
@@ -159,14 +180,18 @@ def preparar(carteira: pd.DataFrame, c: dict) -> pd.DataFrame:
 
 def decidir(carteira: pd.DataFrame, c: dict, modo: str | None = None,
             teto_whatsapp: int | None = None, teto_cs: int | None = None, orcamento: float | None = None) -> pd.DataFrame:
-    """Aplica a π e os 2 experimentos; devolve 1 linha por cliente: acao, oferta, canal, ganho_esperado_brl, motivo,
-    fila, braco, experimento (+ apoio).
+    """Aplica a π e os 3 experimentos; devolve 1 linha por cliente: acao, oferta, canal, plano_contato,
+    canal_alternativo, ganho_esperado_brl, motivo, fila, braco, experimento (+ apoio).
 
+    Canais: e-mail (dia 0, com 1 push de lembrete no dia 3; sem teto), whatsapp (≤ 1.500/mês), ligacao_cs (≤ 300/mês).
     Ordem (todos os sorteios por hash do user_id, nunca por ganho):
     1. holdout permanente de 10% (fora de todo contato);
-    2. política: P1 e P2 ativos com ganho do desafio > 0 (corte = pico); P2 parado fica quieto;
-    3. E2: R fora do holdout, 50/50 por hash; o braço WhatsApp respeita teto e saldo (excedente cortado por hash);
-    4. E1: P1 elegível fora do holdout, 80/20; a fração do braço B (só cupom) é reduzida ANTES do sorteio para caber
+    2. política: P1 e P2 ativos com ganho do desafio > 0 (corte = pico) recebem o desafio por e-mail + 1 push;
+       P2 parado fica quieto;
+    3. E3: os n_grupo_cs_E3 R de maior valor com renovação em até janela_renovacao_cs_dias, separados ANTES do E2;
+       ligação × controle 50/50 por hash dentro do grupo (teto de CS);
+    4. E2: o restante do R fora do holdout, 50/50 por hash; WhatsApp respeita teto e saldo (excedente por hash);
+    5. E1: P1 elegível fora do holdout, 80/20; a fração do braço B (só cupom) é reduzida ANTES do sorteio para caber
        no saldo, com o cupom reservado a resgate_reserva_orcamento; excedente realizado cortado por hash → desafio.
     Ninguém da política fica sem contato por orçamento: só o braço cupom se ajusta."""
     teto_whatsapp = int(c["teto_whatsapp_mes"] if teto_whatsapp is None else teto_whatsapp)
@@ -178,10 +203,11 @@ def decidir(carteira: pd.DataFrame, c: dict, modo: str | None = None,
     p, V = d["p_churn"].to_numpy(), d["valor_retencao_brl"].to_numpy()
     g_des = ganho_contato(pub, parado, np.full(n, "desafio"), p, V, c, modo)  # em R: WhatsApp
     g_cup = ganho_contato(pub, parado, np.full(n, "cupom"), p, V, c, modo)
-    caixa_padrao = c["custo_push"] + c["custo_email"]
+    g_cs = ganho_contato(pub, parado, np.full(n, "desafio"), p, V, c, modo, canal=np.full(n, "ligacao_cs"))
+    caixa_padrao = float(custo_canal([CANAL_PADRAO], c)[0])
     extra_cupom = c["resgate_reserva_orcamento"] * c["custo_cupom_mensal"]
 
-    u_hold, u_wa, u_cup = (sorteio(d["user_id"], s) for s in ("controle", "whatsapp", "cupom"))
+    u_hold, u_wa, u_cup, u_cs, u_ord = (sorteio(d["user_id"], s) for s in ("controle", "whatsapp", "cupom", "cs", "cs_ordem"))
     holdout = u_hold < c["controle_permanente"]
     p2_parado = (pub == "P2") & parado
     elegivel = np.isin(pub, ["P1", "P2"]) & ~parado & (g_des > 0)
@@ -189,30 +215,57 @@ def decidir(carteira: pd.DataFrame, c: dict, modo: str | None = None,
     acao = np.full(n, "não contatar", dtype=object)
     oferta = np.full(n, "nenhuma", dtype=object)
     canal = np.full(n, "nenhum", dtype=object)
+    alt_ = np.full(n, "nenhum", dtype=object)
     braco = np.full(n, "padrão", dtype=object)
     exper = np.full(n, "", dtype=object)
     motivo = np.full(n, "", dtype=object)
 
     # 1. holdout
     acao[holdout], braco[holdout], exper[holdout] = "holdout", "holdout", "holdout"
-    motivo[holdout] = "holdout permanente de 10%: mede o lucro incremental da π (sorteio por hash)"
+    motivo[holdout] = "holdout permanente de 10%: nenhum canal; mede o lucro incremental da π (sorteio por hash)"
     # 2. política
     m = p2_parado & ~holdout
-    acao[m], motivo[m] = "deixar quieto", "P2 parado: qualquer mensagem eleva o desligamento (não perturbe)"
+    acao[m] = "deixar quieto"
+    motivo[m] = "P2 parado: nenhum canal; qualquer mensagem eleva o desligamento (não perturbe)"
     m = np.isin(pub, ["P1", "P2"]) & ~parado & ~holdout & ~elegivel
-    motivo[m] = "abaixo do corte: ganho esperado ≤ 0 (depois do pico)"
+    motivo[m] = "abaixo do corte: ganho esperado ≤ 0 (depois do pico); nenhum canal"
     m = elegivel & ~holdout
-    acao[m], oferta[m], canal[m] = "contatar", "desafio", CANAL_PADRAO
-    motivo[m & (pub == "P1")] = "P1 mensal: desafio é o padrão (decisão 29, [H])"
-    motivo[m & (pub == "P2")] = "P2 ativo: desafio reduz o desligamento (decisão 28)"
+    acao[m], oferta[m], canal[m], alt_[m] = "contatar", "desafio", CANAL_PADRAO, "push"
+    motivo[m & (pub == "P1")] = ("P1 mensal: desafio por e-mail + 1 push (decisão 29, [H]); WhatsApp e CS reservados "
+                                 "aos testes em R")
+    motivo[m & (pub == "P2")] = ("P2 ativo: desafio por e-mail + 1 push (decisão 28); WhatsApp e CS reservados aos "
+                                 "testes em R")
     saldo = orcamento - c["genai_mes"] - caixa_padrao * m.sum()
 
-    # 3. E2
+    # 3. E3: grupo da ligação, separado antes do E2
     r_ok = (pub == "R") & ~holdout
-    braco_wa = r_ok & (u_wa < c["fracao_braco_whatsapp_R"])
-    m = r_ok & ~braco_wa
+    dias = d["dias_ate_renovacao"].to_numpy(float)
+    cand = np.where(r_ok & (dias <= c["janela_renovacao_cs_dias"]))[0]
+    grupo = cand[np.lexsort((u_ord[cand], -V[cand]))][: int(c["n_grupo_cs_E3"])]
+    no_e3 = np.zeros(n, bool)
+    no_e3[grupo] = True
+    liga = no_e3 & (u_cs < c["fracao_braco_cs_E3"])
+    m = no_e3 & ~liga
+    acao[m], braco[m], exper[m] = "controle E3", "controle E3", "E3-controle"
+    motivo[m] = "E3: controle do teste de ligação do CS (R de maior valor, renovação em até 60 dias; 50/50 por hash)"
+    usados_cs = 0
+    for i in np.where(liga)[0][np.argsort(u_cs[liga], kind="stable")]:
+        braco[i] = "teste cs"
+        if usados_cs >= teto_cs or c["custo_cs"] > saldo:
+            exper[i], motivo[i] = "E3-excedente", "E3: excedente do teto de CS/orçamento (corte por hash)"
+            continue
+        usados_cs += 1
+        saldo -= c["custo_cs"]
+        acao[i], oferta[i], canal[i], alt_[i], exper[i] = "contatar", "desafio", "ligacao_cs", "whatsapp", "E3-ligação"
+        motivo[i] = ("R de maior valor, renovação em até 60 dias: ligação do CS (E3, teste; uplift não medido); "
+                     "WhatsApp como alternativa")
+
+    # 4. E2: o restante do R
+    r_e2 = r_ok & ~no_e3
+    braco_wa = r_e2 & (u_wa < c["fracao_braco_whatsapp_R"])
+    m = r_e2 & ~braco_wa
     acao[m], braco[m], exper[m] = "controle E2", "controle E2", "E2-controle"
-    motivo[m] = "E2: controle do teste de WhatsApp no R (sorteio 50/50 por hash)"
+    motivo[m] = "E2: controle do teste de WhatsApp no R; nenhum canal (sorteio 50/50 por hash)"
     usados = 0
     for i in np.where(braco_wa)[0][np.argsort(u_wa[braco_wa], kind="stable")]:
         braco[i] = "teste whatsapp"
@@ -221,10 +274,10 @@ def decidir(carteira: pd.DataFrame, c: dict, modo: str | None = None,
             continue
         usados += 1
         saldo -= c["custo_whatsapp"]
-        acao[i], oferta[i], canal[i], exper[i] = "contatar", "desafio", "whatsapp", "E2-WhatsApp"
-        motivo[i] = "E2: braço WhatsApp no R (uplift não medido; custo de aprendizado)"
+        acao[i], oferta[i], canal[i], alt_[i], exper[i] = "contatar", "desafio", "whatsapp", "e-mail", "E2-WhatsApp"
+        motivo[i] = "R: WhatsApp no braço do E2 (teste; uplift não medido); e-mail como alternativa"
 
-    # 4. E1
+    # 5. E1
     e1 = elegivel & ~holdout & (pub == "P1")
     n_e1 = int(e1.sum())
     f_max = saldo / (n_e1 * extra_cupom) if (n_e1 and extra_cupom > 0) else 1.0
@@ -233,49 +286,59 @@ def decidir(carteira: pd.DataFrame, c: dict, modo: str | None = None,
     braco_b = e1 & (u_cup < f_eff)
     for i in np.where(braco_b)[0][np.argsort(u_cup[braco_b], kind="stable")]:
         if extra_cupom > saldo:
-            exper[i], motivo[i] = "E1-excedente", "E1: excedente do orçamento (corte por hash) volta ao desafio"
+            exper[i], motivo[i] = "E1-excedente", "E1: excedente do orçamento (corte por hash) volta ao desafio por e-mail"
             continue
         saldo -= extra_cupom
         oferta[i], braco[i], exper[i] = "cupom", "teste cupom", "E1-B"
-        motivo[i] = "E1: braço B, só cupom opt-in (sorteio 80/20 por hash)"
+        motivo[i] = "P1 mensal: cupom opt-in por e-mail + 1 push (E1, braço B, sorteio 80/20 por hash)"
 
     contata = acao == "contatar"
+    nome_oferta = np.where(oferta == "cupom", "o cupom opt-in (30% por 3 meses)", "o desafio")
+    plano = np.array([PLANO_CONTATO[k].format(oferta=o) if k in PLANO_CONTATO else "Sem contato"
+                      for k, o in zip(canal, nome_oferta)], dtype=object)
     d["acao"], d["oferta"], d["canal"], d["braco"], d["experimento"], d["motivo"] = acao, oferta, canal, braco, exper, motivo
+    d["plano_contato"], d["canal_alternativo"] = plano, alt_
     d["fila"] = np.where(p2_parado, "deixar quieto", d["publico"])
     d["elegivel_pi"] = elegivel
     d["n_push"] = np.where(contata & (canal == CANAL_PADRAO), 1, 0)
-    d["ganho_se_contatar_brl"] = np.where(oferta == "cupom", g_cup, g_des)
+    d["ganho_se_contatar_brl"] = np.where(oferta == "cupom", g_cup, np.where(canal == "ligacao_cs", g_cs, g_des))
     d["ganho_esperado_brl"] = np.where(contata, d["ganho_se_contatar_brl"], 0.0)
-    custo_canal = np.where(canal == "whatsapp", c["custo_whatsapp"], np.where(canal == CANAL_PADRAO, caixa_padrao, 0.0))
-    d["custo_brl"] = custo_canal + np.where(oferta == "cupom", c["resgate_r"] * c["custo_cupom_mensal"], 0.0)
-    d["custo_reservado_brl"] = custo_canal + np.where(oferta == "cupom", extra_cupom, 0.0)
+    cc = custo_canal(canal, c)
+    d["custo_brl"] = cc + np.where(oferta == "cupom", c["resgate_r"] * c["custo_cupom_mensal"], 0.0)
+    d["custo_reservado_brl"] = cc + np.where(oferta == "cupom", extra_cupom, 0.0)
     d["fracao_e1_efetiva"] = f_eff
     ordem = np.lexsort((d["user_id"].to_numpy(), -d["ganho_se_contatar_brl"].to_numpy()))
     rank = np.empty(n)
     rank[ordem] = np.arange(1, n + 1)
     d["prioridade"] = np.where(contata, rank, np.nan)
     d["briefing"] = np.where(contata, d["persona"].map(BRIEFING_PERSONA).fillna("Tom da marca.") + " " + NUNCA_DIZER, "")
-    assert (canal == "cs").sum() <= teto_cs  # CS não é usado pela π até haver teste (uplift_cs = 0 no base)
-    cols = ["user_id", "fila", "acao", "oferta", "canal", "ganho_esperado_brl", "motivo", "braco", "experimento",
-            "publico", "persona", "p_churn", "parado", "elegivel_pi", "valor_retencao_brl", "ganho_se_contatar_brl",
-            "custo_brl", "custo_reservado_brl", "n_push", "prioridade", "fracao_e1_efetiva", "briefing"]
+    assert (canal == "ligacao_cs").sum() <= teto_cs and (canal == "whatsapp").sum() <= teto_whatsapp
+    assert set(canal) <= set(CANAIS_CONTATO)
+    cols = ["user_id", "fila", "acao", "oferta", "canal", "plano_contato", "canal_alternativo", "ganho_esperado_brl",
+            "motivo", "braco", "experimento", "publico", "persona", "p_churn", "parado", "elegivel_pi",
+            "valor_retencao_brl", "ganho_se_contatar_brl", "custo_brl", "custo_reservado_brl", "n_push", "prioridade",
+            "fracao_e1_efetiva", "briefing"]
     return d[cols]
 
 
 def resumo(saida: pd.DataFrame, c: dict) -> dict:
-    """Contagens por fila, ação e experimento, uso de canais e orçamento, lucro esperado (com a GenAI)."""
+    """Contagens por fila, ação, canal e experimento, uso dos tetos e do orçamento, lucro esperado (com a GenAI)."""
     ct = saida["acao"].eq("contatar")
     return {
         "n": int(len(saida)),
         "por_fila": saida.groupby("fila").size().to_dict(),
         "por_fila_acao": {f"{a} | {b}": int(n) for (a, b), n in saida.groupby(["fila", "acao"]).size().items()},
+        "por_canal": saida[ct].groupby("canal").size().to_dict(),
         "por_braco_contatados": saida[ct].groupby("braco").size().to_dict(),
         "por_experimento": saida[saida.experimento.ne("")].groupby("experimento").size().to_dict(),
         "fracao_e1_efetiva": float(saida["fracao_e1_efetiva"].iloc[0]) if len(saida) else None,
         "contatados": int(ct.sum()),
+        "email": int(saida["canal"].eq("e-mail").sum()),
+        "push": int(saida["n_push"].sum()),
         "whatsapp": int(saida["canal"].eq("whatsapp").sum()), "teto_whatsapp": int(c["teto_whatsapp_mes"]),
-        "cs": int(saida["canal"].eq("cs").sum()), "teto_cs": int(c["teto_cs_mes"]),
+        "cs": int(saida["canal"].eq("ligacao_cs").sum()), "teto_cs": int(c["teto_cs_mes"]),
         "push_max_por_cliente": int(saida["n_push"].max()) if len(saida) else 0,
+        "teto_push_semana": int(c["teto_push_semana"]),
         "cupons": int(saida["oferta"].eq("cupom").sum()),
         "custo_esperado_brl": float(saida["custo_brl"].sum() + c["genai_mes"]),
         "custo_reservado_brl": float(saida["custo_reservado_brl"].sum() + c["genai_mes"]),
@@ -287,8 +350,8 @@ def resumo(saida: pd.DataFrame, c: dict) -> dict:
 def pnl(saida: pd.DataFrame, carteira: pd.DataFrame, c: dict, modo: str | None = None) -> dict:
     """P&L em dois blocos, com as decisões fixas e as premissas do cenário c.
     - Política: a π aplicada a todo elegível (P1 e P2 ativos com ganho > 0), com desafio, menos a GenAI.
-    - Custo do aprendizado: E1 (cupom no lugar do desafio no braço B), E2 (WhatsApp no R, sem uplift no base) e
-      custo de oportunidade do holdout (elegíveis que a π deixou de contatar).
+    - Custo do aprendizado: E1 (cupom no lugar do desafio no braço B), E2 (WhatsApp no R), E3 (ligação do CS no R),
+      sem uplift no base, e o custo de oportunidade do holdout (elegíveis que a π deixou de contatar).
     lucro_realizado = política − aprendizado = Σ ganho dos contatados − GenAI."""
     d = preparar(carteira, c).set_index("user_id").loc[saida["user_id"]].reset_index()
     pub, parado, p = d["publico"].to_numpy(), d["parado"].to_numpy(), d["p_churn"].to_numpy()
@@ -296,19 +359,23 @@ def pnl(saida: pd.DataFrame, carteira: pd.DataFrame, c: dict, modo: str | None =
     n = len(d)
     g_des = ganho_contato(pub, parado, np.full(n, "desafio"), p, V, c, modo)
     g_cup = ganho_contato(pub, parado, np.full(n, "cupom"), p, V, c, modo)
+    g_cs = ganho_contato(pub, parado, np.full(n, "desafio"), p, V, c, modo, canal=np.full(n, "ligacao_cs"))
     el = saida["elegivel_pi"].to_numpy(bool)
     ct = saida["acao"].eq("contatar").to_numpy()
     b = saida["braco"].to_numpy()
+    cn = saida["canal"].to_numpy()
     politica = float(g_des[el].sum() - c["genai_mes"])
     e1 = float((g_des - g_cup)[b == "teste cupom"].sum())
     e2 = float(-g_des[(b == "teste whatsapp") & ct].sum())
+    e3 = float(-g_cs[(cn == "ligacao_cs") & ct].sum())
     hold = float(g_des[el & (b == "holdout")].sum())
-    g_real = np.where(saida["oferta"].eq("cupom").to_numpy(), g_cup, g_des)
+    g_real = np.where(saida["oferta"].eq("cupom").to_numpy(), g_cup, np.where(cn == "ligacao_cs", g_cs, g_des))
     realizado = float(g_real[ct].sum() - c["genai_mes"])
-    assert abs(realizado - (politica - e1 - e2 - hold)) < 1e-6 * max(1.0, abs(realizado))
+    total = e1 + e2 + e3 + hold
+    assert abs(realizado - (politica - total)) < 1e-6 * max(1.0, abs(realizado))
     return {"lucro_politica_brl": politica,
-            "custo_aprendizado_brl": {"E1_cupom": e1, "E2_whatsapp": e2, "holdout_oportunidade": hold,
-                                      "total": e1 + e2 + hold},
+            "custo_aprendizado_brl": {"E1_cupom": e1, "E2_whatsapp": e2, "E3_ligacao_cs": e3,
+                                      "holdout_oportunidade": hold, "total": total},
             "lucro_realizado_brl": realizado}
 
 
@@ -319,8 +386,7 @@ def reavaliar(saida: pd.DataFrame, carteira: pd.DataFrame, c: dict, modo: str | 
 
 def estresse_caixa(saida: pd.DataFrame, c: dict) -> dict:
     """Estresse de reserva de caixa: todos os cupons resgatados (resgate_estresse_caixa). Não é cenário de lucro."""
-    contato = float(np.where(saida["canal"].eq("whatsapp"), c["custo_whatsapp"],
-                             np.where(saida["canal"].eq(CANAL_PADRAO), c["custo_push"] + c["custo_email"], 0.0)).sum())
+    contato = float(custo_canal(saida["canal"], c).sum())
     cupom = float(saida["oferta"].eq("cupom").sum() * c["resgate_estresse_caixa"] * c["custo_cupom_mensal"])
     total = contato + cupom + c["genai_mes"]
     return {"contatos_brl": contato, "cupons_brl": cupom, "genai_brl": float(c["genai_mes"]), "caixa_total_brl": total,
@@ -329,7 +395,7 @@ def estresse_caixa(saida: pd.DataFrame, c: dict) -> dict:
 
 # --------------------------------------------------------------------------------------------- avaliação na arena
 def valor_realizado(publico, parado, y, valor, c: dict) -> pd.DataFrame:
-    """Lucro realizado (esperado dado o desfecho sem contato y) de contatar com o desafio por push + e-mail, e os
+    """Lucro realizado (esperado dado o desfecho sem contato y) de contatar com o desafio por e-mail + 1 push, e os
     destinos de Siegel IMPLÍCITOS PELAS PREMISSAS (não observados por pessoa). Ativos: só quem sairia (y = 1) pode ser
     persuadido, na fração do uplift relativo (p em nível). P2 parado: quem ficaria (y = 0) passa a desligar com prob.
     efeito / (1 − taxa do controle), valendo o ciclo com φ_dano."""
