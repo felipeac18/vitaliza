@@ -15,5 +15,5 @@ Leia só no final. Cada item diz o que revisar, onde e quanto tempo leva.
 | 9 | Gasto de API até aqui: US$ 2,36 no total (maior rodada: US$ 1,22, o torneio de risco v2), todo registrado em `outputs/custos_api.jsonl` | `outputs/custos_api.jsonl` | 1 min |
 | 10 | Leia 3 mensagens geradas e o placar do juiz cego (4,84 × 3,88 dos templates); veja se a voz está como você quer | `outputs/results/genai.json` | 5 min |
 | 11 | **Mudança de desenho com base nos dados:** o modelo do "treino final" do plano ordenava pior o grupo controle (AUC 0,627 × 0,689); o score de produção passou a ser o modelo do backtest recalibrado (decisão 51). Confirme que concorda | `notebooks/11_treino_final.ipynb` | 5 min |
-| 12 | **Autorizar as chaves de API como secrets no Space** (sem elas o app roda em modo demo: mensagens pré-geradas + template). Também: gerar as 8.636 mensagens restantes (~US$ 1,70)? | Hugging Face → Settings → Secrets | 5 min |
+| 12 | Chaves gravadas como secrets no Space em 02/11 (autorizado pelo Felipe): geração ao vivo ativa, até 5 por sessão e US$ 0,50 por dia. Falta decidir: gerar as 8.636 mensagens restantes (~US$ 1,70)? | Hugging Face → Settings → Secrets | 2 min |
 | 13 | Rascunho: revisores dos pontos 3 (app), 4 (documentos) e 5 (QA final) e o vídeo ainda não rodaram | — | — |
