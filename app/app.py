@@ -1,11 +1,12 @@
 import marimo
 
-app = marimo.App(width="full", app_title="Vitaliza · Motor de retenção")
+app = marimo.App(width="full", app_title="Vitaliza · Motor de retenção", css_file="custom.css")
 
 
 @app.cell
 def _():
     import json
+    import math
     import os
     import sys
     from datetime import date
@@ -13,154 +14,262 @@ def _():
 
     import altair as alt
     import marimo as mo
+    import numpy as np
     import pandas as pd
 
     BASE = Path(__file__).parent
     DATA = BASE / "data"
     sys.path.insert(0, str(BASE))
     R = json.loads((DATA / "results_app.json").read_text(encoding="utf-8"))
-    CART = pd.read_parquet(DATA / "carteira_app.parquet")
+    CART = pd.read_parquet(DATA / "carteira_app.parquet").reset_index(drop=True)
     MSG = pd.read_parquet(DATA / "mensagens.parquet") if (DATA / "mensagens.parquet").exists() else pd.DataFrame()
-    C = {"vital": "#00C389", "vital_strong": "#007653", "pulso": "#FF5A47", "sol": "#FFC83D", "asfalto": "#0D1B2A",
-         "ink": "#0D1B2A", "muted": "#4A5A68", "line": "#DCE3DF", "surface": "#F5F8F6", "raised": "#FFFFFF",
-         "retencao": "#00876A", "risco": "#C43B15", "valor": "#3A5BD9", "neutro": "#8A939C"}
-    NOMES = {"lgbm": "LightGBM (Python)", "jev": "Jev (TypeSafe)", "gpt": "GPT-6 Luna", "gemini": "Gemini 3.1 Flash Lite",
-             "haiku": "Claude Haiku 5.5", "regex": "Regex"}
-    ROT = {"tempo_casa_meses": "tempo de casa (meses)", "dias_ate_renovacao": "dias até a renovação",
-           "posts_3m": "posts no feed (3m)", "pct_ar_livre": "% treino ao ar livre", "dias_ult_mes_taxa": "dias ativos no último mês",
-           "dias_ativos_mes": "dias ativos por mês", "dias_ate_evento": "dias até o evento", "evento_futuro": "tem evento com prazo",
-           "tendencia": "tendência de uso", "minutos_mes": "minutos por mês", "conexoes": "conexões no app",
-           "lesao_posts_90d": "post de lesão (90d)", "sessoes_app_mes": "sessões no app por mês",
-           "desligou_antes": "já desligou a renovação", "evento_passou_90d": "evento passou (90d)",
-           "canal_app_store": "cobrança App Store", "publico_P2": "plano anual", "recusas_pagto_90d": "cobranças recusadas (90d)",
-           "treinos_3m": "treinos em 3 meses", "pct_companhia": "% treino com companhia"}
+    MOD = json.loads((DATA / "modelo_app.json").read_text(encoding="utf-8"))
+    C = {"vital": "#00C389", "vital_strong": "#007653", "vital_soft": "#D6F6E9", "pulso": "#FF5A47", "sol": "#FFC83D",
+         "asfalto": "#0D1B2A", "ink": "#0D1B2A", "muted": "#4A5A68", "line": "#DCE3DF", "surface": "#F3F6F4",
+         "raised": "#FFFFFF", "retencao": "#00876A", "risco": "#C43B15", "valor": "#3A5BD9", "neutro": "#8A939C"}
 
-    def brl(v):
-        return "R$ " + f"{v:,.0f}".replace(",", ".")
+    def brl(v, casas=0):
+        s = f"{abs(v):,.{casas}f}".replace(",", "§").replace(".", ",").replace("§", ".")
+        return ("−" if v < 0 else "") + "R$ " + s
 
-    def mil(v):
-        return f"{v:,.0f}".replace(",", ".")
+    def brl_mil(v):
+        return ("−" if v < 0 else "") + "R$ " + f"{abs(v) / 1000:,.1f}".replace(".", ",") + " mil"
+
+    def pct(v, casas=1):
+        return f"{v * 100:.{casas}f}".replace(".", ",") + "%"
+
+    def num(v, casas=0):
+        return f"{v:,.{casas}f}".replace(",", "§").replace(".", ",").replace("§", ".")
 
     @alt.theme.register("vitaliza", enable=True)
     def _tema():
         return alt.theme.ThemeConfig({"config": {
-            "background": C["raised"], "font": "Archivo",
+            "background": "transparent", "font": "Archivo",
             "title": {"font": "Archivo", "fontSize": 16, "fontWeight": 700, "color": C["ink"], "anchor": "start",
-                      "subtitleColor": C["muted"], "subtitleFontSize": 13},
+                      "subtitleColor": C["muted"], "subtitleFontSize": 13, "subtitlePadding": 4, "offset": 12},
             "axis": {"labelColor": C["muted"], "titleColor": C["muted"], "labelFontSize": 12, "titleFontSize": 12,
-                     "gridColor": C["line"], "domainColor": C["line"], "tickColor": C["line"]},
-            "legend": {"labelColor": C["ink"], "titleColor": C["muted"], "labelFontSize": 12},
-            "view": {"stroke": None}}})
-    return BASE, C, CART, DATA, MSG, NOMES, R, ROT, alt, brl, date, json, mil, mo, os, pd
+                     "gridColor": "#E8EEEA", "domainColor": C["line"], "tickColor": C["line"], "labelLimit": 260},
+            "legend": {"labelColor": C["ink"], "titleColor": C["muted"], "labelFontSize": 12, "orient": "bottom"},
+            "view": {"stroke": None},
+            "locale": {"number": {"decimal": ",", "thousands": ".", "grouping": [3], "currency": ["R$ ", ""]}}}})
+    return BASE, C, CART, DATA, MOD, MSG, R, alt, brl, brl_mil, date, json, math, mo, np, num, os, pct, pd
 
 
 @app.cell
-def _(C, DATA, mo):
+def _(C, DATA, R, mo):
     _logo = (DATA / "vitaliza-lockup-reverse.svg").read_text(encoding="utf-8")
+    _auc = R["backtest"]["teste"]["lgbm"]["ipw"]["total"]["auc"]
+    _rota = ('<svg class="vz-rota" viewBox="0 0 420 160" preserveAspectRatio="none" aria-hidden="true">'
+             f'<path d="M10 120 C 90 120, 110 30, 190 40 S 300 140, 410 30" fill="none" stroke="{C["vital"]}" '
+             'stroke-width="12" stroke-linecap="round" opacity=".9"/>'
+             f'<circle cx="10" cy="120" r="11" fill="{C["pulso"]}"/><circle cx="410" cy="30" r="12" fill="none" '
+             'stroke="#fff" stroke-width="5"/></svg>')
     mo.Html(f"""
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..800;1,62..125,800&family=JetBrains+Mono&display=swap" rel="stylesheet">
     <style>
-      body, .marimo {{ font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; background: {C['surface']}; color: {C['ink']}; }}
-      .vz-header {{ background: {C['asfalto']}; color: #fff; border-radius: 20px; padding: 20px 28px; display: flex;
-                   align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }}
-      .vz-header svg {{ height: 40px; width: auto; }}
-      .vz-label {{ font-size: 14px; letter-spacing: .08em; text-transform: uppercase; opacity: .85; }}
-      .vz-kpis {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-top: 16px; }}
-      .vz-kpi, .vz-card {{ background: {C['raised']}; border: 1px solid {C['line']}; border-radius: 20px; padding: 16px 18px; }}
-      .vz-num {{ font-size: 38px; font-weight: 800; font-stretch: 75%; font-variant-numeric: tabular-nums; line-height: 1.05; }}
-      .vz-sub {{ color: {C['muted']}; font-size: 14px; }}
-      .vz-hl {{ background: {C['sol']}; padding: 0 6px; border-radius: 4px; }}
-      .vz-chip {{ display: inline-block; border-radius: 9999px; padding: 4px 12px; font-size: 14px; margin: 2px 6px 2px 0;
-                 border: 1px solid {C['line']}; background: {C['raised']}; }}
-      .vz-chip.up, .vz-chip.bad {{ border-color: {C['risco']}; color: {C['risco']}; }}
-      .vz-chip.down, .vz-chip.ok {{ border-color: {C['retencao']}; color: {C['retencao']}; }}
-      .vz-src {{ color: {C['muted']}; font-size: 12px; margin-top: 6px; }}
-      .vz-title {{ font-size: 22px; font-weight: 700; margin: 4px 0 2px; }}
-      .vz-subhead {{ color: {C['muted']}; font-size: 15px; margin-bottom: 10px; }}
-      .vz-bar {{ height: 10px; background: {C['line']}; border-radius: 9999px; overflow: hidden; margin-top: 6px; }}
-      .vz-bar > div {{ height: 100%; background: {C['vital']}; }}
-      .vz-push {{ background: #fff; border: 1px solid {C['line']}; border-radius: 16px; padding: 12px 14px; max-width: 380px;
-                 box-shadow: 0 2px 8px rgba(13,27,42,.08); font-size: 15px; }}
-      .vz-wa {{ background: #DCF8C6; border-radius: 14px 14px 14px 2px; padding: 10px 14px; max-width: 460px; font-size: 15px; white-space: pre-wrap; }}
-      .vz-mail {{ border: 1px solid {C['line']}; border-radius: 12px; max-width: 560px; background: #fff; }}
-      .vz-mail .h {{ border-bottom: 1px solid {C['line']}; padding: 10px 14px; font-weight: 700; }}
-      .vz-mail .b {{ padding: 12px 14px; font-size: 15px; white-space: pre-wrap; }}
-      .vz-mono {{ font-family: 'JetBrains Mono', monospace; font-size: 13px; white-space: pre-wrap; }}
+      .vz-hero {{ position: relative; overflow: hidden; background: radial-gradient(1200px 300px at 85% -40%, #1C3A52 0%, {C['asfalto']} 60%);
+                  color: #fff; border-radius: 24px; padding: 28px 32px 26px; box-shadow: 0 18px 50px rgba(13,27,42,.25); }}
+      .vz-hero .vz-rota {{ position: absolute; right: -10px; top: 10px; width: 46%; height: 85%; opacity: .55; }}
+      .vz-hero .lock svg {{ height: 38px; width: auto; position: relative; }}
+      .vz-hero h1 {{ font: italic 800 clamp(28px, 4vw, 44px)/1.05 Archivo, sans-serif; margin: 18px 0 6px; letter-spacing: -.01em; position: relative; }}
+      .vz-hero p {{ color: #C9D3DC; font-size: 16px; margin: 0; max-width: 720px; position: relative; }}
+      .vz-pills {{ display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; position: relative; }}
+      .vz-pill {{ border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.06); border-radius: 9999px;
+                  padding: 6px 12px; font-size: 13px; color: #E7EEF3; }}
+      .vz-pill b {{ color: {C['vital']}; }}
     </style>
-    <div class="vz-header">{_logo}<div class="vz-label">Motor de retenção · carteira de 30/09/2026</div></div>
-    """)
+    <div class="vz-hero">{_rota}
+      <div class="lock">{_logo}</div>
+      <h1>Motor de retenção</h1>
+      <p>A mesma mensagem segura um assinante e acorda outro. Aqui se decide a quem falar, por qual canal, com qual
+      oferta e a quem calar, com o texto escrito pela IA e conferido por guardrails.</p>
+      <div class="vz-pills">
+        <span class="vz-pill">Carteira de <b>30/09/2026</b></span>
+        <span class="vz-pill">Risco: <b>LightGBM</b> · AUC {str(round(_auc, 3)).replace('.', ',')}</span>
+        <span class="vz-pill">Texto: <b>GPT-6 Luna</b> · tom e verificação: <b>Jev</b></span>
+        <span class="vz-pill">Juiz cego: <b>Gemini</b></span>
+      </div>
+    </div>""")
     return
 
 
 @app.cell
-def _(R, brl, mil, mo):
+def _(C, R, brl_mil, mo, num, pct):
     _cart = R["politica"]["carteira_30_09"]
-    _res, _cen = _cart["resumo"], _cart["lucro_cenarios_brl"]
-    _t = R["backtest"]["teste"]["lgbm"]["ipw"]["total"]
-    _p = (R.get("roi") or {}).get("p_lucro_positivo")
-    _p = _p.get("base") if isinstance(_p, dict) else None
-    _kpi = lambda n, s: f'<div class="vz-kpi"><div class="vz-num">{n}</div><div class="vz-sub">{s}</div></div>'
-    _quietos = _res["por_fila_acao"].get("deixar quieto | deixar quieto", 0)
+    _onda = _cart["lucro_realizado_cenarios_brl"]
+    _pp = R["roi"]["p_lucro_positivo"]
     _dano = R["politica"]["dano_evitado"]["dano_evitado_brl"]
-    _pol = _cart["lucro_politica_cenarios_brl"]["base"]
-    mo.Html('<div class="vz-kpis">'
-            + _kpi(f'<span class="vz-hl">{brl(_pol)}</span>', "lucro da política em uma onda (cenário base), antes do custo dos testes")
-            + _kpi(brl(_dano), f"de dano evitado ao deixar quietos {mil(_quietos)} anuais parados")
-            + _kpi(mil(_res["contatados"]), "clientes contatados hoje, cada um com uma oferta e um canal")
-            + _kpi(f"{_t['auc']:.3f}".replace(".", ","), "AUC do risco fora do tempo (o LightGBM venceu Jev, GPT, Gemini e Haiku)")
-            + (_kpi(f"{_p * 100:.2f}%".replace(".", ","), "de chance de lucro positivo da onda (bootstrap, cenário base)") if _p is not None else "")
-            + "</div>")
+    _res = _cart["resumo"]
+    _quietos = _res["por_fila_acao"].get("deixar quieto | deixar quieto", 0)
+
+    def _k(n, t, s, destaque=False):
+        _n = f'<span style="background:{C["sol"]};padding:0 6px;border-radius:6px">{n}</span>' if destaque else n
+        return (f'<div class="vz-k"><div class="vz-k-t">{t}</div><div class="vz-k-n">{_n}</div>'
+                f'<div class="vz-k-s">{s}</div></div>')
+
+    mo.Html(f"""
+    <style>
+      .vz-ks {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 18px 0 8px; }}
+      .vz-k {{ background: #fff; border: 1px solid {C['line']}; border-radius: 20px; padding: 16px 18px;
+               box-shadow: 0 1px 2px rgba(13,27,42,.04), 0 8px 24px rgba(13,27,42,.06); }}
+      .vz-k-t {{ font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: {C['muted']}; font-weight: 600; }}
+      .vz-k-n {{ font: 800 36px/1.1 Archivo, sans-serif; font-stretch: 75%; font-variant-numeric: tabular-nums; margin: 6px 0 4px; }}
+      .vz-k-s {{ font-size: 14px; color: {C['muted']}; }}
+    </style>
+    <div class="vz-ks">
+      {_k(brl_mil(_onda["base"]), "Valor de uma onda · base", f"depois do custo dos testes; pessimista {brl_mil(_onda['pessimista'])}", True)}
+      {_k(pct(_pp["integrado"]), "Chance de lucro positivo", f"integrando os cenários; no pessimista, {pct(_pp['pessimista'], 0)}")}
+      {_k(brl_mil(_dano), "Dano evitado ao calar", f"{num(_quietos)} anuais parados ficam sem mensagem")}
+      {_k(num(_res["contatados"]), "Contatos nesta onda", "cada um com uma oferta, um canal e um plano de contato")}
+    </div>""")
     return
 
 
 @app.cell
-def _(mo):
+def _(ESTILO, mo):
     aba = mo.ui.tabs({"Carteira": "", "Ficha do cliente": "", "ROI": "", "Torneio de motores": "", "Modelo de risco": ""},
                      value="Carteira")
-    aba
+    mo.vstack([ESTILO, aba])  # estilos das telas ficam sempre carregados
     return (aba,)
+
+
+@app.cell
+def _(C, mo, num):
+    CANAL_ROT = {"email": "E-mail", "e-mail": "E-mail", "push": "Push", "whatsapp": "WhatsApp", "ligacao_cs": "Ligação do time",
+                 "push+e-mail": "E-mail + push", "nenhum": "Sem contato"}
+    _ic = {"E-mail": '<path d="M3 6h18v12H3z M3 7l9 6 9-6" />', "Push": '<path d="M7 3h10v18H7z M11 18h2" />',
+           "WhatsApp": '<path d="M4 20l1.5-4A8 8 0 1 1 8 18.5z" />',
+           "Ligação do time": '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" />',
+           "Orçamento": '<path d="M3 7h18v10H3z M12 9v6" />', "E-mail + push": '<path d="M3 6h18v12H3z M3 7l9 6 9-6" />',
+           "Sem contato": '<path d="M5 5l14 14 M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18z" />'}
+
+    def icone(nome, cor=None):
+        return (f'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{cor or C["vital_strong"]}" '
+                f'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{_ic.get(nome, "")}</svg>')
+
+    def medidor(nome, usado, teto, sub, fmt=num):
+        _w = 0 if not teto else min(usado / teto, 1) * 100
+        _cor = C["pulso"] if _w >= 99.5 else C["vital"]
+        _t = f"{fmt(usado)} / {fmt(teto)}" if teto else fmt(usado)
+        return (f'<div class="vz-m"><div class="vz-m-h">{icone(nome)}<span>{nome}</span></div><div class="vz-m-n">{_t}</div>'
+                f'<div class="vz-bar"><div style="width:{_w if teto else 100:.0f}%;background:{_cor if teto else "#BFE9D8"}"></div></div>'
+                f'<div class="vz-m-s">{sub}</div></div>')
+
+    ESTILO = mo.Html(f"""<style>
+      .vz-ms {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin:8px 0 14px; }}
+      .vz-m {{ background:#fff; border:1px solid {C['line']}; border-radius:18px; padding:14px 16px; }}
+      .vz-m-h {{ display:flex; align-items:center; gap:8px; font-weight:700; font-size:15px; }}
+      .vz-m-n {{ font:800 24px/1.2 Archivo,sans-serif; font-stretch:80%; margin:6px 0 2px; font-variant-numeric:tabular-nums; }}
+      .vz-m-s {{ color:{C['muted']}; font-size:13px; margin-top:6px; }}
+      .vz-bar {{ height:8px; background:#E8EEEA; border-radius:9999px; overflow:hidden; margin-top:6px; }}
+      .vz-bar > div {{ height:100%; border-radius:9999px; }}
+      .vz-h2 {{ font:700 22px/1.25 Archivo,sans-serif; margin:10px 0 2px; }}
+      .vz-lead {{ color:{C['muted']}; font-size:15px; margin:0 0 10px; max-width:900px; }}
+      .vz-src {{ color:{C['muted']}; font-size:12px; margin-top:8px; }}
+      .vz-grid {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:14px; }}
+      .vz-card {{ background:#fff; border:1px solid {C['line']}; border-radius:20px; padding:18px 20px;
+                  box-shadow:0 1px 2px rgba(13,27,42,.04),0 8px 24px rgba(13,27,42,.06); }}
+      .vz-lbl {{ font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:{C['muted']}; font-weight:600; }}
+      .vz-big {{ font:800 24px/1.15 Archivo,sans-serif; }}
+      .vz-txt {{ font-size:15px; }}
+      .vz-delta {{ font-size:14px; font-weight:600; margin-top:4px; }}
+      .vz-tag {{ border:1.5px solid; border-radius:9999px; padding:3px 10px; font-size:13px; font-weight:700; }}
+      .vz-f {{ display:grid; grid-template-columns:minmax(120px,1.3fr) 1fr 44px; align-items:center; gap:10px; font-size:14px; margin-top:8px; }}
+      .vz-f-b {{ height:8px; background:#EEF2EF; border-radius:9999px; overflow:hidden; }} .vz-f-b > div {{ height:100%; border-radius:9999px; }}
+      .vz-f em {{ font-style:normal; color:{C['muted']}; font-size:12px; }}
+      .vz-chip {{ display:inline-block; border-radius:9999px; padding:3px 10px; font-size:13px; margin:3px 6px 3px 0; border:1px solid {C['line']}; }}
+      .vz-chip.ok {{ border-color:#9FD9C2; color:{C['retencao']}; background:#F1FBF6; }}
+      .vz-chip.bad {{ border-color:#F3B4A6; color:{C['risco']}; background:#FFF5F2; }}
+      .vz-chip.warn {{ border-color:#F5D27A; color:#7A5600; background:#FFF8E1; }}
+      .vz-msgwrap {{ display:flex; justify-content:center; padding:18px; background:linear-gradient(180deg,#EEF3F0,#F7FAF8); border-radius:18px; margin-top:8px; }}
+      .vz-phone {{ width:min(340px,100%); border-radius:28px; background:#0D1B2A; padding:10px; box-shadow:0 20px 40px rgba(13,27,42,.25); }}
+      .vz-wa-top {{ color:#fff; font-weight:700; padding:6px 12px 10px; font-size:14px; }}
+      .vz-wa-bg {{ background:#E5DDD5; border-radius:20px; padding:14px 10px; min-height:180px; }}
+      .vz-wa {{ background:#DCF8C6; border-radius:12px 12px 12px 3px; padding:10px 12px 20px; font-size:15px; position:relative; max-width:92%; }}
+      .vz-wa-h {{ position:absolute; right:8px; bottom:3px; font-size:11px; color:#4A7A5A; }}
+      .vz-push {{ width:min(360px,100%); background:rgba(255,255,255,.96); border-radius:18px; padding:12px 14px; font-size:15px;
+                  box-shadow:0 10px 30px rgba(13,27,42,.15); border:1px solid {C['line']}; }}
+      .vz-push-h {{ font-size:12px; color:{C['muted']}; letter-spacing:.06em; margin-bottom:4px; display:flex; align-items:center; gap:6px; }}
+      .vz-dot {{ width:14px; height:14px; border-radius:4px; background:{C['vital']}; display:inline-block; }}
+      .vz-mail {{ width:min(560px,100%); background:#fff; border-radius:14px; border:1px solid {C['line']}; box-shadow:0 10px 30px rgba(13,27,42,.10); }}
+      .vz-mail-h {{ padding:12px 16px; border-bottom:1px solid {C['line']}; font-size:13px; color:{C['muted']}; }}
+      .vz-mail-h span {{ display:block; color:{C['ink']}; font-weight:700; font-size:16px; margin-top:4px; }}
+      .vz-mail-b {{ padding:14px 16px; font-size:15px; line-height:1.5; }}
+      .vz-cta {{ display:inline-block; margin-top:12px; background:{C['vital']}; color:{C['ink']}; font-weight:700; padding:8px 16px; border-radius:9999px; }}
+      .vz-script {{ width:min(560px,100%); background:#fff; border-left:4px solid {C['vital']}; border-radius:10px; padding:14px 16px; font-size:15px; }}
+      .vz-det summary {{ cursor:pointer; color:{C['muted']}; font-size:14px; margin-top:10px; }}
+      .vz-mono {{ font-family:'JetBrains Mono',monospace; font-size:12.5px; white-space:pre-wrap; background:#F7FAF8; border-radius:10px; padding:10px; }}
+    </style>""")
+    return CANAL_ROT, ESTILO, icone, medidor
 
 
 @app.cell
 def _(aba, mo):
     mo.stop(aba.value != "Carteira")
-    fila = mo.ui.radio(["P1", "P2", "R", "deixar quieto"], value="P1", inline=True, label="Fila")
-    ordem = mo.ui.switch(label="Ordenar por risco (em vez de lucro)", value=False)
-    mo.hstack([fila, ordem], justify="start", gap=2)
+    fila = mo.ui.radio(["P1 · mensal", "P2 · anual ativo", "R · renovação desligada", "Deixar quieto"],
+                       value="P1 · mensal", inline=True, label="Fila")
+    ordem = mo.ui.switch(label="Ordenar só por risco", value=False)
+    mo.vstack([fila, ordem], gap=0.5)
     return fila, ordem
 
 
 @app.cell
-def _(CART, R, aba, brl, fila, mil, mo, ordem):
+def _(CANAL_ROT, CART, ESTILO, R, aba, brl, brl_mil, fila, medidor, mo, num, ordem, pct):
     mo.stop(aba.value != "Carteira")
     _res = R["politica"]["carteira_30_09"]["resumo"]
-    _f = CART[CART.fila == fila.value].sort_values("p_churn" if ordem.value else "ganho_esperado_brl", ascending=False)
-
-    def _barra(t, v, m, fmt):
-        return (f'<div class="vz-card"><div class="vz-sub">{t}</div><div class="vz-title" style="font-size:20px">{fmt(v)} / {fmt(m)}'
-                f'</div><div class="vz-bar"><div style="width:{min(v / m, 1) * 100:.0f}%"></div></div></div>')
-
-    _medidores = ('<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">'
-                  + _barra("Orçamento de cupom reservado (resgate 100%)", _res["custo_reservado_brl"], _res["orcamento_brl"], brl)
-                  + _barra("WhatsApp no mês", _res["whatsapp"], _res["teto_whatsapp"], mil)
-                  + _barra("Atendimento CS no mês", _res["cs"], _res["teto_cs"], mil) + "</div>")
-    _txt = {"P1": "Mensal com renovação ligada: o desafio grátis é o padrão; uma parte recebe cupom como braço de teste.",
-            "P2": "Anual ativo: desafio grátis (reduziu o desligamento em 3,4 p.p. na campanha de agosto).",
-            "R": "Renovação já desligada: WhatsApp por ordem de renovação, no limite do teto mensal (braço de teste).",
-            "deixar quieto": "Anual parado: qualquer mensagem aumentou o desligamento em 22 p.p. Aqui, o lucro é não contatar."}[fila.value]
-    _tab = _f[["user_id", "persona", "acao", "oferta", "canal", "p_churn", "ganho_esperado_brl", "motivo"]].head(300).rename(
-        columns={"user_id": "cliente", "acao": "ação", "p_churn": "risco (%)", "ganho_esperado_brl": "ganho esperado (R$)"})
-    _tab["risco (%)"] = (_tab["risco (%)"] * 100).round(1)
-    _tab["ganho esperado (R$)"] = _tab["ganho esperado (R$)"].round(2)
-    _acoes = " · ".join(f"{k} {mil(v)}" for k, v in _f.acao.value_counts().items())
+    _fid = {"P1 · mensal": "P1", "P2 · anual ativo": "P2", "R · renovação desligada": "R", "Deixar quieto": "deixar quieto"}[fila.value]
+    _canais = CART[CART.acao == "contatar"].canal.map(lambda c: CANAL_ROT.get(c, c)).value_counts()
+    _wa, _cs = int(_canais.get("WhatsApp", 0)), int(_canais.get("Ligação do time", 0))
+    _ct = CART[CART.acao == "contatar"]
+    _planos = _ct.plano_contato.fillna("") if "plano_contato" in _ct else _ct.canal.astype(str)
+    _em = int(_canais.get("E-mail", 0) + _canais.get("E-mail + push", 0))
+    _pu = int(_planos.str.contains("push", case=False).sum())
+    _med = ('<div class="vz-ms">'
+            + medidor("E-mail", _em, 0, "sem teto; custo por envio nas premissas")
+            + medidor("Push", _pu, 0, "no máximo 1 por semana por cliente")
+            + medidor("WhatsApp", _wa, _res["teto_whatsapp"], "teto mensal; usado só no teste em R")
+            + medidor("Ligação do time", _cs, _res["teto_cs"], "capacidade do CS no mês")
+            + medidor("Orçamento", _res["custo_reservado_brl"], _res["orcamento_brl"], "reserva de cupom com resgate de 100%", brl)
+            + "</div>")
+    _f = CART[CART.fila == _fid].copy()
+    _txt = {"P1": "Mensal com renovação ligada. O desafio grátis é o padrão; um sorteio de 20% recebe cupom (teste E1).",
+            "P2": "Anual com renovação ligada e treinando. O desafio grátis reduziu o desligamento em 3,4 p.p. na campanha de agosto.",
+            "R": "Renovação já desligada. Os canais escassos vão para cá, dentro dos tetos, como testes: ligação do time e WhatsApp.",
+            "deixar quieto": "Anual sem treinar há 2 meses. Qualquer mensagem aumentou o desligamento em 22 p.p.: aqui, o lucro é não contatar."}[_fid]
+    if _fid == "R":
+        _f["_o"] = (_f.acao != "contatar").astype(int)
+        _f = _f.sort_values(["_o", "dias_ate_renovacao"])
+    elif _fid == "deixar quieto":
+        _f = _f.sort_values("dias_ate_renovacao")
+    else:
+        _f = _f.sort_values("p_churn" if ordem.value else "ganho_esperado_brl", ascending=False)
+    _perda = R["politica"]["curva_arena"]["lucro_politicas"].get("pi_menos_risco_no_pico_brl")
+    _aviso = (f"Ordenar só por risco perde {brl_mil(_perda)} no pico da curva: põe na frente quem sairia de qualquer jeito "
+              "e quem não deve ser perturbado." if ordem.value and _fid in ("P1", "P2") and _perda else "")
+    _quieto_pp = R["politica"]["dano_evitado"]["dano_evitado_brl"] / max(_res["por_fila_acao"].get("deixar quieto | deixar quieto", 1), 1)
+    _valor_rot = {"P1": "Ganho esperado", "P2": "Ganho esperado", "R": "Custo do teste", "deixar quieto": "Valor de calar"}[_fid]
+    if _fid == "deixar quieto":
+        _valor = _f.acao.map(lambda a: brl(_quieto_pp, 2) if a == "deixar quieto" else "—")
+    elif _fid == "R":
+        _valor = _f.ganho_esperado_brl.map(lambda v: brl(abs(v), 2) if v else "—")
+    else:
+        _valor = _f.ganho_esperado_brl.map(lambda v: brl(v, 2))
+    _plano = _f["plano_contato"] if "plano_contato" in _f else _f.canal.map(lambda c: CANAL_ROT.get(c, c))
+    _tab = (_f.assign(Cliente=_f.user_id, Persona=_f.persona, Ação=_f.acao.str.replace("_", " "),
+                      Canal=_f.canal.map(lambda c: CANAL_ROT.get(c, c)), Plano=_plano,
+                      Risco=_f.p_churn.map(lambda v: "fora do modelo" if v != v else pct(v)), Valor=_valor)
+            [["Cliente", "Persona", "Ação", "Canal", "Plano", "Risco", "Valor"]].rename(columns={"Valor": _valor_rot}))
+    _acoes = " · ".join(f"{k.replace('_', ' ')} {num(v)}" for k, v in _f.acao.value_counts().items())
     mo.vstack([
-        mo.Html(f'<div class="vz-title">Fila {fila.value}: {mil(len(_f))} clientes</div><div class="vz-subhead">{_txt} '
-                f"Ações: {_acoes}.</div>" + _medidores),
-        mo.Html(f'<div class="vz-sub" style="margin-top:8px">Ordenado por <b>{"risco" if ordem.value else "ganho esperado em R$"}</b>, '
-                'os 300 primeiros. Ordenar só por risco põe na frente quem sairia de qualquer jeito.</div>'),
-        mo.ui.table(_tab, selection=None, page_size=15, show_column_summaries=False),
-        mo.Html('<div class="vz-src">Fonte: regra π (notebook 12) sobre o score do LightGBM em 30/09 (notebook 11). '
-                '"Controle" = holdout permanente de 10%.</div>'),
+        ESTILO,
+        mo.Html('<div class="vz-h2">Cada contato tem um canal, e os canais escassos vão para os testes</div>'
+                '<p class="vz-lead">E-mail e push levam o padrão. WhatsApp e ligação do time ficam dentro do teto e servem para aprender.</p>'
+                + _med),
+        mo.Html(f'<div class="vz-h2">{fila.value}: {num(len(_f))} clientes</div><p class="vz-lead">{_txt} {_acoes}.</p>'
+                + (f'<p class="vz-lead" style="color:#C43B15">{_aviso}</p>' if _aviso else "")),
+        mo.ui.table(_tab.head(400).reset_index(drop=True), selection=None, page_size=12, show_column_summaries=False,
+                    show_data_types=False, wrapped_columns=["Plano"]),
+        mo.Html('<div class="vz-src">Fonte: regra π (notebook 12) sobre o score de produção do LightGBM em 30/09 (notebook 11). '
+                '"Controle" = sem contato dentro do teste; "holdout" = 10% permanente para medir a política.</div>'),
     ])
     return
 
@@ -168,262 +277,415 @@ def _(CART, R, aba, brl, fila, mil, mo, ordem):
 @app.cell
 def _(CART, aba, mo):
     mo.stop(aba.value != "Ficha do cliente")
-    f_fila = mo.ui.dropdown(["P1", "P2", "R", "deixar quieto"], value="P1", label="Fila")
+    f_fila = mo.ui.dropdown({"P1 · mensal": "P1", "P2 · anual ativo": "P2", "R · renovação desligada": "R",
+                             "Deixar quieto": "deixar quieto"}, value="P1 · mensal", label="Fila")
     f_persona = mo.ui.dropdown(["Todas"] + sorted(CART.persona.dropna().unique().tolist()), value="Todas", label="Persona")
-    mo.hstack([f_fila, f_persona], justify="start")
-    return f_fila, f_persona
+    f_ctrl = mo.ui.checkbox(label="Incluir controle e holdout", value=False)
+    mo.hstack([f_fila, f_persona, f_ctrl], justify="start", wrap=True, gap=1.2)
+    return f_ctrl, f_fila, f_persona
 
 
 @app.cell
-def _(CART, aba, f_fila, f_persona, mo):
+def _(CANAL_ROT, CART, MSG, aba, f_ctrl, f_fila, f_persona, mo, pct):
     mo.stop(aba.value != "Ficha do cliente")
     _a = CART[CART.fila == f_fila.value]
     if f_persona.value != "Todas":
         _a = _a[_a.persona == f_persona.value]
-    _a = _a.sort_values("ganho_esperado_brl", ascending=False).head(200)
-    _op = {f"{r.user_id} · ganho R$ {r.ganho_esperado_brl:.2f}".replace(".", ","): r.user_id for r in _a.itertuples()}
-    cliente = mo.ui.dropdown(_op, value=next(iter(_op), None), label="Cliente (os 200 de maior ganho no filtro)")
+    if not f_ctrl.value and f_fila.value != "deixar quieto":
+        _a = _a[_a.acao == "contatar"]
+    _com_msg = set(MSG.user_id) if not MSG.empty else set()
+    _a = _a.assign(_m=_a.user_id.isin(_com_msg)).sort_values(["_m", "p_churn"], ascending=[False, False]).head(500)
+    _op = {}
+    for _r in _a.itertuples():
+        _risco = "fora do modelo" if _r.p_churn != _r.p_churn else f"risco {pct(_r.p_churn, 0)}"
+        _op[f"{_r.user_id} · {_r.persona} · {CANAL_ROT.get(_r.canal, _r.canal)} · {_risco}"] = _r.user_id
+    cliente = mo.ui.dropdown(_op, value=next(iter(_op), None), searchable=True, full_width=True,
+                             label="Cliente: busque por id, persona ou canal (com mensagem pronta primeiro)")
     cliente
     return (cliente,)
 
 
 @app.cell
+def _(CART, aba, cliente, mo):
+    mo.stop(aba.value != "Ficha do cliente" or cliente.value is None)
+    _r = CART[CART.user_id == cliente.value].iloc[0]
+
+    def _v(c, teto):
+        x = _r.get(c)
+        return int(min(round(x), teto)) if x == x and x is not None else 0
+
+    s_dias = mo.ui.slider(0, 31, step=1, value=_v("dias_ult_mes_taxa", 31), label="Dias ativos no último mês", show_value=True, full_width=True)
+    s_posts = mo.ui.slider(0, 30, step=1, value=_v("posts_3m", 30), label="Posts no feed em 3 meses", show_value=True, full_width=True)
+    s_con = mo.ui.slider(0, 100, step=1, value=_v("conexoes", 100), label="Conexões no app", show_value=True, full_width=True)
+    return s_con, s_dias, s_posts
+
+
+@app.cell
+def _(DATA, MOD, np):
+    import lightgbm as lgb
+    BST = lgb.Booster(model_str=(DATA / "lgbm.txt").read_text(encoding="utf-8"))
+
+    def rescore(linha, dias_ult=None, posts=None, conexoes=None):
+        """Re-pontua o cliente com o modelo de produção (árvores + Platt), mudando só as variáveis dos controles.
+        A média de 3 meses e a tendência acompanham a mudança do último mês."""
+        x = {v: float(linha[f"m_{v}"]) for v in MOD["vars"]}
+        if dias_ult is not None:
+            _ult0 = float(linha.get("dias_ult_mes_taxa") or 0)
+            _media0 = float(linha.get("dias_ativos_mes") or 0)
+            _meses = max(float(linha.get("meses_assinante_3m") or 3), 1.0)
+            _media = max(_media0 + (dias_ult - _ult0) / _meses, 0)
+            x["x_dias_ult_mes_taxa"] = np.log1p(dias_ult)
+            x["x_dias_ativos_mes"] = np.log1p(_media)
+            x["x_tendencia"] = float(np.log((dias_ult + 1) / (_media + 1)))
+        if posts is not None:
+            x["x_posts_3m"] = np.log1p(posts)
+        if conexoes is not None:
+            x["x_conexoes"] = np.log1p(conexoes)
+        X = np.array([[x[v] for v in MOD["vars"]]])
+        s = float(np.clip(BST.predict(X)[0], 1e-6, 1 - 1e-6))
+        p = 1 / (1 + np.exp(MOD["platt_a"] * np.log(s / (1 - s)) + MOD["platt_b"]))
+        return float(p), dict(zip(MOD["vars"], BST.predict(X, pred_contrib=True)[0][:-1]))
+    return (rescore,)
+
+
+@app.cell
 def _(mo):
-    gerar = mo.ui.run_button(label="Gerar mensagem ao vivo (GPT-6 Luna + Jev)")
+    gerar = mo.ui.run_button(label="Gerar de novo ao vivo (GPT-6 Luna + Jev)", kind="success")
     get_n, set_n = mo.state(0)
     return gerar, get_n, set_n
 
 
 @app.cell
-def _(BASE, CART, MSG, ROT, aba, brl, cliente, date, gerar, get_n, json, mo, os, set_n):
+def _(BASE, C, CANAL_ROT, CART, ESTILO, MSG, R, aba, brl, cliente, date, gerar, get_n, icone, json, math, mo, os, pct,
+      rescore, s_con, s_dias, s_posts, set_n):
     mo.stop(aba.value != "Ficha do cliente" or cliente.value is None)
     _r = CART[CART.user_id == cliente.value].iloc[0]
-    _chips = "".join(
-        f'<span class="vz-chip {"up" if "aumenta" in str(_r[f"direcao{i}"]) else "down"}">'
-        f'{"▲" if "aumenta" in str(_r[f"direcao{i}"]) else "▼"} {ROT.get(_r[f"fator{i}"], _r[f"fator{i}"])}: {_r[f"valor{i}"]:.3g}</span>'
-        for i in (1, 2, 3) if isinstance(_r.get(f"fator{i}"), str))
-    _risco = f"{_r.p_churn:.0%}" if _r.p_churn == _r.p_churn else "—"
-    _contatar = _r.acao == "contatar"
+    _tem_p = _r.p_churn == _r.p_churn
+    _ROT = {"x_tempo_casa_meses": "tempo de casa", "x_dias_ate_renovacao": "dias até a próxima cobrança",
+            "x_posts_3m": "posts no feed (3 meses)", "x_pct_ar_livre": "% de treinos ao ar livre",
+            "x_dias_ult_mes_taxa": "dias ativos no último mês", "x_dias_ativos_mes": "dias ativos por mês (média)",
+            "x_tendencia": "tendência de uso", "x_minutos_mes": "minutos por mês", "x_conexoes": "conexões no app",
+            "x_evento_futuro": "evento-alvo com data (onboarding)", "x_dias_ate_evento": "dias até o evento-alvo",
+            "x_lesao_posts_90d": "post sobre lesão ou pausa", "x_sessoes_app_mes": "sessões no app por mês",
+            "x_desligou_antes": "já desligou a renovação antes", "x_canal_app_store": "cobrança na App Store",
+            "x_canal_google_play": "cobrança no Google Play", "x_canal_web_cartao": "cobrança no cartão (site)",
+            "x_publico_P2": "plano anual", "x_treinos_3m": "treinos em 3 meses", "x_pct_companhia": "% de treinos com companhia",
+            "x_treinos_companhia_3m": "treinos com companhia", "x_recusas_pagto_90d": "cobranças recusadas (90 dias)",
+            "x_meses_assinante_3m": "meses como assinante (janela)", "x_evento_passou_90d": "evento-alvo passou há pouco",
+            "x_zero_treino_2m": "zero treino em 2 meses", "x_sem_treino_3m": "sem treino em 3 meses", "x_relogio": "relógio conectado"}
 
-    # mensagem: pré-gerada → ao vivo (com chave e dentro dos limites) → template seguro
-    _msg, _origem, _aviso = None, "", ""
-    if _contatar and not MSG.empty and cliente.value in set(MSG.user_id):
-        _msg = json.loads(MSG[MSG.user_id == cliente.value].iloc[-1]["resultado"])
-        _origem = "pré-gerada em lote"
-    if gerar.value and _contatar:
+    # ---- risco: score de 30/09 e re-score ao vivo
+    if _tem_p:
+        _p0, _ = rescore(_r)
+        _p1, _c1 = rescore(_r, s_dias.value, s_posts.value, s_con.value)
+        _top = sorted(_c1.items(), key=lambda kv: -abs(kv[1]))[:5]
+        _mx = max(abs(v) for _, v in _top) or 1
+        _barras = "".join(
+            f'<div class="vz-f"><span>{_ROT.get(k, k)}</span><div class="vz-f-b"><div style="width:{abs(v) / _mx * 100:.0f}%;'
+            f'background:{C["risco"] if v > 0 else C["retencao"]}"></div></div><em>{"sobe" if v > 0 else "desce"}</em></div>'
+            for k, v in _top)
+        _ang = 2 * math.pi * min(_p1, 0.999)
+        _x, _y = 60 + 48 * math.sin(_ang), 60 - 48 * math.cos(_ang)
+        _cor = C["pulso"] if _p1 >= .25 else C["sol"] if _p1 >= .12 else C["vital"]
+        _anel = (f'<svg width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="risco {pct(_p1, 0)}">'
+                 f'<circle cx="60" cy="60" r="48" fill="none" stroke="#E8EEEA" stroke-width="12"/>'
+                 f'<path d="M60 12 A48 48 0 {1 if _p1 > .5 else 0} 1 {_x:.1f} {_y:.1f}" fill="none" stroke="{_cor}" '
+                 f'stroke-width="12" stroke-linecap="round"/><text x="60" y="68" text-anchor="middle" font-family="Archivo" font-weight="800" '
+                 f'font-size="26" fill="{C["ink"]}">{pct(_p1, 0)}</text></svg>')
+        _delta = _p1 - _p0
+        _mudou = (f'<div class="vz-delta" style="color:{C["risco"] if _delta > 0 else C["retencao"]}">{"▲" if _delta > 0 else "▼"} '
+                  f'{pct(abs(_delta))} vs. o score de 30/09 ({pct(_p0)})</div>' if abs(_delta) >= 0.0005 else
+                  '<div class="vz-delta" style="color:#4A5A68">Mexa nos controles para re-pontuar ao vivo.</div>')
+        _faixa = "alta" if _p1 >= .25 else "média" if _p1 >= .12 else "baixa"
+        _risco_html = (f'<div class="vz-card"><div class="vz-lbl">Risco de sair em 60 dias · calibrado</div>'
+                       f'<div style="display:flex;gap:16px;align-items:center;margin-top:6px">{_anel}<div><div class="vz-big">faixa {_faixa}</div>'
+                       f'{_mudou}</div></div><div class="vz-lbl" style="margin-top:12px">O que mais pesa (SHAP, recalculado ao vivo)</div>{_barras}</div>')
+    else:
+        _p0 = _p1 = None
+        _risco_html = ('<div class="vz-card"><div class="vz-lbl">Risco</div><div class="vz-big" style="margin-top:6px">fora do modelo</div>'
+                       '<p class="vz-lead">A renovação já está desligada: o desfecho aqui é religar, e o modelo de risco não se aplica.</p></div>')
+
+    # ---- decisão da regra π
+    _canal = CANAL_ROT.get(_r.canal, _r.canal)
+    _siegel = {"deixar quieto": ("não perturbe", C["risco"]), "controle": ("controle do teste", C["neutro"]),
+               "contatar": ("contatar", C["retencao"])}.get(_r.acao, (str(_r.acao).replace("_", " "), C["neutro"]))
+    _res = R["politica"]["carteira_30_09"]["resumo"]
+    _quieto_pp = R["politica"]["dano_evitado"]["dano_evitado_brl"] / max(_res["por_fila_acao"].get("deixar quieto | deixar quieto", 1), 1)
+    if _r.acao == "deixar quieto":
+        _valor = f'Valor de calar: <b>≈ {brl(_quieto_pp, 2)}</b> por pessoa (dano evitado)'
+    elif _r.fila == "R":
+        _valor = f'Custo do teste: <b>{brl(abs(_r.ganho_esperado_brl), 2)}</b> (efeito zero no cenário base: nunca testado)'
+    else:
+        _g = _r.ganho_esperado_brl
+        _valor = f'Ganho esperado: <b>{brl(_g, 2)}</b>'
+        if _tem_p and _p0 and abs(_p1 - _p0) >= 0.0005:
+            _valor += f'<br>Com o re-score: <b>≈ {brl(_g * _p1 / _p0, 2)}</b>. O estrato decide a ação; o risco muda a posição na fila.'
+    _plano = _r.get("plano_contato") if isinstance(_r.get("plano_contato"), str) else f"{_canal} no dia 0"
+    _decisao_html = (f'<div class="vz-card"><div class="vz-lbl">Decisão da regra π</div>'
+                     f'<div style="display:flex;align-items:center;gap:10px;margin:8px 0;flex-wrap:wrap">{icone(_canal)}<div class="vz-big">{_canal}</div>'
+                     f'<span class="vz-tag" style="border-color:{_siegel[1]};color:{_siegel[1]}">{_siegel[0]}</span></div>'
+                     f'<div class="vz-txt"><b>Oferta:</b> {str(_r.oferta).replace("_", " ")}</div>'
+                     f'<div class="vz-txt"><b>Plano de contato:</b> {_plano}</div>'
+                     f'<div class="vz-txt" style="margin-top:6px">{_valor}</div><div class="vz-lead" style="margin-top:8px">{_r.motivo}</div></div>')
+
+    # ---- mensagens: pré-geradas (principal, alternativa, roteiro CS) ou geradas agora
+    _m = MSG[MSG.user_id == cliente.value] if not MSG.empty else MSG
+    _versoes = {}
+    for _row in (_m.itertuples() if len(_m) else []):
+        _d = json.loads(_row.resultado)
+        _versoes.setdefault(CANAL_ROT.get(_d.get("canal"), _d.get("canal")), _d)
+    _aviso = ""
+    if gerar.value and _r.acao == "contatar":
         if not (os.environ.get("OPENROUTER_API_KEY") and os.environ.get("TYPESAFE_API_KEY")):
-            _aviso = "Modo demo: o Space ainda não tem chave de API; mostrando a mensagem pré-gerada ou o template."
+            _aviso = "Modo demo: sem chave de API neste ambiente."
         elif get_n() >= 5:
             _aviso = "Limite de 5 gerações ao vivo por sessão atingido."
         else:
             from vitaliza import llm, mensagens
             llm.LOG = BASE / "custos_app.jsonl"
-            _linhas = llm.LOG.read_text(encoding="utf-8").splitlines() if llm.LOG.exists() else []
-            _hoje = sum(json.loads(l).get("custo_usd") or 0 for l in _linhas if json.loads(l)["quando"].startswith(str(date.today())))
-            if _hoje >= 0.50:
+            _ls = llm.LOG.read_text(encoding="utf-8").splitlines() if llm.LOG.exists() else []
+            if sum(json.loads(l).get("custo_usd") or 0 for l in _ls if json.loads(l)["quando"].startswith(str(date.today()))) >= 0.5:
                 _aviso = "Teto diário de US$ 0,50 de geração ao vivo atingido."
             else:
-                _msg = mensagens.gerar_mensagem(_r, tarefa="app_ao_vivo", teto_usd=None)
-                _origem = "gerada agora"
+                _fn = getattr(mensagens, "gerar_versoes", None)
+                _novas = _fn(_r, tarefa="app_ao_vivo") if _fn else [mensagens.gerar_mensagem(_r, tarefa="app_ao_vivo", teto_usd=None)]
+                for _d in (_novas.values() if isinstance(_novas, dict) else _novas):
+                    _d["origem_app"] = "gerada agora"
+                    _versoes[CANAL_ROT.get(_d.get("canal"), _d.get("canal"))] = _d
                 set_n(get_n() + 1)
-    if _msg is None and _contatar:
-        from vitaliza import mensagens as _mm
-        _pl = _mm.plano_de(_r)
-        _of, _ca = _mm.normalizar_oferta(_r.oferta, _pl), _mm.normalizar_canal(_r.canal)
-        _msg = {**_mm.template(_of, _ca), "canal": _ca, "oferta": _of, "guardrails": {}, "revisar_humano": False,
-                "custo_usd": 0.0, "tom": "template seguro"}
-        _origem = "template seguro"
 
-    def _bolha(m):
-        _txt = (m.get("texto") or "").replace("{nome}", "Ana")
-        if m.get("canal") == "whatsapp":
-            return f'<div class="vz-wa">{_txt}</div>'
-        if m.get("canal") == "e-mail":
-            return (f'<div class="vz-mail"><div class="h">{(m.get("assunto") or "").replace("{nome}", "Ana")}</div>'
-                    f'<div class="b">{_txt}</div></div>')
-        return f'<div class="vz-push"><b>Vitaliza</b><br>{_txt}</div>'
+    def _bolha(d):
+        _t = (d.get("texto") or "").replace("{nome}", "Ana").replace("\n", "<br>")
+        _c = CANAL_ROT.get(d.get("canal"), d.get("canal"))
+        if _c == "WhatsApp":
+            return (f'<div class="vz-phone"><div class="vz-wa-top">Vitaliza</div><div class="vz-wa-bg"><div class="vz-wa">{_t}'
+                    '<span class="vz-wa-h">09:12 ✓✓</span></div></div></div>')
+        if _c == "E-mail":
+            _s = (d.get("assunto") or "").replace("{nome}", "Ana")
+            _cta = f'<div class="vz-cta">{d.get("cta")}</div>' if d.get("cta") else ""
+            return (f'<div class="vz-mail"><div class="vz-mail-h"><b>Vitaliza</b> &lt;oi@vitaliza.app&gt;<span>{_s}</span></div>'
+                    f'<div class="vz-mail-b">{_t}<br>{_cta}</div></div>')
+        if _c == "Ligação do time":
+            _rt = d.get("roteiro") or {}
+            if _rt:
+                _t = (f'<b>Abertura</b><br>{_rt.get("abertura", "")}<br><br><b>Pontos</b><ul>'
+                      + "".join(f"<li>{p}</li>" for p in _rt.get("pontos", [])) + f'</ul><b>Fechamento</b><br>{_rt.get("fechamento", "")}')
+            return f'<div class="vz-script">{_t.replace("{nome}", "Ana")}</div>'
+        return f'<div class="vz-push"><div class="vz-push-h"><span class="vz-dot"></span>VITALIZA · agora</div>{_t}</div>'
 
-    if _msg:
-        _g = "".join(f'<span class="vz-chip {"ok" if v else "bad"}">{"✓" if v else "✗"} {k.replace("_", " ")}</span>'
-                     for k, v in (_msg.get("guardrails") or {}).items() if v is not None)
-        _js = json.dumps({k: _msg.get(k) for k in ["canal", "oferta", "assunto", "texto", "cta", "tom", "prob_tom",
-                                                   "revisar_humano", "modelo"]}, ensure_ascii=False, indent=1, default=str)
-        _bloco = (f'<div class="vz-card"><div class="vz-sub">Mensagem · {_origem} · tom: {_msg.get("tom")} · '
-                  f'{"vai para revisão humana" if _msg.get("revisar_humano") else "liberada"} · custo US$ {(_msg.get("custo_usd") or 0):.5f}</div>'
-                  f'<div style="margin:10px 0">{_bolha(_msg)}</div><div>{_g}</div>'
-                  f'<details style="margin-top:8px"><summary class="vz-sub">JSON da mensagem</summary><pre class="vz-mono">{_js}</pre></details></div>')
+    def _chips(d):
+        _out = "".join(f'<span class="vz-chip {"ok" if v else "bad"}">{"✓" if v else "✗"} {k.replace("_", " ")}</span>'
+                       for k, v in (d.get("guardrails") or {}).items() if v is not None)
+        _cf = d.get("jev_confianca")
+        if d.get("revisar_humano") and _cf is not None:
+            _out += f'<span class="vz-chip warn">Jev: confiança {str(round(_cf, 2)).replace(".", ",")} &lt; 0,65 → revisão humana</span>'
+        if (d.get("n_tentativas") or 1) > 1:
+            _out += f'<span class="vz-chip warn">aprovada na {d.get("n_tentativas")}ª tentativa</span>'
+        return _out
+
+    if _r.acao != "contatar":
+        _msg_ui = mo.Html(f'<div class="vz-card"><div class="vz-lbl">Mensagem</div><div class="vz-big" style="margin-top:6px">Nenhuma: a decisão é '
+                          f'{"não perturbar" if _r.acao == "deixar quieto" else "não contatar nesta onda"}</div>'
+                          f'<p class="vz-lead">{_r.motivo}</p></div>')
     else:
-        _bloco = ('<div class="vz-card"><div class="vz-title" style="font-size:18px">Sem mensagem: a decisão é não contatar</div>'
-                  f'<div class="vz-sub">{_r.motivo}</div></div>')
-    _ganho = brl(_r.ganho_esperado_brl) if abs(_r.ganho_esperado_brl) >= 10 else f"R$ {_r.ganho_esperado_brl:.2f}".replace(".", ",")
+        if not _versoes:
+            from vitaliza import mensagens as _mm
+            _pl = _mm.plano_de(_r)
+            _of, _ca = _mm.normalizar_oferta(_r.oferta, _pl), _mm.normalizar_canal(_r.canal)
+            _versoes[CANAL_ROT.get(_ca, _ca)] = {**_mm.template(_of, _ca), "canal": _ca, "oferta": _of, "tom": "template seguro",
+                                                "guardrails": {}, "custo_usd": 0.0, "origem_app": "template seguro"}
+        _abas = {}
+        for _c in sorted(_versoes, key=lambda c: (c != _canal, c)):
+            _d = _versoes[_c]
+            _usd = _d.get("custo_usd") or 0
+            _rot = ("Canal da regra · " if _c == _canal else "Versão alternativa · ") + _c
+            _origem = _d.get("origem_app") or ("template seguro" if _d.get("origem") == "template" else "pré-gerada em lote")
+            _meta = (f'{_origem} · tom: {_d.get("tom")} · custo {brl(_usd * 5.5, 4)} (US$ {str(round(_usd, 5)).replace(".", ",")}) · '
+                     f'{"vai para revisão humana" if _d.get("revisar_humano") else "liberada"}')
+            _payload = {k: _d.get(k) for k in ["canal", "oferta", "assunto", "texto", "cta", "roteiro", "tom", "prob_tom", "revisar_humano",
+                                              "guardrails", "jev_p_culpa", "jev_p_voz", "jev_confianca", "n_tentativas", "modelo", "custo_usd"]
+                        if _d.get(k) is not None}
+            _entrada = {k: _d.get(k) for k in ["persona", "plano", "fatos", "contexto_modelo"] if _d.get(k) is not None}
+            _abas[_rot] = mo.Html(
+                ESTILO.text  # o conteúdo das abas do marimo fica isolado: os estilos vão junto
+                + f'<div class="vz-lead">{_meta}</div><div class="vz-msgwrap">{_bolha(_d)}</div><div style="margin-top:10px">{_chips(_d)}</div>'
+                '<details class="vz-det"><summary>O que foi para a IA: persona, fatos do treino e contexto do modelo</summary>'
+                f'<pre class="vz-mono">{json.dumps(_entrada, ensure_ascii=False, indent=1, default=str)}</pre></details>'
+                '<details class="vz-det"><summary>JSON da mensagem, com guardrails e custo</summary>'
+                f'<pre class="vz-mono">{json.dumps(_payload, ensure_ascii=False, indent=1, default=str)}</pre></details>')
+        _msg_ui = mo.ui.tabs(_abas)
+
+    _sliders = (mo.vstack([mo.Html('<div class="vz-lbl">Simule: mude o comportamento e o modelo re-pontua ao vivo</div>'),
+                           s_dias, s_posts, s_con], gap=0.4) if _tem_p else mo.Html(""))
     mo.vstack([
-        mo.Html(f"""
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px">
-          <div class="vz-card"><div class="vz-sub">Risco de sair em 60 dias (calibrado)</div>
-            <div class="vz-num"><span class="vz-hl">{_risco}</span></div>
-            <div class="vz-sub">{_r.plano} · persona {_r.persona} · cobrança {_r.canal_cobranca}</div></div>
-          <div class="vz-card"><div class="vz-sub">Por que esse risco (top-3 SHAP)</div><div style="margin-top:8px">{_chips or "—"}</div></div>
-          <div class="vz-card"><div class="vz-sub">Decisão da regra π</div>
-            <div class="vz-title" style="font-size:18px">{_r.acao} · {_r.oferta} · {_r.canal}</div>
-            <div class="vz-sub">{_r.motivo}</div><div class="vz-sub">Ganho esperado: <b>{_ganho}</b></div></div>
-        </div>
-        <details class="vz-card" style="margin-top:12px"><summary><b>Briefing da persona para a IA</b></summary>
-          <div style="margin-top:6px">{_r.briefing}</div></details>
-        """),
-        mo.hstack([gerar, mo.Html(f'<span class="vz-sub">{_aviso}</span>')], justify="start") if _contatar else mo.Html(""),
-        mo.Html(_bloco),
-        mo.Html('<div class="vz-src">Modo padrão: mensagens pré-geradas em lote (visitar o app não custa nada). Ao vivo: até 5 '
-                'por sessão e US$ 0,50 por dia. Guardrails determinísticos + Jev; reprovou duas vezes → template seguro. '
+        ESTILO,
+        mo.Html(f'<div class="vz-grid">{_risco_html}{_decisao_html}</div>'),
+        _sliders,
+        mo.hstack([gerar, mo.Html(f'<span class="vz-lead">{_aviso}</span>')], justify="start", wrap=True)
+        if _r.acao == "contatar" else mo.Html(""),
+        _msg_ui,
+        mo.Html('<div class="vz-src">Mensagens pré-geradas em lote para os contatos de maior risco (visitar o app não custa nada); '
+                'ao vivo, até 5 por sessão e US$ 0,50 por dia. Guardrails determinísticos + Jev; reprovou duas vezes → template seguro. '
                 '"Ana" é só exemplo: o texto usa o placeholder {nome}.</div>'),
-    ])
+    ], gap=0.8)
     return
 
 
 @app.cell
-def _(C, R, alt, aba, brl, mo, pd):
+def _(C, R, alt, aba, brl_mil, mo, pct, pd):
     mo.stop(aba.value != "ROI")
     _pol = R["politica"]
-    _cen = _pol["carteira_30_09"]["lucro_cenarios_brl"]
+    _cart = _pol["carteira_30_09"]
+    _cen_df = pd.DataFrame([{"cenário": k, "bloco": "Política", "lucro": v} for k, v in _cart["lucro_politica_cenarios_brl"].items()]
+                           + [{"cenário": k, "bloco": "Custo de aprender (testes e holdout)", "lucro": -v["total"]}
+                              for k, v in _cart["custo_aprendizado_brl"].items()])
+    _g3 = alt.Chart(_cen_df, title=alt.Title("A política paga no base; aprender custa pouco perto dela",
+                                             subtitle="Valor de uma onda por cenário, em dois blocos (R$)")).mark_bar(cornerRadiusEnd=5).encode(
+        x=alt.X("cenário:N", sort=["pessimista", "base", "otimista"], title=None, axis=alt.Axis(labelAngle=0)),
+        xOffset="bloco:N", y=alt.Y("lucro:Q", title="R$", axis=alt.Axis(format=",.0f")),
+        color=alt.Color("bloco:N", title=None, scale=alt.Scale(range=[C["neutro"], C["valor"]])),
+        tooltip=["cenário", "bloco", alt.Tooltip("lucro:Q", format=",.0f")]).properties(width="container", height=280)
     _lp = _pol["curva_arena"]["lucro_politicas"]
     _pol_df = pd.DataFrame([{"política": "Regra π (estrato × risco)", "lucro": _lp["pi_pico"]["lucro_brl"]},
                             {"política": "Só por risco", "lucro": _lp["risco_pico"]["lucro_brl"]},
                             {"política": "Contatar todos", "lucro": _lp["todos_100pct_brl"]}])
     _g1 = alt.Chart(_pol_df, title=alt.Title("A regra π lucra mais que ordenar só por risco",
-                                             subtitle="Lucro no pico de cada política, teste fora do tempo (coorte de 31/07, IPW)")).mark_bar(
-        cornerRadiusEnd=6).encode(y=alt.Y("política:N", sort="-x", title=None), x=alt.X("lucro:Q", title="R$ em 12 meses"),
+                                             subtitle="Lucro no pico de cada política, teste fora do tempo (coorte de 31/07)")).mark_bar(
+        cornerRadiusEnd=6).encode(y=alt.Y("política:N", sort=_pol_df["política"].tolist(), title=None),
+                                  x=alt.X("lucro:Q", title="R$ em 12 meses", axis=alt.Axis(format=",.0f")),
                                   color=alt.Color("política:N", legend=None, scale=alt.Scale(
                                       domain=_pol_df["política"].tolist(), range=[C["vital_strong"], C["valor"], C["neutro"]]))
-                                  ).properties(width=620, height=150)
-    _mot = pd.DataFrame([{"motor": v.get("nome", k), "lucro": v["lucro_liq_escasso_brl"], "lo": v["ic_escasso"][0],
-                          "hi": v["ic_escasso"][1], "tipo": "vencedor" if k == "lgbm" else "LLM"}
-                         for k, v in _pol["torneio_lucro"]["placar"].items()])
-    _bm = alt.Chart(_mot, title=alt.Title("Em reais, o LightGBM também vence os LLMs",
-                                          subtitle="Lucro da regra π com contato escasso (~1 em 10), IC bootstrap 95%")).encode(
-        y=alt.Y("motor:N", sort="-x", title=None))
-    _g2 = (_bm.mark_bar(cornerRadiusEnd=6).encode(x=alt.X("lucro:Q", title="R$"), color=alt.Color(
-        "tipo:N", legend=None, scale=alt.Scale(domain=["vencedor", "LLM"], range=[C["vital_strong"], C["neutro"]])))
-           + _bm.mark_rule(color=C["ink"]).encode(x="lo:Q", x2="hi:Q")).properties(width=620, height=180)
-    _cart = _pol["carteira_30_09"]
-    _cen_df = pd.DataFrame([{"cenário": k, "bloco": "Política", "lucro": v} for k, v in _cart["lucro_politica_cenarios_brl"].items()]
-                           + [{"cenário": k, "bloco": "Custo do aprendizado (E1, E2, holdout)", "lucro": -v["total"]}
-                              for k, v in _cart["custo_aprendizado_brl"].items()])
-    _g3 = alt.Chart(_cen_df, title=alt.Title("A política paga no base; os testes custam pouco perto dela",
-                                             subtitle="Valor de uma onda por cenário (resgate, persistência, recaída, fadiga), em dois blocos")).mark_bar(
-        cornerRadiusEnd=4).encode(x=alt.X("cenário:N", sort=["pessimista", "base", "otimista"], title=None, axis=alt.Axis(labelAngle=0)),
-                                  xOffset="bloco:N", y=alt.Y("lucro:Q", title="R$"),
-                                  color=alt.Color("bloco:N", title=None, scale=alt.Scale(range=[C["neutro"], C["valor"]]),
-                                                  legend=alt.Legend(orient="bottom", labelLimit=400))
-                                  ).properties(width=520, height=260)
+                                  ).properties(width="container", height=150)
     _omp = _pol["onde_o_modelo_paga"]
     _om = pd.DataFrame([{"contato": rot, "política": nome, "lucro": _omp[k][campo]}
                         for k, rot in [("10pct", "10% da base"), ("20pct", "20% da base")]
                         for campo, nome in [("pi_brl", "π (estrato × risco)"), ("so_risco_brl", "só risco"),
                                             ("so_estrato_sem_modelo_brl", "só estrato")]])
     _g4 = alt.Chart(_om, title=alt.Title("Quando o contato é escasso, o modelo de risco paga",
-                                         subtitle="Lucro na arena contatando 10% ou 20% da base. No pico, o ganho vem do estrato")).mark_bar(
-        cornerRadiusEnd=4).encode(y=alt.Y("contato:N", title=None), yOffset="política:N", x=alt.X("lucro:Q", title="R$"),
+                                         subtitle="Lucro contatando 10% ou 20% da base. No pico, o ganho vem do estrato")).mark_bar(
+        cornerRadiusEnd=4).encode(y=alt.Y("contato:N", title=None), yOffset="política:N",
+                                  x=alt.X("lucro:Q", title="R$", axis=alt.Axis(format=",.0f")),
                                   color=alt.Color("política:N", title=None, scale=alt.Scale(
-                                      domain=["π (estrato × risco)", "só risco", "só estrato"], range=[C["vital_strong"], C["valor"], C["neutro"]]),
-                                      legend=alt.Legend(orient="bottom"))
-                                  ).properties(width=520, height=200)
-    _roi = R.get("roi", {})
-    _pp = _roi.get("p_lucro_positivo", {})
+                                      domain=["π (estrato × risco)", "só risco", "só estrato"],
+                                      range=[C["vital_strong"], C["valor"], C["neutro"]]))).properties(width="container", height=210)
+    _mot = pd.DataFrame([{"motor": v.get("nome", k), "lucro": v["lucro_liq_escasso_brl"], "lo": v["ic_escasso"][0],
+                          "hi": v["ic_escasso"][1], "tipo": "vencedor" if k == "lgbm" else "LLM"}
+                         for k, v in _pol["torneio_lucro"]["placar"].items()]).sort_values("lucro", ascending=False)
+    _bm = alt.Chart(_mot, title=alt.Title("Em reais, o LightGBM também vence os LLMs",
+                                          subtitle="Lucro da regra π com contato escasso (~1 em 10), IC bootstrap 95%")).encode(
+        y=alt.Y("motor:N", sort=_mot.motor.tolist(), title=None))
+    _g2 = (_bm.mark_bar(cornerRadiusEnd=6).encode(x=alt.X("lucro:Q", title="R$", axis=alt.Axis(format=",.0f")), color=alt.Color(
+        "tipo:N", legend=None, scale=alt.Scale(domain=["vencedor", "LLM"], range=[C["vital_strong"], C["neutro"]])))
+           + _bm.mark_rule(color=C["ink"]).encode(x="lo:Q", x2="hi:Q")).properties(width="container", height=190)
+    _pp = R["roi"]["p_lucro_positivo"]
     _est = _cart["estresse_caixa_brl"]
-    _roi_txt = ('<div class="vz-card"><div class="vz-sub">Chance de lucro positivo da onda (bootstrap de 10 mil simulações)</div>'
-                f'<div class="vz-title" style="font-size:18px">pessimista {_pp.get("pessimista", 0):.1%} · base {_pp.get("base", 0):.2%} · '
-                f'otimista {_pp.get("otimista", 0):.1%} · integrado {_pp.get("integrado", 0):.1%}</div>'
-                f'<div class="vz-sub">Payback no base: {_roi.get("payback_meses", {}).get("base", "—")} meses. Estresse de caixa com '
-                f'resgate de 100% do cupom: {brl(_est["caixa_total_brl"])} de {brl(_est["orcamento_brl"])}, ainda com lucro de '
-                f'{brl(_est["lucro_realizado_brl"])}.</div></div>')
+    _pb = R["roi"].get("payback_meses", {})
+    _onda = _cart["lucro_realizado_cenarios_brl"]
+    _itens = [("Pessimista", brl_mil(_onda["pessimista"]), f"chance de lucro {pct(_pp['pessimista'], 0)}; não se paga em 23 meses"),
+              ("Base", brl_mil(_onda["base"]), f"chance de lucro > 99,9%; payback em {_pb.get('base', '—')} meses"),
+              ("Otimista", brl_mil(_onda["otimista"]), f"chance de lucro {pct(_pp['otimista'], 0)}; payback em {_pb.get('otimista', '—')} mês"),
+              ("Estresse de caixa", brl_mil(_est["caixa_total_brl"]), f"de {brl_mil(_est['orcamento_brl'])} se 100% resgatarem o cupom")]
+    _card = (f'<div class="vz-card"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px">'
+             + "".join(f'<div><div class="vz-lbl">{t}</div><div style="font:800 26px Archivo;font-stretch:80%;margin:4px 0">{v}</div>'
+                       f'<div class="vz-lead">{s}</div></div>' for t, v, s in _itens) + "</div></div>")
     mo.vstack([
-        mo.Html('<div class="vz-title">Saber a quem falar e a quem calar vale dinheiro</div>'
-                f'<div class="vz-subhead">Valor de uma onda no base: {brl(_cen["base"])} depois do custo dos testes. Premissas, '
-                'fórmulas e sensibilidade estão no Excel de 6 abas.</div>'),
-        mo.as_html(_g3), mo.Html(_roi_txt), mo.as_html(_g1), mo.as_html(_g4), mo.as_html(_g2),
-        mo.Html('<div class="vz-src">Fonte: results.politica (notebook 12) e premissas.json. GenAI entra como R$ 500/mês. '
-                'Premissas [H] com faixa no Excel.</div>'),
-    ])
-    return
-
-
-@app.cell
-def _(C, NOMES, R, alt, aba, mo, pd):
-    mo.stop(aba.value != "Torneio de motores")
-    _p = pd.DataFrame(R["torneio_risco"]["placar"]).T.reset_index(names="motor")
-    _p["nome"] = _p.motor.map(NOMES)
-    _p["custo_ano"] = _p.brl_por_ano_base_diario.astype(float)
-    _p["destaque"] = _p.motor.eq("lgbm").map({True: "vencedor", False: "LLM zero-shot"})
-    _p["auc_cru"] = _p.auc_cru.astype(float)
-    _p = _p[["motor", "nome", "auc_cru", "custo_ano", "destaque"]].fillna(0.0)
-    _cor = alt.Scale(domain=["vencedor", "LLM zero-shot"], range=[C["vital_strong"], C["neutro"]])
-    _auc = alt.Chart(_p, title=alt.Title("O modelo clássico ordena o risco; os LLMs ficam perto do acaso",
-                                         subtitle="AUC na arena (2.000 clientes fora do tempo). 0,5 = moeda")).mark_bar(
-        cornerRadiusEnd=6).encode(y=alt.Y("nome:N", sort="-x", title=None),
-                                  x=alt.X("auc_cru:Q", title="AUC", scale=alt.Scale(domain=[0, 0.75])),
-                                  color=alt.Color("destaque:N", scale=_cor, legend=None)).properties(height=220, width=620)
-    _ref = alt.Chart(pd.DataFrame({"x": [0.5]})).mark_rule(strokeDash=[4, 4], color=C["muted"]).encode(x="x:Q")
-    _custo = alt.Chart(_p[_p.motor != "lgbm"], title=alt.Title("Entre os LLMs, o Jev é o mais barato",
-                                                                 subtitle="Custo por ano re-pontuando a base de 30/09 todo dia (R$)")).mark_bar(
-        cornerRadiusEnd=6, color=C["valor"]).encode(y=alt.Y("nome:N", sort="x", title=None),
-                                                    x=alt.X("custo_ano:Q", title="R$ por ano")).properties(height=200, width=620)
-    _e = R["extracao_torneio"]
-    _ex = pd.DataFrame([{"nome": NOMES[m], "acerto": _e["acerto"][m]["linha_inteira"], "lo": ic[0], "hi": ic[1],
-                         "empate": "empata com o melhor" if m in _e["empatados"] else "abaixo do melhor"}
-                        for m, ic in _e["linha_inteira_ic_wilson"].items()])
-    _cor2 = alt.Scale(domain=["empata com o melhor", "abaixo do melhor"], range=[C["retencao"], C["neutro"]])
-    _b = alt.Chart(_ex, title=alt.Title("Na extração do onboarding, o regex empata com o melhor LLM e custa zero",
-                                        subtitle="Acerto da linha inteira nos 50 rótulos cegos, IC de Wilson 95%")).encode(
-        y=alt.Y("nome:N", sort="-x", title=None))
-    _ext = (_b.mark_rule(color=C["muted"]).encode(x=alt.X("lo:Q", title="acerto", scale=alt.Scale(domain=[0.6, 1])), x2="hi:Q")
-            + _b.mark_point(filled=True, size=120).encode(x="acerto:Q", color=alt.Color("empate:N", scale=_cor2, title=None))
-            ).properties(height=200, width=620)
-    mo.vstack([
-        mo.Html('<div class="vz-title">Escolhemos cada motor por teste, não por marca</div>'
-                '<div class="vz-subhead">Risco: LightGBM. Extração: regex. Texto: o GPT-6 Luna escreve, o Jev escolhe o tom e '
-                'verifica voz e culpa, e o Gemini julga às cegas.</div>'),
-        mo.as_html(_auc + _ref), mo.as_html(_custo), mo.as_html(_ext),
-        mo.Html('<div class="vz-src">Fonte: results (torneio_risco, extracao_torneio, genai). LLMs via OpenRouter; Jev pela '
-                'Decisions API. Custos reais do campo usage.cost.</div>'),
-    ])
+        mo.Html('<div class="vz-h2">Saber a quem falar e a quem calar vale dinheiro</div>'
+                '<p class="vz-lead">Valor de uma onda depois do custo dos testes. A conta completa, com premissas em azul e checks, '
+                'está no Excel de 6 abas.</p>' + _card),
+        mo.as_html(_g3), mo.as_html(_g1), mo.as_html(_g4), mo.as_html(_g2),
+        mo.Html('<div class="vz-src">Fonte: results.politica (notebook 12), results.roi (notebook 15) e premissas.json. '
+                'GenAI entra como R$ 500/mês. Premissas [H] com faixa no Excel.</div>'),
+    ], gap=0.8)
     return
 
 
 @app.cell
 def _(C, R, alt, aba, mo, pd):
+    mo.stop(aba.value != "Torneio de motores")
+    _NOMES = {"lgbm": "LightGBM (Python)", "jev": "Jev (TypeSafe)", "gpt": "GPT-6 Luna", "gemini": "Gemini 3.1 Flash Lite",
+              "haiku": "Claude Haiku 5.5", "regex": "Regex"}
+    _p = pd.DataFrame(R["torneio_risco"]["placar"]).T.reset_index(names="motor")
+    _p["nome"] = _p.motor.map(_NOMES)
+    _p["custo_ano"] = _p.brl_por_ano_base_diario.astype(float)
+    _p["destaque"] = _p.motor.eq("lgbm").map({True: "vencedor", False: "LLM sem exemplos"})
+    _p["auc_cru"] = _p.auc_cru.astype(float)
+    _p = _p[["motor", "nome", "auc_cru", "custo_ano", "destaque"]].fillna(0.0)
+    _auc = alt.Chart(_p, title=alt.Title("O modelo clássico ordena o risco; os LLMs ficam perto do acaso",
+                                         subtitle="AUC na arena (2.000 clientes fora do tempo; no teste completo, 0,687). 0,5 = moeda")).mark_bar(
+        cornerRadiusEnd=6).encode(y=alt.Y("nome:N", sort="-x", title=None),
+                                  x=alt.X("auc_cru:Q", title="AUC", scale=alt.Scale(domain=[0, 0.75]), axis=alt.Axis(format=".2f")),
+                                  color=alt.Color("destaque:N", legend=None, scale=alt.Scale(
+                                      domain=["vencedor", "LLM sem exemplos"], range=[C["vital_strong"], C["neutro"]]))
+                                  ).properties(width="container", height=220)
+    _ref = alt.Chart(pd.DataFrame({"x": [0.5]})).mark_rule(strokeDash=[4, 4], color=C["muted"]).encode(x="x:Q")
+    _custo = alt.Chart(_p[_p.motor != "lgbm"], title=alt.Title("Entre os LLMs, o Jev é o mais barato",
+                                                                 subtitle="Custo por ano re-pontuando a base todo dia (R$)")).mark_bar(
+        cornerRadiusEnd=6, color=C["valor"]).encode(y=alt.Y("nome:N", sort="x", title=None),
+                                                    x=alt.X("custo_ano:Q", title="R$ por ano", axis=alt.Axis(format=",.0f"))
+                                                    ).properties(width="container", height=190)
+    _e = R["extracao_torneio"]
+    _ex = pd.DataFrame([{"nome": _NOMES[m], "acerto": _e["acerto"][m]["linha_inteira"], "lo": ic[0], "hi": ic[1],
+                         "empate": "empata com o melhor" if m in _e["empatados"] else "abaixo do melhor"}
+                        for m, ic in _e["linha_inteira_ic_wilson"].items()])
+    _b = alt.Chart(_ex, title=alt.Title("Na extração do onboarding, o regex empata com o melhor LLM e custa zero",
+                                        subtitle="Acerto da linha inteira nos 50 rótulos cegos, IC de Wilson 95%")).encode(
+        y=alt.Y("nome:N", sort="-x", title=None))
+    _ext = (_b.mark_rule(color=C["muted"]).encode(x=alt.X("lo:Q", title="acerto", scale=alt.Scale(domain=[0.6, 1]),
+                                                          axis=alt.Axis(format=".0%")), x2="hi:Q")
+            + _b.mark_point(filled=True, size=140).encode(x="acerto:Q", color=alt.Color(
+                "empate:N", title=None, scale=alt.Scale(domain=["empata com o melhor", "abaixo do melhor"],
+                                                        range=[C["retencao"], C["neutro"]])))).properties(width="container", height=200)
+    mo.vstack([
+        mo.Html('<div class="vz-h2">Cada motor foi escolhido por teste, não por marca</div>'
+                '<p class="vz-lead">Risco: LightGBM. Extração: regex. Texto: o GPT-6 Luna escreve, o Jev escolhe o tom e verifica '
+                'voz e culpa, e o Gemini julga às cegas.</p>'),
+        mo.as_html(_auc + _ref), mo.as_html(_custo), mo.as_html(_ext),
+        mo.Html('<div class="vz-src">Fonte: results (torneio_risco, extracao_torneio, genai). LLMs via OpenRouter, sem exemplos '
+                '(zero-shot); Jev pela Decisions API. Custos reais do campo usage.cost.</div>'),
+    ], gap=0.8)
+    return
+
+
+@app.cell
+def _(C, R, alt, aba, mo, pct, pd):
     mo.stop(aba.value != "Modelo de risco")
     _b = R["backtest"]
     _cal = pd.DataFrame(_b["curva_calibracao"])
     _cal = _cal[_cal.modelo == "lgbm"]
-    _lim = alt.Chart(pd.DataFrame({"x": [0, 0.45], "y": [0, 0.45]})).mark_line(strokeDash=[4, 4], color=C["muted"]).encode(
-        x="x:Q", y="y:Q")
+    _lim = alt.Chart(pd.DataFrame({"x": [0, 0.45], "y": [0, 0.45]})).mark_line(strokeDash=[4, 4], color=C["muted"]).encode(x="x:Q", y="y:Q")
     _c = alt.Chart(_cal, title=alt.Title("Antes da recalibração, o modelo superestimava o nível do risco",
-                                          subtitle="Previsto × observado por decil, teste fora do tempo. Corrigido na produção (decisão 41)")).mark_line(
-        point=True).encode(x=alt.X("p_media:Q", title="risco previsto"), y=alt.Y("taxa_obs:Q", title="saída observada"),
+                                          subtitle="Previsto × observado por decil, teste fora do tempo; corrigido na produção (decisão 41)")).mark_line(
+        point=True).encode(x=alt.X("p_media:Q", title="risco previsto", axis=alt.Axis(format=".0%")),
+                           y=alt.Y("taxa_obs:Q", title="saída observada", axis=alt.Axis(format=".0%")),
                            color=alt.Color("publico:N", scale=alt.Scale(range=[C["valor"], C["pulso"]]), title="público"))
     _ROT = {"tempo_casa_meses": "Tempo de casa", "dias_ate_renovacao": "Dias até a renovação", "posts_3m": "Posts no feed (3m)",
             "pct_ar_livre": "% treino ao ar livre", "canal_app_store": "Cobrança App Store", "dias_ult_mes_taxa": "Dias ativos no último mês",
-            "dias_ate_evento": "Dias até o evento do onboarding", "publico_P2": "Plano anual", "evento_futuro": "Tem evento com prazo",
+            "dias_ate_evento": "Dias até o evento-alvo", "publico_P2": "Plano anual", "evento_futuro": "Tem evento-alvo com data",
             "tendencia": "Tendência de uso", "minutos_mes": "Minutos por mês", "desligou_antes": "Já desligou a renovação antes",
             "lesao_posts_90d": "Post de lesão (90d)", "evento_passou_90d": "Evento passou (90d)"}
     _s = pd.DataFrame([{"f": k.replace("x_", ""), "v": v} for k, v in _b["shap_global"].items()]).nlargest(10, "v")
     _s["nome"] = _s.f.map(lambda f: _ROT.get(f, f))
-    _s["texto"] = _s.f.isin(["dias_ate_evento", "evento_futuro", "lesao_posts_90d", "evento_passou_90d"]).map(
+    _s["origem"] = _s.f.isin(["dias_ate_evento", "evento_futuro", "lesao_posts_90d", "evento_passou_90d"]).map(
         {True: "vem do texto (onboarding e posts)", False: "comportamento e cadastro"})
     _sh = alt.Chart(_s, title=alt.Title("Calendário e engajamento social puxam o risco; o texto entra no top 10",
                                          subtitle="Importância média |SHAP| do LightGBM")).mark_bar(cornerRadiusEnd=6).encode(
-        y=alt.Y("nome:N", sort="-x", title=None), x=alt.X("v:Q", title="|SHAP| médio"),
-        color=alt.Color("texto:N", scale=alt.Scale(range=[C["neutro"], C["vital_strong"]]), title=None)).properties(height=280, width=620)
+        y=alt.Y("nome:N", sort="-x", title=None), x=alt.X("v:Q", title="|SHAP| médio", axis=alt.Axis(format=".2f")),
+        color=alt.Color("origem:N", title=None, scale=alt.Scale(range=[C["neutro"], C["vital_strong"]]))).properties(width="container", height=290)
     _op = _b["pontos_operacao"]["total"]
-    _card = lambda t, d: (f'<div class="vz-card"><div class="vz-sub">{t}</div><div class="vz-num">{d["precisao"]:.0%}</div>'
-                          f'<div class="vz-sub">acertam (precisão) · pegam {d["recall"]:.0%} de quem sai (recall)</div></div>')
+
+    def _card(t, d):
+        return (f'<div class="vz-card"><div class="vz-lbl">{t}</div><div style="font:800 36px Archivo;font-stretch:75%">{pct(d["precisao"], 0)}</div>'
+                f'<div class="vz-lead">saem de fato (precisão) · pegam {pct(d["recall"], 0)} de quem sai (recall)</div></div>')
+
     mo.vstack([
-        mo.Html('<div class="vz-title">O risco serve para ordenar a fila, e a ponta da fila acerta</div>'
-                '<div class="vz-subhead">Backtest com cortes de jan a mai/26; teste em 31/07 só no grupo controle da campanha (IPW).</div>'),
-        mo.hstack([mo.Html(_card("Top 300 · capacidade do CS", _op["top_300_cs"])),
-                   mo.Html(_card("Top 1.500 · teto de WhatsApp", _op["top_1500_whatsapp"]))], widths="equal"),
-        mo.as_html((_lim + _c).properties(width=620, height=300)), mo.as_html(_sh),
+        mo.Html('<div class="vz-h2">O risco ordena a fila, e a ponta da fila acerta</div>'
+                '<p class="vz-lead">Backtest com cortes de jan a mai/26; teste em 31/07 só no grupo controle da campanha (IPW). '
+                'AUC 0,687 no teste completo.</p>'),
+        mo.Html('<div class="vz-grid">' + _card("Top 300 · capacidade do CS", _op["top_300_cs"])
+                + _card("Top 1.500 · teto de WhatsApp", _op["top_1500_whatsapp"]) + "</div>"),
+        mo.as_html((_lim + _c).properties(width="container", height=300)), mo.as_html(_sh),
         mo.Html('<div class="vz-src">Fonte: outputs/results/backtest.json (teste, pontos_operacao, curva_calibracao, shap_global).</div>'),
-    ])
+    ], gap=0.8)
     return
 
 

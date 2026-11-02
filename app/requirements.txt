@@ -4,3 +4,4 @@ pyarrow
 altair>=6
 openai
 requests
+lightgbm

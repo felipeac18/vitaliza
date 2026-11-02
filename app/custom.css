@@ -1,0 +1,48 @@
+/* Vitaliza · sistema visual do app (marca: ../Marca Vitaliza). Tema claro; Archivo; um destaque por tela. */
+@import url("https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..800;1,62..125,700..800&family=JetBrains+Mono:wght@400;600&display=swap");
+
+:root {
+  --vz-vital: #00C389; --vz-vital-strong: #007653; --vz-vital-soft: #D6F6E9;
+  --vz-pulso: #FF5A47; --vz-sol: #FFC83D; --vz-asfalto: #0D1B2A; --vz-asfalto-2: #16283B;
+  --vz-ink: #0D1B2A; --vz-muted: #4A5A68; --vz-line: #DCE3DF; --vz-surface: #F3F6F4; --vz-raised: #FFFFFF;
+  --vz-retencao: #00876A; --vz-risco: #C43B15; --vz-valor: #3A5BD9; --vz-neutro: #8A939C;
+  --vz-shadow: 0 1px 2px rgba(13,27,42,.04), 0 8px 24px rgba(13,27,42,.06);
+  --vz-shadow-hi: 0 2px 4px rgba(13,27,42,.06), 0 16px 40px rgba(13,27,42,.10);
+}
+
+body, #root, .marimo, [data-testid="app-container"] {
+  font-family: Archivo, "Helvetica Neue", Arial, sans-serif !important;
+  background: var(--vz-surface) !important; color: var(--vz-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* abas do marimo como controle segmentado */
+[role="tablist"] {
+  background: var(--vz-raised) !important; border: 1px solid var(--vz-line) !important; border-radius: 9999px !important;
+  padding: 4px !important; gap: 2px; box-shadow: var(--vz-shadow); width: fit-content; max-width: 100%; overflow-x: auto;
+}
+[role="tab"] {
+  font-family: Archivo, sans-serif !important; font-weight: 600 !important; font-size: 15px !important;
+  border-radius: 9999px !important; padding: 8px 18px !important; color: var(--vz-muted) !important;
+  border: none !important; transition: background .15s, color .15s;
+}
+[role="tab"][data-state="active"], [role="tab"][aria-selected="true"] {
+  background: var(--vz-asfalto) !important; color: #fff !important; box-shadow: 0 2px 8px rgba(13,27,42,.25);
+}
+
+/* controles */
+button, select, input, [role="combobox"] { font-family: Archivo, sans-serif !important; }
+[role="combobox"], select, input[type="text"], input[type="search"] {
+  border-radius: 12px !important; border-color: var(--vz-line) !important; min-height: 40px;
+}
+[role="combobox"]:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--vz-vital-strong) !important; }
+button[data-testid="marimo-plugin-button"], .marimo button.run-button {
+  border-radius: 9999px !important; font-weight: 700 !important;
+}
+
+/* tabela */
+table { font-size: 14px !important; }
+thead th { background: #F7FAF8 !important; color: var(--vz-muted) !important; font-weight: 600 !important;
+  text-transform: uppercase; letter-spacing: .04em; font-size: 12px !important; }
+tbody tr:hover td { background: #F1FBF6 !important; }
+tbody tr[data-state="selected"] td, tbody tr[aria-selected="true"] td { background: var(--vz-vital-soft) !important; }

@@ -29,16 +29,30 @@ cols = ["user_id", "publico", "persona", "canal_cobranca", "p_lgbm_recal", "dias
         "lesao_posts_90d", "fator1", "valor1", "direcao1", "fator2", "valor2", "direcao2", "fator3", "valor3", "direcao3"]
 a[[c for c in cols if c in a.columns]].to_parquet(OUT / "arena_app.parquet", index=False)
 
-# carteira de hoje + score/SHAP/features (uma linha por assinante ativo em 30/09)
+# carteira de hoje + score/SHAP + features legíveis e matriz do modelo (m_x_*) para o re-score ao vivo
 c = pd.read_parquet(CACHE / "carteira_30_09.parquet")
 s = pd.read_parquet(CACHE / "score_30_09.parquet")
-extra = [x for x in s.columns if x not in c.columns or x == "user_id"]
-cart = c.merge(s[extra], on="user_id", how="left")
+f = pd.read_parquet(CACHE / "features_30_09.parquet")
+cart = c.merge(s[[x for x in s.columns if x not in c.columns or x == "user_id"]], on="user_id", how="left")
+cart = cart.merge(f[[x for x in f.columns if x not in cart.columns or x == "user_id"]], on="user_id", how="left")
 cart.to_parquet(OUT / "carteira_app.parquet", index=False)
 
-m = CACHE / "mensagens_30_09.parquet"
-if m.exists():
-    shutil.copy(m, OUT / "mensagens.parquet")
+# modelo de produção em forma leve: árvores do LightGBM em texto + Platt + regras da matriz (só lightgbm no Space)
+import sys  # noqa: E402
+sys.path.insert(0, str(REPO / "src"))
+import pickle  # noqa: E402
+from vitaliza import modelo as M  # noqa: E402
+mp = pickle.loads((CACHE / "modelo_final.pkl").read_bytes())
+(OUT / "lgbm.txt").write_text(mp.m.booster_.model_to_string(), encoding="utf-8")
+(OUT / "modelo_app.json").write_text(json.dumps({
+    "versao": mp.versao, "vars": mp.vars, "log": M.LOG, "fill": mp.fill,
+    "platt_a": float(mp.cal.m.a_), "platt_b": float(mp.cal.m.b_), "horizonte": "60 dias"}, ensure_ascii=False),
+    encoding="utf-8")
+
+for nome, alvo in [("mensagens_30_09_v2.parquet", "mensagens.parquet"), ("mensagens_30_09.parquet", "mensagens.parquet")]:
+    if (CACHE / nome).exists():
+        shutil.copy(CACHE / nome, OUT / alvo)
+        break
 
 # módulos para geração ao vivo (o app roda sem eles em modo demo)
 pkg = APP / "vitaliza"
