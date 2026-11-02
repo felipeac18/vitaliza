@@ -458,7 +458,9 @@ ch_perfil = alt.layer(
         text=alt.Text("z:Q", format="+.1f"), x=alt.X("zpos:Q")).transform_calculate(zpos="max(datum.z, 0)"),
     data=pf).properties(width=112, height=230).facet(
     column=alt.Column("persona:N", sort=NOMES, title=None,
-                      header=alt.Header(labelFontSize=13, labelFontWeight=700, labelColor=viz.INK)))
+                      header=alt.Header(labelFontSize=13, labelFontWeight=700, labelColor=viz.INK,
+                                        labelExpr="datum.value == 'Treina em companhia' ? ['Treina em', 'companhia'] : datum.value == 'Perdendo o ritmo' ? ['Perdendo', 'o ritmo'] : datum.value")),  # nome em linhas: não colide
+    spacing=18)
 p = viz.save_svg(ch_perfil, "04_perfil_personas")
 display(SVG(p.read_text(encoding="utf-8")))
 
@@ -644,3 +646,28 @@ print("ok")
 #   "com Em pausa e Perdendo o ritmo no anual, o tom certo é o silêncio" não muda.
 # - Sinal de lesão: 9,7% de Perdendo o ritmo tem post de lesão em 90 dias (12% entre quem postou), contra 1–3% nas demais.
 #   Em pausa posta menos (45% postaram algo), então o número dela está subestimado pelo viés de quem posta.
+
+# %% [markdown]
+# ## Revisão v2: composição do anual
+# No anual, quem já tinha desligado a renovação em 31/07 só pode "sair", e sai quase mecanicamente. O churn do controle
+# por persona mistura isso. Aqui separamos: (a) % dos anuais de cada persona já desligados em 31/07 e (b) saída do
+# controle só entre anuais com a renovação ligada (a mesma base da leitura da campanha).
+
+# %%
+an = f0[f0["plano"].eq("anual")]
+ja_desl = an.groupby("persona")["renovacao_ligada"].apply(lambda s: float((~s.astype(bool)).mean()))
+ctrl_lig = f0[f0["grupo"].eq("controle") & f0["plano"].eq("anual") & f0["renovacao_ligada"].astype(bool)]
+churn_lig = ctrl_lig.groupby("persona")["y_churn"].agg(taxa="mean", n="size")
+comp = pd.DataFrame({"pct_anual_ja_desligado_0731": ja_desl, "taxa_ligado": churn_lig["taxa"], "n_ligado": churn_lig["n"]}).reindex(NOMES)
+comp
+
+# %%
+cl = viz.RES / "clusters.json"
+import json as _json
+_d = _json.loads(cl.read_text(encoding="utf-8"))
+for nome in NOMES:
+    _d["revisao"][nome]["pct_anual_ja_desligado_0731"] = float(comp.loc[nome, "pct_anual_ja_desligado_0731"])
+    _d["revisao"][nome]["churn_controle_anual_ligado"] = {"taxa": float(comp.loc[nome, "taxa_ligado"]), "n": int(comp.loc[nome, "n_ligado"])}
+_d["nota_composicao"] = ("churn do controle no anual por persona mistura quem já tinha desligado a renovação em 31/07; "
+                         "com renovação ligada, as personas saem em ritmo parecido")
+cl.write_text(_json.dumps(_d, ensure_ascii=False, indent=2), encoding="utf-8")

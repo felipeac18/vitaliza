@@ -260,8 +260,8 @@ esc_b = alt.Scale(domain=["controle", "aumenta (Holm)", "reduz (Holm)", "n.s. ap
 ordem_b = ["controle", "desafio", "cupom", "conteúdo"]
 bb = alt.Chart(B).encode(x=alt.X("braco:N", sort=ordem_b, title=None, axis=alt.Axis(labelAngle=0)))
 barras = bb.mark_bar(width=40).encode(
-    y=alt.Y("mean:Q", title="Desligou a renovação ou saiu", axis=alt.Axis(format="%"), scale=alt.Scale(domain=[0, 0.45])),
-    color=alt.Color("cor:N", scale=esc_b, title=None, legend=alt.Legend(orient="top", labelLimit=320)))
+    y=alt.Y("mean:Q", title=None, axis=alt.Axis(format="%"), scale=alt.Scale(domain=[0, 0.45])),
+    color=alt.Color("cor:N", scale=esc_b, title=None, legend=None))  # cores explicadas no texto do report
 err = bb.mark_rule(color=viz.INK).encode(y="lo:Q", y2="hi:Q")
 lab = bb.mark_text(dy=-8, fontSize=12, color=viz.INK).encode(y="hi:Q", text="rot:N")
 fig2 = (barras + err + lab).properties(width=250, height=230).facet(

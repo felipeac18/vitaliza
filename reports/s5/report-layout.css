@@ -51,3 +51,4 @@ figure.h95 svg { max-height: 95mm; width: auto; margin: 0 auto; }
 figure.w575 svg { max-width: 575px; margin: 0 auto; }
 figure.w480 svg { max-width: 480px; margin: 0 auto; }
 figure.w580 svg { max-width: 580px; margin: 0 auto; }
+figure.w500 svg { max-width: 500px; margin: 0 auto; }

@@ -4065,7 +4065,12 @@
         "tempo_casa_mediana": 8.114323258869907,
         "tempo_casa_media": 13.142774787855382,
         "pct_menos_3m_casa": 0.21493809620458698,
-        "pct_post_lesao_90d": 0.01654150598741628
+        "pct_post_lesao_90d": 0.01654150598741628,
+        "pct_anual_ja_desligado_0731": 0.04816797035817209,
+        "churn_controle_anual_ligado": {
+          "taxa": 0.10109519797809605,
+          "n": 1187
+        }
       },
       "Treina em companhia": {
         "churn_controle": {
@@ -4127,7 +4132,12 @@
         "tempo_casa_mediana": 8.180026281208935,
         "tempo_casa_media": 17.837163774839766,
         "pct_menos_3m_casa": 0.13877551020408163,
-        "pct_post_lesao_90d": 0.010884353741496598
+        "pct_post_lesao_90d": 0.010884353741496598,
+        "pct_anual_ja_desligado_0731": 0.055865921787709494,
+        "churn_controle_anual_ligado": {
+          "taxa": 0.09876543209876543,
+          "n": 81
+        }
       },
       "Perdendo o ritmo": {
         "churn_controle": {
@@ -4189,7 +4199,12 @@
         "tempo_casa_mediana": 8.31143232588699,
         "tempo_casa_media": 12.656697240284934,
         "pct_menos_3m_casa": 0.08804581245526127,
-        "pct_post_lesao_90d": 0.09735146743020759
+        "pct_post_lesao_90d": 0.09735146743020759,
+        "pct_anual_ja_desligado_0731": 0.6669642857142857,
+        "churn_controle_anual_ligado": {
+          "taxa": 0.10638297872340426,
+          "n": 94
+        }
       },
       "Em pausa": {
         "churn_controle": {
@@ -4251,7 +4266,12 @@
         "tempo_casa_mediana": 11.399474375821287,
         "tempo_casa_media": 16.203245202651754,
         "pct_menos_3m_casa": 0.06304985337243402,
-        "pct_post_lesao_90d": 0.030791788856304986
+        "pct_post_lesao_90d": 0.030791788856304986,
+        "pct_anual_ja_desligado_0731": 0.5682051282051283,
+        "churn_controle_anual_ligado": {
+          "taxa": 0.09722222222222222,
+          "n": 216
+        }
       }
     },
     "n_testes_holm_personas": 32,
@@ -4873,7 +4893,8 @@
           "v1_dif_pp": 11.11111111111111
         }
       }
-    }
+    },
+    "nota_composicao": "churn do controle no anual por persona mistura quem já tinha desligado a renovação em 31/07; com renovação ligada, as personas saem em ritmo parecido"
   },
   "extracao": {
     "amostra_n": 50,
