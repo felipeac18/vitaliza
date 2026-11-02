@@ -65,9 +65,14 @@ BLOCOS = [
     ("P2h", "P2 ativo elegível no holdout (não contatado)", "anual", False),
     ("Rm", "R · braço WhatsApp do E2 · plano mensal", "mensal", True),
     ("Ra", "R · braço WhatsApp do E2 · plano anual", "anual", True),
+    ("Cm", "R · braço ligação do CS do E3 · plano mensal", "mensal", True),
+    ("Ca", "R · braço ligação do CS do E3 · plano anual", "anual", True),
+    ("Q", "P2 parado deixado quieto (não perturbe)", "anual", False),
 ]
 ECO_B = 18                 # primeira linha da seção B (blocos × canal)
-ECO_D = 46                 # cabeçalho da seção D; renovação no mês m na linha ECO_D + m
+ECO_D = 47                 # cabeçalho da seção D; renovação no mês m na linha ECO_D + m
+ECO_E = 63                 # seção E: ponte do dano evitado
+ECO_F = 74                 # seção F: custo de GenAI de baixo para cima
 
 
 def ref(sheet: str, cell: str) -> str:
@@ -204,11 +209,25 @@ def aba_premissas(wb):
             linhas.append((nome, f"Taxa de saída do controle · {DESC[k].split('· ')[1]}", "fração", tc, tc, tc,
                            f"results.json: campanha.{v['fonte'].split('.')[-1]}.p_c",
                            "denominador do uplift relativo (p em nível); o cupom mensal usa o mesmo controle"))
+    lim = PREM["resgate_r"].get("limite_superior_ic_clique")
+    if lim is not None:
+        linhas.append(("resgate_r_limite_ic", "Resgate do cupom · limite superior do IC95% do clique", "fração",
+                       lim, lim, lim, "premissas.json: resgate_r.limite_superior_ic_clique",
+                       "referência para o r pessimista (2 × clique é mais prudente)"))
+    gc = RES.get("genai", {}).get("custo", {})
+    if "por_mensagem_usd" in gc:
+        u = gc["por_mensagem_usd"]
+        linhas.append(("genai_usd_por_mensagem", "GenAI · custo por mensagem (tokens)", "US$/mensagem", u, u, u,
+                       "results.json: genai.custo.por_mensagem_usd", gc.get("nota", "")))
+    linhas.append(("hospedagem_app_mes", "Hospedagem do app (HF Space PRO)", "R$/mês", 0.0, 0.0, 0.0,
+                   "plano elevado, tabela de custos (HF Space PRO já contratado: 0 marginal)", "Cloud Run seria a alternativa"))
     row = 8
     cel = {}
     for chave, desc, un, pe, ba, ot, fonte, nota in linhas:
         e_pct = any(s in chave for s in PCT_CHAVES) and isinstance(ba, (int, float))
         fmt = F_PCT2 if e_pct else (F_BRL2 if str(un).startswith("R$") else "General")
+        if chave == "genai_usd_por_mensagem":
+            fmt = "0.000000"
         put(ws, f"A{row}", chave, "label", size=9)
         put(ws, f"B{row}", f"{desc} [H]" if ("[H]" in str(fonte) or "[H]" in str(nota)) else desc, "label")
         put(ws, f"C{row}", un, "note", size=9)
@@ -318,7 +337,7 @@ def aba_economia(wb, cel):
     r = row + 2
     secao(ws, r, "C · Ganho esperado por contato e por bloco, com a oferta do bloco (cenário ativo)", 17)
     put(ws, f"A{r + 1}", "p em nível: benefício = uplift relativo × Σ(p × valor); p absoluto: uplift absoluto × Σ(n × "
-                         "valor). R: uplift do WhatsApp × n × valor (não testado: zero no base). Holdout: desafio "
+                         "valor). R: uplift do WhatsApp ou da ligação do CS × n × valor (não testados: zero no base). Holdout: desafio "
                          "contrafactual (entra só no lucro da política). Fadiga = custo econômico por contato [H].", "note")
     cab = ["Bloco", "Rótulo", "n", "p médio", "Valor médio de retenção", "Uplift absoluto", "Taxa do controle",
            "Uplift relativo", "Benefício", "Custo de canal", "Fadiga", "Custo da oferta (r × cupom)", "Ganho",
@@ -331,7 +350,7 @@ def aba_economia(wb, cel):
            "uplift_anual_ativo_desafio": "controle_anual_ativo"}
     r_c = {}
     c0 = r + 3
-    for i, (bid, rot, plano, contatado) in enumerate(BLOCOS):
+    for i, (bid, rot, plano, contatado) in enumerate([b for b in BLOCOS if b[0] != "Q"]):
         row = c0 + i
         rb = r_blk[bid]
         vrow = r_eco["V_m"] if plano == "mensal" else r_eco["V_a"]
@@ -349,12 +368,14 @@ def aba_economia(wb, cel):
             put(ws, f"H{row}", f"=F{row}/G{row}", fmt=F_PCT)
             put(ws, f"I{row}", f"=IF({nivel},H{row}*{sp_p},F{row}*{sp_n})", fmt=F_BRL)
         else:
-            put(ws, f"F{row}", f"={P('uplift_whatsapp_R')}", fmt=F_PCT2,
-                comment="Religamento por WhatsApp: não testado, zero no base [H]")
+            u_r = "uplift_cs" if bid in ("Cm", "Ca") else "uplift_whatsapp_R"
+            put(ws, f"F{row}", f"={P(u_r)}", fmt=F_PCT2,
+                comment="Religamento por WhatsApp ou ligação do CS: não testado, zero no base [H]")
             put(ws, f"G{row}", "–", "note")
             put(ws, f"H{row}", "–", "note")
             put(ws, f"I{row}", f"=F{row}*{sp_n}", fmt=F_BRL)
-        canal = P("custo_whatsapp") if bid in ("Rm", "Ra") else f"({P('custo_push')}+{P('custo_email')})"
+        canal = (P("custo_whatsapp") if bid in ("Rm", "Ra") else P("custo_cs") if bid in ("Cm", "Ca")
+                 else f"({P('custo_push')}+{P('custo_email')})")
         put(ws, f"J{row}", f"=C{row}*{canal}", fmt=F_BRL)
         put(ws, f"K{row}", f"=C{row}*{P('custo_fadiga_contato')}", fmt=F_BRL)
         put(ws, f"L{row}", f"=C{row}*{P('resgate_r')}*{P('custo_cupom_mensal')}" if bid == "P1c" else "=0", fmt=F_BRL)
@@ -364,7 +385,7 @@ def aba_economia(wb, cel):
         put(ws, f"P{row}", f"=N{row}-O{row}", fmt=F_BRL2, bold=True)
         put(ws, f"Q{row}", "sim" if contatado else "não (holdout)", "label", align="center")
         r_c[bid] = row
-    row = c0 + len(BLOCOS)
+    row = c0 + len(BLOCOS) - 1
     put(ws, f"B{row}", "GenAI (R$ 500/mês)", "label")
     put(ws, f"J{row}", f"={P('genai_mes')}", fmt=F_BRL)
     put(ws, f"M{row}", f"=-J{row}", fmt=F_BRL, bold=True)
@@ -383,7 +404,8 @@ def aba_economia(wb, cel):
                          "caixa na renovação)", 15)
     cabecalho(ws, ECO_D, 1, ["Mês", "Rótulo", *[f"Σp P2 · {NOME_CANAL[c]}" for c in CANAIS],
                              *[f"n P2 · {NOME_CANAL[c]}" for c in CANAIS],
-                             *[f"n R anual · {NOME_CANAL[c]}" for c in CANAIS], "n anual total"], 42)
+                             *[f"n R anual E2 · {NOME_CANAL[c]}" for c in CANAIS],
+                             *[f"n R anual E3 · {NOME_CANAL[c]}" for c in CANAIS], "n anual total"], 42)
     for m in range(1, 13):
         row = ECO_D + m
         put(ws, f"A{row}", m, "label", fmt="0")
@@ -394,15 +416,61 @@ def aba_economia(wb, cel):
             put(ws, f"{L(7 + j)}{row}", f'=SUMIFS(cart_n,cart_bloco,"P2",cart_canal,"{c}",cart_mes,$A{row})', fmt=F_INT)
             put(ws, f"{L(11 + j)}{row}", f'=SUMIFS(cart_n,cart_bloco,"Ra",cart_canal,"{c}",cart_mes,$A{row})',
                 fmt=F_INT)
-        put(ws, f"O{row}", f"=SUM(G{row}:N{row})", fmt=F_INT, bold=True)
+            put(ws, f"{L(15 + j)}{row}", f'=SUMIFS(cart_n,cart_bloco,"Ca",cart_canal,"{c}",cart_mes,$A{row})',
+                fmt=F_INT)
+        put(ws, f"S{row}", f"=SUM(G{row}:R{row})", fmt=F_INT, bold=True)
     rt = ECO_D + 13
     put(ws, f"B{rt}", "Total", "label", bold=True)
-    for j in range(3, 16):
+    for j in range(3, 20):
         col = L(j)
         put(ws, f"{col}{rt}", f"=SUM({col}{ECO_D + 1}:{col}{ECO_D + 12})", fmt="#,##0.00" if j < 7 else F_INT, bold=True)
     put(ws, f"B{rt + 1}", "Preços líquidos por canal conferem com premissas.json (preco_liquido_*) na aba Checks.",
         "note")
-    larguras(ws, {"A": 7, "B": 46, **{L(j): 14 for j in range(3, 18)}})
+
+    # ---- E. ponte do dano evitado (deixar quieto)
+    e = ECO_E
+    secao(ws, e, "E · Dano evitado por deixar quieto o P2 parado (não entra no lucro da π; manchete do 'não perturbe')", 8)
+    put(ws, f"A{e + 1}", "Ponte: efeito de qualquer mensagem no P2 parado × pessoas deixadas quietas × margem do ciclo × "
+                         "(1 − religamento) × φ_dano [H]. Mesma conta de politica.dano_evitado.", "note")
+    rq = r_blk["Q"]
+    marg_q = f"SUMPRODUCT($C${rq}:$F${rq},$C${r_eco['marg_a']}:$F${r_eco['marg_a']})*MIN({H_},12)"
+    ponte = [
+        ("n", "P2 parados deixados quietos (fora do holdout)", f"=G{rq}", F_INT),
+        ("ef", "Efeito de qualquer mensagem (desligamento, tratado − controle)", f"={P('uplift_anual_parado_qualquer')}", F_PCT2),
+        ("mc", "Margem do ciclo média (12 × margem anual por mês, pelo canal)", f"=IF(C{e + 2}>0,{marg_q}/C{e + 2},0)", F_BRL2),
+        ("p1", "Efeito × n × margem do ciclo", f"=C{e + 3}*C{e + 2}*C{e + 4}", F_BRL),
+        ("p2", "× (1 − religamento)", f"=C{e + 5}*(1-{P('religamento_anual')})", F_BRL),
+        ("dano", "× φ_dano = dano evitado", f"=C{e + 6}*{P('persistencia_phi_dano')}", F_BRL),
+    ]
+    for i, (key, rot, fx, fmt) in enumerate(ponte):
+        put(ws, f"B{e + 2 + i}", rot, "label", bold=key == "dano")
+        put(ws, f"C{e + 2 + i}", fx, fmt=fmt, bold=key == "dano")
+        r_c[f"dano_{key}"] = e + 2 + i
+
+    # ---- F. custo de GenAI de baixo para cima
+    f0 = ECO_F
+    secao(ws, f0, "F · Custo de GenAI de baixo para cima: tokens × preço × mensagens + inferência + hospedagem", 8)
+    put(ws, f"A{f0 + 1}", "Uma mensagem gerada por contato da onda. A linha de R$ 500/mês do ROI fica acima do custo "
+                          "medido: a folga cobre novas tentativas, juiz, pré-geração e picos.", "note")
+    tem_tok = "genai_usd_por_mensagem" in cel
+    genai = [
+        ("msgs", "Mensagens geradas por mês (contatos da onda)", f"=C{r_c['tot']}", F_INT),
+        ("usd", "Custo por mensagem (US$)", f"={P('genai_usd_por_mensagem')}" if tem_tok else "=0", "0.000000"),
+        ("cambio", "Câmbio (R$/US$)", f"={P('cambio_brl_usd')}", "0.00"),
+        ("tok", "Tokens: mensagens × preço × câmbio", f"=C{f0 + 2}*C{f0 + 3}*C{f0 + 4}", F_BRL2),
+        ("inf", "Inferência do score (LightGBM, re-score diário × dias)",
+         f"={P('custo_inferencia_dia_base__lgbm')}*{P('dias_mes')}", F_BRL2),
+        ("hosp", "Hospedagem do app", f"={P('hospedagem_app_mes')}", F_BRL2),
+        ("bu", "Custo de GenAI de baixo para cima", f"=C{f0 + 5}+C{f0 + 6}+C{f0 + 7}", F_BRL2),
+        ("linha", "Linha de GenAI no ROI", f"={P('genai_mes')}", F_BRL2),
+        ("folga", "Folga da linha (contingência)", f"=C{f0 + 9}-C{f0 + 8}", F_BRL2),
+        ("cobre", "Mensagens que a linha de R$ 500 cobriria", f"=IF(C{f0 + 3}>0,C{f0 + 9}/(C{f0 + 3}*C{f0 + 4}),0)", F_INT),
+    ]
+    for i, (key, rot, fx, fmt) in enumerate(genai):
+        put(ws, f"B{f0 + 2 + i}", rot, "label", bold=key in ("bu", "folga"))
+        put(ws, f"C{f0 + 2 + i}", fx, fmt=fmt, bold=key in ("bu", "folga"))
+        r_c[f"genai_{key}"] = f0 + 2 + i
+    larguras(ws, {"A": 7, "B": 58, **{L(j): 14 for j in range(3, 20)}})
     ws.column_dimensions["Q"].width = 16
     ws.freeze_panes = "C7"
     return r_eco, r_blk, r_c
@@ -420,6 +488,9 @@ PARAMS = [  # (id, chave em Premissas, rótulo, formato)
     ("ef_c", "uplift_mensal_cupom", "Uplift cupom mensal", F_PCT2),
     ("ef_a", "uplift_anual_ativo_desafio", "Uplift desafio anual ativo", F_PCT2),
     ("u_wa", "uplift_whatsapp_R", "Uplift WhatsApp em R [H]", F_PCT2),
+    ("ucs", "uplift_cs", "Uplift ligação do CS em R [H]", F_PCT2), ("ccs", "custo_cs", "Custo da ligação do CS", F_BRL2),
+    ("upq", "uplift_anual_parado_qualquer", "Efeito de mensagem no P2 parado", F_PCT2),
+    ("phid", "persistencia_phi_dano", "φ do dano [H]", F_PCT),
     ("pc_m", "controle_mensal", "Controle mensal", F_PCT2), ("pc_a", "controle_anual_ativo", "Controle anual ativo", F_PCT2),
     ("push", "custo_push", "Custo push", F_BRL2), ("email", "custo_email", "Custo e-mail", F_BRL2),
     ("wa", "custo_whatsapp", "Custo WhatsApp", F_BRL2), ("cupom", "custo_cupom_mensal", "Cupom mensal", F_BRL2),
@@ -434,28 +505,33 @@ DERIV = [("M", "Meses de margem no horizonte (mensal)", "0.000"), ("fm", "Fator 
          *[(f"ma_{c}", f"Margem anual por mês · {NOME_CANAL[c]}", F_BRL2) for c in CANAIS],
          ("nivel", "p em nível? (1 = sim)", "0"), ("urd", "Uplift relativo desafio mensal", F_PCT),
          ("urc", "Uplift relativo cupom mensal", F_PCT), ("ura", "Uplift relativo desafio anual ativo", F_PCT),
-         ("pe", "Custo de contato push + e-mail", F_BRL2)]
+         ("pe", "Custo de contato e-mail + push", F_BRL2)]
 RESULT = [
     ("B_P1d", "Benefício · P1 desafio"), ("B_P1c", "Benefício · E1-B com cupom"),
     ("B_P1c_d", "Benefício · E1-B se recebesse o desafio"), ("B_P1h", "Benefício · P1 holdout (contrafactual)"),
     ("B_P2", "Benefício · P2 ativo"), ("B_P2h", "Benefício · P2 holdout (contrafactual)"),
     ("B_Rm", "Benefício · R mensal (WhatsApp)"), ("B_Ra", "Benefício · R anual (WhatsApp)"),
+    ("B_Cm", "Benefício · R mensal (ligação do CS)"), ("B_Ca", "Benefício · R anual (ligação do CS)"),
     ("G_P1d", "Ganho · P1 desafio"), ("G_P1c", "Ganho · E1-B com cupom"), ("G_P1c_d", "Ganho · E1-B com desafio"),
     ("G_P1h", "Ganho · P1 holdout com desafio"), ("G_P2", "Ganho · P2 ativo"), ("G_P2h", "Ganho · P2 holdout com desafio"),
-    ("G_R", "Ganho · R WhatsApp"),
+    ("G_R", "Ganho · R WhatsApp"), ("G_C", "Ganho · R ligação do CS"),
     ("POL_B1", "Política · benefício P1 elegível"), ("POL_C1", "Política · contato e fadiga P1 elegível"),
     ("POL_B2", "Política · benefício P2 elegível"), ("POL_C2", "Política · contato e fadiga P2 elegível"),
     ("L_POL", "Lucro da política"), ("E1", "Custo do aprendizado · E1 cupom"), ("E2", "Custo do aprendizado · E2 WhatsApp"),
+    ("E3", "Custo do aprendizado · E3 ligação do CS"),
     ("HOLD", "Custo do aprendizado · holdout (oportunidade)"), ("L_APR", "Custo do aprendizado"),
     ("TOT", "Valor de uma onda (política − aprendizado)"),
     ("L_P1", "Realizado · P1 desafio"), ("L_cup", "Realizado · E1 cupom"), ("L_P2", "Realizado · P2 ativo"),
-    ("L_R", "Realizado · E2 WhatsApp"), ("L_G", "Realizado · GenAI"), ("SOMA", "Soma das filas realizadas"),
-    ("N_pe", "Contatos push + e-mail"), ("N_R", "Contatos WhatsApp"), ("C_canal", "Custo de canal (caixa)"),
+    ("L_R", "Realizado · E2 WhatsApp"), ("L_C", "Realizado · E3 ligação do CS"), ("L_G", "Realizado · GenAI"),
+    ("SOMA", "Soma das filas realizadas"),
+    ("N_pe", "Contatos e-mail + push"), ("N_R", "Contatos WhatsApp"), ("N_C", "Ligações do CS"), ("C_canal", "Custo de canal (caixa)"),
     ("C_fad", "Fadiga (econômico)"), ("C_cup", "Cupons (r × custo)"), ("CUSTO", "Custo esperado em caixa"),
     ("RESERVA", "Orçamento reservado (cupom com resgate da reserva)"),
     ("EST_CX", "Estresse de caixa (cupom com resgate do estresse)"),
     ("EST_L", "Valor da onda com o resgate do estresse"),
     ("B_men", "Benefício mensal realizado (decai)"), ("C_fix", "Custos no mês 1 (canal, fadiga, GenAI)"),
+    ("DANO1", "Dano evitado · efeito × n × margem do ciclo"), ("DANO2", "Dano evitado · × (1 − religamento)"),
+    ("DANO", "Dano evitado · × φ_dano (não entra no lucro)"),
 ]
 
 
@@ -480,6 +556,8 @@ def motor_rotulos(ws, r0, caixa=False):
     extra += [(f"UP2_{m}", f"P2 · retidos-equivalentes · renovação no mês {m}") for m in range(1, 13)]
     extra += [(f"RRa_{m}", f"R anual · anuidades recebidas · mês {m}") for m in range(1, 13)]
     extra += [(f"URa_{m}", f"R anual · retidos-equivalentes · mês {m}") for m in range(1, 13)]
+    extra += [(f"RCa_{m}", f"R anual (CS) · anuidades recebidas · mês {m}") for m in range(1, 13)]
+    extra += [(f"UCa_{m}", f"R anual (CS) · retidos-equivalentes · mês {m}") for m in range(1, 13)]
     extra += [(f"cum{t}", f"Caixa acumulado · mês {t}") for t in range(1, MESES + 1)]
     extra += [(f"flag{t}", f"Mês se acumulado ≥ 0 · mês {t} (99 = não)") for t in range(1, MESES + 1)]
     extra += [("PB", f"Payback (meses; 99 = não paga até o mês {MESES})"), ("CX12", "Caixa nos 12 primeiros meses")]
@@ -494,7 +572,7 @@ def motor_coluna(ws, col, rows, fonte_param, eco_blk, caixa=False):
     """Preenche uma coluna do motor. fonte_param(chave) → referência da premissa (link para Premissas)."""
     R = {pid: f"{col}{rows[pid]}" for pid in rows}
     fmt_res = {pid: F_BRL for pid, _ in RESULT}
-    fmt_res.update({"N_pe": F_INT, "N_R": F_INT})
+    fmt_res.update({"N_pe": F_INT, "N_R": F_INT, "N_C": F_INT})
     for pid, chave, _, fmt in PARAMS:
         put(ws, R[pid], f"={fonte_param(chave)}", fmt=fmt)
     k, H = R["k"], R["H"]
@@ -532,21 +610,27 @@ def motor_coluna(ws, col, rows, fonte_param, eco_blk, caixa=False):
         "G_P1c_d": f"={R['B_P1c_d']}-{n('P1c')}*{pe_f}", "G_P1h": f"={R['B_P1h']}-{n('P1h')}*{pe_f}",
         "G_P2": f"={R['B_P2']}-{n('P2')}*{pe_f}", "G_P2h": f"={R['B_P2h']}-{n('P2h')}*{pe_f}",
         "G_R": f"={R['B_Rm']}+{R['B_Ra']}-({n('Rm')}+{n('Ra')})*({R['wa']}+{R['fad']})",
+        "B_Cm": f"={R['ucs']}*{R['fm']}*{soma('Cm', 'n', 'mm')}", "B_Ca": f"={R['ucs']}*{R['fa']}*{soma('Ca', 'n', 'ma')}",
+        "G_C": f"={R['B_Cm']}+{R['B_Ca']}-{R['N_C']}*({R['ccs']}+{R['fad']})", "E3": f"=-{R['G_C']}",
+        "L_C": f"={R['G_C']}", "N_C": f"={n('Cm')}+{n('Ca')}",
+        "DANO1": f"={R['upq']}*MIN({H},12)*{soma('Q', 'n', 'ma')}", "DANO2": f"={R['DANO1']}*(1-{R['rel']})",
+        "DANO": f"={R['DANO2']}*{R['phid']}",
         "POL_B1": f"={R['B_P1d']}+{R['B_P1c_d']}+{R['B_P1h']}",
         "POL_C1": f"=-({n('P1d')}+{n('P1c')}+{n('P1h')})*{pe_f}",
         "POL_B2": f"={R['B_P2']}+{R['B_P2h']}", "POL_C2": f"=-({n('P2')}+{n('P2h')})*{pe_f}",
         "L_POL": f"={R['POL_B1']}+{R['POL_C1']}+{R['POL_B2']}+{R['POL_C2']}-{R['genai']}",
         "E1": f"={R['G_P1c_d']}-{R['G_P1c']}", "E2": f"=-{R['G_R']}", "HOLD": f"={R['G_P1h']}+{R['G_P2h']}",
-        "L_APR": f"={R['E1']}+{R['E2']}+{R['HOLD']}", "TOT": f"={R['L_POL']}-{R['L_APR']}",
+        "L_APR": f"={R['E1']}+{R['E2']}+{R['E3']}+{R['HOLD']}", "TOT": f"={R['L_POL']}-{R['L_APR']}",
         "L_P1": f"={R['G_P1d']}", "L_cup": f"={R['G_P1c']}", "L_P2": f"={R['G_P2']}", "L_R": f"={R['G_R']}",
         "L_G": f"=-{R['genai']}", "SOMA": f"=SUM({R['L_P1']}:{R['L_G']})",
         "N_pe": f"={n('P1d')}+{n('P1c')}+{n('P2')}", "N_R": f"={n('Rm')}+{n('Ra')}",
-        "C_canal": f"={R['N_pe']}*{R['pe']}+{R['N_R']}*{R['wa']}", "C_fad": f"=({R['N_pe']}+{R['N_R']})*{R['fad']}",
+        "C_canal": f"={R['N_pe']}*{R['pe']}+{R['N_R']}*{R['wa']}+{R['N_C']}*{R['ccs']}",
+        "C_fad": f"=({R['N_pe']}+{R['N_R']}+{R['N_C']})*{R['fad']}",
         "C_cup": f"={n('P1c')}*{R['r']}*{R['cupom']}", "CUSTO": f"={R['C_canal']}+{R['C_cup']}+{R['genai']}",
         "RESERVA": f"={R['C_canal']}+{n('P1c')}*{R['res']}*{R['cupom']}+{R['genai']}",
         "EST_CX": f"={R['C_canal']}+{n('P1c')}*{R['est']}*{R['cupom']}+{R['genai']}",
         "EST_L": f"={R['TOT']}-{n('P1c')}*({R['est']}-{R['r']})*{R['cupom']}",
-        "B_men": f"={R['B_P1d']}+{R['B_P1c']}+{R['B_Rm']}", "C_fix": f"={R['C_canal']}+{R['C_fad']}+{R['genai']}",
+        "B_men": f"={R['B_P1d']}+{R['B_P1c']}+{R['B_Rm']}+{R['B_Cm']}", "C_fix": f"={R['C_canal']}+{R['C_fad']}+{R['genai']}",
     }
     for pid, _ in RESULT:
         put(ws, R[pid], g[pid], fmt=fmt_res[pid], bold=pid in ("TOT", "L_POL", "L_APR"))
@@ -557,6 +641,7 @@ def motor_coluna(ws, col, rows, fonte_param, eco_blk, caixa=False):
     for c in CANAIS:
         put(ws, R[f"la_{c}"], f"={R['pa']}*(1-{R['t_' + c]})", fmt=F_BRL2)
     cp2, np2, nra = dict(zip(CANAIS, "CDEF")), dict(zip(CANAIS, "GHIJ")), dict(zip(CANAIS, "KLMN"))
+    nca = dict(zip(CANAIS, "OPQR"))
     E = lambda col_, m: ref(S_ECO, ab(col_, ECO_D + m))  # noqa: E731
     for m in range(1, 13):
         sp_l = "+".join(f"{E(cp2[c], m)}*{R['la_' + c]}" for c in CANAIS)
@@ -567,11 +652,16 @@ def motor_coluna(ws, col, rows, fonte_param, eco_blk, caixa=False):
                                f"-{R['ef_a']}*SUM({E('G', m)}:{E('J', m)}))", fmt="#,##0.000")
         put(ws, R[f"RRa_{m}"], f"={R['fa1']}*{R['u_wa']}*({ra_l})", fmt=F_BRL)
         put(ws, R[f"URa_{m}"], f"={R['fa1']}*{R['u_wa']}*SUM({E('K', m)}:{E('N', m)})", fmt="#,##0.000")
+        ca_l = "+".join(f"{E(nca[c], m)}*{R['la_' + c]}" for c in CANAIS)
+        put(ws, R[f"RCa_{m}"], f"={R['fa1']}*{R['ucs']}*({ca_l})", fmt=F_BRL)
+        put(ws, R[f"UCa_{m}"], f"={R['fa1']}*{R['ucs']}*SUM({E('O', m)}:{E('R', m)})", fmt="#,##0.000")
     for t in range(1, MESES + 1):
         tt = min(t, 12)
         frac = f"IF({k}>0,(1-(1-{k})^MIN({tt},{H}))/(1-(1-{k})^{H}),MIN({tt},{H})/{H})"
-        rec = f"SUM({R['RP2_1']}:{R['RP2_' + str(tt)]})+SUM({R['RRa_1']}:{R['RRa_' + str(tt)]})"
-        serv = "+".join(f"({R[f'UP2_{m}']}+{R[f'URa_{m}']})*{min(t, m + 11) - m + 1}" for m in range(1, tt + 1))
+        rec = (f"SUM({R['RP2_1']}:{R['RP2_' + str(tt)]})+SUM({R['RRa_1']}:{R['RRa_' + str(tt)]})"
+               f"+SUM({R['RCa_1']}:{R['RCa_' + str(tt)]})")
+        serv = "+".join(f"({R[f'UP2_{m}']}+{R[f'URa_{m}']}+{R[f'UCa_{m}']})*{min(t, m + 11) - m + 1}"
+                        for m in range(1, tt + 1))
         put(ws, R[f"cum{t}"], f"={R['B_men']}*{frac}+{rec}-{R['cs']}*({serv})-{R['C_fix']}-{R['C_cup']}*MIN({t},3)/3",
             fmt=F_BRL)
         put(ws, R[f"flag{t}"], f"=IF({R['cum' + str(t)]}>=-0.005,{t},99)", fmt="0")
@@ -603,14 +693,15 @@ def aba_breakeven(wb, cel, r_c):
     casos = [("P1 mensal", "desafio", "push + e-mail", "P1d"), ("P1 mensal", "cupom", "push + e-mail", "P1c"),
              ("P1 mensal", "desafio", "WhatsApp", "P1d"), ("P1 mensal", "desafio", "CS", "P1d"),
              ("P2 anual ativo", "desafio", "push + e-mail", "P2"), ("P2 anual ativo", "desafio", "WhatsApp", "P2"),
-             ("P2 anual ativo", "desafio", "CS", "P2"), ("R desligado (anual)", "WhatsApp", "WhatsApp", "Ra")]
+             ("P2 anual ativo", "desafio", "CS", "P2"), ("R desligado (anual)", "WhatsApp", "WhatsApp", "Ra"),
+             ("R desligado (anual)", "ligação", "CS", "Ca")]
     for i, (pub, of, canal, bid) in enumerate(casos):
         row = 8 + i
         put(ws, f"A{row}", pub, "label")
         put(ws, f"B{row}", of, "label")
         put(ws, f"C{row}", canal, "label")
         put(ws, f"D{row}", f"={E(ab('E', r_c[bid]))}", fmt=F_BRL2)
-        put(ws, f"E{row}", f"={E(ab('D', r_c[bid]))}" if bid != "Ra" else "–", fmt=F_PCT)
+        put(ws, f"E{row}", f"={E(ab('D', r_c[bid]))}" if bid not in ("Ra", "Ca") else "–", fmt=F_PCT)
         put(ws, f"F{row}", f"={canal_custo[canal]}", fmt=F_BRL2)
         put(ws, f"G{row}", f"={P('custo_fadiga_contato')}", fmt=F_BRL2)
         put(ws, f"H{row}", f"={P('resgate_r')}*{P('custo_cupom_mensal')}" if of == "cupom" else "=0", fmt=F_BRL2)
@@ -618,16 +709,16 @@ def aba_breakeven(wb, cel, r_c):
         put(ws, f"J{row}", f"=IF(D{row}>0,I{row}/D{row},NA())", fmt=F_PCT2)
         put(ws, f"K{row}", f"={E(ab('F', r_c[bid]))}", fmt=F_PCT2)
         put(ws, f"L{row}", f"=(K{row}-J{row})*100", fmt=F_PP)
-        if bid != "Ra":
+        if bid not in ("Ra", "Ca"):
             put(ws, f"M{row}", f"=IF(E{row}>0,J{row}/E{row},NA())", fmt=F_PCT)
             put(ws, f"N{row}", f"={E(ab('H', r_c[bid]))}", fmt=F_PCT)
         else:
             put(ws, f"M{row}", "–", "note")
             put(ws, f"N{row}", "–", "note")
         put(ws, f"O{row}", f'=IF(K{row}>=J{row},"sim","não")', bold=True, align="center")
-    put(ws, "A17", "Uplift observado = efeito da campanha de 10/08 (results.json: campanha) no cenário ativo; em R, o "
-                   "WhatsApp não foi testado e o observado é a premissa [H] (zero no base). CS não foi testado (uplift_cs "
-                   "= 0). No P1 com cupom, o break-even absoluto é contra 'não contatar'.", "note")
+    put(ws, "A18", "Uplift observado = efeito da campanha de 10/08 (results.json: campanha) no cenário ativo; em R, o "
+                   "WhatsApp e a ligação do CS não foram testados: o observado é a premissa [H] (zero no base; E2 e E3 "
+                   "medem). No P1 com cupom, o break-even absoluto é contra 'não contatar'.", "note")
 
     secao(ws, 19, "2 · Break-even do cupom contra o desafio no P1 mensal e r de break-even contra o clique observado", 15)
     put(ws, "A20", "Mesma conta de politica.break_even_cupom: valor de retenção do P1 com o mix de canais. Redução extra "
@@ -651,9 +742,8 @@ def aba_breakeven(wb, cel, r_c):
         put(ws, f"H{row}", f"=G{row}*E{row}/{Q('custo_cupom_mensal')}", fmt=F_PCT, bold=True)
         put(ws, f"I{row}", f"={Q('resgate_r')}", fmt=F_PCT)
         put(ws, f"J{row}", f"={ref(S_PREM, ab('E', cel['resgate_r']))}", fmt=F_PCT)
-        lim = PREM["resgate_r"].get("limite_superior_ic_clique")
-        put(ws, f"K{row}", lim if lim is not None else "–", "input", fmt=F_PCT,
-            comment="premissas.json: resgate_r.limite_superior_ic_clique")
+        put(ws, f"K{row}", f"={ref(S_PREM, ab('E', cel['resgate_r_limite_ic']))}" if "resgate_r_limite_ic" in cel
+            else "–", fmt=F_PCT)
         put(ws, f"L{row}", f'=IF(I{row}<=H{row},"sim","não: r acima do break-even")', bold=True)
         rows["base" if cc == "E" else "ativo"] = row
     put(ws, "A25", "Leitura: o cupom de agosto só empataria com o desafio se o resgate ficasse abaixo do r de "
@@ -668,7 +758,8 @@ def aba_pl(wb, cel, r_blk):
     ws = wb.create_sheet(S_PL)
     titulo(ws, "P&L e payback · valor de uma onda da π na carteira de 30/09: política − custo do aprendizado",
            "Decisão fixa no base; o cenário muda o mundo. Política = desafio em todo elegível − GenAI. Custo do "
-           "aprendizado = E1 (cupom no lugar do desafio), E2 (WhatsApp no R) e holdout (ganho que ele deixa de capturar).")
+           "aprendizado = E1 (cupom no lugar do desafio), E2 (WhatsApp no R), E3 (ligação do CS no R) e holdout (ganho que "
+           "ele deixa de capturar).")
     put(ws, "A3", "Cenário ativo:", "label", bold=True)
     put(ws, "C3", f"={ref(S_PREM, '$C$4')}", bold=True)
     put(ws, "D3", "← escolha em Premissas!C4", "note")
@@ -685,7 +776,7 @@ def aba_pl(wb, cel, r_blk):
     secao(ws, 5, "1 · P&L de uma onda por cenário (R$): política e custo do aprendizado", 7)
     cabecalho(ws, 6, 2, ["Linha", "pessimista", "base", "otimista", "Ativo"])
     blocos = [
-        ("POLÍTICA (desafio por push + e-mail em todo P1 e P2 ativo elegível)", None, True),
+        ("POLÍTICA (desafio por e-mail + 1 push em todo P1 e P2 ativo elegível)", None, True),
         ("P1 mensal elegível · benefício do desafio", "POL_B1", False),
         ("P1 mensal elegível · contato e fadiga", "POL_C1", False),
         ("P2 ativo elegível · benefício do desafio", "POL_B2", False),
@@ -695,11 +786,13 @@ def aba_pl(wb, cel, r_blk):
         ("CUSTO DO APRENDIZADO (positivo = custa)", None, True),
         ("E1 · cupom no lugar do desafio no braço B", "E1", False),
         ("E2 · WhatsApp no R (uplift não medido)", "E2", False),
+        ("E3 · ligação do CS no R (uplift não medido)", "E3", False),
         ("Holdout de 10% · ganho do desafio não capturado", "HOLD", False),
         ("Custo do aprendizado", "L_APR", True),
         ("VALOR DE UMA ONDA (política − aprendizado)", "TOT", True),
         ("", None, False),
-        ("Conferência · soma das filas realizadas (P1, E1, P2, E2, GenAI)", "SOMA", False),
+        ("Conferência · soma das filas realizadas (P1, E1, P2, E2, E3, GenAI)", "SOMA", False),
+        ("Memo · dano evitado por deixar quieto o P2 parado (não entra no lucro)", "DANO", False),
         ("Caixa nos 12 primeiros meses", "CX12", False),
         (f"Payback em caixa (meses; 99 = não paga até o mês {MESES})", "PB", False),
         ("Custo esperado em caixa (canal + cupom + GenAI)", "CUSTO", False),
@@ -768,6 +861,10 @@ def aba_pl(wb, cel, r_blk):
         ("E2 · WhatsApp · anuidades na renovação", lambda t: f"={A['RRa_' + str(t)]}" if t <= 12 else "=0"),
         ("E2 · WhatsApp · custo de servir", lambda t: serv("URa", t)),
         ("E2 · WhatsApp · mensagens", lambda t: f"=-{A['N_R']}*{A['wa']}*{mc[t]}${w3}"),
+        ("E3 · ligação do CS · religamento mensal", lambda t: f"={A['B_Cm']}*{mc[t]}${w1}"),
+        ("E3 · ligação do CS · anuidades na renovação", lambda t: f"={A['RCa_' + str(t)]}" if t <= 12 else "=0"),
+        ("E3 · ligação do CS · custo de servir", lambda t: serv("UCa", t)),
+        ("E3 · ligação do CS · ligações", lambda t: f"=-{A['N_C']}*{A['ccs']}*{mc[t]}${w3}"),
         ("Fadiga de contato (econômico, não caixa) [H]", lambda t: f"=-{A['C_fad']}*{mc[t]}${w3}"),
         ("GenAI (R$ 500/mês)", lambda t: f"=-{A['genai']}*{mc[t]}${w3}"),
     ]
@@ -898,8 +995,10 @@ def aba_checks(wb, cel, r_c, motores, mensal, mot_sens, pid_alvo, be_rows):
                       CART["lucro_politica_cenarios_brl"][n], 1.0,
                       f"results.json: politica.carteira_30_09.lucro_politica_cenarios_brl.{n}", F_BRL2))
     for n in CEN:
-        for pid, chave in [("E1", "E1_cupom"), ("E2", "E2_whatsapp"), ("HOLD", "holdout_oportunidade"),
-                           ("L_APR", "total")]:
+        for pid, chave in [("E1", "E1_cupom"), ("E2", "E2_whatsapp"), ("E3", "E3_ligacao_cs"),
+                           ("HOLD", "holdout_oportunidade"), ("L_APR", "total")]:
+            if chave not in CART["custo_aprendizado_brl"][n]:
+                continue
             itens.append((f"Custo do aprendizado · {chave} · {n} = politica", f"={PLs(M[n][pid])}",
                           CART["custo_aprendizado_brl"][n][chave], 1.0,
                           f"results.json: politica.carteira_30_09.custo_aprendizado_brl.{n}.{chave}", F_BRL2))
@@ -934,12 +1033,40 @@ def aba_checks(wb, cel, r_c, motores, mensal, mot_sens, pid_alvo, be_rows):
     itens.append(("Estresse de caixa ≤ R$ 40 mil (folga ≥ 0)",
                   f"={ref(S_PREM, ab('E', cel['orcamento_crm_mes']))}-{PLs(M['base']['EST_CX'])}", 0, None,
                   "teto do enunciado (≥ 0 = OK)", F_BRL2))
-    itens.append(("Contatados por push + e-mail + WhatsApp", f"={PLs(M['base']['N_pe'])}+{PLs(M['base']['N_R'])}",
+    itens.append(("Contatados (e-mail + push, WhatsApp, CS)",
+                  f"={PLs(M['base']['N_pe'])}+{PLs(M['base']['N_R'])}+{PLs(M['base']['N_C'])}",
                   rs["contatados"], 0, "results.json: politica.carteira_30_09.resumo.contatados", F_INT))
     itens.append(("Cupons (braço B do E1)", f"={ref(S_ECO, ab('C', r_c['P1c']))}", rs["cupons"], 0,
                   "results.json: politica.carteira_30_09.resumo.cupons", F_INT))
     itens.append(("WhatsApp (braço do E2)", f"={PLs(M['base']['N_R'])}", rs["whatsapp"], 0,
                   "results.json: politica.carteira_30_09.resumo.whatsapp", F_INT))
+    itens.append(("Ligações do CS (braço do E3)", f"={PLs(M['base']['N_C'])}", rs["cs"], 0,
+                  "results.json: politica.carteira_30_09.resumo.cs", F_INT))
+    if "email" in rs:
+        itens.append(("E-mails (com 1 push de lembrete)", f"={PLs(M['base']['N_pe'])}", rs["email"], 0,
+                      "results.json: politica.carteira_30_09.resumo.email", F_INT))
+    itens.append(("Ligações do CS ≤ teto de 300 (folga ≥ 0)",
+                  f"={ref(S_PREM, ab('E', cel['teto_cs_mes']))}-{PLs(M['base']['N_C'])}", 0, None,
+                  "teto do enunciado (≥ 0 = OK)", F_INT))
+    dano = POL.get("dano_evitado", {})
+    pb_ = dano.get("ponte_brl", {})
+    for rot, pid, chave in [("Dano evitado · efeito × n × margem do ciclo · base", "DANO1", "efeito_x_margem_ciclo"),
+                            ("Dano evitado · × (1 − religamento) · base", "DANO2", "x_1_menos_religamento"),
+                            ("Dano evitado · × φ_dano · base", "DANO", "x_phi_dano_base")]:
+        if chave in pb_:
+            itens.append((rot, f"={PLs(M['base'][pid])}", pb_[chave], 1.0,
+                          f"results.json: politica.dano_evitado.ponte_brl.{chave}", F_BRL2))
+    if "dano_evitado_brl" in dano:
+        itens.append(("Dano evitado (manchete) · base", f"={PLs(M['base']['DANO'])}", dano["dano_evitado_brl"], 1.0,
+                      "results.json: politica.dano_evitado.dano_evitado_brl", F_BRL2))
+    if "ponte_n" in dano:
+        itens.append(("Dano evitado · pessoas deixadas quietas", f"={ref(S_ECO, ab('C', r_c['dano_n']))}",
+                      dano["ponte_n"]["fora_do_holdout_deixar_quieto"], 0,
+                      "results.json: politica.dano_evitado.ponte_n.fora_do_holdout_deixar_quieto", F_INT))
+    itens.append(("Ponte do dano na Economia unitária (ativo) = motor (ativo)", f"={ref(S_ECO, ab('C', r_c['dano_dano']))}",
+                  f"={PLs(motores['C']['DANO'])}", 1.0, "consistência interna", F_BRL2))
+    itens.append(("GenAI: linha de R$ 500 cobre o custo de baixo para cima (folga ≥ 0)",
+                  f"={ref(S_ECO, ab('C', r_c['genai_folga']))}", 0, None, "Economia unitária, seção F (≥ 0 = OK)", F_BRL2))
     itens.append(("WhatsApp ≤ teto de 1.500 (folga ≥ 0)",
                   f"={ref(S_PREM, ab('E', cel['teto_whatsapp_mes']))}-{PLs(M['base']['N_R'])}", 0, None,
                   "teto do enunciado (≥ 0 = OK)", F_INT))
@@ -998,7 +1125,8 @@ def aba_checks(wb, cel, r_c, motores, mensal, mot_sens, pid_alvo, be_rows):
     r = last + 3
     secao(ws, r, "Resultados do bootstrap (results.json: roi.bootstrap, notebook 15; 10 mil simulações por cenário)", 9)
     cabecalho(ws, r + 1, 2, ["Cenário", "P(lucro da política > 0)", "P(valor da onda > 0)", "Média da onda",
-                             "Percentil 5", "Mediana", "Percentil 95", "Valor pontual da onda"], 30)
+                             "Percentil 5", "Mediana", "Percentil 95", "Valor pontual da onda",
+                             "Média da política", "Política · P5", "Política · P95", "Política · ponto"], 30)
     boot_rows = {}
     for i, n in enumerate(["pessimista", "base", "otimista", "integrado"]):
         rr = r + 2 + i
@@ -1006,13 +1134,17 @@ def aba_checks(wb, cel, r_c, motores, mensal, mot_sens, pid_alvo, be_rows):
         put(ws, f"B{rr}", n, "label")
         for col, k, fmt in [("C", "p_politica_pos", F_PCT), ("D", "p_lucro_pos", F_PCT), ("E", "media_brl", F_BRL),
                             ("F", "p05_brl", F_BRL), ("G", "p50_brl", F_BRL), ("H", "p95_brl", F_BRL),
-                            ("I", "lucro_ponto_brl", F_BRL)]:
+                            ("I", "lucro_ponto_brl", F_BRL), ("J", "media_politica_brl", F_BRL),
+                            ("K", "p05_politica_brl", F_BRL), ("L", "p95_politica_brl", F_BRL),
+                            ("M", "politica_ponto_brl", F_BRL)]:
             v = b.get(k)
             put(ws, f"{col}{rr}", v if v is not None else "–", "input", fmt=fmt)
         boot_rows[n] = rr
     put(ws, f"B{r + 7}", "Cenários: premissas [H] fixas no cenário, uplifts reamostrados pelo IC95% da campanha. "
                          "Integrado: [H] triangulares na faixa do premissas.json e modo de p absoluto em 50%.", "note")
-    larguras(ws, {"A": 5, "B": 62, "C": 16, "D": 16, "E": 14, "F": 12, "G": 12, "H": 66, "I": 16})
+    put(ws, f"B{r + 8}", ROI.get("nota_ponto_fora_da_faixa", ""), "note")
+    larguras(ws, {"A": 5, "B": 62, "C": 16, "D": 16, "E": 14, "F": 12, "G": 12, "H": 66, "I": 16, "J": 14, "K": 14,
+                  "L": 14, "M": 14})
     ws.freeze_panes = "A7"
     return boot_rows
 

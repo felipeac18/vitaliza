@@ -9,14 +9,15 @@
 #   renovação) com n e Σp, incluindo os elegíveis do holdout. É essa tabela que o Excel (`tools/gerar_excel.py`) usa
 #   com fórmulas vivas.
 # - **P&L em dois blocos** (`politica.pnl`): **política** (desafio em todo elegível − GenAI) − **custo do aprendizado**
-#   (E1 cupom, E2 WhatsApp, holdout) = **valor de uma onda** (lucro realizado). O ganho desconta a fadiga [H].
+#   (E1 cupom, E2 WhatsApp, E3 ligação do CS, holdout) = **valor de uma onda** (lucro realizado). O ganho desconta a
+#   fadiga [H]. O dano evitado por deixar quieto o P2 parado sai à parte (não entra no lucro).
 # - **Fluxo em regime de caixa:** o anual retido só paga na renovação (`dias_ate_renovacao`); o payback sai daí.
 # - **Decisão fixa, mundo muda:** como em `politica.pnl`, as decisões são as do cenário base.
 # - **Bootstrap (10 mil simulações por cenário):**
 #   - Uplifts da campanha reamostrados pelo IC95% (Wald). Cada taxa (tratado e controle) é sorteada de uma normal
 #     com o erro-padrão binomial, o que reproduz exatamente o IC da diferença. O desafio e o cupom do mensal dividem
 #     o mesmo grupo controle, e a correlação entre eles fica preservada.
-#   - **Pessimista, base, otimista:** as premissas [H] (φ, k, r, modo de p, fadiga, uplift do WhatsApp) ficam fixas no valor
+#   - **Pessimista, base, otimista:** as premissas [H] (φ, k, r, modo de p, fadiga, uplifts do WhatsApp e do CS) ficam fixas no valor
 #     do cenário; só a incerteza de amostragem da campanha varia.
 #   - **Integrado:** as premissas [H] também são sorteadas dentro da faixa do `premissas.json`, com distribuição
 #     triangular (mínimo, moda = base, máximo); o modo de p é absoluto em 50% das simulações [H].
@@ -67,6 +68,8 @@ for a, b in [("politica_roi", "politica_results"), ("aprendizado_roi", "aprendiz
 for n in CEN:
     for k, v in CART["custo_aprendizado_brl"][n].items():
         assert abs(pn_roi[n]["custo_aprendizado_brl"][k] - v) < 1.0, (n, k)
+dano = {n: roi.dano_evitado(g, c) for n, c in CEN.items()}
+assert abs(dano["base"] - POL["dano_evitado"]["dano_evitado_brl"]) < 1.0
 alvo = "lucro_politica_brl" if "política" in POL["sensibilidade"].get("alvo", "") else "lucro_realizado_brl"
 sens = pd.DataFrame(POL["sensibilidade"]["tabela"])
 sens["roi_pess"] = [roi.pnl(g, pl.cenario(PREM, "base", **{k: "pessimista"}))[alvo] for k in sens.premissa]
@@ -101,7 +104,7 @@ N = {b: float((g.n * marg)[g.bloco.eq(b)].sum()) for b in roi.BLOCOS}        # �
 n_ = {b: int(g.n[g.bloco.eq(b)].sum()) for b in roi.BLOCOS}                  # clientes
 
 
-def lucro_vet(phi, k, r, nivel, ef_d, pc_m, ef_c, ef_a, pc_a, u_wa, fad, c=cb):
+def lucro_vet(phi, k, r, nivel, ef_d, pc_m, ef_c, ef_a, pc_a, u_wa, u_cs, fad, c=cb):
     """(lucro da política, valor da onda), vetorizado. ef_* = efeito absoluto; pc_* = taxa do controle."""
     H = int(c["horizonte_meses"])
     M = np.where(k > 0, (1 - (1 - k) ** H) / np.where(k > 0, k, 1), H)
@@ -114,8 +117,10 @@ def lucro_vet(phi, k, r, nivel, ef_d, pc_m, ef_c, ef_a, pc_a, u_wa, fad, c=cb):
     pol = (b(["P1d", "P1c", "P1h"], ef_d, pc_m, fm) + b(["P2", "P2h"], ef_a, pc_a, fa)
            - sum(n_[x] for x in ["P1d", "P1c", "P1h", "P2", "P2h"]) * pe - c["genai_mes"])
     onda = (b(["P1d"], ef_d, pc_m, fm) + b(["P1c"], ef_c, pc_m, fm) + b(["P2"], ef_a, pc_a, fa)
-            + u_wa * (fm * N["Rm"] + fa * N["Ra"]) - (n_["P1d"] + n_["P1c"] + n_["P2"]) * pe
-            - n_["P1c"] * r * c["custo_cupom_mensal"] - (n_["Rm"] + n_["Ra"]) * (c["custo_whatsapp"] + fad) - c["genai_mes"])
+            + u_wa * (fm * N["Rm"] + fa * N["Ra"]) + u_cs * (fm * N["Cm"] + fa * N["Ca"])
+            - (n_["P1d"] + n_["P1c"] + n_["P2"]) * pe - n_["P1c"] * r * c["custo_cupom_mensal"]
+            - (n_["Rm"] + n_["Ra"]) * (c["custo_whatsapp"] + fad) - (n_["Cm"] + n_["Ca"]) * (c["custo_cs"] + fad)
+            - c["genai_mes"])
     return pol, onda
 
 
@@ -123,7 +128,7 @@ def _args(c):
     return dict(phi=c["persistencia_phi"], k=c["churn_pos_retencao_k"], r=c["resgate_r"], nivel=c["modo_p"] == "nivel",
                 ef_d=c["uplift_mensal_desafio"], pc_m=c["uplift_mensal_desafio__controle"],
                 ef_c=c["uplift_mensal_cupom"], ef_a=c["uplift_anual_ativo_desafio"],
-                pc_a=c["uplift_anual_ativo_desafio__controle"], u_wa=c["uplift_whatsapp_R"],
+                pc_a=c["uplift_anual_ativo_desafio__controle"], u_wa=c["uplift_whatsapp_R"], u_cs=c["uplift_cs"],
                 fad=c["custo_fadiga_contato"])
 
 
@@ -165,12 +170,15 @@ for n, c in CEN.items():
     a.update(sortear_uplifts(CEN["base"], B))
     sims_pol[n], sims[n] = lucro_vet(**a)
 a = dict(phi=tri("persistencia_phi", B), k=tri("churn_pos_retencao_k", B), r=tri("resgate_r", B),
-         nivel=rng.random(B) >= 0.5, u_wa=tri("uplift_whatsapp_R", B), fad=tri("custo_fadiga_contato", B),
+         nivel=rng.random(B) >= 0.5, u_wa=tri("uplift_whatsapp_R", B), u_cs=tri("uplift_cs", B),
+         fad=tri("custo_fadiga_contato", B),
          **sortear_uplifts(CEN["base"], B))
 sims_pol["integrado"], sims["integrado"] = lucro_vet(**a)
 
 boot = pd.DataFrame({n: {"p_politica_pos": float(np.mean(sims_pol[n] > 0)), "p_lucro_pos": float(np.mean(s > 0)),
                          "media_politica_brl": float(sims_pol[n].mean()), "media_brl": float(s.mean()),
+                         "p05_politica_brl": float(np.percentile(sims_pol[n], 5)),
+                         "p95_politica_brl": float(np.percentile(sims_pol[n], 95)),
                          "p05_brl": float(np.percentile(s, 5)), "p50_brl": float(np.percentile(s, 50)),
                          "p95_brl": float(np.percentile(s, 95)),
                          "lucro_ponto_brl": float(roi.lucro(g, CEN[n])) if n in CEN else None,
@@ -189,7 +197,9 @@ boot.round(3)
 # **Como ler.** Cada cenário fixa as premissas [H] (φ, k, r, modo de p, fadiga, uplift do WhatsApp) e deixa variar só a
 # incerteza de amostragem da campanha: P(lucro > 0) mede se o IC da campanha basta para garantir o sinal naquele mundo.
 # O integrado é a pergunta "quanto acreditar no base", com todas as [H] soltas ao mesmo tempo. A política é o que a π
-# faz por padrão; o custo do aprendizado (E1, E2, holdout) é o preço de medir o que ainda não foi testado.
+# faz por padrão; o custo do aprendizado (E1, E2, E3, holdout) é o preço de medir o que ainda não foi testado.
+# **Ponto × faixa:** o ponto do pessimista/otimista põe os uplifts na borda do IC95%; o bootstrap sorteia em torno do
+# centro. Por isso o ponto cai fora da faixa P5–P95 simulada nesses dois cenários (nota gravada em `roi`).
 
 # %%
 NOME = {"pessimista": "Pessimista", "base": "Base", "otimista": "Otimista", "integrado": "Integrado ([H] sorteadas)"}
@@ -243,6 +253,20 @@ viz.record("roi", {
     "caixa_12m_brl": caixa12,
     "p_lucro_positivo": {n: float(boot.loc[n, "p_lucro_pos"]) for n in boot.index},
     "p_lucro_positivo_politica": {n: float(boot.loc[n, "p_politica_pos"]) for n in boot.index},
+    "faixa_simulada_brl": {n: {"onda": {"media": float(boot.loc[n, "media_brl"]), "p05": float(boot.loc[n, "p05_brl"]),
+                                        "p95": float(boot.loc[n, "p95_brl"]), "ponto_cenario": boot.loc[n, "lucro_ponto_brl"]},
+                               "politica": {"media": float(boot.loc[n, "media_politica_brl"]),
+                                            "p05": float(boot.loc[n, "p05_politica_brl"]),
+                                            "p95": float(boot.loc[n, "p95_politica_brl"]),
+                                            "ponto_cenario": boot.loc[n, "politica_ponto_brl"]}}
+                           for n in boot.index},
+    "nota_ponto_fora_da_faixa": ("Por que o ponto do pessimista e do otimista cai fora da faixa P5–P95 simulada: o ponto "
+                                 "do cenário põe os uplifts da campanha na BORDA do IC95% (premissas.json, faixa), junto "
+                                 "com as [H] no extremo; o bootstrap fixa só as [H] do cenário e sorteia os uplifts em "
+                                 "torno do CENTRO medido. A chance de os três uplifts caírem juntos na borda é muito "
+                                 "menor que 5%, então o ponto fica além do P5 (pessimista) ou do P95 (otimista). No base, "
+                                 "ponto e mediana coincidem."),
+    "dano_evitado_brl": dano,
     "nota_p_lucro_positivo": "p_lucro_positivo = P(valor da onda > 0); p_lucro_positivo_politica = P(lucro da "
                              "política > 0); chaves pessimista, base, otimista e integrado",
     "por_linha": {n: d.to_dict(orient="records") for n, d in pl_fila.items()},

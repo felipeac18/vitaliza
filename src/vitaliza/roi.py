@@ -9,11 +9,15 @@ Blocos (decisão fixa no base; o cenário muda o mundo):
 - P1d · P1 contatado com desafio (E1-A e excedente do E1)   - P1c · P1 no braço cupom do E1 (E1-B)
 - P1h · P1 elegível no holdout (não contatado)               - P2  · P2 ativo contatado com desafio
 - P2h · P2 ativo elegível no holdout (não contatado)         - Rm / Ra · R no braço WhatsApp do E2 (plano mensal / anual)
+- Cm / Ca · R no braço de ligação do CS do E3 (plano mensal / anual)
+- Q   · P2 parado deixado quieto (fora do holdout): não entra no lucro; base do dano evitado
 
 P&L em dois blocos (politica.pnl):
 - **Política** = ganho do desafio em todo elegível (P1d + P1c + P1h + P2 + P2h) − GenAI.
-- **Custo do aprendizado** = E1 (desafio − cupom no braço B) + E2 (−ganho do WhatsApp no R) + holdout (ganho do
-  desafio que o holdout deixa de capturar).
+- **Custo do aprendizado** = E1 (desafio − cupom no braço B) + E2 (−ganho do WhatsApp no R) + E3 (−ganho da ligação
+  do CS no R) + holdout (ganho do desafio que o holdout deixa de capturar).
+- **Dano evitado** (deixar quieto) = efeito de qualquer mensagem no P2 parado × n × margem do ciclo × (1 − religamento)
+  × φ_dano: o que a π deixa de perder por não contatar o estrato "não perturbe".
 - **Valor de uma onda** (lucro realizado) = política − custo do aprendizado = Σ ganho dos contatados − GenAI.
 O ganho de cada contato já desconta o custo de fadiga [H] (custo econômico, não caixa).
 
@@ -33,8 +37,8 @@ import pandas as pd
 from vitaliza import politica as pl
 
 CHAVES_GRUPO = ["bloco", "fila", "braco", "oferta", "plano", "canal", "mes_renov"]
-BLOCOS = ["P1d", "P1c", "P1h", "P2", "P2h", "Rm", "Ra"]
-CONTATADOS = ["P1d", "P1c", "P2", "Rm", "Ra"]
+BLOCOS = ["P1d", "P1c", "P1h", "P2", "P2h", "Rm", "Ra", "Cm", "Ca", "Q"]
+CONTATADOS = ["P1d", "P1c", "P2", "Rm", "Ra", "Cm", "Ca"]
 DIAS_MES = 30.44
 MESES_CAIXA = 23  # renovação no mês 12 + 11 meses de custo de servir
 
@@ -45,22 +49,27 @@ def agregar_carteira(carteira: pd.DataFrame, score: pd.DataFrame) -> pd.DataFram
     s = score.set_index("user_id")
     ct = carteira["acao"].eq("contatar")
     hold_el = carteira["braco"].eq("holdout") & carteira["elegivel_pi"].astype(bool)
-    d = carteira[ct | hold_el].copy()
+    quieto = carteira["acao"].eq("deixar quieto")
+    d = carteira[ct | hold_el | quieto].copy()
     pub, br = d["publico"], d["braco"]
     d["bloco"] = np.select(
-        [pub.eq("P1") & br.eq("teste cupom"), pub.eq("P1") & br.eq("holdout"), pub.eq("P1"),
-         pub.eq("P2") & br.eq("holdout"), pub.eq("P2"), pub.eq("R")],
-        ["P1c", "P1h", "P1d", "P2h", "P2", "R"], "?")
+        [d["acao"].eq("deixar quieto"), pub.eq("P1") & br.eq("teste cupom"), pub.eq("P1") & br.eq("holdout"),
+         pub.eq("P1"), pub.eq("P2") & br.eq("holdout"), pub.eq("P2"), pub.eq("R") & br.eq("teste whatsapp"),
+         pub.eq("R") & br.eq("teste cs")],
+        ["Q", "P1c", "P1h", "P1d", "P2h", "P2", "R", "C"], "?")
     assert not d["bloco"].eq("?").any(), "contatado fora dos blocos conhecidos: a π mudou, revise o Excel"
-    assert not (pub.eq("P2") & d["parado"]).any(), "P2 parado contatado: a π mudou, revise o Excel"
-    assert d.loc[d.bloco.eq("R"), "braco"].eq("teste whatsapp").all()
+    assert not (pub.eq("P2") & d["parado"] & d["acao"].eq("contatar")).any(), "P2 parado contatado: revise o Excel"
+    assert d.loc[d.bloco.eq("R"), "canal"].eq("whatsapp").all()
+    assert d.loc[d.bloco.eq("C"), "canal"].eq("ligacao_cs").all()
     assert d.loc[d.bloco.isin(["P1d", "P2"]), "oferta"].eq("desafio").all()
     d["plano"] = d["user_id"].map(s["plano"])
-    d["bloco"] = np.where(d["bloco"].eq("R"), np.where(d["plano"].eq("mensal"), "Rm", "Ra"), d["bloco"])
+    sufixo = np.where(d["plano"].eq("mensal"), "m", "a")
+    d["bloco"] = np.where(d["bloco"].isin(["R", "C"]), d["bloco"] + sufixo, d["bloco"])
     d["canal"] = d["user_id"].map(s["canal_cobranca"])
     d["receita"] = d["user_id"].map(s["valor_mensal_brl"])
     d["p"] = np.nan_to_num(d["p_churn"].astype(float), nan=0.0)
-    d["oferta"] = np.where(d["bloco"].isin(["P1h", "P2h"]), "desafio (contrafactual)", d["oferta"])
+    d["oferta"] = np.where(d["bloco"].isin(["P1h", "P2h"]), "desafio (contrafactual)",
+                           np.where(d["bloco"].eq("Q"), "nenhuma (não perturbe)", d["oferta"]))
     dias = d["user_id"].map(s["dias_ate_renovacao"]).astype(float)
     assert dias[d["plano"].eq("anual")].notna().all(), "anual sem dias_ate_renovacao"
     # mês de caixa da renovação (1 = outubro); mensal = 0 (paga todo mês)
@@ -68,7 +77,7 @@ def agregar_carteira(carteira: pd.DataFrame, score: pd.DataFrame) -> pd.DataFram
                               0).astype(int)
     assert d["canal"].notna().all() and d["plano"].isin(["mensal", "anual"]).all()
     assert d.loc[d.bloco.isin(["P1d", "P1c", "P1h"]), "plano"].eq("mensal").all()
-    assert d.loc[d.bloco.isin(["P2", "P2h"]), "plano"].eq("anual").all()
+    assert d.loc[d.bloco.isin(["P2", "P2h", "Q"]), "plano"].eq("anual").all()
     c = pl.cenario(pl.carregar_premissas(), "base")
     esperado = pl.receita_liquida_mensal(d["plano"], d["canal"], c)
     assert np.allclose(d["receita"].to_numpy(), esperado), "receita do score ≠ premissas: o Excel não reproduziria"
@@ -94,16 +103,18 @@ def ganho_grupos(g: pd.DataFrame, c: dict, modo: str | None = None) -> pd.DataFr
     modo = modo or c.get("modo_p", "nivel")
     g = g.copy()
     V = pl.valor_retencao(g["plano"].to_numpy(), pl.receita_liquida_mensal(g["plano"], g["canal"], c), c)
-    p1, p2, r = g.fila.eq("P1").to_numpy(), g.fila.eq("P2").to_numpy(), g.fila.eq("R").to_numpy()
+    p1, p2 = g.fila.eq("P1").to_numpy(), g.bloco.isin(["P2", "P2h"]).to_numpy()
+    r, cs = g.bloco.isin(["Rm", "Ra"]).to_numpy(), g.bloco.isin(["Cm", "Ca"]).to_numpy()
 
     def benef(chave_p1):
         ch = np.where(p1, chave_p1, np.where(p2, "uplift_anual_ativo_desafio", ""))
         ef_abs = np.array([-c[k] if k else 0.0 for k in ch])
         ef_rel = np.array([pl.uplift_relativo(c, k) if k else 0.0 for k in ch])
         b = (ef_rel * g["soma_p"].to_numpy() if modo == "nivel" else ef_abs * g["n"].to_numpy()) * V
-        return np.where(r, c["uplift_whatsapp_R"] * g["n"].to_numpy() * V, b)
+        b = np.where(r, c["uplift_whatsapp_R"] * g["n"].to_numpy() * V, b)
+        return np.where(cs, c["uplift_cs"] * g["n"].to_numpy() * V, b)
 
-    canal = np.where(r, c["custo_whatsapp"], c["custo_push"] + c["custo_email"])
+    canal = np.where(r, c["custo_whatsapp"], np.where(cs, c["custo_cs"], c["custo_push"] + c["custo_email"]))
     g["valor_retencao"] = V
     g["beneficio_desafio"] = benef("uplift_mensal_desafio")
     g["beneficio_cupom"] = np.where(p1, benef("uplift_mensal_cupom"), np.nan)
@@ -115,7 +126,7 @@ def ganho_grupos(g: pd.DataFrame, c: dict, modo: str | None = None) -> pd.DataFr
     # oferta efetivamente feita (holdout não é contatado: ganho realizado 0)
     cup = g.bloco.eq("P1c")
     g["beneficio"] = np.where(cup, g["beneficio_cupom"], g["beneficio_desafio"])
-    g["ganho_realizado"] = np.where(g.bloco.isin(["P1h", "P2h"]), 0.0,
+    g["ganho_realizado"] = np.where(g.bloco.isin(["P1h", "P2h", "Q"]), 0.0,
                                     np.where(cup, g["ganho_cupom"], g["ganho_desafio"]))
     return g
 
@@ -127,13 +138,23 @@ def pnl(g: pd.DataFrame, c: dict, modo: str | None = None) -> dict:
     pol = float(x.loc[b.isin(["P1d", "P1c", "P1h", "P2", "P2h"]), "ganho_desafio"].sum() - c["genai_mes"])
     e1 = float((x.ganho_desafio - x.ganho_cupom)[b.eq("P1c")].sum())
     e2 = float(-x.loc[b.isin(["Rm", "Ra"]), "ganho_desafio"].sum())
+    e3 = float(-x.loc[b.isin(["Cm", "Ca"]), "ganho_desafio"].sum())
     hold = float(x.loc[b.isin(["P1h", "P2h"]), "ganho_desafio"].sum())
     real = float(x["ganho_realizado"].sum() - c["genai_mes"])
-    assert abs(real - (pol - e1 - e2 - hold)) < 1e-6 * max(1.0, abs(real))
+    assert abs(real - (pol - e1 - e2 - e3 - hold)) < 1e-6 * max(1.0, abs(real))
     return {"lucro_politica_brl": pol,
-            "custo_aprendizado_brl": {"E1_cupom": e1, "E2_whatsapp": e2, "holdout_oportunidade": hold,
-                                      "total": e1 + e2 + hold},
+            "custo_aprendizado_brl": {"E1_cupom": e1, "E2_whatsapp": e2, "E3_ligacao_cs": e3,
+                                      "holdout_oportunidade": hold, "total": e1 + e2 + e3 + hold},
             "lucro_realizado_brl": real}
+
+
+def dano_evitado(g: pd.DataFrame, c: dict) -> float:
+    """Dano evitado por deixar quieto o P2 parado (bloco Q): efeito × n × margem do ciclo × (1 − religamento) × φ_dano
+    (= politica: Σ uplift_anual_parado_qualquer × valor_dano)."""
+    q = g[g.bloco.eq("Q")]
+    marg = _margem_mes(q["plano"], q["canal"], c) * min(int(c["horizonte_meses"]), 12)
+    return float(c["uplift_anual_parado_qualquer"] * c["persistencia_phi_dano"] * (1 - c["religamento_anual"])
+                 * (q["n"].to_numpy() * marg).sum())
 
 
 def lucro(g: pd.DataFrame, c: dict, modo: str | None = None) -> float:
@@ -145,7 +166,7 @@ def por_linha(g: pd.DataFrame, c: dict) -> pd.DataFrame:
     """P&L da onda realizada por linha (contatados), com a GenAI numa linha própria."""
     x = ganho_grupos(g, c)
     nomes = {"P1d": "P1 · desafio", "P1c": "E1 · cupom no P1", "P2": "P2 ativo · desafio", "Rm": "E2 · WhatsApp em R",
-             "Ra": "E2 · WhatsApp em R"}
+             "Ra": "E2 · WhatsApp em R", "Cm": "E3 · ligação do CS em R", "Ca": "E3 · ligação do CS em R"}
     x = x[x.bloco.isin(CONTATADOS)].assign(linha=lambda d: d.bloco.map(nomes))
     x["custo_cupom_real"] = np.where(x.bloco.eq("P1c"), x.custo_cupom, 0.0)
     out = x.groupby("linha", sort=False).agg(n=("n", "sum"), beneficio=("beneficio", "sum"),
