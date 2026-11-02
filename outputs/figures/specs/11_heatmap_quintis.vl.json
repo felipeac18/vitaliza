@@ -1,0 +1,175 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+  "config": {
+    "axis": {
+      "domainColor": "#DCE3DF",
+      "gridColor": "#DCE3DF",
+      "labelColor": "#4A5A68",
+      "labelFont": "Archivo",
+      "labelFontSize": 12,
+      "tickColor": "#DCE3DF",
+      "titleColor": "#4A5A68",
+      "titleFont": "Archivo",
+      "titleFontSize": 12,
+      "titleFontWeight": 600
+    },
+    "background": "#FFFFFF",
+    "font": "Archivo",
+    "header": {
+      "labelColor": "#0D1B2A",
+      "labelFont": "Archivo",
+      "labelFontSize": 13,
+      "titleFontSize": 13
+    },
+    "legend": {
+      "labelColor": "#0D1B2A",
+      "labelFont": "Archivo",
+      "labelFontSize": 12,
+      "titleColor": "#4A5A68",
+      "titleFont": "Archivo",
+      "titleFontSize": 12
+    },
+    "range": {
+      "category": [
+        "#00876A",
+        "#C43B15",
+        "#3A5BD9",
+        "#8A939C"
+      ]
+    },
+    "text": {
+      "color": "#0D1B2A",
+      "font": "Archivo",
+      "fontSize": 12
+    },
+    "title": {
+      "anchor": "start",
+      "color": "#0D1B2A",
+      "font": "Archivo",
+      "fontSize": 18,
+      "fontWeight": 700,
+      "subtitleColor": "#4A5A68",
+      "subtitleFontSize": 13
+    },
+    "view": {
+      "stroke": null
+    }
+  },
+  "data": {
+    "name": "data-8ebced620169ca0950176d5b43008e26"
+  },
+  "datasets": {
+    "data-8ebced620169ca0950176d5b43008e26": [
+      {
+        "Público": "P1",
+        "Quintil": "Q1",
+        "mean": 0.15979381443298968,
+        "publico": "P1",
+        "q": "Q1",
+        "size": 194
+      },
+      {
+        "Público": "P1",
+        "Quintil": "Q2",
+        "mean": 0.14285714285714285,
+        "publico": "P1",
+        "q": "Q2",
+        "size": 301
+      },
+      {
+        "Público": "P1",
+        "Quintil": "Q3",
+        "mean": 0.12837837837837837,
+        "publico": "P1",
+        "q": "Q3",
+        "size": 296
+      },
+      {
+        "Público": "P1",
+        "Quintil": "Q4",
+        "mean": 0.09688581314878893,
+        "publico": "P1",
+        "q": "Q4",
+        "size": 289
+      },
+      {
+        "Público": "P1",
+        "Quintil": "Q5",
+        "mean": 0.12371134020618557,
+        "publico": "P1",
+        "q": "Q5",
+        "size": 291
+      },
+      {
+        "Público": "P2",
+        "Quintil": "Q1",
+        "mean": 0.08196721311475409,
+        "publico": "P2",
+        "q": "Q1",
+        "size": 366
+      },
+      {
+        "Público": "P2",
+        "Quintil": "Q2",
+        "mean": 0.10915492957746478,
+        "publico": "P2",
+        "q": "Q2",
+        "size": 284
+      },
+      {
+        "Público": "P2",
+        "Quintil": "Q3",
+        "mean": 0.09230769230769231,
+        "publico": "P2",
+        "q": "Q3",
+        "size": 260
+      },
+      {
+        "Público": "P2",
+        "Quintil": "Q4",
+        "mean": 0.07386363636363637,
+        "publico": "P2",
+        "q": "Q4",
+        "size": 352
+      },
+      {
+        "Público": "P2",
+        "Quintil": "Q5",
+        "mean": 0.0981012658227848,
+        "publico": "P2",
+        "q": "Q5",
+        "size": 316
+      }
+    ]
+  },
+  "encoding": {
+    "column": {
+      "field": "Público",
+      "title": null,
+      "type": "nominal"
+    },
+    "x": {
+      "field": "Quintil",
+      "title": "Quintil da intensidade total do mapa de calor (Q1 = sem mapa ou menor)",
+      "type": "nominal"
+    },
+    "y": {
+      "axis": {
+        "format": "%"
+      },
+      "field": "mean",
+      "title": "Taxa de saída no controle (50 dias)",
+      "type": "quantitative"
+    }
+  },
+  "height": 220,
+  "mark": {
+    "color": "#3A5BD9",
+    "type": "bar"
+  },
+  "title": {
+    "subtitle": "Braço controle da coorte de 31/07; rótulo de 10/08 a 28/09",
+    "text": "Taxa de saída por intensidade do mapa de calor"
+  },
+  "width": 240
+}

@@ -1,0 +1,289 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+  "config": {
+    "axis": {
+      "domainColor": "#DCE3DF",
+      "gridColor": "#DCE3DF",
+      "labelColor": "#4A5A68",
+      "labelFont": "Archivo",
+      "labelFontSize": 12,
+      "tickColor": "#DCE3DF",
+      "titleColor": "#4A5A68",
+      "titleFont": "Archivo",
+      "titleFontSize": 12,
+      "titleFontWeight": 600
+    },
+    "background": "#FFFFFF",
+    "font": "Archivo",
+    "header": {
+      "labelColor": "#0D1B2A",
+      "labelFont": "Archivo",
+      "labelFontSize": 13,
+      "titleFontSize": 13
+    },
+    "legend": {
+      "labelColor": "#0D1B2A",
+      "labelFont": "Archivo",
+      "labelFontSize": 12,
+      "titleColor": "#4A5A68",
+      "titleFont": "Archivo",
+      "titleFontSize": 12
+    },
+    "range": {
+      "category": [
+        "#00876A",
+        "#C43B15",
+        "#3A5BD9",
+        "#8A939C"
+      ]
+    },
+    "text": {
+      "color": "#0D1B2A",
+      "font": "Archivo",
+      "fontSize": 12
+    },
+    "title": {
+      "anchor": "start",
+      "color": "#0D1B2A",
+      "font": "Archivo",
+      "fontSize": 18,
+      "fontWeight": 700,
+      "subtitleColor": "#4A5A68",
+      "subtitleFontSize": 13
+    },
+    "view": {
+      "stroke": null
+    }
+  },
+  "datasets": {
+    "data-15308d3e64fc092578e06b7f1b99dca9": [
+      {
+        "Premissa": "Persistência φ [H]",
+        "base_brl": 8897.969741599272,
+        "base_mil": 8.897969741599272,
+        "lado": "Pessimista",
+        "lucro": 3409.9095784609262,
+        "mil": 3.409909578460926,
+        "premissa": "persistencia_phi"
+      },
+      {
+        "Premissa": "Resgate do cupom r",
+        "base_brl": 8897.969741599272,
+        "base_mil": 8.897969741599272,
+        "lado": "Pessimista",
+        "lucro": 1006.8403262766919,
+        "mil": 1.0068403262766918,
+        "premissa": "resgate_r"
+      },
+      {
+        "Premissa": "Uplift desafio mensal (IC)",
+        "base_brl": 8897.969741599272,
+        "base_mil": 8.897969741599272,
+        "lado": "Pessimista",
+        "lucro": 5864.5605702679895,
+        "mil": 5.864560570267989,
+        "premissa": "uplift_mensal_desafio"
+      },
+      {
+        "Premissa": "Uplift desafio anual ativo (IC)",
+        "base_brl": 8897.969741599272,
+        "base_mil": 8.897969741599272,
+        "lado": "Pessimista",
+        "lucro": 6206.160784537487,
+        "mil": 6.206160784537487,
+        "premissa": "uplift_anual_ativo_desafio"
+      },
+      {
+        "Premissa": "Churn após retido k [H]",
+        "base_brl": 8897.969741599272,
+        "base_mil": 8.897969741599272,
+        "lado": "Pessimista",
+        "lucro": 7166.16574705811,
+        "mil": 7.16616574705811,
+        "premissa": "churn_pos_retencao_k"
+      },
+      {
+        "Premissa": "Uplift cupom mensal (IC)",
+        "base_brl": 8897.969741599272,
+        "base_mil": 8.897969741599272,
+        "lado": "Pessimista",
+        "lucro": 8114.959247232437,
+        "mil": 8.114959247232436,
+        "premissa": "uplift_mensal_cupom"
+      },
+      {
+        "Premissa": "p em nível × absoluto [H]",
+        "base_brl": 8897.969741599272,
+        "base_mil": 8.897969741599272,
+        "lado": "Pessimista",
+        "lucro": 8669.227420577206,
+        "mil": 8.669227420577206,
+        "premissa": "modo_p"
+      },
+      {
+        "Premissa": "Uplift WhatsApp em R [H]",
+        "base_brl": 8897.969741599272,
+        "base_mil": 8.897969741599272,
+        "lado": "Pessimista",
+        "lucro": 8897.969741599272,
+        "mil": 8.897969741599272,
+        "premissa": "uplift_whatsapp_R"
+      },
+      {
+        "Premissa": "Persistência φ [H]",
+        "base_brl": 8897.969741599272,
+        "base_mil": 8.897969741599272,
+        "lado": "Otimista",
+        "lucro": 19874.09006787596,
+        "mil": 19.87409006787596,
+        "premissa": "persistencia_phi"
+      },
+      {
+        "Premissa": "Resgate do cupom r",
+        "base_brl": 8897.969741599272,
+        "base_mil": 8.897969741599272,
+        "lado": "Otimista",
+        "lucro": 8897.969741599272,
+        "mil": 8.897969741599272,
+        "premissa": "resgate_r"
+      },
+      {
+        "Premissa": "Uplift desafio mensal (IC)",
+        "base_brl": 8897.969741599272,
+        "base_mil": 8.897969741599272,
+        "lado": "Otimista",
+        "lucro": 11931.378912930555,
+        "mil": 11.931378912930555,
+        "premissa": "uplift_mensal_desafio"
+      },
+      {
+        "Premissa": "Uplift desafio anual ativo (IC)",
+        "base_brl": 8897.969741599272,
+        "base_mil": 8.897969741599272,
+        "lado": "Otimista",
+        "lucro": 11589.778698661057,
+        "mil": 11.589778698661057,
+        "premissa": "uplift_anual_ativo_desafio"
+      },
+      {
+        "Premissa": "Churn após retido k [H]",
+        "base_brl": 8897.969741599272,
+        "base_mil": 8.897969741599272,
+        "lado": "Otimista",
+        "lucro": 9334.845872233418,
+        "mil": 9.334845872233418,
+        "premissa": "churn_pos_retencao_k"
+      },
+      {
+        "Premissa": "Uplift cupom mensal (IC)",
+        "base_brl": 8897.969741599272,
+        "base_mil": 8.897969741599272,
+        "lado": "Otimista",
+        "lucro": 9680.980235966108,
+        "mil": 9.680980235966109,
+        "premissa": "uplift_mensal_cupom"
+      },
+      {
+        "Premissa": "p em nível × absoluto [H]",
+        "base_brl": 8897.969741599272,
+        "base_mil": 8.897969741599272,
+        "lado": "Otimista",
+        "lucro": 8897.969741599272,
+        "mil": 8.897969741599272,
+        "premissa": "modo_p"
+      },
+      {
+        "Premissa": "Uplift WhatsApp em R [H]",
+        "base_brl": 8897.969741599272,
+        "base_mil": 8.897969741599272,
+        "lado": "Otimista",
+        "lucro": 8897.969741599272,
+        "mil": 8.897969741599272,
+        "premissa": "uplift_whatsapp_R"
+      }
+    ],
+    "data-52b7cfb073036850126c0f36f4d84d93": [
+      {
+        "x": 8.897969741599272
+      }
+    ]
+  },
+  "height": 280,
+  "layer": [
+    {
+      "data": {
+        "name": "data-15308d3e64fc092578e06b7f1b99dca9"
+      },
+      "encoding": {
+        "color": {
+          "field": "lado",
+          "legend": {
+            "orient": "top",
+            "title": null
+          },
+          "scale": {
+            "domain": [
+              "Pessimista",
+              "Otimista"
+            ],
+            "range": [
+              "#C43B15",
+              "#00876A"
+            ]
+          },
+          "type": "nominal"
+        },
+        "x": {
+          "field": "base_mil",
+          "title": "Lucro esperado da π (R$ mil, arena, 2.949 clientes sem peso)",
+          "type": "quantitative"
+        },
+        "x2": {
+          "field": "mil"
+        },
+        "y": {
+          "field": "Premissa",
+          "sort": [
+            "Persistência φ [H]",
+            "Resgate do cupom r",
+            "Uplift desafio mensal (IC)",
+            "Uplift desafio anual ativo (IC)",
+            "Churn após retido k [H]",
+            "Uplift cupom mensal (IC)",
+            "p em nível × absoluto [H]",
+            "Uplift WhatsApp em R [H]"
+          ],
+          "title": null,
+          "type": "nominal"
+        }
+      },
+      "mark": {
+        "height": 16,
+        "type": "bar"
+      }
+    },
+    {
+      "data": {
+        "name": "data-52b7cfb073036850126c0f36f4d84d93"
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative"
+        }
+      },
+      "mark": {
+        "color": "#0D1B2A",
+        "type": "rule"
+      }
+    }
+  ],
+  "title": {
+    "subtitle": [
+      "Uma premissa por vez no extremo da faixa; decisão fixa no base; inclui a GenAI de R$ 500/mês",
+      "Fonte: premissas.json; results.json (campanha, backtest)"
+    ],
+    "text": "Persistência φ [H] e resgate do cupom r são as premissas que mais mexem no lucro da π"
+  },
+  "width": 560
+}

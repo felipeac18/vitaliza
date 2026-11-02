@@ -1,0 +1,317 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+  "config": {
+    "axis": {
+      "domainColor": "#DCE3DF",
+      "gridColor": "#DCE3DF",
+      "labelColor": "#4A5A68",
+      "labelFont": "Archivo",
+      "labelFontSize": 12,
+      "tickColor": "#DCE3DF",
+      "titleColor": "#4A5A68",
+      "titleFont": "Archivo",
+      "titleFontSize": 12,
+      "titleFontWeight": 600
+    },
+    "background": "#FFFFFF",
+    "font": "Archivo",
+    "header": {
+      "labelColor": "#0D1B2A",
+      "labelFont": "Archivo",
+      "labelFontSize": 13,
+      "titleFontSize": 13
+    },
+    "legend": {
+      "labelColor": "#0D1B2A",
+      "labelFont": "Archivo",
+      "labelFontSize": 12,
+      "titleColor": "#4A5A68",
+      "titleFont": "Archivo",
+      "titleFontSize": 12
+    },
+    "range": {
+      "category": [
+        "#00876A",
+        "#C43B15",
+        "#3A5BD9",
+        "#8A939C"
+      ]
+    },
+    "text": {
+      "color": "#0D1B2A",
+      "font": "Archivo",
+      "fontSize": 12
+    },
+    "title": {
+      "anchor": "start",
+      "color": "#0D1B2A",
+      "font": "Archivo",
+      "fontSize": 18,
+      "fontWeight": 700,
+      "subtitleColor": "#4A5A68",
+      "subtitleFontSize": 13
+    },
+    "view": {
+      "stroke": null
+    }
+  },
+  "data": {
+    "name": "data-8b88b16c60bc1db19466041521a7f02b"
+  },
+  "datasets": {
+    "data-8b88b16c60bc1db19466041521a7f02b": [
+      {
+        "custo_inferencia_mes_brl": 0.0,
+        "dif_vs_lgbm_escasso_brl": 0.0,
+        "dif_vs_lgbm_sem_teto_brl": 0.0,
+        "hi": 16.123173358776747,
+        "ic_dif_vs_lgbm_escasso": [
+          0.0,
+          0.0
+        ],
+        "ic_dif_vs_lgbm_sem_teto": [
+          0.0,
+          0.0
+        ],
+        "ic_escasso": [
+          10475.316727413521,
+          16123.173358776745
+        ],
+        "ic_sem_teto": [
+          40191.50789842009,
+          51546.230036624955
+        ],
+        "lo": 10.47531672741352,
+        "lucro_liq_escasso_brl": 12897.156711173284,
+        "lucro_liq_sem_teto_brl": 45727.93473093924,
+        "mid": 12.897156711173285,
+        "motor": "lgbm",
+        "nome": "LightGBM",
+        "p_lgbm_melhor_escasso": null,
+        "rot": "R$ 12,9 mil"
+      },
+      {
+        "custo_inferencia_mes_brl": 96.47760000000001,
+        "dif_vs_lgbm_escasso_brl": -6494.103773793255,
+        "dif_vs_lgbm_sem_teto_brl": -96.47759999999835,
+        "hi": 8.410316882743682,
+        "ic_dif_vs_lgbm_escasso": [
+          -10389.267727071467,
+          -4135.638422726765
+        ],
+        "ic_dif_vs_lgbm_sem_teto": [
+          -96.47759999999835,
+          -96.47759999999835
+        ],
+        "ic_escasso": [
+          4157.436407831156,
+          8410.316882743682
+        ],
+        "ic_sem_teto": [
+          40095.03029842009,
+          51449.752436624956
+        ],
+        "lo": 4.157436407831156,
+        "lucro_liq_escasso_brl": 6403.052937380029,
+        "lucro_liq_sem_teto_brl": 45631.45713093924,
+        "mid": 6.403052937380029,
+        "motor": "jev",
+        "nome": "Jev",
+        "p_lgbm_melhor_escasso": 1.0,
+        "rot": "R$ 6,4 mil"
+      },
+      {
+        "custo_inferencia_mes_brl": 420.0126,
+        "dif_vs_lgbm_escasso_brl": -7267.799260508316,
+        "dif_vs_lgbm_sem_teto_brl": -420.01260000000184,
+        "hi": 7.586758191081285,
+        "ic_dif_vs_lgbm_escasso": [
+          -10470.573823411787,
+          -4857.9210204309275
+        ],
+        "ic_dif_vs_lgbm_sem_teto": [
+          -420.01260000000184,
+          -420.01260000000184
+        ],
+        "ic_escasso": [
+          3536.8391214798344,
+          7586.758191081285
+        ],
+        "ic_sem_teto": [
+          39771.495298420086,
+          51126.21743662495
+        ],
+        "lo": 3.5368391214798343,
+        "lucro_liq_escasso_brl": 5629.3574506649675,
+        "lucro_liq_sem_teto_brl": 45307.92213093924,
+        "mid": 5.629357450664967,
+        "motor": "gpt",
+        "nome": "GPT-6 Luna",
+        "p_lgbm_melhor_escasso": 1.0,
+        "rot": "R$ 5,6 mil"
+      },
+      {
+        "custo_inferencia_mes_brl": 510.5088,
+        "dif_vs_lgbm_escasso_brl": -7686.576854110541,
+        "dif_vs_lgbm_sem_teto_brl": -510.50880000000325,
+        "hi": 7.246306293327951,
+        "ic_dif_vs_lgbm_escasso": [
+          -11024.060353390414,
+          -5188.931397965834
+        ],
+        "ic_dif_vs_lgbm_sem_teto": [
+          -510.50880000000325,
+          -510.50880000000325
+        ],
+        "ic_escasso": [
+          3245.4667706874166,
+          7246.306293327951
+        ],
+        "ic_sem_teto": [
+          39680.999098420085,
+          51035.72123662495
+        ],
+        "lo": 3.2454667706874165,
+        "lucro_liq_escasso_brl": 5210.579857062743,
+        "lucro_liq_sem_teto_brl": 45217.42593093924,
+        "mid": 5.210579857062743,
+        "motor": "gemini",
+        "nome": "Gemini 3.1 Flash Lite",
+        "p_lgbm_melhor_escasso": 1.0,
+        "rot": "R$ 5,2 mil"
+      },
+      {
+        "custo_inferencia_mes_brl": 454.7166,
+        "dif_vs_lgbm_escasso_brl": -7081.560636948227,
+        "dif_vs_lgbm_sem_teto_brl": -454.71659999999974,
+        "hi": 7.693452688158375,
+        "ic_dif_vs_lgbm_escasso": [
+          -10592.981131492415,
+          -4819.338170920439
+        ],
+        "ic_dif_vs_lgbm_sem_teto": [
+          -454.71659999999974,
+          -454.71659999999974
+        ],
+        "ic_escasso": [
+          3690.3825353310594,
+          7693.452688158375
+        ],
+        "ic_sem_teto": [
+          39736.79129842009,
+          51091.513436624955
+        ],
+        "lo": 3.6903825353310595,
+        "lucro_liq_escasso_brl": 5815.596074225057,
+        "lucro_liq_sem_teto_brl": 45273.21813093924,
+        "mid": 5.815596074225057,
+        "motor": "haiku",
+        "nome": "Claude Haiku 5.5",
+        "p_lgbm_melhor_escasso": 1.0,
+        "rot": "R$ 5,8 mil"
+      }
+    ]
+  },
+  "height": 230,
+  "layer": [
+    {
+      "encoding": {
+        "x": {
+          "field": "lo",
+          "title": "Lucro líquido π com contato escasso (R$ mil, IC95% bootstrap)",
+          "type": "quantitative"
+        },
+        "x2": {
+          "field": "hi"
+        },
+        "y": {
+          "field": "nome",
+          "sort": [
+            "LightGBM",
+            "Jev",
+            "Claude Haiku 5.5",
+            "GPT-6 Luna",
+            "Gemini 3.1 Flash Lite"
+          ],
+          "title": null,
+          "type": "nominal"
+        }
+      },
+      "mark": {
+        "color": "#4A5A68",
+        "strokeWidth": 2,
+        "type": "rule"
+      }
+    },
+    {
+      "encoding": {
+        "color": {
+          "condition": {
+            "test": "(datum.motor === 'lgbm')",
+            "value": "#00876A"
+          },
+          "value": "#8A939C"
+        },
+        "x": {
+          "field": "mid",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "nome",
+          "sort": [
+            "LightGBM",
+            "Jev",
+            "Claude Haiku 5.5",
+            "GPT-6 Luna",
+            "Gemini 3.1 Flash Lite"
+          ],
+          "title": null,
+          "type": "nominal"
+        }
+      },
+      "mark": {
+        "filled": true,
+        "size": 110,
+        "type": "point"
+      }
+    },
+    {
+      "encoding": {
+        "text": {
+          "field": "rot",
+          "type": "nominal"
+        },
+        "x": {
+          "field": "mid",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "nome",
+          "sort": [
+            "LightGBM",
+            "Jev",
+            "Claude Haiku 5.5",
+            "GPT-6 Luna",
+            "Gemini 3.1 Flash Lite"
+          ],
+          "title": null,
+          "type": "nominal"
+        }
+      },
+      "mark": {
+        "color": "#0D1B2A",
+        "dy": -13,
+        "fontSize": 12,
+        "type": "text"
+      }
+    }
+  ],
+  "title": {
+    "subtitle": [
+      "Mesma regra π com o p de cada motor; contato para ~1 em 10 pagantes; menos inferência diária × 30 dias",
+      "Fonte: arena_teste.parquet (amostra 2.000), torneio_respostas.parquet, torneio_risco.placar"
+    ],
+    "text": "LightGBM entrega o maior lucro líquido da π: a ordem da fila vale mais que o custo de inferência"
+  },
+  "width": 560
+}

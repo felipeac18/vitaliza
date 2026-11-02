@@ -1,0 +1,197 @@
+{
+  "versao_prompt": "v2",
+  "modelo": {
+    "vencedor": "openai/gpt-6-luna",
+    "motivo": "aprovação empatada; menor custo",
+    "regra": "maior aprovação na 1ª tentativa; empate (≤10 p.p.) → menor custo; empate de custo (±10%) → Haiku",
+    "placar": [
+      {
+        "apelido": "gpt",
+        "aprov_1a": 1.0,
+        "via_template": 0.0,
+        "revisar_humano": 0.2,
+        "custo_medio_usd": 0.000182965,
+        "lat_p50_s": 3.8025,
+        "json_invalido": 0,
+        "chamadas_llm": 20,
+        "taxa_json_invalido": 0.0
+      },
+      {
+        "apelido": "haiku",
+        "aprov_1a": 0.95,
+        "via_template": 0.0,
+        "revisar_humano": 0.3,
+        "custo_medio_usd": 0.00030679000000000004,
+        "lat_p50_s": 5.4015,
+        "json_invalido": 0,
+        "chamadas_llm": 21,
+        "taxa_json_invalido": 0.0
+      }
+    ],
+    "n_clientes": 20
+  },
+  "guardrails": {
+    "n_saidas_llm": 63,
+    "taxa_por_regra": {
+      "tamanho": 1.0,
+      "assunto": 1.0,
+      "canal": 1.0,
+      "oferta_unica": 0.984,
+      "proibido_jargao_dados": 1.0,
+      "proibido_culpa": 1.0,
+      "proibido_urgencia_falsa": 1.0,
+      "proibido_promessa_resultado": 1.0,
+      "proibido_saude_lesao": 1.0,
+      "pii": 1.0,
+      "numeros_conferem": 1.0,
+      "cta": 1.0,
+      "json_valido": 1.0
+    },
+    "aprovacao_deterministica_json_valido": 0.9841269841269841,
+    "aprovacao_final_pos_fallback": 1.0,
+    "jev": {
+      "n": 62,
+      "sem_culpa": 0.967741935483871,
+      "na_voz": 1.0,
+      "confianca_media": 0.7154838709677418,
+      "abaixo_limiar": 0.2903225806451613,
+      "limiar": 0.65
+    }
+  },
+  "contrafactuais": {
+    "n": 20,
+    "oferta_igual": 1.0,
+    "guardrails_ok": 1.0,
+    "mudou_tom_ou_canal": 0.7,
+    "texto_mudou": 1.0,
+    "similaridade_media": 0.3493334247372988,
+    "por_atributo": {
+      "canal": {
+        "oferta_igual": 1.0,
+        "guardrails_ok": 1.0,
+        "tom_mudou": 0.0,
+        "canal_mudou": 1.0,
+        "similaridade": 0.326
+      },
+      "persona": {
+        "oferta_igual": 1.0,
+        "guardrails_ok": 1.0,
+        "tom_mudou": 1.0,
+        "canal_mudou": 0.0,
+        "similaridade": 0.286
+      },
+      "plano": {
+        "oferta_igual": 1.0,
+        "guardrails_ok": 1.0,
+        "tom_mudou": 0.0,
+        "canal_mudou": 0.0,
+        "similaridade": 0.45
+      }
+    }
+  },
+  "juiz": {
+    "modelo": "google/gemini-3.1-flash-lite",
+    "n": 30,
+    "notas": {
+      "llm": {
+        "voz": 4.9,
+        "clareza": 4.85,
+        "personalizacao": 4.6,
+        "respeito": 5.0,
+        "media": 4.84
+      },
+      "template": {
+        "voz": 4.4,
+        "clareza": 5.0,
+        "personalizacao": 1.1,
+        "respeito": 5.0,
+        "media": 3.88
+      }
+    },
+    "rubrica": "1–5: voz, clareza, personalização, respeito",
+    "kappa_jev": {
+      "culpa": {
+        "kappa": null,
+        "concordancia": 1.0,
+        "juiz_sim": 0,
+        "jev_sim": 0
+      },
+      "voz": {
+        "kappa": null,
+        "concordancia": 1.0,
+        "juiz_sim": 30,
+        "jev_sim": 30
+      },
+      "n": 30
+    }
+  },
+  "custo": {
+    "modelo": "openai/gpt-6-luna",
+    "n_mensagens": 90,
+    "por_mensagem_usd": 0.00018894222222222223,
+    "por_mil_usd": 0.18894222222222223,
+    "por_mil_brl": 1.0391822222222222,
+    "mes_3000_usd": 0.5668266666666667,
+    "mes_3000_brl": 3.1175466666666667,
+    "linha_roi_brl": 500,
+    "fracao_da_linha_roi": 0.006235093333333334,
+    "cambio": 5.5,
+    "nota": "inclui Jev (tom + verificação) e a nova tentativa quando há; sem desconto de lote no OpenRouter"
+  },
+  "pregeracao": {
+    "carteira_existe": false,
+    "n_teste_arena": 50,
+    "estimativa_usd": 0.009547375,
+    "n_geradas": 50,
+    "via_template": 0.0,
+    "revisar_humano": 0.1,
+    "custo_real_usd": 0.0093669,
+    "custo_medio_usd": 0.00018733799999999997,
+    "lat_p50_s": 4.541
+  },
+  "gasto_rodada_usd": {
+    "genai_teste": 0.0,
+    "genai_avaliacao": 0.012736136,
+    "genai_pregeracao": 0.009367038000000003
+  },
+  "gasto_acumulado_usd": {
+    "genai_teste": 0.05081871199999998,
+    "genai_avaliacao": 0.012736136,
+    "genai_pregeracao": 0.009367038000000003
+  },
+  "exemplos": {
+    "push": {
+      "persona": "Rotina firme",
+      "plano": "anual",
+      "oferta": "desafio",
+      "tom": "conquista",
+      "assunto": "",
+      "texto": "{nome}, 20 treinos em 3 meses: constância de verdade! Bora ao desafio do mês e ao próximo marco?",
+      "cta": "Comece o desafio"
+    },
+    "whatsapp": {
+      "persona": "Rotina firme",
+      "plano": "anual",
+      "oferta": "cupom",
+      "tom": "conquista",
+      "assunto": "",
+      "texto": "{nome}, 21 treinos nos últimos 3 meses mostram uma rotina que segue firme. E, com 351 minutos de treino por mês, cada saída ao ar livre soma mais uma conquista. Bora manter essa sequência e mirar o próximo marco? Na assinatura anual da Vitaliza, você tem 1 mês grátis para continuar registrando cada rota.",
+      "cta": "Bora continuar"
+    },
+    "email": {
+      "persona": "Rotina firme",
+      "plano": "mensal",
+      "oferta": "conteudo",
+      "tom": "conquista",
+      "assunto": "28 treinos e um próximo marco",
+      "texto": "{nome}, são 28 treinos nos últimos 3 meses. Uma sequência consistente, construída no seu ritmo e com espaço para cada corrida, caminhada ou pedal ao ar livre. Toda rota conta — e a sua já soma muita história.\n\nPara seguir em movimento, conheça a Trilha de treinos guiados em vídeo, curtos, para fazer em qualquer lugar. Escolha um treino e complete mais um passo rumo ao próximo marco da sua rotina.",
+      "cta": "Conheça a trilha"
+    }
+  },
+  "premissas": [
+    "oferta e canal sintéticos de cobertura na arena enquanto a carteira de 30/09 não existe",
+    "texto usa {nome}; tamanho medido com nome de 10 caracteres",
+    "câmbio R$ 5.50/US$; ~3000 mensagens/mês",
+    "Jev noul descalibrado neste uso (decisão 34): o limiar de revisão é operacional, não probabilístico"
+  ]
+}

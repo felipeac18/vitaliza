@@ -101,7 +101,7 @@ def chamar(apelido: str, mensagens: list[dict], tarefa: str, json_schema: dict |
     if teto_usd is not None and gasto_total(tarefa) >= teto_usd:
         raise RuntimeError(f"teto de US$ {teto_usd} atingido na tarefa {tarefa}")
     modelo = MODELOS.get(apelido, apelido)
-    extra = {"usage": {"include": True}}
+    extra = {"usage": {"include": True}, **kw.pop("extra_body", {})}  # ex.: {"reasoning": {...}}
     rf = None
     if json_schema is not None:
         rf = {"type": "json_schema", "json_schema": {"name": "saida", "strict": True, "schema": json_schema}}

@@ -1,0 +1,203 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+  "config": {
+    "axis": {
+      "domainColor": "#DCE3DF",
+      "gridColor": "#DCE3DF",
+      "labelColor": "#4A5A68",
+      "labelFont": "Archivo",
+      "labelFontSize": 12,
+      "tickColor": "#DCE3DF",
+      "titleColor": "#4A5A68",
+      "titleFont": "Archivo",
+      "titleFontSize": 12,
+      "titleFontWeight": 600
+    },
+    "background": "#FFFFFF",
+    "font": "Archivo",
+    "header": {
+      "labelColor": "#0D1B2A",
+      "labelFont": "Archivo",
+      "labelFontSize": 13,
+      "titleFontSize": 13
+    },
+    "legend": {
+      "labelColor": "#0D1B2A",
+      "labelFont": "Archivo",
+      "labelFontSize": 12,
+      "titleColor": "#4A5A68",
+      "titleFont": "Archivo",
+      "titleFontSize": 12
+    },
+    "range": {
+      "category": [
+        "#00876A",
+        "#C43B15",
+        "#3A5BD9",
+        "#8A939C"
+      ]
+    },
+    "text": {
+      "color": "#0D1B2A",
+      "font": "Archivo",
+      "fontSize": 12
+    },
+    "title": {
+      "anchor": "start",
+      "color": "#0D1B2A",
+      "font": "Archivo",
+      "fontSize": 18,
+      "fontWeight": 700,
+      "subtitleColor": "#4A5A68",
+      "subtitleFontSize": 13
+    },
+    "view": {
+      "stroke": null
+    }
+  },
+  "datasets": {
+    "data-4155161f57c9d11a5e033a59690f01bc": [
+      {
+        "x": 0.0,
+        "y": 0.0
+      },
+      {
+        "x": 0.2954237288135593,
+        "y": 0.2954237288135593
+      }
+    ],
+    "data-9ea4424ca581c64b921535d0efa64f39": [
+      {
+        "bin": 0,
+        "n": 295,
+        "p_media": 0.047079730401782975,
+        "taxa_obs": 0.05084745762711865
+      },
+      {
+        "bin": 1,
+        "n": 295,
+        "p_media": 0.06093577137189556,
+        "taxa_obs": 0.05423728813559322
+      },
+      {
+        "bin": 2,
+        "n": 295,
+        "p_media": 0.07092134876149846,
+        "taxa_obs": 0.08813559322033898
+      },
+      {
+        "bin": 3,
+        "n": 295,
+        "p_media": 0.08001494208175403,
+        "taxa_obs": 0.1288135593220339
+      },
+      {
+        "bin": 4,
+        "n": 295,
+        "p_media": 0.08964986503103095,
+        "taxa_obs": 0.08813559322033898
+      },
+      {
+        "bin": 5,
+        "n": 294,
+        "p_media": 0.10024732388807962,
+        "taxa_obs": 0.09863945578231292
+      },
+      {
+        "bin": 6,
+        "n": 295,
+        "p_media": 0.11231847857470342,
+        "taxa_obs": 0.07796610169491526
+      },
+      {
+        "bin": 7,
+        "n": 295,
+        "p_media": 0.12791681945238834,
+        "taxa_obs": 0.09152542372881356
+      },
+      {
+        "bin": 8,
+        "n": 295,
+        "p_media": 0.15241343745024777,
+        "taxa_obs": 0.11864406779661017
+      },
+      {
+        "bin": 9,
+        "n": 295,
+        "p_media": 0.23707202335062277,
+        "taxa_obs": 0.28135593220338984
+      }
+    ]
+  },
+  "height": 320,
+  "layer": [
+    {
+      "data": {
+        "name": "data-4155161f57c9d11a5e033a59690f01bc"
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "y",
+          "type": "quantitative"
+        }
+      },
+      "mark": {
+        "color": "#8A939C",
+        "strokeDash": [
+          4,
+          4
+        ],
+        "type": "line"
+      }
+    },
+    {
+      "data": {
+        "name": "data-9ea4424ca581c64b921535d0efa64f39"
+      },
+      "encoding": {
+        "x": {
+          "axis": {
+            "format": "%"
+          },
+          "field": "p_media",
+          "scale": {
+            "domain": [
+              0,
+              0.2954237288135593
+            ]
+          },
+          "title": "Probabilidade prevista (média do decil)",
+          "type": "quantitative"
+        },
+        "y": {
+          "axis": {
+            "format": "%"
+          },
+          "field": "taxa_obs",
+          "scale": {
+            "domain": [
+              0,
+              0.2954237288135593
+            ]
+          },
+          "title": "Taxa observada no controle",
+          "type": "quantitative"
+        }
+      },
+      "mark": {
+        "color": "#3A5BD9",
+        "point": true,
+        "type": "line"
+      }
+    }
+  ],
+  "title": {
+    "subtitle": "Decis do p fora da dobra (escore e Platt); tracejado = calibração perfeita",
+    "text": "Calibração do treino final no controle"
+  },
+  "width": 340
+}
