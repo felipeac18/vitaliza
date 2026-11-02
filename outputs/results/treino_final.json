@@ -5,8 +5,82 @@
     "braco": "covariável one-hot (controle = referência); pontuação como controle",
     "modelo": "LightGBM, hiperparâmetros do backtest, 550 árvores",
     "calibracao": "Platt global no OOF do controle (decisão 41)",
-    "os_254": "não sorteados: fora do treino, nunca controle"
+    "os_254": "não sorteados: fora do treino, nunca controle",
+    "papel": "exibição de robustez; o score de produção é o modelo do backtest + Platt de produção (ver producao)"
   },
+  "producao": {
+    "modelo": "LightGBM do backtest (cortes jan–mai/26, texto e canal) + Platt de produção global (decisão 41)",
+    "janela_rotulo": "60 dias: [corte, corte + 2 meses); corte 01/10 -> 01/10 a 30/11",
+    "n_treino": 60326,
+    "n_controle_platt": 2949,
+    "coeficientes_platt": {
+      "a": -1.0207270274686593,
+      "b": 0.32106006308370044
+    },
+    "auc_teste_controle_60d_ipw": 0.6870015385574664,
+    "auc_teste_controle_60d_ipw_ic": [
+      0.6555396115133189,
+      0.7182804962775804
+    ],
+    "criterio": "maior AUC no controle de 31/07 com o IC da diferença pareada excluindo zero",
+    "spearman_p_producao_vs_plano": {
+      "total": 0.5762594815128181,
+      "P1": 0.7112076144057466,
+      "P2": 0.40800107296049076
+    },
+    "p_medio_por_publico": {
+      "producao_60d": {
+        "P1": 0.1439118534148633,
+        "P2": 0.09307284479666955
+      },
+      "plano_50d": {
+        "P1": 0.11322231023970622,
+        "P2": 0.10174693830203042
+      }
+    }
+  },
+  "comparacao_auc": [
+    {
+      "modelo": "Plano: sorteados + braço (OOF)",
+      "populacao": "todos os sorteados",
+      "rotulo": "50 dias",
+      "auc": 0.6839553072182453,
+      "ic_lo": 0.6675912308146393,
+      "ic_hi": 0.7005737589364924
+    },
+    {
+      "modelo": "Plano: sorteados + braço (OOF)",
+      "populacao": "só controle",
+      "rotulo": "50 dias",
+      "auc": 0.6267758152076475,
+      "ic_lo": 0.5930632802314777,
+      "ic_hi": 0.6607084508364544
+    },
+    {
+      "modelo": "Backtest (produção)",
+      "populacao": "só controle",
+      "rotulo": "50 dias",
+      "auc": 0.688992395937169,
+      "ic_lo": 0.6563781061147702,
+      "ic_hi": 0.7222459851054871
+    },
+    {
+      "modelo": "Diferença plano − backtest",
+      "populacao": "só controle",
+      "rotulo": "50 dias",
+      "auc": -0.06221658072952152,
+      "ic_lo": -0.08644237617478331,
+      "ic_hi": -0.03896442132981419
+    },
+    {
+      "modelo": "Backtest (produção), teste do notebook 08",
+      "populacao": "só controle, IPW",
+      "rotulo": "60 dias",
+      "auc": 0.6870015385574664,
+      "ic_lo": 0.6555396115133189,
+      "ic_hi": 0.7182804962775804
+    }
+  ],
   "coorte": {
     "corte": "2026-08-01",
     "janela_rotulo": "[2026-08-10, 2026-09-29)",
@@ -85,7 +159,7 @@
       "ar_livre_3m": 0.7301899613504048,
       "treinos_3m": 0.42002381345897266,
       "dias_ativos_mes": 0.3932566684927631,
-      "pct_ar_livre": null
+      "pct_ar_livre": 0.5051330900706189
     },
     "taxa_por_quintil_controle": [
       {
@@ -446,6 +520,41 @@
       -0.028978273101789367,
       0.031221599171761465
     ],
+    "modelo_backtest": {
+      "n_treino": 60326,
+      "auc_controle_rotulo_50d": {
+        "n": 2949,
+        "n_pos": 318,
+        "taxa_base": 0.10783316378433368,
+        "auc": 0.688992395937169,
+        "auc_ic": [
+          0.6563781061147702,
+          0.7222459851054871
+        ],
+        "pr_auc": 0.2560916770409836,
+        "lift_top10": 3.091194968553459,
+        "captura_top10": 0.3081761006289308
+      },
+      "auc_controle_por_publico": {
+        "P1": 0.6911468238874097,
+        "P2": 0.6786800188316529
+      },
+      "auc_final_por_publico": {
+        "P1": 0.6491726892354508,
+        "P2": 0.5926085762485778
+      },
+      "dif_auc_final_menos_backtest": -0.06221658072952152,
+      "dif_auc_ic": [
+        -0.08644237617478331,
+        -0.03896442132981419
+      ],
+      "spearman_base_0930": {
+        "total": 0.576259481512818,
+        "P1": 0.7112076144057466,
+        "P2": 0.4080010729604907
+      },
+      "sobreposicao_top10": 0.6195043964828137
+    },
     "spearman_base_0930": {
       "total": 0.5799988287997342,
       "P1": 0.680702463326109,
@@ -468,48 +577,49 @@
     "p_churn_por_publico": {
       "P1": {
         "count": 6107.0,
-        "mean": 0.11322231023970622,
-        "std": 0.052736412500695995,
-        "min": 0.024576229104450786,
-        "10%": 0.0630199999044223,
-        "50%": 0.10025284888985549,
-        "90%": 0.18075594487350305,
-        "max": 0.48835676663177047
+        "mean": 0.1439118534148633,
+        "std": 0.09295353577730517,
+        "min": 0.014809430685670729,
+        "10%": 0.06903633932229848,
+        "50%": 0.12037663429830017,
+        "90%": 0.2365641438298212,
+        "max": 0.7445889561363633
       },
       "P2": {
         "count": 6396.0,
-        "mean": 0.10174693830203042,
-        "std": 0.052490338661105564,
-        "min": 0.02476598209800617,
-        "10%": 0.05507370761514264,
-        "50%": 0.08817369206711285,
-        "90%": 0.15747162184466013,
-        "max": 0.42283028427246894
+        "mean": 0.09307284479666955,
+        "std": 0.06866551180967166,
+        "min": 0.005199915850678878,
+        "10%": 0.027650924217068044,
+        "50%": 0.0772862375792123,
+        "90%": 0.17134362162936229,
+        "max": 0.6112829419558793
       }
     },
     "p_churn_por_persona": {
-      "Em pausa|P1": 0.12770055759362772,
-      "Em pausa|P2": 0.1681231558115688,
-      "Perdendo o ritmo|P1": 0.1795874442507513,
-      "Perdendo o ritmo|P2": 0.14430438472746399,
-      "Rotina firme|P1": 0.1109556930580227,
-      "Rotina firme|P2": 0.09013390470240742,
-      "Treina em companhia|P1": 0.11087598689146594,
-      "Treina em companhia|P2": 0.09242007270127782
+      "Em pausa|P1": 0.18437982306318115,
+      "Em pausa|P2": 0.08820265921332027,
+      "Perdendo o ritmo|P1": 0.3045270069153965,
+      "Perdendo o ritmo|P2": 0.12134579850790099,
+      "Rotina firme|P1": 0.14028925212724078,
+      "Rotina firme|P2": 0.0939252272683051,
+      "Treina em companhia|P1": 0.11167064661243041,
+      "Treina em companhia|P2": 0.07372459084174438
     },
     "fator1_mais_frequente": {
-      "Tempo de casa (meses)": 5247,
-      "Dias até a próxima cobrança": 1975,
-      "Dias com treino no último mês": 1632,
-      "% de treinos ao ar livre": 649,
-      "Posts no feed (3 meses)": 630,
-      "Dias até o evento-alvo": 421,
-      "Treinos nos últimos 3 meses": 362,
-      "Posts sobre lesão ou pausa (90 dias)": 265,
-      "Evento-alvo passou há menos de 90 dias": 223,
-      "Tem evento-alvo marcado (onboarding)": 216
+      "Tempo de casa (meses)": 4864,
+      "Dias até a próxima cobrança": 3453,
+      "Posts no feed (3 meses)": 1482,
+      "% de treinos ao ar livre": 591,
+      "Dias até o evento-alvo": 452,
+      "Posts sobre lesão ou pausa (90 dias)": 255,
+      "Já desligou a renovação antes": 255,
+      "Evento-alvo passou há menos de 90 dias": 210,
+      "Tendência de treino (último mês × média)": 190,
+      "Cobrança pela App Store": 188
     },
-    "horizonte": "p_churn = risco na janela de 50 dias, braço controle",
+    "horizonte": "p_churn = risco em 60 dias (rótulo do backtest), modelo do backtest + Platt de produção",
+    "modelo_score": "producao",
     "valor_mensal_brl": "preço de tabela × (1 − taxa do canal), campaign.PRECO e TAXA_CANAL; sem custo de servir"
   }
 }

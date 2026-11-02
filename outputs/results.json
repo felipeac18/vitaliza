@@ -9557,6 +9557,536 @@
     "ativas_internas": 60,
     "base_ativa": 14753
   },
+  "roi": {
+    "metodo": {
+      "conta": "src/vitaliza/roi.py (agregado de politica.reavaliar: fila × braço × plano × canal)",
+      "decisao": "fixa no base (carteira_30_09); o cenário muda o mundo",
+      "competencia_pl": "mensal decai (1 − k) ao mês; anual linear no ciclo; cupom em 3 parcelas; contato, WhatsApp e GenAI no mês 1 [H]",
+      "bootstrap": "uplifts por taxa (tratado e controle) ~ normal com erro-padrão binomial (reproduz o IC95% Wald da campanha); cenários com [H] fixas; integrado com [H] triangulares na faixa e modo de p absoluto em 50% [H]",
+      "B": 10000,
+      "semente": 42
+    },
+    "carteira_agregada": [
+      {
+        "fila": "P1",
+        "braco": "padrão",
+        "oferta": "desafio",
+        "plano": "mensal",
+        "canal": "app_store",
+        "n": 1589,
+        "soma_p": 169.5529483282662
+      },
+      {
+        "fila": "P1",
+        "braco": "padrão",
+        "oferta": "desafio",
+        "plano": "mensal",
+        "canal": "google_play",
+        "n": 1426,
+        "soma_p": 158.74148758820488
+      },
+      {
+        "fila": "P1",
+        "braco": "padrão",
+        "oferta": "desafio",
+        "plano": "mensal",
+        "canal": "web_cartao",
+        "n": 847,
+        "soma_p": 108.29913917675705
+      },
+      {
+        "fila": "P1",
+        "braco": "padrão",
+        "oferta": "desafio",
+        "plano": "mensal",
+        "canal": "web_pix",
+        "n": 488,
+        "soma_p": 54.822789455906076
+      },
+      {
+        "fila": "P1",
+        "braco": "teste cupom",
+        "oferta": "cupom",
+        "plano": "mensal",
+        "canal": "app_store",
+        "n": 428,
+        "soma_p": 47.84730254538043
+      },
+      {
+        "fila": "P1",
+        "braco": "teste cupom",
+        "oferta": "cupom",
+        "plano": "mensal",
+        "canal": "google_play",
+        "n": 338,
+        "soma_p": 40.339692556026016
+      },
+      {
+        "fila": "P1",
+        "braco": "teste cupom",
+        "oferta": "cupom",
+        "plano": "mensal",
+        "canal": "web_cartao",
+        "n": 196,
+        "soma_p": 25.240422677295914
+      },
+      {
+        "fila": "P1",
+        "braco": "teste cupom",
+        "oferta": "cupom",
+        "plano": "mensal",
+        "canal": "web_pix",
+        "n": 118,
+        "soma_p": 13.731941234243344
+      },
+      {
+        "fila": "P2",
+        "braco": "padrão",
+        "oferta": "desafio",
+        "plano": "anual",
+        "canal": "app_store",
+        "n": 1940,
+        "soma_p": 177.30894192154528
+      },
+      {
+        "fila": "P2",
+        "braco": "padrão",
+        "oferta": "desafio",
+        "plano": "anual",
+        "canal": "google_play",
+        "n": 1770,
+        "soma_p": 163.07744140088332
+      },
+      {
+        "fila": "P2",
+        "braco": "padrão",
+        "oferta": "desafio",
+        "plano": "anual",
+        "canal": "web_cartao",
+        "n": 1074,
+        "soma_p": 108.79560428550603
+      },
+      {
+        "fila": "P2",
+        "braco": "padrão",
+        "oferta": "desafio",
+        "plano": "anual",
+        "canal": "web_pix",
+        "n": 431,
+        "soma_p": 41.06535347385441
+      },
+      {
+        "fila": "R",
+        "braco": "teste whatsapp",
+        "oferta": "desafio",
+        "plano": "anual",
+        "canal": "app_store",
+        "n": 441,
+        "soma_p": 0.0
+      },
+      {
+        "fila": "R",
+        "braco": "teste whatsapp",
+        "oferta": "desafio",
+        "plano": "anual",
+        "canal": "google_play",
+        "n": 510,
+        "soma_p": 0.0
+      },
+      {
+        "fila": "R",
+        "braco": "teste whatsapp",
+        "oferta": "desafio",
+        "plano": "anual",
+        "canal": "web_cartao",
+        "n": 297,
+        "soma_p": 0.0
+      },
+      {
+        "fila": "R",
+        "braco": "teste whatsapp",
+        "oferta": "desafio",
+        "plano": "anual",
+        "canal": "web_pix",
+        "n": 99,
+        "soma_p": 0.0
+      },
+      {
+        "fila": "R",
+        "braco": "teste whatsapp",
+        "oferta": "desafio",
+        "plano": "mensal",
+        "canal": "app_store",
+        "n": 58,
+        "soma_p": 0.0
+      },
+      {
+        "fila": "R",
+        "braco": "teste whatsapp",
+        "oferta": "desafio",
+        "plano": "mensal",
+        "canal": "google_play",
+        "n": 42,
+        "soma_p": 0.0
+      },
+      {
+        "fila": "R",
+        "braco": "teste whatsapp",
+        "oferta": "desafio",
+        "plano": "mensal",
+        "canal": "web_cartao",
+        "n": 33,
+        "soma_p": 0.0
+      },
+      {
+        "fila": "R",
+        "braco": "teste whatsapp",
+        "oferta": "desafio",
+        "plano": "mensal",
+        "canal": "web_pix",
+        "n": 20,
+        "soma_p": 0.0
+      }
+    ],
+    "lucro_cenarios_brl": {
+      "pessimista": -34061.12933808619,
+      "base": 33961.91861661244,
+      "otimista": 138804.44790806746
+    },
+    "por_fila": {
+      "pessimista": [
+        {
+          "linha": "P1 · desafio (padrão)",
+          "n": 4350,
+          "beneficio": 2077.329649009664,
+          "custo_contato": 43.5,
+          "custo_cupom": 0.0,
+          "lucro": 2033.829649009664
+        },
+        {
+          "linha": "P1 · teste cupom (experimento)",
+          "n": 1080,
+          "beneficio": 1656.666156948053,
+          "custo_contato": 10.8,
+          "custo_cupom": 38782.799999999996,
+          "lucro": -37136.93384305194
+        },
+        {
+          "linha": "P2 ativo · desafio",
+          "n": 5215,
+          "beneficio": 4045.248503114859,
+          "custo_contato": 52.150000000000006,
+          "custo_cupom": 0.0,
+          "lucro": 3993.098503114859
+        },
+        {
+          "linha": "R · teste WhatsApp",
+          "n": 1500,
+          "beneficio": -1851.1236471587758,
+          "custo_contato": 600.0,
+          "custo_cupom": 0.0,
+          "lucro": -2451.123647158776
+        },
+        {
+          "linha": "GenAI (R$ 500/mês)",
+          "n": 0,
+          "beneficio": 0.0,
+          "custo_contato": 500.0,
+          "custo_cupom": 0.0,
+          "lucro": -500.0
+        }
+      ],
+      "base": [
+        {
+          "linha": "P1 · desafio (padrão)",
+          "n": 4350,
+          "beneficio": 15185.86854663839,
+          "custo_contato": 43.5,
+          "custo_cupom": 0.0,
+          "lucro": 15142.36854663839
+        },
+        {
+          "linha": "P1 · teste cupom (experimento)",
+          "n": 1080,
+          "beneficio": 6385.969482090244,
+          "custo_contato": 10.8,
+          "custo_cupom": 6378.162096774193,
+          "lucro": -2.9926146839488865
+        },
+        {
+          "linha": "P2 ativo · desafio",
+          "n": 5215,
+          "beneficio": 19974.69268465799,
+          "custo_contato": 52.150000000000006,
+          "custo_cupom": 0.0,
+          "lucro": 19922.542684657994
+        },
+        {
+          "linha": "R · teste WhatsApp",
+          "n": 1500,
+          "beneficio": 0.0,
+          "custo_contato": 600.0,
+          "custo_cupom": 0.0,
+          "lucro": -600.0
+        },
+        {
+          "linha": "GenAI (R$ 500/mês)",
+          "n": 0,
+          "beneficio": 0.0,
+          "custo_contato": 500.0,
+          "custo_cupom": 0.0,
+          "lucro": -500.0
+        }
+      ],
+      "otimista": [
+        {
+          "linha": "P1 · desafio (padrão)",
+          "n": 4350,
+          "beneficio": 55427.577570032445,
+          "custo_contato": 43.5,
+          "custo_cupom": 0.0,
+          "lucro": 55384.07757003245
+        },
+        {
+          "linha": "P1 · teste cupom (experimento)",
+          "n": 1080,
+          "beneficio": 19374.142262556106,
+          "custo_contato": 10.8,
+          "custo_cupom": 6378.162096774193,
+          "lucro": 12985.180165781916
+        },
+        {
+          "linha": "P2 ativo · desafio",
+          "n": 5215,
+          "beneficio": 62389.198106347634,
+          "custo_contato": 52.150000000000006,
+          "custo_cupom": 0.0,
+          "lucro": 62337.04810634764
+        },
+        {
+          "linha": "R · teste WhatsApp",
+          "n": 1500,
+          "beneficio": 9198.142065905464,
+          "custo_contato": 600.0,
+          "custo_cupom": 0.0,
+          "lucro": 8598.142065905464
+        },
+        {
+          "linha": "GenAI (R$ 500/mês)",
+          "n": 0,
+          "beneficio": 0.0,
+          "custo_contato": 500.0,
+          "custo_cupom": 0.0,
+          "lucro": -500.0
+        }
+      ]
+    },
+    "pl_mensal": {
+      "pessimista": {
+        "mes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "lucro": [
+          -13342.076456626908,
+          -12218.572612763568,
+          -12289.949679089152,
+          576.2287212305354,
+          523.3740285190147,
+          477.8913553849781,
+          438.7524738724439,
+          405.07257028503034,
+          376.09024218006914,
+          351.15028532409013,
+          329.68888147394114,
+          311.22085212333036
+        ],
+        "acumulado": [
+          -13342.076456626908,
+          -25560.649069390478,
+          -37850.59874847963,
+          -37274.37002724909,
+          -36750.995998730075,
+          -36273.1046433451,
+          -35834.35216947265,
+          -35429.27959918762,
+          -35053.18935700755,
+          -34702.03907168346,
+          -34372.350190209516,
+          -34061.12933808618
+        ]
+      },
+      "base": {
+        "mes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "lucro": [
+          925.8749332536245,
+          1951.4355931212644,
+          1783.1612138221103,
+          3752.6760784996186,
+          3607.0537259533066,
+          3471.586865557427,
+          3345.5672679844465,
+          3228.336094795327,
+          3119.2804539904223,
+          3017.830195771288,
+          2923.454931761412,
+          2835.661262102186
+        ],
+        "acumulado": [
+          925.8749332536245,
+          2877.310526374889,
+          4660.471740196999,
+          8413.147818696618,
+          12020.201544649924,
+          15491.788410207351,
+          18837.355678191798,
+          22065.691772987124,
+          25184.972226977545,
+          28202.80242274883,
+          31126.257354510242,
+          33961.91861661243
+        ]
+      },
+      "otimista": {
+        "mes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "lucro": [
+          11069.330453398881,
+          11795.737769488165,
+          11342.684349823012,
+          13041.156819128928,
+          12637.615018005941,
+          12256.761399975161,
+          11897.320375616619,
+          11558.088072507777,
+          11237.928303104994,
+          10935.768759321354,
+          10650.597421055314,
+          10381.459166641363
+        ],
+        "acumulado": [
+          11069.330453398881,
+          22865.068222887046,
+          34207.75257271006,
+          47248.909391838984,
+          59886.524409844926,
+          72143.28580982008,
+          84040.6061854367,
+          95598.69425794447,
+          106836.62256104947,
+          117772.39132037082,
+          128422.98874142613,
+          138804.4479080675
+        ]
+      }
+    },
+    "payback_meses": {
+      "pessimista": null,
+      "base": 1,
+      "otimista": 1
+    },
+    "bootstrap": {
+      "pessimista": {
+        "p_lucro_pos": 0.0,
+        "media_brl": -22709.05472245248,
+        "p05_brl": -29136.47286037848,
+        "p50_brl": -22792.83895179272,
+        "p95_brl": -16089.76337955163,
+        "lucro_ponto_brl": -34061.12933808619
+      },
+      "base": {
+        "p_lucro_pos": 1.0,
+        "media_brl": 33605.942459494116,
+        "p05_brl": 21406.79648978982,
+        "p50_brl": 33925.17150429375,
+        "p95_brl": 44846.10086988657,
+        "lucro_ponto_brl": 33961.91861661244
+      },
+      "otimista": {
+        "p_lucro_pos": 1.0,
+        "media_brl": 86791.91254890652,
+        "p05_brl": 61747.895895712405,
+        "p50_brl": 87269.19707957115,
+        "p95_brl": 110375.4187729661,
+        "lucro_ponto_brl": 138804.44790806746
+      },
+      "integrado": {
+        "p_lucro_pos": 0.9672,
+        "media_brl": 30511.34574722112,
+        "p05_brl": 3080.0647450033416,
+        "p50_brl": 28926.83406477998,
+        "p95_brl": 63243.15887181264,
+        "lucro_ponto_brl": null
+      }
+    },
+    "ic_uplift_simulado_vs_campanha": {
+      "simulado": {
+        "ef_d": [
+          -0.058790652003859516,
+          -0.0102502320154829
+        ],
+        "ef_c": [
+          -0.07979294571542951,
+          -0.032807124944823636
+        ],
+        "ef_a": [
+          -0.053360802274084906,
+          -0.014934935653755622
+        ]
+      },
+      "campanha": {
+        "ef_d": [
+          -0.05892562861636967,
+          -0.0102135655228245
+        ],
+        "ef_c": [
+          -0.07990484019817284,
+          -0.03288858703187412
+        ],
+        "ef_a": [
+          -0.05341911428257143,
+          -0.0149921122545702
+        ]
+      }
+    },
+    "excel": "reports/s10/Vitaliza_ROI_S10.xlsx (tools/gerar_excel.py)",
+    "figura": "outputs/figures/15_roi_bootstrap.svg"
+  },
   "texto": {
     "posts_lesao_autores": 1715,
     "posts_lesao_renovacao_ligada_pct": 0.8664723032069971,
@@ -9715,8 +10245,82 @@
       "braco": "covariável one-hot (controle = referência); pontuação como controle",
       "modelo": "LightGBM, hiperparâmetros do backtest, 550 árvores",
       "calibracao": "Platt global no OOF do controle (decisão 41)",
-      "os_254": "não sorteados: fora do treino, nunca controle"
+      "os_254": "não sorteados: fora do treino, nunca controle",
+      "papel": "exibição de robustez; o score de produção é o modelo do backtest + Platt de produção (ver producao)"
     },
+    "producao": {
+      "modelo": "LightGBM do backtest (cortes jan–mai/26, texto e canal) + Platt de produção global (decisão 41)",
+      "janela_rotulo": "60 dias: [corte, corte + 2 meses); corte 01/10 -> 01/10 a 30/11",
+      "n_treino": 60326,
+      "n_controle_platt": 2949,
+      "coeficientes_platt": {
+        "a": -1.0207270274686593,
+        "b": 0.32106006308370044
+      },
+      "auc_teste_controle_60d_ipw": 0.6870015385574664,
+      "auc_teste_controle_60d_ipw_ic": [
+        0.6555396115133189,
+        0.7182804962775804
+      ],
+      "criterio": "maior AUC no controle de 31/07 com o IC da diferença pareada excluindo zero",
+      "spearman_p_producao_vs_plano": {
+        "total": 0.5762594815128181,
+        "P1": 0.7112076144057466,
+        "P2": 0.40800107296049076
+      },
+      "p_medio_por_publico": {
+        "producao_60d": {
+          "P1": 0.1439118534148633,
+          "P2": 0.09307284479666955
+        },
+        "plano_50d": {
+          "P1": 0.11322231023970622,
+          "P2": 0.10174693830203042
+        }
+      }
+    },
+    "comparacao_auc": [
+      {
+        "modelo": "Plano: sorteados + braço (OOF)",
+        "populacao": "todos os sorteados",
+        "rotulo": "50 dias",
+        "auc": 0.6839553072182453,
+        "ic_lo": 0.6675912308146393,
+        "ic_hi": 0.7005737589364924
+      },
+      {
+        "modelo": "Plano: sorteados + braço (OOF)",
+        "populacao": "só controle",
+        "rotulo": "50 dias",
+        "auc": 0.6267758152076475,
+        "ic_lo": 0.5930632802314777,
+        "ic_hi": 0.6607084508364544
+      },
+      {
+        "modelo": "Backtest (produção)",
+        "populacao": "só controle",
+        "rotulo": "50 dias",
+        "auc": 0.688992395937169,
+        "ic_lo": 0.6563781061147702,
+        "ic_hi": 0.7222459851054871
+      },
+      {
+        "modelo": "Diferença plano − backtest",
+        "populacao": "só controle",
+        "rotulo": "50 dias",
+        "auc": -0.06221658072952152,
+        "ic_lo": -0.08644237617478331,
+        "ic_hi": -0.03896442132981419
+      },
+      {
+        "modelo": "Backtest (produção), teste do notebook 08",
+        "populacao": "só controle, IPW",
+        "rotulo": "60 dias",
+        "auc": 0.6870015385574664,
+        "ic_lo": 0.6555396115133189,
+        "ic_hi": 0.7182804962775804
+      }
+    ],
     "coorte": {
       "corte": "2026-08-01",
       "janela_rotulo": "[2026-08-10, 2026-09-29)",
@@ -9795,7 +10399,7 @@
         "ar_livre_3m": 0.7301899613504048,
         "treinos_3m": 0.42002381345897266,
         "dias_ativos_mes": 0.3932566684927631,
-        "pct_ar_livre": null
+        "pct_ar_livre": 0.5051330900706189
       },
       "taxa_por_quintil_controle": [
         {
@@ -10156,6 +10760,41 @@
         -0.028978273101789367,
         0.031221599171761465
       ],
+      "modelo_backtest": {
+        "n_treino": 60326,
+        "auc_controle_rotulo_50d": {
+          "n": 2949,
+          "n_pos": 318,
+          "taxa_base": 0.10783316378433368,
+          "auc": 0.688992395937169,
+          "auc_ic": [
+            0.6563781061147702,
+            0.7222459851054871
+          ],
+          "pr_auc": 0.2560916770409836,
+          "lift_top10": 3.091194968553459,
+          "captura_top10": 0.3081761006289308
+        },
+        "auc_controle_por_publico": {
+          "P1": 0.6911468238874097,
+          "P2": 0.6786800188316529
+        },
+        "auc_final_por_publico": {
+          "P1": 0.6491726892354508,
+          "P2": 0.5926085762485778
+        },
+        "dif_auc_final_menos_backtest": -0.06221658072952152,
+        "dif_auc_ic": [
+          -0.08644237617478331,
+          -0.03896442132981419
+        ],
+        "spearman_base_0930": {
+          "total": 0.576259481512818,
+          "P1": 0.7112076144057466,
+          "P2": 0.4080010729604907
+        },
+        "sobreposicao_top10": 0.6195043964828137
+      },
       "spearman_base_0930": {
         "total": 0.5799988287997342,
         "P1": 0.680702463326109,
@@ -10178,48 +10817,49 @@
       "p_churn_por_publico": {
         "P1": {
           "count": 6107.0,
-          "mean": 0.11322231023970622,
-          "std": 0.052736412500695995,
-          "min": 0.024576229104450786,
-          "10%": 0.0630199999044223,
-          "50%": 0.10025284888985549,
-          "90%": 0.18075594487350305,
-          "max": 0.48835676663177047
+          "mean": 0.1439118534148633,
+          "std": 0.09295353577730517,
+          "min": 0.014809430685670729,
+          "10%": 0.06903633932229848,
+          "50%": 0.12037663429830017,
+          "90%": 0.2365641438298212,
+          "max": 0.7445889561363633
         },
         "P2": {
           "count": 6396.0,
-          "mean": 0.10174693830203042,
-          "std": 0.052490338661105564,
-          "min": 0.02476598209800617,
-          "10%": 0.05507370761514264,
-          "50%": 0.08817369206711285,
-          "90%": 0.15747162184466013,
-          "max": 0.42283028427246894
+          "mean": 0.09307284479666955,
+          "std": 0.06866551180967166,
+          "min": 0.005199915850678878,
+          "10%": 0.027650924217068044,
+          "50%": 0.0772862375792123,
+          "90%": 0.17134362162936229,
+          "max": 0.6112829419558793
         }
       },
       "p_churn_por_persona": {
-        "Em pausa|P1": 0.12770055759362772,
-        "Em pausa|P2": 0.1681231558115688,
-        "Perdendo o ritmo|P1": 0.1795874442507513,
-        "Perdendo o ritmo|P2": 0.14430438472746399,
-        "Rotina firme|P1": 0.1109556930580227,
-        "Rotina firme|P2": 0.09013390470240742,
-        "Treina em companhia|P1": 0.11087598689146594,
-        "Treina em companhia|P2": 0.09242007270127782
+        "Em pausa|P1": 0.18437982306318115,
+        "Em pausa|P2": 0.08820265921332027,
+        "Perdendo o ritmo|P1": 0.3045270069153965,
+        "Perdendo o ritmo|P2": 0.12134579850790099,
+        "Rotina firme|P1": 0.14028925212724078,
+        "Rotina firme|P2": 0.0939252272683051,
+        "Treina em companhia|P1": 0.11167064661243041,
+        "Treina em companhia|P2": 0.07372459084174438
       },
       "fator1_mais_frequente": {
-        "Tempo de casa (meses)": 5247,
-        "Dias até a próxima cobrança": 1975,
-        "Dias com treino no último mês": 1632,
-        "% de treinos ao ar livre": 649,
-        "Posts no feed (3 meses)": 630,
-        "Dias até o evento-alvo": 421,
-        "Treinos nos últimos 3 meses": 362,
-        "Posts sobre lesão ou pausa (90 dias)": 265,
-        "Evento-alvo passou há menos de 90 dias": 223,
-        "Tem evento-alvo marcado (onboarding)": 216
+        "Tempo de casa (meses)": 4864,
+        "Dias até a próxima cobrança": 3453,
+        "Posts no feed (3 meses)": 1482,
+        "% de treinos ao ar livre": 591,
+        "Dias até o evento-alvo": 452,
+        "Posts sobre lesão ou pausa (90 dias)": 255,
+        "Já desligou a renovação antes": 255,
+        "Evento-alvo passou há menos de 90 dias": 210,
+        "Tendência de treino (último mês × média)": 190,
+        "Cobrança pela App Store": 188
       },
-      "horizonte": "p_churn = risco na janela de 50 dias, braço controle",
+      "horizonte": "p_churn = risco em 60 dias (rótulo do backtest), modelo do backtest + Platt de produção",
+      "modelo_score": "producao",
       "valor_mensal_brl": "preço de tabela × (1 − taxa do canal), campaign.PRECO e TAXA_CANAL; sem custo de servir"
     }
   }

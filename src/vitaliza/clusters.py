@@ -136,3 +136,36 @@ def efeitos_campanha(df: pd.DataFrame, por=("persona", "plano"), y="y_camp", gru
             r.update({"braco": braco, **diff_ic(yb, ctrl)})
             rows.append(r)
     return pd.DataFrame(rows)
+
+
+# ----------------------------------------------------------------------------------------------- personas v2 (notebook 04)
+def personas_v2(corte_ajuste="2026-08-01", cortes=("2026-10-01",), k=5) -> dict:
+    """Reproduz a atribuição de personas do notebook 04 (v2): k-means (k escolhido no notebook, `clusters.k_escolhido`)
+    ajustado na coorte de 31/07, fusão dos centróides em 4 grupos por Ward e nomes pela regra sobre os centróides
+    fundidos. Aplica o mesmo scaler, preenchimento e centróides em cada corte de `cortes`.
+    Retorna {corte: DataFrame(user_id, cluster, persona_id, persona)}; inclui também o corte de ajuste."""
+    f0 = F.features_em(corte_ajuste)
+    fit = ajustar(f0, ks=(k,))
+    km = fit["modelos"][k]
+    Zdf = pd.DataFrame(fit["Z"], columns=fit["vars"])
+    fus, _ = fundir_ward(km.cluster_centers_, 4)
+    cen_f = Zdf.groupby(fus[km.labels_]).mean()
+    g_pausa = int(cen_f["dias_ativos_mes"].idxmin())
+    resto = cen_f.drop(index=g_pausa)
+    g_queda = int(resto["tendencia"].idxmin())
+    resto = resto.drop(index=g_queda)
+    if resto["treinos_companhia_3m"].max() > 1:
+        g_1, nome_1 = int(resto["treinos_companhia_3m"].idxmax()), "Treina em companhia"
+    else:
+        g_1, nome_1 = int(resto["tendencia"].idxmax()), "Começando agora"
+    g_rot = int(resto.drop(index=g_1).index[0])
+    nomes = ["Rotina firme", nome_1, "Perdendo o ritmo", "Em pausa"]
+    mapa = {c: {g_rot: 0, g_1: 1, g_queda: 2, g_pausa: 3}[int(fus[c])] for c in range(k)}
+    out = {}
+    for c, f in [(corte_ajuste, f0)] + [(c, F.features_em(c)) for c in cortes]:
+        lab = km.labels_ if c == corte_ajuste else aplicar(f, fit, km)
+        d = pd.DataFrame({"user_id": f["user_id"].values, "cluster": lab})
+        d["persona_id"] = d["cluster"].map(mapa)
+        d["persona"] = d["persona_id"].map(dict(enumerate(nomes)))
+        out[str(pd.Timestamp(c).date())] = d
+    return out
