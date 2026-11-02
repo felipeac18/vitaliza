@@ -34,18 +34,18 @@
     <div class="grid3" style="margin-bottom:5mm">
       <div class="kpi"><div class="v">{{ pct(R("base.churn_medio_2025")) }} → {{ pct(R("base.churn_medio_2026")) }}</div><div class="t">churn mensal médio, 2025 → jan–set/26; {{ pct(R("churn.composicao_perdas_share.2026.voluntário"), 0) }} das perdas de 2026 são voluntárias</div></div>
       <div class="kpi"><div class="v" style="color:var(--data-retencao)">{{ pp(R("campanha.mensal_cupom.efeito")) }}</div><div class="t">saída do mensal com o cupom de agosto, IC95% {{ ic(R("campanha.mensal_cupom.ic_lo"), R("campanha.mensal_cupom.ic_hi")) }}</div></div>
-      <div class="kpi"><div class="v" style="color:var(--data-risco)">{{ pp(R("campanha.anual_ligado_parado_qualquer.efeito"), 0) }}</div><div class="t">desligamento do anual parado com <i>qualquer</i> mensagem: de {{ pct(R("campanha.anual_ligado_parado_qualquer.p_c"), 0) }} para {{ pct(R("campanha.anual_ligado_parado_qualquer.p_t"), 0) }}</div></div>
+      <div class="kpi"><div class="v" style="color:var(--data-risco)">{{ pp(R("campanha.anual_ligado_parado_qualquer.efeito"), 0) }}</div><div class="t">desligamento do anual parado com <i>qualquer</i> mensagem: de {{ pct(R("campanha.anual_ligado_parado_qualquer.p_c"), 0) }} para {{ pct(R("campanha.anual_ligado_parado_qualquer.p_t"), 0) }}, IC95% {{ ic(R("campanha.anual_ligado_parado_qualquer.ic_lo"), R("campanha.anual_ligado_parado_qualquer.ic_hi")) }}</div></div>
     </div>
     <h2>Cinco achados</h2>
     <ol style="margin:0 0 3mm;padding-left:5mm">
       <li><b>A base fecha com o enunciado</b> ({{ n(R("base.ativos_30_09")) }} pagantes) depois de corrigir fusos, formatos e contas internas, e se divide em três públicos que decidem de jeitos diferentes.</li>
       <li><b>O churn subiu por decisão do assinante, não por falha de cobrança.</b> A alta está dentro do mensal; o principal suspeito <span class="h">[H]</span> é o reajuste de 01/03: o desligamento do mensal saltou em março e abril e voltou em junho. É evidência de diferença em diferenças, não prova.</li>
       <li><b>Quatro jeitos de usar o app</b> separam o desligamento do anual sem mensagem (grupo controle) de {{ pct(R("clusters.revisao.Rotina firme.churn_controle.anual.taxa"), 0) }} (Rotina firme) a {{ pct(R("clusters.revisao.Em pausa.churn_controle.anual.taxa"), 0) }} (Em pausa), e reagem à mesma mensagem em direções opostas. Frequência e tendência de treino bastam para reconhecer cada um.</li>
-      <li><b>A mesma mensagem tem efeitos opostos.</b> No mensal, o cupom reduz a saída; no anual ativo, o desafio reduz; no anual parado, qualquer mensagem triplica o desligamento. O efeito médio do cupom ({{ pp(R("campanha.base_toda_cupom.efeito")) }}) esconde os dois sinais.</li>
+      <li><b>A mesma mensagem tem efeitos opostos.</b> No mensal, o cupom reduz a saída; no anual ativo, o desafio reduz; no anual parado, qualquer mensagem leva o desligamento de {{ pct(R("campanha.anual_ligado_parado_qualquer.p_c"), 0) }} para {{ pct(R("campanha.anual_ligado_parado_qualquer.p_t"), 0) }}. O efeito médio do cupom ({{ pp(R("campanha.base_toda_cupom.efeito")) }}) esconde os dois sinais.</li>
       <li><b>Disparar para todos destrói valor no anual.</b> Mandar qualquer mensagem ao anual parado custa cerca de {{ brl(-R("campanha.dano_nao_perturbe_anual_parado_estrato_inteiro.desafio") / 1000) }} mil por disparo (prelim.).</li>
     </ol>
     <div class="callout">
-      <b>O que fazer já:</b> tirar o anual parado de toda comunicação de retenção (aba "deixar quieto"); usar o desafio no anual ativo e, no mensal, testar desafio × cupom opt-in em sorteio contínuo <span class="h">[H]</span>; o cupom não vira regra. <b>Monitorar:</b> quem está perdendo o ritmo e quem posta sobre lesão.
+      <b>O que fazer já:</b> tirar o anual com renovação ligada e zero treino em 2 meses de toda comunicação de retenção (aba "deixar quieto"); usar o desafio no anual ativo e, no mensal, testar desafio × cupom opt-in em sorteio contínuo <span class="h">[H]</span>; o cupom não vira regra. <b>Monitorar:</b> quem está perdendo o ritmo e quem posta sobre lesão.
     </div>
   </div>
   {{ foot("outputs/results.json (notebooks 01 a 06). Campanha: sorteio de 10/08/2026, desfecho até 30/09; mensal = saiu; anual = desligou a renovação ou saiu. IC95% Wald.", 2) }}
@@ -73,10 +73,17 @@
           <tr><td>Mix de planos (menos mensal na base)</td><td class="r">{{ pp(R("churn.decomposicao_plano_pp.mix"), 2) }}</td></tr>
           <tr class="strong"><td>Total</td><td class="r">{{ pp(R("churn.decomposicao_plano_pp.total"), 2) }}</td></tr>
         </table>
+        <h2>Por canal de cobrança</h2>
+        <table>
+          <tr><th>Canal</th><th class="r">2025</th><th class="r">2026</th></tr>
+          {% for c, nome in [("app_store", "App Store"), ("google_play", "Google Play"), ("web_cartao", "Site · cartão"), ("web_pix", "Site · Pix")] %}
+          <tr><td>{{ nome }}</td><td class="r">{{ pct(R("churn.media_por_canal." ~ c ~ "_2025")) }}</td><td class="r">{{ pct(R("churn.media_por_canal." ~ c ~ "_2026")) }}</td></tr>{% endfor %}
+        </table>
       </div>
       <div style="font-size:14px;line-height:21px">
         <h2>Como se perde</h2>
         <p>Voluntário (renovação desligada): {{ pct(R("churn.composicao_perdas_share.2025.voluntário")) }} das perdas em 2025 e {{ pct(R("churn.composicao_perdas_share.2026.voluntário")) }} em 2026. Falha de pagamento e chargeback ficam perto de {{ pct(R("churn.composicao_taxa_media_mensal.2026.falha de pagamento"), 1) }} ao mês nos dois anos.</p>
+        <p>Todos os canais sobem; o site fica acima da loja em 2026. Só o site mostra a tela de cancelamento: é onde uma oferta na saída alcança.</p>
         <p>Mensal: {{ pct(R("churn.media_por_plano.mensal_2025")) }} → {{ pct(R("churn.media_por_plano.mensal_2026")) }} ao mês. Anual: {{ pct(R("churn.media_por_plano.anual_2025")) }} → {{ pct(R("churn.media_por_plano.anual_2026")) }}, mas a não renovação ficou estável ({{ pct(R("churn.anual_nao_renovacao_ano.2025")) }} → {{ pct(R("churn.anual_nao_renovacao_ano.2026")) }}): mais anuais fizeram aniversário em 2026.</p>
       </div>
     </div>
@@ -89,10 +96,10 @@
   <header>
     <div class="kicker">3 · Diagnóstico de 2026 · 2/2</div>
     <h1>[H] O reajuste do mensal é o principal suspeito: o desligamento saltou em março e abril</h1>
-    <p class="subhead">Comparado ao anual, que não teve reajuste, o mensal desligou mais logo depois de 01/03 e voltou ao padrão em junho. É evidência forte, não prova.</p>
+    <p class="subhead">Comparado ao anual, que não teve reajuste, o mensal desligou mais logo depois de 01/03 e voltou ao padrão em junho. Consistente com o reajuste, não prova.</p>
   </header>
   <div class="body">
-    {{ svg("03_did_tendencias", "h95") }}
+    {{ svg("03_did_tendencias", "w575", alvo=575) }}
     <div class="grid2" style="margin-top:2mm">
       <div style="font-size:14px;line-height:21px">
         <h2>Diferença em diferenças (mensal − anual)</h2>
@@ -119,14 +126,14 @@
   <header>
     <div class="kicker">4 · Personas · 1/2</div>
     <h1>Quatro jeitos de usar o app separam o desligamento do anual de {{ pct(R("clusters.revisao.Rotina firme.churn_controle.anual.taxa"), 0) }} a {{ pct(R("clusters.revisao.Em pausa.churn_controle.anual.taxa"), 0) }}</h1>
-    <p class="subhead">Os grupos nascem só do comportamento, sem olhar quem saiu. Mesmo sem mensagem (grupo controle), saem em ritmos diferentes, e reagem à mensagem de jeitos opostos.</p>
+    <p class="subhead">O k-means usa só comportamento. Mesmo sem mensagem (grupo controle), as personas saem em ritmos diferentes, e reagem à mensagem de jeitos opostos.</p>
   </header>
   <div class="body">
     {{ svg("04_perfil_personas") }}
     <div class="grid2" style="margin-top:3mm">
       <div style="font-size:14px;line-height:21px">
         <h2>Como foram formadas</h2>
-        <p>k-means em {{ R("clusters.variaveis") | length }} variáveis de comportamento até 31/07 (frequência, tendência, minutos, ar livre, sessões, conexões, posts, treinos com companhia), com log1p e padronização, sem plano e sem canal. k = {{ R("clusters.k_escolhido") }} teve a maior silhueta ({{ num(R("clusters.silhuetas.6"), 3) }}); os três grupos de uso regular viram uma persona só, porque saem no mesmo ritmo e respondem igual à campanha.</p>
+        <p>k-means em {{ R("clusters.variaveis") | length }} variáveis de comportamento até 31/07 (frequência, tendência, minutos, ar livre, sessões, conexões, posts, treinos com companhia), com log1p e padronização, sem plano e sem canal. k = {{ R("clusters.k_escolhido") }} teve a maior silhueta ({{ num(R("clusters.silhuetas.6"), 3) }}); os três grupos de uso regular viram uma persona só porque saem no mesmo ritmo e respondem igual à campanha. Essa fusão olhou o desfecho: é um passo supervisionado, declarado.</p>
         <p>Frequência vem de <code class="mono">atividades.parquet</code>: <code class="mono">uso_mensal</code> só conta treinos do app e subconta quem usa relógio.</p>
         <p class="source">* {{ pct(R("clusters.revisao.Começando agora.pct_menos_3m_casa"), 0) }} têm menos de 3 meses de casa (mediana {{ num(R("clusters.revisao.Começando agora.tempo_casa_mediana")) }} mês). A tendência deles é inflada: a média de 3 meses conta como zero os meses antes da assinatura. Correção na v2.</p>
       </div>
@@ -203,7 +210,7 @@
         <p><b>Anual ativo:</b> só o desafio mexe, para baixo: {{ efic("anual_ligado_ativo_desafio") }}.</p>
       </div>
       <div>
-        <p><b>Anual parado</b> (zero treino em jun–jul, n ≈ {{ R("campanha.anual_ligado_parado_desafio.n_t") }} por braço): qualquer mensagem levou o desligamento de {{ pct(R("campanha.anual_ligado_parado_qualquer.p_c"), 0) }} para {{ pct(R("campanha.anual_ligado_parado_qualquer.p_t"), 0) }}, {{ efic("anual_ligado_parado_qualquer") }}, z = {{ num(R("campanha.anual_ligado_parado_qualquer.z")) }}. Contando treino de relógio, o efeito entre os de fato parados é {{ pp(R("campanha.sensibilidade_parado_relogio.parado_todas_origens.efeito")) }}.</p>
+        <p><b>Anual parado</b> (zero treino em jun–jul, n ≈ {{ R("campanha.anual_ligado_parado_desafio.n_t") }} por braço): qualquer mensagem levou o desligamento de {{ pct(R("campanha.anual_ligado_parado_qualquer.p_c"), 0) }} para {{ pct(R("campanha.anual_ligado_parado_qualquer.p_t"), 0) }}, {{ efic("anual_ligado_parado_qualquer") }}, z = {{ num(R("campanha.anual_ligado_parado_qualquer.z")) }}. Contando treino de relógio, o efeito entre os de fato parados é {{ pp(R("campanha.sensibilidade_parado_relogio.parado_todas_origens.efeito")) }}</p>
         <p class="callout risk" style="margin:0">É o "não perturbe" de Siegel: a mensagem lembra quem paga e não usa que a assinatura existe.</p>
       </div>
     </div>
@@ -216,20 +223,21 @@
 <section class="page">
   <header>
     <div class="kicker">6 · Agosto revisto em R$</div>
-    <h1>Disparar para todos teria custado mais no anual do que rendeu no mensal</h1>
+    <h1>Disparar ao anual parado custa mais do que qualquer mensagem rende no mensal</h1>
     <p class="subhead">Valor de cada mensagem se enviada a todo o estrato, pelo efeito medido no sorteio. Números preliminares: o resgate do cupom não é observável.</p>
   </header>
   <div class="body">
     <table>
-      <tr><th>Estrato</th><th>Mensagem</th><th class="r">Efeito</th><th class="r">Resgate = clique</th><th class="r">Resgate = 100%</th></tr>
+      <tr><th>Estrato</th><th>Mensagem</th><th class="r">Efeito [IC95%]</th><th class="r">R$ mil, resgate = clique [IC]</th><th class="r">R$ mil, resgate = 100% [IC]</th></tr>
       {% for i in range(0, AR|length, 2) %}{% set a = AR[i] %}{% set b = AR[i+1] %}
       {% if a.estrato in ["Mensal", "Anual ligado ativo", "Anual ligado parado"] %}
       <tr>
         <td>{{ {"Mensal": "Mensal (" ~ n(a.n_estrato) ~ ")", "Anual ligado ativo": "Anual ativo (" ~ n(a.n_estrato) ~ ")", "Anual ligado parado": "Anual parado (" ~ n(a.n_estrato) ~ ")"}[a.estrato] }}</td>
         <td>{{ {"desafio": "desafio", "cupom": "cupom", "conteudo": "conteúdo"}[a.braco] }}</td>
-        <td class="r">{{ pp(a.efeito) }}{% if not a.sig_holm %} <span class="ns">n.s.</span>{% endif %}</td>
-        <td class="r" style="color:{{ 'var(--data-risco)' if a.resultado_estrato_inteiro < 0 else 'var(--data-retencao)' }}">{{ brl(a.resultado_estrato_inteiro) }}</td>
-        <td class="r" style="color:{{ 'var(--data-risco)' if b.resultado_estrato_inteiro < 0 else 'var(--data-retencao)' }}">{{ brl(b.resultado_estrato_inteiro) }}</td>
+        {% set k = R("campanha." ~ {"Mensal": "mensal", "Anual ligado ativo": "anual_ligado_ativo", "Anual ligado parado": "anual_ligado_parado"}[a.estrato] ~ "_" ~ a.braco) %}
+        <td class="r">{{ pp(a.efeito) }} {{ ic(k.ic_lo, k.ic_hi) }}{% if not a.sig_holm %} <span class="ns">n.s.</span>{% endif %}</td>
+        {% for x in [a, b] %}{% set f = x.n_estrato / x.n_braco %}
+        <td class="r" style="color:{{ 'var(--data-risco)' if x.resultado_estrato_inteiro < 0 else 'var(--data-retencao)' }}">{{ num(x.resultado_estrato_inteiro / 1000) }} <span style="color:var(--ink-muted)">[{{ num(x.resultado_amostra_lo * f / 1000) }}; {{ num(x.resultado_amostra_hi * f / 1000) }}]</span></td>{% endfor %}
       </tr>{% endif %}{% endfor %}
     </table>
     <div class="grid2" style="margin-top:5mm;font-size:14px;line-height:21px">
@@ -240,7 +248,7 @@
       </div>
       <div class="box">
         <div class="label">Premissas (prelim.)</div>
-        <ul style="font-size:13px;line-height:19px;margin-top:2mm">
+        <ul style="font-size:14px;line-height:20px;margin-top:2mm">
           <li>Receita líquida por canal (loja 15%, cartão 3,5%, Pix 0,99%) − custo de servir R$ 4,20/mês</li>
           <li>Mensal retido vale 3 meses de margem ({{ brl(R("campanha.margem_mensal_3m"), 2) }}); anual desligado custa 1 ciclo ({{ brl(R("campanha.margem_ciclo_anual"), 2) }})</li>
           <li>Oferta: R$ 35,91 (mensal) e R$ 25,00 (anual) para quem resgata; e-mail R$ 0,01</li>
@@ -249,7 +257,7 @@
       </div>
     </div>
   </div>
-  {{ foot("campanha_ago26.csv, pagamentos.csv (nenhuma cobrança com desconto), enunciado seção 03. Resultado = efeito por pessoa × n do estrato × margem − custo de oferta e envio. Valores em R$, prelim. Notebook 05.", 9) }}
+  {{ foot("campanha_ago26.csv, pagamentos.csv (nenhuma cobrança com desconto), enunciado seção 03. Resultado = efeito por pessoa × n do estrato (sorteados de 10/08) × margem − custo de oferta e envio; IC pelos limites do IC do efeito. R$ mil, prelim. Notebook 05.", 9) }}
 </section>
 
 <!-- 10 · Imediato x monitorar -->
@@ -262,13 +270,13 @@
   <div class="body">
     <table>
       <tr><th style="width:17%">Prioridade</th><th style="width:30%">Quem</th><th>O quê</th><th style="width:26%">Por quê</th></tr>
-      <tr><td><span class="pill naoperturbe">Imediato</span></td><td>Anual com renovação ligada e uso parado (Em pausa, Perdendo o ritmo)</td><td><b>Deixar quieto:</b> fora de push e e-mail de retenção</td><td>Qualquer mensagem: {{ pp(R("campanha.anual_ligado_parado_qualquer.efeito"), 0) }} no desligamento</td></tr>
-      <tr><td><span class="pill vital">Testar já</span></td><td>Mensal (P1), sobretudo Rotina firme e Começando agora</td><td>Desafio × cupom opt-in em sorteio contínuo <span class="h">[H]</span>; nada de cupom para todos</td><td>Cupom {{ ef("mensal_cupom") }} (Holm ✓) com custo; desafio {{ ef("mensal_desafio") }} sem custo, <span class="ns">n.s. após Holm</span></td></tr>
+      <tr><td><span class="pill naoperturbe">Imediato</span></td><td>Anual com renovação ligada e zero treino nos últimos 2 meses ({{ n(R("campanha.n_estrato.anual_ligado_parado")) }} na campanha); no anual, a persona Em pausa</td><td><b>Deixar quieto:</b> fora de push e e-mail de retenção</td><td>Qualquer mensagem: {{ pp(R("campanha.anual_ligado_parado_qualquer.efeito")) }} {{ ic(R("campanha.anual_ligado_parado_qualquer.ic_lo"), R("campanha.anual_ligado_parado_qualquer.ic_hi")) }}; Em pausa {{ pp(R("clusters.personas.3.campanha.anual ligado.qualquer.dif_pp") / 100) }} ✓</td></tr>
+      <tr><td><span class="pill vital">Imediato · teste</span></td><td>Mensal (P1), sobretudo Rotina firme e Começando agora</td><td>Desafio × cupom opt-in em sorteio contínuo <span class="h">[H]</span>; nada de cupom para todos</td><td>Cupom {{ ef("mensal_cupom") }} (Holm ✓) com custo; desafio {{ ef("mensal_desafio") }} sem custo, <span class="ns">n.s. após Holm</span></td></tr>
       <tr><td><span class="pill persuadivel">Imediato</span></td><td>Anual ativo (Rotina firme, Começando agora)</td><td>Desafio; nunca cupom</td><td>Desafio {{ ef("anual_ligado_ativo_desafio") }}; cupom <span class="ns">n.s.</span> e com custo</td></tr>
-      <tr><td><span class="pill neutro">Monitorar</span></td><td>Perdendo o ritmo ({{ n(R("clusters.personas.2.n_0930")) }})</td><td>Sinal de queda no mês; testar contato humano (CS) só com sorteio</td><td>Mensal sai {{ pct(R("clusters.personas.2.churn_0801_0930.mensal.taxa"), 0) }}; resposta sem poder estatístico <span class="h">[H]</span></td></tr>
+      <tr><td><span class="pill neutro">Monitorar</span></td><td>Perdendo o ritmo ({{ n(R("clusters.personas.2.n_0930")) }})</td><td>Sinal de queda no mês; no anual, não contatar até testar; contato humano (CS) só com sorteio</td><td>Sem mensagem, o mensal sai {{ pct(R("clusters.revisao.Perdendo o ritmo.churn_controle.mensal.taxa"), 0) }} (n={{ R("clusters.revisao.Perdendo o ritmo.churn_controle.mensal.n") }}) <span class="h">[H]</span>; no anual, qualquer mensagem {{ pp(R("clusters.personas.2.campanha.anual ligado.qualquer.dif_pp") / 100) }}, <span class="ns">n.s. após Holm</span></td></tr>
       <tr><td><span class="pill neutro">Monitorar</span></td><td>Autores de posts de lesão ou pausa</td><td>Oferta de pausa da assinatura <span class="h">[H]</span></td><td>{{ pct(R("texto.posts_lesao_sai_90d"), 0) }} saem em 90 dias contra {{ pct(R("texto.posts_demais_sai_90d"), 0) }}; {{ pct(R("texto.posts_lesao_renovacao_ligada_pct"), 0) }} postam com a renovação ainda ligada</td></tr>
       <tr><td><span class="pill neutro">Monitorar</span></td><td>Renovação desligada (R, {{ n(R("base.publico_R")) }})</td><td>Não usar push/e-mail; testar WhatsApp na S10</td><td>Push e e-mail não mudaram o religamento (<span class="ns">n.s.</span>)</td></tr>
-      <tr><td><span class="pill neutro">Fora</span></td><td>Posts de "intenção de sair"</td><td>Não entram na prevenção</td><td>{{ pct(R("texto.posts_intencao_depois_desligar_pct"), 0) }} vêm depois do desligamento: eco, não sinal</td></tr>
+      <tr><td><span class="pill neutro">Monitorar · fora</span></td><td>Posts de "intenção de sair"</td><td>Não entram na prevenção</td><td>{{ pct(R("texto.posts_intencao_depois_desligar_pct"), 0) }} vêm depois do desligamento: eco, não sinal</td></tr>
     </table>
     <div class="callout" style="margin-top:5mm;font-size:14px;line-height:21px">
       <b>Hipóteses de driver por persona [H]:</b> <b>Rotina firme</b> sai por preço (mensal) e responde a desconto e desafio; <b>Começando agora</b> sai antes de criar hábito, e o desafio dá estrutura; <b>Perdendo o ritmo</b> sai por quebra de rotina (lesão, viagem, prazo cumprido); <b>Em pausa</b> já desistiu de usar e só não lembrou de cancelar. Os sinais de texto são cruzamentos por regex, não causa.
@@ -294,7 +302,7 @@
       <tr><td><code class="mono">uso_mensal</code> só conta treino do app</td><td>Quem usa relógio parece parado ({{ n(R("campanha.parados_uso_mensal_que_treinaram_com_relogio")) }} dos {{ n(R("campanha.parados_uso_mensal_anual_ligado")) }} "parados" do anual)</td><td>Uso de todas as origens (o efeito sobe para {{ pp(R("campanha.sensibilidade_parado_relogio.parado_todas_origens.efeito")) }})</td></tr>
       <tr><td>Diferença em diferenças com controle imperfeito</td><td>Anual sai no calendário de renovação; magnitude varia por especificação; IC agregado cruza zero</td><td>Reajuste fica como suspeito, não causa</td></tr>
       <tr><td>Pesquisa de saída com viés</td><td>Só site, {{ pct(R("churn.pesquisa.taxa_resposta_sobre_total"), 0) }} de resposta</td><td>Motivo inferido de uso e texto (objetivo 5)</td></tr>
-      <tr><td>Personas exploratórias</td><td>k escolhido em grade curta (silhueta {{ num(R("clusters.silhuetas.6"), 2) }}); tendência inflada nos recém-chegados; n pequeno em 2 personas</td><td>Estabilidade por bootstrap, k de 3 a 8, nova coorte</td></tr>
+      <tr><td>Personas exploratórias</td><td>k escolhido em grade curta (silhueta {{ num(R("clusters.silhuetas.6"), 2) }}); fusão de 6 em 4 grupos usou churn e campanha (supervisionada); tendência inflada nos recém-chegados; n pequeno em 2 personas</td><td>Estabilidade por bootstrap, k de 3 a 8, nova coorte</td></tr>
       <tr><td>Texto lido só por regex</td><td>Sinais de lesão e prazo são pilotos</td><td>Extração com LLM conferida em 100 rótulos</td></tr>
       <tr><td>No anual, desligar ≠ sair</td><td>A conta em R$ trata cada desligamento como um ciclo perdido; só {{ pct(R("campanha.religamento_observado_anual_desligou_janela")) }} religaram até 30/09. Com 50% de religamento, o dano do anual parado cai para {{ brl(-R("campanha.sensibilidade_religamento_dano_nao_perturbe.50pct.desafio") / 1000) }} mil</td><td>Cenário de religamento até o aniversário</td></tr>
       <tr><td>Uplift sem testar WhatsApp, CS e pausa</td><td>Efeito desses canais e ofertas é desconhecido</td><td>Efeito zero no cenário base</td></tr>

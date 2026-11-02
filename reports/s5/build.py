@@ -66,11 +66,19 @@ def num(x, d=1):
     return _br(f"{x:.{d}f}").replace("-", "−")
 
 
-def svg(name: str, cls: str = "") -> str:
-    """SVG inline (usa as fontes da página). Remove width/height fixos para escalar."""
+def svg(name: str, cls: str = "", alvo: float = 657, piso: float = 12) -> str:
+    """SVG inline (usa as fontes da página). Remove width/height fixos para escalar.
+
+    `alvo` = largura exibida em px (coluna do report: 657; coluna do deck: 676). Como o SVG é reduzido para
+    caber, todo texto é ampliado até que o tamanho exibido respeite o `piso` (12px em eixo e rótulo).
+    """
     s = (viz.FIG / f"{name}.svg").read_text(encoding="utf-8")
     s = re.sub(r"<\?xml[^>]*>", "", s)
     m = re.search(r'<svg[^>]*\swidth="([\d.]+)"[^>]*\sheight="([\d.]+)"', s)
+    if m:
+        escala = min(1.0, alvo / float(m.group(1)))
+        s = re.sub(r'font-size="([\d.]+)px"',
+                   lambda f: f'font-size="{max(float(f.group(1)), piso / escala):.1f}px"', s)
     if m:
         w, h = m.group(1), m.group(2)
         s = re.sub(r'(<svg[^>]*?)\swidth="[\d.]+"', r"\1", s, count=1)
@@ -118,6 +126,14 @@ def to_pdf(html: Path, pdf: Path, deck: bool = False) -> dict:
                 const els = [...pg.querySelectorAll('.body *, .content *')].filter(e => e.children.length === 0 && e.getBoundingClientRect().height > 0);
                 const low = Math.max(0, ...els.map(e => e.getBoundingClientRect().bottom));
                 return low > top - 2 ? {pagina: i + 1, encosta_rodape: Math.round(low - top)} : null;
+            }).filter(Boolean))
+            .concat([...document.querySelectorAll('.page, .slides > section')].map((pg, i) => {
+                const fs = [...pg.querySelectorAll('figure svg')].flatMap(v => {
+                    const k = v.getBoundingClientRect().width / v.viewBox.baseVal.width;
+                    return [...v.querySelectorAll('text')].map(t => parseFloat(t.getAttribute('font-size')) * k);
+                });
+                const mn = fs.length ? Math.min(...fs) : 99;
+                return mn < 11.9 ? {pagina: i + 1, fonte_min_grafico: Math.round(mn * 10) / 10} : null;
             }).filter(Boolean))""")
         if deck:
             page.pdf(path=str(pdf), width="1280px", height="720px", print_background=True)
@@ -130,6 +146,8 @@ def to_pdf(html: Path, pdf: Path, deck: bool = False) -> dict:
 if __name__ == "__main__":
     rep = render("report.html.j2", "report_s5.html")
     deck = render("deck.html.j2", "deck_s5.html")
+    rev = render("Revisao_Grupo.md.j2", "Revisao_Grupo.md")
+    (REPO.parent / "Entregaveis Semana 5" / "Revisao_Grupo.md").write_text(rev.read_text(encoding="utf-8"), encoding="utf-8")
     (HERE / "numeros_usados.json").write_text(json.dumps(sorted(USED), ensure_ascii=False, indent=1), encoding="utf-8")
     print("html ok", rep.name, deck.name, "| números citados:", len(USED))
     if "--pdf" in sys.argv:

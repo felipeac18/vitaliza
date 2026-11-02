@@ -42,9 +42,10 @@ body { background: #E9EEEB; }
 .persona .row b { color: var(--ink-muted); font-weight: 600; }
 .persona.wide { display: grid; grid-template-columns: 52mm 1fr; column-gap: 4mm; padding: 3mm 5mm 3mm 6mm; }
 .persona.wide h3 { flex-direction: row; align-items: center; gap: 2mm; margin: 0; font-size: 16px; line-height: 20px; }
-.persona.wide .rows .row { grid-template-columns: 27mm 1fr; padding: .8mm 0; font-size: 13.5px; line-height: 18px; }
+.persona.wide .rows .row { grid-template-columns: 27mm 1fr; padding: .7mm 0; font-size: 14px; line-height: 18.5px; }
 .persona.wide .rows .row:first-child { border-top: 0; }
 figure.h95 svg { max-height: 95mm; width: auto; margin: 0 auto; }
-.persona.wide .left .quem { font: 400 13px/17px var(--font-sans); margin: 1.5mm 0; }
+.persona.wide .left .quem { font: 400 14px/18px var(--font-sans); margin: 1.2mm 0; }
 .persona.wide .left .selos { font: 400 12px/22px var(--font-sans); color: var(--ink-muted); }
-.persona.wide .left .selos .pill { font-size: 11.5px; padding: 0 8px; }
+.persona.wide .left .selos .pill { font-size: 12px; padding: 0 8px; }
+figure.w575 svg { max-width: 575px; margin: 0 auto; }
