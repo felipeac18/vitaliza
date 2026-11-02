@@ -1,0 +1,36 @@
+/* Vitaliza · estilos compartilhados do report (A4) e do deck (16:9). Tokens de Marca Vitaliza/vitaliza.css. */
+@font-face { font-family: "Archivo"; src: url("../../assets/fonts/Archivo.ttf") format("truetype"); font-weight: 100 900; font-stretch: 62% 125%; font-style: normal; }
+@font-face { font-family: "Archivo"; src: url("../../assets/fonts/Archivo-Italic.ttf") format("truetype"); font-weight: 100 900; font-stretch: 62% 125%; font-style: italic; }
+@font-face { font-family: "JetBrains Mono"; src: url("../../assets/fonts/JetBrainsMono.ttf") format("truetype"); font-weight: 100 900; }
+:root {
+  --surface: #F5F8F6; --surface-raised: #FFFFFF; --line: #DCE3DF; --ink: #0D1B2A; --ink-muted: #4A5A68;
+  --asfalto: #0D1B2A; --on-asfalto: #FFFFFF; --vital: #00C389; --vital-strong: #007653; --vital-soft: #D6F6E9;
+  --on-vital: #0D1B2A; --pulso: #FF5A47; --sol: #FFC83D;
+  --data-retencao: #00876A; --data-risco: #C43B15; --data-valor: #3A5BD9; --data-neutro: #8A939C;
+  --persona-1: #C08000; --persona-2: #6A4BC9; --persona-3: #1C86B8; --persona-4: #C2417F;
+  --radius-md: 10px; --radius-lg: 20px; --radius-full: 9999px;
+  --font-sans: "Archivo", "Helvetica Neue", Arial, sans-serif; --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--surface); color: var(--ink); font-family: var(--font-sans);
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; font-variant-numeric: tabular-nums; }
+.label { font: 600 12px/16px var(--font-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-muted); }
+.source { font: 400 12px/16px var(--font-sans); color: var(--ink-muted); }
+.hl { background: var(--sol); color: var(--ink); padding: 0 .2em; border-radius: 4px; }
+.num { font-weight: 800; font-stretch: 75%; font-variant-numeric: tabular-nums; }
+.mono { font-family: var(--font-mono); font-size: .9em; }
+.h { font-weight: 700; color: var(--vital-strong); }      /* marcador [H] */
+.ns { color: var(--data-neutro); font-weight: 600; }
+.pill { display: inline-block; border-radius: var(--radius-full); padding: 2px 10px; font: 600 12px/18px var(--font-sans); }
+.pill.persuadivel { background: var(--data-retencao); color: #fff; }
+.pill.naoperturbe { background: var(--data-risco); color: #fff; }
+.pill.neutro { background: var(--data-neutro); color: #fff; }
+.pill.vital { background: var(--vital-soft); color: var(--vital-strong); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; line-height: 1.35; }
+th { text-align: left; font-weight: 600; color: var(--ink-muted); border-bottom: 2px solid var(--line); padding: 6px 8px; font-size: 14px; }
+td { border-bottom: 1px solid var(--line); padding: 6px 8px; vertical-align: top; }
+td.r, th.r { text-align: right; }
+tr.strong td { font-weight: 700; }
+figure { margin: 0; }
+figure svg { max-width: 100%; height: auto; display: block; }
+.route { position: absolute; pointer-events: none; }

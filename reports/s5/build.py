@@ -1,0 +1,128 @@
+"""Monta o report (A4) e o mini deck (16:9) da S5 a partir de outputs/results.json e outputs/figures/*.svg.
+
+Todo número dos documentos passa por R("secao.chave") -> nada digitado à mão.
+Uso: python reports/s5/build.py [--pdf]
+"""
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+import jinja2
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[1]
+sys.path.insert(0, str(REPO / "src"))
+from vitaliza import viz  # noqa: E402
+
+RESULTS = json.loads(viz.merge_results().read_text(encoding="utf-8"))
+USED: set[str] = set()
+
+
+def R(path: str):
+    """Busca 'secao.chave.sub' em results.json; falha alto se não existir."""
+    cur = RESULTS
+    for part in path.split("."):
+        if isinstance(cur, list):
+            cur = cur[int(part)]
+        elif part in cur:
+            cur = cur[part]
+        else:
+            raise KeyError(f"results.json sem '{path}' (parou em '{part}')")
+    USED.add(path)
+    return cur
+
+
+def _br(s: str) -> str:
+    return s.replace(",", "§").replace(".", ",").replace("§", ".")
+
+
+def n(x, d=0):
+    return _br(f"{x:,.{d}f}")
+
+
+def pct(x, d=1):
+    return _br(f"{x*100:.{d}f}") + "%"
+
+
+def pp(x, d=1, sign=True):
+    v = x * 100
+    s = f"{v:+.{d}f}" if sign else f"{v:.{d}f}"
+    return _br(s).replace("-", "−") + " p.p."
+
+
+def ic(lo, hi, d=1):
+    return "[" + _br(f"{lo*100:.{d}f}").replace("-", "−") + "; " + _br(f"{hi*100:.{d}f}").replace("-", "−") + "]"
+
+
+def brl(x, d=0):
+    s = "R$ " + _br(f"{abs(x):,.{d}f}")
+    return ("−" + s) if x < 0 else s
+
+
+def num(x, d=1):
+    return _br(f"{x:.{d}f}").replace("-", "−")
+
+
+def svg(name: str, cls: str = "") -> str:
+    """SVG inline (usa as fontes da página). Remove width/height fixos para escalar."""
+    s = (viz.FIG / f"{name}.svg").read_text(encoding="utf-8")
+    s = re.sub(r"<\?xml[^>]*>", "", s)
+    m = re.search(r'<svg[^>]*\swidth="([\d.]+)"[^>]*\sheight="([\d.]+)"', s)
+    if m:
+        w, h = m.group(1), m.group(2)
+        s = re.sub(r'(<svg[^>]*?)\swidth="[\d.]+"', r"\1", s, count=1)
+        s = re.sub(r'(<svg[^>]*?)\sheight="[\d.]+"', r"\1", s, count=1)
+        if "viewBox" not in s[:400]:
+            s = s.replace("<svg", f'<svg viewBox="0 0 {w} {h}"', 1)
+    return f'<figure class="{cls}">{s}</figure>'
+
+
+def logo(name: str) -> str:
+    s = (HERE / "vendor" / f"{name}.svg").read_text(encoding="utf-8")
+    return re.sub(r"<metadata>.*?</metadata>", "", s, flags=re.S)
+
+
+env = jinja2.Environment(loader=jinja2.FileSystemLoader(HERE), autoescape=False, undefined=jinja2.StrictUndefined)
+env.globals.update(R=R, n=n, pct=pct, pp=pp, ic=ic, brl=brl, num=num, svg=svg, logo=logo)
+
+
+def render(tpl: str, out: str) -> Path:
+    html = env.get_template(tpl).render()
+    p = HERE / out
+    p.write_text(html, encoding="utf-8")
+    return p
+
+
+def to_pdf(html: Path, pdf: Path, deck: bool = False) -> dict:
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as pw:
+        b = pw.chromium.launch()
+        page = b.new_page(viewport={"width": 1280, "height": 720} if deck else {"width": 794, "height": 1123})
+        url = html.as_uri() + ("?print-pdf" if deck else "")
+        page.goto(url)
+        page.wait_for_load_state("networkidle")
+        page.evaluate("document.fonts.ready")
+        page.wait_for_timeout(1500)
+        # QA: elementos que estouram a caixa da página/slide
+        overflow = page.evaluate("""() => [...document.querySelectorAll('.page, .slides > section')]
+            .map((el, i) => ({i: i + 1, over: el.scrollHeight - el.clientHeight}))
+            .filter(o => o.over > 2)""")
+        if deck:
+            page.pdf(path=str(pdf), width="1280px", height="720px", print_background=True)
+        else:
+            page.pdf(path=str(pdf), format="A4", print_background=True, prefer_css_page_size=True)
+        b.close()
+    return {"pdf": str(pdf), "overflow": overflow}
+
+
+if __name__ == "__main__":
+    rep = render("report.html.j2", "report_s5.html")
+    deck = render("deck.html.j2", "deck_s5.html")
+    (HERE / "numeros_usados.json").write_text(json.dumps(sorted(USED), ensure_ascii=False, indent=1), encoding="utf-8")
+    print("html ok", rep.name, deck.name, "| números citados:", len(USED))
+    if "--pdf" in sys.argv:
+        print(to_pdf(rep, HERE / "Vitaliza_S5_Customer_Segmentation_Report.pdf"))
+        print(to_pdf(deck, HERE / "Vitaliza_S5_EDA_Mini_Deck.pdf", deck=True))

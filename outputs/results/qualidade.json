@@ -1,0 +1,135 @@
+{
+  "inventario": [
+    {
+      "arquivo": "usuarios",
+      "linhas": 64948,
+      "esperado": 64948,
+      "bate": true,
+      "colunas": 12,
+      "nulos_pct": 0.010697019153784565
+    },
+    {
+      "arquivo": "assinaturas",
+      "linhas": 32643,
+      "esperado": 32643,
+      "bate": true,
+      "colunas": 9,
+      "nulos_pct": 0.10084176631368985
+    },
+    {
+      "arquivo": "amizades",
+      "linhas": 113480,
+      "esperado": 113480,
+      "bate": true,
+      "colunas": 3,
+      "nulos_pct": 0.0
+    },
+    {
+      "arquivo": "campanha_ago26",
+      "linhas": 14120,
+      "esperado": 14120,
+      "bate": true,
+      "colunas": 9,
+      "nulos_pct": 0.1682798237330815
+    },
+    {
+      "arquivo": "eventos_assinatura",
+      "linhas": 275565,
+      "esperado": 275565,
+      "bate": true,
+      "colunas": 6,
+      "nulos_pct": 0.20706971736855792
+    },
+    {
+      "arquivo": "pagamentos",
+      "linhas": 165548,
+      "esperado": 165548,
+      "bate": true,
+      "colunas": 7,
+      "nulos_pct": 0.0
+    },
+    {
+      "arquivo": "uso_mensal",
+      "linhas": 591662,
+      "esperado": 591662,
+      "bate": true,
+      "colunas": 8,
+      "nulos_pct": 0.0
+    },
+    {
+      "arquivo": "onboarding",
+      "linhas": 63929,
+      "esperado": 63929,
+      "bate": true,
+      "colunas": 7,
+      "nulos_pct": 0.04677957466206931
+    },
+    {
+      "arquivo": "pesquisa_saida",
+      "linhas": 643,
+      "esperado": 643,
+      "bate": true,
+      "colunas": 5,
+      "nulos_pct": 0.056920684292379474
+    },
+    {
+      "arquivo": "feed_posts",
+      "linhas": 119309,
+      "esperado": 119309,
+      "bate": true,
+      "colunas": 5,
+      "nulos_pct": 0.0
+    },
+    {
+      "arquivo": "tickets_suporte",
+      "linhas": 4422,
+      "esperado": 4422,
+      "bate": true,
+      "colunas": 8,
+      "nulos_pct": 0.04254296698326549
+    },
+    {
+      "arquivo": "atividades.parquet",
+      "linhas": 1254475,
+      "esperado": 1254475,
+      "bate": true,
+      "colunas": 11,
+      "nulos_pct": 0.21007792104266723
+    }
+  ],
+  "eventos_30_09_viram_01_10_crus": 44,
+  "pct_eventos_utc": 0.67614900295756,
+  "hora_media_treino": {
+    "hora_crua": {
+      "app": 12.18,
+      "apple_health": 12.12,
+      "garmin": 14.59
+    },
+    "hora_brt": {
+      "app": 12.18,
+      "apple_health": 12.12,
+      "garmin": 12.27
+    }
+  },
+  "cobrancas_formato_rs": 19750,
+  "cobrancas_valor_cupom": 0,
+  "valores_distintos": [
+    34.9,
+    39.9,
+    239.9,
+    299.9
+  ],
+  "sexo_grafias": {
+    "F": 19330,
+    "M": 17646,
+    "Fem": 6657,
+    "feminino": 6520,
+    "Masc": 5838,
+    "masculino": 5815,
+    "nan": 3142
+  },
+  "treinos_tipo_ingles": 376930,
+  "ativas_retrato": 14813,
+  "ativas_internas": 60,
+  "base_ativa": 14753
+}

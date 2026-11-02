@@ -1,0 +1,15 @@
+{
+  "posts_lesao_autores": 1715,
+  "posts_lesao_renovacao_ligada_pct": 0.8664723032069971,
+  "posts_lesao_sai_90d": 0.3889212827988338,
+  "posts_intencao_autores": 684,
+  "posts_intencao_sai_90d": 0.7017543859649122,
+  "posts_intencao_depois_desligar_pct": 0.9300291545189504,
+  "posts_demais_autores": 18088,
+  "posts_demais_sai_90d": 0.1812251216275984,
+  "onboarding_respostas": 63929,
+  "onboarding_objetivo_util_pct": 0.7854181983137544,
+  "onboarding_objetivo_evento_pct": 0.20762095449639445,
+  "onboarding_objetivo_evento_pct_entre_uteis": 0.2643444663519946,
+  "metodo": "regex (piloto); 1 autor por grupo; posts até 02/07/2026; saída = data_fim em até 90 dias do post"
+}

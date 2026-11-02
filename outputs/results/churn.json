@@ -1,0 +1,1855 @@
+{
+  "regra": "perdas no mês / ativos no início do mês; ativo em D = inicio < D <= data_fim; sem canal interno",
+  "serie_mensal": [
+    {
+      "mes": "2025-01",
+      "ativos": 8540,
+      "perdas": 534,
+      "churn": 0.06252927400468385
+    },
+    {
+      "mes": "2025-02",
+      "ativos": 9418,
+      "perdas": 529,
+      "churn": 0.05616903801231684
+    },
+    {
+      "mes": "2025-03",
+      "ativos": 10014,
+      "perdas": 552,
+      "churn": 0.05512282804074296
+    },
+    {
+      "mes": "2025-04",
+      "ativos": 10577,
+      "perdas": 522,
+      "churn": 0.049352368346412025
+    },
+    {
+      "mes": "2025-05",
+      "ativos": 10937,
+      "perdas": 543,
+      "churn": 0.049647983907835785
+    },
+    {
+      "mes": "2025-06",
+      "ativos": 11317,
+      "perdas": 562,
+      "churn": 0.049659803834938586
+    },
+    {
+      "mes": "2025-07",
+      "ativos": 11640,
+      "perdas": 679,
+      "churn": 0.058333333333333334
+    },
+    {
+      "mes": "2025-08",
+      "ativos": 11811,
+      "perdas": 774,
+      "churn": 0.06553213106426213
+    },
+    {
+      "mes": "2025-09",
+      "ativos": 12020,
+      "perdas": 704,
+      "churn": 0.05856905158069883
+    },
+    {
+      "mes": "2025-10",
+      "ativos": 12413,
+      "perdas": 742,
+      "churn": 0.05977604124707967
+    },
+    {
+      "mes": "2025-11",
+      "ativos": 12771,
+      "perdas": 723,
+      "churn": 0.05661263800798685
+    },
+    {
+      "mes": "2025-12",
+      "ativos": 13023,
+      "perdas": 695,
+      "churn": 0.053367119711280046
+    },
+    {
+      "mes": "2026-01",
+      "ativos": 13140,
+      "perdas": 959,
+      "churn": 0.07298325722983257
+    },
+    {
+      "mes": "2026-02",
+      "ativos": 13728,
+      "perdas": 830,
+      "churn": 0.06046037296037296
+    },
+    {
+      "mes": "2026-03",
+      "ativos": 14111,
+      "perdas": 989,
+      "churn": 0.07008716604067748
+    },
+    {
+      "mes": "2026-04",
+      "ativos": 14237,
+      "perdas": 1154,
+      "churn": 0.08105640233195195
+    },
+    {
+      "mes": "2026-05",
+      "ativos": 14119,
+      "perdas": 1026,
+      "churn": 0.07266803597988526
+    },
+    {
+      "mes": "2026-06",
+      "ativos": 14102,
+      "perdas": 866,
+      "churn": 0.061409729116437384
+    },
+    {
+      "mes": "2026-07",
+      "ativos": 14059,
+      "perdas": 948,
+      "churn": 0.06743011593996728
+    },
+    {
+      "mes": "2026-08",
+      "ativos": 14032,
+      "perdas": 834,
+      "churn": 0.05943557582668187
+    },
+    {
+      "mes": "2026-09",
+      "ativos": 14319,
+      "perdas": 714,
+      "churn": 0.04986381730567777
+    }
+  ],
+  "media_2025": 0.05622263425763091,
+  "media_2026_jan_set": 0.06615494141460938,
+  "abril_2026": {
+    "perdas": 1154,
+    "ativos": 14237,
+    "churn": 0.08105640233195195
+  },
+  "serie_por_plano": [
+    {
+      "mes": "2025-01",
+      "plano": "anual",
+      "ativos": 4358,
+      "perdas": 88,
+      "churn": 0.020192748967416244
+    },
+    {
+      "mes": "2025-01",
+      "plano": "mensal",
+      "ativos": 4182,
+      "perdas": 446,
+      "churn": 0.10664753706360593
+    },
+    {
+      "mes": "2025-02",
+      "plano": "anual",
+      "ativos": 4799,
+      "perdas": 92,
+      "churn": 0.019170660554282144
+    },
+    {
+      "mes": "2025-02",
+      "plano": "mensal",
+      "ativos": 4619,
+      "perdas": 437,
+      "churn": 0.09460922277549252
+    },
+    {
+      "mes": "2025-03",
+      "plano": "anual",
+      "ativos": 5143,
+      "perdas": 91,
+      "churn": 0.017693952945751507
+    },
+    {
+      "mes": "2025-03",
+      "plano": "mensal",
+      "ativos": 4871,
+      "perdas": 461,
+      "churn": 0.09464175733935537
+    },
+    {
+      "mes": "2025-04",
+      "plano": "anual",
+      "ativos": 5517,
+      "perdas": 84,
+      "churn": 0.015225666122892877
+    },
+    {
+      "mes": "2025-04",
+      "plano": "mensal",
+      "ativos": 5060,
+      "perdas": 438,
+      "churn": 0.08656126482213439
+    },
+    {
+      "mes": "2025-05",
+      "plano": "anual",
+      "ativos": 5774,
+      "perdas": 100,
+      "churn": 0.017319016279875303
+    },
+    {
+      "mes": "2025-05",
+      "plano": "mensal",
+      "ativos": 5163,
+      "perdas": 443,
+      "churn": 0.08580282781328685
+    },
+    {
+      "mes": "2025-06",
+      "plano": "anual",
+      "ativos": 6032,
+      "perdas": 111,
+      "churn": 0.01840185676392573
+    },
+    {
+      "mes": "2025-06",
+      "plano": "mensal",
+      "ativos": 5285,
+      "perdas": 451,
+      "churn": 0.08533585619678336
+    },
+    {
+      "mes": "2025-07",
+      "plano": "anual",
+      "ativos": 6261,
+      "perdas": 192,
+      "churn": 0.030666027791087687
+    },
+    {
+      "mes": "2025-07",
+      "plano": "mensal",
+      "ativos": 5379,
+      "perdas": 487,
+      "churn": 0.09053727458635434
+    },
+    {
+      "mes": "2025-08",
+      "plano": "anual",
+      "ativos": 6417,
+      "perdas": 233,
+      "churn": 0.03630980208820321
+    },
+    {
+      "mes": "2025-08",
+      "plano": "mensal",
+      "ativos": 5394,
+      "perdas": 541,
+      "churn": 0.10029662588060809
+    },
+    {
+      "mes": "2025-09",
+      "plano": "anual",
+      "ativos": 6562,
+      "perdas": 257,
+      "churn": 0.039164888753428835
+    },
+    {
+      "mes": "2025-09",
+      "plano": "mensal",
+      "ativos": 5458,
+      "perdas": 447,
+      "churn": 0.08189813118358373
+    },
+    {
+      "mes": "2025-10",
+      "plano": "anual",
+      "ativos": 6731,
+      "perdas": 260,
+      "churn": 0.038627247065814885
+    },
+    {
+      "mes": "2025-10",
+      "plano": "mensal",
+      "ativos": 5682,
+      "perdas": 482,
+      "churn": 0.0848292854628652
+    },
+    {
+      "mes": "2025-11",
+      "plano": "anual",
+      "ativos": 6890,
+      "perdas": 218,
+      "churn": 0.031640058055152395
+    },
+    {
+      "mes": "2025-11",
+      "plano": "mensal",
+      "ativos": 5881,
+      "perdas": 505,
+      "churn": 0.08586975004250978
+    },
+    {
+      "mes": "2025-12",
+      "plano": "anual",
+      "ativos": 7048,
+      "perdas": 220,
+      "churn": 0.031214528944381384
+    },
+    {
+      "mes": "2025-12",
+      "plano": "mensal",
+      "ativos": 5975,
+      "perdas": 475,
+      "churn": 0.0794979079497908
+    },
+    {
+      "mes": "2026-01",
+      "plano": "anual",
+      "ativos": 7125,
+      "perdas": 295,
+      "churn": 0.041403508771929824
+    },
+    {
+      "mes": "2026-01",
+      "plano": "mensal",
+      "ativos": 6015,
+      "perdas": 664,
+      "churn": 0.11039068994181214
+    },
+    {
+      "mes": "2026-02",
+      "plano": "anual",
+      "ativos": 7425,
+      "perdas": 254,
+      "churn": 0.03420875420875421
+    },
+    {
+      "mes": "2026-02",
+      "plano": "mensal",
+      "ativos": 6303,
+      "perdas": 576,
+      "churn": 0.09138505473584008
+    },
+    {
+      "mes": "2026-03",
+      "plano": "anual",
+      "ativos": 7628,
+      "perdas": 265,
+      "churn": 0.03474042999475616
+    },
+    {
+      "mes": "2026-03",
+      "plano": "mensal",
+      "ativos": 6483,
+      "perdas": 724,
+      "churn": 0.11167669288909456
+    },
+    {
+      "mes": "2026-04",
+      "plano": "anual",
+      "ativos": 7807,
+      "perdas": 222,
+      "churn": 0.02843601895734597
+    },
+    {
+      "mes": "2026-04",
+      "plano": "mensal",
+      "ativos": 6430,
+      "perdas": 932,
+      "churn": 0.14494556765163297
+    },
+    {
+      "mes": "2026-05",
+      "plano": "anual",
+      "ativos": 7970,
+      "perdas": 215,
+      "churn": 0.026976160602258468
+    },
+    {
+      "mes": "2026-05",
+      "plano": "mensal",
+      "ativos": 6149,
+      "perdas": 811,
+      "churn": 0.13189136444950397
+    },
+    {
+      "mes": "2026-06",
+      "plano": "anual",
+      "ativos": 8114,
+      "perdas": 199,
+      "churn": 0.024525511461671187
+    },
+    {
+      "mes": "2026-06",
+      "plano": "mensal",
+      "ativos": 5988,
+      "perdas": 667,
+      "churn": 0.11138944555778223
+    },
+    {
+      "mes": "2026-07",
+      "plano": "anual",
+      "ativos": 8212,
+      "perdas": 267,
+      "churn": 0.03251339503166099
+    },
+    {
+      "mes": "2026-07",
+      "plano": "mensal",
+      "ativos": 5847,
+      "perdas": 681,
+      "churn": 0.11646998460749101
+    },
+    {
+      "mes": "2026-08",
+      "plano": "anual",
+      "ativos": 8286,
+      "perdas": 303,
+      "churn": 0.036567704561911656
+    },
+    {
+      "mes": "2026-08",
+      "plano": "mensal",
+      "ativos": 5746,
+      "perdas": 531,
+      "churn": 0.09241211277410373
+    },
+    {
+      "mes": "2026-09",
+      "plano": "anual",
+      "ativos": 8369,
+      "perdas": 334,
+      "churn": 0.03990918867248178
+    },
+    {
+      "mes": "2026-09",
+      "plano": "mensal",
+      "ativos": 5950,
+      "perdas": 380,
+      "churn": 0.06386554621848739
+    }
+  ],
+  "serie_por_canal": [
+    {
+      "mes": "2025-01",
+      "canal_cobranca": "app_store",
+      "ativos": 2870,
+      "perdas": 180,
+      "churn": 0.0627177700348432
+    },
+    {
+      "mes": "2025-01",
+      "canal_cobranca": "google_play",
+      "ativos": 2930,
+      "perdas": 174,
+      "churn": 0.059385665529010236
+    },
+    {
+      "mes": "2025-01",
+      "canal_cobranca": "web_cartao",
+      "ativos": 1885,
+      "perdas": 121,
+      "churn": 0.06419098143236074
+    },
+    {
+      "mes": "2025-01",
+      "canal_cobranca": "web_pix",
+      "ativos": 855,
+      "perdas": 59,
+      "churn": 0.06900584795321638
+    },
+    {
+      "mes": "2025-02",
+      "canal_cobranca": "app_store",
+      "ativos": 3162,
+      "perdas": 175,
+      "churn": 0.05534471853257432
+    },
+    {
+      "mes": "2025-02",
+      "canal_cobranca": "google_play",
+      "ativos": 3237,
+      "perdas": 161,
+      "churn": 0.049737411183194316
+    },
+    {
+      "mes": "2025-02",
+      "canal_cobranca": "web_cartao",
+      "ativos": 2074,
+      "perdas": 143,
+      "churn": 0.06894889103182257
+    },
+    {
+      "mes": "2025-02",
+      "canal_cobranca": "web_pix",
+      "ativos": 945,
+      "perdas": 50,
+      "churn": 0.05291005291005291
+    },
+    {
+      "mes": "2025-03",
+      "canal_cobranca": "app_store",
+      "ativos": 3389,
+      "perdas": 158,
+      "churn": 0.046621422248450874
+    },
+    {
+      "mes": "2025-03",
+      "canal_cobranca": "google_play",
+      "ativos": 3442,
+      "perdas": 206,
+      "churn": 0.05984892504357931
+    },
+    {
+      "mes": "2025-03",
+      "canal_cobranca": "web_cartao",
+      "ativos": 2180,
+      "perdas": 129,
+      "churn": 0.05917431192660551
+    },
+    {
+      "mes": "2025-03",
+      "canal_cobranca": "web_pix",
+      "ativos": 1003,
+      "perdas": 59,
+      "churn": 0.058823529411764705
+    },
+    {
+      "mes": "2025-04",
+      "canal_cobranca": "app_store",
+      "ativos": 3575,
+      "perdas": 187,
+      "churn": 0.052307692307692305
+    },
+    {
+      "mes": "2025-04",
+      "canal_cobranca": "google_play",
+      "ativos": 3622,
+      "perdas": 140,
+      "churn": 0.03865267807840972
+    },
+    {
+      "mes": "2025-04",
+      "canal_cobranca": "web_cartao",
+      "ativos": 2315,
+      "perdas": 130,
+      "churn": 0.056155507559395246
+    },
+    {
+      "mes": "2025-04",
+      "canal_cobranca": "web_pix",
+      "ativos": 1065,
+      "perdas": 65,
+      "churn": 0.06103286384976526
+    },
+    {
+      "mes": "2025-05",
+      "canal_cobranca": "app_store",
+      "ativos": 3692,
+      "perdas": 170,
+      "churn": 0.04604550379198267
+    },
+    {
+      "mes": "2025-05",
+      "canal_cobranca": "google_play",
+      "ativos": 3771,
+      "perdas": 198,
+      "churn": 0.05250596658711217
+    },
+    {
+      "mes": "2025-05",
+      "canal_cobranca": "web_cartao",
+      "ativos": 2373,
+      "perdas": 113,
+      "churn": 0.047619047619047616
+    },
+    {
+      "mes": "2025-05",
+      "canal_cobranca": "web_pix",
+      "ativos": 1101,
+      "perdas": 62,
+      "churn": 0.05631244323342416
+    },
+    {
+      "mes": "2025-06",
+      "canal_cobranca": "app_store",
+      "ativos": 3837,
+      "perdas": 183,
+      "churn": 0.04769351055512119
+    },
+    {
+      "mes": "2025-06",
+      "canal_cobranca": "google_play",
+      "ativos": 3883,
+      "perdas": 185,
+      "churn": 0.04764357455575586
+    },
+    {
+      "mes": "2025-06",
+      "canal_cobranca": "web_cartao",
+      "ativos": 2465,
+      "perdas": 128,
+      "churn": 0.051926977687626774
+    },
+    {
+      "mes": "2025-06",
+      "canal_cobranca": "web_pix",
+      "ativos": 1132,
+      "perdas": 66,
+      "churn": 0.05830388692579505
+    },
+    {
+      "mes": "2025-07",
+      "canal_cobranca": "app_store",
+      "ativos": 3958,
+      "perdas": 242,
+      "churn": 0.06114199090449722
+    },
+    {
+      "mes": "2025-07",
+      "canal_cobranca": "google_play",
+      "ativos": 4006,
+      "perdas": 218,
+      "churn": 0.054418372441337994
+    },
+    {
+      "mes": "2025-07",
+      "canal_cobranca": "web_cartao",
+      "ativos": 2511,
+      "perdas": 153,
+      "churn": 0.06093189964157706
+    },
+    {
+      "mes": "2025-07",
+      "canal_cobranca": "web_pix",
+      "ativos": 1165,
+      "perdas": 66,
+      "churn": 0.05665236051502146
+    },
+    {
+      "mes": "2025-08",
+      "canal_cobranca": "app_store",
+      "ativos": 3993,
+      "perdas": 247,
+      "churn": 0.06185825194089657
+    },
+    {
+      "mes": "2025-08",
+      "canal_cobranca": "google_play",
+      "ativos": 4100,
+      "perdas": 271,
+      "churn": 0.06609756097560976
+    },
+    {
+      "mes": "2025-08",
+      "canal_cobranca": "web_cartao",
+      "ativos": 2542,
+      "perdas": 172,
+      "churn": 0.06766325727773406
+    },
+    {
+      "mes": "2025-08",
+      "canal_cobranca": "web_pix",
+      "ativos": 1176,
+      "perdas": 84,
+      "churn": 0.07142857142857142
+    },
+    {
+      "mes": "2025-09",
+      "canal_cobranca": "app_store",
+      "ativos": 4090,
+      "perdas": 246,
+      "churn": 0.060146699266503664
+    },
+    {
+      "mes": "2025-09",
+      "canal_cobranca": "google_play",
+      "ativos": 4144,
+      "perdas": 227,
+      "churn": 0.05477799227799228
+    },
+    {
+      "mes": "2025-09",
+      "canal_cobranca": "web_cartao",
+      "ativos": 2582,
+      "perdas": 148,
+      "churn": 0.05731990704879938
+    },
+    {
+      "mes": "2025-09",
+      "canal_cobranca": "web_pix",
+      "ativos": 1204,
+      "perdas": 83,
+      "churn": 0.06893687707641195
+    },
+    {
+      "mes": "2025-10",
+      "canal_cobranca": "app_store",
+      "ativos": 4217,
+      "perdas": 235,
+      "churn": 0.05572682001422812
+    },
+    {
+      "mes": "2025-10",
+      "canal_cobranca": "google_play",
+      "ativos": 4282,
+      "perdas": 236,
+      "churn": 0.05511443250817375
+    },
+    {
+      "mes": "2025-10",
+      "canal_cobranca": "web_cartao",
+      "ativos": 2674,
+      "perdas": 190,
+      "churn": 0.07105459985041136
+    },
+    {
+      "mes": "2025-10",
+      "canal_cobranca": "web_pix",
+      "ativos": 1240,
+      "perdas": 81,
+      "churn": 0.06532258064516129
+    },
+    {
+      "mes": "2025-11",
+      "canal_cobranca": "app_store",
+      "ativos": 4387,
+      "perdas": 212,
+      "churn": 0.04832459539548666
+    },
+    {
+      "mes": "2025-11",
+      "canal_cobranca": "google_play",
+      "ativos": 4407,
+      "perdas": 239,
+      "churn": 0.05423190378942591
+    },
+    {
+      "mes": "2025-11",
+      "canal_cobranca": "web_cartao",
+      "ativos": 2708,
+      "perdas": 187,
+      "churn": 0.0690546528803545
+    },
+    {
+      "mes": "2025-11",
+      "canal_cobranca": "web_pix",
+      "ativos": 1269,
+      "perdas": 85,
+      "churn": 0.06698187549251379
+    },
+    {
+      "mes": "2025-12",
+      "canal_cobranca": "app_store",
+      "ativos": 4518,
+      "perdas": 228,
+      "churn": 0.05046480743691899
+    },
+    {
+      "mes": "2025-12",
+      "canal_cobranca": "google_play",
+      "ativos": 4465,
+      "perdas": 223,
+      "churn": 0.04994400895856663
+    },
+    {
+      "mes": "2025-12",
+      "canal_cobranca": "web_cartao",
+      "ativos": 2744,
+      "perdas": 166,
+      "churn": 0.060495626822157436
+    },
+    {
+      "mes": "2025-12",
+      "canal_cobranca": "web_pix",
+      "ativos": 1296,
+      "perdas": 78,
+      "churn": 0.06018518518518518
+    },
+    {
+      "mes": "2026-01",
+      "canal_cobranca": "app_store",
+      "ativos": 4588,
+      "perdas": 330,
+      "churn": 0.07192676547515257
+    },
+    {
+      "mes": "2026-01",
+      "canal_cobranca": "google_play",
+      "ativos": 4499,
+      "perdas": 332,
+      "churn": 0.07379417648366304
+    },
+    {
+      "mes": "2026-01",
+      "canal_cobranca": "web_cartao",
+      "ativos": 2733,
+      "perdas": 208,
+      "churn": 0.0761068422978412
+    },
+    {
+      "mes": "2026-01",
+      "canal_cobranca": "web_pix",
+      "ativos": 1320,
+      "perdas": 89,
+      "churn": 0.06742424242424243
+    },
+    {
+      "mes": "2026-02",
+      "canal_cobranca": "app_store",
+      "ativos": 4793,
+      "perdas": 268,
+      "churn": 0.055914875860630084
+    },
+    {
+      "mes": "2026-02",
+      "canal_cobranca": "google_play",
+      "ativos": 4686,
+      "perdas": 287,
+      "churn": 0.061246265471617586
+    },
+    {
+      "mes": "2026-02",
+      "canal_cobranca": "web_cartao",
+      "ativos": 2858,
+      "perdas": 186,
+      "churn": 0.06508047585724283
+    },
+    {
+      "mes": "2026-02",
+      "canal_cobranca": "web_pix",
+      "ativos": 1391,
+      "perdas": 89,
+      "churn": 0.06398274622573688
+    },
+    {
+      "mes": "2026-03",
+      "canal_cobranca": "app_store",
+      "ativos": 4968,
+      "perdas": 322,
+      "churn": 0.06481481481481481
+    },
+    {
+      "mes": "2026-03",
+      "canal_cobranca": "google_play",
+      "ativos": 4798,
+      "perdas": 311,
+      "churn": 0.06481867444768653
+    },
+    {
+      "mes": "2026-03",
+      "canal_cobranca": "web_cartao",
+      "ativos": 2919,
+      "perdas": 235,
+      "churn": 0.08050702295306612
+    },
+    {
+      "mes": "2026-03",
+      "canal_cobranca": "web_pix",
+      "ativos": 1426,
+      "perdas": 121,
+      "churn": 0.08485273492286115
+    },
+    {
+      "mes": "2026-04",
+      "canal_cobranca": "app_store",
+      "ativos": 5025,
+      "perdas": 372,
+      "churn": 0.07402985074626865
+    },
+    {
+      "mes": "2026-04",
+      "canal_cobranca": "google_play",
+      "ativos": 4883,
+      "perdas": 381,
+      "churn": 0.07802580380913372
+    },
+    {
+      "mes": "2026-04",
+      "canal_cobranca": "web_cartao",
+      "ativos": 2908,
+      "perdas": 255,
+      "churn": 0.08768913342503439
+    },
+    {
+      "mes": "2026-04",
+      "canal_cobranca": "web_pix",
+      "ativos": 1421,
+      "perdas": 146,
+      "churn": 0.10274454609429978
+    },
+    {
+      "mes": "2026-05",
+      "canal_cobranca": "app_store",
+      "ativos": 5019,
+      "perdas": 342,
+      "churn": 0.06814106395696354
+    },
+    {
+      "mes": "2026-05",
+      "canal_cobranca": "google_play",
+      "ativos": 4848,
+      "perdas": 346,
+      "churn": 0.07136963696369637
+    },
+    {
+      "mes": "2026-05",
+      "canal_cobranca": "web_cartao",
+      "ativos": 2861,
+      "perdas": 230,
+      "churn": 0.08039147151345684
+    },
+    {
+      "mes": "2026-05",
+      "canal_cobranca": "web_pix",
+      "ativos": 1391,
+      "perdas": 108,
+      "churn": 0.07764198418404025
+    },
+    {
+      "mes": "2026-06",
+      "canal_cobranca": "app_store",
+      "ativos": 5021,
+      "perdas": 247,
+      "churn": 0.049193387771360286
+    },
+    {
+      "mes": "2026-06",
+      "canal_cobranca": "google_play",
+      "ativos": 4832,
+      "perdas": 340,
+      "churn": 0.07036423841059603
+    },
+    {
+      "mes": "2026-06",
+      "canal_cobranca": "web_cartao",
+      "ativos": 2859,
+      "perdas": 181,
+      "churn": 0.06330884924798881
+    },
+    {
+      "mes": "2026-06",
+      "canal_cobranca": "web_pix",
+      "ativos": 1390,
+      "perdas": 98,
+      "churn": 0.07050359712230216
+    },
+    {
+      "mes": "2026-07",
+      "canal_cobranca": "app_store",
+      "ativos": 5061,
+      "perdas": 263,
+      "churn": 0.051966014621616284
+    },
+    {
+      "mes": "2026-07",
+      "canal_cobranca": "google_play",
+      "ativos": 4769,
+      "perdas": 364,
+      "churn": 0.07632627385196059
+    },
+    {
+      "mes": "2026-07",
+      "canal_cobranca": "web_cartao",
+      "ativos": 2862,
+      "perdas": 205,
+      "churn": 0.0716282320055905
+    },
+    {
+      "mes": "2026-07",
+      "canal_cobranca": "web_pix",
+      "ativos": 1367,
+      "perdas": 116,
+      "churn": 0.08485735186539868
+    },
+    {
+      "mes": "2026-08",
+      "canal_cobranca": "app_store",
+      "ativos": 5119,
+      "perdas": 287,
+      "churn": 0.056065637819886695
+    },
+    {
+      "mes": "2026-08",
+      "canal_cobranca": "google_play",
+      "ativos": 4712,
+      "perdas": 279,
+      "churn": 0.05921052631578947
+    },
+    {
+      "mes": "2026-08",
+      "canal_cobranca": "web_cartao",
+      "ativos": 2867,
+      "perdas": 192,
+      "churn": 0.06696895709801186
+    },
+    {
+      "mes": "2026-08",
+      "canal_cobranca": "web_pix",
+      "ativos": 1334,
+      "perdas": 76,
+      "churn": 0.05697151424287856
+    },
+    {
+      "mes": "2026-09",
+      "canal_cobranca": "app_store",
+      "ativos": 5228,
+      "perdas": 240,
+      "churn": 0.045906656465187455
+    },
+    {
+      "mes": "2026-09",
+      "canal_cobranca": "google_play",
+      "ativos": 4810,
+      "perdas": 235,
+      "churn": 0.04885654885654886
+    },
+    {
+      "mes": "2026-09",
+      "canal_cobranca": "web_cartao",
+      "ativos": 2920,
+      "perdas": 173,
+      "churn": 0.05924657534246575
+    },
+    {
+      "mes": "2026-09",
+      "canal_cobranca": "web_pix",
+      "ativos": 1361,
+      "perdas": 66,
+      "churn": 0.048493754592211606
+    }
+  ],
+  "media_por_plano": {
+    "anual_2025": 0.02630220452768435,
+    "anual_2026": 0.03325340802919669,
+    "mensal_2025": 0.08971062009303087,
+    "mensal_2026": 0.10826960653619423
+  },
+  "media_por_canal": {
+    "app_store_2025": 0.05403281520243298,
+    "app_store_2026": 0.05977322972576449,
+    "google_play_2025": 0.05352987432734733,
+    "google_play_2026": 0.06711246051229913,
+    "web_cartao_2025": 0.061211305064824355,
+    "web_cartao_2026": 0.07232528441563314,
+    "web_pix_2025": 0.062158006218906964,
+    "web_pix_2026": 0.0730524968526635
+  },
+  "mix_mensal_na_base": {
+    "2025": 0.46808842884868496,
+    "2026": 0.4363314183095346
+  },
+  "anual_nao_renovacao_mensal": [
+    {
+      "mes": "2025-01",
+      "com_renovacao": 224,
+      "saidas": 81,
+      "nao_renovacao": 0.36160714285714285
+    },
+    {
+      "mes": "2025-02",
+      "com_renovacao": 224,
+      "saidas": 86,
+      "nao_renovacao": 0.38392857142857145
+    },
+    {
+      "mes": "2025-03",
+      "com_renovacao": 230,
+      "saidas": 91,
+      "nao_renovacao": 0.39565217391304347
+    },
+    {
+      "mes": "2025-04",
+      "com_renovacao": 241,
+      "saidas": 82,
+      "nao_renovacao": 0.34024896265560167
+    },
+    {
+      "mes": "2025-05",
+      "com_renovacao": 207,
+      "saidas": 94,
+      "nao_renovacao": 0.45410628019323673
+    },
+    {
+      "mes": "2025-06",
+      "com_renovacao": 222,
+      "saidas": 108,
+      "nao_renovacao": 0.4864864864864865
+    },
+    {
+      "mes": "2025-07",
+      "com_renovacao": 408,
+      "saidas": 184,
+      "nao_renovacao": 0.45098039215686275
+    },
+    {
+      "mes": "2025-08",
+      "com_renovacao": 495,
+      "saidas": 228,
+      "nao_renovacao": 0.46060606060606063
+    },
+    {
+      "mes": "2025-09",
+      "com_renovacao": 549,
+      "saidas": 251,
+      "nao_renovacao": 0.45719489981785066
+    },
+    {
+      "mes": "2025-10",
+      "com_renovacao": 534,
+      "saidas": 252,
+      "nao_renovacao": 0.47191011235955055
+    },
+    {
+      "mes": "2025-11",
+      "com_renovacao": 523,
+      "saidas": 211,
+      "nao_renovacao": 0.40344168260038243
+    },
+    {
+      "mes": "2025-12",
+      "com_renovacao": 469,
+      "saidas": 215,
+      "nao_renovacao": 0.4584221748400853
+    },
+    {
+      "mes": "2026-01",
+      "com_renovacao": 670,
+      "saidas": 291,
+      "nao_renovacao": 0.4343283582089552
+    },
+    {
+      "mes": "2026-02",
+      "com_renovacao": 572,
+      "saidas": 239,
+      "nao_renovacao": 0.4178321678321678
+    },
+    {
+      "mes": "2026-03",
+      "com_renovacao": 600,
+      "saidas": 263,
+      "nao_renovacao": 0.43833333333333335
+    },
+    {
+      "mes": "2026-04",
+      "com_renovacao": 496,
+      "saidas": 213,
+      "nao_renovacao": 0.42943548387096775
+    },
+    {
+      "mes": "2026-05",
+      "com_renovacao": 467,
+      "saidas": 208,
+      "nao_renovacao": 0.44539614561027835
+    },
+    {
+      "mes": "2026-06",
+      "com_renovacao": 449,
+      "saidas": 194,
+      "nao_renovacao": 0.43207126948775054
+    },
+    {
+      "mes": "2026-07",
+      "com_renovacao": 569,
+      "saidas": 266,
+      "nao_renovacao": 0.46748681898066785
+    },
+    {
+      "mes": "2026-08",
+      "com_renovacao": 644,
+      "saidas": 294,
+      "nao_renovacao": 0.45652173913043476
+    },
+    {
+      "mes": "2026-09",
+      "com_renovacao": 717,
+      "saidas": 326,
+      "nao_renovacao": 0.45467224546722457
+    }
+  ],
+  "anual_nao_renovacao_ano": {
+    "2025": 0.43527508090614886,
+    "2026": 0.4425154320987654
+  },
+  "anual_share_saidas_no_aniversario": 0.9713953488372093,
+  "composicao_perdas_n": {
+    "2025": {
+      "chargeback": 51,
+      "falha de pagamento": 586,
+      "reembolso": 39,
+      "voluntário": 6883
+    },
+    "2026": {
+      "chargeback": 58,
+      "falha de pagamento": 575,
+      "reembolso": 32,
+      "voluntário": 7655
+    }
+  },
+  "composicao_perdas_share": {
+    "2025": {
+      "chargeback": 0.0067469241963222645,
+      "falha de pagamento": 0.07752348194205583,
+      "reembolso": 0.005159412620717026,
+      "voluntário": 0.9105701812409048
+    },
+    "2026": {
+      "chargeback": 0.0069711538461538465,
+      "falha de pagamento": 0.06911057692307693,
+      "reembolso": 0.0038461538461538464,
+      "voluntário": 0.9200721153846154
+    }
+  },
+  "composicao_taxa_media_mensal": {
+    "2025": {
+      "chargeback": 0.0003956122691786826,
+      "falha de pagamento": 0.004341532748529676,
+      "reembolso": 0.00027468137801603653,
+      "voluntário": 0.051210807861906515
+    },
+    "2026": {
+      "chargeback": 0.0004596371794063235,
+      "falha de pagamento": 0.004565182810846469,
+      "reembolso": 0.0002528481023561737,
+      "voluntário": 0.06087727332200042
+    }
+  },
+  "composicao_por_plano_n": {
+    "2025_anual": {
+      "chargeback": 12,
+      "falha de pagamento": 40,
+      "reembolso": 39,
+      "voluntário": 1855
+    },
+    "2025_mensal": {
+      "chargeback": 39,
+      "falha de pagamento": 546,
+      "reembolso": 0,
+      "voluntário": 5028
+    },
+    "2026_anual": {
+      "chargeback": 17,
+      "falha de pagamento": 70,
+      "reembolso": 32,
+      "voluntário": 2235
+    },
+    "2026_mensal": {
+      "chargeback": 41,
+      "falha de pagamento": 505,
+      "reembolso": 0,
+      "voluntário": 5420
+    }
+  },
+  "did": [
+    {
+      "spec": "A. principal: pré jan/25–fev/26, pós mar–set/26",
+      "desfecho": "perdeu",
+      "coef": 0.016338756072892254,
+      "ic95_lo": 0.012330979042588747,
+      "ic95_hi": 0.02034653310319576,
+      "p": 1.3460188449768124e-15,
+      "n": 260328,
+      "mensal_pre": 0.09104919818778481,
+      "mensal_pos": 0.11095719953983049,
+      "anual_pre": 0.02898399200762064,
+      "anual_pos": 0.032011492214379454
+    },
+    {
+      "spec": "B. sazonal: mar–set/25 × mar–set/26",
+      "desfecho": "perdeu",
+      "coef": 0.014706347782089223,
+      "ic95_lo": 0.010104485939803167,
+      "ic95_hi": 0.01930820962437528,
+      "p": 3.7635225818371154e-10,
+      "n": 177295,
+      "mensal_pre": 0.08926522807975963,
+      "mensal_pos": 0.11095719953983049,
+      "anual_pre": 0.02560782621205582,
+      "anual_pos": 0.032011492214379454
+    },
+    {
+      "spec": "C. pós só mar–jul/26 (antes da campanha)",
+      "desfecho": "perdeu",
+      "coef": 0.03170963625996032,
+      "ic95_lo": 0.02712385978065636,
+      "ic95_hi": 0.036295412739264274,
+      "p": 7.634764908310933e-42,
+      "n": 231977,
+      "mensal_pre": 0.09104919818778481,
+      "mensal_pos": 0.123474771013367,
+      "anual_pre": 0.02898399200762064,
+      "anual_pos": 0.029397699529334777
+    },
+    {
+      "spec": "D. desfecho: desligou a renovação no mês",
+      "desfecho": "desligou",
+      "coef": 0.01372325361359804,
+      "ic95_lo": 0.009187001244404906,
+      "ic95_hi": 0.018259505982791174,
+      "p": 3.0411380415031142e-09,
+      "n": 223325,
+      "mensal_pre": 0.08568623655319267,
+      "mensal_pos": 0.10175127466193748,
+      "anual_pre": 0.060152503499836175,
+      "anual_pos": 0.062393083360303296
+    },
+    {
+      "spec": "E. anual só no mês de renovação (não renovação)",
+      "desfecho": "perdeu",
+      "coef": 0.0016773007943563132,
+      "ic95_lo": -0.018520177314128947,
+      "ic95_hi": 0.021874778902841573,
+      "p": 0.8707032084485476,
+      "n": 127370,
+      "mensal_pre": 0.09104919818778481,
+      "mensal_pos": 0.11095719953983049,
+      "anual_pre": 0.4333692528735632,
+      "anual_pos": 0.4474885844748858
+    }
+  ],
+  "did_principal": {
+    "spec": "A. principal: pré jan/25–fev/26, pós mar–set/26",
+    "desfecho": "perdeu",
+    "coef": 0.016338756072892254,
+    "ic95_lo": 0.012330979042588747,
+    "ic95_hi": 0.02034653310319576,
+    "p": 1.3460188449768124e-15,
+    "n": 260328,
+    "mensal_pre": 0.09104919818778481,
+    "mensal_pos": 0.11095719953983049,
+    "anual_pre": 0.02898399200762064,
+    "anual_pos": 0.032011492214379454
+  },
+  "did_agregado_wls": {
+    "coef": 0.01633875607288682,
+    "ic95_lo": -0.007203583058550334,
+    "ic95_hi": 0.03988109520432398,
+    "p": 0.17375207928870662,
+    "n_celulas": 42
+  },
+  "did_estudo_evento": [
+    {
+      "mes": "2025-01",
+      "coef": 0.02927848756915936,
+      "lo": 0.01617082105372101,
+      "hi": 0.04238615408459771
+    },
+    {
+      "mes": "2025-02",
+      "coef": 0.018262261694116214,
+      "lo": 0.005882704018391258,
+      "hi": 0.030641819369841172
+    },
+    {
+      "mes": "2025-03",
+      "coef": 0.019771503866429667,
+      "lo": 0.007598167717714368,
+      "hi": 0.031944840015144964
+    },
+    {
+      "mes": "2025-04",
+      "coef": 0.01415929817215604,
+      "lo": 0.0024046228776291746,
+      "hi": 0.025913973466682907
+    },
+    {
+      "mes": "2025-05",
+      "coef": 0.011307511006313007,
+      "lo": -0.00041964006669445095,
+      "hi": 0.023034662079320464
+    },
+    {
+      "mes": "2025-06",
+      "coef": 0.009757698905768554,
+      "lo": -0.0019095214631883826,
+      "hi": 0.021424919274725493
+    },
+    {
+      "mes": "2025-07",
+      "coef": 0.0026949462681728144,
+      "lo": -0.009341010722511589,
+      "hi": 0.014730903258857217
+    },
+    {
+      "mes": "2025-08",
+      "coef": 0.0068105232653117515,
+      "lo": -0.005558404894105021,
+      "hi": 0.019179451424728523
+    },
+    {
+      "mes": "2025-09",
+      "coef": -0.014443058096931853,
+      "lo": -0.026395700983492348,
+      "hi": -0.0024904152103713585
+    },
+    {
+      "mes": "2025-10",
+      "coef": -0.010974262130047598,
+      "lo": -0.02288884063308471,
+      "hi": 0.0009403163729895143
+    },
+    {
+      "mes": "2025-11",
+      "coef": -0.002946608539738053,
+      "lo": -0.014626533829825487,
+      "hi": 0.008733316750349381
+    },
+    {
+      "mes": "2025-12",
+      "coef": -0.008892921521689592,
+      "lo": -0.020362595196067257,
+      "hi": 0.0025767521526880704
+    },
+    {
+      "mes": "2026-01",
+      "coef": 0.0118108806427941,
+      "lo": -0.0005229042358967373,
+      "hi": 0.024144665521484938
+    },
+    {
+      "mes": "2026-02",
+      "coef": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+    },
+    {
+      "mes": "2026-03",
+      "coef": 0.01975996236724092,
+      "lo": 0.007768804301252572,
+      "hi": 0.031751120433229266
+    },
+    {
+      "mes": "2026-04",
+      "coef": 0.059333248167196276,
+      "lo": 0.046866251453471966,
+      "hi": 0.07180024488092059
+    },
+    {
+      "mes": "2026-05",
+      "coef": 0.04773890332014102,
+      "lo": 0.03543290643505363,
+      "hi": 0.0600449002052284
+    },
+    {
+      "mes": "2026-06",
+      "coef": 0.02968763356901851,
+      "lo": 0.01777243266117439,
+      "hi": 0.04160283447686263
+    },
+    {
+      "mes": "2026-07",
+      "coef": 0.026780289048733336,
+      "lo": 0.014570197738029643,
+      "hi": 0.03899038035943703
+    },
+    {
+      "mes": "2026-08",
+      "coef": -0.0013318923149037779,
+      "lo": -0.013128409237261645,
+      "hi": 0.01046462460745409
+    },
+    {
+      "mes": "2026-09",
+      "coef": -0.0332199429810898,
+      "lo": -0.04433399519924914,
+      "hi": -0.022105890762930465
+    }
+  ],
+  "did_pre_wald_p": 6.575819568013484e-16,
+  "did_pre_tendencia_pp_mes": -0.002218026956335545,
+  "did_pre_tendencia_p": 0.0004959551131850639,
+  "tempo_casa": [
+    {
+      "ano": 2025,
+      "casa": "0–3m",
+      "n": 34381,
+      "churn": 0.05276169977603909,
+      "share_base": 0.255656932949636
+    },
+    {
+      "ano": 2025,
+      "casa": "3–6m",
+      "n": 27938,
+      "churn": 0.05895196506550218,
+      "share_base": 0.20774681925327743
+    },
+    {
+      "ano": 2025,
+      "casa": "6–12m",
+      "n": 33484,
+      "churn": 0.06773384302950664,
+      "share_base": 0.24898684572541846
+    },
+    {
+      "ano": 2025,
+      "casa": "12–24m",
+      "n": 13215,
+      "churn": 0.0522890654559213,
+      "share_base": 0.09826666964106454
+    },
+    {
+      "ano": 2025,
+      "casa": "24m+",
+      "n": 25463,
+      "churn": 0.04473157129953265,
+      "share_base": 0.18934273243060357
+    },
+    {
+      "ano": 2026,
+      "casa": "0–3m",
+      "n": 26724,
+      "churn": 0.07397844634036821,
+      "share_base": 0.21235309542539751
+    },
+    {
+      "ano": 2026,
+      "casa": "3–6m",
+      "n": 22305,
+      "churn": 0.0665321676754091,
+      "share_base": 0.17723902834394145
+    },
+    {
+      "ano": 2026,
+      "casa": "6–12m",
+      "n": 33237,
+      "churn": 0.09218641875018804,
+      "share_base": 0.26410641493241793
+    },
+    {
+      "ano": 2026,
+      "casa": "12–24m",
+      "n": 28039,
+      "churn": 0.04372481186918221,
+      "share_base": 0.222802291671633
+    },
+    {
+      "ano": 2026,
+      "casa": "24m+",
+      "n": 15542,
+      "churn": 0.03661047484236263,
+      "share_base": 0.12349916962661009
+    }
+  ],
+  "tempo_casa_padronizado": {
+    "churn_2025": 0.056208683754582434,
+    "churn_2026": 0.06611202491914785,
+    "churn_2026_mix_2025": 0.06691677351698305
+  },
+  "aquisicao": [
+    {
+      "canal_aquisicao": "google_ads",
+      "ano": 2025,
+      "n": 15885,
+      "churn": 0.05363550519357885,
+      "share_base": 0.1181207754255248
+    },
+    {
+      "canal_aquisicao": "google_ads",
+      "ano": 2026,
+      "n": 13850,
+      "churn": 0.06411552346570397,
+      "share_base": 0.1100542722512257
+    },
+    {
+      "canal_aquisicao": "indicacao",
+      "ano": 2025,
+      "n": 20623,
+      "churn": 0.05178683993599379,
+      "share_base": 0.15335251819959697
+    },
+    {
+      "canal_aquisicao": "indicacao",
+      "ano": 2026,
+      "n": 19261,
+      "churn": 0.058563937490265304,
+      "share_base": 0.15305092691919553
+    },
+    {
+      "canal_aquisicao": "influenciador",
+      "ano": 2025,
+      "n": 16205,
+      "churn": 0.07547053378586856,
+      "share_base": 0.12050029372178969
+    },
+    {
+      "canal_aquisicao": "influenciador",
+      "ano": 2026,
+      "n": 17369,
+      "churn": 0.09004548333237376,
+      "share_base": 0.1380167981755624
+    },
+    {
+      "canal_aquisicao": "meta_ads",
+      "ano": 2025,
+      "n": 24523,
+      "churn": 0.05598825592301105,
+      "share_base": 0.18235289743532543
+    },
+    {
+      "canal_aquisicao": "meta_ads",
+      "ano": 2026,
+      "n": 21695,
+      "churn": 0.06619036644388109,
+      "share_base": 0.17239187267078276
+    },
+    {
+      "canal_aquisicao": "organico",
+      "ano": 2025,
+      "n": 43936,
+      "churn": 0.053532410779315365,
+      "share_base": 0.32670786207717073
+    },
+    {
+      "canal_aquisicao": "organico",
+      "ano": 2026,
+      "n": 41037,
+      "churn": 0.06233399127616541,
+      "share_base": 0.32608643829411904
+    },
+    {
+      "canal_aquisicao": "parceria_corporativa",
+      "ano": 2025,
+      "n": 13309,
+      "churn": 0.05191975355022917,
+      "share_base": 0.09896565314059236
+    },
+    {
+      "canal_aquisicao": "parceria_corporativa",
+      "ano": 2026,
+      "n": 12635,
+      "churn": 0.0590423426988524,
+      "share_base": 0.10039969168911456
+    }
+  ],
+  "cupom_primeira_renovacao": [
+    {
+      "cupom": "com cupom R$ 239,90",
+      "ano": 2025,
+      "n": 220,
+      "nao_renov": 0.5318181818181819
+    },
+    {
+      "cupom": "com cupom R$ 239,90",
+      "ano": 2026,
+      "n": 328,
+      "nao_renov": 0.5457317073170732
+    },
+    {
+      "cupom": "sem cupom",
+      "ano": 2025,
+      "n": 2110,
+      "nao_renov": 0.46161137440758293
+    },
+    {
+      "cupom": "sem cupom",
+      "ano": 2026,
+      "n": 3283,
+      "nao_renov": 0.47578434358818156
+    }
+  ],
+  "cupom_share_primeiras_renovacoes": {
+    "2025": 0.0944206008583691,
+    "2026": 0.09083356410966491
+  },
+  "cupom_saidas_2026_primeira_renovacao": 179,
+  "uso_mes_anterior": [
+    {
+      "ano": 2025,
+      "freq": "1–3",
+      "n": 40579,
+      "churn": 0.062446092806624116,
+      "share_base": 0.3718784079766127
+    },
+    {
+      "ano": 2025,
+      "freq": "4–7",
+      "n": 25031,
+      "churn": 0.05209540170188966,
+      "share_base": 0.2293917649538577
+    },
+    {
+      "ano": 2025,
+      "freq": "8–11",
+      "n": 18122,
+      "churn": 0.037413089063017324,
+      "share_base": 0.16607556887434818
+    },
+    {
+      "ano": 2025,
+      "freq": "12+",
+      "n": 25387,
+      "churn": 0.02934572812856974,
+      "share_base": 0.2326542581951814
+    },
+    {
+      "ano": 2026,
+      "freq": "0",
+      "n": 15041,
+      "churn": 0.11023203244465128,
+      "share_base": 0.12401164180827294
+    },
+    {
+      "ano": 2026,
+      "freq": "1–3",
+      "n": 39832,
+      "churn": 0.07504016870857602,
+      "share_base": 0.3284111240281316
+    },
+    {
+      "ano": 2026,
+      "freq": "4–7",
+      "n": 25052,
+      "churn": 0.0573606897652882,
+      "share_base": 0.2065514028708765
+    },
+    {
+      "ano": 2026,
+      "freq": "8–11",
+      "n": 17867,
+      "churn": 0.048245368556556784,
+      "share_base": 0.14731174816756948
+    },
+    {
+      "ano": 2026,
+      "freq": "12+",
+      "n": 23495,
+      "churn": 0.03587997446265163,
+      "share_base": 0.19371408312514943
+    }
+  ],
+  "uso_mes_anterior_por_plano": [
+    {
+      "plano": "anual",
+      "freq": "0",
+      "n": 13778,
+      "churn": 0.08600667731165626
+    },
+    {
+      "plano": "anual",
+      "freq": "1–3",
+      "n": 42192,
+      "churn": 0.027161547212741752
+    },
+    {
+      "plano": "anual",
+      "freq": "4–7",
+      "n": 23286,
+      "churn": 0.007042858369835953
+    },
+    {
+      "plano": "anual",
+      "freq": "8–11",
+      "n": 16492,
+      "churn": 0.004062575794324521
+    },
+    {
+      "plano": "anual",
+      "freq": "12+",
+      "n": 23160,
+      "churn": 0.0031951640759930915
+    },
+    {
+      "plano": "mensal",
+      "freq": "0",
+      "n": 1263,
+      "churn": 0.3745051464766429
+    },
+    {
+      "plano": "mensal",
+      "freq": "1–3",
+      "n": 38219,
+      "churn": 0.1145241895392344
+    },
+    {
+      "plano": "mensal",
+      "freq": "4–7",
+      "n": 26797,
+      "churn": 0.09616748143448893
+    },
+    {
+      "plano": "mensal",
+      "freq": "8–11",
+      "n": 19497,
+      "churn": 0.07555008462840437
+    },
+    {
+      "plano": "mensal",
+      "freq": "12+",
+      "n": 25722,
+      "churn": 0.05886011974185522
+    }
+  ],
+  "uso_padronizado": {
+    "churn_2026": 0.0642195783554709,
+    "churn_2026_mix_uso_2025": 0.057423894209124846,
+    "churn_2025": 0.048213418378100975
+  },
+  "uso_atividades_medias": {
+    "2025": 7.572842493058038,
+    "2026": 6.460395590623892
+  },
+  "pesquisa": {
+    "respostas_total": 643,
+    "respostas_encerradas_jun_set": 354,
+    "respostas_ainda_ativas_em_30_09": 289,
+    "encerradas_jun_set_total": 3389,
+    "encerradas_jun_set_loja": 2271,
+    "encerradas_jun_set_site": 1118,
+    "taxa_resposta_sobre_total": 0.10445559161994689,
+    "taxa_resposta_sobre_site": 0.31663685152057247
+  },
+  "pesquisa_motivos_encerradas": {
+    "preco": {
+      "n": 155,
+      "share": 0.4378531073446328
+    },
+    "outro": {
+      "n": 113,
+      "share": 0.3192090395480226
+    },
+    "nao_uso": {
+      "n": 44,
+      "share": 0.12429378531073447
+    },
+    "outro_app": {
+      "n": 21,
+      "share": 0.059322033898305086
+    },
+    "problema_tecnico": {
+      "n": 15,
+      "share": 0.0423728813559322
+    },
+    "saude": {
+      "n": 6,
+      "share": 0.01694915254237288
+    }
+  },
+  "pesquisa_motivos_todas": {
+    "preco": {
+      "n": 264,
+      "share": 0.4105754276827372
+    },
+    "outro": {
+      "n": 223,
+      "share": 0.3468118195956454
+    },
+    "nao_uso": {
+      "n": 81,
+      "share": 0.12597200622083982
+    },
+    "outro_app": {
+      "n": 34,
+      "share": 0.05287713841368585
+    },
+    "problema_tecnico": {
+      "n": 27,
+      "share": 0.041990668740279936
+    },
+    "saude": {
+      "n": 14,
+      "share": 0.02177293934681182
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "reconciliacao": [
+    {
+      "data": "2025-01-01",
+      "ativos": 8540,
+      "enunciado": 8540,
+      "bate": true
+    },
+    {
+      "data": "2026-04-01",
+      "ativos": 14237,
+      "enunciado": 14237,
+      "bate": true
+    },
+    {
+      "data": "2026-09-01",
+      "ativos": 14319,
+      "enunciado": 14319,
+      "bate": true
+    },
+    {
+      "data": "2026-10-01",
+      "ativos": 14753,
+      "enunciado": 14753,
+      "bate": true
+    }
+  ],
+  "churn_medio_2025": 0.05622263425763091,
+  "churn_medio_2026": 0.0661549414146094,
+  "churn_abr26": 0.08105640233195195,
+  "perdas_abr26": 1154,
+  "ativos_abr26": 14237,
+  "ativos_30_09": 14753,
+  "publico_P1": 6107,
+  "publico_P2": 6396,
+  "publico_R": 2250,
+  "publico_R_anual": 2082,
+  "publico_R_mensal": 168,
+  "P2_renova_ate_29_11": 821,
+  "anual_total": 8478,
+  "anual_renova_ate_29_11": 1353,
+  "anual_rotulo_60d_vazio_pct": 0.840410474168436,
+  "P2_sem_renovacao_60d_pct": 0.8716385240775485,
+  "plano_pct": {
+    "anual": 0.5746627804514336,
+    "mensal": 0.4253372195485664
+  },
+  "canal_pct": {
+    "app_store": 0.36568833457601846,
+    "google_play": 0.33647393750423643,
+    "web_cartao": 0.20294177455432794,
+    "web_pix": 0.0948959533654172
+  },
+  "retrato_bate_renovacao": true
+}
