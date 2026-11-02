@@ -1,0 +1,407 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+  "config": {
+    "axis": {
+      "domainColor": "#DCE3DF",
+      "gridColor": "#DCE3DF",
+      "labelColor": "#4A5A68",
+      "labelFont": "Archivo",
+      "labelFontSize": 12,
+      "tickColor": "#DCE3DF",
+      "titleColor": "#4A5A68",
+      "titleFont": "Archivo",
+      "titleFontSize": 12,
+      "titleFontWeight": 600
+    },
+    "background": "#FFFFFF",
+    "font": "Archivo",
+    "header": {
+      "labelColor": "#0D1B2A",
+      "labelFont": "Archivo",
+      "labelFontSize": 13,
+      "titleFontSize": 13
+    },
+    "legend": {
+      "labelColor": "#0D1B2A",
+      "labelFont": "Archivo",
+      "labelFontSize": 12,
+      "titleColor": "#4A5A68",
+      "titleFont": "Archivo",
+      "titleFontSize": 12
+    },
+    "range": {
+      "category": [
+        "#00876A",
+        "#C43B15",
+        "#3A5BD9",
+        "#8A939C"
+      ]
+    },
+    "text": {
+      "color": "#0D1B2A",
+      "font": "Archivo",
+      "fontSize": 12
+    },
+    "title": {
+      "anchor": "start",
+      "color": "#0D1B2A",
+      "font": "Archivo",
+      "fontSize": 18,
+      "fontWeight": 700,
+      "subtitleColor": "#4A5A68",
+      "subtitleFontSize": 13
+    },
+    "view": {
+      "stroke": null
+    }
+  },
+  "data": {
+    "name": "data-c7f7d51c6634475e277a6e767fdd5851"
+  },
+  "datasets": {
+    "data-c7f7d51c6634475e277a6e767fdd5851": [
+      {
+        "persona": "Rotina firme",
+        "var": "dias_ativos_mes",
+        "variavel": "Dias ativos/mês",
+        "z": 0.4284797265957219
+      },
+      {
+        "persona": "Treina em companhia",
+        "var": "dias_ativos_mes",
+        "variavel": "Dias ativos/mês",
+        "z": 0.5205150307725585
+      },
+      {
+        "persona": "Perdendo o ritmo",
+        "var": "dias_ativos_mes",
+        "variavel": "Dias ativos/mês",
+        "z": -0.3511595066949613
+      },
+      {
+        "persona": "Em pausa",
+        "var": "dias_ativos_mes",
+        "variavel": "Dias ativos/mês",
+        "z": -2.010873872257681
+      },
+      {
+        "persona": "Rotina firme",
+        "var": "tendencia",
+        "variavel": "Tendência (último mês)",
+        "z": 0.26124207321273707
+      },
+      {
+        "persona": "Treina em companhia",
+        "var": "tendencia",
+        "variavel": "Tendência (último mês)",
+        "z": 0.10867468803694096
+      },
+      {
+        "persona": "Perdendo o ritmo",
+        "var": "tendencia",
+        "variavel": "Tendência (último mês)",
+        "z": -2.275909377393937
+      },
+      {
+        "persona": "Em pausa",
+        "var": "tendencia",
+        "variavel": "Tendência (último mês)",
+        "z": 0.2567400366929948
+      },
+      {
+        "persona": "Rotina firme",
+        "var": "minutos_mes",
+        "variavel": "Minutos/mês",
+        "z": 0.39218408213969375
+      },
+      {
+        "persona": "Treina em companhia",
+        "var": "minutos_mes",
+        "variavel": "Minutos/mês",
+        "z": 0.45366560104281695
+      },
+      {
+        "persona": "Perdendo o ritmo",
+        "var": "minutos_mes",
+        "variavel": "Minutos/mês",
+        "z": -0.05038122378555394
+      },
+      {
+        "persona": "Em pausa",
+        "var": "minutos_mes",
+        "variavel": "Minutos/mês",
+        "z": -2.0174211107246296
+      },
+      {
+        "persona": "Rotina firme",
+        "var": "pct_ar_livre",
+        "variavel": "% ao ar livre",
+        "z": -0.08081873579595629
+      },
+      {
+        "persona": "Treina em companhia",
+        "var": "pct_ar_livre",
+        "variavel": "% ao ar livre",
+        "z": -0.02844439241914869
+      },
+      {
+        "persona": "Perdendo o ritmo",
+        "var": "pct_ar_livre",
+        "variavel": "% ao ar livre",
+        "z": 0.31385669088286733
+      },
+      {
+        "persona": "Em pausa",
+        "var": "pct_ar_livre",
+        "variavel": "% ao ar livre",
+        "z": 0.18515965483776156
+      },
+      {
+        "persona": "Rotina firme",
+        "var": "sessoes_app_mes",
+        "variavel": "Sessões no app/mês",
+        "z": 0.3300299371216119
+      },
+      {
+        "persona": "Treina em companhia",
+        "var": "sessoes_app_mes",
+        "variavel": "Sessões no app/mês",
+        "z": 0.37906382853702775
+      },
+      {
+        "persona": "Perdendo o ritmo",
+        "var": "sessoes_app_mes",
+        "variavel": "Sessões no app/mês",
+        "z": -0.45417277727347516
+      },
+      {
+        "persona": "Em pausa",
+        "var": "sessoes_app_mes",
+        "variavel": "Sessões no app/mês",
+        "z": -1.415565759784965
+      },
+      {
+        "persona": "Rotina firme",
+        "var": "conexoes",
+        "variavel": "Conexões (seguidores + seguindo)",
+        "z": -0.07536057813970992
+      },
+      {
+        "persona": "Treina em companhia",
+        "var": "conexoes",
+        "variavel": "Conexões (seguidores + seguindo)",
+        "z": 0.5311817900388136
+      },
+      {
+        "persona": "Perdendo o ritmo",
+        "var": "conexoes",
+        "variavel": "Conexões (seguidores + seguindo)",
+        "z": 0.10861158789436004
+      },
+      {
+        "persona": "Em pausa",
+        "var": "conexoes",
+        "variavel": "Conexões (seguidores + seguindo)",
+        "z": 0.09797367205364459
+      },
+      {
+        "persona": "Rotina firme",
+        "var": "posts_3m",
+        "variavel": "Posts no feed (3 meses)",
+        "z": 0.12420485561347519
+      },
+      {
+        "persona": "Treina em companhia",
+        "var": "posts_3m",
+        "variavel": "Posts no feed (3 meses)",
+        "z": 0.2583846074195344
+      },
+      {
+        "persona": "Perdendo o ritmo",
+        "var": "posts_3m",
+        "variavel": "Posts no feed (3 meses)",
+        "z": 0.07799522140662843
+      },
+      {
+        "persona": "Em pausa",
+        "var": "posts_3m",
+        "variavel": "Posts no feed (3 meses)",
+        "z": -0.744275003897166
+      },
+      {
+        "persona": "Rotina firme",
+        "var": "treinos_companhia_3m",
+        "variavel": "Treinos com companhia (3 meses)",
+        "z": -0.21857783989596768
+      },
+      {
+        "persona": "Treina em companhia",
+        "var": "treinos_companhia_3m",
+        "variavel": "Treinos com companhia (3 meses)",
+        "z": 3.941409942395104
+      },
+      {
+        "persona": "Perdendo o ritmo",
+        "var": "treinos_companhia_3m",
+        "variavel": "Treinos com companhia (3 meses)",
+        "z": -0.1840071352271724
+      },
+      {
+        "persona": "Em pausa",
+        "var": "treinos_companhia_3m",
+        "variavel": "Treinos com companhia (3 meses)",
+        "z": -0.23754267126743703
+      }
+    ]
+  },
+  "facet": {
+    "column": {
+      "field": "persona",
+      "header": {
+        "labelColor": "#0D1B2A",
+        "labelExpr": "datum.value == 'Treina em companhia' ? ['Treina em', 'companhia'] : datum.value == 'Perdendo o ritmo' ? ['Perdendo', 'o ritmo'] : datum.value",
+        "labelFontSize": 13,
+        "labelFontWeight": 700
+      },
+      "sort": [
+        "Rotina firme",
+        "Treina em companhia",
+        "Perdendo o ritmo",
+        "Em pausa"
+      ],
+      "title": null,
+      "type": "nominal"
+    }
+  },
+  "spacing": 18,
+  "spec": {
+    "height": 230,
+    "layer": [
+      {
+        "encoding": {
+          "color": {
+            "field": "persona",
+            "legend": null,
+            "scale": {
+              "domain": [
+                "Rotina firme",
+                "Treina em companhia",
+                "Perdendo o ritmo",
+                "Em pausa"
+              ],
+              "range": [
+                "#C08000",
+                "#6A4BC9",
+                "#1C86B8",
+                "#C2417F"
+              ]
+            },
+            "type": "nominal"
+          },
+          "x": {
+            "axis": {
+              "labelFontSize": 12,
+              "titleFontSize": 12,
+              "values": [
+                -2,
+                0,
+                2,
+                4
+              ]
+            },
+            "field": "z",
+            "scale": {
+              "domain": [
+                -2.5,
+                4.5
+              ]
+            },
+            "title": "Desvios-padrão",
+            "type": "quantitative"
+          },
+          "y": {
+            "axis": {
+              "labelFontSize": 12,
+              "labelLimit": 230
+            },
+            "field": "variavel",
+            "sort": [
+              "Dias ativos/mês",
+              "Tendência (último mês)",
+              "Minutos/mês",
+              "% ao ar livre",
+              "Sessões no app/mês",
+              "Conexões (seguidores + seguindo)",
+              "Posts no feed (3 meses)",
+              "Treinos com companhia (3 meses)"
+            ],
+            "title": null,
+            "type": "nominal"
+          }
+        },
+        "mark": {
+          "height": 14,
+          "type": "bar"
+        }
+      },
+      {
+        "encoding": {
+          "x": {
+            "datum": 0
+          }
+        },
+        "mark": {
+          "color": "#4A5A68",
+          "strokeWidth": 1,
+          "type": "rule"
+        }
+      },
+      {
+        "encoding": {
+          "text": {
+            "field": "z",
+            "format": "+.1f",
+            "type": "quantitative"
+          },
+          "x": {
+            "field": "zpos",
+            "type": "quantitative"
+          },
+          "y": {
+            "axis": {
+              "labelFontSize": 12,
+              "labelLimit": 230
+            },
+            "field": "variavel",
+            "sort": [
+              "Dias ativos/mês",
+              "Tendência (último mês)",
+              "Minutos/mês",
+              "% ao ar livre",
+              "Sessões no app/mês",
+              "Conexões (seguidores + seguindo)",
+              "Posts no feed (3 meses)",
+              "Treinos com companhia (3 meses)"
+            ],
+            "title": null,
+            "type": "nominal"
+          }
+        },
+        "mark": {
+          "align": "left",
+          "color": "#0D1B2A",
+          "dx": 3,
+          "fontSize": 12,
+          "type": "text"
+        },
+        "transform": [
+          {
+            "as": "zpos",
+            "calculate": "max(datum.z, 0)"
+          }
+        ]
+      }
+    ],
+    "width": 112
+  }
+}

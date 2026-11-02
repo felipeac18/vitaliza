@@ -97,13 +97,24 @@ def svg(name: str, cls: str = "", alvo: float = 657, piso: float = 12) -> str:
     return f'<figure class="{cls}">{s}</figure>'
 
 
+def dsvg(name: str, cls: str = "") -> str:
+    """SVG do deck (outputs/figures/deck), já no tamanho do slide: mantém largura/altura naturais (sem ampliar
+    nem reduzir texto); o CSS só reduz se a coluna for menor que o gráfico."""
+    s = (viz.FIG / "deck" / f"{name}.svg").read_text(encoding="utf-8")
+    s = re.sub(r"<\?xml[^>]*>", "", s)
+    m = re.search(r'<svg[^>]*\swidth="([\d.]+)"[^>]*\sheight="([\d.]+)"', s)
+    if m and "viewBox" not in s[:400]:
+        s = s.replace("<svg", f'<svg viewBox="0 0 {m.group(1)} {m.group(2)}"', 1)
+    return f'<figure class="deckfig {cls}">{s}</figure>'
+
+
 def logo(name: str) -> str:
     s = (HERE / "vendor" / f"{name}.svg").read_text(encoding="utf-8")
     return re.sub(r"<metadata>.*?</metadata>", "", s, flags=re.S)
 
 
 env = jinja2.Environment(loader=jinja2.FileSystemLoader(HERE), autoescape=False, undefined=jinja2.StrictUndefined)
-env.globals.update(R=R, n=n, pct=pct, pp=pp, ic=ic, brl=brl, num=num, svg=svg, logo=logo)
+env.globals.update(R=R, n=n, pct=pct, pp=pp, ic=ic, brl=brl, num=num, svg=svg, dsvg=dsvg, logo=logo)
 
 
 def render(tpl: str, out: str) -> Path:
@@ -132,7 +143,7 @@ def to_pdf(html: Path, pdf: Path, deck: bool = False) -> dict:
             .concat([...document.querySelectorAll('.page, .slides > section')].map((pg, i) => {
                 const f = pg.querySelector('footer, .foot'); if (!f) return null;
                 const top = f.getBoundingClientRect().top;
-                const els = [...pg.querySelectorAll('.body *, .content *')].filter(e => e.children.length === 0 && e.getBoundingClientRect().height > 0);
+                const els = [...pg.querySelectorAll('.body *, .content *')].filter(e => e.getBoundingClientRect().height > 0 && !e.closest('svg'));
                 const low = Math.max(0, ...els.map(e => e.getBoundingClientRect().bottom));
                 return low > top - 2 ? {pagina: i + 1, encosta_rodape: Math.round(low - top)} : null;
             }).filter(Boolean))

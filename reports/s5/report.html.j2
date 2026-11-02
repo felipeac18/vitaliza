@@ -130,7 +130,7 @@
     <p class="subhead">Os grupos nascem só do comportamento, sem olhar quem saiu. Com a renovação ligada e sem mensagem, o anual das quatro desliga entre {{ pct([R("clusters.revisao.Rotina firme.churn_controle_anual_ligado.taxa"), R("clusters.revisao.Treina em companhia.churn_controle_anual_ligado.taxa"), R("clusters.revisao.Perdendo o ritmo.churn_controle_anual_ligado.taxa"), R("clusters.revisao.Em pausa.churn_controle_anual_ligado.taxa")] | min, 0) }} e {{ pct([R("clusters.revisao.Rotina firme.churn_controle_anual_ligado.taxa"), R("clusters.revisao.Treina em companhia.churn_controle_anual_ligado.taxa"), R("clusters.revisao.Perdendo o ritmo.churn_controle_anual_ligado.taxa"), R("clusters.revisao.Em pausa.churn_controle_anual_ligado.taxa")] | max, 0) }}; o que muda é como cada uma reage ao contato.</p>
   </header>
   <div class="body">
-    {{ svg("04_perfil_personas") }}
+    {{ svg("deck/04_perfil_personas") }}
     <div class="grid2" style="margin-top:3mm">
       <div style="font-size:14px;line-height:21px">
         <h2>Como foram formadas</h2>
@@ -255,7 +255,7 @@
     <p class="subhead">O sorteio de 10/08 permite atribuir o efeito à mensagem. Por plano e uso, os sinais se opõem; na média, se anulam.</p>
   </header>
   <div class="body">
-    {{ svg("05_forest_resumo") }}
+    {{ svg("deck/05_forest_resumo") }}
     <div class="grid2" style="margin-top:3mm;font-size:14px;line-height:21px">
       <div>
         <p><b>Mensal:</b> o cupom reduziu a saída em {{ efic("mensal_cupom") }}. O desafio, que é grátis, em {{ efic("mensal_desafio") }}, significativo sem ajuste (p = {{ num(R("campanha.mensal_desafio.p"), 3) }}) e <span class="ns">n.s.</span> após Holm com {{ R("campanha.n_testes_holm") }} testes. Cupom − desafio: {{ efic("mensal_cupom_vs_desafio") }}.</p>
@@ -279,7 +279,7 @@
     <p class="subhead">Valor de cada mensagem se enviada a todo o estrato, pelo efeito medido no sorteio. Números preliminares: o resgate do cupom não é observável.</p>
   </header>
   <div class="body">
-    <table>
+    <table class="tight">
       <tr><th>Estrato</th><th>Mensagem</th><th class="r">Efeito [IC95%]</th><th class="r">R$ mil, resgate = clique [IC]</th><th class="r">R$ mil, resgate = 100% [IC]</th></tr>
       {% for i in range(0, AR|length, 2) %}{% set a = AR[i] %}{% set b = AR[i+1] %}
       {% if a.estrato in ["Mensal", "Anual ligado ativo", "Anual ligado parado"] %}

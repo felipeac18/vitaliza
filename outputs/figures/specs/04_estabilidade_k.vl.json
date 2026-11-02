@@ -1,0 +1,301 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+  "config": {
+    "axis": {
+      "domainColor": "#DCE3DF",
+      "gridColor": "#DCE3DF",
+      "labelColor": "#4A5A68",
+      "labelFont": "Archivo",
+      "labelFontSize": 12,
+      "tickColor": "#DCE3DF",
+      "titleColor": "#4A5A68",
+      "titleFont": "Archivo",
+      "titleFontSize": 12,
+      "titleFontWeight": 600
+    },
+    "background": "#FFFFFF",
+    "font": "Archivo",
+    "header": {
+      "labelColor": "#0D1B2A",
+      "labelFont": "Archivo",
+      "labelFontSize": 13,
+      "titleFontSize": 13
+    },
+    "legend": {
+      "labelColor": "#0D1B2A",
+      "labelFont": "Archivo",
+      "labelFontSize": 12,
+      "titleColor": "#4A5A68",
+      "titleFont": "Archivo",
+      "titleFontSize": 12
+    },
+    "range": {
+      "category": [
+        "#00876A",
+        "#C43B15",
+        "#3A5BD9",
+        "#8A939C"
+      ]
+    },
+    "text": {
+      "color": "#0D1B2A",
+      "font": "Archivo",
+      "fontSize": 12
+    },
+    "title": {
+      "anchor": "start",
+      "color": "#0D1B2A",
+      "font": "Archivo",
+      "fontSize": 18,
+      "fontWeight": 700,
+      "subtitleColor": "#4A5A68",
+      "subtitleFontSize": 13
+    },
+    "view": {
+      "stroke": null
+    }
+  },
+  "datasets": {
+    "data-42482a370391498d3cc735e6aac467d9": [
+      {
+        "k": 3,
+        "m": "silhueta",
+        "métrica": "Silhueta",
+        "v": 0.33714041199006634
+      },
+      {
+        "k": 4,
+        "m": "silhueta",
+        "métrica": "Silhueta",
+        "v": 0.22614808914981852
+      },
+      {
+        "k": 5,
+        "m": "silhueta",
+        "métrica": "Silhueta",
+        "v": 0.2427434785265293
+      },
+      {
+        "k": 6,
+        "m": "silhueta",
+        "métrica": "Silhueta",
+        "v": 0.23617622155280796
+      },
+      {
+        "k": 7,
+        "m": "silhueta",
+        "métrica": "Silhueta",
+        "v": 0.22607895177639573
+      },
+      {
+        "k": 8,
+        "m": "silhueta",
+        "métrica": "Silhueta",
+        "v": 0.2249046076339561
+      },
+      {
+        "k": 3,
+        "m": "ari_sementes_media",
+        "métrica": "ARI entre sementes (média)",
+        "v": 1.0
+      },
+      {
+        "k": 4,
+        "m": "ari_sementes_media",
+        "métrica": "ARI entre sementes (média)",
+        "v": 0.9986699491561317
+      },
+      {
+        "k": 5,
+        "m": "ari_sementes_media",
+        "métrica": "ARI entre sementes (média)",
+        "v": 0.9999811005160161
+      },
+      {
+        "k": 6,
+        "m": "ari_sementes_media",
+        "métrica": "ARI entre sementes (média)",
+        "v": 0.9996998334934633
+      },
+      {
+        "k": 7,
+        "m": "ari_sementes_media",
+        "métrica": "ARI entre sementes (média)",
+        "v": 0.9934605539800941
+      },
+      {
+        "k": 8,
+        "m": "ari_sementes_media",
+        "métrica": "ARI entre sementes (média)",
+        "v": 0.9972005972277634
+      },
+      {
+        "k": 3,
+        "m": "ari_boot_media",
+        "métrica": "ARI bootstrap 80% (média)",
+        "v": 0.8997837076528556
+      },
+      {
+        "k": 4,
+        "m": "ari_boot_media",
+        "métrica": "ARI bootstrap 80% (média)",
+        "v": 0.996438329493939
+      },
+      {
+        "k": 5,
+        "m": "ari_boot_media",
+        "métrica": "ARI bootstrap 80% (média)",
+        "v": 0.9965990063190929
+      },
+      {
+        "k": 6,
+        "m": "ari_boot_media",
+        "métrica": "ARI bootstrap 80% (média)",
+        "v": 0.9922373486278016
+      },
+      {
+        "k": 7,
+        "m": "ari_boot_media",
+        "métrica": "ARI bootstrap 80% (média)",
+        "v": 0.8531782465473846
+      },
+      {
+        "k": 8,
+        "m": "ari_boot_media",
+        "métrica": "ARI bootstrap 80% (média)",
+        "v": 0.7802038617361251
+      },
+      {
+        "k": 3,
+        "m": "ari_boot_p10",
+        "métrica": "ARI bootstrap 80% (p10)",
+        "v": 0.34960941956799435
+      },
+      {
+        "k": 4,
+        "m": "ari_boot_p10",
+        "métrica": "ARI bootstrap 80% (p10)",
+        "v": 0.9944178911253524
+      },
+      {
+        "k": 5,
+        "m": "ari_boot_p10",
+        "métrica": "ARI bootstrap 80% (p10)",
+        "v": 0.9945887964672996
+      },
+      {
+        "k": 6,
+        "m": "ari_boot_p10",
+        "métrica": "ARI bootstrap 80% (p10)",
+        "v": 0.9848422865459824
+      },
+      {
+        "k": 7,
+        "m": "ari_boot_p10",
+        "métrica": "ARI bootstrap 80% (p10)",
+        "v": 0.7233768791240482
+      },
+      {
+        "k": 8,
+        "m": "ari_boot_p10",
+        "métrica": "ARI bootstrap 80% (p10)",
+        "v": 0.7206703628388379
+      }
+    ],
+    "data-50b7b5110fd032eae71787bf0530ae7f": [
+      {
+        "k": 5
+      }
+    ]
+  },
+  "height": 220,
+  "layer": [
+    {
+      "data": {
+        "name": "data-42482a370391498d3cc735e6aac467d9"
+      },
+      "encoding": {
+        "color": {
+          "field": "métrica",
+          "legend": {
+            "columns": 2,
+            "labelFontSize": 12,
+            "orient": "bottom",
+            "title": null
+          },
+          "scale": {
+            "domain": [
+              "Silhueta",
+              "ARI entre sementes (média)",
+              "ARI bootstrap 80% (média)",
+              "ARI bootstrap 80% (p10)"
+            ],
+            "range": [
+              "#0D1B2A",
+              "#3A5BD9",
+              "#00876A",
+              "#8A939C"
+            ]
+          },
+          "sort": [
+            "Silhueta",
+            "ARI entre sementes (média)",
+            "ARI bootstrap 80% (média)",
+            "ARI bootstrap 80% (p10)"
+          ],
+          "type": "nominal"
+        },
+        "x": {
+          "axis": {
+            "labelAngle": 0,
+            "labelFontSize": 12,
+            "titleFontSize": 12
+          },
+          "field": "k",
+          "title": "Número de grupos (k)",
+          "type": "ordinal"
+        },
+        "y": {
+          "axis": {
+            "labelFontSize": 12,
+            "titleFontSize": 12
+          },
+          "field": "v",
+          "scale": {
+            "domain": [
+              0,
+              1
+            ]
+          },
+          "title": "Valor",
+          "type": "quantitative"
+        }
+      },
+      "mark": {
+        "point": true,
+        "strokeWidth": 2,
+        "type": "line"
+      }
+    },
+    {
+      "data": {
+        "name": "data-50b7b5110fd032eae71787bf0530ae7f"
+      },
+      "encoding": {
+        "x": {
+          "field": "k",
+          "type": "ordinal"
+        }
+      },
+      "mark": {
+        "color": "#4A5A68",
+        "strokeDash": [
+          4,
+          3
+        ],
+        "type": "rule"
+      }
+    }
+  ],
+  "width": 420
+}

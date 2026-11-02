@@ -1,0 +1,790 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+  "config": {
+    "axis": {
+      "domainColor": "#DCE3DF",
+      "gridColor": "#DCE3DF",
+      "labelColor": "#4A5A68",
+      "labelFont": "Archivo",
+      "labelFontSize": 12,
+      "tickColor": "#DCE3DF",
+      "titleColor": "#4A5A68",
+      "titleFont": "Archivo",
+      "titleFontSize": 12,
+      "titleFontWeight": 600
+    },
+    "background": "#FFFFFF",
+    "font": "Archivo",
+    "header": {
+      "labelColor": "#0D1B2A",
+      "labelFont": "Archivo",
+      "labelFontSize": 13,
+      "titleFontSize": 13
+    },
+    "legend": {
+      "labelColor": "#0D1B2A",
+      "labelFont": "Archivo",
+      "labelFontSize": 12,
+      "titleColor": "#4A5A68",
+      "titleFont": "Archivo",
+      "titleFontSize": 12
+    },
+    "range": {
+      "category": [
+        "#00876A",
+        "#C43B15",
+        "#3A5BD9",
+        "#8A939C"
+      ]
+    },
+    "text": {
+      "color": "#0D1B2A",
+      "font": "Archivo",
+      "fontSize": 12
+    },
+    "title": {
+      "anchor": "start",
+      "color": "#0D1B2A",
+      "font": "Archivo",
+      "fontSize": 18,
+      "fontWeight": 700,
+      "subtitleColor": "#4A5A68",
+      "subtitleFontSize": 13
+    },
+    "view": {
+      "stroke": null
+    }
+  },
+  "data": {
+    "name": "data-1f1afa6ef2a78d105a4b4f72d871c921"
+  },
+  "datasets": {
+    "data-1f1afa6ef2a78d105a4b4f72d871c921": [
+      {
+        "H": false,
+        "braco": "conteudo",
+        "braço": "Conteúdo",
+        "dif_pp": -2.0540147008551903,
+        "ic_hi_c": 0.11859070168704008,
+        "ic_hi_pp": 0.11859070168704008,
+        "ic_lo_c": -4.226620103397421,
+        "ic_lo_pp": -4.226620103397421,
+        "linha": "Rotina firme · Conteúdo",
+        "n_braco": 1178,
+        "n_controle": 1187,
+        "n_txt": "n=1178/1187",
+        "persona": "Rotina firme",
+        "persona_id": 0,
+        "plano_camp": "anual ligado",
+        "plano_rot": "Anual com renovação ligada",
+        "taxa_braco": 0.06876061120543293,
+        "taxa_controle": 0.08930075821398484,
+        "z": -1.853014269855623
+      },
+      {
+        "H": false,
+        "braco": "desafio",
+        "braço": "Desafio",
+        "dif_pp": -4.416186932509595,
+        "ic_hi_c": -2.3989251118820007,
+        "ic_hi_pp": -2.3989251118820007,
+        "ic_lo_c": -6.4334487531371884,
+        "ic_lo_pp": -6.4334487531371884,
+        "linha": "Rotina firme · Desafio",
+        "n_braco": 1152,
+        "n_controle": 1187,
+        "n_txt": "n=1152/1187",
+        "persona": "Rotina firme",
+        "persona_id": 0,
+        "plano_camp": "anual ligado",
+        "plano_rot": "Anual com renovação ligada",
+        "taxa_braco": 0.04513888888888889,
+        "taxa_controle": 0.08930075821398484,
+        "z": -4.290829429878323
+      },
+      {
+        "H": false,
+        "braco": "cupom",
+        "braço": "Cupom",
+        "dif_pp": 0.7619531641087627,
+        "ic_hi_c": 3.144748037179211,
+        "ic_hi_pp": 3.144748037179211,
+        "ic_lo_c": -1.6208417089616856,
+        "ic_lo_pp": -1.6208417089616856,
+        "linha": "Rotina firme · Cupom",
+        "n_braco": 1104,
+        "n_controle": 1187,
+        "n_txt": "n=1104/1187",
+        "persona": "Rotina firme",
+        "persona_id": 0,
+        "plano_camp": "anual ligado",
+        "plano_rot": "Anual com renovação ligada",
+        "taxa_braco": 0.09692028985507246,
+        "taxa_controle": 0.08930075821398484,
+        "z": 0.6267548325419874
+      },
+      {
+        "H": false,
+        "braco": "conteudo",
+        "braço": "Conteúdo",
+        "dif_pp": -1.1467648328962188,
+        "ic_hi_c": 1.5414342593119406,
+        "ic_hi_pp": 1.5414342593119406,
+        "ic_lo_c": -3.834963925104378,
+        "ic_lo_pp": -3.834963925104378,
+        "linha": "Rotina firme · Conteúdo",
+        "n_braco": 1233,
+        "n_controle": 1232,
+        "n_txt": "n=1233/1232",
+        "persona": "Rotina firme",
+        "persona_id": 0,
+        "plano_camp": "mensal",
+        "plano_rot": "Mensal",
+        "taxa_braco": 0.1281427412814274,
+        "taxa_controle": 0.1396103896103896,
+        "z": -0.8361207616621509
+      },
+      {
+        "H": false,
+        "braco": "desafio",
+        "braço": "Desafio",
+        "dif_pp": -4.147575862904329,
+        "ic_hi_c": -1.597473216249771,
+        "ic_hi_pp": -1.597473216249771,
+        "ic_lo_c": -6.697678509558888,
+        "ic_lo_pp": -6.697678509558888,
+        "linha": "Rotina firme · Desafio",
+        "n_braco": 1233,
+        "n_controle": 1232,
+        "n_txt": "n=1233/1232",
+        "persona": "Rotina firme",
+        "persona_id": 0,
+        "plano_camp": "mensal",
+        "plano_rot": "Mensal",
+        "taxa_braco": 0.09813463098134631,
+        "taxa_controle": 0.1396103896103896,
+        "z": -3.1878123423608558
+      },
+      {
+        "H": false,
+        "braco": "cupom",
+        "braço": "Cupom",
+        "dif_pp": -6.185119228597488,
+        "ic_hi_c": -3.7256518228929565,
+        "ic_hi_pp": -3.7256518228929565,
+        "ic_lo_c": -8.644586634302021,
+        "ic_lo_pp": -8.644586634302021,
+        "linha": "Rotina firme · Cupom",
+        "n_braco": 1196,
+        "n_controle": 1232,
+        "n_txt": "n=1196/1232",
+        "persona": "Rotina firme",
+        "persona_id": 0,
+        "plano_camp": "mensal",
+        "plano_rot": "Mensal",
+        "taxa_braco": 0.07775919732441472,
+        "taxa_controle": 0.1396103896103896,
+        "z": -4.929048321572859
+      },
+      {
+        "H": true,
+        "braco": "conteudo",
+        "braço": "Conteúdo",
+        "dif_pp": 3.5380909364649216,
+        "ic_hi_c": 13.3681814397964,
+        "ic_hi_pp": 13.3681814397964,
+        "ic_lo_c": -6.291999566866558,
+        "ic_lo_pp": -6.291999566866558,
+        "linha": "Treina em companhia · Conteúdo",
+        "n_braco": 82,
+        "n_controle": 81,
+        "n_txt": "n=82/81 [H]",
+        "persona": "Treina em companhia",
+        "persona_id": 1,
+        "plano_camp": "anual ligado",
+        "plano_rot": "Anual com renovação ligada",
+        "taxa_braco": 0.13414634146341464,
+        "taxa_controle": 0.09876543209876543,
+        "z": 0.7054521250970219
+      },
+      {
+        "H": true,
+        "braco": "desafio",
+        "braço": "Desafio",
+        "dif_pp": -4.320987654320987,
+        "ic_hi_c": 3.71713801661597,
+        "ic_hi_pp": 3.71713801661597,
+        "ic_lo_c": -12.359113325257946,
+        "ic_lo_pp": -12.359113325257946,
+        "linha": "Treina em companhia · Desafio",
+        "n_braco": 90,
+        "n_controle": 81,
+        "n_txt": "n=90/81 [H]",
+        "persona": "Treina em companhia",
+        "persona_id": 1,
+        "plano_camp": "anual ligado",
+        "plano_rot": "Anual com renovação ligada",
+        "taxa_braco": 0.05555555555555555,
+        "taxa_controle": 0.09876543209876543,
+        "z": -1.0536207256737176
+      },
+      {
+        "H": true,
+        "braco": "cupom",
+        "braço": "Cupom",
+        "dif_pp": -2.817719680464778,
+        "ic_hi_c": 5.659657289003974,
+        "ic_hi_pp": 5.659657289003974,
+        "ic_lo_c": -11.29509664993353,
+        "ic_lo_pp": -11.29509664993353,
+        "linha": "Treina em companhia · Cupom",
+        "n_braco": 85,
+        "n_controle": 81,
+        "n_txt": "n=85/81 [H]",
+        "persona": "Treina em companhia",
+        "persona_id": 1,
+        "plano_camp": "anual ligado",
+        "plano_rot": "Anual com renovação ligada",
+        "taxa_braco": 0.07058823529411765,
+        "taxa_controle": 0.09876543209876543,
+        "z": -0.6514669093519213
+      },
+      {
+        "H": true,
+        "braco": "conteudo",
+        "braço": "Conteúdo",
+        "dif_pp": 3.380484296331815,
+        "ic_hi_c": 12.090891482672516,
+        "ic_hi_pp": 12.090891482672516,
+        "ic_lo_c": -5.329922890008887,
+        "ic_lo_pp": -5.329922890008887,
+        "linha": "Treina em companhia · Conteúdo",
+        "n_braco": 86,
+        "n_controle": 97,
+        "n_txt": "n=86/97 [H]",
+        "persona": "Treina em companhia",
+        "persona_id": 1,
+        "plano_camp": "mensal",
+        "plano_rot": "Mensal",
+        "taxa_braco": 0.11627906976744186,
+        "taxa_controle": 0.08247422680412371,
+        "z": 0.7606704346957031
+      },
+      {
+        "H": true,
+        "braco": "desafio",
+        "braço": "Desafio",
+        "dif_pp": 1.5351860152398034,
+        "ic_hi_c": 9.709659630882312,
+        "ic_hi_pp": 9.709659630882312,
+        "ic_lo_c": -6.639287600402705,
+        "ic_lo_pp": -6.639287600402705,
+        "linha": "Treina em companhia · Desafio",
+        "n_braco": 92,
+        "n_controle": 97,
+        "n_txt": "n=92/97 [H]",
+        "persona": "Treina em companhia",
+        "persona_id": 1,
+        "plano_camp": "mensal",
+        "plano_rot": "Mensal",
+        "taxa_braco": 0.09782608695652174,
+        "taxa_controle": 0.08247422680412371,
+        "z": 0.3680927642988682
+      },
+      {
+        "H": true,
+        "braco": "cupom",
+        "braço": "Cupom",
+        "dif_pp": 3.5805343088349413,
+        "ic_hi_c": 12.127389975809871,
+        "ic_hi_pp": 12.127389975809871,
+        "ic_lo_c": -4.9663213581399885,
+        "ic_lo_pp": -4.9663213581399885,
+        "linha": "Treina em companhia · Cupom",
+        "n_braco": 93,
+        "n_controle": 97,
+        "n_txt": "n=93/97 [H]",
+        "persona": "Treina em companhia",
+        "persona_id": 1,
+        "plano_camp": "mensal",
+        "plano_rot": "Mensal",
+        "taxa_braco": 0.11827956989247312,
+        "taxa_controle": 0.08247422680412371,
+        "z": 0.8211028147384614
+      },
+      {
+        "H": true,
+        "braco": "conteudo",
+        "braço": "Conteúdo",
+        "dif_pp": 12.042114498793595,
+        "ic_hi_c": 22.448981828401852,
+        "ic_hi_pp": 22.448981828401852,
+        "ic_lo_c": 1.6352471691853387,
+        "ic_lo_pp": 1.6352471691853387,
+        "linha": "Perdendo o ritmo · Conteúdo",
+        "n_braco": 97,
+        "n_controle": 94,
+        "n_txt": "n=97/94 [H]",
+        "persona": "Perdendo o ritmo",
+        "persona_id": 2,
+        "plano_camp": "anual ligado",
+        "plano_rot": "Anual com renovação ligada",
+        "taxa_braco": 0.2268041237113402,
+        "taxa_controle": 0.10638297872340426,
+        "z": 2.267977833299035
+      },
+      {
+        "H": true,
+        "braco": "desafio",
+        "braço": "Desafio",
+        "dif_pp": 14.361702127659576,
+        "ic_hi_c": 25.185055820134295,
+        "ic_hi_pp": 25.185055820134295,
+        "ic_lo_c": 3.538348435184857,
+        "ic_lo_pp": 3.538348435184857,
+        "linha": "Perdendo o ritmo · Desafio",
+        "n_braco": 92,
+        "n_controle": 94,
+        "n_txt": "n=92/94 [H]",
+        "persona": "Perdendo o ritmo",
+        "persona_id": 2,
+        "plano_camp": "anual ligado",
+        "plano_rot": "Anual com renovação ligada",
+        "taxa_braco": 0.25,
+        "taxa_controle": 0.10638297872340426,
+        "z": 2.600759151923882
+      },
+      {
+        "H": true,
+        "braco": "cupom",
+        "braço": "Cupom",
+        "dif_pp": 8.250591016548462,
+        "ic_hi_c": 18.460796280304177,
+        "ic_hi_pp": 18.460796280304177,
+        "ic_lo_c": -1.9596142472072504,
+        "ic_lo_pp": -1.9596142472072504,
+        "linha": "Perdendo o ritmo · Cupom",
+        "n_braco": 90,
+        "n_controle": 94,
+        "n_txt": "n=90/94 [H]",
+        "persona": "Perdendo o ritmo",
+        "persona_id": 2,
+        "plano_camp": "anual ligado",
+        "plano_rot": "Anual com renovação ligada",
+        "taxa_braco": 0.18888888888888888,
+        "taxa_controle": 0.10638297872340426,
+        "z": 1.5838230451487123
+      },
+      {
+        "H": true,
+        "braco": "conteudo",
+        "braço": "Conteúdo",
+        "dif_pp": -15.833333333333332,
+        "ic_hi_c": 2.4357999652520554,
+        "ic_hi_pp": 2.4357999652520554,
+        "ic_lo_c": -34.10246663191872,
+        "ic_lo_pp": -34.10246663191872,
+        "linha": "Perdendo o ritmo · Conteúdo",
+        "n_braco": 60,
+        "n_controle": 40,
+        "n_txt": "n=60/40 [H]",
+        "persona": "Perdendo o ritmo",
+        "persona_id": 2,
+        "plano_camp": "mensal",
+        "plano_rot": "Mensal",
+        "taxa_braco": 0.21666666666666667,
+        "taxa_controle": 0.375,
+        "z": -1.6986757295014263
+      },
+      {
+        "H": true,
+        "braco": "desafio",
+        "braço": "Desafio",
+        "dif_pp": -3.0172413793103425,
+        "ic_hi_c": 16.340746675638144,
+        "ic_hi_pp": 16.340746675638144,
+        "ic_lo_c": -22.375229434258827,
+        "ic_lo_pp": -22.375229434258827,
+        "linha": "Perdendo o ritmo · Desafio",
+        "n_braco": 58,
+        "n_controle": 40,
+        "n_txt": "n=58/40 [H]",
+        "persona": "Perdendo o ritmo",
+        "persona_id": 2,
+        "plano_camp": "mensal",
+        "plano_rot": "Mensal",
+        "taxa_braco": 0.3448275862068966,
+        "taxa_controle": 0.375,
+        "z": -0.30549626782812933
+      },
+      {
+        "H": true,
+        "braco": "cupom",
+        "braço": "Cupom",
+        "dif_pp": -8.653846153846157,
+        "ic_hi_c": 10.755616164035715,
+        "ic_hi_pp": 10.755616164035715,
+        "ic_lo_c": -28.06330847172803,
+        "ic_lo_pp": -28.06330847172803,
+        "linha": "Perdendo o ritmo · Cupom",
+        "n_braco": 52,
+        "n_controle": 40,
+        "n_txt": "n=52/40 [H]",
+        "persona": "Perdendo o ritmo",
+        "persona_id": 2,
+        "plano_camp": "mensal",
+        "plano_rot": "Mensal",
+        "taxa_braco": 0.28846153846153844,
+        "taxa_controle": 0.375,
+        "z": -0.873879872803682
+      },
+      {
+        "H": false,
+        "braco": "conteudo",
+        "braço": "Conteúdo",
+        "dif_pp": 24.108623548922058,
+        "ic_hi_c": 31.75024492180195,
+        "ic_hi_pp": 31.75024492180195,
+        "ic_lo_c": 16.467002176042165,
+        "ic_lo_pp": 16.467002176042165,
+        "linha": "Em pausa · Conteúdo",
+        "n_braco": 201,
+        "n_controle": 216,
+        "n_txt": "n=201/216",
+        "persona": "Em pausa",
+        "persona_id": 3,
+        "plano_camp": "anual ligado",
+        "plano_rot": "Anual com renovação ligada",
+        "taxa_braco": 0.3383084577114428,
+        "taxa_controle": 0.09722222222222222,
+        "z": 6.1836225390056265
+      },
+      {
+        "H": false,
+        "braco": "desafio",
+        "braço": "Desafio",
+        "dif_pp": 20.92293906810036,
+        "ic_hi_c": 28.637041401387474,
+        "ic_hi_pp": 28.637041401387474,
+        "ic_lo_c": 13.208836734813245,
+        "ic_lo_pp": 13.208836734813245,
+        "linha": "Em pausa · Desafio",
+        "n_braco": 186,
+        "n_controle": 216,
+        "n_txt": "n=186/216",
+        "persona": "Em pausa",
+        "persona_id": 3,
+        "plano_camp": "anual ligado",
+        "plano_rot": "Anual com renovação ligada",
+        "taxa_braco": 0.3064516129032258,
+        "taxa_controle": 0.09722222222222222,
+        "z": 5.316102742961937
+      },
+      {
+        "H": false,
+        "braco": "cupom",
+        "braço": "Cupom",
+        "dif_pp": 20.78625235404897,
+        "ic_hi_c": 27.86584736339106,
+        "ic_hi_pp": 27.86584736339106,
+        "ic_lo_c": 13.706657344706874,
+        "ic_lo_pp": 13.706657344706874,
+        "linha": "Em pausa · Cupom",
+        "n_braco": 236,
+        "n_controle": 216,
+        "n_txt": "n=236/216",
+        "persona": "Em pausa",
+        "persona_id": 3,
+        "plano_camp": "anual ligado",
+        "plano_rot": "Anual com renovação ligada",
+        "taxa_braco": 0.3050847457627119,
+        "taxa_controle": 0.09722222222222222,
+        "z": 5.754715426542743
+      },
+      {
+        "H": true,
+        "braco": "conteudo",
+        "braço": "Conteúdo",
+        "dif_pp": 18.57142857142857,
+        "ic_hi_c": 39.852218030468855,
+        "ic_hi_pp": 39.852218030468855,
+        "ic_lo_c": -2.709360887611714,
+        "ic_lo_pp": -2.709360887611714,
+        "linha": "Em pausa · Conteúdo",
+        "n_braco": 28,
+        "n_controle": 20,
+        "n_txt": "n=28/20 [H]",
+        "persona": "Em pausa",
+        "persona_id": 3,
+        "plano_camp": "mensal",
+        "plano_rot": "Mensal",
+        "taxa_braco": 0.2857142857142857,
+        "taxa_controle": 0.1,
+        "z": 1.7104628599451195
+      },
+      {
+        "H": true,
+        "braco": "desafio",
+        "braço": "Desafio",
+        "dif_pp": 7.391304347826086,
+        "ic_hi_c": 27.709617861957103,
+        "ic_hi_pp": 27.709617861957103,
+        "ic_lo_c": -12.927009166304929,
+        "ic_lo_pp": -12.927009166304929,
+        "linha": "Em pausa · Desafio",
+        "n_braco": 23,
+        "n_controle": 20,
+        "n_txt": "n=23/20 [H]",
+        "persona": "Em pausa",
+        "persona_id": 3,
+        "plano_camp": "mensal",
+        "plano_rot": "Mensal",
+        "taxa_braco": 0.17391304347826086,
+        "taxa_controle": 0.1,
+        "z": 0.7129999501023407
+      },
+      {
+        "H": true,
+        "braco": "cupom",
+        "braço": "Cupom",
+        "dif_pp": 3.636363636363635,
+        "ic_hi_c": 23.09188674457058,
+        "ic_hi_pp": 23.09188674457058,
+        "ic_lo_c": -15.81915947184331,
+        "ic_lo_pp": -15.81915947184331,
+        "linha": "Em pausa · Cupom",
+        "n_braco": 22,
+        "n_controle": 20,
+        "n_txt": "n=22/20 [H]",
+        "persona": "Em pausa",
+        "persona_id": 3,
+        "plano_camp": "mensal",
+        "plano_rot": "Mensal",
+        "taxa_braco": 0.13636363636363635,
+        "taxa_controle": 0.1,
+        "z": 0.3663367305845515
+      }
+    ]
+  },
+  "facet": {
+    "column": {
+      "field": "plano_rot",
+      "header": {
+        "labelFontSize": 13,
+        "labelFontWeight": 700
+      },
+      "sort": [
+        "Mensal",
+        "Anual com renovação ligada"
+      ],
+      "title": null,
+      "type": "nominal"
+    }
+  },
+  "spec": {
+    "height": 330,
+    "layer": [
+      {
+        "encoding": {
+          "x": {
+            "datum": 0
+          }
+        },
+        "mark": {
+          "color": "#4A5A68",
+          "type": "rule"
+        }
+      },
+      {
+        "encoding": {
+          "color": {
+            "field": "persona",
+            "legend": null,
+            "scale": {
+              "domain": [
+                "Rotina firme",
+                "Treina em companhia",
+                "Perdendo o ritmo",
+                "Em pausa"
+              ],
+              "range": [
+                "#C08000",
+                "#6A4BC9",
+                "#1C86B8",
+                "#C2417F"
+              ]
+            },
+            "type": "nominal"
+          },
+          "x": {
+            "axis": {
+              "labelFontSize": 12,
+              "titleFontSize": 12,
+              "values": [
+                -30,
+                -15,
+                0,
+                15,
+                30,
+                45
+              ]
+            },
+            "field": "ic_lo_c",
+            "scale": {
+              "domain": [
+                -35,
+                60
+              ]
+            },
+            "title": "Diferença vs. controle (p.p.); < 0 = menos saída",
+            "type": "quantitative"
+          },
+          "x2": {
+            "field": "ic_hi_c"
+          },
+          "y": {
+            "axis": {
+              "labelFontSize": 12,
+              "labelLimit": 240
+            },
+            "field": "linha",
+            "sort": [
+              "Rotina firme · Conteúdo",
+              "Rotina firme · Desafio",
+              "Rotina firme · Cupom",
+              "Treina em companhia · Conteúdo",
+              "Treina em companhia · Desafio",
+              "Treina em companhia · Cupom",
+              "Perdendo o ritmo · Conteúdo",
+              "Perdendo o ritmo · Desafio",
+              "Perdendo o ritmo · Cupom",
+              "Em pausa · Conteúdo",
+              "Em pausa · Desafio",
+              "Em pausa · Cupom"
+            ],
+            "title": null,
+            "type": "nominal"
+          }
+        },
+        "mark": {
+          "strokeWidth": 2,
+          "type": "rule"
+        }
+      },
+      {
+        "encoding": {
+          "color": {
+            "field": "persona",
+            "legend": null,
+            "scale": {
+              "domain": [
+                "Rotina firme",
+                "Treina em companhia",
+                "Perdendo o ritmo",
+                "Em pausa"
+              ],
+              "range": [
+                "#C08000",
+                "#6A4BC9",
+                "#1C86B8",
+                "#C2417F"
+              ]
+            },
+            "type": "nominal"
+          },
+          "shape": {
+            "field": "H",
+            "legend": null,
+            "scale": {
+              "domain": [
+                false,
+                true
+              ],
+              "range": [
+                "circle",
+                "triangle"
+              ]
+            },
+            "type": "nominal"
+          },
+          "x": {
+            "field": "dif_pp",
+            "type": "quantitative"
+          },
+          "y": {
+            "axis": {
+              "labelFontSize": 12,
+              "labelLimit": 240
+            },
+            "field": "linha",
+            "sort": [
+              "Rotina firme · Conteúdo",
+              "Rotina firme · Desafio",
+              "Rotina firme · Cupom",
+              "Treina em companhia · Conteúdo",
+              "Treina em companhia · Desafio",
+              "Treina em companhia · Cupom",
+              "Perdendo o ritmo · Conteúdo",
+              "Perdendo o ritmo · Desafio",
+              "Perdendo o ritmo · Cupom",
+              "Em pausa · Conteúdo",
+              "Em pausa · Desafio",
+              "Em pausa · Cupom"
+            ],
+            "title": null,
+            "type": "nominal"
+          }
+        },
+        "mark": {
+          "filled": true,
+          "opacity": 1,
+          "size": 60,
+          "type": "point"
+        }
+      },
+      {
+        "encoding": {
+          "text": {
+            "field": "n_txt",
+            "type": "nominal"
+          },
+          "x": {
+            "field": "ic_hi_c",
+            "type": "quantitative"
+          },
+          "y": {
+            "axis": {
+              "labelFontSize": 12,
+              "labelLimit": 240
+            },
+            "field": "linha",
+            "sort": [
+              "Rotina firme · Conteúdo",
+              "Rotina firme · Desafio",
+              "Rotina firme · Cupom",
+              "Treina em companhia · Conteúdo",
+              "Treina em companhia · Desafio",
+              "Treina em companhia · Cupom",
+              "Perdendo o ritmo · Conteúdo",
+              "Perdendo o ritmo · Desafio",
+              "Perdendo o ritmo · Cupom",
+              "Em pausa · Conteúdo",
+              "Em pausa · Desafio",
+              "Em pausa · Cupom"
+            ],
+            "title": null,
+            "type": "nominal"
+          }
+        },
+        "mark": {
+          "align": "left",
+          "color": "#4A5A68",
+          "dx": 5,
+          "fontSize": 12,
+          "type": "text"
+        }
+      }
+    ],
+    "width": 270
+  }
+}

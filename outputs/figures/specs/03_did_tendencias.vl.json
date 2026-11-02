@@ -1,0 +1,843 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+  "config": {
+    "axis": {
+      "domainColor": "#DCE3DF",
+      "gridColor": "#DCE3DF",
+      "labelColor": "#4A5A68",
+      "labelFont": "Archivo",
+      "labelFontSize": 12,
+      "tickColor": "#DCE3DF",
+      "titleColor": "#4A5A68",
+      "titleFont": "Archivo",
+      "titleFontSize": 12,
+      "titleFontWeight": 600
+    },
+    "background": "#FFFFFF",
+    "font": "Archivo",
+    "header": {
+      "labelColor": "#0D1B2A",
+      "labelFont": "Archivo",
+      "labelFontSize": 13,
+      "titleFontSize": 13
+    },
+    "legend": {
+      "labelColor": "#0D1B2A",
+      "labelFont": "Archivo",
+      "labelFontSize": 12,
+      "titleColor": "#4A5A68",
+      "titleFont": "Archivo",
+      "titleFontSize": 12
+    },
+    "range": {
+      "category": [
+        "#00876A",
+        "#C43B15",
+        "#3A5BD9",
+        "#8A939C"
+      ]
+    },
+    "text": {
+      "color": "#0D1B2A",
+      "font": "Archivo",
+      "fontSize": 12
+    },
+    "title": {
+      "anchor": "start",
+      "color": "#0D1B2A",
+      "font": "Archivo",
+      "fontSize": 18,
+      "fontWeight": 700,
+      "subtitleColor": "#4A5A68",
+      "subtitleFontSize": 13
+    },
+    "view": {
+      "stroke": null
+    }
+  },
+  "datasets": {
+    "data-0d50b3758b8dc82062ff711f35e5b437": [
+      {
+        "coef": 0.02927848756915936,
+        "data": "2025-01-01T00:00:00",
+        "desfecho": "perdeu (churn)",
+        "hi": 0.04238615408459771,
+        "lo": 0.01617082105372101,
+        "mes": "2025-01",
+        "periodo": "pré"
+      },
+      {
+        "coef": 0.018262261694116214,
+        "data": "2025-02-01T00:00:00",
+        "desfecho": "perdeu (churn)",
+        "hi": 0.030641819369841172,
+        "lo": 0.005882704018391258,
+        "mes": "2025-02",
+        "periodo": "pré"
+      },
+      {
+        "coef": 0.019771503866429667,
+        "data": "2025-03-01T00:00:00",
+        "desfecho": "perdeu (churn)",
+        "hi": 0.031944840015144964,
+        "lo": 0.007598167717714368,
+        "mes": "2025-03",
+        "periodo": "pré"
+      },
+      {
+        "coef": 0.01415929817215604,
+        "data": "2025-04-01T00:00:00",
+        "desfecho": "perdeu (churn)",
+        "hi": 0.025913973466682907,
+        "lo": 0.0024046228776291746,
+        "mes": "2025-04",
+        "periodo": "pré"
+      },
+      {
+        "coef": 0.011307511006313007,
+        "data": "2025-05-01T00:00:00",
+        "desfecho": "perdeu (churn)",
+        "hi": 0.023034662079320464,
+        "lo": -0.00041964006669445095,
+        "mes": "2025-05",
+        "periodo": "pré"
+      },
+      {
+        "coef": 0.009757698905768554,
+        "data": "2025-06-01T00:00:00",
+        "desfecho": "perdeu (churn)",
+        "hi": 0.021424919274725493,
+        "lo": -0.0019095214631883826,
+        "mes": "2025-06",
+        "periodo": "pré"
+      },
+      {
+        "coef": 0.0026949462681728144,
+        "data": "2025-07-01T00:00:00",
+        "desfecho": "perdeu (churn)",
+        "hi": 0.014730903258857217,
+        "lo": -0.009341010722511589,
+        "mes": "2025-07",
+        "periodo": "pré"
+      },
+      {
+        "coef": 0.0068105232653117515,
+        "data": "2025-08-01T00:00:00",
+        "desfecho": "perdeu (churn)",
+        "hi": 0.019179451424728523,
+        "lo": -0.005558404894105021,
+        "mes": "2025-08",
+        "periodo": "pré"
+      },
+      {
+        "coef": -0.014443058096931853,
+        "data": "2025-09-01T00:00:00",
+        "desfecho": "perdeu (churn)",
+        "hi": -0.0024904152103713585,
+        "lo": -0.026395700983492348,
+        "mes": "2025-09",
+        "periodo": "pré"
+      },
+      {
+        "coef": -0.010974262130047598,
+        "data": "2025-10-01T00:00:00",
+        "desfecho": "perdeu (churn)",
+        "hi": 0.0009403163729895143,
+        "lo": -0.02288884063308471,
+        "mes": "2025-10",
+        "periodo": "pré"
+      },
+      {
+        "coef": -0.002946608539738053,
+        "data": "2025-11-01T00:00:00",
+        "desfecho": "perdeu (churn)",
+        "hi": 0.008733316750349381,
+        "lo": -0.014626533829825487,
+        "mes": "2025-11",
+        "periodo": "pré"
+      },
+      {
+        "coef": -0.008892921521689592,
+        "data": "2025-12-01T00:00:00",
+        "desfecho": "perdeu (churn)",
+        "hi": 0.0025767521526880704,
+        "lo": -0.020362595196067257,
+        "mes": "2025-12",
+        "periodo": "pré"
+      },
+      {
+        "coef": 0.0118108806427941,
+        "data": "2026-01-01T00:00:00",
+        "desfecho": "perdeu (churn)",
+        "hi": 0.024144665521484938,
+        "lo": -0.0005229042358967373,
+        "mes": "2026-01",
+        "periodo": "pré"
+      },
+      {
+        "coef": 0.0,
+        "data": "2026-02-01T00:00:00",
+        "desfecho": "perdeu (churn)",
+        "hi": 0.0,
+        "lo": 0.0,
+        "mes": "2026-02",
+        "periodo": "pré"
+      },
+      {
+        "coef": 0.01975996236724092,
+        "data": "2026-03-01T00:00:00",
+        "desfecho": "perdeu (churn)",
+        "hi": 0.031751120433229266,
+        "lo": 0.007768804301252572,
+        "mes": "2026-03",
+        "periodo": "pós"
+      },
+      {
+        "coef": 0.059333248167196276,
+        "data": "2026-04-01T00:00:00",
+        "desfecho": "perdeu (churn)",
+        "hi": 0.07180024488092059,
+        "lo": 0.046866251453471966,
+        "mes": "2026-04",
+        "periodo": "pós"
+      },
+      {
+        "coef": 0.04773890332014102,
+        "data": "2026-05-01T00:00:00",
+        "desfecho": "perdeu (churn)",
+        "hi": 0.0600449002052284,
+        "lo": 0.03543290643505363,
+        "mes": "2026-05",
+        "periodo": "pós"
+      },
+      {
+        "coef": 0.02968763356901851,
+        "data": "2026-06-01T00:00:00",
+        "desfecho": "perdeu (churn)",
+        "hi": 0.04160283447686263,
+        "lo": 0.01777243266117439,
+        "mes": "2026-06",
+        "periodo": "pós"
+      },
+      {
+        "coef": 0.026780289048733336,
+        "data": "2026-07-01T00:00:00",
+        "desfecho": "perdeu (churn)",
+        "hi": 0.03899038035943703,
+        "lo": 0.014570197738029643,
+        "mes": "2026-07",
+        "periodo": "pós"
+      },
+      {
+        "coef": -0.0013318923149037779,
+        "data": "2026-08-01T00:00:00",
+        "desfecho": "perdeu (churn)",
+        "hi": 0.01046462460745409,
+        "lo": -0.013128409237261645,
+        "mes": "2026-08",
+        "periodo": "pós"
+      },
+      {
+        "coef": -0.0332199429810898,
+        "data": "2026-09-01T00:00:00",
+        "desfecho": "perdeu (churn)",
+        "hi": -0.022105890762930465,
+        "lo": -0.04433399519924914,
+        "mes": "2026-09",
+        "periodo": "pós"
+      }
+    ],
+    "data-23c01f4d545525d07fa7c018c5cba5ab": [
+      {
+        "d": "2026-03-01T00:00:00",
+        "t": "reajuste 01/03",
+        "y": 0.07754376732623254
+      }
+    ],
+    "data-49335e68f4d5edb0fd166259f4dfd607": [
+      {
+        "d": "2025-01-01T00:00:00",
+        "t": "Desfecho: desligou a renovação no mês",
+        "y": 0.07754376732623254
+      }
+    ],
+    "data-5461932aa92ccca34fac7d71849f68a9": [
+      {
+        "coef": -0.007572365955307955,
+        "data": "2025-01-01T00:00:00",
+        "desfecho": "desligou a renovação",
+        "hi": 0.008441032231015576,
+        "lo": -0.023585764141631486,
+        "mes": "2025-01",
+        "periodo": "pré"
+      },
+      {
+        "coef": -0.00240212047949972,
+        "data": "2025-02-01T00:00:00",
+        "desfecho": "desligou a renovação",
+        "hi": 0.011800938817081157,
+        "lo": -0.016605179776080597,
+        "mes": "2025-02",
+        "periodo": "pré"
+      },
+      {
+        "coef": 0.010620776304752264,
+        "data": "2025-03-01T00:00:00",
+        "desfecho": "desligou a renovação",
+        "hi": 0.024635602529749008,
+        "lo": -0.0033940499202444793,
+        "mes": "2025-03",
+        "periodo": "pré"
+      },
+      {
+        "coef": 0.0024254522942402414,
+        "data": "2025-04-01T00:00:00",
+        "desfecho": "desligou a renovação",
+        "hi": 0.016041707490068224,
+        "lo": -0.011190802901587743,
+        "mes": "2025-04",
+        "periodo": "pré"
+      },
+      {
+        "coef": -0.009490883903735687,
+        "data": "2025-05-01T00:00:00",
+        "desfecho": "desligou a renovação",
+        "hi": 0.00418371750275455,
+        "lo": -0.023165485310225924,
+        "mes": "2025-05",
+        "periodo": "pré"
+      },
+      {
+        "coef": -0.011446299111812783,
+        "data": "2025-06-01T00:00:00",
+        "desfecho": "desligou a renovação",
+        "hi": 0.002020776247178292,
+        "lo": -0.024913374470803856,
+        "mes": "2025-06",
+        "periodo": "pré"
+      },
+      {
+        "coef": 0.006533516498710403,
+        "data": "2025-07-01T00:00:00",
+        "desfecho": "desligou a renovação",
+        "hi": 0.020042129997753802,
+        "lo": -0.0069750970003329945,
+        "mes": "2025-07",
+        "periodo": "pré"
+      },
+      {
+        "coef": -0.003971629550223384,
+        "data": "2025-08-01T00:00:00",
+        "desfecho": "desligou a renovação",
+        "hi": 0.009666025141178772,
+        "lo": -0.017609284241625542,
+        "mes": "2025-08",
+        "periodo": "pré"
+      },
+      {
+        "coef": 0.004208205620705017,
+        "data": "2025-09-01T00:00:00",
+        "desfecho": "desligou a renovação",
+        "hi": 0.017341883621667633,
+        "lo": -0.0089254723802576,
+        "mes": "2025-09",
+        "periodo": "pré"
+      },
+      {
+        "coef": 0.004685128178924704,
+        "data": "2025-10-01T00:00:00",
+        "desfecho": "desligou a renovação",
+        "hi": 0.01761158189477803,
+        "lo": -0.00824132553692862,
+        "mes": "2025-10",
+        "periodo": "pré"
+      },
+      {
+        "coef": -0.008116201405758732,
+        "data": "2025-11-01T00:00:00",
+        "desfecho": "desligou a renovação",
+        "hi": 0.004773152696654005,
+        "lo": -0.02100555550817147,
+        "mes": "2025-11",
+        "periodo": "pré"
+      },
+      {
+        "coef": -0.008289832304604535,
+        "data": "2025-12-01T00:00:00",
+        "desfecho": "desligou a renovação",
+        "hi": 0.004876078919943174,
+        "lo": -0.021455743529152242,
+        "mes": "2025-12",
+        "periodo": "pré"
+      },
+      {
+        "coef": 0.006482590395512747,
+        "data": "2026-01-01T00:00:00",
+        "desfecho": "desligou a renovação",
+        "hi": 0.02043114380138658,
+        "lo": -0.007465963010361088,
+        "mes": "2026-01",
+        "periodo": "pré"
+      },
+      {
+        "coef": 0.0,
+        "data": "2026-02-01T00:00:00",
+        "desfecho": "desligou a renovação",
+        "hi": 0.0,
+        "lo": 0.0,
+        "mes": "2026-02",
+        "periodo": "pré"
+      },
+      {
+        "coef": 0.04426741084522182,
+        "data": "2026-03-01T00:00:00",
+        "desfecho": "desligou a renovação",
+        "hi": 0.05776555838221715,
+        "lo": 0.030769263308226498,
+        "mes": "2026-03",
+        "periodo": "pós"
+      },
+      {
+        "coef": 0.06388614957136457,
+        "data": "2026-04-01T00:00:00",
+        "desfecho": "desligou a renovação",
+        "hi": 0.07754376732623254,
+        "lo": 0.05022853181649659,
+        "mes": "2026-04",
+        "periodo": "pós"
+      },
+      {
+        "coef": 0.014979101110665667,
+        "data": "2026-05-01T00:00:00",
+        "desfecho": "desligou a renovação",
+        "hi": 0.028659646670444263,
+        "lo": 0.001298555550887072,
+        "mes": "2026-05",
+        "periodo": "pós"
+      },
+      {
+        "coef": 0.002594502449616981,
+        "data": "2026-06-01T00:00:00",
+        "desfecho": "desligou a renovação",
+        "hi": 0.01617036659640595,
+        "lo": -0.010981361697171987,
+        "mes": "2026-06",
+        "periodo": "pós"
+      },
+      {
+        "coef": 0.011376970200775799,
+        "data": "2026-07-01T00:00:00",
+        "desfecho": "desligou a renovação",
+        "hi": 0.024871684460180163,
+        "lo": -0.0021177440586285633,
+        "mes": "2026-07",
+        "periodo": "pós"
+      },
+      {
+        "coef": -0.03862750236536264,
+        "data": "2026-08-01T00:00:00",
+        "desfecho": "desligou a renovação",
+        "hi": -0.025522407650412745,
+        "lo": -0.051732597080312526,
+        "mes": "2026-08",
+        "periodo": "pós"
+      },
+      {
+        "coef": -0.013464338356829435,
+        "data": "2026-09-01T00:00:00",
+        "desfecho": "desligou a renovação",
+        "hi": -0.0015891611577839929,
+        "lo": -0.025339515555874877,
+        "mes": "2026-09",
+        "periodo": "pós"
+      }
+    ],
+    "data-986351cecc6c95a4c9cbae07fb8a33af": [
+      {
+        "d": "2026-03-01T00:00:00",
+        "t": "reajuste 01/03",
+        "y": 0.07180024488092059
+      }
+    ],
+    "data-a0a55d106695e8d630baff0f16eee66d": [
+      {
+        "y": 0
+      }
+    ],
+    "data-a7fe31711a90e42a26f3b42e16e2de5d": [
+      {
+        "d": "2025-01-01T00:00:00",
+        "t": "Desfecho: saiu no mês (churn)",
+        "y": 0.07180024488092059
+      }
+    ],
+    "data-fd4a0fda89871669b925e4cc9be25f1d": [
+      {
+        "d": "2026-03-01T00:00:00"
+      }
+    ]
+  },
+  "spacing": 24,
+  "vconcat": [
+    {
+      "height": 230,
+      "layer": [
+        {
+          "data": {
+            "name": "data-a0a55d106695e8d630baff0f16eee66d"
+          },
+          "encoding": {
+            "y": {
+              "field": "y",
+              "type": "quantitative"
+            }
+          },
+          "mark": {
+            "color": "#4A5A68",
+            "type": "rule"
+          }
+        },
+        {
+          "data": {
+            "name": "data-fd4a0fda89871669b925e4cc9be25f1d"
+          },
+          "encoding": {
+            "x": {
+              "field": "d",
+              "type": "temporal"
+            }
+          },
+          "mark": {
+            "color": "#4A5A68",
+            "strokeDash": [
+              4,
+              3
+            ],
+            "type": "rule"
+          }
+        },
+        {
+          "data": {
+            "name": "data-986351cecc6c95a4c9cbae07fb8a33af"
+          },
+          "encoding": {
+            "text": {
+              "field": "t",
+              "type": "nominal"
+            },
+            "x": {
+              "field": "d",
+              "type": "temporal"
+            },
+            "y": {
+              "field": "y",
+              "type": "quantitative"
+            }
+          },
+          "mark": {
+            "align": "left",
+            "color": "#4A5A68",
+            "dx": 4,
+            "fontSize": 12,
+            "type": "text"
+          }
+        },
+        {
+          "data": {
+            "name": "data-a7fe31711a90e42a26f3b42e16e2de5d"
+          },
+          "encoding": {
+            "text": {
+              "field": "t",
+              "type": "nominal"
+            },
+            "x": {
+              "field": "d",
+              "type": "temporal"
+            },
+            "y": {
+              "field": "y",
+              "type": "quantitative"
+            }
+          },
+          "mark": {
+            "align": "left",
+            "color": "#0D1B2A",
+            "fontSize": 12,
+            "fontWeight": 600,
+            "type": "text"
+          }
+        },
+        {
+          "data": {
+            "name": "data-0d50b3758b8dc82062ff711f35e5b437"
+          },
+          "encoding": {
+            "color": {
+              "field": "periodo",
+              "legend": null,
+              "scale": {
+                "domain": [
+                  "pré",
+                  "pós"
+                ],
+                "range": [
+                  "#8A939C",
+                  "#C43B15"
+                ]
+              },
+              "type": "nominal"
+            },
+            "x": {
+              "axis": {
+                "format": "%b/%y",
+                "labelAngle": 0,
+                "tickCount": 11
+              },
+              "field": "data",
+              "title": null,
+              "type": "temporal"
+            },
+            "y": {
+              "axis": {
+                "format": "+.0%"
+              },
+              "field": "lo",
+              "title": "Mensal − anual, vs. fev/26",
+              "type": "quantitative"
+            },
+            "y2": {
+              "field": "hi"
+            }
+          },
+          "mark": {
+            "strokeWidth": 2,
+            "type": "rule"
+          }
+        },
+        {
+          "data": {
+            "name": "data-0d50b3758b8dc82062ff711f35e5b437"
+          },
+          "encoding": {
+            "color": {
+              "field": "periodo",
+              "legend": null,
+              "scale": {
+                "domain": [
+                  "pré",
+                  "pós"
+                ],
+                "range": [
+                  "#8A939C",
+                  "#C43B15"
+                ]
+              },
+              "type": "nominal"
+            },
+            "x": {
+              "axis": {
+                "format": "%b/%y",
+                "labelAngle": 0,
+                "tickCount": 11
+              },
+              "field": "data",
+              "title": null,
+              "type": "temporal"
+            },
+            "y": {
+              "field": "coef",
+              "type": "quantitative"
+            }
+          },
+          "mark": {
+            "filled": true,
+            "size": 55,
+            "type": "point"
+          }
+        }
+      ],
+      "width": 720
+    },
+    {
+      "height": 230,
+      "layer": [
+        {
+          "data": {
+            "name": "data-a0a55d106695e8d630baff0f16eee66d"
+          },
+          "encoding": {
+            "y": {
+              "field": "y",
+              "type": "quantitative"
+            }
+          },
+          "mark": {
+            "color": "#4A5A68",
+            "type": "rule"
+          }
+        },
+        {
+          "data": {
+            "name": "data-fd4a0fda89871669b925e4cc9be25f1d"
+          },
+          "encoding": {
+            "x": {
+              "field": "d",
+              "type": "temporal"
+            }
+          },
+          "mark": {
+            "color": "#4A5A68",
+            "strokeDash": [
+              4,
+              3
+            ],
+            "type": "rule"
+          }
+        },
+        {
+          "data": {
+            "name": "data-23c01f4d545525d07fa7c018c5cba5ab"
+          },
+          "encoding": {
+            "text": {
+              "field": "t",
+              "type": "nominal"
+            },
+            "x": {
+              "field": "d",
+              "type": "temporal"
+            },
+            "y": {
+              "field": "y",
+              "type": "quantitative"
+            }
+          },
+          "mark": {
+            "align": "left",
+            "color": "#4A5A68",
+            "dx": 4,
+            "fontSize": 12,
+            "type": "text"
+          }
+        },
+        {
+          "data": {
+            "name": "data-49335e68f4d5edb0fd166259f4dfd607"
+          },
+          "encoding": {
+            "text": {
+              "field": "t",
+              "type": "nominal"
+            },
+            "x": {
+              "field": "d",
+              "type": "temporal"
+            },
+            "y": {
+              "field": "y",
+              "type": "quantitative"
+            }
+          },
+          "mark": {
+            "align": "left",
+            "color": "#0D1B2A",
+            "fontSize": 12,
+            "fontWeight": 600,
+            "type": "text"
+          }
+        },
+        {
+          "data": {
+            "name": "data-5461932aa92ccca34fac7d71849f68a9"
+          },
+          "encoding": {
+            "color": {
+              "field": "periodo",
+              "legend": null,
+              "scale": {
+                "domain": [
+                  "pré",
+                  "pós"
+                ],
+                "range": [
+                  "#8A939C",
+                  "#C43B15"
+                ]
+              },
+              "type": "nominal"
+            },
+            "x": {
+              "axis": {
+                "format": "%b/%y",
+                "labelAngle": 0,
+                "tickCount": 11
+              },
+              "field": "data",
+              "title": null,
+              "type": "temporal"
+            },
+            "y": {
+              "axis": {
+                "format": "+.0%"
+              },
+              "field": "lo",
+              "title": "Mensal − anual, vs. fev/26",
+              "type": "quantitative"
+            },
+            "y2": {
+              "field": "hi"
+            }
+          },
+          "mark": {
+            "strokeWidth": 2,
+            "type": "rule"
+          }
+        },
+        {
+          "data": {
+            "name": "data-5461932aa92ccca34fac7d71849f68a9"
+          },
+          "encoding": {
+            "color": {
+              "field": "periodo",
+              "legend": null,
+              "scale": {
+                "domain": [
+                  "pré",
+                  "pós"
+                ],
+                "range": [
+                  "#8A939C",
+                  "#C43B15"
+                ]
+              },
+              "type": "nominal"
+            },
+            "x": {
+              "axis": {
+                "format": "%b/%y",
+                "labelAngle": 0,
+                "tickCount": 11
+              },
+              "field": "data",
+              "title": null,
+              "type": "temporal"
+            },
+            "y": {
+              "field": "coef",
+              "type": "quantitative"
+            }
+          },
+          "mark": {
+            "filled": true,
+            "size": 55,
+            "type": "point"
+          }
+        }
+      ],
+      "width": 720
+    }
+  ]
+}

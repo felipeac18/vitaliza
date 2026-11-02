@@ -1,0 +1,560 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+  "config": {
+    "axis": {
+      "domainColor": "#DCE3DF",
+      "gridColor": "#DCE3DF",
+      "labelColor": "#4A5A68",
+      "labelFont": "Archivo",
+      "labelFontSize": 12,
+      "tickColor": "#DCE3DF",
+      "titleColor": "#4A5A68",
+      "titleFont": "Archivo",
+      "titleFontSize": 12,
+      "titleFontWeight": 600
+    },
+    "background": "#FFFFFF",
+    "font": "Archivo",
+    "header": {
+      "labelColor": "#0D1B2A",
+      "labelFont": "Archivo",
+      "labelFontSize": 13,
+      "titleFontSize": 13
+    },
+    "legend": {
+      "labelColor": "#0D1B2A",
+      "labelFont": "Archivo",
+      "labelFontSize": 12,
+      "titleColor": "#4A5A68",
+      "titleFont": "Archivo",
+      "titleFontSize": 12
+    },
+    "range": {
+      "category": [
+        "#00876A",
+        "#C43B15",
+        "#3A5BD9",
+        "#8A939C"
+      ]
+    },
+    "text": {
+      "color": "#0D1B2A",
+      "font": "Archivo",
+      "fontSize": 12
+    },
+    "title": {
+      "anchor": "start",
+      "color": "#0D1B2A",
+      "font": "Archivo",
+      "fontSize": 18,
+      "fontWeight": 700,
+      "subtitleColor": "#4A5A68",
+      "subtitleFontSize": 13
+    },
+    "view": {
+      "stroke": null
+    }
+  },
+  "datasets": {
+    "data-24a11b2715f0bff88a3bc60713c38dfb": [
+      {
+        "bom": true,
+        "bom_se": "negativo",
+        "braco": "cupom",
+        "cor": "melhora retenção",
+        "desfecho": "saiu",
+        "efeito": -0.05639671361502348,
+        "estrato": "Mensal",
+        "familia": "braço × plano",
+        "hi": -3.2888587031874117,
+        "ic_hi": -0.03288858703187412,
+        "ic_lo": -0.07990484019817284,
+        "lo": -7.990484019817284,
+        "n_c": 1440.0,
+        "n_t": 1420,
+        "ns": "",
+        "p": 2.907771299868361e-06,
+        "p_c": 0.14583333333333334,
+        "p_holm": 6.68787398969723e-05,
+        "p_t": 0.08943661971830986,
+        "pp": -5.639671361502348,
+        "ref": "controle",
+        "rotulo": "Mensal · cupom",
+        "sig_holm": true,
+        "val": "−5,6 p.p.",
+        "z": -4.677229243329687
+      },
+      {
+        "bom": true,
+        "bom_se": "negativo",
+        "braco": "desafio",
+        "cor": "n.s. após Holm",
+        "desfecho": "saiu",
+        "efeito": -0.034569597069597086,
+        "estrato": "Mensal",
+        "familia": "braço × plano",
+        "hi": -1.02135655228245,
+        "ic_hi": -0.0102135655228245,
+        "ic_lo": -0.05892562861636967,
+        "lo": -5.892562861636967,
+        "n_c": 1440.0,
+        "n_t": 1456,
+        "ns": "n.s.",
+        "p": 0.005436469695325854,
+        "p_c": 0.14583333333333334,
+        "p_holm": 0.09241998482053952,
+        "p_t": 0.11126373626373626,
+        "pp": -3.4569597069597084,
+        "ref": "controle",
+        "rotulo": "Mensal · desafio",
+        "sig_holm": false,
+        "val": "−3,5 p.p.  n.s.*",
+        "z": -2.7799653617956954
+      },
+      {
+        "bom": true,
+        "bom_se": "negativo",
+        "braco": "conteudo",
+        "cor": "n.s. após Holm",
+        "desfecho": "saiu",
+        "efeito": -0.010494987468671696,
+        "estrato": "Mensal",
+        "familia": "braço × plano",
+        "hi": 1.4795223031567617,
+        "ic_hi": 0.014795223031567616,
+        "ic_lo": -0.03578519796891101,
+        "lo": -3.578519796891101,
+        "n_c": 1440.0,
+        "n_t": 1463,
+        "ns": "n.s.",
+        "p": 0.41594654245137175,
+        "p_c": 0.14583333333333334,
+        "p_holm": 1.0,
+        "p_t": 0.13533834586466165,
+        "pp": -1.0494987468671697,
+        "ref": "controle",
+        "rotulo": "Mensal · conteúdo",
+        "sig_holm": false,
+        "val": "−1,0 p.p.  n.s.",
+        "z": -0.8134736593752655
+      },
+      {
+        "bom": true,
+        "bom_se": "negativo",
+        "braco": "desafio",
+        "cor": "melhora retenção",
+        "desfecho": "desligou_ou_saiu",
+        "efeito": -0.034205613268570814,
+        "estrato": "Anual ligado ativo",
+        "familia": "plano × uso",
+        "hi": -1.49921122545702,
+        "ic_hi": -0.0149921122545702,
+        "ic_lo": -0.05341911428257143,
+        "lo": -5.341911428257143,
+        "n_c": 1366.0,
+        "n_t": 1323,
+        "ns": "",
+        "p": 0.0005225105489432111,
+        "p_c": 0.08711566617862372,
+        "p_holm": 0.010450210978864222,
+        "p_t": 0.05291005291005291,
+        "pp": -3.4205613268570816,
+        "ref": "controle",
+        "rotulo": "Anual ativo · desafio",
+        "sig_holm": true,
+        "val": "−3,4 p.p.",
+        "z": -3.4689428715565436
+      },
+      {
+        "bom": false,
+        "bom_se": "negativo",
+        "braco": "cupom",
+        "cor": "n.s. após Holm",
+        "desfecho": "desligou_ou_saiu",
+        "efeito": 0.012180659075481048,
+        "estrato": "Anual ligado ativo",
+        "familia": "plano × uso",
+        "hi": 3.4368126390521163,
+        "ic_hi": 0.03436812639052116,
+        "ic_lo": -0.010006808239559066,
+        "lo": -1.0006808239559066,
+        "n_c": 1366.0,
+        "n_t": 1279,
+        "ns": "n.s.",
+        "p": 0.28109710792488973,
+        "p_c": 0.08711566617862372,
+        "p_holm": 1.0,
+        "p_t": 0.09929632525410477,
+        "pp": 1.2180659075481048,
+        "ref": "controle",
+        "rotulo": "Anual ativo · cupom",
+        "sig_holm": false,
+        "val": "+1,2 p.p.  n.s.",
+        "z": 1.077858052109308
+      },
+      {
+        "bom": true,
+        "bom_se": "negativo",
+        "braco": "conteudo",
+        "cor": "n.s. após Holm",
+        "desfecho": "desligou_ou_saiu",
+        "efeito": -0.0026712217341792743,
+        "estrato": "Anual ligado ativo",
+        "familia": "plano × uso",
+        "hi": 1.8391972740741545,
+        "ic_hi": 0.018391972740741544,
+        "ic_lo": -0.023734416209100093,
+        "lo": -2.3734416209100093,
+        "n_c": 1366.0,
+        "n_t": 1350,
+        "ns": "n.s.",
+        "p": 0.8037146585581256,
+        "p_c": 0.08711566617862372,
+        "p_holm": 1.0,
+        "p_t": 0.08444444444444445,
+        "pp": -0.26712217341792743,
+        "ref": "controle",
+        "rotulo": "Anual ativo · conteúdo",
+        "sig_holm": false,
+        "val": "−0,3 p.p.  n.s.",
+        "z": -0.24854254215605645
+      },
+      {
+        "bom": false,
+        "bom_se": "negativo",
+        "braco": "desafio",
+        "cor": "piora retenção",
+        "desfecho": "desligou_ou_saiu",
+        "efeito": 0.22134792275164566,
+        "estrato": "Anual ligado parado",
+        "familia": "plano × uso",
+        "hi": 29.430985880531797,
+        "ic_hi": 0.29430985880531796,
+        "ic_lo": 0.14838598669797337,
+        "lo": 14.838598669797337,
+        "n_c": 226.0,
+        "n_t": 203,
+        "ns": "",
+        "p": 4.948341433058083e-09,
+        "p_c": 0.084070796460177,
+        "p_holm": 1.2370853582645208e-07,
+        "p_t": 0.3054187192118227,
+        "pp": 22.134792275164568,
+        "ref": "controle",
+        "rotulo": "Anual parado · desafio",
+        "sig_holm": true,
+        "val": "+22,1 p.p.",
+        "z": 5.848900103659551
+      },
+      {
+        "bom": false,
+        "bom_se": "negativo",
+        "braco": "cupom",
+        "cor": "piora retenção",
+        "desfecho": "desligou_ou_saiu",
+        "efeito": 0.21713402281693145,
+        "estrato": "Anual ligado parado",
+        "familia": "plano × uso",
+        "hi": 28.46338704145333,
+        "ic_hi": 0.2846338704145333,
+        "ic_lo": 0.1496341752193296,
+        "lo": 14.963417521932959,
+        "n_c": 226.0,
+        "n_t": 249,
+        "ns": "",
+        "p": 2.9924123736017094e-09,
+        "p_c": 0.084070796460177,
+        "p_holm": 8.378754646084787e-08,
+        "p_t": 0.30120481927710846,
+        "pp": 21.713402281693146,
+        "ref": "controle",
+        "rotulo": "Anual parado · cupom",
+        "sig_holm": true,
+        "val": "+21,7 p.p.",
+        "z": 5.932013925334784
+      },
+      {
+        "bom": false,
+        "bom_se": "negativo",
+        "braco": "conteudo",
+        "cor": "piora retenção",
+        "desfecho": "desligou_ou_saiu",
+        "efeito": 0.22047465808527755,
+        "estrato": "Anual ligado parado",
+        "familia": "plano × uso",
+        "hi": 29.12368144172957,
+        "ic_hi": 0.2912368144172957,
+        "ic_lo": 0.1497125017532594,
+        "lo": 14.97125017532594,
+        "n_c": 226.0,
+        "n_t": 220,
+        "ns": "",
+        "p": 3.623307029735797e-09,
+        "p_c": 0.084070796460177,
+        "p_holm": 9.420598277313073e-08,
+        "p_t": 0.30454545454545456,
+        "pp": 22.047465808527754,
+        "ref": "controle",
+        "rotulo": "Anual parado · conteúdo",
+        "sig_holm": true,
+        "val": "+22,0 p.p.",
+        "z": 5.900532286847073
+      }
+    ],
+    "data-d285a7403ed98ae579761d64a864032b": [
+      {
+        "x": 0
+      }
+    ]
+  },
+  "height": {
+    "step": 30
+  },
+  "layer": [
+    {
+      "data": {
+        "name": "data-d285a7403ed98ae579761d64a864032b"
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative"
+        }
+      },
+      "mark": {
+        "color": "#8A939C",
+        "strokeDash": [
+          4,
+          3
+        ],
+        "type": "rule"
+      }
+    },
+    {
+      "data": {
+        "name": "data-24a11b2715f0bff88a3bc60713c38dfb"
+      },
+      "encoding": {
+        "color": {
+          "field": "cor",
+          "legend": {
+            "labelLimit": 300,
+            "orient": "top"
+          },
+          "scale": {
+            "domain": [
+              "melhora retenção",
+              "piora retenção",
+              "n.s. após Holm"
+            ],
+            "range": [
+              "#00876A",
+              "#C43B15",
+              "#8A939C"
+            ]
+          },
+          "title": null,
+          "type": "nominal"
+        },
+        "x": {
+          "field": "lo",
+          "scale": {
+            "domain": [
+              -10,
+              30
+            ]
+          },
+          "title": "Efeito vs. controle (p.p.); negativo = menos saída",
+          "type": "quantitative"
+        },
+        "x2": {
+          "field": "hi"
+        },
+        "y": {
+          "axis": {
+            "labelFontSize": 13,
+            "labelLimit": 240
+          },
+          "field": "rotulo",
+          "sort": [
+            "Mensal · cupom",
+            "Mensal · desafio",
+            "Mensal · conteúdo",
+            "Anual ativo · desafio",
+            "Anual ativo · cupom",
+            "Anual ativo · conteúdo",
+            "Anual parado · desafio",
+            "Anual parado · cupom",
+            "Anual parado · conteúdo"
+          ],
+          "title": null,
+          "type": "nominal"
+        }
+      },
+      "mark": {
+        "strokeWidth": 2.5,
+        "type": "rule"
+      }
+    },
+    {
+      "data": {
+        "name": "data-24a11b2715f0bff88a3bc60713c38dfb"
+      },
+      "encoding": {
+        "color": {
+          "field": "cor",
+          "scale": {
+            "domain": [
+              "melhora retenção",
+              "piora retenção",
+              "n.s. após Holm"
+            ],
+            "range": [
+              "#00876A",
+              "#C43B15",
+              "#8A939C"
+            ]
+          },
+          "type": "nominal"
+        },
+        "x": {
+          "field": "pp",
+          "type": "quantitative"
+        },
+        "y": {
+          "axis": {
+            "labelFontSize": 13,
+            "labelLimit": 240
+          },
+          "field": "rotulo",
+          "sort": [
+            "Mensal · cupom",
+            "Mensal · desafio",
+            "Mensal · conteúdo",
+            "Anual ativo · desafio",
+            "Anual ativo · cupom",
+            "Anual ativo · conteúdo",
+            "Anual parado · desafio",
+            "Anual parado · cupom",
+            "Anual parado · conteúdo"
+          ],
+          "title": null,
+          "type": "nominal"
+        }
+      },
+      "mark": {
+        "filled": true,
+        "opacity": 1,
+        "size": 110,
+        "type": "point"
+      },
+      "transform": [
+        {
+          "filter": "datum.sig_holm"
+        }
+      ]
+    },
+    {
+      "data": {
+        "name": "data-24a11b2715f0bff88a3bc60713c38dfb"
+      },
+      "encoding": {
+        "color": {
+          "field": "cor",
+          "scale": {
+            "domain": [
+              "melhora retenção",
+              "piora retenção",
+              "n.s. após Holm"
+            ],
+            "range": [
+              "#00876A",
+              "#C43B15",
+              "#8A939C"
+            ]
+          },
+          "type": "nominal"
+        },
+        "x": {
+          "field": "pp",
+          "type": "quantitative"
+        },
+        "y": {
+          "axis": {
+            "labelFontSize": 13,
+            "labelLimit": 240
+          },
+          "field": "rotulo",
+          "sort": [
+            "Mensal · cupom",
+            "Mensal · desafio",
+            "Mensal · conteúdo",
+            "Anual ativo · desafio",
+            "Anual ativo · cupom",
+            "Anual ativo · conteúdo",
+            "Anual parado · desafio",
+            "Anual parado · cupom",
+            "Anual parado · conteúdo"
+          ],
+          "title": null,
+          "type": "nominal"
+        }
+      },
+      "mark": {
+        "filled": false,
+        "opacity": 1,
+        "size": 110,
+        "strokeWidth": 2.2,
+        "type": "point"
+      },
+      "transform": [
+        {
+          "filter": "!datum.sig_holm"
+        }
+      ]
+    },
+    {
+      "data": {
+        "name": "data-24a11b2715f0bff88a3bc60713c38dfb"
+      },
+      "encoding": {
+        "text": {
+          "field": "val",
+          "type": "nominal"
+        },
+        "x": {
+          "field": "hi",
+          "type": "quantitative"
+        },
+        "y": {
+          "axis": {
+            "labelFontSize": 13,
+            "labelLimit": 240
+          },
+          "field": "rotulo",
+          "sort": [
+            "Mensal · cupom",
+            "Mensal · desafio",
+            "Mensal · conteúdo",
+            "Anual ativo · desafio",
+            "Anual ativo · cupom",
+            "Anual ativo · conteúdo",
+            "Anual parado · desafio",
+            "Anual parado · cupom",
+            "Anual parado · conteúdo"
+          ],
+          "title": null,
+          "type": "nominal"
+        }
+      },
+      "mark": {
+        "align": "left",
+        "color": "#0D1B2A",
+        "dx": 10,
+        "fontSize": 12,
+        "type": "text"
+      }
+    }
+  ],
+  "width": 470
+}

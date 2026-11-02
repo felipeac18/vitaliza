@@ -1,0 +1,626 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+  "config": {
+    "axis": {
+      "domainColor": "#DCE3DF",
+      "gridColor": "#DCE3DF",
+      "labelColor": "#4A5A68",
+      "labelFont": "Archivo",
+      "labelFontSize": 12,
+      "tickColor": "#DCE3DF",
+      "titleColor": "#4A5A68",
+      "titleFont": "Archivo",
+      "titleFontSize": 12,
+      "titleFontWeight": 600
+    },
+    "background": "#FFFFFF",
+    "font": "Archivo",
+    "header": {
+      "labelColor": "#0D1B2A",
+      "labelFont": "Archivo",
+      "labelFontSize": 13,
+      "titleFontSize": 13
+    },
+    "legend": {
+      "labelColor": "#0D1B2A",
+      "labelFont": "Archivo",
+      "labelFontSize": 12,
+      "titleColor": "#4A5A68",
+      "titleFont": "Archivo",
+      "titleFontSize": 12
+    },
+    "range": {
+      "category": [
+        "#00876A",
+        "#C43B15",
+        "#3A5BD9",
+        "#8A939C"
+      ]
+    },
+    "text": {
+      "color": "#0D1B2A",
+      "font": "Archivo",
+      "fontSize": 12
+    },
+    "title": {
+      "anchor": "start",
+      "color": "#0D1B2A",
+      "font": "Archivo",
+      "fontSize": 18,
+      "fontWeight": 700,
+      "subtitleColor": "#4A5A68",
+      "subtitleFontSize": 13
+    },
+    "view": {
+      "stroke": null
+    }
+  },
+  "datasets": {
+    "data-419ed077bcb2db0854ddfc5e12c56f4d": [
+      {
+        "c": "voluntário",
+        "data": "2026-09-01T00:00:00",
+        "t": "voluntário (92,0% das perdas de 2026)",
+        "y": 0.02192890564983588
+      },
+      {
+        "c": "pagamento (falha + chargeback)",
+        "data": "2026-09-01T00:00:00",
+        "t": "pagamento (7,6%)",
+        "y": 0.048756058383965364
+      }
+    ],
+    "data-a90029147b56d8f9ee8da8d3e2f2af01": [
+      {
+        "componente": "voluntário",
+        "data": "2025-01-01T00:00:00",
+        "mes": "2025-01",
+        "ordem": 0,
+        "taxa": 0.057962529274004686
+      },
+      {
+        "componente": "voluntário",
+        "data": "2025-02-01T00:00:00",
+        "mes": "2025-02",
+        "ordem": 0,
+        "taxa": 0.05043533658950945
+      },
+      {
+        "componente": "voluntário",
+        "data": "2025-03-01T00:00:00",
+        "mes": "2025-03",
+        "ordem": 0,
+        "taxa": 0.05032953864589575
+      },
+      {
+        "componente": "voluntário",
+        "data": "2025-04-01T00:00:00",
+        "mes": "2025-04",
+        "ordem": 0,
+        "taxa": 0.04519239860073745
+      },
+      {
+        "componente": "voluntário",
+        "data": "2025-05-01T00:00:00",
+        "mes": "2025-05",
+        "ordem": 0,
+        "taxa": 0.04480204809362714
+      },
+      {
+        "componente": "voluntário",
+        "data": "2025-06-01T00:00:00",
+        "mes": "2025-06",
+        "ordem": 0,
+        "taxa": 0.04488822126005125
+      },
+      {
+        "componente": "voluntário",
+        "data": "2025-07-01T00:00:00",
+        "mes": "2025-07",
+        "ordem": 0,
+        "taxa": 0.05231958762886598
+      },
+      {
+        "componente": "voluntário",
+        "data": "2025-08-01T00:00:00",
+        "mes": "2025-08",
+        "ordem": 0,
+        "taxa": 0.06002878672424011
+      },
+      {
+        "componente": "voluntário",
+        "data": "2025-09-01T00:00:00",
+        "mes": "2025-09",
+        "ordem": 0,
+        "taxa": 0.054825291181364394
+      },
+      {
+        "componente": "voluntário",
+        "data": "2025-10-01T00:00:00",
+        "mes": "2025-10",
+        "ordem": 0,
+        "taxa": 0.05437847418029485
+      },
+      {
+        "componente": "voluntário",
+        "data": "2025-11-01T00:00:00",
+        "mes": "2025-11",
+        "ordem": 0,
+        "taxa": 0.05183619137107509
+      },
+      {
+        "componente": "voluntário",
+        "data": "2025-12-01T00:00:00",
+        "mes": "2025-12",
+        "ordem": 0,
+        "taxa": 0.04753129079321201
+      },
+      {
+        "componente": "voluntário",
+        "data": "2026-01-01T00:00:00",
+        "mes": "2026-01",
+        "ordem": 0,
+        "taxa": 0.0682648401826484
+      },
+      {
+        "componente": "voluntário",
+        "data": "2026-02-01T00:00:00",
+        "mes": "2026-02",
+        "ordem": 0,
+        "taxa": 0.055142773892773896
+      },
+      {
+        "componente": "voluntário",
+        "data": "2026-03-01T00:00:00",
+        "mes": "2026-03",
+        "ordem": 0,
+        "taxa": 0.06392176316348948
+      },
+      {
+        "componente": "voluntário",
+        "data": "2026-04-01T00:00:00",
+        "mes": "2026-04",
+        "ordem": 0,
+        "taxa": 0.0752265224415256
+      },
+      {
+        "componente": "voluntário",
+        "data": "2026-05-01T00:00:00",
+        "mes": "2026-05",
+        "ordem": 0,
+        "taxa": 0.06749769813726185
+      },
+      {
+        "componente": "voluntário",
+        "data": "2026-06-01T00:00:00",
+        "mes": "2026-06",
+        "ordem": 0,
+        "taxa": 0.056516806126790525
+      },
+      {
+        "componente": "voluntário",
+        "data": "2026-07-01T00:00:00",
+        "mes": "2026-07",
+        "ordem": 0,
+        "taxa": 0.06294900064015933
+      },
+      {
+        "componente": "voluntário",
+        "data": "2026-08-01T00:00:00",
+        "mes": "2026-08",
+        "ordem": 0,
+        "taxa": 0.054518244013683013
+      },
+      {
+        "componente": "voluntário",
+        "data": "2026-09-01T00:00:00",
+        "mes": "2026-09",
+        "ordem": 0,
+        "taxa": 0.04385781129967176
+      },
+      {
+        "componente": "pagamento (falha + chargeback)",
+        "data": "2025-01-01T00:00:00",
+        "mes": "2025-01",
+        "ordem": 1,
+        "taxa": 0.004449648711943794
+      },
+      {
+        "componente": "pagamento (falha + chargeback)",
+        "data": "2025-02-01T00:00:00",
+        "mes": "2025-02",
+        "ordem": 1,
+        "taxa": 0.005627521766829476
+      },
+      {
+        "componente": "pagamento (falha + chargeback)",
+        "data": "2025-03-01T00:00:00",
+        "mes": "2025-03",
+        "ordem": 1,
+        "taxa": 0.004793289394847214
+      },
+      {
+        "componente": "pagamento (falha + chargeback)",
+        "data": "2025-04-01T00:00:00",
+        "mes": "2025-04",
+        "ordem": 1,
+        "taxa": 0.004065424978727427
+      },
+      {
+        "componente": "pagamento (falha + chargeback)",
+        "data": "2025-05-01T00:00:00",
+        "mes": "2025-05",
+        "ordem": 1,
+        "taxa": 0.004480204809362714
+      },
+      {
+        "componente": "pagamento (falha + chargeback)",
+        "data": "2025-06-01T00:00:00",
+        "mes": "2025-06",
+        "ordem": 1,
+        "taxa": 0.0044181320137845715
+      },
+      {
+        "componente": "pagamento (falha + chargeback)",
+        "data": "2025-07-01T00:00:00",
+        "mes": "2025-07",
+        "ordem": 1,
+        "taxa": 0.005670103092783505
+      },
+      {
+        "componente": "pagamento (falha + chargeback)",
+        "data": "2025-08-01T00:00:00",
+        "mes": "2025-08",
+        "ordem": 1,
+        "taxa": 0.005164676996020659
+      },
+      {
+        "componente": "pagamento (falha + chargeback)",
+        "data": "2025-09-01T00:00:00",
+        "mes": "2025-09",
+        "ordem": 1,
+        "taxa": 0.003494176372712146
+      },
+      {
+        "componente": "pagamento (falha + chargeback)",
+        "data": "2025-10-01T00:00:00",
+        "mes": "2025-10",
+        "ordem": 1,
+        "taxa": 0.0049947635543381936
+      },
+      {
+        "componente": "pagamento (falha + chargeback)",
+        "data": "2025-11-01T00:00:00",
+        "mes": "2025-11",
+        "ordem": 1,
+        "taxa": 0.004619841829144154
+      },
+      {
+        "componente": "pagamento (falha + chargeback)",
+        "data": "2025-12-01T00:00:00",
+        "mes": "2025-12",
+        "ordem": 1,
+        "taxa": 0.005067956692006451
+      },
+      {
+        "componente": "pagamento (falha + chargeback)",
+        "data": "2026-01-01T00:00:00",
+        "mes": "2026-01",
+        "ordem": 1,
+        "taxa": 0.004642313546423135
+      },
+      {
+        "componente": "pagamento (falha + chargeback)",
+        "data": "2026-02-01T00:00:00",
+        "mes": "2026-02",
+        "ordem": 1,
+        "taxa": 0.005026223776223776
+      },
+      {
+        "componente": "pagamento (falha + chargeback)",
+        "data": "2026-03-01T00:00:00",
+        "mes": "2026-03",
+        "ordem": 1,
+        "taxa": 0.005811069378499043
+      },
+      {
+        "componente": "pagamento (falha + chargeback)",
+        "data": "2026-04-01T00:00:00",
+        "mes": "2026-04",
+        "ordem": 1,
+        "taxa": 0.005408442789913605
+      },
+      {
+        "componente": "pagamento (falha + chargeback)",
+        "data": "2026-05-01T00:00:00",
+        "mes": "2026-05",
+        "ordem": 1,
+        "taxa": 0.004887031659465968
+      },
+      {
+        "componente": "pagamento (falha + chargeback)",
+        "data": "2026-06-01T00:00:00",
+        "mes": "2026-06",
+        "ordem": 1,
+        "taxa": 0.004609275280102113
+      },
+      {
+        "componente": "pagamento (falha + chargeback)",
+        "data": "2026-07-01T00:00:00",
+        "mes": "2026-07",
+        "ordem": 1,
+        "taxa": 0.0042677288569599545
+      },
+      {
+        "componente": "pagamento (falha + chargeback)",
+        "data": "2026-08-01T00:00:00",
+        "mes": "2026-08",
+        "ordem": 1,
+        "taxa": 0.0047748004561003424
+      },
+      {
+        "componente": "pagamento (falha + chargeback)",
+        "data": "2026-09-01T00:00:00",
+        "mes": "2026-09",
+        "ordem": 1,
+        "taxa": 0.005796494168587192
+      },
+      {
+        "componente": "reembolso",
+        "data": "2025-01-01T00:00:00",
+        "mes": "2025-01",
+        "ordem": 2,
+        "taxa": 0.000117096018735363
+      },
+      {
+        "componente": "reembolso",
+        "data": "2025-02-01T00:00:00",
+        "mes": "2025-02",
+        "ordem": 2,
+        "taxa": 0.00010617965597791463
+      },
+      {
+        "componente": "reembolso",
+        "data": "2025-03-01T00:00:00",
+        "mes": "2025-03",
+        "ordem": 2,
+        "taxa": 0.0
+      },
+      {
+        "componente": "reembolso",
+        "data": "2025-04-01T00:00:00",
+        "mes": "2025-04",
+        "ordem": 2,
+        "taxa": 9.454476694714947e-05
+      },
+      {
+        "componente": "reembolso",
+        "data": "2025-05-01T00:00:00",
+        "mes": "2025-05",
+        "ordem": 2,
+        "taxa": 0.0003657310048459358
+      },
+      {
+        "componente": "reembolso",
+        "data": "2025-06-01T00:00:00",
+        "mes": "2025-06",
+        "ordem": 2,
+        "taxa": 0.00035345056110276576
+      },
+      {
+        "componente": "reembolso",
+        "data": "2025-07-01T00:00:00",
+        "mes": "2025-07",
+        "ordem": 2,
+        "taxa": 0.0003436426116838488
+      },
+      {
+        "componente": "reembolso",
+        "data": "2025-08-01T00:00:00",
+        "mes": "2025-08",
+        "ordem": 2,
+        "taxa": 0.00033866734400135465
+      },
+      {
+        "componente": "reembolso",
+        "data": "2025-09-01T00:00:00",
+        "mes": "2025-09",
+        "ordem": 2,
+        "taxa": 0.0002495840266222962
+      },
+      {
+        "componente": "reembolso",
+        "data": "2025-10-01T00:00:00",
+        "mes": "2025-10",
+        "ordem": 2,
+        "taxa": 0.00040280351244662856
+      },
+      {
+        "componente": "reembolso",
+        "data": "2025-11-01T00:00:00",
+        "mes": "2025-11",
+        "ordem": 2,
+        "taxa": 0.00015660480776759846
+      },
+      {
+        "componente": "reembolso",
+        "data": "2025-12-01T00:00:00",
+        "mes": "2025-12",
+        "ordem": 2,
+        "taxa": 0.0007678722260615834
+      },
+      {
+        "componente": "reembolso",
+        "data": "2026-01-01T00:00:00",
+        "mes": "2026-01",
+        "ordem": 2,
+        "taxa": 7.610350076103501e-05
+      },
+      {
+        "componente": "reembolso",
+        "data": "2026-02-01T00:00:00",
+        "mes": "2026-02",
+        "ordem": 2,
+        "taxa": 0.0002913752913752914
+      },
+      {
+        "componente": "reembolso",
+        "data": "2026-03-01T00:00:00",
+        "mes": "2026-03",
+        "ordem": 2,
+        "taxa": 0.00035433349868896607
+      },
+      {
+        "componente": "reembolso",
+        "data": "2026-04-01T00:00:00",
+        "mes": "2026-04",
+        "ordem": 2,
+        "taxa": 0.0004214371005127485
+      },
+      {
+        "componente": "reembolso",
+        "data": "2026-05-01T00:00:00",
+        "mes": "2026-05",
+        "ordem": 2,
+        "taxa": 0.0002833061831574474
+      },
+      {
+        "componente": "reembolso",
+        "data": "2026-06-01T00:00:00",
+        "mes": "2026-06",
+        "ordem": 2,
+        "taxa": 0.00028364770954474543
+      },
+      {
+        "componente": "reembolso",
+        "data": "2026-07-01T00:00:00",
+        "mes": "2026-07",
+        "ordem": 2,
+        "taxa": 0.00021338644284799773
+      },
+      {
+        "componente": "reembolso",
+        "data": "2026-08-01T00:00:00",
+        "mes": "2026-08",
+        "ordem": 2,
+        "taxa": 0.00014253135689851768
+      },
+      {
+        "componente": "reembolso",
+        "data": "2026-09-01T00:00:00",
+        "mes": "2026-09",
+        "ordem": 2,
+        "taxa": 0.00020951183741881415
+      }
+    ]
+  },
+  "height": 300,
+  "layer": [
+    {
+      "data": {
+        "name": "data-a90029147b56d8f9ee8da8d3e2f2af01"
+      },
+      "encoding": {
+        "color": {
+          "field": "componente",
+          "legend": null,
+          "scale": {
+            "domain": [
+              "voluntário",
+              "pagamento (falha + chargeback)",
+              "reembolso"
+            ],
+            "range": [
+              "#C43B15",
+              "#3A5BD9",
+              "#8A939C"
+            ]
+          },
+          "type": "nominal"
+        },
+        "order": {
+          "field": "ordem",
+          "type": "quantitative"
+        },
+        "tooltip": [
+          {
+            "field": "componente",
+            "type": "nominal"
+          },
+          {
+            "field": "taxa",
+            "format": ".2%",
+            "type": "quantitative"
+          }
+        ],
+        "x": {
+          "axis": {
+            "format": "%b/%y",
+            "labelAngle": 0,
+            "tickCount": 11
+          },
+          "field": "data",
+          "title": null,
+          "type": "temporal"
+        },
+        "y": {
+          "axis": {
+            "format": ".0%"
+          },
+          "field": "taxa",
+          "stack": "zero",
+          "title": "Churn mensal (contribuição)",
+          "type": "quantitative"
+        }
+      },
+      "mark": {
+        "type": "bar",
+        "width": 22
+      }
+    },
+    {
+      "data": {
+        "name": "data-419ed077bcb2db0854ddfc5e12c56f4d"
+      },
+      "encoding": {
+        "color": {
+          "field": "c",
+          "legend": null,
+          "scale": {
+            "domain": [
+              "voluntário",
+              "pagamento (falha + chargeback)",
+              "reembolso"
+            ],
+            "range": [
+              "#C43B15",
+              "#3A5BD9",
+              "#8A939C"
+            ]
+          },
+          "type": "nominal"
+        },
+        "text": {
+          "field": "t",
+          "type": "nominal"
+        },
+        "x": {
+          "field": "data",
+          "type": "temporal"
+        },
+        "y": {
+          "field": "y",
+          "type": "quantitative"
+        }
+      },
+      "mark": {
+        "align": "left",
+        "dx": 18,
+        "fontSize": 12,
+        "fontWeight": 600,
+        "type": "text"
+      }
+    }
+  ],
+  "width": 500
+}

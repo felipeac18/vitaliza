@@ -1,0 +1,140 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+  "config": {
+    "axis": {
+      "domainColor": "#DCE3DF",
+      "gridColor": "#DCE3DF",
+      "labelColor": "#4A5A68",
+      "labelFont": "Archivo",
+      "labelFontSize": 12,
+      "tickColor": "#DCE3DF",
+      "titleColor": "#4A5A68",
+      "titleFont": "Archivo",
+      "titleFontSize": 12,
+      "titleFontWeight": 600
+    },
+    "background": "#FFFFFF",
+    "font": "Archivo",
+    "header": {
+      "labelColor": "#0D1B2A",
+      "labelFont": "Archivo",
+      "labelFontSize": 13,
+      "titleFontSize": 13
+    },
+    "legend": {
+      "labelColor": "#0D1B2A",
+      "labelFont": "Archivo",
+      "labelFontSize": 12,
+      "titleColor": "#4A5A68",
+      "titleFont": "Archivo",
+      "titleFontSize": 12
+    },
+    "range": {
+      "category": [
+        "#00876A",
+        "#C43B15",
+        "#3A5BD9",
+        "#8A939C"
+      ]
+    },
+    "text": {
+      "color": "#0D1B2A",
+      "font": "Archivo",
+      "fontSize": 12
+    },
+    "title": {
+      "anchor": "start",
+      "color": "#0D1B2A",
+      "font": "Archivo",
+      "fontSize": 18,
+      "fontWeight": 700,
+      "subtitleColor": "#4A5A68",
+      "subtitleFontSize": 13
+    },
+    "view": {
+      "stroke": null
+    }
+  },
+  "data": {
+    "name": "data-8b99fef1a1dd743695becaf5540b3a34"
+  },
+  "datasets": {
+    "data-8b99fef1a1dd743695becaf5540b3a34": [
+      {
+        "n": 6107,
+        "publico": "P1 · mensal, renovação ligada"
+      },
+      {
+        "n": 6396,
+        "publico": "P2 · anual, renovação ligada"
+      },
+      {
+        "n": 2250,
+        "publico": "R · renovação desligada"
+      }
+    ]
+  },
+  "height": 140,
+  "layer": [
+    {
+      "encoding": {
+        "x": {
+          "axis": {
+            "format": ",d"
+          },
+          "field": "n",
+          "title": "Assinantes em 30/09",
+          "type": "quantitative"
+        },
+        "y": {
+          "axis": {
+            "labelLimit": 260
+          },
+          "field": "publico",
+          "sort": null,
+          "title": null,
+          "type": "nominal"
+        }
+      },
+      "mark": {
+        "color": "#3A5BD9",
+        "cornerRadiusEnd": 4,
+        "type": "bar"
+      }
+    },
+    {
+      "encoding": {
+        "text": {
+          "field": "n",
+          "format": ",d",
+          "type": "quantitative"
+        },
+        "x": {
+          "axis": {
+            "format": ",d"
+          },
+          "field": "n",
+          "title": "Assinantes em 30/09",
+          "type": "quantitative"
+        },
+        "y": {
+          "axis": {
+            "labelLimit": 260
+          },
+          "field": "publico",
+          "sort": null,
+          "title": null,
+          "type": "nominal"
+        }
+      },
+      "mark": {
+        "align": "left",
+        "color": "#0D1B2A",
+        "dx": 6,
+        "fontSize": 13,
+        "type": "text"
+      }
+    }
+  ],
+  "width": 520
+}

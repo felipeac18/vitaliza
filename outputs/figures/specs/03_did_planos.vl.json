@@ -1,0 +1,771 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+  "config": {
+    "axis": {
+      "domainColor": "#DCE3DF",
+      "gridColor": "#DCE3DF",
+      "labelColor": "#4A5A68",
+      "labelFont": "Archivo",
+      "labelFontSize": 12,
+      "tickColor": "#DCE3DF",
+      "titleColor": "#4A5A68",
+      "titleFont": "Archivo",
+      "titleFontSize": 12,
+      "titleFontWeight": 600
+    },
+    "background": "#FFFFFF",
+    "font": "Archivo",
+    "header": {
+      "labelColor": "#0D1B2A",
+      "labelFont": "Archivo",
+      "labelFontSize": 13,
+      "titleFontSize": 13
+    },
+    "legend": {
+      "labelColor": "#0D1B2A",
+      "labelFont": "Archivo",
+      "labelFontSize": 12,
+      "titleColor": "#4A5A68",
+      "titleFont": "Archivo",
+      "titleFontSize": 12
+    },
+    "range": {
+      "category": [
+        "#00876A",
+        "#C43B15",
+        "#3A5BD9",
+        "#8A939C"
+      ]
+    },
+    "text": {
+      "color": "#0D1B2A",
+      "font": "Archivo",
+      "fontSize": 12
+    },
+    "title": {
+      "anchor": "start",
+      "color": "#0D1B2A",
+      "font": "Archivo",
+      "fontSize": 18,
+      "fontWeight": 700,
+      "subtitleColor": "#4A5A68",
+      "subtitleFontSize": 13
+    },
+    "view": {
+      "stroke": null
+    }
+  },
+  "data": {
+    "name": "data-45bfa3018c229bb4ee49ce2a0e4cb473"
+  },
+  "datasets": {
+    "data-235baf7f9f081d81df8f6c19eac2aa17": [
+      {
+        "ano": 2025,
+        "ativos": 4358,
+        "churn": 0.020192748967416244,
+        "data": "2025-01-01T00:00:00",
+        "mes": "2025-01",
+        "perdas": 88,
+        "plano": "anual",
+        "rot": "anual"
+      },
+      {
+        "ano": 2025,
+        "ativos": 4182,
+        "churn": 0.10664753706360593,
+        "data": "2025-01-01T00:00:00",
+        "mes": "2025-01",
+        "perdas": 446,
+        "plano": "mensal",
+        "rot": "mensal"
+      },
+      {
+        "ano": 2025,
+        "ativos": 4799,
+        "churn": 0.019170660554282144,
+        "data": "2025-02-01T00:00:00",
+        "mes": "2025-02",
+        "perdas": 92,
+        "plano": "anual",
+        "rot": "anual"
+      },
+      {
+        "ano": 2025,
+        "ativos": 4619,
+        "churn": 0.09460922277549252,
+        "data": "2025-02-01T00:00:00",
+        "mes": "2025-02",
+        "perdas": 437,
+        "plano": "mensal",
+        "rot": "mensal"
+      },
+      {
+        "ano": 2025,
+        "ativos": 5143,
+        "churn": 0.017693952945751507,
+        "data": "2025-03-01T00:00:00",
+        "mes": "2025-03",
+        "perdas": 91,
+        "plano": "anual",
+        "rot": "anual"
+      },
+      {
+        "ano": 2025,
+        "ativos": 4871,
+        "churn": 0.09464175733935537,
+        "data": "2025-03-01T00:00:00",
+        "mes": "2025-03",
+        "perdas": 461,
+        "plano": "mensal",
+        "rot": "mensal"
+      },
+      {
+        "ano": 2025,
+        "ativos": 5517,
+        "churn": 0.015225666122892877,
+        "data": "2025-04-01T00:00:00",
+        "mes": "2025-04",
+        "perdas": 84,
+        "plano": "anual",
+        "rot": "anual"
+      },
+      {
+        "ano": 2025,
+        "ativos": 5060,
+        "churn": 0.08656126482213439,
+        "data": "2025-04-01T00:00:00",
+        "mes": "2025-04",
+        "perdas": 438,
+        "plano": "mensal",
+        "rot": "mensal"
+      },
+      {
+        "ano": 2025,
+        "ativos": 5774,
+        "churn": 0.017319016279875303,
+        "data": "2025-05-01T00:00:00",
+        "mes": "2025-05",
+        "perdas": 100,
+        "plano": "anual",
+        "rot": "anual"
+      },
+      {
+        "ano": 2025,
+        "ativos": 5163,
+        "churn": 0.08580282781328685,
+        "data": "2025-05-01T00:00:00",
+        "mes": "2025-05",
+        "perdas": 443,
+        "plano": "mensal",
+        "rot": "mensal"
+      },
+      {
+        "ano": 2025,
+        "ativos": 6032,
+        "churn": 0.01840185676392573,
+        "data": "2025-06-01T00:00:00",
+        "mes": "2025-06",
+        "perdas": 111,
+        "plano": "anual",
+        "rot": "anual"
+      },
+      {
+        "ano": 2025,
+        "ativos": 5285,
+        "churn": 0.08533585619678336,
+        "data": "2025-06-01T00:00:00",
+        "mes": "2025-06",
+        "perdas": 451,
+        "plano": "mensal",
+        "rot": "mensal"
+      },
+      {
+        "ano": 2025,
+        "ativos": 6261,
+        "churn": 0.030666027791087687,
+        "data": "2025-07-01T00:00:00",
+        "mes": "2025-07",
+        "perdas": 192,
+        "plano": "anual",
+        "rot": "anual"
+      },
+      {
+        "ano": 2025,
+        "ativos": 5379,
+        "churn": 0.09053727458635434,
+        "data": "2025-07-01T00:00:00",
+        "mes": "2025-07",
+        "perdas": 487,
+        "plano": "mensal",
+        "rot": "mensal"
+      },
+      {
+        "ano": 2025,
+        "ativos": 6417,
+        "churn": 0.03630980208820321,
+        "data": "2025-08-01T00:00:00",
+        "mes": "2025-08",
+        "perdas": 233,
+        "plano": "anual",
+        "rot": "anual"
+      },
+      {
+        "ano": 2025,
+        "ativos": 5394,
+        "churn": 0.10029662588060809,
+        "data": "2025-08-01T00:00:00",
+        "mes": "2025-08",
+        "perdas": 541,
+        "plano": "mensal",
+        "rot": "mensal"
+      },
+      {
+        "ano": 2025,
+        "ativos": 6562,
+        "churn": 0.039164888753428835,
+        "data": "2025-09-01T00:00:00",
+        "mes": "2025-09",
+        "perdas": 257,
+        "plano": "anual",
+        "rot": "anual"
+      },
+      {
+        "ano": 2025,
+        "ativos": 5458,
+        "churn": 0.08189813118358373,
+        "data": "2025-09-01T00:00:00",
+        "mes": "2025-09",
+        "perdas": 447,
+        "plano": "mensal",
+        "rot": "mensal"
+      },
+      {
+        "ano": 2025,
+        "ativos": 6731,
+        "churn": 0.038627247065814885,
+        "data": "2025-10-01T00:00:00",
+        "mes": "2025-10",
+        "perdas": 260,
+        "plano": "anual",
+        "rot": "anual"
+      },
+      {
+        "ano": 2025,
+        "ativos": 5682,
+        "churn": 0.0848292854628652,
+        "data": "2025-10-01T00:00:00",
+        "mes": "2025-10",
+        "perdas": 482,
+        "plano": "mensal",
+        "rot": "mensal"
+      },
+      {
+        "ano": 2025,
+        "ativos": 6890,
+        "churn": 0.031640058055152395,
+        "data": "2025-11-01T00:00:00",
+        "mes": "2025-11",
+        "perdas": 218,
+        "plano": "anual",
+        "rot": "anual"
+      },
+      {
+        "ano": 2025,
+        "ativos": 5881,
+        "churn": 0.08586975004250978,
+        "data": "2025-11-01T00:00:00",
+        "mes": "2025-11",
+        "perdas": 505,
+        "plano": "mensal",
+        "rot": "mensal"
+      },
+      {
+        "ano": 2025,
+        "ativos": 7048,
+        "churn": 0.031214528944381384,
+        "data": "2025-12-01T00:00:00",
+        "mes": "2025-12",
+        "perdas": 220,
+        "plano": "anual",
+        "rot": "anual"
+      },
+      {
+        "ano": 2025,
+        "ativos": 5975,
+        "churn": 0.0794979079497908,
+        "data": "2025-12-01T00:00:00",
+        "mes": "2025-12",
+        "perdas": 475,
+        "plano": "mensal",
+        "rot": "mensal"
+      },
+      {
+        "ano": 2026,
+        "ativos": 7125,
+        "churn": 0.041403508771929824,
+        "data": "2026-01-01T00:00:00",
+        "mes": "2026-01",
+        "perdas": 295,
+        "plano": "anual",
+        "rot": "anual"
+      },
+      {
+        "ano": 2026,
+        "ativos": 6015,
+        "churn": 0.11039068994181214,
+        "data": "2026-01-01T00:00:00",
+        "mes": "2026-01",
+        "perdas": 664,
+        "plano": "mensal",
+        "rot": "mensal"
+      },
+      {
+        "ano": 2026,
+        "ativos": 7425,
+        "churn": 0.03420875420875421,
+        "data": "2026-02-01T00:00:00",
+        "mes": "2026-02",
+        "perdas": 254,
+        "plano": "anual",
+        "rot": "anual"
+      },
+      {
+        "ano": 2026,
+        "ativos": 6303,
+        "churn": 0.09138505473584008,
+        "data": "2026-02-01T00:00:00",
+        "mes": "2026-02",
+        "perdas": 576,
+        "plano": "mensal",
+        "rot": "mensal"
+      },
+      {
+        "ano": 2026,
+        "ativos": 7628,
+        "churn": 0.03474042999475616,
+        "data": "2026-03-01T00:00:00",
+        "mes": "2026-03",
+        "perdas": 265,
+        "plano": "anual",
+        "rot": "anual"
+      },
+      {
+        "ano": 2026,
+        "ativos": 6483,
+        "churn": 0.11167669288909456,
+        "data": "2026-03-01T00:00:00",
+        "mes": "2026-03",
+        "perdas": 724,
+        "plano": "mensal",
+        "rot": "mensal"
+      },
+      {
+        "ano": 2026,
+        "ativos": 7807,
+        "churn": 0.02843601895734597,
+        "data": "2026-04-01T00:00:00",
+        "mes": "2026-04",
+        "perdas": 222,
+        "plano": "anual",
+        "rot": "anual"
+      },
+      {
+        "ano": 2026,
+        "ativos": 6430,
+        "churn": 0.14494556765163297,
+        "data": "2026-04-01T00:00:00",
+        "mes": "2026-04",
+        "perdas": 932,
+        "plano": "mensal",
+        "rot": "mensal"
+      },
+      {
+        "ano": 2026,
+        "ativos": 7970,
+        "churn": 0.026976160602258468,
+        "data": "2026-05-01T00:00:00",
+        "mes": "2026-05",
+        "perdas": 215,
+        "plano": "anual",
+        "rot": "anual"
+      },
+      {
+        "ano": 2026,
+        "ativos": 6149,
+        "churn": 0.13189136444950397,
+        "data": "2026-05-01T00:00:00",
+        "mes": "2026-05",
+        "perdas": 811,
+        "plano": "mensal",
+        "rot": "mensal"
+      },
+      {
+        "ano": 2026,
+        "ativos": 8114,
+        "churn": 0.024525511461671187,
+        "data": "2026-06-01T00:00:00",
+        "mes": "2026-06",
+        "perdas": 199,
+        "plano": "anual",
+        "rot": "anual"
+      },
+      {
+        "ano": 2026,
+        "ativos": 5988,
+        "churn": 0.11138944555778223,
+        "data": "2026-06-01T00:00:00",
+        "mes": "2026-06",
+        "perdas": 667,
+        "plano": "mensal",
+        "rot": "mensal"
+      },
+      {
+        "ano": 2026,
+        "ativos": 8212,
+        "churn": 0.03251339503166099,
+        "data": "2026-07-01T00:00:00",
+        "mes": "2026-07",
+        "perdas": 267,
+        "plano": "anual",
+        "rot": "anual"
+      },
+      {
+        "ano": 2026,
+        "ativos": 5847,
+        "churn": 0.11646998460749101,
+        "data": "2026-07-01T00:00:00",
+        "mes": "2026-07",
+        "perdas": 681,
+        "plano": "mensal",
+        "rot": "mensal"
+      },
+      {
+        "ano": 2026,
+        "ativos": 8286,
+        "churn": 0.036567704561911656,
+        "data": "2026-08-01T00:00:00",
+        "mes": "2026-08",
+        "perdas": 303,
+        "plano": "anual",
+        "rot": "anual"
+      },
+      {
+        "ano": 2026,
+        "ativos": 5746,
+        "churn": 0.09241211277410373,
+        "data": "2026-08-01T00:00:00",
+        "mes": "2026-08",
+        "perdas": 531,
+        "plano": "mensal",
+        "rot": "mensal"
+      },
+      {
+        "ano": 2026,
+        "ativos": 8369,
+        "churn": 0.03990918867248178,
+        "data": "2026-09-01T00:00:00",
+        "mes": "2026-09",
+        "perdas": 334,
+        "plano": "anual",
+        "rot": "anual"
+      },
+      {
+        "ano": 2026,
+        "ativos": 5950,
+        "churn": 0.06386554621848739,
+        "data": "2026-09-01T00:00:00",
+        "mes": "2026-09",
+        "perdas": 380,
+        "plano": "mensal",
+        "rot": "mensal"
+      }
+    ],
+    "data-4123e50e52db11fb0ecf961007f430d1": [
+      {
+        "fim": "2026-02-01T00:00:00",
+        "ini": "2025-01-01T00:00:00",
+        "plano": "mensal",
+        "t": "9,1% antes",
+        "v": 0.09104919818778481
+      },
+      {
+        "fim": "2026-09-01T00:00:00",
+        "ini": "2026-03-01T00:00:00",
+        "plano": "mensal",
+        "t": "11,1% depois",
+        "v": 0.11095719953983049
+      },
+      {
+        "fim": "2026-02-01T00:00:00",
+        "ini": "2025-01-01T00:00:00",
+        "plano": "anual",
+        "t": "2,9% antes",
+        "v": 0.02898399200762064
+      },
+      {
+        "fim": "2026-09-01T00:00:00",
+        "ini": "2026-03-01T00:00:00",
+        "plano": "anual",
+        "t": "3,2% depois",
+        "v": 0.032011492214379454
+      }
+    ],
+    "data-45bfa3018c229bb4ee49ce2a0e4cb473": [
+      {
+        "d": "2026-03-01T00:00:00",
+        "t": "reajuste 01/03",
+        "y": 0.14494556765163297
+      }
+    ],
+    "data-8c6af467fd42fa1bdfaeca82c6be9178": [
+      {
+        "ano": 2026,
+        "ativos": 8369,
+        "churn": 0.03990918867248178,
+        "data": "2026-09-01T00:00:00",
+        "mes": "2026-09",
+        "perdas": 334,
+        "plano": "anual",
+        "rot": "anual"
+      },
+      {
+        "ano": 2026,
+        "ativos": 5950,
+        "churn": 0.06386554621848739,
+        "data": "2026-09-01T00:00:00",
+        "mes": "2026-09",
+        "perdas": 380,
+        "plano": "mensal",
+        "rot": "mensal"
+      }
+    ]
+  },
+  "height": 320,
+  "layer": [
+    {
+      "encoding": {
+        "x": {
+          "field": "d",
+          "type": "temporal"
+        }
+      },
+      "mark": {
+        "color": "#4A5A68",
+        "strokeDash": [
+          4,
+          3
+        ],
+        "type": "rule"
+      }
+    },
+    {
+      "encoding": {
+        "text": {
+          "field": "t",
+          "type": "nominal"
+        },
+        "x": {
+          "field": "d",
+          "type": "temporal"
+        },
+        "y": {
+          "field": "y",
+          "type": "quantitative"
+        }
+      },
+      "mark": {
+        "align": "left",
+        "color": "#4A5A68",
+        "dx": 4,
+        "fontSize": 12,
+        "type": "text"
+      }
+    },
+    {
+      "data": {
+        "name": "data-235baf7f9f081d81df8f6c19eac2aa17"
+      },
+      "encoding": {
+        "color": {
+          "field": "plano",
+          "legend": null,
+          "scale": {
+            "domain": [
+              "mensal",
+              "anual"
+            ],
+            "range": [
+              "#C43B15",
+              "#3A5BD9"
+            ]
+          },
+          "type": "nominal"
+        },
+        "tooltip": [
+          {
+            "field": "mes",
+            "type": "nominal"
+          },
+          {
+            "field": "plano",
+            "type": "nominal"
+          },
+          {
+            "field": "churn",
+            "format": ".1%",
+            "type": "quantitative"
+          }
+        ],
+        "x": {
+          "axis": {
+            "format": "%b/%y",
+            "labelAngle": 0,
+            "tickCount": 11
+          },
+          "field": "data",
+          "title": null,
+          "type": "temporal"
+        },
+        "y": {
+          "axis": {
+            "format": ".0%"
+          },
+          "field": "churn",
+          "title": "Churn mensal",
+          "type": "quantitative"
+        }
+      },
+      "mark": {
+        "point": true,
+        "strokeWidth": 2,
+        "type": "line"
+      }
+    },
+    {
+      "data": {
+        "name": "data-4123e50e52db11fb0ecf961007f430d1"
+      },
+      "encoding": {
+        "color": {
+          "field": "plano",
+          "legend": null,
+          "scale": {
+            "domain": [
+              "mensal",
+              "anual"
+            ],
+            "range": [
+              "#C43B15",
+              "#3A5BD9"
+            ]
+          },
+          "type": "nominal"
+        },
+        "x": {
+          "field": "ini",
+          "type": "temporal"
+        },
+        "x2": {
+          "field": "fim"
+        },
+        "y": {
+          "field": "v",
+          "type": "quantitative"
+        }
+      },
+      "mark": {
+        "opacity": 0.7,
+        "strokeDash": [
+          6,
+          4
+        ],
+        "strokeWidth": 2,
+        "type": "rule"
+      }
+    },
+    {
+      "data": {
+        "name": "data-4123e50e52db11fb0ecf961007f430d1"
+      },
+      "encoding": {
+        "color": {
+          "field": "plano",
+          "legend": null,
+          "scale": {
+            "domain": [
+              "mensal",
+              "anual"
+            ],
+            "range": [
+              "#C43B15",
+              "#3A5BD9"
+            ]
+          },
+          "type": "nominal"
+        },
+        "text": {
+          "field": "t",
+          "type": "nominal"
+        },
+        "x": {
+          "field": "ini",
+          "type": "temporal"
+        },
+        "y": {
+          "field": "v",
+          "type": "quantitative"
+        }
+      },
+      "mark": {
+        "align": "left",
+        "dy": -8,
+        "fontSize": 12,
+        "fontWeight": 600,
+        "type": "text"
+      }
+    },
+    {
+      "data": {
+        "name": "data-8c6af467fd42fa1bdfaeca82c6be9178"
+      },
+      "encoding": {
+        "color": {
+          "field": "plano",
+          "legend": null,
+          "scale": {
+            "domain": [
+              "mensal",
+              "anual"
+            ],
+            "range": [
+              "#C43B15",
+              "#3A5BD9"
+            ]
+          },
+          "type": "nominal"
+        },
+        "text": {
+          "field": "rot",
+          "type": "nominal"
+        },
+        "x": {
+          "field": "data",
+          "type": "temporal"
+        },
+        "y": {
+          "field": "churn",
+          "type": "quantitative"
+        }
+      },
+      "mark": {
+        "align": "left",
+        "dx": 8,
+        "fontSize": 12,
+        "fontWeight": 600,
+        "type": "text"
+      }
+    }
+  ],
+  "width": 660
+}

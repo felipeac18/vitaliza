@@ -1,39 +1,53 @@
-/* Mini deck 16:9 em reveal.js (1280×720). Quatro tipos de slide: capa, gráfico+conclusão, tabela, duas colunas. */
+/* Mini deck 16:9 em reveal.js (1280×720). Quatro tipos de slide: capa, gráfico+conclusão, tabela, duas colunas.
+   Área útil abaixo do subtítulo: ~1152×486px. Gráficos vêm de outputs/figures/deck no tamanho do slide (texto ≥ 15px). */
 .reveal { font-family: var(--font-sans); color: var(--ink); }
 .reveal-viewport { background: var(--surface); }
 .reveal .slides { text-align: left; }
-.reveal .slides > section { width: 1280px; height: 720px; padding: 52px 64px 70px; background: var(--surface); overflow: hidden; box-sizing: border-box; }
+.reveal .slides > section { width: 1280px; height: 720px; padding: 44px 64px 64px; background: var(--surface); overflow: hidden; box-sizing: border-box; }
 .reveal .slides > section.cover { background: var(--asfalto); color: var(--on-asfalto); padding: 56px 64px; }
-.reveal .slides > section.divider { background: var(--vital); color: var(--on-vital); }
 .reveal h1, .reveal h2, .reveal h3 { font-family: var(--font-sans); text-transform: none; color: inherit; margin: 0; }
-.reveal .title { font: 700 34px/40px var(--font-sans); letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: clip; }
-.reveal .subhead { font: 400 19px/27px var(--font-sans); color: var(--ink-muted); margin-top: 6px; max-width: 1120px; }
-.reveal .content { margin-top: 22px; height: 470px; display: flex; gap: 40px; }
-.reveal .content.col { flex-direction: column; gap: 14px; }
-.reveal .content > .main { flex: 1.55; min-width: 0; }
-.reveal .content > .side { flex: 1; min-width: 0; font: 400 18px/27px var(--font-sans); }
+.reveal .title { font: 700 34px/40px var(--font-sans); letter-spacing: -.01em; white-space: nowrap; overflow: hidden; }
+.reveal .subhead { font: 400 19px/27px var(--font-sans); color: var(--ink-muted); margin-top: 6px; max-width: 1150px; }
+/* conteúdo ocupa toda a altura até o rodapé */
+.reveal .content { position: absolute; left: 64px; right: 64px; top: 150px; bottom: 64px; display: flex; gap: 28px; }
+.reveal .content.col { flex-direction: column; gap: 16px; }
+.reveal .content > .main { flex: 0 0 auto; min-width: 0; display: flex; align-items: center; justify-content: center;
+  background: var(--surface-raised); border-radius: var(--radius-lg); padding: 14px 18px; }
+.reveal .content > .side { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; font: 400 19px/28px var(--font-sans); }
 .reveal .side ul { margin: 0; padding-left: 22px; }
 .reveal .side li { margin-bottom: 12px; }
 .reveal figure { margin: 0; }
-.reveal figure svg { width: 100%; max-height: 470px; height: auto; display: block; }
-.reveal table { font-size: 16px; }
-.reveal th { font-size: 15px; }
-.reveal .foot { position: absolute; left: 64px; right: 64px; bottom: 22px; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
-.reveal .foot .source { max-width: 1060px; }
+.reveal figure.deckfig svg { display: block; max-width: 100%; max-height: 456px; width: auto; height: auto; }
+.reveal figure:not(.deckfig) svg { width: 100%; max-height: 456px; height: auto; display: block; }
+.reveal table { font-size: 18px; line-height: 25px; background: var(--surface-raised); border-radius: var(--radius-md); }
+.reveal th { font-size: 16px; padding: 12px 14px; }
+.reveal td { padding: 13px 14px; }
+.reveal table.compact td { padding: 9px 14px; }
+.reveal .foot { position: absolute; left: 64px; right: 64px; bottom: 20px; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+.reveal .foot .source { max-width: 1080px; }
 .reveal .foot .mark svg { width: 24px; height: 24px; display: block; }
-.reveal .kpi { background: var(--surface-raised); border-radius: var(--radius-md); padding: 18px 20px; margin-bottom: 14px; }
-.reveal .kpi .v { font: 800 46px/1 var(--font-sans); font-stretch: 75%; }
-.reveal .kpi .t { font: 400 16px/22px var(--font-sans); color: var(--ink-muted); margin-top: 6px; }
+.reveal .kpi { background: var(--surface-raised); border-radius: var(--radius-md); padding: 16px 20px; }
+.reveal .kpi .v { font: 800 50px/1 var(--font-sans); font-stretch: 75%; font-variant-numeric: tabular-nums; }
+.reveal .kpi .t { font: 400 17px/24px var(--font-sans); color: var(--ink-muted); margin-top: 6px; }
+.reveal .kpi.vital { background: var(--vital-soft); }
+.reveal .kpi.risk { background: #FBE7E1; }
 .reveal .cover .lockup svg { width: 230px; height: auto; }
-.reveal .cover .display { font: italic 800 60px/1.04 var(--font-sans); letter-spacing: -.02em; margin-top: 150px; max-width: 880px; }
-.reveal .cover .sub { font: 400 21px/30px var(--font-sans); color: #C9D3DC; margin-top: 18px; max-width: 820px; }
+.reveal .cover .display { font: italic 800 64px/1.04 var(--font-sans); letter-spacing: -.02em; margin-top: 170px; max-width: 900px; }
+.reveal .cover .sub { font: 400 22px/31px var(--font-sans); color: #C9D3DC; margin-top: 22px; max-width: 840px; }
 .reveal .cover .meta { position: absolute; left: 64px; bottom: 44px; font: 400 16px/24px var(--font-sans); color: #C9D3DC; }
-.reveal .cover .route { position: absolute; right: -30px; top: 60px; width: 470px; }
-.reveal .card { background: var(--surface-raised); border-radius: var(--radius-md); padding: 16px 18px; border-left: 5px solid var(--line); font: 400 16px/23px var(--font-sans); }
-.reveal .card h3 { font: 700 18px/24px var(--font-sans); margin-bottom: 4px; }
-.reveal .grid4 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.reveal .callout { background: var(--vital-soft); border-radius: var(--radius-md); padding: 14px 18px; font: 400 18px/26px var(--font-sans); }
+.reveal .cover .route { position: absolute; right: -30px; top: 60px; width: 500px; }
+.reveal .card { background: var(--surface-raised); border-radius: var(--radius-md); padding: 16px 22px; border-left: 6px solid var(--line); font: 400 19px/28px var(--font-sans); flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.reveal .card h3 { font: 700 22px/28px var(--font-sans); margin-bottom: 6px; }
+.reveal .cards { flex: 1; display: flex; flex-direction: column; gap: 14px; }
+.reveal .callout { background: var(--vital-soft); border-radius: var(--radius-md); padding: 16px 20px; font: 400 18px/26px var(--font-sans); }
 .reveal .callout.risk { background: #FBE7E1; }
+.reveal .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.reveal .tile { background: var(--surface-raised); border-radius: var(--radius-lg); padding: 20px 22px; border-top: 6px solid var(--data-valor); }
+.reveal .tile .v { font: 800 60px/1 var(--font-sans); font-stretch: 75%; font-variant-numeric: tabular-nums; }
+.reveal .tile .k { font: 700 18px/24px var(--font-sans); margin-top: 8px; }
+.reveal .tile .t { font: 400 16px/23px var(--font-sans); color: var(--ink-muted); margin-top: 4px; }
+.reveal .persona-row { display: flex; gap: 12px; align-items: flex-start; background: var(--surface-raised); border-radius: var(--radius-md); padding: 12px 16px; font: 400 16px/23px var(--font-sans); }
+.reveal .persona-row .glyph { width: 20px; height: 20px; flex: none; margin-top: 2px; }
 .reveal .slide-number { display: none; }
 
 /* PDF: layout estático, um slide por página, sem reveal.js (html.static via ?static) */

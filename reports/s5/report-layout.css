@@ -52,3 +52,4 @@ figure.w575 svg { max-width: 575px; margin: 0 auto; }
 figure.w480 svg { max-width: 480px; margin: 0 auto; }
 figure.w580 svg { max-width: 580px; margin: 0 auto; }
 figure.w500 svg { max-width: 500px; margin: 0 auto; }
+table.tight td { padding: 4px 8px; }

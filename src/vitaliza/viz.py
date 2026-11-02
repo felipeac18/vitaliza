@@ -50,6 +50,9 @@ def save_svg(chart: alt.TopLevelMixin, name: str) -> Path:
     svg = vlc.vegalite_to_svg(spec, format_locale="pt-BR", time_format_locale="pt-BR")
     out = FIG / f"{name}.svg"
     out.write_text(svg, encoding="utf-8")
+    # especificação Vega-Lite com os dados embutidos: permite regerar o gráfico em outro tamanho (ex.: slide)
+    (FIG / "specs").mkdir(exist_ok=True)
+    (FIG / "specs" / f"{name}.vl.json").write_text(spec, encoding="utf-8")
     return out
 
 
