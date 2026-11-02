@@ -11,7 +11,7 @@
 <section class="page">
   <header>
     <div class="kicker">Semana 5 · Leia-me</div>
-    <h1>Vitaliza: o que está nesta pasta e onde encontrar cada item do guia</h1>
+    <h1>Vitaliza: cinco arquivos cobrem as duas trilhas da Semana 5</h1>
     <p class="subhead">Felipe Cordeiro · MBA em IA e Dados · Inteli · Módulo 2 · entrega da Semana 5 (v2, 02/11/2026). Dados até 30/09/2026.</p>
   </header>
   <div class="body" style="font-size:14px;line-height:21px">
@@ -25,7 +25,18 @@
       <tr><td></td><td>Vitaliza_S5_Codigo.zip</td><td>Código reproduzível: módulos, notebooks, testes, <span class="mono">results.json</span> e README. Os dados brutos do case não vão junto</td></tr>
     </table>
 
-    <h2 style="margin-top:6mm">Onde está cada item do guia</h2>
+    <h2 style="margin-top:6mm">Como ler os números</h2>
+    <p>Todo número do report e do deck vem de <span class="mono">results.json</span>, gravado pelos notebooks; nada é digitado à mão. [H] marca hipótese; n.s. marca efeito não significativo; valores em R$ são preliminares. As três perguntas ao professor estão na p. 13 do report.</p>
+  </div>
+  {{ foot("vitaliza/reports/s5. Repositório no GitHub privado até a confirmação de que o material do case pode ser público.", 1) }}
+</section>
+<section class="page">
+  <header>
+    <div class="kicker">Semana 5 · Leia-me</div>
+    <h1>Cada item do guia da Semana 5 tem um lugar no report, no deck ou nos notebooks</h1>
+    <p class="subhead">Mapa para a correção: item do guia do aluno e onde ele está.</p>
+  </header>
+  <div class="body" style="font-size:14px;line-height:21px">
     <table>
       <tr><th style="width:42%">Item do guia (Semana 5)</th><th>Onde</th></tr>
       <tr><td>3–4 segmentos com cartões de persona</td><td>Report p. 6–8 · deck slides 5–6</td></tr>
@@ -36,13 +47,11 @@
       <tr><td>EDA: carrega, limpa e visualiza</td><td>Notebooks 01 e 02 · report p. 3</td></tr>
       <tr><td>Padrões e correlações com churn</td><td>Notebook 03 (churn, reajuste) e 05 (campanha) · report p. 4–5 e 9–10</td></tr>
       <tr><td>Sustentação empírica da segmentação</td><td>Notebook 04 (estabilidade, árvore em holdout, validação no grupo controle)</td></tr>
-      <tr><td>História analítica em mini deck</td><td>Deck, 9 slides</td></tr>
+      <tr><td>História analítica em mini deck</td><td>Deck, {{ paginas_deck }} slides</td></tr>
     </table>
 
-    <h2 style="margin-top:6mm">Como ler os números</h2>
-    <p>Todo número do report e do deck vem de <span class="mono">results.json</span>, gravado pelos notebooks; nada é digitado à mão. [H] marca hipótese; n.s. marca efeito não significativo; valores em R$ são preliminares. As três perguntas ao professor estão na p. 13 do report.</p>
   </div>
-  {{ foot("vitaliza/reports/s5. Repositório no GitHub privado até a confirmação de que o material do case pode ser público.") }}
+  {{ foot("Guia do aluno, Módulo 2 (2026.2B), artefatos da Semana 5.", 2) }}
 </section>
 </body>
 </html>
