@@ -9,7 +9,8 @@
 # - Métricas ponderadas por `peso_ipw × peso_amostra` (a amostra é estratificada pelo rótulo).
 # - Três leituras por motor: **crua**, **recalibrada** (Platt com validação cruzada em 2 dobras, para comparar
 #   ordenação sem punir o nível) e **empilhada com o LightGBM** (logística em logit(p_lgbm) e logit(p_motor), 2 dobras).
-# - O lucro da política π entra no ponto de aprovação 2 (regra π), com estas mesmas probabilidades.
+# - Decisão provisória por AUC; o lucro da política π dos 5 motores entra no ponto 2 com estas mesmas probabilidades.
+# - Os LLMs são **zero-shot** (sem exemplos rotulados): o teste mede LLM zero-shot × ML treinado, não "LLM × ML" em geral.
 
 # %%
 import sys; sys.path.insert(0, "../src")

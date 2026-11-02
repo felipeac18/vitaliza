@@ -18,6 +18,19 @@ def _truncado(monkeypatch, corte):
     monkeypatch.setattr(io, "atividades", lambda: at[at.inicio < D].reset_index(drop=True))
     monkeypatch.setattr(io, "uso_mensal", lambda: us[us.mes.dt.end_time < D].reset_index(drop=True))
     monkeypatch.setattr(io, "pagamentos", lambda: pg[pg.data_hora < D].reset_index(drop=True))
+    # tabelas lidas por io.tabela: posts (data_hora em BRT), amizades (desde) e onboarding (respondido_em)
+    tabela = io.tabela
+
+    def tab(nome, **kw):
+        d = tabela(nome, **kw)
+        if nome == "feed_posts":
+            d = d[io.to_brt(d["data_hora"]) < D]
+        elif nome == "amizades":
+            d = d[pd.to_datetime(d["desde"]) < D]
+        elif nome == "onboarding":
+            d = d[pd.to_datetime(d["respondido_em"]) < D]
+        return d.reset_index(drop=True)
+    monkeypatch.setattr(io, "tabela", tab)
 
 
 @pytest.mark.parametrize("corte", CORTES)
@@ -65,6 +78,19 @@ def test_features_novas_nao_olham_o_futuro(monkeypatch, corte):
     _truncado(monkeypatch, corte)
     trunc = modelo.extras_em(corte).sort_values("user_id").reset_index(drop=True)
     pd.testing.assert_frame_equal(cheio, trunc, check_dtype=False)
+
+
+@pytest.mark.parametrize("corte", ["2026-06-01", "2026-08-01"])
+def test_texto_nao_olha_o_futuro(monkeypatch, corte):
+    """Onboarding (respondido_em < corte) e posts de lesão (data_hora < corte): idêntico com as fontes truncadas."""
+    from vitaliza import modelo
+    cheio = modelo.texto_em(corte).sort_values("user_id").reset_index(drop=True)
+    _truncado(monkeypatch, corte)
+    trunc = modelo.texto_em(corte).sort_values("user_id").reset_index(drop=True)
+    pd.testing.assert_frame_equal(cheio, trunc, check_dtype=False)
+    assert cheio["evento_futuro"].sum() > 0 and cheio["lesao_posts_90d"].sum() > 0
+    # evento futuro e evento já passado são exclusivos
+    assert not ((cheio["evento_futuro"] == 1) & (cheio["evento_passou_90d"] == 1)).any()
 
 
 @pytest.mark.parametrize("corte", ["2026-03-01", "2026-06-01", "2026-08-01"])
@@ -119,3 +145,21 @@ def test_os_254_nunca_sao_controle():
     assert (fora.data_fim <= pd.Timestamp("2026-08-10")).all()
     ctrl = set(camp.loc[camp.grupo.eq("controle"), "user_id"])
     assert not (set(fora.user_id) & ctrl)
+
+
+@pytest.mark.sem_dados
+def test_campos_estaticos_declarados():
+    """Campos sem data não dão para reconstruir no corte: ficam declarados (backtest.campos_estaticos)."""
+    from vitaliza import modelo
+    chaves = " ".join(modelo.CAMPOS_ESTATICOS)
+    assert "relogio_conectado" in chaves and "plano_atual" in chaves
+
+
+@pytest.mark.sem_dados
+def test_ponto_operacao_conta_pessoas():
+    import numpy as np
+    from vitaliza import modelo
+    y = np.array([1, 0, 1, 0]); p = np.array([0.9, 0.8, 0.2, 0.1]); w = np.full(4, 2.0)
+    r = modelo.ponto_operacao(y, p, w, k=4, n_boot=0)
+    assert (r["vp"], r["fp"], r["fn"], r["vn"]) == (2.0, 2.0, 2.0, 2.0)
+    assert r["precisao"] == 0.5 and r["recall"] == 0.5

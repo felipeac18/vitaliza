@@ -46,13 +46,29 @@ LEGIVEIS = ["dias_ativos_mes", "dias_ult_mes_taxa", "tendencia", "minutos_mes", 
             "pct_companhia", "treinos_companhia_3m", "zero_treino_2m", "sessoes_app_mes", "conexoes", "posts_3m",
             "relogio", "tempo_casa_meses", "meses_assinante_3m", "dias_ate_renovacao", "recusas_pagto_90d",
             "desligou_antes"]
+# Texto (objetivo 5): onboarding pelo regex de extracao.py (empatou com o melhor LLM nos 50 rótulos) e lesão em posts
+LEGIVEIS_TEXTO = ["evento_futuro", "dias_ate_evento", "evento_passou_90d", "lesao_posts_90d"]
 LOG = ["dias_ativos_mes", "dias_ult_mes_taxa", "minutos_mes", "treinos_3m", "treinos_companhia_3m",
        "sessoes_app_mes", "conexoes", "posts_3m", "tempo_casa_meses", "dias_ate_renovacao",
-       "recusas_pagto_90d", "desligou_antes"]
+       "recusas_pagto_90d", "desligou_antes", "dias_ate_evento", "lesao_posts_90d"]
 PROPORCOES = ["pct_ar_livre", "pct_companhia"]
 VARS_BASE = [f"x_{c}" for c in LEGIVEIS] + ["x_sem_treino_3m", "x_publico_P2"]
 VARS_CANAL = [f"x_canal_{c}" for c in CANAIS[:-1]]  # web_pix = referência
-VARS_MODELO = VARS_BASE + VARS_CANAL  # decisão do backtest (notebook 08): canal entra; ver results.json backtest.canal
+VARS_TEXTO = [f"x_{c}" for c in LEGIVEIS_TEXTO]
+# Decisões do backtest (notebook 08), regra pré-registrada "entra se o IC95% do ganho pareado de AUC na validação
+# excluir zero": canal entra (backtest.canal); texto: ver backtest.vars_texto. O notebook confere esta lista.
+VARS_MODELO = VARS_BASE + VARS_CANAL + VARS_TEXTO
+# Campos lidos sem data (não dá para reconstruir o valor no corte): ver backtest.campos_estaticos
+CAMPOS_ESTATICOS = {
+    "usuarios.relogio_conectado": "cadastro atual; entra como `relogio` em todos os cortes (pode ter sido conectado depois do corte)",
+    "assinaturas.plano_atual": "fallback do plano em asof.status_em quando não há evento com plano antes do corte",
+    "assinaturas.canal_cobranca": "canal da assinatura vigente; fixo por assinatura",
+    "usuarios.data_cadastro, sexo, data_nascimento": "não entram no modelo",
+}
+# Regex do notebook 06 (lesão/pausa; posts de intenção de sair são eco e ficam fora)
+LESAO = (r"les[aã]o|lesion|machuc|fisio|tor[cç]i|doendo|joelho|tornozelo|panturrilha|fascite|repouso|"
+         r"vou ter que dar uma pausa")
+INTENCAO = r"dar um tempo do app|pausa nos treinos e no app|cancelei|vou cancelar"
 
 DESCRICAO = {
     "dias_ativos_mes": ("Dias com treino por mês (média dos 3 meses completos antes do corte, só no tempo como assinante; todas as origens)", "dias/mês"),
@@ -75,6 +91,10 @@ DESCRICAO = {
     "desligou_antes": ("Vezes que desligou a renovação automática antes do corte (histórico)", "vezes"),
     "sem_treino_3m": ("1 = nenhum treino nos 3 meses (proporções preenchidas com a média do treino)", "0/1"),
     "publico_P2": ("1 = anual com renovação ligada (P2); 0 = mensal com renovação ligada (P1)", "0/1"),
+    "evento_futuro": ("1 = onboarding (respondido antes do corte) cita evento com data ainda por vir (prova, viagem, casamento...)", "0/1"),
+    "dias_ate_evento": ("Dias do corte até o evento do onboarding; vazio se não há evento futuro (no modelo: log1p, 0 se vazio)", "dias"),
+    "evento_passou_90d": ("1 = o evento do onboarding aconteceu nos 90 dias antes do corte", "0/1"),
+    "lesao_posts_90d": ("Posts com menção a lesão/pausa nos 90 dias antes do corte (regex do notebook 06)", "posts"),
     "canal_app_store": ("1 = cobrança pela App Store (referência: web_pix)", "0/1"),
     "canal_google_play": ("1 = cobrança pelo Google Play (referência: web_pix)", "0/1"),
     "canal_web_cartao": ("1 = cobrança no site com cartão (referência: web_pix)", "0/1"),
@@ -86,16 +106,17 @@ def fim_janela(corte) -> pd.Timestamp:
     return pd.Timestamp(corte) + pd.DateOffset(months=HORIZONTE_MESES)
 
 
-def rotulos_em(corte, fim=None) -> pd.DataFrame:
+def rotulos_em(corte, fim=None, ini=None) -> pd.DataFrame:
     """Uma linha por assinante ativo no corte: publico, plano, saiu, desligou e rotulo (NaN para R).
-    Só usa eventos e data_fim dentro de [corte, fim)."""
+    Só usa eventos e data_fim dentro de [ini, fim); ini = corte por padrão (ex.: ini = 10/08 para o desfecho da campanha)."""
     corte = pd.Timestamp(corte)
     fim = fim_janela(corte) if fim is None else pd.Timestamp(fim)
+    ini = corte if ini is None else pd.Timestamp(ini)
     s = asof.status_em(corte)[["user_id", "assinatura_id", "plano", "publico", "data_fim", "canal_cobranca"]]
     s = s.drop_duplicates("user_id", keep="last").copy()
-    s["saiu"] = (s["data_fim"].notna() & (s["data_fim"] >= corte) & (s["data_fim"] < fim)).astype(int)
+    s["saiu"] = (s["data_fim"].notna() & (s["data_fim"] >= ini) & (s["data_fim"] < fim)).astype(int)
     e = io.eventos()
-    desl = set(e.loc[(e["evento"] == "renovacao_automatica_desligada") & (e["data_hora"] >= corte)
+    desl = set(e.loc[(e["evento"] == "renovacao_automatica_desligada") & (e["data_hora"] >= ini)
                      & (e["data_hora"] < fim), "user_id"])
     s["desligou"] = s["user_id"].isin(desl).astype(int)
     s["rotulo"] = np.where(s["publico"].eq("P1"), s["saiu"],
@@ -134,9 +155,36 @@ def extras_em(corte) -> pd.DataFrame:
     return x.reset_index()
 
 
+def texto_em(corte) -> pd.DataFrame:
+    """Sinais de texto por assinante ativo no corte, só com texto escrito antes do corte.
+    - onboarding (respondido_em < corte), extraído pelo regex de `extracao`: evento futuro x já passado;
+    - posts com lesão/pausa (regex do notebook 06) nos 90 dias antes do corte."""
+    from . import extracao
+    corte = pd.Timestamp(corte)
+    ids = pd.Index(asof.status_em(corte)["user_id"].unique(), name="user_id")
+    o = io.tabela("onboarding")
+    o = o[o["user_id"].isin(ids) & (pd.to_datetime(o["respondido_em"]) < corte)]
+    o = o.sort_values("respondido_em").drop_duplicates("user_id", keep="last")
+    r = extracao.extrair_regex_df(o)
+    data_ev = pd.to_datetime(r["regex_data_evento"]).where(r["regex_tem_evento_com_prazo"].astype(bool))
+    ev = pd.Series(data_ev.values, index=pd.Index(o["user_id"].values, name="user_id")).reindex(ids)
+    x = pd.DataFrame(index=ids)
+    x["evento_futuro"] = (ev >= corte).astype(int)
+    x["dias_ate_evento"] = ((ev - corte).dt.total_seconds() / 86400).where(ev >= corte)
+    x["evento_passou_90d"] = ((ev < corte) & (ev >= corte - pd.Timedelta(days=90))).astype(int)
+    fp = io.tabela("feed_posts", usecols=["user_id", "data_hora", "texto"])
+    fp["data_hora"] = io.to_brt(fp["data_hora"])
+    fp = fp[(fp["data_hora"] < corte) & (fp["data_hora"] >= corte - pd.Timedelta(days=90)) & fp["user_id"].isin(ids)]
+    t = fp["texto"].fillna("")
+    les = t.str.contains(LESAO, case=False, regex=True) & ~t.str.contains(INTENCAO, case=False, regex=True)
+    x["lesao_posts_90d"] = fp[les].groupby("user_id").size().reindex(ids, fill_value=0)
+    return x.reset_index()
+
+
 def base_em(corte, com_rotulo=True) -> pd.DataFrame:
-    """Features legíveis + extras + rótulo, uma linha por assinante ativo no corte (inclui R; filtre depois)."""
-    f = F.features_em(corte).merge(extras_em(corte), on="user_id", how="left")
+    """Features legíveis + extras + texto + rótulo, uma linha por assinante ativo no corte (inclui R; filtre depois)."""
+    f = (F.features_em(corte).merge(extras_em(corte), on="user_id", how="left")
+         .merge(texto_em(corte), on="user_id", how="left"))
     if com_rotulo:
         r = rotulos_em(corte)[["user_id", "saiu", "desligou", "rotulo", "fim_janela"]]
         f = f.merge(r, on="user_id", how="left")
@@ -153,11 +201,13 @@ def matriz(df: pd.DataFrame, fill: dict | None = None) -> tuple[pd.DataFrame, di
     X = pd.DataFrame(index=df.index)
     if fill is None:
         fill = {c: float(df[c].mean()) for c in PROPORCOES}
-    for c in LEGIVEIS:
+    for c in LEGIVEIS + [c for c in LEGIVEIS_TEXTO if c in df]:
         v = df[c].astype(float)
         if c in PROPORCOES:
             v = v.fillna(fill[c])
         X[f"x_{c}"] = np.log1p(v.clip(lower=0)) if c in LOG else v
+    if "x_dias_ate_evento" in X:
+        X["x_dias_ate_evento"] = X["x_dias_ate_evento"].fillna(0)  # sem evento futuro: 0 (lido junto com evento_futuro)
     X["x_sem_treino_3m"] = df["treinos_3m"].eq(0).astype(int)
     X["x_publico_P2"] = df["publico"].eq("P2").astype(int)
     for c in CANAIS[:-1]:
@@ -196,12 +246,12 @@ class Calibrador:
     def __init__(self, metodo="platt"):
         self.metodo = metodo
 
-    def fit(self, s, y):
+    def fit(self, s, y, w=None):
         s = np.clip(np.asarray(s, float), 1e-6, 1 - 1e-6)
         if self.metodo == "platt":
-            self.m = _SigmoidCalibration().fit(np.log(s / (1 - s)), np.asarray(y))
+            self.m = _SigmoidCalibration().fit(np.log(s / (1 - s)), np.asarray(y), sample_weight=w)
         else:
-            self.m = IsotonicRegression(out_of_bounds="clip", y_min=0, y_max=1).fit(s, np.asarray(y))
+            self.m = IsotonicRegression(out_of_bounds="clip", y_min=0, y_max=1).fit(s, np.asarray(y), sample_weight=w)
         return self
 
     def transform(self, s):
@@ -342,3 +392,109 @@ def top_fatores(sv: pd.DataFrame, legivel: pd.DataFrame | None = None, k: int = 
         if legivel is not None:
             out[f"valor{j+1}"] = [legivel.at[i, n] if n in legivel.columns else np.nan for i, n in zip(S.index, nm)]
     return out
+
+
+# ----------------------------------------------------------------------------------------------- recalibração de produção
+def recalibrar_cv(s, y, w, publico, por_publico=False, n_splits=5, seed=SEED) -> np.ndarray:
+    """Platt refeito numa coorte recente (controle de 31/07), com validação cruzada estratificada por público × rótulo:
+    devolve a probabilidade recalibrada fora da dobra (cada cliente calibrado por um Platt que não viu o rótulo dele)."""
+    from sklearn.model_selection import StratifiedKFold
+    s, y, w, publico = np.asarray(s), np.asarray(y), np.asarray(w, float), np.asarray(publico)
+    out = np.zeros(len(y))
+    strat = pd.Series(publico).astype(str) + "|" + pd.Series(y).astype(str)
+    for tr, te in StratifiedKFold(n_splits, shuffle=True, random_state=seed).split(s, strat):
+        for g in (np.unique(publico) if por_publico else [None]):
+            a = tr if g is None else tr[publico[tr] == g]
+            b = te if g is None else te[publico[te] == g]
+            out[b] = Calibrador("platt").fit(s[a], y[a], w[a]).transform(s[b])
+    return out
+
+
+class RecalibradorProducao:
+    """Platt (global ou por público) ajustado em toda a coorte recente, para pontuar a carteira de hoje."""
+
+    def __init__(self, por_publico=False):
+        self.por_publico = por_publico
+
+    def fit(self, s, y, w, publico):
+        s, y, w, publico = np.asarray(s), np.asarray(y), np.asarray(w, float), np.asarray(publico)
+        grupos = list(np.unique(publico)) if self.por_publico else [None]
+        self.cal = {}
+        for g in grupos:
+            m = np.ones(len(s), bool) if g is None else publico == g
+            self.cal[g] = Calibrador("platt").fit(s[m], y[m], w[m])
+        return self
+
+    def transform(self, s, publico):
+        s, publico = np.asarray(s), np.asarray(publico)
+        if not self.por_publico:
+            return self.cal[None].transform(s)
+        out = np.zeros(len(s))
+        for g, c in self.cal.items():
+            out[publico == g] = c.transform(s[publico == g])
+        return out
+
+
+# ----------------------------------------------------------------------------------------------- pontos de operação
+def _top_k_mask(p, w, k):
+    """Seleciona os de maior p até a soma dos pesos (população representada) chegar a k."""
+    o = np.argsort(-p, kind="stable")
+    cw = np.cumsum(w[o])
+    m = np.zeros(len(p), bool)
+    m[o[cw <= k + 1e-9]] = True
+    return m
+
+
+def confusao(y, sel, w) -> dict:
+    """Matriz de confusão ponderada (em pessoas da população representada) + precisão e recall."""
+    y, sel, w = np.asarray(y, bool), np.asarray(sel, bool), np.asarray(w, float)
+    tp, fp = w[sel & y].sum(), w[sel & ~y].sum()
+    fn, tn = w[~sel & y].sum(), w[~sel & ~y].sum()
+    return {"vp": float(tp), "fp": float(fp), "fn": float(fn), "vn": float(tn),
+            "precisao": float(tp / (tp + fp)) if tp + fp > 0 else float("nan"),
+            "recall": float(tp / (tp + fn)) if tp + fn > 0 else float("nan")}
+
+
+def ponto_operacao(y, p, w, k=None, frac=None, n_boot=1000, seed=SEED) -> dict:
+    """Top-k pessoas da população (soma dos pesos IPW) ou top-fração; IC95% bootstrap de precisão e recall."""
+    y, p, w = np.asarray(y, int), np.asarray(p, float), np.asarray(w, float)
+    kk = (frac * w.sum()) if k is None else min(k, w.sum())
+    sel = _top_k_mask(p, w, kk)
+    out = confusao(y, sel, w)
+    out.update(k_populacao=float(kk), frac_populacao=float(kk / w.sum()),
+               limiar_p=float(p[sel].min()) if sel.any() else float("nan"))
+    if n_boot:
+        rng = np.random.RandomState(seed)
+        pr, rc = [], []
+        for _ in range(n_boot):
+            i = rng.randint(0, len(y), len(y))
+            c = confusao(y[i], _top_k_mask(p[i], w[i], kk / w.sum() * w[i].sum()), w[i])
+            pr.append(c["precisao"]); rc.append(c["recall"])
+        out.update(precisao_ic=[float(np.nanpercentile(pr, 2.5)), float(np.nanpercentile(pr, 97.5))],
+                   recall_ic=[float(np.nanpercentile(rc, 2.5)), float(np.nanpercentile(rc, 97.5))])
+    return out
+
+
+# ----------------------------------------------------------------------------------------------- uplift por tercil
+def uplift(yt, yc, n_boot=1000, seed=SEED) -> dict:
+    """Uplift absoluto (tratado − controle, p.p.) com IC95% bootstrap percentil (reamostra cada braço)."""
+    yt, yc = np.asarray(yt, float), np.asarray(yc, float)
+    d = yt.mean() - yc.mean()
+    se = np.sqrt(yt.var(ddof=1) / len(yt) + yc.var(ddof=1) / len(yc))
+    rng = np.random.RandomState(seed)
+    bt = [rng.choice(yt, len(yt)).mean() - rng.choice(yc, len(yc)).mean() for _ in range(n_boot)]
+    return {"n_t": int(len(yt)), "n_c": int(len(yc)), "taxa_t": float(yt.mean()), "taxa_c": float(yc.mean()),
+            "uplift_pp": float(d * 100), "se_pp": float(se * 100),
+            "ic_lo_pp": float(np.percentile(bt, 2.5) * 100), "ic_hi_pp": float(np.percentile(bt, 97.5) * 100)}
+
+
+def interacao_tercil(ups: list) -> dict:
+    """Heterogeneidade do uplift entre tercis: Q de Cochran (gl = k − 1) e diferença T3 − T1 com teste z."""
+    from scipy import stats
+    u = np.array([r["uplift_pp"] for r in ups]); se = np.array([r["se_pp"] for r in ups])
+    wv = 1 / se ** 2
+    q = float((wv * (u - (wv * u).sum() / wv.sum()) ** 2).sum())
+    d = u[-1] - u[0]; sd = np.sqrt(se[-1] ** 2 + se[0] ** 2)
+    return {"Q": q, "gl": int(len(u) - 1), "p_Q": float(stats.chi2.sf(q, len(u) - 1)),
+            "t3_menos_t1_pp": float(d), "t3_menos_t1_ic": [float(d - 1.96 * sd), float(d + 1.96 * sd)],
+            "p_t3_t1": float(2 * stats.norm.sf(abs(d / sd)))}

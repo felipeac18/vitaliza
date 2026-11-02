@@ -56,418 +56,418 @@
     }
   },
   "datasets": {
-    "data-3a67e9534a94bafe3ba8ebf835ddf4bd": [
+    "data-a4b6f6e7af1847f1d7c03a899529553e": [
       {
         "Modelo": "Logística",
-        "Público": "P2",
+        "Público": "P1",
         "bin": 0,
         "modelo": "logistica",
-        "n": 158,
-        "p_media": 0.05154423592669483,
-        "publico": "P2",
-        "taxa_obs": 0.05659863842551165
+        "n": 138,
+        "p_media": 0.08526806252262509,
+        "publico": "P1",
+        "taxa_obs": 0.07274329424752307
       },
       {
         "Modelo": "Logística",
-        "Público": "P2",
+        "Público": "P1",
         "bin": 1,
         "modelo": "logistica",
-        "n": 158,
-        "p_media": 0.07324036461107689,
-        "publico": "P2",
-        "taxa_obs": 0.06969829306990077
+        "n": 137,
+        "p_media": 0.11582334142788764,
+        "publico": "P1",
+        "taxa_obs": 0.05287975660954874
       },
       {
         "Modelo": "Logística",
-        "Público": "P2",
+        "Público": "P1",
         "bin": 2,
         "modelo": "logistica",
-        "n": 158,
-        "p_media": 0.08827651376761494,
-        "publico": "P2",
-        "taxa_obs": 0.07426617081564835
+        "n": 137,
+        "p_media": 0.13493751378247723,
+        "publico": "P1",
+        "taxa_obs": 0.07350671587661049
       },
       {
         "Modelo": "Logística",
-        "Público": "P2",
+        "Público": "P1",
         "bin": 3,
         "modelo": "logistica",
-        "n": 157,
-        "p_media": 0.10190920440310279,
-        "publico": "P2",
-        "taxa_obs": 0.10255225012814267
+        "n": 137,
+        "p_media": 0.1522601873361678,
+        "publico": "P1",
+        "taxa_obs": 0.09404946269283884
       },
       {
         "Modelo": "Logística",
-        "Público": "P2",
+        "Público": "P1",
         "bin": 4,
         "modelo": "logistica",
-        "n": 158,
-        "p_media": 0.11266593302597801,
-        "publico": "P2",
-        "taxa_obs": 0.1119781555165544
+        "n": 137,
+        "p_media": 0.16851003353445942,
+        "publico": "P1",
+        "taxa_obs": 0.08855948775494434
       },
       {
         "Modelo": "Logística",
-        "Público": "P2",
+        "Público": "P1",
         "bin": 5,
         "modelo": "logistica",
-        "n": 158,
-        "p_media": 0.12599664971234345,
-        "publico": "P2",
-        "taxa_obs": 0.09463089487352205
+        "n": 137,
+        "p_media": 0.18604706253671516,
+        "publico": "P1",
+        "taxa_obs": 0.1608445878392225
       },
       {
         "Modelo": "Logística",
-        "Público": "P2",
+        "Público": "P1",
         "bin": 6,
         "modelo": "logistica",
-        "n": 157,
-        "p_media": 0.1417385009449537,
-        "publico": "P2",
-        "taxa_obs": 0.1180105408958341
+        "n": 137,
+        "p_media": 0.2024067356148925,
+        "publico": "P1",
+        "taxa_obs": 0.11731497489848111
       },
       {
         "Modelo": "Logística",
-        "Público": "P2",
+        "Público": "P1",
         "bin": 7,
         "modelo": "logistica",
-        "n": 158,
-        "p_media": 0.15644722894332805,
-        "publico": "P2",
-        "taxa_obs": 0.1217313914555237
+        "n": 137,
+        "p_media": 0.22243000935307855,
+        "publico": "P1",
+        "taxa_obs": 0.1313988392956124
       },
       {
         "Modelo": "Logística",
-        "Público": "P2",
+        "Público": "P1",
         "bin": 8,
         "modelo": "logistica",
-        "n": 158,
-        "p_media": 0.17836467003272505,
-        "publico": "P2",
-        "taxa_obs": 0.10698886047153279
+        "n": 137,
+        "p_media": 0.2497550848877719,
+        "publico": "P1",
+        "taxa_obs": 0.23435055580062678
       },
       {
         "Modelo": "Logística",
-        "Público": "P2",
+        "Público": "P1",
         "bin": 9,
         "modelo": "logistica",
-        "n": 158,
-        "p_media": 0.23164593913562279,
-        "publico": "P2",
-        "taxa_obs": 0.14877311871578697
+        "n": 137,
+        "p_media": 0.36318429081032205,
+        "publico": "P1",
+        "taxa_obs": 0.3182361505392565
       },
       {
         "Modelo": "LightGBM",
-        "Público": "P2",
+        "Público": "P1",
         "bin": 0,
         "modelo": "lgbm",
-        "n": 158,
-        "p_media": 0.021494666170481305,
-        "publico": "P2",
-        "taxa_obs": 0.006401180936380299
+        "n": 138,
+        "p_media": 0.07138185354657109,
+        "publico": "P1",
+        "taxa_obs": 0.05090071910586543
       },
       {
         "Modelo": "LightGBM",
-        "Público": "P2",
+        "Público": "P1",
         "bin": 1,
         "modelo": "lgbm",
-        "n": 158,
-        "p_media": 0.052921581625487914,
-        "publico": "P2",
-        "taxa_obs": 0.06194172544959708
+        "n": 137,
+        "p_media": 0.10455454337283103,
+        "publico": "P1",
+        "taxa_obs": 0.08006660902878625
       },
       {
         "Modelo": "LightGBM",
-        "Público": "P2",
+        "Público": "P1",
         "bin": 2,
         "modelo": "lgbm",
-        "n": 158,
-        "p_media": 0.0744266834290882,
-        "publico": "P2",
-        "taxa_obs": 0.06246679922166077
+        "n": 137,
+        "p_media": 0.12177482995488748,
+        "publico": "P1",
+        "taxa_obs": 0.08135300734388035
       },
       {
         "Modelo": "LightGBM",
-        "Público": "P2",
+        "Público": "P1",
         "bin": 3,
         "modelo": "lgbm",
-        "n": 157,
-        "p_media": 0.08768850822143995,
-        "publico": "P2",
-        "taxa_obs": 0.07049024087407522
+        "n": 137,
+        "p_media": 0.13856048545464725,
+        "publico": "P1",
+        "taxa_obs": 0.04532850847620989
       },
       {
         "Modelo": "LightGBM",
-        "Público": "P2",
+        "Público": "P1",
         "bin": 4,
         "modelo": "lgbm",
-        "n": 158,
-        "p_media": 0.10162702194849323,
-        "publico": "P2",
-        "taxa_obs": 0.09356576408704784
+        "n": 137,
+        "p_media": 0.15613180519974942,
+        "publico": "P1",
+        "taxa_obs": 0.10966150916961624
       },
       {
         "Modelo": "LightGBM",
-        "Público": "P2",
+        "Público": "P1",
         "bin": 5,
         "modelo": "lgbm",
-        "n": 158,
-        "p_media": 0.11696259512195865,
-        "publico": "P2",
-        "taxa_obs": 0.08955009821522074
+        "n": 137,
+        "p_media": 0.17463256642219402,
+        "publico": "P1",
+        "taxa_obs": 0.14663140726927548
       },
       {
         "Modelo": "LightGBM",
-        "Público": "P2",
+        "Público": "P1",
         "bin": 6,
         "modelo": "lgbm",
-        "n": 157,
-        "p_media": 0.1356121338990827,
-        "publico": "P2",
-        "taxa_obs": 0.12346251926475703
+        "n": 137,
+        "p_media": 0.1939545190984598,
+        "publico": "P1",
+        "taxa_obs": 0.11004422734811327
       },
       {
         "Modelo": "LightGBM",
-        "Público": "P2",
+        "Público": "P1",
         "bin": 7,
         "modelo": "lgbm",
-        "n": 158,
-        "p_media": 0.15795009602815352,
-        "publico": "P2",
-        "taxa_obs": 0.12754335533940508
+        "n": 137,
+        "p_media": 0.21921425958857665,
+        "publico": "P1",
+        "taxa_obs": 0.13212017679571703
       },
       {
         "Modelo": "LightGBM",
-        "Público": "P2",
+        "Público": "P1",
         "bin": 8,
         "modelo": "lgbm",
-        "n": 158,
-        "p_media": 0.1952856690820358,
-        "publico": "P2",
-        "taxa_obs": 0.14539166564611156
+        "n": 137,
+        "p_media": 0.25865166733161643,
+        "publico": "P1",
+        "taxa_obs": 0.16634140269288106
       },
       {
         "Modelo": "LightGBM",
-        "Público": "P2",
+        "Público": "P1",
         "bin": 9,
         "modelo": "lgbm",
-        "n": 158,
-        "p_media": 0.3061068363564303,
-        "publico": "P2",
-        "taxa_obs": 0.22481126824098985
+        "n": 137,
+        "p_media": 0.42343758960892947,
+        "publico": "P1",
+        "taxa_obs": 0.41635758970925585
       }
     ],
-    "data-924976154110050faa3e03de19bf10e4": [
+    "data-a9112971fd4b77029020b29b6f2791ed": [
       {
         "x": 0.0,
         "y": 0.0
       },
       {
-        "x": 0.3614658836645837,
-        "y": 0.3614658836645837
+        "x": 0.44460946908937593,
+        "y": 0.44460946908937593
       }
     ],
-    "data-ae766937ab545e9cc5fc86df9fa6b73e": [
+    "data-cddebf2465e9c12c2c285f234e856807": [
       {
         "Modelo": "Logística",
-        "Público": "P1",
+        "Público": "P2",
         "bin": 0,
         "modelo": "logistica",
-        "n": 138,
-        "p_media": 0.08445121226715314,
-        "publico": "P1",
-        "taxa_obs": 0.06547571398664383
+        "n": 158,
+        "p_media": 0.05232279293299037,
+        "publico": "P2",
+        "taxa_obs": 0.055268406491520754
       },
       {
         "Modelo": "Logística",
-        "Público": "P1",
+        "Público": "P2",
         "bin": 1,
         "modelo": "logistica",
-        "n": 137,
-        "p_media": 0.11865425602365975,
-        "publico": "P1",
-        "taxa_obs": 0.06836534284802999
+        "n": 158,
+        "p_media": 0.07159803578497552,
+        "publico": "P2",
+        "taxa_obs": 0.08139903121495551
       },
       {
         "Modelo": "Logística",
-        "Público": "P1",
+        "Público": "P2",
         "bin": 2,
         "modelo": "logistica",
-        "n": 137,
-        "p_media": 0.1406777609018505,
-        "publico": "P1",
-        "taxa_obs": 0.07887291705674034
+        "n": 158,
+        "p_media": 0.08428252067926907,
+        "publico": "P2",
+        "taxa_obs": 0.07513201345471536
       },
       {
         "Modelo": "Logística",
-        "Público": "P1",
+        "Público": "P2",
         "bin": 3,
         "modelo": "logistica",
-        "n": 137,
-        "p_media": 0.15820818093457523,
-        "publico": "P1",
-        "taxa_obs": 0.08820227376215703
+        "n": 157,
+        "p_media": 0.09613278490240958,
+        "publico": "P2",
+        "taxa_obs": 0.09114644987512271
       },
       {
         "Modelo": "Logística",
-        "Público": "P1",
+        "Público": "P2",
         "bin": 4,
         "modelo": "logistica",
-        "n": 137,
-        "p_media": 0.17604685681908327,
-        "publico": "P1",
-        "taxa_obs": 0.09560385966549671
+        "n": 158,
+        "p_media": 0.10642536832982172,
+        "publico": "P2",
+        "taxa_obs": 0.09265527370187358
       },
       {
         "Modelo": "Logística",
-        "Público": "P1",
+        "Público": "P2",
         "bin": 5,
         "modelo": "logistica",
-        "n": 137,
-        "p_media": 0.19431841482460588,
-        "publico": "P1",
-        "taxa_obs": 0.18361921679035498
+        "n": 158,
+        "p_media": 0.11908063367154499,
+        "publico": "P2",
+        "taxa_obs": 0.10252999892018994
       },
       {
         "Modelo": "Logística",
-        "Público": "P1",
+        "Público": "P2",
         "bin": 6,
         "modelo": "logistica",
-        "n": 137,
-        "p_media": 0.2114318283638863,
-        "publico": "P1",
-        "taxa_obs": 0.13909656063904996
+        "n": 157,
+        "p_media": 0.13322145003525143,
+        "publico": "P2",
+        "taxa_obs": 0.12325237653771354
       },
       {
         "Modelo": "Logística",
-        "Público": "P1",
+        "Público": "P2",
         "bin": 7,
         "modelo": "logistica",
-        "n": 137,
-        "p_media": 0.2297724641911634,
-        "publico": "P1",
-        "taxa_obs": 0.15487200448826607
+        "n": 158,
+        "p_media": 0.1477254489593225,
+        "publico": "P2",
+        "taxa_obs": 0.10414399510459642
       },
       {
         "Modelo": "Logística",
-        "Público": "P1",
+        "Público": "P2",
         "bin": 8,
         "modelo": "logistica",
-        "n": 137,
-        "p_media": 0.25448152170442956,
-        "publico": "P1",
-        "taxa_obs": 0.1881448149079638
+        "n": 158,
+        "p_media": 0.17116046785569236,
+        "publico": "P2",
+        "taxa_obs": 0.0921034378264114
       },
       {
         "Modelo": "Logística",
-        "Público": "P1",
+        "Público": "P2",
         "bin": 9,
         "modelo": "logistica",
-        "n": 137,
-        "p_media": 0.3040568495556706,
-        "publico": "P1",
-        "taxa_obs": 0.2813267149891731
+        "n": 158,
+        "p_media": 0.2640115241612297,
+        "publico": "P2",
+        "taxa_obs": 0.18334918087206115
       },
       {
         "Modelo": "LightGBM",
-        "Público": "P1",
+        "Público": "P2",
         "bin": 0,
         "modelo": "lgbm",
-        "n": 138,
-        "p_media": 0.07571908788196711,
-        "publico": "P1",
-        "taxa_obs": 0.02934923352598899
+        "n": 158,
+        "p_media": 0.02012303951648718,
+        "publico": "P2",
+        "taxa_obs": 0.006459390421850148
       },
       {
         "Modelo": "LightGBM",
-        "Público": "P1",
+        "Público": "P2",
         "bin": 1,
         "modelo": "lgbm",
-        "n": 137,
-        "p_media": 0.1102539203637902,
-        "publico": "P1",
-        "taxa_obs": 0.0946133033567301
+        "n": 158,
+        "p_media": 0.049439625830153974,
+        "publico": "P2",
+        "taxa_obs": 0.055315095414931875
       },
       {
         "Modelo": "LightGBM",
-        "Público": "P1",
+        "Público": "P2",
         "bin": 2,
         "modelo": "lgbm",
-        "n": 137,
-        "p_media": 0.1303186959120166,
-        "publico": "P1",
-        "taxa_obs": 0.0670482033244243
+        "n": 158,
+        "p_media": 0.06944833326853189,
+        "publico": "P2",
+        "taxa_obs": 0.0499280469424341
       },
       {
         "Modelo": "LightGBM",
-        "Público": "P1",
+        "Público": "P2",
         "bin": 3,
         "modelo": "lgbm",
-        "n": 137,
-        "p_media": 0.1493820010043784,
-        "publico": "P1",
-        "taxa_obs": 0.05829072429581481
+        "n": 157,
+        "p_media": 0.0844251250224002,
+        "publico": "P2",
+        "taxa_obs": 0.10340151687320595
       },
       {
         "Modelo": "LightGBM",
-        "Público": "P1",
+        "Público": "P2",
         "bin": 4,
         "modelo": "lgbm",
-        "n": 137,
-        "p_media": 0.16896051662334907,
-        "publico": "P1",
-        "taxa_obs": 0.12457012753527053
+        "n": 158,
+        "p_media": 0.09825272559478507,
+        "publico": "P2",
+        "taxa_obs": 0.07011577297234578
       },
       {
         "Modelo": "LightGBM",
-        "Público": "P1",
+        "Público": "P2",
         "bin": 5,
         "modelo": "lgbm",
-        "n": 137,
-        "p_media": 0.18570464634078293,
-        "publico": "P1",
-        "taxa_obs": 0.13437979774016806
+        "n": 158,
+        "p_media": 0.11369025402393641,
+        "publico": "P2",
+        "taxa_obs": 0.08165679851110112
       },
       {
         "Modelo": "LightGBM",
-        "Público": "P1",
+        "Público": "P2",
         "bin": 6,
         "modelo": "lgbm",
-        "n": 137,
-        "p_media": 0.2046922953370284,
-        "publico": "P1",
-        "taxa_obs": 0.20454902292621788
+        "n": 157,
+        "p_media": 0.1319395210178492,
+        "publico": "P2",
+        "taxa_obs": 0.1491078085939565
       },
       {
         "Modelo": "LightGBM",
-        "Público": "P1",
+        "Público": "P2",
         "bin": 7,
         "modelo": "lgbm",
-        "n": 137,
-        "p_media": 0.2269227107244293,
-        "publico": "P1",
-        "taxa_obs": 0.16200001728242466
+        "n": 158,
+        "p_media": 0.1576550829110718,
+        "publico": "P2",
+        "taxa_obs": 0.1161449596219279
       },
       {
         "Modelo": "LightGBM",
-        "Público": "P1",
+        "Público": "P2",
         "bin": 8,
         "modelo": "lgbm",
-        "n": 137,
-        "p_media": 0.26040387385955943,
-        "publico": "P1",
-        "taxa_obs": 0.17478005599290394
+        "n": 158,
+        "p_media": 0.2013706789480892,
+        "publico": "P2",
+        "taxa_obs": 0.12297971137921719
       },
       {
         "Modelo": "LightGBM",
-        "Público": "P1",
+        "Público": "P2",
         "bin": 9,
         "modelo": "lgbm",
-        "n": 137,
-        "p_media": 0.34425322253769874,
-        "publico": "P1",
-        "taxa_obs": 0.2890571679242196
+        "n": 158,
+        "p_media": 0.32787941766085144,
+        "publico": "P2",
+        "taxa_obs": 0.24797685354442953
       }
     ]
   },
@@ -477,7 +477,7 @@
       "layer": [
         {
           "data": {
-            "name": "data-924976154110050faa3e03de19bf10e4"
+            "name": "data-a9112971fd4b77029020b29b6f2791ed"
           },
           "encoding": {
             "x": {
@@ -500,7 +500,7 @@
         },
         {
           "data": {
-            "name": "data-ae766937ab545e9cc5fc86df9fa6b73e"
+            "name": "data-a4b6f6e7af1847f1d7c03a899529553e"
           },
           "encoding": {
             "color": {
@@ -525,7 +525,7 @@
               "scale": {
                 "domain": [
                   0,
-                  0.3614658836645837
+                  0.44460946908937593
                 ]
               },
               "title": "Probabilidade prevista (média do decil)",
@@ -539,7 +539,7 @@
               "scale": {
                 "domain": [
                   0,
-                  0.3614658836645837
+                  0.44460946908937593
                 ]
               },
               "title": "Taxa observada no controle (IPW)",
@@ -560,7 +560,7 @@
       "layer": [
         {
           "data": {
-            "name": "data-924976154110050faa3e03de19bf10e4"
+            "name": "data-a9112971fd4b77029020b29b6f2791ed"
           },
           "encoding": {
             "x": {
@@ -583,7 +583,7 @@
         },
         {
           "data": {
-            "name": "data-3a67e9534a94bafe3ba8ebf835ddf4bd"
+            "name": "data-cddebf2465e9c12c2c285f234e856807"
           },
           "encoding": {
             "color": {
@@ -608,7 +608,7 @@
               "scale": {
                 "domain": [
                   0,
-                  0.3614658836645837
+                  0.44460946908937593
                 ]
               },
               "title": "Probabilidade prevista (média do decil)",
@@ -622,7 +622,7 @@
               "scale": {
                 "domain": [
                   0,
-                  0.3614658836645837
+                  0.44460946908937593
                 ]
               },
               "title": "Taxa observada no controle (IPW)",

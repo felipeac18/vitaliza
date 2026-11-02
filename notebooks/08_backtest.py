@@ -103,9 +103,43 @@ canal["entra"] = bool(canal["dif_auc_ic"][0] > 0)  # regra fixada antes: entra s
 canal["decisao"] = ("canal entra: ganho pequeno, mas com IC acima de zero (também na logística); é informação conhecida no "
                     "corte e carrega o risco de falha de pagamento, que difere por meio de cobrança [H]" if canal["entra"] else
                     "canal fica fora: ganho de AUC com IC que inclui zero")
-VARS = M.VARS_BASE + (M.VARS_CANAL if canal["entra"] else [])
-assert VARS == M.VARS_MODELO, "atualize modelo.VARS_MODELO para a decisão do backtest"
+VARS_C = M.VARS_BASE + (M.VARS_CANAL if canal["entra"] else [])
 print(canal)
+
+# %% [markdown]
+# ### Variáveis de texto (objetivo 5), mesma regra pré-registrada do canal
+# - **Onboarding** (só respostas com `respondido_em` antes do corte), extraído pelo regex de `extracao.py`, que empatou com o
+#   melhor LLM nos 50 rótulos: `evento_futuro` (evento com data ainda por vir), `dias_ate_evento` e `evento_passou_90d`
+#   (o evento aconteceu nos 90 dias antes do corte). Evento futuro e evento passado ficam separados.
+# - **Lesão em posts:** regex do notebook 06, só posts nos 90 dias antes do corte; posts de "intenção de sair" ficam fora (eco).
+# - Entra se o IC95% do ganho pareado de AUC do LightGBM na validação excluir zero.
+
+# %%
+pt_ = {}
+for nome in M.MODELOS:
+    pt_[nome] = M.novo_modelo(nome).fit(Xvtr[VARS_C + M.VARS_TEXTO], yvtr).predict_proba(Xvva[VARS_C + M.VARS_TEXTO])[:, 1]
+    val[f"com_texto|{nome}"] = por_publico(yvva, pt_[nome], vva["publico"])
+TAG_C = "com_canal" if canal["entra"] else "sem_canal"
+rng = np.random.RandomState(M.SEED)
+a_ = pv[(TAG_C, "lgbm")]; c_ = pt_["lgbm"]
+dif = []
+for _ in range(N_BOOT):
+    i = rng.randint(0, len(y_), len(y_))
+    dif.append(roc_auc_score(y_[i], c_[i]) - roc_auc_score(y_[i], a_[i]))
+taxa_texto = {c: vtr.groupby(vtr[c] > 0)["rotulo"].mean().rename(lambda k: "sim" if k else "nao").to_dict()
+              for c in ["evento_futuro", "evento_passou_90d", "lesao_posts_90d"]}
+vars_texto = {"variaveis": M.VARS_TEXTO, "auc_sem": val[f"{TAG_C}|lgbm"]["total"]["auc"], "auc_com": val["com_texto|lgbm"]["total"]["auc"],
+              "dif_auc": float(roc_auc_score(y_, c_) - roc_auc_score(y_, a_)),
+              "dif_auc_ic": [float(np.percentile(dif, 2.5)), float(np.percentile(dif, 97.5))],
+              "dif_auc_logistica": val["com_texto|logistica"]["total"]["auc"] - val[f"{TAG_C}|logistica"]["total"]["auc"],
+              "taxa_rotulo_treino_val": taxa_texto,
+              "prevalencia_teste": {c: float((te_all[c] > 0).mean()) for c in ["evento_futuro", "evento_passou_90d", "lesao_posts_90d"]},
+              "fonte": "onboarding: extracao.extrair_regex_df (respondido_em < corte); posts: regex LESAO do notebook 06 (90 dias < corte)"}
+vars_texto["entra"] = bool(vars_texto["dif_auc_ic"][0] > 0)
+VARS = VARS_C + (M.VARS_TEXTO if vars_texto["entra"] else [])
+assert VARS == M.VARS_MODELO, "atualize modelo.VARS_MODELO para a decisão do backtest"
+TAG = "com_texto" if vars_texto["entra"] else TAG_C
+print({k: v for k, v in vars_texto.items() if k != "taxa_rotulo_treino_val"})
 
 # %%
 # Um modelo com `publico_P2` × um LightGBM por público (mesmas features)
@@ -114,7 +148,6 @@ for g in M.PUBLICOS_RISCO:
     a, c = vtr["publico"].eq(g).values, vva["publico"].eq(g).values
     p_sep[c] = M.novo_modelo("lgbm").fit(Xvtr.loc[a, VARS], yvtr[a]).predict_proba(Xvva.loc[c, VARS])[:, 1]
 sep = por_publico(yvva, p_sep, vva["publico"])
-TAG = "com_canal" if canal["entra"] else "sem_canal"
 um_ou_dois = {"um_modelo": {g: val[f"{TAG}|lgbm"][g]["auc"] for g in ["total", "P1", "P2"]},
               "um_por_publico": {g: sep[g]["auc"] for g in ["total", "P1", "P2"]}}
 um_ou_dois["escolha"] = ("um modelo com publico_P2" if um_ou_dois["um_modelo"]["total"] >= um_ou_dois["um_por_publico"]["total"]
@@ -151,6 +184,9 @@ cv
 #   É informação conhecida no corte e plausivelmente carrega o risco de falha de pagamento, que difere por meio de cobrança [H].
 #   O plano elevado proíbe plano e canal só no k-means das personas; o público (plano) também entra aqui como `publico_P2`.
 #   `VARS_MODELO` em `modelo.py` registra a decisão (o notebook confere).
+# - **Texto:** pela mesma regra, as 4 variáveis de texto entram se o IC do ganho excluir zero (`backtest.vars_texto`).
+#   Quem cita evento ou posta sobre lesão sai mais (taxas em `vars_texto.taxa_rotulo_treino_val`), mas é cruzamento:
+#   aponta suspeito, não causa [H].
 # - **Um modelo com `publico_P2`** em vez de um por público: AUC igual ou melhor no total e em cada público, com o dobro
 #   de dados por árvore.
 # - **Calibração:** Platt, salvo se a isotônica reduzir o Brier em mais de 0,0005. Platt tem 2 parâmetros, preserva a
@@ -159,7 +195,7 @@ cv
 
 # %%
 RES["validacao"] = {"desenho": "treino cortes 2026-02-01/03-01/04-01; validação corte 2026-06-01 (rótulo jun–jul)",
-                    "metricas": val, "canal": canal, "um_ou_por_publico": um_ou_dois,
+                    "metricas": val, "canal": canal, "vars_texto": vars_texto, "um_ou_por_publico": um_ou_dois,
                     "lgbm_n_arvores": N_ARVORES, "lgbm_best_iteration_val": int(es.best_iteration_),
                     "calibracao": cal_val, "calibracao_escolhida": CAL,
                     "regra_calibracao": "isotônica só se reduzir o Brier do LightGBM em > 0,0005; senão Platt"}
@@ -201,7 +237,7 @@ print(os_254)
 
 sorteados = te[te["grupo"].notna()].reset_index(drop=True)
 Xs, _ = M.matriz(sorteados, FILL)
-Xps = Xs[M.VARS_BASE + M.VARS_CANAL]
+Xps = Xs[VARS]
 w_all, ps = M.pesos_ipw(sorteados, Xps, sorteados["grupo"].ne("controle"))
 sorteados["peso_ipw"], sorteados["p_controle"] = w_all, ps
 ctrl = sorteados[sorteados["grupo"].eq("controle")].reset_index(drop=True)
@@ -262,8 +298,9 @@ ece_teste = {nome: {g: M.ece(ctrl["rotulo"][ctrl["publico"].eq(g)], P[nome][ctrl
 ece_teste
 
 # %% [markdown]
-# **Deslocamento da taxa-base.** O treino inclui o período do reajuste (mar–mai), em que a taxa de P1 foi mais alta; no teste
-# o modelo superestima o risco médio. Sensibilidade: o mesmo escore, com o Platt reajustado só no corte mais recente (31/05).
+# **Nível do risco.** No teste o modelo superestima o risco médio (mais em P1). Hipótese inicial: o treino inclui o período
+# do reajuste (mar–mai), com taxa de P1 mais alta [H]; as duas sensibilidades abaixo (Platt só no corte de 31/05 e cortes de
+# 2025) testam isso. Primeiro: o mesmo escore, com o Platt reajustado só no corte mais recente (31/05).
 # É sensibilidade, não troca do modelo: a ordenação (AUC) não muda, só o nível.
 
 # %%
@@ -279,6 +316,80 @@ for nome in ["logistica", "lgbm"]:
         recal[nome][g] = {"p_media": r["p_media"], "taxa_base": r["taxa_base"], "brier": r["brier"],
                           "ece": M.ece(ctrl["rotulo"][m], pr[m], ctrl["peso_ipw"][m])}
 pd.DataFrame({(n, g): v for n, d in recal.items() for g, v in d.items()}).T
+
+# %% [markdown]
+# ### Recalibração de produção (Platt no controle da coorte de 31/07)
+# O escore do modelo não muda; refazemos só o Platt na coorte mais recente com rótulo limpo (controle de 31/07, pesos IPW).
+# Para não medir a calibração nos mesmos rótulos usados no ajuste, a probabilidade reportada é **fora da dobra**
+# (5 dobras estratificadas por público × rótulo). Comparamos Platt global × Platt por público. As métricas do teste acima
+# **não mudam** (são do modelo calibrado no treino); esta seção diz qual calibrador vai para a carteira de hoje.
+
+# %%
+def _calib_resumo(y, p, w, pub):
+    out = {}
+    for g in M.PUBLICOS_RISCO + ["total"]:
+        m = np.ones(len(y), bool) if g == "total" else (np.asarray(pub) == g)
+        r = M.metricas(np.asarray(y)[m], np.asarray(p)[m], np.asarray(w)[m], n_boot=0)
+        out[g] = {"p_media": r["p_media"], "taxa_base": r["taxa_base"], "vies_pp": (r["p_media"] - r["taxa_base"]) * 100,
+                  "brier": r["brier"], "auc": r["auc"], "ece": M.ece(np.asarray(y)[m], np.asarray(p)[m], np.asarray(w)[m])}
+    return out
+
+yc_, wc_, pc_ = ctrl["rotulo"].values, ctrl["peso_ipw"].values, ctrl["publico"].values
+cal_prod = {"antes": _calib_resumo(yc_, P["lgbm"], wc_, pc_)}
+oof_rc = {}
+for modo, pp in [("global", False), ("por_publico", True)]:
+    oof_rc[modo] = M.recalibrar_cv(finais["lgbm"].score(Xc), yc_, wc_, pc_, por_publico=pp)
+    cal_prod[f"oof_{modo}"] = _calib_resumo(yc_, oof_rc[modo], wc_, pc_)
+MODO_RC = min(["global", "por_publico"], key=lambda k: cal_prod[f"oof_{k}"]["total"]["brier"])
+RECAL_PROD = M.RecalibradorProducao(por_publico=(MODO_RC == "por_publico")).fit(finais["lgbm"].score(Xc), yc_, wc_, pc_)
+P_RECAL = oof_rc[MODO_RC]  # fora da dobra: é o que vai para a arena (p_lgbm_recal)
+cal_prod.update(escolha=MODO_RC, regra="menor Brier fora da dobra (IPW) no total",
+                coeficientes={str(g): {"a": float(c.m.a_), "b": float(c.m.b_)} for g, c in RECAL_PROD.cal.items()},
+                nota="Platt refeito no controle de 31/07 com pesos IPW; métricas fora da dobra (5 dobras); teste original inalterado")
+pd.DataFrame({(k, g): v for k, d in cal_prod.items() if isinstance(d, dict) and "total" in d for g, v in d.items()}).T
+
+# %% [markdown]
+# ### Sensibilidade sazonal: cortes de 2025 no treino
+# Ago–set já era baixo em 2025. Se parte do viés é sazonal (e não só o reajuste), pôr no treino os cortes cuja janela de
+# rótulo cobre ago–set/25 deve baixar o nível previsto no teste. Duas variantes, só LightGBM + Platt (OOF por usuário):
+# **A** = treino atual + cortes de fim de jul e fim de ago/25; **B** = treino atual + todos os fins de mês de jan a dez/25.
+#
+# **Leitura** (números em `backtest.sensibilidade_sazonal` e `backtest.calibracao_producao`): os cortes de 2025 não mexem
+# no viés; o Platt refeito no controle de 31/07 zera o viés médio fora da dobra sem mudar a ordenação. Vai para produção
+# o Platt de produção (`calibracao_producao.escolha`).
+
+# %%
+CORTES_25 = [str(d.date()) for d in pd.date_range("2025-02-01", "2026-01-01", freq="MS")]
+b25 = M.base_empilhada(CORTES_25)
+b25["corte"] = pd.to_datetime(b25["corte"])
+b25 = b25[b25["publico"].isin(M.PUBLICOS_RISCO)].reset_index(drop=True)
+b25["rotulo"] = b25["rotulo"].astype(int)
+taxa_25 = b25.groupby(["corte", "publico"])["rotulo"].mean().unstack()
+variantes = {"A_ago_set_25": ["2025-08-01", "2025-09-01"], "B_ano_2025": CORTES_25}
+sazonal = {"atual": _calib_resumo(yc_, P["lgbm"], wc_, pc_)}
+for nome_v, cs in variantes.items():
+    trv = pd.concat([tr_all, b25[b25["corte"].isin(pd.to_datetime(cs))]], ignore_index=True)
+    Xv_, fv_ = M.matriz(trv)
+    mv = M.ModeloCalibrado("lgbm", CAL, vars=VARS, n_estimators=N_ARVORES).fit(Xv_, trv["rotulo"], trv["user_id"])
+    Xcv, _ = M.matriz(ctrl, fv_)
+    sazonal[nome_v] = _calib_resumo(yc_, mv.predict(Xcv), wc_, pc_)
+    sazonal[nome_v]["n_treino"] = int(len(trv))
+vies = {k: v["total"]["vies_pp"] for k, v in sazonal.items()}
+melhor_saz = min(vies, key=lambda k: abs(vies[k]))
+sazonal["taxa_rotulo_2025"] = {str(c.date()): {p: float(x) for p, x in r.items()} for c, r in taxa_25.iterrows()}
+sazonal["vies_total_pp"] = vies
+sazonal["taxa_rotulo_corte_ago_set_25"] = {c: sazonal["taxa_rotulo_2025"][c] for c in ["2025-08-01", "2025-09-01"]}
+reduz = abs(vies[melhor_saz]) < abs(vies["atual"]) - 0.5
+sazonal["reduz_vies"] = bool(reduz)
+sazonal["recomendacao"] = (
+    (f"{melhor_saz} reduz o viés no teste; incluir os cortes de 2025 no retreino e manter o Platt de produção. " if reduz else
+     "Os cortes de 2025 não reduzem o viés (diferença < 0,5 p.p.): no rótulo de 60 dias, ago–set/25 não foi baixo para P1 "
+     "(taxa do corte de 31/07/25 parecida com a do controle de 31/07/26), então o viés não vem da sazonalidade do treino. "
+     "O modelo vê a coorte de 31/07/26 com perfil de risco mais alto do que ela realizou [H: deslocamento de covariáveis "
+     "ou mudança na relação feature → saída depois do reajuste]. ")
+    + "Recomendação: produção = modelo atual + Platt de produção refeito na coorte rotulada mais recente (controle de 31/07), "
+      "repetido a cada nova coorte rotulada; cortes de 2025 ficam fora do treino.")
+pd.DataFrame({(k, g): v for k, d in sazonal.items() if isinstance(d, dict) and "total" in d for g, v in d.items() if isinstance(v, dict)}).T
 
 # %%
 NOME_MOD = {"logistica": "Logística", "arvore": "Árvore", "rf": "Random Forest", "lgbm": "LightGBM"}
@@ -319,7 +430,7 @@ ch_auc
 # %%
 SV = M.shap_lgbm(finais["lgbm"], Xc)
 imp = M.importancia_global(SV)
-legivel_c = ctrl[M.LEGIVEIS].copy()
+legivel_c = ctrl[M.LEGIVEIS + M.LEGIVEIS_TEXTO].copy()
 TOP3 = M.top_fatores(SV, legivel_c, k=3)
 imp_df = imp.rename("shap_abs_medio").reset_index().rename(columns={"index": "feature"})
 imp_df["Feature"] = imp_df["feature"].str[2:].map(lambda c: M.DESCRICAO.get(c, (c,))[0].split(" (")[0].split(":")[0])
@@ -374,14 +485,96 @@ ERR.round(4)
 # pode vir de falha de pagamento (involuntário), que o modelo só vê pelas recusas dos últimos 90 dias. [H]
 
 # %% [markdown]
+# ## 7b. Pontos de operação: matriz de confusão e precisão × recall (controle, IPW)
+# Capacidade em pessoas da base sorteada (soma dos pesos IPW): **top 300** (CS) e **top 1.500** (WhatsApp), mais cada decil.
+# No total, a fila é única (P1 e P2 juntos); por público, a fila é só daquele público. VP/FP/FN/VN em pessoas da população.
+
+# %%
+pontos = {}
+for g in ["total"] + M.PUBLICOS_RISCO:
+    m = np.ones(len(ctrl), bool) if g == "total" else ctrl["publico"].eq(g).values
+    yg, pg, wg = ctrl["rotulo"].values[m], pe[m], ctrl["peso_ipw"].values[m]
+    pontos[g] = {"populacao": float(wg.sum()),
+                 "top_300_cs": M.ponto_operacao(yg, pg, wg, k=300, n_boot=N_BOOT),
+                 "top_1500_whatsapp": M.ponto_operacao(yg, pg, wg, k=1500, n_boot=N_BOOT),
+                 "decis": {f"top_{d*10}pct": M.ponto_operacao(yg, pg, wg, frac=d / 10, n_boot=N_BOOT) for d in range(1, 11)}}
+pd.DataFrame({(g, k): {c: v[k][c] for c in ["k_populacao", "vp", "fp", "fn", "vn", "precisao", "recall"]}
+              for g, v in pontos.items() for k in ["top_300_cs", "top_1500_whatsapp"]}).T.round(3)
+
+# %% [markdown]
+# ## 7c. Uplift da campanha por tercil de p̂
+# As features são de 01/08, antes do disparo de 10/08: o escore não é afetado pelo braço. Pontuamos tratados e controle
+# da coorte (sorteados; os 254 seguem fora) e medimos o uplift absoluto (braço − controle, p.p.) por estrato × tercil de p̂.
+# Desfecho na janela da campanha (10/08–30/09): P1 = saiu; P2 = desligou ou saiu. Estratos: mensal (P1, renovação ligada),
+# anual ligado ativo e anual ligado parado (`zero_treino_2m`, decisão 30). Tercis definidos dentro de cada estrato.
+# Interação: Q de Cochran entre os 3 tercis e diferença T3 − T1. Achado exploratório; n.s. = [H].
+#
+# **Leitura** (`backtest.uplift_por_tercil.leitura`): o ganho absoluto do desafio (mensal e anual ativo) e do cupom (mensal)
+# cresce do tercil de menor para o de maior risco, com efeito relativo parecido; as interações não passam de p < 0,05,
+# então é hipótese [H]. No anual parado, qualquer mensagem piora em todos os tercis.
+
+# %%
+rc = M.rotulos_em(M.CORTE_TESTE, ini="2026-08-10")[["user_id", "rotulo"]].rename(columns={"rotulo": "y_camp"})
+us = sorteados.merge(rc, on="user_id", how="left")
+us["p_hat"] = finais[ESCOLHIDO].predict(M.matriz(us, FILL)[0])
+us["estrato"] = np.where(us["publico"].eq("P1"), "mensal",
+                         np.where(us["zero_treino_2m"].eq(1), "anual ligado parado", "anual ligado ativo"))
+us["tercil"] = us.groupby("estrato")["p_hat"].transform(lambda s: pd.qcut(s.rank(method="first"), 3, labels=["T1", "T2", "T3"]).astype(str))
+upl, linhas_u = {}, []
+for est, d in us.groupby("estrato"):
+    upl[est] = {}
+    for braco in ["desafio", "cupom", "qualquer"]:
+        cel = []
+        for t in ["T1", "T2", "T3"]:
+            dt = d[d["tercil"].eq(t)]
+            yt = dt.loc[dt["grupo"].ne("controle") if braco == "qualquer" else dt["grupo"].eq(braco), "y_camp"]
+            r = M.uplift(yt, dt.loc[dt["grupo"].eq("controle"), "y_camp"], n_boot=N_BOOT)
+            r.update(tercil=t, p_hat_medio=float(dt["p_hat"].mean()), uplift_relativo=r["uplift_pp"] / 100 / r["taxa_c"] if r["taxa_c"] > 0 else np.nan)
+            r["sig"] = bool(r["ic_lo_pp"] > 0 or r["ic_hi_pp"] < 0)
+            r["marca"] = "" if r["sig"] else "[H]"
+            cel.append(r)
+            linhas_u.append({"estrato": est, "braco": braco, **r})
+        upl[est][braco] = {"tercis": cel, "interacao": M.interacao_tercil(cel)}
+UPL = pd.DataFrame(linhas_u)
+inter = pd.DataFrame({(e, b_): v["interacao"] for e, d in upl.items() for b_, v in d.items()}).T
+UPL[["estrato", "braco", "tercil", "p_hat_medio", "n_t", "n_c", "taxa_c", "uplift_pp", "ic_lo_pp", "ic_hi_pp", "marca"]].round(3)
+
+# %%
+inter.round(4)
+
+# %%
+n_sig_inter = int((inter["p_Q"] < 0.05).sum())
+# Efeito relativo (uplift / taxa do controle) por tercil: se fica parecido entre tercis, o uplift absoluto cresce com p̂
+rel = UPL[UPL["estrato"].isin(["mensal", "anual ligado ativo"])].pivot_table(index=["estrato", "braco"], columns="tercil", values="uplift_relativo")
+abs_cresce = {f"{e}|{b_}": bool(abs(v["tercis"][2]["uplift_pp"]) > abs(v["tercis"][0]["uplift_pp"]))
+              for e, d in upl.items() if e != "anual ligado parado" for b_, v in d.items()}
+leitura_uplift = {
+    "n_testes_interacao": int(len(inter)), "n_interacao_p_menor_005": n_sig_inter,
+    "menor_p_Q": float(inter["p_Q"].min()),
+    "uplift_relativo_por_tercil": {f"{e}|{b_}": {t: float(v) for t, v in r.items()} for (e, b_), r in rel.iterrows()},
+    "abs_T3_maior_que_T1": abs_cresce,
+    "regra": ("se o uplift absoluto não varia com p̂, p entra na π só para ordenar; se cresce com p̂ (efeito relativo "
+              "constante), p entra em nível: ganho esperado = p calibrado × efeito relativo do estrato"),
+    "recomendacao": (
+        "p em nível, com o Platt de produção, como hipótese [H]: nos braços que funcionam (desafio no mensal e no anual "
+        "ligado ativo; cupom no mensal) o ganho absoluto cresce do T1 ao T3 com efeito relativo parecido entre tercis, mas "
+        "nenhuma interação é significativa (menor p do Q = " + f"{inter['p_Q'].min():.3f}".replace(".", ",") + ", 9 testes, "
+        "sem correção). Cupom e conteúdo no anual ativo não reduzem a saída em nenhum tercil. No anual ligado parado o dano é alto em "
+        "todos os tercis: o estrato decide (não perturbe), p não entra. Alternativa conservadora, se a banca exigir "
+        "significância: uplift médio do estrato em nível e p só para ordenar; a ordem da fila é a mesma nas duas"),
+}
+leitura_uplift
+
+# %% [markdown]
 # ## 8. Arquivo da arena (decisão 31): uma linha por cliente do teste
 
 # %%
-arena = ctrl[["user_id", "publico", "persona", "canal_cobranca"] + M.LEGIVEIS].copy()
+arena = ctrl[["user_id", "publico", "persona", "canal_cobranca"] + M.LEGIVEIS + M.LEGIVEIS_TEXTO].copy()
 arena = pd.concat([arena, Xc[VARS].reset_index(drop=True)], axis=1)
 arena["rotulo"] = ctrl["rotulo"].values
 arena["peso_ipw"] = ctrl["peso_ipw"].values
 arena["p_lgbm"] = P["lgbm"]
+arena["p_lgbm_recal"] = P_RECAL
 arena["p_logistica"] = P["logistica"]
 arena = pd.concat([arena, TOP3.reset_index(drop=True)], axis=1)
 N_ARENA = 2000
@@ -401,7 +594,7 @@ arena[arena["amostra_arena"]].groupby(["publico", "rotulo"]).size()
 
 # %%
 dic = {
-    "versao": 1, "fonte": "notebooks/08_backtest.py", "corte": "2026-08-01 00:00 (coorte de 31/07)",
+    "versao": 2, "fonte": "notebooks/08_backtest.py", "corte": "2026-08-01 00:00 (coorte de 31/07)",
     "janela_rotulo": "01/08/2026 a 30/09/2026",
     "populacao": "braço controle da campanha de 10/08, públicos P1 e P2 (R fora); os 254 que saíram entre 01 e 09/08 não entram",
     "rotulo": {"P1": "1 = saiu (fim da assinatura) na janela", "P2": "1 = desligou a renovação automática ou saiu na janela"},
@@ -409,15 +602,16 @@ dic = {
                "persona": "persona de comportamento em 31/07 (notebook 04, v2)",
                "canal_cobranca": "canal de cobrança (entra no modelo como x_canal_*, web_pix = referência; ver backtest.canal)",
                "peso_ipw": "peso IPW do controle (representa os sorteados do público)",
-               "p_lgbm": f"P(churn) do LightGBM calibrado ({CAL})", "p_logistica": f"P(churn) da regressão logística calibrada ({CAL})",
+               "p_lgbm": f"P(churn) do LightGBM calibrado ({CAL}) no treino (jan–mai/26)",
+               "p_lgbm_recal": f"P(churn) do LightGBM com Platt de produção ({MODO_RC}) refeito no controle de 31/07, fora da dobra (5 dobras)", "p_logistica": f"P(churn) da regressão logística calibrada ({CAL})",
                "amostra_arena": f"True = amostra estratificada por público × rótulo (~{N_ARENA}, semente {M.SEED})",
                "peso_amostra": "inverso da fração amostrada no estrato público × rótulo",
                "fator1..3 / valor1..3 / shap1..3 / direcao1..3": "top-3 fatores SHAP do LightGBM (log-odds)"},
     "features": {c: {"descricao": M.DESCRICAO[c][0], "unidade": M.DESCRICAO[c][1],
-                     "coluna_legivel": c if c in M.LEGIVEIS else None, "coluna_modelo": f"x_{c}",
-                     "transformacao": "log1p" if c in M.LOG else ("preenchida com média do treino se sem treino" if c in M.PROPORCOES else "nenhuma"),
+                     "coluna_legivel": c if c in M.LEGIVEIS + M.LEGIVEIS_TEXTO else None, "coluna_modelo": f"x_{c}",
+                     "transformacao": ("log1p; 0 se sem evento futuro" if c == "dias_ate_evento" else "log1p") if c in M.LOG else ("preenchida com média do treino se sem treino" if c in M.PROPORCOES else "nenhuma"),
                      "no_modelo": f"x_{c}" in VARS}
-                 for c in list(M.LEGIVEIS) + ["sem_treino_3m", "publico_P2"] + [f"canal_{k}" for k in M.CANAIS[:-1]]},
+                 for c in list(M.LEGIVEIS) + list(M.LEGIVEIS_TEXTO) + ["sem_treino_3m", "publico_P2"] + [f"canal_{k}" for k in M.CANAIS[:-1]]},
     "preenchimento_proporcoes": FILL,
 }
 (CACHE / "arena_dicionario.json").write_text(json.dumps(dic, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -446,7 +640,12 @@ viz.record("backtest", {
     "convencao_corte": "corte '31/07' = 2026-08-01 00:00 BRT; features só com dado < corte",
     "n_treino": int(len(tr_all)), "n_usuarios_treino": int(tr_all["user_id"].nunique()),
     "n_coorte_teste_P1_P2": int(len(te_all)), "n_controle_teste": int(len(ctrl)),
-    "features_modelo": VARS, "canal": canal, "um_ou_por_publico": um_ou_dois["escolha"],
+    "features_modelo": VARS, "canal": canal, "vars_texto": vars_texto,
+    "campos_estaticos": M.CAMPOS_ESTATICOS,
+    "calibracao_producao": cal_prod, "sensibilidade_sazonal": sazonal,
+    "pontos_operacao": pontos,
+    "uplift_por_tercil": {"desfecho": "janela da campanha 10/08–30/09; P1 saiu; P2 desligou ou saiu", "escore": f"{ESCOLHIDO} calibrado, features de 01/08",
+                          "estratos": upl, "leitura": leitura_uplift}, "um_ou_por_publico": um_ou_dois["escolha"],
     "calibracao": CAL, "lgbm_n_arvores": N_ARVORES,
     "os_254": os_254, "taxa_base": tb,
     "ipw": {"modelo_propensao": "logística P(controle | features + público + canal) entre os sorteados da coorte",

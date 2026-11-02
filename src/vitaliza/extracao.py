@@ -467,8 +467,9 @@ def extrair_llm(linha, apelido: str, teto_usd: float | None = 2.0) -> dict:
     from . import llm
     r = llm.chamar(apelido, [{"role": "system", "content": p["system"]}] + p["messages"], TAREFA_EXTRACAO,
                    json_schema=JSON_SCHEMA, max_tokens=300, teto_usd=teto_usd)
-    d = r["json"] or {}
-    return {**{c: d.get(c) for c in CAMPOS}, "custo_usd": r["custo_usd"], "latencia_s": r["latencia_s"]}
+    if r["json"] is None:  # falha de formato é falha do motor, registrada à parte do acerto
+        raise ValueError("json_invalido")
+    return {**{c: r["json"].get(c) for c in CAMPOS}, "custo_usd": r["custo_usd"], "latencia_s": r["latencia_s"]}
 
 
 def extrair_jev(linha, teto_usd: float | None = 2.0) -> dict:

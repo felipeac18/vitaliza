@@ -116,6 +116,58 @@
   },
   "n_onboarding_base": 63929,
   "cambio_brl_usd": 5.5,
-  "vencedor_linha_inteira": "gpt",
-  "nota": "Jev: categorias por choice com probabilidade; data pelo resolvedor determinístico sobre o tipo do Jev"
+  "nota": "Jev: categorias por choice com probabilidade; data pelo resolvedor determinístico sobre o tipo do Jev",
+  "vencedor": "regex",
+  "empatados": [
+    "gpt",
+    "regex",
+    "gemini"
+  ],
+  "regra_vencedor": "McNemar exato pareado contra o melhor (p > 0,05) = empate; vence o mais barato",
+  "linha_inteira_ic_wilson": {
+    "gpt": [
+      0.9287,
+      1.0
+    ],
+    "regex": [
+      0.895,
+      0.9965
+    ],
+    "gemini": [
+      0.7864,
+      0.9565
+    ],
+    "jev": [
+      0.7381,
+      0.9305
+    ],
+    "haiku": [
+      0.692,
+      0.9023
+    ]
+  },
+  "falha_formato": {
+    "regex": 0.0,
+    "jev": 0.0,
+    "gpt": 0.0,
+    "gemini": 0.0,
+    "haiku": 0.08
+  },
+  "concordancia_rotulo_v2_v3": {
+    "objetivo_categoria": 1.0,
+    "tem_evento_com_prazo": 1.0,
+    "data_evento": 1.0,
+    "tipo_evento": 1.0,
+    "dias_por_semana_num": 1.0,
+    "canal_conheceu": 1.0
+  },
+  "rotulador_viu": "outputs/piloto/onboarding_50_visto_pelo_rotulador.csv (só texto; sem regex, sem estrato)",
+  "amostra": "estratificada pelo regex (20 com evento, 30 sem) no notebook 07: desenho amostral, não visível ao rotulador",
+  "p_mcnemar_vs_melhor": {
+    "gpt": 1.0,
+    "regex": 1.0,
+    "gemini": 0.0625,
+    "jev": 0.015625,
+    "haiku": 0.00390625
+  }
 }

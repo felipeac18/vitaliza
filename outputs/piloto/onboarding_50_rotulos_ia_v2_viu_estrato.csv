@@ -1,0 +1,51 @@
+onboarding_id,manual_objetivo_categoria,manual_tem_evento_com_prazo,manual_data_evento,manual_tipo_evento,manual_dias_por_semana_num,manual_canal_conheceu,nota_anotador
+o_038740,evento,true,2026-03-10,prova_corrida,,vazio,dia/mês sem ano: próxima ocorrência de 10/03 após 2025-11-06
+o_019850,social,false,,,3,amigo,"""o pessoal da corrida usa"" = amigo (grupo de corrida)"
+o_026531,social,true,2025-08-08,casamento,3,influenciador,motivo social prevalece sobre o evento; casamento da irmã
+o_004675,vazio,false,,,3,anuncio,emoji solto = vazio; reels sem @ = anuncio
+o_015634,vazio,false,,,3,busca_loja,objetivo ausente
+o_020929,estetica,true,2025-04-15,prova_corrida,,busca_loja,meados de abril = dia 15; emojis de bike/yoga ignorados
+o_054243,estetica,false,,,4,influenciador,
+o_001958,desempenho,false,,,4,vazio,canal kkkk = vazio
+o_062380,bem_estar,true,2027-01-29,viagem,3,amigo,29/01 sem ano: próxima ocorrência após 2026-09-13 cai em 2027
+o_029986,estetica,true,2025-11-29,viagem,6,vazio,canal kkkk = vazio
+o_037715,vazio,false,,,3,influenciador,emoji solto = vazio
+o_019163,bem_estar,false,,,2,vazio,"canal ""sla"" (sei lá) tratado como sem conteúdo = vazio"
+o_021739,saude,false,,,3,busca_loja,
+o_008213,saude,false,,,3,vazio,ordem médica = saude
+o_038475,saude,false,,,4,busca_loja,
+o_021193,vazio,false,,,1,anuncio,objetivo ausente
+o_012722,vazio,false,,,,busca_loja,objetivo e dias ausentes
+o_000309,bem_estar,false,,,2,busca_loja,
+o_003608,desempenho,true,2023-12-01,prova_corrida,5,outro,já conhecia = outro
+o_055130,evento,true,2026-08-03,prova_corrida,3,influenciador,texto fala só do evento (meia maratona)
+o_050838,evento,true,2026-07-15,viagem,3,amigo,"""em julho"" = dia 15; texto só do evento"
+o_052172,bem_estar,false,,,4,outro,saúde mental = bem_estar (não saude); viu no parque = outro
+o_060756,estetica,false,,,2,anuncio,typo 'fica rem forma' = ficar em forma
+o_037633,bem_estar,false,,,3,anuncio,
+o_020588,saude,false,,,5,vazio,"canal ""sla"" = vazio"
+o_002569,estetica,false,,,1,anuncio,
+o_051573,vazio,false,,,2,anuncio,objetivo ausente
+o_025717,evento,true,2025-10-12,viagem,1,vazio,"canal ""ok"" = vazio"
+o_002599,vazio,false,,,,anuncio,"""nao sei"" = vazio; propaganda no face = anuncio"
+o_015388,desempenho,false,,,6,vazio,evoluir no pedal = desempenho
+o_062598,estetica,true,2027-01-15,prova_corrida,,vazio,"AMBÍGUO: ""daqui uns 4 meses"" é aproximado; aplicada a regra +4 meses de calendário a partir de 2026-09-15; canal ok = vazio"
+o_021671,vazio,false,,,5,vazio,objetivo ausente; canal x = vazio
+o_060673,desempenho,true,2026-10-29,casamento,,empresa,casamento do amigo (outra pessoa) conta como casamento
+o_035542,vazio,false,,,4,anuncio,objetivo x = vazio
+o_019568,social,false,,,3,amigo,
+o_014997,bem_estar,false,,,4,busca_loja,
+o_022196,estetica,true,2025-08-07,casamento,3,vazio,daqui 22 semanas = +154 dias; canal sla = vazio
+o_043273,evento,true,2026-04-26,outro,2,empresa,evento da empresa = outro; daqui 15 semanas = +105 dias
+o_005843,saude,false,,,2,vazio,canal emoji solto = vazio
+o_004786,evento,true,2021-12-02,prova_corrida,6,influenciador,2/12 lido como DD/MM; @ com typo ainda = influenciador
+o_048306,estetica,true,2026-07-08,outro,4,influenciador,"AMBÍGUO: typo ""di a8/07"" lido como dia 8/07 (DD/MM); aniversário = outro"
+o_005925,estetica,true,2024-10-23,prova_corrida,3,vazio,canal ausente
+o_034954,vazio,false,,,4,empresa,objetivo kkkk = vazio
+o_010060,vazio,false,,,2,vazio,nao sei nos dois campos = vazio
+o_049193,vazio,false,,,4,busca_loja,emoji solto = vazio
+o_051408,estetica,true,2026-07-27,outro,,anuncio,festa = outro; daqui 15 semanas = +105 dias
+o_039237,estetica,true,2026-02-12,casamento,1,anuncio,"motivo estético prevalece; daqui 13 semanas = +91 dias; reels = anuncio"
+o_057910,estetica,true,2026-08-27,outro,4,influenciador,"AMBÍGUO: réveillon (31/12) contradiz ""daqui 40 dias"" (=2026-08-27); usada a data relativa explícita; réveillon = outro"
+o_009333,vazio,false,,,,vazio,todos os campos ausentes
+o_054142,desempenho,true,2026-09-22,prova_corrida,3,vazio,"daqui uns 4 meses = +4 meses (aproximado); motivo desempenho prevalece; canal kkkk = vazio"

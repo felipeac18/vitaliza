@@ -19,7 +19,7 @@ from . import llm
 
 REPO = Path(__file__).resolve().parents[2]
 CACHE = REPO / "outputs" / "cache" / "torneio_respostas.parquet"
-TAREFA = "torneio_risco"
+TAREFA = "torneio_risco_v2"  # v2: ficha com as variáveis de texto (decisão 40)
 TETO_USD = 2.0
 
 PUBLICO_TXT = {"P1": "plano mensal, renovação automática ligada (sai se cancelar)",

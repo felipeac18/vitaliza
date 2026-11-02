@@ -185,7 +185,7 @@ o_060673,haiku,desempenho,casamento,2026-10-29,True,,empresa,,0.0003356,1.476,
 o_035542,haiku,vazio,,,False,4.0,anuncio,,0.0003285,1.005,
 o_019568,haiku,social,,,False,3.0,amigo,,0.0003278,1.71,
 o_014997,haiku,bem_estar,,,False,4.0,busca_loja,,0.0003315,1.644,
-o_022196,haiku,,,,,,,,0.0004392,2.033,
+o_022196,haiku,,,,,,,,0.0004392,2.033,json_invalido
 o_043273,haiku,evento,outro,2026-04-26,True,2.0,empresa,,0.00043,1.948,
 o_005843,haiku,saude,,,False,2.0,outro,,0.0003288,0.943,
 o_004786,haiku,evento,prova_corrida,2021-12-02,True,6.0,influenciador,,0.0003365,1.061,
@@ -194,8 +194,8 @@ o_005925,haiku,estetica,prova_corrida,2024-10-23,True,3.0,vazio,,0.0003362,1.325
 o_034954,haiku,vazio,,,False,4.0,empresa,,0.0003281,0.981,
 o_010060,haiku,vazio,,,False,2.0,vazio,,0.0003278,0.958,
 o_049193,haiku,vazio,,,False,4.0,busca_loja,,0.0003294,1.281,
-o_051408,haiku,,,,,,,,0.0004402,2.103,
-o_039237,haiku,,,,,,,,0.0004406,1.845,
-o_057910,haiku,,,,,,,,0.0004405,2.244,
+o_051408,haiku,,,,,,,,0.0004402,2.103,json_invalido
+o_039237,haiku,,,,,,,,0.0004406,1.845,json_invalido
+o_057910,haiku,,,,,,,,0.0004405,2.244,json_invalido
 o_009333,haiku,vazio,,,False,,vazio,,0.0003278,2.005,
 o_054142,haiku,desempenho,prova_corrida,2026-09-22,True,3.0,vazio,,0.0003782,1.371,
