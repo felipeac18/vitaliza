@@ -1,0 +1,189 @@
+"""ROI da regra π em forma agregada: a mesma conta de `politica.pnl`, por grupo (bloco × plano × canal × mês).
+
+Por que agregar: o ganho de cada cliente é linear em p e no valor de retenção, e o valor de retenção só depende de
+(plano, canal). A carteira inteira cabe numa tabela de ~90 linhas com n e Σp por grupo, e o Excel
+(`tools/gerar_excel.py`) refaz a conta com fórmulas vivas sobre ela. Este módulo é a versão em Python da mesma conta:
+`tests/test_roi.py` exige Python = Excel = `results.json: politica`.
+
+Blocos (decisão fixa no base; o cenário muda o mundo):
+- P1d · P1 contatado com desafio (E1-A e excedente do E1)   - P1c · P1 no braço cupom do E1 (E1-B)
+- P1h · P1 elegível no holdout (não contatado)               - P2  · P2 ativo contatado com desafio
+- P2h · P2 ativo elegível no holdout (não contatado)         - Rm / Ra · R no braço WhatsApp do E2 (plano mensal / anual)
+
+P&L em dois blocos (politica.pnl):
+- **Política** = ganho do desafio em todo elegível (P1d + P1c + P1h + P2 + P2h) − GenAI.
+- **Custo do aprendizado** = E1 (desafio − cupom no braço B) + E2 (−ganho do WhatsApp no R) + holdout (ganho do
+  desafio que o holdout deixa de capturar).
+- **Valor de uma onda** (lucro realizado) = política − custo do aprendizado = Σ ganho dos contatados − GenAI.
+O ganho de cada contato já desconta o custo de fadiga [H] (custo econômico, não caixa).
+
+Fluxo de CAIXA da onda realizada (escolha: caixa, não competência):
+- Mensal retido paga todo mês; caixa do mês m = φ × margem × (1 − k)^(m−1), m = 1..12.
+- Anual (P2 e R anual): o desligamento evitado só vira caixa **na renovação** (dias_ate_renovacao a partir de 30/09;
+  mediana de 198 dias no P2): no mês da renovação entra a anuidade líquida do canal e o custo de servir sai nos 12 meses
+  seguintes. A soma é a mesma da π (φ × (1 − religamento) × margem × 12), mas o caixa vai até o mês 23.
+- Contato, WhatsApp, fadiga e GenAI no mês 1; cupom mensal (30% × 3 meses) em 3 parcelas nos meses 1–3.
+- Mês 1 = outubro de 2026 (dias 0–30 depois de 30/09).
+"""
+from __future__ import annotations
+
+import numpy as np
+import pandas as pd
+
+from vitaliza import politica as pl
+
+CHAVES_GRUPO = ["bloco", "fila", "braco", "oferta", "plano", "canal", "mes_renov"]
+BLOCOS = ["P1d", "P1c", "P1h", "P2", "P2h", "Rm", "Ra"]
+CONTATADOS = ["P1d", "P1c", "P2", "Rm", "Ra"]
+DIAS_MES = 30.44
+MESES_CAIXA = 23  # renovação no mês 12 + 11 meses de custo de servir
+
+
+def agregar_carteira(carteira: pd.DataFrame, score: pd.DataFrame) -> pd.DataFrame:
+    """Contatados e elegíveis do holdout da carteira de 30/09, agregados por bloco × plano × canal × mês da renovação.
+    Confere que a receita de cada cliente é a da premissa (preço × (1 − taxa do canal)), senão o Excel não reproduz."""
+    s = score.set_index("user_id")
+    ct = carteira["acao"].eq("contatar")
+    hold_el = carteira["braco"].eq("holdout") & carteira["elegivel_pi"].astype(bool)
+    d = carteira[ct | hold_el].copy()
+    pub, br = d["publico"], d["braco"]
+    d["bloco"] = np.select(
+        [pub.eq("P1") & br.eq("teste cupom"), pub.eq("P1") & br.eq("holdout"), pub.eq("P1"),
+         pub.eq("P2") & br.eq("holdout"), pub.eq("P2"), pub.eq("R")],
+        ["P1c", "P1h", "P1d", "P2h", "P2", "R"], "?")
+    assert not d["bloco"].eq("?").any(), "contatado fora dos blocos conhecidos: a π mudou, revise o Excel"
+    assert not (pub.eq("P2") & d["parado"]).any(), "P2 parado contatado: a π mudou, revise o Excel"
+    assert d.loc[d.bloco.eq("R"), "braco"].eq("teste whatsapp").all()
+    assert d.loc[d.bloco.isin(["P1d", "P2"]), "oferta"].eq("desafio").all()
+    d["plano"] = d["user_id"].map(s["plano"])
+    d["bloco"] = np.where(d["bloco"].eq("R"), np.where(d["plano"].eq("mensal"), "Rm", "Ra"), d["bloco"])
+    d["canal"] = d["user_id"].map(s["canal_cobranca"])
+    d["receita"] = d["user_id"].map(s["valor_mensal_brl"])
+    d["p"] = np.nan_to_num(d["p_churn"].astype(float), nan=0.0)
+    d["oferta"] = np.where(d["bloco"].isin(["P1h", "P2h"]), "desafio (contrafactual)", d["oferta"])
+    dias = d["user_id"].map(s["dias_ate_renovacao"]).astype(float)
+    assert dias[d["plano"].eq("anual")].notna().all(), "anual sem dias_ate_renovacao"
+    # mês de caixa da renovação (1 = outubro); mensal = 0 (paga todo mês)
+    d["mes_renov"] = np.where(d["plano"].eq("anual"), np.clip(np.floor(dias.fillna(0) / DIAS_MES) + 1, 1, 12),
+                              0).astype(int)
+    assert d["canal"].notna().all() and d["plano"].isin(["mensal", "anual"]).all()
+    assert d.loc[d.bloco.isin(["P1d", "P1c", "P1h"]), "plano"].eq("mensal").all()
+    assert d.loc[d.bloco.isin(["P2", "P2h"]), "plano"].eq("anual").all()
+    c = pl.cenario(pl.carregar_premissas(), "base")
+    esperado = pl.receita_liquida_mensal(d["plano"], d["canal"], c)
+    assert np.allclose(d["receita"].to_numpy(), esperado), "receita do score ≠ premissas: o Excel não reproduziria"
+    g = (d.groupby(CHAVES_GRUPO).agg(n=("user_id", "size"), soma_p=("p", "sum")).reset_index())
+    g["bloco"] = pd.Categorical(g["bloco"], BLOCOS, ordered=True)
+    g = g.sort_values(CHAVES_GRUPO).reset_index(drop=True)
+    g["bloco"] = g["bloco"].astype(str)
+    return g
+
+
+def _margem_mes(plano, canal, c: dict) -> np.ndarray:
+    return pl.receita_liquida_mensal(plano, canal, c) - c["custo_servir_mes"]
+
+
+def meses_mensal(c: dict) -> float:
+    H, k = int(c["horizonte_meses"]), c["churn_pos_retencao_k"]
+    return (1 - (1 - k) ** H) / k if k > 0 else float(H)
+
+
+def ganho_grupos(g: pd.DataFrame, c: dict, modo: str | None = None) -> pd.DataFrame:
+    """Por grupo: valor de retenção, benefício com desafio e com cupom, custos e ganho (politica.ganho_contato somado).
+    Em R, o 'desafio' é a mensagem por WhatsApp (uplift_whatsapp_R)."""
+    modo = modo or c.get("modo_p", "nivel")
+    g = g.copy()
+    V = pl.valor_retencao(g["plano"].to_numpy(), pl.receita_liquida_mensal(g["plano"], g["canal"], c), c)
+    p1, p2, r = g.fila.eq("P1").to_numpy(), g.fila.eq("P2").to_numpy(), g.fila.eq("R").to_numpy()
+
+    def benef(chave_p1):
+        ch = np.where(p1, chave_p1, np.where(p2, "uplift_anual_ativo_desafio", ""))
+        ef_abs = np.array([-c[k] if k else 0.0 for k in ch])
+        ef_rel = np.array([pl.uplift_relativo(c, k) if k else 0.0 for k in ch])
+        b = (ef_rel * g["soma_p"].to_numpy() if modo == "nivel" else ef_abs * g["n"].to_numpy()) * V
+        return np.where(r, c["uplift_whatsapp_R"] * g["n"].to_numpy() * V, b)
+
+    canal = np.where(r, c["custo_whatsapp"], c["custo_push"] + c["custo_email"])
+    g["valor_retencao"] = V
+    g["beneficio_desafio"] = benef("uplift_mensal_desafio")
+    g["beneficio_cupom"] = np.where(p1, benef("uplift_mensal_cupom"), np.nan)
+    g["custo_contato"] = g["n"] * canal                                # caixa
+    g["custo_fadiga"] = g["n"] * c.get("custo_fadiga_contato", 0.0)    # econômico [H]
+    g["custo_cupom"] = g["n"] * c["resgate_r"] * c["custo_cupom_mensal"]
+    g["ganho_desafio"] = g["beneficio_desafio"] - g["custo_contato"] - g["custo_fadiga"]
+    g["ganho_cupom"] = g["beneficio_cupom"] - g["custo_contato"] - g["custo_fadiga"] - g["custo_cupom"]
+    # oferta efetivamente feita (holdout não é contatado: ganho realizado 0)
+    cup = g.bloco.eq("P1c")
+    g["beneficio"] = np.where(cup, g["beneficio_cupom"], g["beneficio_desafio"])
+    g["ganho_realizado"] = np.where(g.bloco.isin(["P1h", "P2h"]), 0.0,
+                                    np.where(cup, g["ganho_cupom"], g["ganho_desafio"]))
+    return g
+
+
+def pnl(g: pd.DataFrame, c: dict, modo: str | None = None) -> dict:
+    """Mesmo dicionário de politica.pnl: política, custo do aprendizado (E1, E2, holdout) e lucro realizado."""
+    x = ganho_grupos(g, c, modo)
+    b = x.bloco
+    pol = float(x.loc[b.isin(["P1d", "P1c", "P1h", "P2", "P2h"]), "ganho_desafio"].sum() - c["genai_mes"])
+    e1 = float((x.ganho_desafio - x.ganho_cupom)[b.eq("P1c")].sum())
+    e2 = float(-x.loc[b.isin(["Rm", "Ra"]), "ganho_desafio"].sum())
+    hold = float(x.loc[b.isin(["P1h", "P2h"]), "ganho_desafio"].sum())
+    real = float(x["ganho_realizado"].sum() - c["genai_mes"])
+    assert abs(real - (pol - e1 - e2 - hold)) < 1e-6 * max(1.0, abs(real))
+    return {"lucro_politica_brl": pol,
+            "custo_aprendizado_brl": {"E1_cupom": e1, "E2_whatsapp": e2, "holdout_oportunidade": hold,
+                                      "total": e1 + e2 + hold},
+            "lucro_realizado_brl": real}
+
+
+def lucro(g: pd.DataFrame, c: dict, modo: str | None = None) -> float:
+    """Valor de uma onda (lucro realizado das mesmas decisões, com GenAI) = politica.reavaliar."""
+    return pnl(g, c, modo)["lucro_realizado_brl"]
+
+
+def por_linha(g: pd.DataFrame, c: dict) -> pd.DataFrame:
+    """P&L da onda realizada por linha (contatados), com a GenAI numa linha própria."""
+    x = ganho_grupos(g, c)
+    nomes = {"P1d": "P1 · desafio", "P1c": "E1 · cupom no P1", "P2": "P2 ativo · desafio", "Rm": "E2 · WhatsApp em R",
+             "Ra": "E2 · WhatsApp em R"}
+    x = x[x.bloco.isin(CONTATADOS)].assign(linha=lambda d: d.bloco.map(nomes))
+    x["custo_cupom_real"] = np.where(x.bloco.eq("P1c"), x.custo_cupom, 0.0)
+    out = x.groupby("linha", sort=False).agg(n=("n", "sum"), beneficio=("beneficio", "sum"),
+                                              custo_contato=("custo_contato", "sum"), custo_fadiga=("custo_fadiga", "sum"),
+                                              custo_cupom=("custo_cupom_real", "sum"),
+                                              lucro=("ganho_realizado", "sum")).reset_index()
+    genai = pd.DataFrame([{"linha": "GenAI", "n": 0, "beneficio": 0.0, "custo_contato": c["genai_mes"],
+                           "custo_fadiga": 0.0, "custo_cupom": 0.0, "lucro": -c["genai_mes"]}])
+    return pd.concat([out, genai], ignore_index=True)
+
+
+def pl_mensal(g: pd.DataFrame, c: dict) -> pd.DataFrame:
+    """Fluxo de caixa da onda realizada por mês (1..23) e acumulado (convenção do docstring). Soma = lucro()."""
+    x = ganho_grupos(g, c)
+    x = x[x.bloco.isin(CONTATADOS)]
+    H, k = int(c["horizonte_meses"]), c["churn_pos_retencao_k"]
+    m = np.arange(1, MESES_CAIXA + 1)
+    w_mensal = np.where(m <= H, (1 - k) ** (m - 1), 0.0) / meses_mensal(c)
+    caixa = x.loc[x.plano == "mensal", "beneficio"].sum() * w_mensal
+    an = x[x.plano == "anual"]
+    marg = _margem_mes(an["plano"], an["canal"], c)
+    liq = pl.receita_liquida_mensal(an["plano"], an["canal"], c) * 12      # anuidade líquida do canal
+    unid = (an["beneficio"] / (12 * marg)).to_numpy()                      # retidos-equivalentes × φ(1 − rel)
+    for mr, u, a in zip(an["mes_renov"], unid, liq):
+        caixa = caixa + np.where(m == mr, u * a, 0.0) - np.where((m >= mr) & (m < mr + 12), u * c["custo_servir_mes"], 0.0)
+    custo_fixo = x.custo_contato.sum() + x.custo_fadiga.sum() + c["genai_mes"]
+    cupom = x.loc[x.bloco.eq("P1c"), "custo_cupom"].sum()
+    caixa = caixa - np.where(m == 1, custo_fixo, 0.0) - np.where(m <= 3, cupom / 3, 0.0)
+    return pd.DataFrame({"mes": m, "caixa": caixa, "acumulado": np.cumsum(caixa)})
+
+
+def payback(g: pd.DataFrame, c: dict) -> int | None:
+    """Primeiro mês com caixa acumulado ≥ 0 (None se não paga até o mês 23)."""
+    pm = pl_mensal(g, c)
+    ok = pm.loc[pm.acumulado >= -0.005, "mes"]
+    return int(ok.iloc[0]) if len(ok) else None
+
+
+def caixa_12m(g: pd.DataFrame, c: dict) -> float:
+    """Caixa acumulado nos 12 primeiros meses (parte do valor da onda que cai no horizonte de 12 meses)."""
+    return float(pl_mensal(g, c)["caixa"].iloc[:12].sum())

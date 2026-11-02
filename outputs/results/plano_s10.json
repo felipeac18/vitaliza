@@ -1,0 +1,228 @@
+{
+  "fila": {
+    "P1": {
+      "n": 6107,
+      "contatados": 5409,
+      "holdout": 641,
+      "controle_e2": 0,
+      "abaixo_corte": 57,
+      "p_medio_contatados": 0.14371744917660728,
+      "p_medio": 0.1439118534148633,
+      "ganho_total_brl": 17915.41363530986,
+      "ganho_medio_contato_brl": 3.3121489434849063,
+      "cupom_E1B": 1085,
+      "desafio": 4324
+    },
+    "P2_ativo": {
+      "n": 5787,
+      "contatados": 5196,
+      "holdout": 572,
+      "controle_e2": 0,
+      "abaixo_corte": 19,
+      "p_medio_contatados": 0.09410939249556667,
+      "p_medio": 0.09398485188816894,
+      "ganho_total_brl": 17286.802038038044,
+      "ganho_medio_contato_brl": 3.3269441951574374
+    },
+    "R": {
+      "n": 2250,
+      "contatados": 1031,
+      "holdout": 231,
+      "controle_e2": 988,
+      "abaixo_corte": 0,
+      "p_medio_contatados": null,
+      "p_medio": null,
+      "ganho_total_brl": -927.9000000000003,
+      "ganho_medio_contato_brl": -0.9000000000000004
+    },
+    "quieto": {
+      "n": 609,
+      "contatados": 0,
+      "holdout": 60,
+      "controle_e2": 0,
+      "abaixo_corte": 0,
+      "p_medio_contatados": null,
+      "p_medio": 0.08440653110453997,
+      "ganho_total_brl": 0.0,
+      "ganho_medio_contato_brl": null
+    }
+  },
+  "persona_fila": {
+    "Em pausa": {
+      "P1": {
+        "n": 99,
+        "p_medio": 0.18437982306318118
+      },
+      "P2_ativo": {
+        "n": 205,
+        "p_medio": 0.09706252268743643
+      },
+      "R": {
+        "n": 1422,
+        "p_medio": null
+      },
+      "quieto": {
+        "n": 583,
+        "p_medio": 0.085087269827053
+      },
+      "n": 2309,
+      "pct_da_base": 0.15651054022910593
+    },
+    "Perdendo o ritmo": {
+      "P1": {
+        "n": 178,
+        "p_medio": 0.3045270069153966
+      },
+      "P2_ativo": {
+        "n": 196,
+        "p_medio": 0.12827075579214836
+      },
+      "R": {
+        "n": 467,
+        "p_medio": null
+      },
+      "quieto": {
+        "n": 26,
+        "p_medio": 0.06914227436511301
+      },
+      "n": 867,
+      "pct_da_base": 0.058767708262726225
+    },
+    "Rotina firme": {
+      "P1": {
+        "n": 5429,
+        "p_medio": 0.14028925212724078
+      },
+      "P2_ativo": {
+        "n": 5038,
+        "p_medio": 0.0939252272683051
+      },
+      "R": {
+        "n": 332,
+        "p_medio": null
+      },
+      "quieto": {
+        "n": 0,
+        "p_medio": null
+      },
+      "n": 10799,
+      "pct_da_base": 0.7319867145665289
+    },
+    "Treina em companhia": {
+      "P1": {
+        "n": 401,
+        "p_medio": 0.11167064661243041
+      },
+      "P2_ativo": {
+        "n": 348,
+        "p_medio": 0.07372459084174439
+      },
+      "R": {
+        "n": 29,
+        "p_medio": null
+      },
+      "quieto": {
+        "n": 0,
+        "p_medio": null
+      },
+      "n": 778,
+      "pct_da_base": 0.05273503694163899
+    }
+  },
+  "canal_economia": {
+    "app_store": {
+      "taxa": 0.15,
+      "receita_liquida_mensal_brl": 33.915,
+      "margem_mensal_brl": 29.715,
+      "receita_liquida_anual_brl": 254.91499999999996,
+      "margem_anual_ciclo_brl": 204.51499999999996,
+      "valor_retencao_mensal_brl": 123.56425275113881,
+      "valor_retencao_anual_brl": 98.39264960629919,
+      "n_P1": 2283,
+      "n_P2": 2376,
+      "pct_base": 0.36568833457601846
+    },
+    "google_play": {
+      "taxa": 0.15,
+      "receita_liquida_mensal_brl": 33.915,
+      "margem_mensal_brl": 29.715,
+      "receita_liquida_anual_brl": 254.91499999999996,
+      "margem_anual_ciclo_brl": 204.51499999999996,
+      "valor_retencao_mensal_brl": 123.56425275113881,
+      "valor_retencao_anual_brl": 98.39264960629919,
+      "n_P1": 1990,
+      "n_P2": 2157,
+      "pct_base": 0.33647393750423643
+    },
+    "web_cartao": {
+      "taxa": 0.035,
+      "receita_liquida_mensal_brl": 38.503499999999995,
+      "margem_mensal_brl": 34.30349999999999,
+      "receita_liquida_anual_brl": 289.40349999999995,
+      "margem_anual_ciclo_brl": 239.00349999999995,
+      "valor_retencao_mensal_brl": 142.64466916536057,
+      "valor_retencao_anual_brl": 114.98514842519683,
+      "n_P1": 1155,
+      "n_P2": 1338,
+      "pct_base": 0.20294177455432794
+    },
+    "web_pix": {
+      "taxa": 0.0099,
+      "receita_liquida_mensal_brl": 39.50499,
+      "margem_mensal_brl": 35.30499,
+      "receita_liquida_anual_brl": 296.93098999999995,
+      "margem_anual_ciclo_brl": 246.53098999999995,
+      "valor_retencao_mensal_brl": 146.80917744359508,
+      "valor_retencao_anual_brl": 118.60664164566927,
+      "n_P1": 679,
+      "n_P2": 525,
+      "pct_base": 0.0948959533654172
+    },
+    "meses_equivalentes_mensal": 8.316624785538536
+  },
+  "peso_morto": {
+    "linhas": [
+      {
+        "linha": "P1 · desafio",
+        "n": 4324,
+        "custo_total_brl": 2205.2400000000002,
+        "custo_cupom_brl": 0.0,
+        "p_medio": 0.14348784475453588,
+        "peso_morto_brl": 1888.8148652335074,
+        "fracao": 0.8565121552454641
+      },
+      {
+        "linha": "E1 · cupom no P1",
+        "n": 1085,
+        "custo_total_brl": 6961.040624999999,
+        "custo_cupom_brl": 6407.690624999999,
+        "p_medio": 0.14463248099323098,
+        "peso_morto_brl": 5954.2480491115775,
+        "fracao": 0.855367519006769
+      },
+      {
+        "linha": "P2 ativo · desafio",
+        "n": 5196,
+        "custo_total_brl": 2649.96,
+        "custo_cupom_brl": 0.0,
+        "p_medio": 0.09410939249556667,
+        "peso_morto_brl": 2400.573874262448,
+        "fracao": 0.9058906075044333
+      },
+      {
+        "linha": "E2 · WhatsApp em R",
+        "n": 1031,
+        "custo_total_brl": 927.9,
+        "custo_cupom_brl": 0.0,
+        "p_medio": 0.0,
+        "peso_morto_brl": 927.9,
+        "fracao": 1.0
+      }
+    ],
+    "total_custo_brl": 12744.140624999998,
+    "total_peso_morto_brl": 11171.536788607533,
+    "cupom_peso_morto_brl": 5954.2480491115775,
+    "nota": "custo (contato + fadiga [H] + cupom) × (1 − p̂ médio do grupo); no WhatsApp do E2 (uplift zero no base) todo o custo é peso morto. Hipótese [H]: o resgate não depende do risco"
+  },
+  "fonte": "tools/resultados_s10.py: carteira_30_09.parquet, score_30_09.parquet, premissas.json (base)"
+}
