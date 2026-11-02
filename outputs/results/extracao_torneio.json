@@ -1,0 +1,121 @@
+{
+  "n": 50,
+  "rotulo": "cego, IA (decisão 33); Felipe confere 10 no fim",
+  "motores": {
+    "regex": "regras (notebook 07)",
+    "jev": "~typesafe/jev-latest",
+    "gpt": "openai/gpt-6-luna",
+    "gemini": "google/gemini-3.1-flash-lite",
+    "haiku": "anthropic/claude-haiku-5.5"
+  },
+  "acerto": {
+    "regex": {
+      "objetivo_categoria": 1.0,
+      "tem_evento_com_prazo": 0.98,
+      "data_evento": 0.98,
+      "tipo_evento": 1.0,
+      "dias_por_semana_num": 1.0,
+      "canal_conheceu": 1.0,
+      "linha_inteira": 0.98
+    },
+    "jev": {
+      "objetivo_categoria": 0.98,
+      "tem_evento_com_prazo": 0.98,
+      "data_evento": 0.98,
+      "tipo_evento": 1.0,
+      "dias_por_semana_num": 1.0,
+      "canal_conheceu": 0.9,
+      "linha_inteira": 0.86
+    },
+    "gpt": {
+      "objetivo_categoria": 1.0,
+      "tem_evento_com_prazo": 1.0,
+      "data_evento": 1.0,
+      "tipo_evento": 1.0,
+      "dias_por_semana_num": 1.0,
+      "canal_conheceu": 1.0,
+      "linha_inteira": 1.0
+    },
+    "gemini": {
+      "objetivo_categoria": 0.98,
+      "tem_evento_com_prazo": 1.0,
+      "data_evento": 0.98,
+      "tipo_evento": 1.0,
+      "dias_por_semana_num": 1.0,
+      "canal_conheceu": 0.94,
+      "linha_inteira": 0.9
+    },
+    "haiku": {
+      "objetivo_categoria": 0.92,
+      "tem_evento_com_prazo": 0.92,
+      "data_evento": 0.92,
+      "tipo_evento": 0.92,
+      "dias_por_semana_num": 0.94,
+      "canal_conheceu": 0.82,
+      "linha_inteira": 0.82
+    }
+  },
+  "evento_com_prazo": {
+    "regex": {
+      "precisao": 1.0,
+      "recall": 0.95,
+      "positivos_rotulo": 20.0
+    },
+    "jev": {
+      "precisao": 1.0,
+      "recall": 0.95,
+      "positivos_rotulo": 20.0
+    },
+    "gpt": {
+      "precisao": 1.0,
+      "recall": 1.0,
+      "positivos_rotulo": 20.0
+    },
+    "gemini": {
+      "precisao": 1.0,
+      "recall": 1.0,
+      "positivos_rotulo": 20.0
+    },
+    "haiku": {
+      "precisao": 1.0,
+      "recall": 0.8,
+      "positivos_rotulo": 20.0
+    }
+  },
+  "custo": {
+    "gemini": {
+      "usd_por_mil": 0.6284,
+      "lat_p50_s": 1.287,
+      "lat_p95_s": 1.913,
+      "brl_base_inteira": 220.95
+    },
+    "gpt": {
+      "usd_por_mil": 0.1171,
+      "lat_p50_s": 2.365,
+      "lat_p95_s": 3.904,
+      "brl_base_inteira": 41.18
+    },
+    "haiku": {
+      "usd_por_mil": 0.3465,
+      "lat_p50_s": 1.394,
+      "lat_p95_s": 2.093,
+      "brl_base_inteira": 121.82
+    },
+    "jev": {
+      "usd_por_mil": 0.0486,
+      "lat_p50_s": 1.169,
+      "lat_p95_s": 1.461,
+      "brl_base_inteira": 17.11
+    },
+    "regex": {
+      "usd_por_mil": 0.0,
+      "lat_p50_s": 0.0,
+      "lat_p95_s": 0.0,
+      "brl_base_inteira": 0.0
+    }
+  },
+  "n_onboarding_base": 63929,
+  "cambio_brl_usd": 5.5,
+  "vencedor_linha_inteira": "gpt",
+  "nota": "Jev: categorias por choice com probabilidade; data pelo resolvedor determinístico sobre o tipo do Jev"
+}

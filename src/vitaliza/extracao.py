@@ -55,9 +55,10 @@ JSON_SCHEMA = {
     "properties": {
         "objetivo_categoria": {"type": "string", "enum": list(CATEGORIAS)},
         "tem_evento_com_prazo": {"type": "boolean"},
-        "data_evento": {"type": ["string", "null"], "pattern": r"^\d{4}-\d{2}-\d{2}$"},
-        "tipo_evento": {"type": ["string", "null"], "enum": list(TIPOS_EVENTO) + [None]},
-        "dias_por_semana_num": {"type": ["integer", "null"], "minimum": 0, "maximum": 7},
+        # anyOf em vez de type: [x, "null"]: forma aceita por todos os provedores (Anthropic recusa enum + tipo lista)
+        "data_evento": {"anyOf": [{"type": "string", "description": "AAAA-MM-DD"}, {"type": "null"}]},
+        "tipo_evento": {"anyOf": [{"type": "string", "enum": list(TIPOS_EVENTO)}, {"type": "null"}]},
+        "dias_por_semana_num": {"anyOf": [{"type": "integer", "description": "0 a 7"}, {"type": "null"}]},
         "canal_conheceu": {"type": "string", "enum": list(CANAIS)},
     },
 }
@@ -429,3 +430,67 @@ def avaliar(df: pd.DataFrame, fonte: str = "regex", ref: str = "manual") -> pd.D
                       for c in CAMPOS], axis=1).all(axis=1)
     res.loc[len(res)] = {"campo": "linha_inteira", "n": int(len(rot)), "acertos": int(tudo.sum()), "acerto": float(tudo.mean())}
     return res
+
+
+# ---------------------------------------------------------------------------------------------
+# 6. Extração por modelo (S10): LLMs gerais via OpenRouter e Jev via Decisions API
+# ---------------------------------------------------------------------------------------------
+TAREFA_EXTRACAO = "extracao_onboarding"
+
+DESC_CAT = {"estetica": "Aparência ou peso: emagrecer, definir, ficar em forma",
+            "saude": "Saúde clínica: colesterol, pressão, dor, ordem médica, sair do sedentarismo",
+            "desempenho": "Desempenho esportivo: pace, tempo nos 10k, evoluir no treino",
+            "social": "Treinar com amigos, parceiro(a), grupo ou colegas",
+            "bem_estar": "Disposição, sono, ansiedade, saúde mental, desligar a cabeça",
+            "evento": "Fala só de um evento futuro, sem outro motivo",
+            "vazio": "Resposta ausente ou sem conteúdo (ok, kkkk, nada, emoji)"}
+DESC_TIPO = {"nenhum": "Nenhum evento futuro citado (meta de tempo nos 10k NÃO é evento)",
+             "prova_corrida": "Prova de corrida: 5k/10k/21k como prova, meia, maratona",
+             "desafio_bike": "Desafio ou pedal longo de bike, granfondo",
+             "viagem": "Viagem, férias, praia, mochilão",
+             "casamento": "Casamento (próprio ou de outra pessoa)",
+             "formatura": "Formatura", "verao": "O verão como prazo",
+             "outro": "Outro evento datado: festa, aniversário, apresentação, evento da empresa"}
+DESC_CANAL = {"amigo": "Indicação de amigo, familiar ou grupo de corrida",
+              "influenciador": "Perfil com @, stories ou cupom de influenciador",
+              "anuncio": "Anúncio ou propaganda em rede social, sem @",
+              "busca_loja": "Pesquisou no Google ou na loja de apps",
+              "empresa": "Convênio, benefício ou desconto da empresa",
+              "outro": "Qualquer outra origem", "vazio": "Resposta ausente ou sem conteúdo"}
+DESC_DIAS = {**{str(i): f"{i} dia(s) por semana" for i in range(8)}, "nao_informado": "Não dá para saber o número"}
+
+
+def extrair_llm(linha, apelido: str, teto_usd: float | None = 2.0) -> dict:
+    """Prompt do piloto (system + few-shot) num LLM geral, com saída em JSON estruturado."""
+    p = montar_mensagens(linha["respondido_em"], linha["objetivo_texto"], linha["como_conheceu"],
+                         linha["dias_por_semana"])
+    from . import llm
+    r = llm.chamar(apelido, [{"role": "system", "content": p["system"]}] + p["messages"], TAREFA_EXTRACAO,
+                   json_schema=JSON_SCHEMA, max_tokens=300, teto_usd=teto_usd)
+    d = r["json"] or {}
+    return {**{c: d.get(c) for c in CAMPOS}, "custo_usd": r["custo_usd"], "latencia_s": r["latencia_s"]}
+
+
+def extrair_jev(linha, teto_usd: float | None = 2.0) -> dict:
+    """Jev decide as categorias (choice com probabilidades); a data vem do resolvedor determinístico aplicado
+    ao tipo que o Jev escolheu (Jev não gera texto, logo não escreve datas)."""
+    from . import llm
+    estado = {"respondido_em": str(linha["respondido_em"])[:10], "objetivo": _campo(linha["objetivo_texto"]),
+              "como_conheceu": _campo(linha["como_conheceu"]), "dias_por_semana": _campo(linha["dias_por_semana"])}
+    q = {"objetivo_categoria": {"type": "choice", "instructions": "Qual é o MOTIVO de treinar? Se houver motivo e evento, vale o motivo.", "criteria": DESC_CAT},
+         "tipo_evento": {"type": "choice", "instructions": "Qual evento futuro a pessoa cita como prazo?", "criteria": DESC_TIPO},
+         "canal_conheceu": {"type": "choice", "instructions": "Como a pessoa conheceu o app?", "criteria": DESC_CANAL},
+         "dias_por_semana": {"type": "choice", "instructions": "Quantos dias por semana pretende treinar? ('todo dia' = 7)", "criteria": DESC_DIAS}}
+    r = llm.decidir(estado, q, TAREFA_EXTRACAO, teto_usd=teto_usd)
+    a = r["answers"]
+    tipo = a["tipo_evento"]["choice"]
+    tipo = None if tipo == "nenhum" else tipo
+    data = resolver_data(normalizar(linha["objetivo_texto"]), pd.Timestamp(linha["respondido_em"]), tipo) if tipo else None
+    dias = a["dias_por_semana"]["choice"]
+    return {"objetivo_categoria": a["objetivo_categoria"]["choice"], "tipo_evento": tipo,
+            "data_evento": data.strftime("%Y-%m-%d") if data is not None else None,
+            "tem_evento_com_prazo": bool(tipo and data is not None),
+            "dias_por_semana_num": None if dias == "nao_informado" else int(dias),
+            "canal_conheceu": a["canal_conheceu"]["choice"],
+            "confianca_min": min(v.get("confidence", 1.0) for v in a.values()),
+            "custo_usd": r["custo_usd"], "latencia_s": r["latencia_s"]}
