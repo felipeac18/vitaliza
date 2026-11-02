@@ -179,13 +179,14 @@
     "resgate_r": {
       "valor": 0.1644585253456221,
       "unidade": "fração dos que recebem o cupom",
-      "fonte": "results.json: campanha.taxa_clique_cupom (clique observado; resgate não observado, campanha.cobrancas_com_desconto = 0)",
+      "fonte": "premissa [H] ancorada em results.json: campanha.taxa_clique_cupom (clique observado; o resgate não foi observado, campanha.cobrancas_com_desconto = 0)",
       "faixa": {
-        "pessimista": 1.0,
+        "pessimista": 0.3289170506912442,
         "base": 0.1644585253456221,
         "otimista": 0.1644585253456221
       },
-      "nota": "pessimista = todos resgatam (cenário r = 100% da S5); otimista = base, porque só resgata quem clica [H]. O r de break-even sai em results.json: politica.break_even_r"
+      "limite_superior_ic_clique": 0.17678896082754017,
+      "nota": "pessimista = 2 × o clique [H] (mais prudente que o limite superior do IC95% do clique); otimista = base, porque só resgata quem clica [H]. r = 100% fica só no estresse de caixa (resgate_estresse_caixa). O r de break-even sai em results.json: politica.break_even"
     },
     "resgate_reserva_orcamento": {
       "valor": 1.0,
@@ -196,7 +197,24 @@
         "base": 1.0,
         "otimista": 1.0
       },
-      "nota": "o orçamento é reservado como se todos resgatassem: o teto de R$ 40 mil nunca estoura, qualquer que seja o r"
+      "nota": "o braço cupom é dimensionado antes do sorteio como se todos resgatassem: o teto de R$ 40 mil nunca estoura, qualquer que seja o r"
+    },
+    "resgate_estresse_caixa": {
+      "valor": 1.0,
+      "unidade": "fração",
+      "fonte": "premissa [H]",
+      "faixa": {
+        "pessimista": 1.0,
+        "base": 1.0,
+        "otimista": 1.0
+      },
+      "nota": "estresse de reserva de caixa (todos resgatam); não é cenário de lucro"
+    },
+    "custo_cupom_liquido_taxa": {
+      "valor": "nota",
+      "unidade": "—",
+      "fonte": "enunciado, seção 03 [H]",
+      "nota": "o desconto abate a cobrança bruta; como a loja/operadora fica com a taxa do canal, a perda econômica é 35,91 × (1 − taxa) (≈ R$ 30,52 na loja). Usamos R$ 35,91 cheio (enunciado), o que é conservador"
     },
     "uplift_mensal_desafio": {
       "valor": -0.034569597069597086,
@@ -228,7 +246,7 @@
       "n_c": 1440,
       "p": 2.907771299868361e-06,
       "sig_holm": true,
-      "nota": "P1; só no braço de teste (regra do cientista de dados, plano seção 6)"
+      "nota": "P1; só no braço B do E1 (regra do cientista de dados, plano seção 6). O uplift do braço B = cupom de agosto é premissa [H]: o E1 oferece só o cupom, uma oferta por cliente"
     },
     "uplift_anual_ativo_desafio": {
       "valor": -0.034205613268570814,
@@ -291,14 +309,10 @@
     },
     "modo_p": {
       "valor": "nivel",
+      "alternativa": "absoluto",
       "unidade": "—",
       "fonte": "decisoes.md, decisão 42 [H]",
-      "faixa": {
-        "pessimista": "absoluto",
-        "base": "nivel",
-        "otimista": "nivel"
-      },
-      "nota": "nivel: ganho = p × uplift relativo do estrato × valor − custo; absoluto: p só ordena e o ganho usa o uplift absoluto do estrato (sensibilidade conservadora)"
+      "nota": "nivel: ganho = p × uplift relativo do estrato × valor − custo; alternativa 'absoluto': p só ordena e o ganho usa o uplift absoluto do estrato. É uma alternativa de modelagem, não um cenário pessimista"
     },
     "horizonte_meses": {
       "valor": 12,
@@ -331,6 +345,40 @@
         "otimista": 0.05622263425763091
       },
       "nota": "retido sai depois na taxa do P1 controle; pessimista = o dobro [H]; otimista = churn médio de 2025 (results.json: base.churn_medio_2025). Não se aplica ao anual, que paga o ciclo inteiro"
+    },
+    "persistencia_phi_dano": {
+      "valor": 1.0,
+      "unidade": "fração do dano de 51 dias que vira perda real",
+      "fonte": "premissa [H]",
+      "faixa": {
+        "pessimista": 0.5,
+        "base": 1.0,
+        "otimista": 1.0
+      },
+      "nota": "φ próprio do dano 'não perturbe': o desligamento induzido só é desfeito pelo religamento (já descontado). Pessimista = metade [H] (menos dano evitado); não entra no lucro da π, que nunca contata o P2 parado"
+    },
+    "desconto_temporal": {
+      "valor": 0.0,
+      "unidade": "taxa ao mês",
+      "fonte": "premissa [H]",
+      "faixa": {
+        "pessimista": 0.0,
+        "base": 0.0,
+        "otimista": 0.0
+      },
+      "nota": "valores de 12 meses sem desconto; com o horizonte curto, o efeito é pequeno"
+    },
+    "ondas_nao_aditivas": {
+      "valor": "nota",
+      "unidade": "—",
+      "fonte": "premissa [H]",
+      "nota": "o lucro é de UMA onda de contato; ondas seguidas na mesma pessoa não somam uplift (a campanha mediu uma onda)"
+    },
+    "R_sem_plano_anual": {
+      "valor": "anual",
+      "unidade": "—",
+      "fonte": "premissa [H] (results.json: base.publico_R_anual)",
+      "nota": "se a carteira não traz o plano, R é tratado como anual (92,5% do R)"
     },
     "religamento_anual": {
       "valor": 0.03779527559055118,
@@ -405,14 +453,36 @@
     },
     "fracao_braco_cupom_P1": {
       "valor": 0.2,
-      "unidade": "fração do P1 (fora do controle) no braço cupom opt-in",
+      "unidade": "fração do P1 elegível (fora do holdout) no braço B do E1",
       "fonte": "premissa [H]",
       "faixa": {
         "pessimista": 0.2,
         "base": 0.2,
         "otimista": 0.2
       },
-      "nota": "experimento cupom opt-in × desafio (plano, seção 2); o orçamento pode cortar"
+      "nota": "E1 em 80/20: B = só cupom, A = desafio. A fração é reduzida ANTES do sorteio se o braço não couber no orçamento com resgate_reserva_orcamento; o excedente por hash volta ao desafio"
+    },
+    "fracao_braco_whatsapp_R": {
+      "valor": 0.5,
+      "unidade": "fração do R (fora do holdout) no braço WhatsApp do E2",
+      "fonte": "plano elevado, seção 2 (E2) [H: 50/50]",
+      "faixa": {
+        "pessimista": 0.5,
+        "base": 0.5,
+        "otimista": 0.5
+      },
+      "nota": "o resto do R fora do holdout é o controle do E2"
+    },
+    "custo_fadiga_contato": {
+      "valor": 0.5,
+      "unidade": "R$ por contato",
+      "fonte": "premissa [H]",
+      "faixa": {
+        "pessimista": 2.0,
+        "base": 0.5,
+        "otimista": 0.0
+      },
+      "nota": "custo de fadiga/opt-out de cada contato (canal perdido para ondas futuras, reclamação); sem medida no data room. Move o corte e o pico da curva"
     },
     "uplift_cs": {
       "valor": 0.0,

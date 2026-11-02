@@ -658,3040 +658,3040 @@
         "pessoas_inc": 82.36023319035388
       }
     ],
-    "data-a0a55d106695e8d630baff0f16eee66d": [
+    "data-58fe015de7d71c9519b4db52799cd0fc": [
       {
-        "y": 0
+        "Política": "Por risco",
+        "frac": 0.0,
+        "lucro_mil": 0.0
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.005,
+        "lucro_mil": 0.7474625237413214
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.01,
+        "lucro_mil": 1.562523664717642
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.015,
+        "lucro_mil": 2.188609280497722
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.02,
+        "lucro_mil": 2.9612195848239784
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.025,
+        "lucro_mil": 3.6456505788454416
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.03,
+        "lucro_mil": 3.493704845100051
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.035,
+        "lucro_mil": 3.459789788969222
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.04,
+        "lucro_mil": 3.5677364877153726
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.045,
+        "lucro_mil": 3.526152444779632
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.05,
+        "lucro_mil": 3.265050754932792
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.055,
+        "lucro_mil": 3.0758635350486396
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.06,
+        "lucro_mil": 3.583442553327264
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.065,
+        "lucro_mil": 4.156229766886912
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.07,
+        "lucro_mil": 4.3967927596102365
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.075,
+        "lucro_mil": 4.765164667646169
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.08,
+        "lucro_mil": 5.151993063698796
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.085,
+        "lucro_mil": 5.70414353444548
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.09,
+        "lucro_mil": 5.7812539768964
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.095,
+        "lucro_mil": 6.168921968299782
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.1,
+        "lucro_mil": 6.692564719598242
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.105,
+        "lucro_mil": 6.888715324663818
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.11,
+        "lucro_mil": 7.243567342279418
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.115,
+        "lucro_mil": 7.713180212283172
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.12,
+        "lucro_mil": 7.942324654847662
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.125,
+        "lucro_mil": 8.043458957165033
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.13,
+        "lucro_mil": 8.13284563064744
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.135,
+        "lucro_mil": 8.10317893064744
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.14,
+        "lucro_mil": 8.222892798326528
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.145,
+        "lucro_mil": 8.393446595922061
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.15,
+        "lucro_mil": 8.56548705976276
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.155,
+        "lucro_mil": 8.819453904167943
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.16,
+        "lucro_mil": 8.90901808875666
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.165,
+        "lucro_mil": 8.25713926318062
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.17,
+        "lucro_mil": 8.258329112283496
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.17500000000000002,
+        "lucro_mil": 8.039959628754625
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.18,
+        "lucro_mil": 8.028336231296658
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.185,
+        "lucro_mil": 8.394214505121852
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.19,
+        "lucro_mil": 8.604892003849425
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.195,
+        "lucro_mil": 8.125850947300423
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.2,
+        "lucro_mil": 8.242212035075735
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.20500000000000002,
+        "lucro_mil": 8.371359836513331
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.21,
+        "lucro_mil": 9.249445140464175
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.215,
+        "lucro_mil": 9.209078871485215
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.22,
+        "lucro_mil": 9.44741367402564
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.225,
+        "lucro_mil": 9.604134497950053
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.23,
+        "lucro_mil": 9.634824189795044
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.23500000000000001,
+        "lucro_mil": 9.718072222825622
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.24,
+        "lucro_mil": 9.944415778245295
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.245,
+        "lucro_mil": 10.02653663160396
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.25,
+        "lucro_mil": 10.599291333243805
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.255,
+        "lucro_mil": 10.68221579544099
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.26,
+        "lucro_mil": 10.804380997131819
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.265,
+        "lucro_mil": 11.295426732689798
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.27,
+        "lucro_mil": 11.228077950542149
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.275,
+        "lucro_mil": 11.332421568954027
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.28,
+        "lucro_mil": 11.558845568141141
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.28500000000000003,
+        "lucro_mil": 11.534431063684748
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.29,
+        "lucro_mil": 11.974246134723456
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.295,
+        "lucro_mil": 12.406981779612925
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.3,
+        "lucro_mil": 12.499986621605757
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.305,
+        "lucro_mil": 12.800233015481886
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.31,
+        "lucro_mil": 12.282905548677045
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.315,
+        "lucro_mil": 12.37332316046303
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.32,
+        "lucro_mil": 12.495968134571257
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.325,
+        "lucro_mil": 12.61576453099648
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.33,
+        "lucro_mil": 12.839579918873824
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.335,
+        "lucro_mil": 13.515297659529095
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.34,
+        "lucro_mil": 13.570586637181373
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.34500000000000003,
+        "lucro_mil": 13.796358342162845
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.35000000000000003,
+        "lucro_mil": 14.184525856657835
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.355,
+        "lucro_mil": 14.519247539206638
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.36,
+        "lucro_mil": 14.759054517721001
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.365,
+        "lucro_mil": 14.553603912199565
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.37,
+        "lucro_mil": 14.971043513194195
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.375,
+        "lucro_mil": 15.171974615179208
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.38,
+        "lucro_mil": 15.411995517367584
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.385,
+        "lucro_mil": 15.652290623532119
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.39,
+        "lucro_mil": 15.733043218822583
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.395,
+        "lucro_mil": 16.032268273659014
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.4,
+        "lucro_mil": 16.19147567915207
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.405,
+        "lucro_mil": 16.60362713714743
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.41000000000000003,
+        "lucro_mil": 16.942913227739
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.41500000000000004,
+        "lucro_mil": 16.913246527739005
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.42,
+        "lucro_mil": 17.002631342674402
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.425,
+        "lucro_mil": 16.972964642674402
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.43,
+        "lucro_mil": 17.127568450427773
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.435,
+        "lucro_mil": 17.010072136359867
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.44,
+        "lucro_mil": 17.016252699061287
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.445,
+        "lucro_mil": 17.118695673088478
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.45,
+        "lucro_mil": 17.447396793700445
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.455,
+        "lucro_mil": 17.68084871838672
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.46,
+        "lucro_mil": 17.907079817340236
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.465,
+        "lucro_mil": 18.372318199735883
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.47000000000000003,
+        "lucro_mil": 18.609512088566184
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.47500000000000003,
+        "lucro_mil": 18.76332579376004
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.48,
+        "lucro_mil": 18.733659093760036
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.485,
+        "lucro_mil": 19.039179294578144
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.49,
+        "lucro_mil": 19.037617512516977
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.495,
+        "lucro_mil": 19.007950812516977
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.5,
+        "lucro_mil": 19.192354079594665
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.505,
+        "lucro_mil": 19.344139551510178
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.51,
+        "lucro_mil": 19.314472851510185
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.515,
+        "lucro_mil": 19.30994966586485
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.52,
+        "lucro_mil": 19.74331007187908
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.525,
+        "lucro_mil": 20.047778086543047
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.53,
+        "lucro_mil": 20.174157755299987
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.535,
+        "lucro_mil": 20.144491055299984
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.54,
+        "lucro_mil": 20.458239653663448
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.545,
+        "lucro_mil": 20.682509928768102
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.55,
+        "lucro_mil": 21.18287341378257
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.555,
+        "lucro_mil": 21.153206713782566
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.56,
+        "lucro_mil": 21.30331810732342
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.5650000000000001,
+        "lucro_mil": 21.690682811444088
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.5700000000000001,
+        "lucro_mil": 22.195717638357934
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.5750000000000001,
+        "lucro_mil": 22.275790055247136
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.58,
+        "lucro_mil": 22.071381199928233
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.585,
+        "lucro_mil": 22.18825225382769
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.59,
+        "lucro_mil": 22.454868203980602
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.595,
+        "lucro_mil": 22.717152796373806
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.6,
+        "lucro_mil": 22.958273543677926
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.605,
+        "lucro_mil": 22.928606843677933
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.61,
+        "lucro_mil": 23.017324398805606
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.615,
+        "lucro_mil": 22.98765769880561
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.62,
+        "lucro_mil": 23.115349209028363
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.625,
+        "lucro_mil": 22.878150090452376
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.63,
+        "lucro_mil": 22.924910963966813
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.635,
+        "lucro_mil": 22.83483120161145
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.64,
+        "lucro_mil": 22.805164501611454
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.645,
+        "lucro_mil": 22.97943050733448
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.65,
+        "lucro_mil": 23.148164046852955
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.655,
+        "lucro_mil": 23.29704679002823
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.66,
+        "lucro_mil": 23.488427006755174
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.665,
+        "lucro_mil": 23.699600337683627
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.67,
+        "lucro_mil": 24.00593405919024
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.675,
+        "lucro_mil": 24.40208370662559
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.68,
+        "lucro_mil": 24.372417006625582
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.685,
+        "lucro_mil": 24.34275030662558
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.6900000000000001,
+        "lucro_mil": 24.65415793466241
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.6950000000000001,
+        "lucro_mil": 24.831671279370838
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.7000000000000001,
+        "lucro_mil": 25.09950712513535
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.705,
+        "lucro_mil": 25.06984042513535
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.71,
+        "lucro_mil": 25.177880937255853
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.715,
+        "lucro_mil": 25.313026166282654
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.72,
+        "lucro_mil": 25.43585944724579
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.725,
+        "lucro_mil": 25.722176285191725
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.73,
+        "lucro_mil": 25.9904766081805
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.735,
+        "lucro_mil": 25.960809908180494
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.74,
+        "lucro_mil": 26.18945761833683
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.745,
+        "lucro_mil": 26.159790918336824
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.75,
+        "lucro_mil": 26.303047048056115
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.755,
+        "lucro_mil": 26.27338034805612
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.76,
+        "lucro_mil": 26.243713648056115
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.765,
+        "lucro_mil": 26.32863054120093
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.77,
+        "lucro_mil": 26.653017872837577
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.775,
+        "lucro_mil": 27.077002179615747
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.78,
+        "lucro_mil": 27.047335479615747
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.785,
+        "lucro_mil": 27.307269923657643
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.79,
+        "lucro_mil": 27.461233257102638
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.795,
+        "lucro_mil": 27.58438685473521
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.8,
+        "lucro_mil": 27.554720154735207
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.805,
+        "lucro_mil": 27.639002532072727
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.81,
+        "lucro_mil": 28.1185250247457
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.8150000000000001,
+        "lucro_mil": 28.374096930546642
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.8200000000000001,
+        "lucro_mil": 28.73774913743939
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.8250000000000001,
+        "lucro_mil": 28.933637025192816
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.8300000000000001,
+        "lucro_mil": 28.903970325192823
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.835,
+        "lucro_mil": 28.874303625192823
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.84,
+        "lucro_mil": 28.63345366110626
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.845,
+        "lucro_mil": 28.42784578457819
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.85,
+        "lucro_mil": 28.21812258153568
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.855,
+        "lucro_mil": 28.342364783538677
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.86,
+        "lucro_mil": 28.73359240705644
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.865,
+        "lucro_mil": 28.703925707056438
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.87,
+        "lucro_mil": 28.816143830274704
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.875,
+        "lucro_mil": 28.56946957845823
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.88,
+        "lucro_mil": 28.539802878458232
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.885,
+        "lucro_mil": 28.662737623426516
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.89,
+        "lucro_mil": 28.633070923426516
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.895,
+        "lucro_mil": 28.389746165735655
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.9,
+        "lucro_mil": 28.867083470381683
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.905,
+        "lucro_mil": 28.774965920235402
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.91,
+        "lucro_mil": 28.71091174465302
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.915,
+        "lucro_mil": 28.681245044653018
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.92,
+        "lucro_mil": 28.4948590377377
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.925,
+        "lucro_mil": 28.664966633425443
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.93,
+        "lucro_mil": 28.241933721937734
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.935,
+        "lucro_mil": 28.157090440436175
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.9400000000000001,
+        "lucro_mil": 27.165149531593585
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.9450000000000001,
+        "lucro_mil": 26.78352349994754
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.9500000000000001,
+        "lucro_mil": 26.208165470272267
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.9550000000000001,
+        "lucro_mil": 25.996226680390322
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.96,
+        "lucro_mil": 25.747998842789094
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.965,
+        "lucro_mil": 25.45924545905293
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.97,
+        "lucro_mil": 24.018974186467265
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.975,
+        "lucro_mil": 22.064735077152115
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.98,
+        "lucro_mil": 19.486246964848494
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.985,
+        "lucro_mil": 16.721239954837028
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.99,
+        "lucro_mil": 14.165845775540554
+      },
+      {
+        "Política": "Por risco",
+        "frac": 0.995,
+        "lucro_mil": 11.527151985874154
+      },
+      {
+        "Política": "Por risco",
+        "frac": 1.0,
+        "lucro_mil": 8.721674865957018
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.0,
+        "lucro_mil": 0.0
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.005,
+        "lucro_mil": 0.7144912751457102
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.01,
+        "lucro_mil": 1.4908498090154318
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.015,
+        "lucro_mil": 2.1373063631009406
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.02,
+        "lucro_mil": 3.304252883724427
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.025,
+        "lucro_mil": 4.32665019652878
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.03,
+        "lucro_mil": 4.752658027760095
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.035,
+        "lucro_mil": 5.660893265385223
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.04,
+        "lucro_mil": 6.310674204227063
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.045,
+        "lucro_mil": 6.869339041174045
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.05,
+        "lucro_mil": 7.580633907802521
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.055,
+        "lucro_mil": 7.550967207802518
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.06,
+        "lucro_mil": 7.812490033781089
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.065,
+        "lucro_mil": 8.32139528552495
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.07,
+        "lucro_mil": 8.558756270571937
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.075,
+        "lucro_mil": 9.003524099015964
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.08,
+        "lucro_mil": 9.866106930950519
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.085,
+        "lucro_mil": 10.164367744686572
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.09,
+        "lucro_mil": 10.512389306166725
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.095,
+        "lucro_mil": 10.894656676357782
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.1,
+        "lucro_mil": 11.061101505052267
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.105,
+        "lucro_mil": 11.514432441054755
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.11,
+        "lucro_mil": 12.499251733276342
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.115,
+        "lucro_mil": 12.81842553766742
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.12,
+        "lucro_mil": 13.02875908823015
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.125,
+        "lucro_mil": 13.241319710885735
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.13,
+        "lucro_mil": 13.217510360046953
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.135,
+        "lucro_mil": 13.337224227726042
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.14,
+        "lucro_mil": 13.429351347744431
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.145,
+        "lucro_mil": 14.272260382760283
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.15,
+        "lucro_mil": 14.382106762802017
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.155,
+        "lucro_mil": 14.711786358139294
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.16,
+        "lucro_mil": 14.970400574676907
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.165,
+        "lucro_mil": 15.456508465514728
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.17,
+        "lucro_mil": 15.764003676823084
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.17500000000000002,
+        "lucro_mil": 16.250727712595566
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.18,
+        "lucro_mil": 16.391865775471043
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.185,
+        "lucro_mil": 16.506679291660202
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.19,
+        "lucro_mil": 17.292414551518533
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.195,
+        "lucro_mil": 17.262747851518537
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.2,
+        "lucro_mil": 17.533272481939868
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.20500000000000002,
+        "lucro_mil": 17.927244555599582
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.21,
+        "lucro_mil": 17.897577855599582
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.215,
+        "lucro_mil": 18.490187368752125
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.22,
+        "lucro_mil": 18.57975155334085
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.225,
+        "lucro_mil": 18.699547949766067
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.23,
+        "lucro_mil": 18.809333434459486
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.23500000000000001,
+        "lucro_mil": 19.28005628216267
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.24,
+        "lucro_mil": 19.687037039447358
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.245,
+        "lucro_mil": 19.657370339447354
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.25,
+        "lucro_mil": 19.627703639447354
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.255,
+        "lucro_mil": 20.05520249892088
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.26,
+        "lucro_mil": 20.28429015229398
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.265,
+        "lucro_mil": 20.754947773571395
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.27,
+        "lucro_mil": 20.72932758719283
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.275,
+        "lucro_mil": 20.99730559618922
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.28,
+        "lucro_mil": 21.263713180917435
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.28500000000000003,
+        "lucro_mil": 21.353825965311
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.29,
+        "lucro_mil": 21.43814134894038
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.295,
+        "lucro_mil": 21.78355292624823
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.3,
+        "lucro_mil": 22.378377609762143
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.305,
+        "lucro_mil": 22.939770448227126
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.31,
+        "lucro_mil": 23.081880986664107
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.315,
+        "lucro_mil": 23.0522142866641
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.32,
+        "lucro_mil": 23.13910565739036
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.325,
+        "lucro_mil": 23.475690807954734
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.33,
+        "lucro_mil": 23.573401873127153
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.335,
+        "lucro_mil": 23.543735173127157
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.34,
+        "lucro_mil": 23.768343336101896
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.34500000000000003,
+        "lucro_mil": 24.04641790146048
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.35000000000000003,
+        "lucro_mil": 24.362887477913286
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.355,
+        "lucro_mil": 24.446316958016762
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.36,
+        "lucro_mil": 24.91269910907869
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.365,
+        "lucro_mil": 24.896946106143826
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.37,
+        "lucro_mil": 25.147424718427715
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.375,
+        "lucro_mil": 25.435260277199188
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.38,
+        "lucro_mil": 25.957591660821407
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.385,
+        "lucro_mil": 26.272870300969434
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.39,
+        "lucro_mil": 26.365875142962267
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.395,
+        "lucro_mil": 26.57468352486043
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.4,
+        "lucro_mil": 26.54501682486043
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.405,
+        "lucro_mil": 26.635434436646424
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.41000000000000003,
+        "lucro_mil": 26.605767736646428
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.41500000000000004,
+        "lucro_mil": 26.57610103664642
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.42,
+        "lucro_mil": 26.659651590947618
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.425,
+        "lucro_mil": 26.780436773113017
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.43,
+        "lucro_mil": 27.157236903802577
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.435,
+        "lucro_mil": 27.283616572559517
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.44,
+        "lucro_mil": 27.36770457676343
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.445,
+        "lucro_mil": 27.758090076521405
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.45,
+        "lucro_mil": 27.850250949439346
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.455,
+        "lucro_mil": 28.121329074604855
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.46,
+        "lucro_mil": 28.610247613173478
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.465,
+        "lucro_mil": 28.70958119666682
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.47000000000000003,
+        "lucro_mil": 28.914403281499467
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.47500000000000003,
+        "lucro_mil": 29.033287734116655
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.48,
+        "lucro_mil": 29.28822709500839
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.485,
+        "lucro_mil": 29.853225762578713
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.49,
+        "lucro_mil": 29.93397835786918
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.495,
+        "lucro_mil": 30.050849411768635
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.5,
+        "lucro_mil": 30.02118271176864
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.505,
+        "lucro_mil": 30.746452263220505
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.51,
+        "lucro_mil": 31.11877170101908
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.515,
+        "lucro_mil": 31.089105001019092
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.52,
+        "lucro_mil": 31.059438301019092
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.525,
+        "lucro_mil": 31.148823115954492
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.53,
+        "lucro_mil": 31.11915641595449
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.535,
+        "lucro_mil": 31.204748395300214
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.54,
+        "lucro_mil": 31.346744068047744
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.545,
+        "lucro_mil": 31.484814398227954
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.55,
+        "lucro_mil": 31.599149448628683
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.555,
+        "lucro_mil": 31.682623651901377
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.56,
+        "lucro_mil": 31.652956951901366
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.5650000000000001,
+        "lucro_mil": 31.623290251901366
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.5700000000000001,
+        "lucro_mil": 31.855460452766188
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.5750000000000001,
+        "lucro_mil": 32.142477965184575
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.58,
+        "lucro_mil": 32.37773291479529
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.585,
+        "lucro_mil": 32.46474176011559
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.59,
+        "lucro_mil": 32.59123289401758
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.595,
+        "lucro_mil": 32.70301586664427
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.6,
+        "lucro_mil": 32.673349166644265
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.605,
+        "lucro_mil": 32.850421511094126
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.61,
+        "lucro_mil": 32.82075481109414
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.615,
+        "lucro_mil": 32.94416992910095
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.62,
+        "lucro_mil": 33.21104398098176
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.625,
+        "lucro_mil": 33.21288729030367
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.63,
+        "lucro_mil": 33.183220590303655
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.635,
+        "lucro_mil": 33.31836581933045
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.64,
+        "lucro_mil": 33.44119910029358
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.645,
+        "lucro_mil": 33.52931286045118
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.65,
+        "lucro_mil": 33.90955938851172
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.655,
+        "lucro_mil": 33.997202290001965
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.66,
+        "lucro_mil": 33.967535590001965
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.665,
+        "lucro_mil": 34.38990307168644
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.67,
+        "lucro_mil": 34.6529005365002
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.675,
+        "lucro_mil": 34.62323383650019
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.68,
+        "lucro_mil": 34.70588586518795
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.685,
+        "lucro_mil": 34.67621916518795
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.6900000000000001,
+        "lucro_mil": 34.68002460180265
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.6950000000000001,
+        "lucro_mil": 34.73344447807413
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.7000000000000001,
+        "lucro_mil": 34.851092765260894
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.705,
+        "lucro_mil": 35.09662167258076
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.71,
+        "lucro_mil": 35.411791558369316
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.715,
+        "lucro_mil": 35.60577748452819
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.72,
+        "lucro_mil": 35.57611078452819
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.725,
+        "lucro_mil": 35.54644408452817
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.73,
+        "lucro_mil": 35.77797986709883
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.735,
+        "lucro_mil": 35.86205680143858
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.74,
+        "lucro_mil": 35.98521039907114
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.745,
+        "lucro_mil": 36.068010990215534
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.75,
+        "lucro_mil": 36.03834429021552
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.755,
+        "lucro_mil": 36.51747663237381
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.76,
+        "lucro_mil": 36.645643342565286
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.765,
+        "lucro_mil": 36.855262065614674
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.77,
+        "lucro_mil": 36.97434285177864
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.775,
+        "lucro_mil": 37.429664014005425
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.78,
+        "lucro_mil": 37.688152696539305
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.785,
+        "lucro_mil": 37.809154571179484
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.79,
+        "lucro_mil": 37.77948787117949
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.795,
+        "lucro_mil": 37.7498211711795
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.8,
+        "lucro_mil": 37.7201544711795
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.805,
+        "lucro_mil": 37.690487771179484
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.81,
+        "lucro_mil": 37.75179550482981
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.8150000000000001,
+        "lucro_mil": 37.74492623411034
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.8200000000000001,
+        "lucro_mil": 37.869168436113334
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.8250000000000001,
+        "lucro_mil": 38.241785266364474
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.8300000000000001,
+        "lucro_mil": 38.54386891945353
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.835,
+        "lucro_mil": 38.69963856027174
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.84,
+        "lucro_mil": 38.97949976283477
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.845,
+        "lucro_mil": 38.94983306283477
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.85,
+        "lucro_mil": 38.92016636283477
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.855,
+        "lucro_mil": 39.15705018514057
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.86,
+        "lucro_mil": 39.12738348514057
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.865,
+        "lucro_mil": 39.097716785140555
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.87,
+        "lucro_mil": 39.21186862852853
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.875,
+        "lucro_mil": 39.32866983569946
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.88,
+        "lucro_mil": 39.29900313569947
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.885,
+        "lucro_mil": 39.38502070909872
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.89,
+        "lucro_mil": 39.35535400909872
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.895,
+        "lucro_mil": 39.75041859052545
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.9,
+        "lucro_mil": 39.779971457592694
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.905,
+        "lucro_mil": 39.83165313024353
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.91,
+        "lucro_mil": 39.955701783551675
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.915,
+        "lucro_mil": 39.92603508355166
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.92,
+        "lucro_mil": 39.896368383551646
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.925,
+        "lucro_mil": 39.866701683551646
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.93,
+        "lucro_mil": 39.83703498355165
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.935,
+        "lucro_mil": 39.807368283551654
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.9400000000000001,
+        "lucro_mil": 39.95604313169941
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.9450000000000001,
+        "lucro_mil": 38.135797538971524
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.9500000000000001,
+        "lucro_mil": 35.36287959882854
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.9550000000000001,
+        "lucro_mil": 32.759246841914845
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.96,
+        "lucro_mil": 30.522987339621473
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.965,
+        "lucro_mil": 28.10457457260921
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.97,
+        "lucro_mil": 25.48493104718074
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.975,
+        "lucro_mil": 22.912959940280203
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.98,
+        "lucro_mil": 20.325620815263747
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.985,
+        "lucro_mil": 17.573631055733486
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.99,
+        "lucro_mil": 15.115458200376109
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 0.995,
+        "lucro_mil": 12.05817208719499
+      },
+      {
+        "Política": "π (uplift do estrato × risco)",
+        "frac": 1.0,
+        "lucro_mil": 8.721674865957064
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.0,
+        "lucro_mil": 0.0
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.005,
+        "lucro_mil": 0.04360837432978509
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.01,
+        "lucro_mil": 0.08721674865957019
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.015,
+        "lucro_mil": 0.13082512298935525
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.02,
+        "lucro_mil": 0.17443349731914037
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.025,
+        "lucro_mil": 0.21804187164892547
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.03,
+        "lucro_mil": 0.2616502459787105
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.035,
+        "lucro_mil": 0.30525862030849565
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.04,
+        "lucro_mil": 0.34886699463828075
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.045,
+        "lucro_mil": 0.39247536896806584
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.05,
+        "lucro_mil": 0.43608374329785093
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.055,
+        "lucro_mil": 0.479692117627636
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.06,
+        "lucro_mil": 0.523300491957421
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.065,
+        "lucro_mil": 0.5669088662872063
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.07,
+        "lucro_mil": 0.6105172406169913
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.075,
+        "lucro_mil": 0.6541256149467765
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.08,
+        "lucro_mil": 0.6977339892765615
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.085,
+        "lucro_mil": 0.7413423636063466
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.09,
+        "lucro_mil": 0.7849507379361317
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.095,
+        "lucro_mil": 0.8285591122659167
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.1,
+        "lucro_mil": 0.8721674865957019
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.105,
+        "lucro_mil": 0.9157758609254869
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.11,
+        "lucro_mil": 0.959384235255272
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.115,
+        "lucro_mil": 1.0029926095850572
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.12,
+        "lucro_mil": 1.046600983914842
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.125,
+        "lucro_mil": 1.0902093582446273
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.13,
+        "lucro_mil": 1.1338177325744125
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.135,
+        "lucro_mil": 1.1774261069041976
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.14,
+        "lucro_mil": 1.2210344812339826
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.145,
+        "lucro_mil": 1.2646428555637677
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.15,
+        "lucro_mil": 1.308251229893553
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.155,
+        "lucro_mil": 1.3518596042233377
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.16,
+        "lucro_mil": 1.395467978553123
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.165,
+        "lucro_mil": 1.4390763528829082
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.17,
+        "lucro_mil": 1.4826847272126933
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.17500000000000002,
+        "lucro_mil": 1.5262931015424783
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.18,
+        "lucro_mil": 1.5699014758722634
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.185,
+        "lucro_mil": 1.6135098502020484
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.19,
+        "lucro_mil": 1.6571182245318334
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.195,
+        "lucro_mil": 1.7007265988616187
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.2,
+        "lucro_mil": 1.7443349731914037
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.20500000000000002,
+        "lucro_mil": 1.787943347521189
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.21,
+        "lucro_mil": 1.8315517218509738
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.215,
+        "lucro_mil": 1.8751600961807589
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.22,
+        "lucro_mil": 1.918768470510544
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.225,
+        "lucro_mil": 1.9623768448403291
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.23,
+        "lucro_mil": 2.0059852191701144
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.23500000000000001,
+        "lucro_mil": 2.0495935934998992
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.24,
+        "lucro_mil": 2.093201967829684
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.245,
+        "lucro_mil": 2.1368103421594697
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.25,
+        "lucro_mil": 2.1804187164892546
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.255,
+        "lucro_mil": 2.2240270908190394
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.26,
+        "lucro_mil": 2.267635465148825
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.265,
+        "lucro_mil": 2.31124383947861
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.27,
+        "lucro_mil": 2.354852213808395
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.275,
+        "lucro_mil": 2.3984605881381804
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.28,
+        "lucro_mil": 2.4420689624679652
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.28500000000000003,
+        "lucro_mil": 2.485677336797751
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.29,
+        "lucro_mil": 2.5292857111275353
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.295,
+        "lucro_mil": 2.57289408545732
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.3,
+        "lucro_mil": 2.616502459787106
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.305,
+        "lucro_mil": 2.6601108341168906
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.31,
+        "lucro_mil": 2.7037192084466755
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.315,
+        "lucro_mil": 2.747327582776461
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.32,
+        "lucro_mil": 2.790935957106246
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.325,
+        "lucro_mil": 2.834544331436031
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.33,
+        "lucro_mil": 2.8781527057658165
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.335,
+        "lucro_mil": 2.9217610800956013
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.34,
+        "lucro_mil": 2.9653694544253866
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.34500000000000003,
+        "lucro_mil": 3.008977828755172
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.35000000000000003,
+        "lucro_mil": 3.0525862030849567
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.355,
+        "lucro_mil": 3.0961945774147415
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.36,
+        "lucro_mil": 3.1398029517445267
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.365,
+        "lucro_mil": 3.1834113260743115
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.37,
+        "lucro_mil": 3.227019700404097
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.375,
+        "lucro_mil": 3.270628074733882
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.38,
+        "lucro_mil": 3.314236449063667
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.385,
+        "lucro_mil": 3.357844823393452
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.39,
+        "lucro_mil": 3.4014531977232374
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.395,
+        "lucro_mil": 3.445061572053022
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.4,
+        "lucro_mil": 3.4886699463828075
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.405,
+        "lucro_mil": 3.5322783207125927
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.41000000000000003,
+        "lucro_mil": 3.575886695042378
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.41500000000000004,
+        "lucro_mil": 3.619495069372163
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.42,
+        "lucro_mil": 3.6631034437019476
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.425,
+        "lucro_mil": 3.706711818031733
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.43,
+        "lucro_mil": 3.7503201923615177
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.435,
+        "lucro_mil": 3.793928566691303
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.44,
+        "lucro_mil": 3.837536941021088
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.445,
+        "lucro_mil": 3.8811453153508735
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.45,
+        "lucro_mil": 3.9247536896806583
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.455,
+        "lucro_mil": 3.9683620640104436
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.46,
+        "lucro_mil": 4.011970438340229
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.465,
+        "lucro_mil": 4.055578812670014
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.47000000000000003,
+        "lucro_mil": 4.0991871869997984
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.47500000000000003,
+        "lucro_mil": 4.142795561329584
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.48,
+        "lucro_mil": 4.186403935659368
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.485,
+        "lucro_mil": 4.230012309989154
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.49,
+        "lucro_mil": 4.2736206843189395
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.495,
+        "lucro_mil": 4.317229058648724
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.5,
+        "lucro_mil": 4.360837432978509
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.505,
+        "lucro_mil": 4.404445807308294
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.51,
+        "lucro_mil": 4.448054181638079
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.515,
+        "lucro_mil": 4.491662555967865
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.52,
+        "lucro_mil": 4.53527093029765
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.525,
+        "lucro_mil": 4.578879304627435
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.53,
+        "lucro_mil": 4.62248767895722
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.535,
+        "lucro_mil": 4.666096053287005
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.54,
+        "lucro_mil": 4.70970442761679
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.545,
+        "lucro_mil": 4.753312801946576
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.55,
+        "lucro_mil": 4.796921176276361
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.555,
+        "lucro_mil": 4.840529550606146
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.56,
+        "lucro_mil": 4.8841379249359305
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.5650000000000001,
+        "lucro_mil": 4.927746299265715
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.5700000000000001,
+        "lucro_mil": 4.971354673595502
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.5750000000000001,
+        "lucro_mil": 5.014963047925287
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.58,
+        "lucro_mil": 5.058571422255071
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.585,
+        "lucro_mil": 5.102179796584855
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.59,
+        "lucro_mil": 5.14578817091464
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.595,
+        "lucro_mil": 5.189396545244425
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.6,
+        "lucro_mil": 5.233004919574212
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.605,
+        "lucro_mil": 5.2766132939039965
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.61,
+        "lucro_mil": 5.320221668233781
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.615,
+        "lucro_mil": 5.363830042563566
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.62,
+        "lucro_mil": 5.407438416893351
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.625,
+        "lucro_mil": 5.451046791223136
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.63,
+        "lucro_mil": 5.494655165552922
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.635,
+        "lucro_mil": 5.538263539882707
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.64,
+        "lucro_mil": 5.581871914212492
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.645,
+        "lucro_mil": 5.625480288542277
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.65,
+        "lucro_mil": 5.669088662872062
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.655,
+        "lucro_mil": 5.712697037201847
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.66,
+        "lucro_mil": 5.756305411531633
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.665,
+        "lucro_mil": 5.799913785861418
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.67,
+        "lucro_mil": 5.843522160191203
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.675,
+        "lucro_mil": 5.8871305345209874
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.68,
+        "lucro_mil": 5.930738908850773
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.685,
+        "lucro_mil": 5.974347283180558
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.6900000000000001,
+        "lucro_mil": 6.017955657510344
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.6950000000000001,
+        "lucro_mil": 6.0615640318401285
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.7000000000000001,
+        "lucro_mil": 6.105172406169913
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.705,
+        "lucro_mil": 6.148780780499697
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.71,
+        "lucro_mil": 6.192389154829483
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.715,
+        "lucro_mil": 6.235997529159269
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.72,
+        "lucro_mil": 6.2796059034890535
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.725,
+        "lucro_mil": 6.323214277818838
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.73,
+        "lucro_mil": 6.366822652148623
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.735,
+        "lucro_mil": 6.410431026478408
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.74,
+        "lucro_mil": 6.454039400808194
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.745,
+        "lucro_mil": 6.497647775137979
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.75,
+        "lucro_mil": 6.541256149467764
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.755,
+        "lucro_mil": 6.584864523797549
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.76,
+        "lucro_mil": 6.628472898127334
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.765,
+        "lucro_mil": 6.6720812724571195
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.77,
+        "lucro_mil": 6.715689646786904
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.775,
+        "lucro_mil": 6.75929802111669
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.78,
+        "lucro_mil": 6.802906395446475
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.785,
+        "lucro_mil": 6.84651476977626
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.79,
+        "lucro_mil": 6.890123144106044
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.795,
+        "lucro_mil": 6.93373151843583
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.8,
+        "lucro_mil": 6.977339892765615
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.805,
+        "lucro_mil": 7.020948267095401
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.81,
+        "lucro_mil": 7.0645566414251855
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.8150000000000001,
+        "lucro_mil": 7.10816501575497
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.8200000000000001,
+        "lucro_mil": 7.151773390084756
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.8250000000000001,
+        "lucro_mil": 7.195381764414541
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.8300000000000001,
+        "lucro_mil": 7.238990138744326
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.835,
+        "lucro_mil": 7.28259851307411
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.84,
+        "lucro_mil": 7.326206887403895
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.845,
+        "lucro_mil": 7.36981526173368
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.85,
+        "lucro_mil": 7.413423636063466
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.855,
+        "lucro_mil": 7.457032010393251
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.86,
+        "lucro_mil": 7.500640384723035
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.865,
+        "lucro_mil": 7.544248759052821
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.87,
+        "lucro_mil": 7.587857133382606
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.875,
+        "lucro_mil": 7.631465507712392
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.88,
+        "lucro_mil": 7.675073882042176
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.885,
+        "lucro_mil": 7.718682256371961
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.89,
+        "lucro_mil": 7.762290630701747
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.895,
+        "lucro_mil": 7.805899005031532
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.9,
+        "lucro_mil": 7.849507379361317
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.905,
+        "lucro_mil": 7.893115753691102
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.91,
+        "lucro_mil": 7.936724128020887
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.915,
+        "lucro_mil": 7.980332502350672
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.92,
+        "lucro_mil": 8.023940876680458
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.925,
+        "lucro_mil": 8.067549251010242
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.93,
+        "lucro_mil": 8.111157625340027
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.935,
+        "lucro_mil": 8.154765999669813
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.9400000000000001,
+        "lucro_mil": 8.198374373999597
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.9450000000000001,
+        "lucro_mil": 8.241982748329383
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.9500000000000001,
+        "lucro_mil": 8.285591122659168
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.9550000000000001,
+        "lucro_mil": 8.329199496988952
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.96,
+        "lucro_mil": 8.372807871318736
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.965,
+        "lucro_mil": 8.416416245648524
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.97,
+        "lucro_mil": 8.460024619978308
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.975,
+        "lucro_mil": 8.503632994308093
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.98,
+        "lucro_mil": 8.547241368637879
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.985,
+        "lucro_mil": 8.590849742967663
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.99,
+        "lucro_mil": 8.634458117297449
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 0.995,
+        "lucro_mil": 8.678066491627233
+      },
+      {
+        "Política": "Todos (sem ordem)",
+        "frac": 1.0,
+        "lucro_mil": 8.721674865957018
       }
     ],
-    "data-eb8bb0a465f734a1c4bba19159dd82ac": [
+    "data-831a3ba1a0a493172baf8da9cae569d0": [
       {
         "Política": "Por risco",
-        "frac": 0.0,
-        "lucro_mil": 0.0
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.005,
-        "lucro_mil": 0.7765475237413216
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.01,
-        "lucro_mil": 1.620693664717642
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.015,
-        "lucro_mil": 2.386034085728598
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.02,
-        "lucro_mil": 3.187729390054854
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.025,
-        "lucro_mil": 3.9012453840763173
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.03,
-        "lucro_mil": 3.9895659708485076
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.035,
-        "lucro_mil": 4.265907611129125
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.04,
-        "lucro_mil": 4.843090274763028
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.045,
-        "lucro_mil": 5.118711151421092
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.05,
-        "lucro_mil": 5.063426585681327
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.055,
-        "lucro_mil": 5.268310064170688
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.06,
-        "lucro_mil": 5.894209997641271
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.065,
-        "lucro_mil": 6.582947786436602
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.07,
-        "lucro_mil": 6.942367107368733
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.075,
-        "lucro_mil": 7.339824015404665
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.08,
-        "lucro_mil": 7.755737411457294
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.085,
-        "lucro_mil": 8.33697288220398
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.09,
-        "lucro_mil": 8.443168324654899
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.095,
-        "lucro_mil": 8.85992131605828
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.1,
-        "lucro_mil": 9.412649067356746
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.105,
-        "lucro_mil": 9.637884672422324
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.11,
-        "lucro_mil": 10.021821690037928
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.115,
-        "lucro_mil": 10.520519560041684
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.12,
-        "lucro_mil": 10.778749002606176
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.125,
-        "lucro_mil": 10.908968304923546
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.13,
-        "lucro_mil": 11.027439978405951
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.135,
-        "lucro_mil": 11.026858278405951
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.14,
-        "lucro_mil": 11.17565714608504
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.145,
-        "lucro_mil": 11.375295943680573
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.15,
-        "lucro_mil": 11.576421407521273
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.155,
-        "lucro_mil": 11.859473251926463
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.16,
-        "lucro_mil": 11.97812243651518
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.165,
-        "lucro_mil": 11.666434673727162
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.17,
-        "lucro_mil": 11.74687866491521
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.17500000000000002,
-        "lucro_mil": 11.800840804698728
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.18,
-        "lucro_mil": 11.895715329215491
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.185,
-        "lucro_mil": 12.385773572784727
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.19,
-        "lucro_mil": 12.625536071512299
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.195,
-        "lucro_mil": 12.400267193237799
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.2,
-        "lucro_mil": 12.630521354376805
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.20500000000000002,
-        "lucro_mil": 12.78875415581441
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.21,
-        "lucro_mil": 13.695924459765253
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.215,
-        "lucro_mil": 13.765116719872275
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.22,
-        "lucro_mil": 14.032536522412702
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.225,
-        "lucro_mil": 14.310845014164805
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.23,
-        "lucro_mil": 14.370619706009794
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.23500000000000001,
-        "lucro_mil": 14.585842204711119
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.24,
-        "lucro_mil": 14.841270760130795
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.245,
-        "lucro_mil": 15.045497130520669
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.25,
-        "lucro_mil": 15.647336832160516
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.255,
-        "lucro_mil": 15.7593462943577
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.26,
-        "lucro_mil": 15.910596496048527
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.265,
-        "lucro_mil": 16.430727231606504
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.27,
-        "lucro_mil": 16.479074646827947
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.275,
-        "lucro_mil": 16.612503265239823
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.28,
-        "lucro_mil": 16.86801226442694
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.28500000000000003,
-        "lucro_mil": 16.872682759970548
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.29,
-        "lucro_mil": 17.34158283100925
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.295,
-        "lucro_mil": 17.803403475898723
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.3,
-        "lucro_mil": 17.925493317891554
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.305,
-        "lucro_mil": 18.300412871193796
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.31,
-        "lucro_mil": 18.056000787791376
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.315,
-        "lucro_mil": 18.175503399577362
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.32,
-        "lucro_mil": 18.327233373685594
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.325,
-        "lucro_mil": 18.476114770110815
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.33,
-        "lucro_mil": 18.72901515798817
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.335,
-        "lucro_mil": 19.433817898643447
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.34,
-        "lucro_mil": 19.518191876295717
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.34500000000000003,
-        "lucro_mil": 19.77304858127719
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.35000000000000003,
-        "lucro_mil": 20.19030109577218
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.355,
-        "lucro_mil": 20.55410777832099
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.36,
-        "lucro_mil": 20.822999756835355
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.365,
-        "lucro_mil": 20.73452610407463
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.37,
-        "lucro_mil": 21.18105070506926
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.375,
-        "lucro_mil": 21.41106680705428
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.38,
-        "lucro_mil": 21.680172709242647
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.385,
-        "lucro_mil": 21.94955281540719
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.39,
-        "lucro_mil": 22.05939041069766
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.395,
-        "lucro_mil": 22.38770046553408
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.4,
-        "lucro_mil": 22.57599287102714
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.405,
-        "lucro_mil": 23.017229329022502
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.41000000000000003,
-        "lucro_mil": 23.385600419614068
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.41500000000000004,
-        "lucro_mil": 23.385018719614063
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.42,
-        "lucro_mil": 23.503488534549454
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.425,
-        "lucro_mil": 23.502906834549457
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.43,
-        "lucro_mil": 23.686595642302834
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.435,
-        "lucro_mil": 23.699728474941743
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.44,
-        "lucro_mil": 23.734994037643162
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.445,
-        "lucro_mil": 23.86652201167035
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.45,
-        "lucro_mil": 24.224308132282307
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.455,
-        "lucro_mil": 24.486845056968573
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.46,
-        "lucro_mil": 24.742161155922094
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.465,
-        "lucro_mil": 25.23648453831775
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.47000000000000003,
-        "lucro_mil": 25.502763427148054
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.47500000000000003,
-        "lucro_mil": 25.685662132341914
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.48,
-        "lucro_mil": 25.685080432341913
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.485,
-        "lucro_mil": 26.019685633160023
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.49,
-        "lucro_mil": 26.047208851098848
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.495,
-        "lucro_mil": 26.04662715109884
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.5,
-        "lucro_mil": 26.260115418176525
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.505,
-        "lucro_mil": 26.44098589009206
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.51,
-        "lucro_mil": 26.440404190092053
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.515,
-        "lucro_mil": 26.464966004446715
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.52,
-        "lucro_mil": 26.927411410460948
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.525,
-        "lucro_mil": 27.260964425124914
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.53,
-        "lucro_mil": 27.416429093881856
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.535,
-        "lucro_mil": 27.41584739388186
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.54,
-        "lucro_mil": 27.758680992245328
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.545,
-        "lucro_mil": 28.01203626734998
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.55,
-        "lucro_mil": 28.541484752364454
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.555,
-        "lucro_mil": 28.54090305236445
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.56,
-        "lucro_mil": 28.72009944590529
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.5650000000000001,
-        "lucro_mil": 29.136549150025957
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.5700000000000001,
-        "lucro_mil": 29.670668976939805
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.5750000000000001,
-        "lucro_mil": 29.779826393829005
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.58,
-        "lucro_mil": 29.723240977884775
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.585,
-        "lucro_mil": 29.869197031784232
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.59,
-        "lucro_mil": 30.164897981937145
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.595,
-        "lucro_mil": 30.456267574330354
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.6,
-        "lucro_mil": 30.72647332163447
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.605,
-        "lucro_mil": 30.72589162163447
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.61,
-        "lucro_mil": 30.84369417676214
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.615,
-        "lucro_mil": 30.84311247676213
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.62,
-        "lucro_mil": 30.99988898698488
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.625,
-        "lucro_mil": 30.89554107769689
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.63,
-        "lucro_mil": 31.06103241513769
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.635,
-        "lucro_mil": 31.08711600112988
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.64,
-        "lucro_mil": 31.086534301129877
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.645,
-        "lucro_mil": 31.28988530685291
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.65,
-        "lucro_mil": 31.48770384637139
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.655,
-        "lucro_mil": 31.665671589546672
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.66,
-        "lucro_mil": 31.886136806273615
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.665,
-        "lucro_mil": 32.12639513720207
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.67,
-        "lucro_mil": 32.46181385870869
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.675,
-        "lucro_mil": 32.88704850614405
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.68,
-        "lucro_mil": 32.88646680614404
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.685,
-        "lucro_mil": 32.88588510614405
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.6900000000000001,
-        "lucro_mil": 33.226377734180886
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.6950000000000001,
-        "lucro_mil": 33.432976078889325
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.7000000000000001,
-        "lucro_mil": 33.72989692465384
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.705,
-        "lucro_mil": 33.72931522465383
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.71,
-        "lucro_mil": 33.86644073677434
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.715,
-        "lucro_mil": 34.03067096580112
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.72,
-        "lucro_mil": 34.182589246764266
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.725,
-        "lucro_mil": 34.4979910847102
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.73,
-        "lucro_mil": 34.79537640769897
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.735,
-        "lucro_mil": 34.794794707698976
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.74,
-        "lucro_mil": 35.0525274178553
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.745,
-        "lucro_mil": 35.05194571785528
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.75,
-        "lucro_mil": 35.224286847574575
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.755,
-        "lucro_mil": 35.22370514757457
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.76,
-        "lucro_mil": 35.223123447574565
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.765,
-        "lucro_mil": 35.33712534071938
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.77,
-        "lucro_mil": 35.69059767235601
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.775,
-        "lucro_mil": 36.14366697913418
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.78,
-        "lucro_mil": 36.14308527913419
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.785,
-        "lucro_mil": 36.432104723176074
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.79,
-        "lucro_mil": 36.61515305662107
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.795,
-        "lucro_mil": 36.76739165425364
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.8,
-        "lucro_mil": 36.766809954253645
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.805,
-        "lucro_mil": 36.88017733159117
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.81,
-        "lucro_mil": 37.38878482426414
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.8150000000000001,
-        "lucro_mil": 37.67344173006508
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.8200000000000001,
-        "lucro_mil": 38.06617893695783
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.8250000000000001,
-        "lucro_mil": 38.29115182471126
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.8300000000000001,
-        "lucro_mil": 38.290570124711245
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.835,
-        "lucro_mil": 38.289988424711254
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.84,
-        "lucro_mil": 38.18381509266797
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.845,
-        "lucro_mil": 38.095262804403944
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.85,
-        "lucro_mil": 38.00465285288269
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.855,
-        "lucro_mil": 38.15798005488567
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.86,
-        "lucro_mil": 38.57829267840345
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.865,
-        "lucro_mil": 38.57771097840344
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.87,
-        "lucro_mil": 38.71901410162171
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.875,
-        "lucro_mil": 38.60992862571348
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.88,
-        "lucro_mil": 38.60934692571348
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.885,
-        "lucro_mil": 38.76136667068178
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.89,
-        "lucro_mil": 38.76078497068178
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.895,
-        "lucro_mil": 38.65337424183635
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.9,
-        "lucro_mil": 39.1597965464824
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.905,
-        "lucro_mil": 39.2012233749947
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.91,
-        "lucro_mil": 39.2672694768759
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.915,
-        "lucro_mil": 39.26668777687591
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.92,
-        "lucro_mil": 39.187746423418254
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.925,
-        "lucro_mil": 39.499417511975494
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.93,
-        "lucro_mil": 39.30215270623164
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.935,
-        "lucro_mil": 39.344266685339896
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.9400000000000001,
-        "lucro_mil": 38.939405557572684
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.9450000000000001,
-        "lucro_mil": 38.76284419174965
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.9500000000000001,
-        "lucro_mil": 38.48941682691202
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.9550000000000001,
-        "lucro_mil": 38.397699081971055
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.96,
-        "lucro_mil": 38.28783681317046
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.965,
-        "lucro_mil": 38.15771177130237
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.97,
-        "lucro_mil": 37.45182778500954
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.975,
-        "lucro_mil": 36.57813065442583
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.98,
-        "lucro_mil": 35.303138248274024
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.985,
-        "lucro_mil": 33.93488639326831
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.99,
-        "lucro_mil": 32.67144095362007
-      },
-      {
-        "Política": "Por risco",
-        "frac": 0.995,
-        "lucro_mil": 31.366345708786877
-      },
-      {
-        "Política": "Por risco",
-        "frac": 1.0,
-        "lucro_mil": 29.977858798828308
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.0,
-        "lucro_mil": 0.0
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.005,
-        "lucro_mil": 0.7435762751457102
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.01,
-        "lucro_mil": 1.5490198090154317
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.015,
-        "lucro_mil": 2.2245613631009404
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.02,
-        "lucro_mil": 3.420592883724427
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.025,
-        "lucro_mil": 4.472075196528779
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.03,
-        "lucro_mil": 4.9271680277600955
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.035,
-        "lucro_mil": 5.864488265385222
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.04,
-        "lucro_mil": 6.543354204227063
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.045,
-        "lucro_mil": 7.131104041174043
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.05,
-        "lucro_mil": 7.87148390780252
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.055,
-        "lucro_mil": 7.87090220780252
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.06,
-        "lucro_mil": 8.161510033781092
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.065,
-        "lucro_mil": 8.699500285524955
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.07,
-        "lucro_mil": 8.965946270571942
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.075,
-        "lucro_mil": 9.43979909901597
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.08,
-        "lucro_mil": 10.33146693095052
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.085,
-        "lucro_mil": 10.658812744686571
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.09,
-        "lucro_mil": 11.035919306166722
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.095,
-        "lucro_mil": 11.447271676357778
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.1,
-        "lucro_mil": 11.642801505052265
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.105,
-        "lucro_mil": 12.125217441054756
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.11,
-        "lucro_mil": 13.139121733276344
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.115,
-        "lucro_mil": 13.487380537667422
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.12,
-        "lucro_mil": 13.726799088230154
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.125,
-        "lucro_mil": 13.968444710885738
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.13,
-        "lucro_mil": 13.97372036004696
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.135,
-        "lucro_mil": 14.122519227726048
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.14,
-        "lucro_mil": 14.243731347744442
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.145,
-        "lucro_mil": 15.115725382760298
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.15,
-        "lucro_mil": 15.254656762802036
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.155,
-        "lucro_mil": 15.61342135813931
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.16,
-        "lucro_mil": 15.901120574676927
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.165,
-        "lucro_mil": 16.416313465514744
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.17,
-        "lucro_mil": 16.752893676823106
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.17500000000000002,
-        "lucro_mil": 17.268702712595594
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.18,
-        "lucro_mil": 17.43892577547107
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.185,
-        "lucro_mil": 17.582824291660227
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.19,
-        "lucro_mil": 18.39764455151857
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.195,
-        "lucro_mil": 18.397062851518573
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.2,
-        "lucro_mil": 18.696672481939906
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.20500000000000002,
-        "lucro_mil": 19.119729555599616
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.21,
-        "lucro_mil": 19.119147855599618
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.215,
-        "lucro_mil": 19.740842368752165
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.22,
-        "lucro_mil": 19.859491553340884
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.225,
-        "lucro_mil": 20.008372949766112
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.23,
-        "lucro_mil": 20.14724343445953
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.23500000000000001,
-        "lucro_mil": 20.64705128216271
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.24,
-        "lucro_mil": 21.083117039447387
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.245,
-        "lucro_mil": 21.08253533944739
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.25,
-        "lucro_mil": 21.081953639447388
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.255,
-        "lucro_mil": 21.538537498920913
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.26,
-        "lucro_mil": 21.79671015229401
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.265,
-        "lucro_mil": 22.296452773571424
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.27,
-        "lucro_mil": 22.29991758719285
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.275,
-        "lucro_mil": 22.596980596189248
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.28,
-        "lucro_mil": 22.89247318091747
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.28500000000000003,
-        "lucro_mil": 23.011670965311026
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.29,
-        "lucro_mil": 23.12507134894041
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.295,
-        "lucro_mil": 23.49956792624825
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.3,
-        "lucro_mil": 24.123477609762165
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.305,
-        "lucro_mil": 24.713955448227157
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.31,
-        "lucro_mil": 24.885150986664136
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.315,
-        "lucro_mil": 24.884569286664135
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.32,
-        "lucro_mil": 25.000545657390397
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.325,
-        "lucro_mil": 25.36621580795478
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.33,
-        "lucro_mil": 25.493011873127198
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.335,
-        "lucro_mil": 25.4924301731272
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.34,
-        "lucro_mil": 25.746123336101945
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.34500000000000003,
-        "lucro_mil": 26.053282901460527
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.35000000000000003,
-        "lucro_mil": 26.398837477913332
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.355,
-        "lucro_mil": 26.511351958016807
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.36,
-        "lucro_mil": 27.006819109078734
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.365,
-        "lucro_mil": 27.020151106143867
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.37,
-        "lucro_mil": 27.29971471842776
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.375,
-        "lucro_mil": 27.616635277199244
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.38,
-        "lucro_mil": 28.168051660821465
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.385,
-        "lucro_mil": 28.512415300969494
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.39,
-        "lucro_mil": 28.634505142962322
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.395,
-        "lucro_mil": 28.87239852486047
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.4,
-        "lucro_mil": 28.871816824860463
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.405,
-        "lucro_mil": 28.991319436646446
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.41000000000000003,
-        "lucro_mil": 28.990737736646448
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.41500000000000004,
-        "lucro_mil": 28.99015603664645
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.42,
-        "lucro_mil": 29.10279159094764
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.425,
-        "lucro_mil": 29.252661773113044
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.43,
-        "lucro_mil": 29.658546903802602
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.435,
-        "lucro_mil": 29.81401157255954
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.44,
-        "lucro_mil": 29.92718457676345
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.445,
-        "lucro_mil": 30.346655076521426
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.45,
-        "lucro_mil": 30.46790094943936
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.455,
-        "lucro_mil": 30.768064074604865
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.46,
-        "lucro_mil": 31.2860676131735
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.465,
-        "lucro_mil": 31.414486196666854
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.47000000000000003,
-        "lucro_mil": 31.6483932814995
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.47500000000000003,
-        "lucro_mil": 31.796362734116695
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.48,
-        "lucro_mil": 32.080387095008426
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.485,
-        "lucro_mil": 32.67447076257875
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.49,
-        "lucro_mil": 32.78430835786921
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.495,
-        "lucro_mil": 32.93026441176868
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.5,
-        "lucro_mil": 32.92968271176868
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.505,
-        "lucro_mil": 33.684037263220546
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.51,
-        "lucro_mil": 34.08544170101912
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.515,
-        "lucro_mil": 34.084860001019116
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.52,
-        "lucro_mil": 34.08427830101912
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.525,
-        "lucro_mil": 34.20274811595451
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.53,
-        "lucro_mil": 34.202166415954515
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.535,
-        "lucro_mil": 34.31684339530025
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.54,
-        "lucro_mil": 34.487924068047796
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.545,
-        "lucro_mil": 34.65507939822802
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.55,
-        "lucro_mil": 34.79849944862874
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.555,
-        "lucro_mil": 34.91105865190142
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.56,
-        "lucro_mil": 34.91047695190141
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.5650000000000001,
-        "lucro_mil": 34.9098952519014
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.5700000000000001,
-        "lucro_mil": 35.17115045276622
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.5750000000000001,
-        "lucro_mil": 35.4872529651846
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.58,
-        "lucro_mil": 35.751592914795324
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.585,
-        "lucro_mil": 35.8676867601156
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.59,
-        "lucro_mil": 36.02326289401761
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.595,
-        "lucro_mil": 36.1641308666443
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.6,
-        "lucro_mil": 36.16354916664429
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.605,
-        "lucro_mil": 36.36970651109415
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.61,
-        "lucro_mil": 36.36912481109414
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.615,
-        "lucro_mil": 36.521624929100966
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.62,
-        "lucro_mil": 36.817583980981766
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.625,
-        "lucro_mil": 36.848512290303645
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.63,
-        "lucro_mil": 36.84793059030365
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.635,
-        "lucro_mil": 37.012160819330454
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.64,
-        "lucro_mil": 37.16407910029359
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.645,
-        "lucro_mil": 37.281277860451176
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.65,
-        "lucro_mil": 37.69060938851172
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.655,
-        "lucro_mil": 37.80733729000196
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.66,
-        "lucro_mil": 37.806755590001956
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.665,
-        "lucro_mil": 38.258208071686425
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.67,
-        "lucro_mil": 38.55029053650018
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.675,
-        "lucro_mil": 38.5497088365002
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.68,
-        "lucro_mil": 38.66144586518796
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.685,
-        "lucro_mil": 38.66086416518795
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.6900000000000001,
-        "lucro_mil": 38.69375460180265
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.6950000000000001,
-        "lucro_mil": 38.7762594780741
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.7000000000000001,
-        "lucro_mil": 38.9229927652609
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.705,
-        "lucro_mil": 39.197606672580775
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.71,
-        "lucro_mil": 39.541861558369334
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.715,
-        "lucro_mil": 39.7649324845282
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.72,
-        "lucro_mil": 39.76435078452819
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.725,
-        "lucro_mil": 39.76376908452819
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.73,
-        "lucro_mil": 40.02438986709884
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.735,
-        "lucro_mil": 40.13755180143859
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.74,
-        "lucro_mil": 40.28979039907116
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.745,
-        "lucro_mil": 40.40167599021552
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.75,
-        "lucro_mil": 40.401094290215525
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.755,
-        "lucro_mil": 40.909311632373814
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.76,
-        "lucro_mil": 41.066563342565296
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.765,
-        "lucro_mil": 41.30526706561468
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.77,
-        "lucro_mil": 41.453432851778636
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.775,
-        "lucro_mil": 41.937839014005434
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.78,
-        "lucro_mil": 42.225412696539316
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.785,
-        "lucro_mil": 42.37549957117949
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.79,
-        "lucro_mil": 42.37491787117948
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.795,
-        "lucro_mil": 42.374336171179465
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.8,
-        "lucro_mil": 42.37375447117946
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.805,
-        "lucro_mil": 42.37317277117946
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.81,
-        "lucro_mil": 42.463565504829795
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.8150000000000001,
-        "lucro_mil": 42.48578123411031
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.8200000000000001,
-        "lucro_mil": 42.6391084361133
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.8250000000000001,
-        "lucro_mil": 43.040810266364424
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.8300000000000001,
-        "lucro_mil": 43.371978919453475
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.835,
-        "lucro_mil": 43.556833560271684
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.84,
-        "lucro_mil": 43.86577976283473
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.845,
-        "lucro_mil": 43.86519806283473
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.85,
-        "lucro_mil": 43.86461636283474
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.855,
-        "lucro_mil": 44.13058518514056
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.86,
-        "lucro_mil": 44.13000348514056
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.865,
-        "lucro_mil": 44.12942178514057
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.87,
-        "lucro_mil": 44.27265862852855
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.875,
-        "lucro_mil": 44.41854483569948
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.88,
-        "lucro_mil": 44.41796313569947
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.885,
-        "lucro_mil": 44.533065709098715
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.89,
-        "lucro_mil": 44.53248400909871
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.895,
-        "lucro_mil": 44.956633590525435
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.9,
-        "lucro_mil": 45.01527145759268
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.905,
-        "lucro_mil": 45.09603813024352
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.91,
-        "lucro_mil": 45.24917178355166
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.915,
-        "lucro_mil": 45.248590083551655
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.92,
-        "lucro_mil": 45.248008383551664
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.925,
-        "lucro_mil": 45.247426683551666
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.93,
-        "lucro_mil": 45.24684498355167
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.935,
-        "lucro_mil": 45.24626328355167
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.9400000000000001,
-        "lucro_mil": 45.424023131699435
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.9450000000000001,
-        "lucro_mil": 44.528151985335484
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.9500000000000001,
-        "lucro_mil": 43.155944665264016
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.9550000000000001,
-        "lucro_mil": 41.86837993680716
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.96,
-        "lucro_mil": 40.76450183566046
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.965,
-        "lucro_mil": 39.569547102154324
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.97,
-        "lucro_mil": 38.273976989440094
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.975,
-        "lucro_mil": 37.00224308598984
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.98,
-        "lucro_mil": 35.72282517348162
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.985,
-        "lucro_mil": 34.36108194371648
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.99,
-        "lucro_mil": 33.1462471660378
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 0.995,
-        "lucro_mil": 31.63185575944724
-      },
-      {
-        "Política": "π (uplift do estrato × risco)",
-        "frac": 1.0,
-        "lucro_mil": 29.977858798828283
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.0,
-        "lucro_mil": 0.0
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.005,
-        "lucro_mil": 0.14988929399414153
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.01,
-        "lucro_mil": 0.29977858798828305
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.015,
-        "lucro_mil": 0.4496678819824246
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.02,
-        "lucro_mil": 0.5995571759765661
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.025,
-        "lucro_mil": 0.7494464699707077
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.03,
-        "lucro_mil": 0.8993357639648492
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.035,
-        "lucro_mil": 1.0492250579589908
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.04,
-        "lucro_mil": 1.1991143519531322
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.045,
-        "lucro_mil": 1.3490036459472738
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.05,
-        "lucro_mil": 1.4988929399414155
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.055,
-        "lucro_mil": 1.648782233935557
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.06,
-        "lucro_mil": 1.7986715279296983
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.065,
-        "lucro_mil": 1.94856082192384
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.07,
-        "lucro_mil": 2.0984501159179816
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.075,
-        "lucro_mil": 2.248339409912123
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.08,
-        "lucro_mil": 2.3982287039062644
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.085,
-        "lucro_mil": 2.5481179979004063
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.09,
-        "lucro_mil": 2.6980072918945477
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.095,
-        "lucro_mil": 2.847896585888689
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.1,
-        "lucro_mil": 2.997785879882831
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.105,
-        "lucro_mil": 3.1476751738769724
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.11,
-        "lucro_mil": 3.297564467871114
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.115,
-        "lucro_mil": 3.447453761865255
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.12,
-        "lucro_mil": 3.5973430558593966
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.125,
-        "lucro_mil": 3.7472323498535385
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.13,
-        "lucro_mil": 3.89712164384768
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.135,
-        "lucro_mil": 4.047010937841822
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.14,
-        "lucro_mil": 4.196900231835963
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.145,
-        "lucro_mil": 4.346789525830104
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.15,
-        "lucro_mil": 4.496678819824246
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.155,
-        "lucro_mil": 4.646568113818387
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.16,
-        "lucro_mil": 4.796457407812529
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.165,
-        "lucro_mil": 4.946346701806672
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.17,
-        "lucro_mil": 5.0962359958008125
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.17500000000000002,
-        "lucro_mil": 5.246125289794954
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.18,
-        "lucro_mil": 5.396014583789095
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.185,
-        "lucro_mil": 5.545903877783236
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.19,
-        "lucro_mil": 5.695793171777378
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.195,
-        "lucro_mil": 5.84568246577152
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.2,
-        "lucro_mil": 5.995571759765662
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.20500000000000002,
-        "lucro_mil": 6.145461053759804
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.21,
-        "lucro_mil": 6.295350347753945
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.215,
-        "lucro_mil": 6.445239641748086
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.22,
-        "lucro_mil": 6.595128935742228
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.225,
-        "lucro_mil": 6.7450182297363686
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.23,
-        "lucro_mil": 6.89490752373051
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.23500000000000001,
-        "lucro_mil": 7.044796817724653
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.24,
-        "lucro_mil": 7.194686111718793
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.245,
-        "lucro_mil": 7.344575405712935
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.25,
-        "lucro_mil": 7.494464699707077
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.255,
-        "lucro_mil": 7.644353993701218
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.26,
-        "lucro_mil": 7.79424328769536
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.265,
-        "lucro_mil": 7.944132581689502
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.27,
-        "lucro_mil": 8.094021875683644
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.275,
-        "lucro_mil": 8.243911169677785
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.28,
-        "lucro_mil": 8.393800463671926
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.28500000000000003,
-        "lucro_mil": 8.543689757666069
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.29,
-        "lucro_mil": 8.693579051660208
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.295,
-        "lucro_mil": 8.84346834565435
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.3,
-        "lucro_mil": 8.993357639648492
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.305,
-        "lucro_mil": 9.143246933642633
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.31,
-        "lucro_mil": 9.293136227636774
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.315,
-        "lucro_mil": 9.443025521630917
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.32,
-        "lucro_mil": 9.592914815625058
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.325,
-        "lucro_mil": 9.7428041096192
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.33,
-        "lucro_mil": 9.892693403613343
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.335,
-        "lucro_mil": 10.042582697607484
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.34,
-        "lucro_mil": 10.192471991601625
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.34500000000000003,
-        "lucro_mil": 10.342361285595768
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.35000000000000003,
-        "lucro_mil": 10.492250579589909
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.355,
-        "lucro_mil": 10.642139873584048
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.36,
-        "lucro_mil": 10.79202916757819
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.365,
-        "lucro_mil": 10.941918461572332
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.37,
-        "lucro_mil": 11.091807755566473
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.375,
-        "lucro_mil": 11.241697049560615
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.38,
-        "lucro_mil": 11.391586343554756
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.385,
-        "lucro_mil": 11.541475637548897
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.39,
-        "lucro_mil": 11.69136493154304
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.395,
-        "lucro_mil": 11.841254225537183
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.4,
-        "lucro_mil": 11.991143519531324
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.405,
-        "lucro_mil": 12.141032813525467
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.41000000000000003,
-        "lucro_mil": 12.290922107519608
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.41500000000000004,
-        "lucro_mil": 12.440811401513749
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.42,
-        "lucro_mil": 12.59070069550789
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.425,
-        "lucro_mil": 12.74058998950203
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.43,
-        "lucro_mil": 12.890479283496171
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.435,
-        "lucro_mil": 13.040368577490314
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.44,
-        "lucro_mil": 13.190257871484455
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.445,
-        "lucro_mil": 13.340147165478596
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.45,
-        "lucro_mil": 13.490036459472737
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.455,
-        "lucro_mil": 13.63992575346688
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.46,
-        "lucro_mil": 13.78981504746102
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.465,
-        "lucro_mil": 13.939704341455162
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.47000000000000003,
-        "lucro_mil": 14.089593635449306
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.47500000000000003,
-        "lucro_mil": 14.239482929443447
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.48,
-        "lucro_mil": 14.389372223437586
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.485,
-        "lucro_mil": 14.53926151743173
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.49,
-        "lucro_mil": 14.68915081142587
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.495,
-        "lucro_mil": 14.839040105420011
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.5,
-        "lucro_mil": 14.988929399414154
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.505,
-        "lucro_mil": 15.138818693408295
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.51,
-        "lucro_mil": 15.288707987402436
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.515,
-        "lucro_mil": 15.438597281396579
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.52,
-        "lucro_mil": 15.58848657539072
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.525,
-        "lucro_mil": 15.73837586938486
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.53,
-        "lucro_mil": 15.888265163379003
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.535,
-        "lucro_mil": 16.038154457373146
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.54,
-        "lucro_mil": 16.18804375136729
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.545,
-        "lucro_mil": 16.337933045361428
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.55,
-        "lucro_mil": 16.48782233935557
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.555,
-        "lucro_mil": 16.63771163334971
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.56,
-        "lucro_mil": 16.787600927343853
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.5650000000000001,
-        "lucro_mil": 16.937490221337995
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.5700000000000001,
-        "lucro_mil": 17.087379515332138
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.5750000000000001,
-        "lucro_mil": 17.237268809326277
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.58,
-        "lucro_mil": 17.387158103320417
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.585,
-        "lucro_mil": 17.53704739731456
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.59,
-        "lucro_mil": 17.6869366913087
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.595,
-        "lucro_mil": 17.836825985302845
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.6,
-        "lucro_mil": 17.986715279296984
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.605,
-        "lucro_mil": 18.136604573291127
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.61,
-        "lucro_mil": 18.286493867285266
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.615,
-        "lucro_mil": 18.43638316127941
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.62,
-        "lucro_mil": 18.586272455273548
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.625,
-        "lucro_mil": 18.73616174926769
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.63,
-        "lucro_mil": 18.886051043261833
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.635,
-        "lucro_mil": 19.035940337255976
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.64,
-        "lucro_mil": 19.185829631250115
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.645,
-        "lucro_mil": 19.335718925244258
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.65,
-        "lucro_mil": 19.4856082192384
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.655,
-        "lucro_mil": 19.63549751323254
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.66,
-        "lucro_mil": 19.785386807226686
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.665,
-        "lucro_mil": 19.935276101220825
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.67,
-        "lucro_mil": 20.08516539521497
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.675,
-        "lucro_mil": 20.235054689209107
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.68,
-        "lucro_mil": 20.38494398320325
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.685,
-        "lucro_mil": 20.53483327719739
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.6900000000000001,
-        "lucro_mil": 20.684722571191536
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.6950000000000001,
-        "lucro_mil": 20.834611865185675
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.7000000000000001,
-        "lucro_mil": 20.984501159179818
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.705,
-        "lucro_mil": 21.134390453173953
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.71,
-        "lucro_mil": 21.284279747168096
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.715,
-        "lucro_mil": 21.43416904116224
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.72,
-        "lucro_mil": 21.58405833515638
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.725,
-        "lucro_mil": 21.733947629150524
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.73,
-        "lucro_mil": 21.883836923144663
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.735,
-        "lucro_mil": 22.033726217138806
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.74,
-        "lucro_mil": 22.183615511132945
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.745,
-        "lucro_mil": 22.333504805127088
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.75,
-        "lucro_mil": 22.48339409912123
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.755,
-        "lucro_mil": 22.633283393115374
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.76,
-        "lucro_mil": 22.783172687109513
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.765,
-        "lucro_mil": 22.933061981103656
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.77,
-        "lucro_mil": 23.082951275097795
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.775,
-        "lucro_mil": 23.232840569091938
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.78,
-        "lucro_mil": 23.38272986308608
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.785,
-        "lucro_mil": 23.532619157080223
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.79,
-        "lucro_mil": 23.682508451074366
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.795,
-        "lucro_mil": 23.832397745068505
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.8,
-        "lucro_mil": 23.982287039062648
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.805,
-        "lucro_mil": 24.132176333056787
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.81,
-        "lucro_mil": 24.282065627050933
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.8150000000000001,
-        "lucro_mil": 24.431954921045072
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.8200000000000001,
-        "lucro_mil": 24.581844215039215
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.8250000000000001,
-        "lucro_mil": 24.731733509033354
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.8300000000000001,
-        "lucro_mil": 24.881622803027497
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.835,
-        "lucro_mil": 25.031512097021633
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.84,
-        "lucro_mil": 25.18140139101578
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.845,
-        "lucro_mil": 25.331290685009918
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.85,
-        "lucro_mil": 25.48117997900406
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.855,
-        "lucro_mil": 25.6310692729982
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.86,
-        "lucro_mil": 25.780958566992343
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.865,
-        "lucro_mil": 25.930847860986486
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.87,
-        "lucro_mil": 26.08073715498063
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.875,
-        "lucro_mil": 26.23062644897477
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.88,
-        "lucro_mil": 26.38051574296891
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.885,
-        "lucro_mil": 26.530405036963053
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.89,
-        "lucro_mil": 26.680294330957192
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.895,
-        "lucro_mil": 26.830183624951335
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.9,
-        "lucro_mil": 26.980072918945474
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.905,
-        "lucro_mil": 27.12996221293962
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.91,
-        "lucro_mil": 27.27985150693376
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.915,
-        "lucro_mil": 27.429740800927902
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.92,
-        "lucro_mil": 27.57963009492204
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.925,
-        "lucro_mil": 27.729519388916184
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.93,
-        "lucro_mil": 27.879408682910324
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.935,
-        "lucro_mil": 28.02929797690447
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.9400000000000001,
-        "lucro_mil": 28.179187270898613
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.9450000000000001,
-        "lucro_mil": 28.329076564892752
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.9500000000000001,
-        "lucro_mil": 28.478965858886895
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.9550000000000001,
-        "lucro_mil": 28.628855152881034
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.96,
-        "lucro_mil": 28.778744446875173
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.965,
-        "lucro_mil": 28.928633740869316
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.97,
-        "lucro_mil": 29.07852303486346
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.975,
-        "lucro_mil": 29.228412328857598
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.98,
-        "lucro_mil": 29.37830162285174
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.985,
-        "lucro_mil": 29.52819091684588
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.99,
-        "lucro_mil": 29.678080210840022
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 0.995,
-        "lucro_mil": 29.827969504834165
-      },
-      {
-        "Política": "Todos (sem ordem)",
-        "frac": 1.0,
-        "lucro_mil": 29.977858798828308
-      }
-    ],
-    "data-f1a01548d822a3c1bf9b8081802da39b": [
-      {
-        "Política": "Por risco",
-        "frac": 0.9240408633240402,
-        "lucro_mil": 39.49952909793637,
-        "rot": "pico: R$ 39,5 mil"
+        "frac": 0.9026512274141585,
+        "lucro_mil": 28.997820743887086,
+        "rot": "pico: R$ 29,0 mil"
       },
       {
         "Política": "π (uplift do estrato × risco)",
         "frac": 0.9358517046033153,
-        "lucro_mil": 45.42450574438588,
-        "rot": "pico: R$ 45,4 mil"
+        "lucro_mil": 39.980656378708375,
+        "rot": "pico: R$ 40,0 mil"
+      }
+    ],
+    "data-a0a55d106695e8d630baff0f16eee66d": [
+      {
+        "y": 0
       }
     ]
   },
@@ -3705,7 +3705,7 @@
       "Arena: coorte de 31/07, controle com peso IPW; lucro em 12 meses com p em nível [H] e premissas base",
       "Fonte: outputs/cache/arena_teste.parquet; premissas.json; results.json (campanha, backtest)"
     ],
-    "text": "A π lucra mais em toda a curva: pesa o uplift do estrato e deixa o 'não perturbe' fora da fila"
+    "text": "A π lucra mais em toda a curva: o ganho vem do estrato, que deixa o 'não perturbe' fora da fila"
   },
   "vconcat": [
     {
@@ -3728,7 +3728,7 @@
         },
         {
           "data": {
-            "name": "data-eb8bb0a465f734a1c4bba19159dd82ac"
+            "name": "data-58fe015de7d71c9519b4db52799cd0fc"
           },
           "encoding": {
             "color": {
@@ -3785,7 +3785,7 @@
         },
         {
           "data": {
-            "name": "data-f1a01548d822a3c1bf9b8081802da39b"
+            "name": "data-831a3ba1a0a493172baf8da9cae569d0"
           },
           "encoding": {
             "color": {
@@ -3822,7 +3822,7 @@
         },
         {
           "data": {
-            "name": "data-f1a01548d822a3c1bf9b8081802da39b"
+            "name": "data-831a3ba1a0a493172baf8da9cae569d0"
           },
           "encoding": {
             "color": {
@@ -3874,7 +3874,7 @@
           "field": "Destino",
           "legend": {
             "orient": "top",
-            "title": "Destinos de Siegel"
+            "title": "Destinos de Siegel (implícitos pelas premissas)"
           },
           "scale": {
             "domain": [

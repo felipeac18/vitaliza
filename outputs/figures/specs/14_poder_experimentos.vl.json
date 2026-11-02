@@ -56,716 +56,716 @@
     }
   },
   "datasets": {
-    "data-191579eab7df50c4a78ff3e75baf2bce": [
+    "data-0a70a08f49f59600d9b1ad53f16ae166": [
       {
         "efeito_pp": 0.0,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
         "poder": 0.05
       },
       {
         "efeito_pp": 0.1,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.051599230715310834
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.05046493104658427
       },
       {
         "efeito_pp": 0.2,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.056440779379054486
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.0529411252175737
       },
       {
         "efeito_pp": 0.3,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.06461678913989721
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.05744889314582716
       },
       {
         "efeito_pp": 0.4,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.07624850707978255
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.06402378867810926
       },
       {
         "efeito_pp": 0.5,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.09147439421153149
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.07271526213734764
       },
       {
         "efeito_pp": 0.6,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.11043357099194774
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.08358392650060137
       },
       {
         "efeito_pp": 0.7000000000000001,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.1332456075324478
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.09669749151276073
       },
       {
         "efeito_pp": 0.8,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.15998807297742543
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.11212548646328857
       },
       {
         "efeito_pp": 0.9000000000000001,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.19067360148401463
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.12993295844949493
       },
       {
         "efeito_pp": 1.0,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.22522846983560643
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.15017339736637622
       },
       {
         "efeito_pp": 1.0999999999999999,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.26347477072613984
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.17288119899031035
       },
       {
         "efeito_pp": 1.2,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.3051181697001208
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.19806403012740195
       },
       {
         "efeito_pp": 1.3,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.3497429309353447
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.2256955010405745
       },
       {
         "efeito_pp": 1.4000000000000001,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.3968153881268811
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.25570857597520147
       },
       {
         "efeito_pp": 1.5,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.4456963498627843
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.28799015816783713
       },
       {
         "efeito_pp": 1.6,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.4956621211827799
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.3223772671787451
       },
       {
         "efeito_pp": 1.7000000000000002,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.5459329767962708
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.3586551805794644
       },
       {
         "efeito_pp": 1.8000000000000003,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.5957071352471413
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.3965578373347689
       },
       {
         "efeito_pp": 1.9,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.6441976585713907
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.43577069716929556
       },
       {
         "efeito_pp": 2.0,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.6906693272825288
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.4759361219488149
       },
       {
         "efeito_pp": 2.1,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.7344724762786696
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.5166611976581743
       },
       {
         "efeito_pp": 2.1999999999999997,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.7750710439403741
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.557527757772649
       },
       {
         "efeito_pp": 2.3,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.8120626589690189
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.5981042119567619
       },
       {
         "efeito_pp": 2.4,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.8451893982461095
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.637958640955903
       },
       {
         "efeito_pp": 2.5,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.8743387908515321
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.676672502611713
       },
       {
         "efeito_pp": 2.6,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.8995355967926482
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.7138542175509314
       },
       {
         "efeito_pp": 2.7,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.9209257334233335
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.7491518762752731
       },
       {
         "efeito_pp": 2.8000000000000003,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.9387543574388325
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.7822643383061763
       },
       {
         "efeito_pp": 2.9000000000000004,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.9533404702684677
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.8129500799728078
       },
       {
         "efeito_pp": 3.0,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.9650504776822678
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.8410332860737608
       },
       {
         "efeito_pp": 3.1,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.9742729223784204
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.866406862127128
       },
       {
         "efeito_pp": 3.2,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.9813961797629991
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.8890322535134707
       },
       {
         "efeito_pp": 3.3000000000000003,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.9867903443107273
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.9089361772683122
       },
       {
         "efeito_pp": 3.4000000000000004,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.9907939270563536
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.92620458175111
       },
       {
         "efeito_pp": 3.5000000000000004,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.9937054169725912
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.9409743296847936
       },
       {
         "efeito_pp": 3.6000000000000005,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.9957792942069744
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.9534232347747014
       },
       {
         "efeito_pp": 3.6999999999999997,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.9972257594131526
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.9637591597601699
       },
       {
         "efeito_pp": 3.8,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.9982132715882028
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.9722088990174628
       },
       {
         "efeito_pp": 3.9,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.9988729542508424
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.9790075232010665
       },
       {
         "efeito_pp": 4.0,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.9993040072137732
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.9843887648403268
       },
       {
         "efeito_pp": 4.1000000000000005,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.9995794110762091
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.9885768855662089
       },
       {
         "efeito_pp": 4.2,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.9997513958767609
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.9917803044536673
       },
       {
         "efeito_pp": 4.300000000000001,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.9998563316083542
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.9941871007690726
       },
       {
         "efeito_pp": 4.3999999999999995,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.9999188630348813
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.9959623500716852
       },
       {
         "efeito_pp": 4.5,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.9999552410308395
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.9972471239190965
       },
       {
         "efeito_pp": 4.6,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.9999758931197162
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.9981588896581037
       },
       {
         "efeito_pp": 4.7,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.9999873294985612
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.9987929920696177
       },
       {
         "efeito_pp": 4.8,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.9999935042869379
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.9992248820628752
       },
       {
         "efeito_pp": 4.9,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.9999967534329989
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.9995127740405779
       },
       {
         "efeito_pp": 5.0,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.9999984188745994
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.999700454925788
       },
       {
         "efeito_pp": 5.1000000000000005,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.9999992500575388
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.9998200247104528
       },
       {
         "efeito_pp": 5.2,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.99999965375808
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.9998944114076587
       },
       {
         "efeito_pp": 5.3,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.999999844479845
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.9999395644223086
       },
       {
         "efeito_pp": 5.4,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.9999999320782453
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.9999662836456032
       },
       {
         "efeito_pp": 5.5,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.9999999711729309
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.9999816834835
       },
       {
         "efeito_pp": 5.6000000000000005,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.9999999881174482
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.9999903203041066
       },
       {
         "efeito_pp": 5.7,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.999999995245787
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.999995029064564
       },
       {
         "efeito_pp": 5.800000000000001,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.9999999981548026
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.9999975220617343
       },
       {
         "efeito_pp": 5.9,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.9999999993057256
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.9999988023967208
       },
       {
         "efeito_pp": 6.0,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.9999999997469157
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.9999994395021721
       },
       {
         "efeito_pp": 6.1,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.9999999999106778
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.9999997463037568
       },
       {
         "efeito_pp": 6.2,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.9999999999694985
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.9999998890967223
       },
       {
         "efeito_pp": 6.3,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.9999999999899296
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.9999999532432415
       },
       {
         "efeito_pp": 6.4,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.9999999999967876
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.9999999810172309
       },
       {
         "efeito_pp": 6.5,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.9999999999990107
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.9999999925903278
       },
       {
         "efeito_pp": 6.6000000000000005,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.999999999999706
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.9999999972239151
       },
       {
         "efeito_pp": 6.7,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.9999999999999158
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.9999999990034734
       },
       {
         "efeito_pp": 6.800000000000001,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.9999999999999768
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.999999999657902
       },
       {
         "efeito_pp": 6.9,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.9999999999999938
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.9999999998879138
       },
       {
         "efeito_pp": 7.000000000000001,
-        "exp": "E1 · cupom − desafio (P1, 50/50)",
-        "poder": 0.9999999999999984
+        "exp": "E1 · cupom − desafio (P1, 80/20)",
+        "poder": 0.9999999999650235
       },
       {
         "efeito_pp": 0.0,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.05
+        "poder": 0.050000000000000024
       },
       {
         "efeito_pp": 0.1,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.05109883297326552
+        "poder": 0.05105276104100909
       },
       {
         "efeito_pp": 0.2,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.054365375429681895
+        "poder": 0.05426447613004179
       },
       {
         "efeito_pp": 0.3,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.05977017797557023
+        "poder": 0.05960382762478384
       },
       {
         "efeito_pp": 0.4,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.06729751175487331
+        "poder": 0.06705350755691947
       },
       {
         "efeito_pp": 0.5,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.07694074297769322
+        "poder": 0.07660570197533352
       },
       {
         "efeito_pp": 0.6,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.08869709141358
+        "poder": 0.08825694060981089
       },
       {
         "efeito_pp": 0.7000000000000001,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.10256212136534305
+        "poder": 0.10200265631976854
       },
       {
         "efeito_pp": 0.8,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.1185242937243703
+        "poder": 0.11783177965729574
       },
       {
         "efeito_pp": 0.9000000000000001,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.136559876621463
+        "poder": 0.13572166380693437
       },
       {
         "efeito_pp": 1.0,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.15662847185597378
+        "poder": 0.155633596078259
       },
       {
         "efeito_pp": 1.0999999999999999,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.17866936666821076
+        "poder": 0.1775091059219572
       },
       {
         "efeito_pp": 1.2,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.20259886757611575
+        "poder": 0.20126722808598901
       },
       {
         "efeito_pp": 1.3,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.22830871712055534
+        "poder": 0.2268028251080092
       },
       {
         "efeito_pp": 1.4000000000000001,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.2556656377590788
+        "poder": 0.25398601804151
       },
       {
         "efeito_pp": 1.5,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.2845119921625001
+        "poder": 0.282662720374543
       },
       {
         "efeito_pp": 1.6,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.31466749808443717
+        "poder": 0.3126562197165347
       },
       {
         "efeito_pp": 1.7000000000000002,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.34593189088208137
+        "poder": 0.34376970703519855
       },
       {
         "efeito_pp": 1.8000000000000003,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.3780883894387421
+        "poder": 0.3757896157727852
       },
       {
         "efeito_pp": 1.9,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.4109077930148254
+        "poder": 0.4084896044144671
       },
       {
         "efeito_pp": 2.0,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.44415301825884473
+        "poder": 0.44163499689579305
       },
       {
         "efeito_pp": 2.1,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.47758387751022857
+        "poder": 0.4749874859636779
       },
       {
         "efeito_pp": 2.1999999999999997,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.5109619013283305
+        "poder": 0.5083099050485106
       },
       {
         "efeito_pp": 2.3,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.5440550190765135
+        "poder": 0.5413708836568241
       },
       {
         "efeito_pp": 2.4,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.5766419301256428
+        "poder": 0.5739492186067457
       },
       {
         "efeito_pp": 2.5,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.6085160232319945
+        "poder": 0.6058378171100534
       },
       {
         "efeito_pp": 2.6,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.6394887310918094
+        "poder": 0.6368470960338096
       },
       {
         "efeito_pp": 2.7,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.6693922390946551
+        "poder": 0.666807752823838
       },
       {
         "efeito_pp": 2.8000000000000003,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.6980815000437426
+        "poder": 0.6955728557282812
       },
       {
         "efeito_pp": 2.9000000000000004,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.7254355383823466
+        "poder": 0.7230192324309547
       },
       {
         "efeito_pp": 3.0,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.7513580567934198
+        "poder": 0.7490481655115558
       },
       {
         "efeito_pp": 3.1,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.7757773837513506
+        "poder": 0.7735854290905848
       },
       {
         "efeito_pp": 3.2,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.7986458218582272
+        "poder": 0.7965807227057681
       },
       {
         "efeito_pp": 3.3000000000000003,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.8199384730895455
+        "poder": 0.8180065753500728
       },
       {
         "efeito_pp": 3.4000000000000004,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.839651628229881
+        "poder": 0.837856804447933
       },
       {
         "efeito_pp": 3.5000000000000004,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.8578008139149277
+        "poder": 0.856144621419186
       },
       {
         "efeito_pp": 3.6000000000000005,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.874418592176192
+        "poder": 0.8729004776937241
       },
       {
         "efeito_pp": 3.6999999999999997,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.8895522047631229
+        "poder": 0.8881697431064054
       },
       {
         "efeito_pp": 3.8,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.9032611484806794
+        "poder": 0.9020103031746314
       },
       {
         "efeito_pp": 3.9,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.9156147590877844
+        "poder": 0.9144901535766571
       },
       {
         "efeito_pp": 4.0,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.9266898707329521
+        "poder": 0.925685059973399
       },
       {
         "efeito_pp": 4.1000000000000005,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.9365686062104385
+        "poder": 0.93567633989913
       },
       {
         "efeito_pp": 4.2,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.9453363411931723
+        "poder": 0.9445488114806158
       },
       {
         "efeito_pp": 4.300000000000001,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.9530798736369398
+        "poder": 0.9523889418395691
       },
       {
         "efeito_pp": 4.3999999999999995,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.9598858182463915
+        "poder": 0.95928321669691
       },
       {
         "efeito_pp": 4.5,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.9658392356252282
+        "poder": 0.9653167423243347
       },
       {
         "efeito_pp": 4.6,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.9710224967639891
+        "poder": 0.970572081861026
       },
       {
         "efeito_pp": 4.7,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.9755143760052382
+        "poder": 0.9751283203050725
       },
       {
         "efeito_pp": 4.8,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.9793893596278027
+        "poder": 0.9790603462772096
       },
       {
         "efeito_pp": 4.9,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.9827171526881926
+        "poder": 0.9824383339325321
       },
       {
         "efeito_pp": 5.0,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.9855623636628746
+        "poder": 0.9853274050903211
       },
       {
         "efeito_pp": 5.1000000000000005,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.9879843446163344
+        "poder": 0.98778744963889
       },
       {
         "efeito_pp": 5.2,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.9900371639115898
+        "poder": 0.9898730813925635
       },
       {
         "efeito_pp": 5.3,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.991769688699445
+        "poder": 0.9916337066528398
       },
       {
         "efeito_pp": 5.4,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.9932257553828193
+        "poder": 0.9931136835695293
       },
       {
         "efeito_pp": 5.5,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.9944444077706105
+        "poder": 0.9943525518276578
       },
       {
         "efeito_pp": 5.6000000000000005,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.9954601845423542
+        "poder": 0.9953853140309986
       },
       {
         "efeito_pp": 5.7,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.9963034397891755
+        "poder": 0.9962427522593424
       },
       {
         "efeito_pp": 5.800000000000001,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.9970006826484911
+        "poder": 0.996951765510919
       },
       {
         "efeito_pp": 5.9,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.9975749243027959
+        "poder": 0.9975357159932955
       },
       {
         "efeito_pp": 6.0,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.9980460227826922
+        "poder": 0.9980147744079463
       },
       {
         "efeito_pp": 6.1,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.9984310180388358
+        "poder": 0.9984062564197436
       },
       {
         "efeito_pp": 6.2,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.9987444515840304
+        "poder": 0.9987249443670543
       },
       {
         "efeito_pp": 6.3,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.9989986666298257
+        "poder": 0.9989833899227296
       },
       {
         "efeito_pp": 6.4,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.999204086040526
+        "poder": 0.9991921948476369
       },
       {
         "efeito_pp": 6.5,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.9993694666018796
+        "poder": 0.9993602681851115
       },
       {
         "efeito_pp": 6.6000000000000005,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.9995021290611346
+        "poder": 0.9994950592346981
       },
       {
         "efeito_pp": 6.7,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.9996081641551147
+        "poder": 0.9996027664314251
       },
       {
         "efeito_pp": 6.800000000000001,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.9996926154232227
+        "poder": 0.99968852286174
       },
       {
         "efeito_pp": 6.9,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.9997596400247679
+        "poder": 0.9997565595908708
       },
       {
         "efeito_pp": 7.000000000000001,
         "exp": "E2 · WhatsApp − controle (R, 50/50)",
-        "poder": 0.999812649067553
+        "poder": 0.9998103482815062
       }
     ],
     "data-37393106e0989c370651b17f8c8873d1": [
@@ -773,10 +773,10 @@
         "y": 0.8
       }
     ],
-    "data-6537602d9767a841533d41b1e9c6e017": [
+    "data-b6ebd75b8a62f576df42924fe5696ef7": [
       {
-        "rot": "break-even do cupom (r = clique)",
-        "x": 6.262378040129455
+        "rot": "break-even do cupom (r base)",
+        "x": 4.555384264394473
       }
     ]
   },
@@ -784,13 +784,14 @@
   "layer": [
     {
       "data": {
-        "name": "data-191579eab7df50c4a78ff3e75baf2bce"
+        "name": "data-0a70a08f49f59600d9b1ad53f16ae166"
       },
       "encoding": {
         "color": {
           "field": "exp",
           "legend": {
             "direction": "vertical",
+            "labelLimit": 400,
             "orient": "bottom"
           },
           "scale": {
@@ -842,7 +843,7 @@
     },
     {
       "data": {
-        "name": "data-6537602d9767a841533d41b1e9c6e017"
+        "name": "data-b6ebd75b8a62f576df42924fe5696ef7"
       },
       "encoding": {
         "x": {
@@ -857,7 +858,7 @@
     },
     {
       "data": {
-        "name": "data-6537602d9767a841533d41b1e9c6e017"
+        "name": "data-b6ebd75b8a62f576df42924fe5696ef7"
       },
       "encoding": {
         "text": {
@@ -880,8 +881,8 @@
     }
   ],
   "title": {
-    "subtitle": "Base de 30/09, holdout de 10% retirado; α = 5% bicaudal",
-    "text": "E1 e E2 têm 80% de poder a partir de ~2,3 e ~3,2 p.p.; o cupom só paga acima de ~6 p.p."
+    "subtitle": "Base de 30/09, braços de politica.decidir (holdout de 10% fora); α = 5% bicaudal",
+    "text": "E1 e E2 têm 80% de poder a partir de 2,9 e 3,2 p.p.; o cupom só paga acima de 4,6 p.p."
   },
   "width": 560
 }

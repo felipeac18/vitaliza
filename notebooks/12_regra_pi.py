@@ -4,15 +4,18 @@
 # o **risco** ordena a fila e a **persona** só muda o tom. Todo número vem de `outputs/results.json` ou de
 # `premissas.json` (gerado por `tools/gerar_premissas.py`); premissas sem dado estão marcadas [H].
 #
-# - **(a)** Curva de lucro de 3 políticas na arena (teste fora do tempo, coorte de 31/07, controle, peso IPW).
+# - **(a)** Curva de lucro de 3 políticas na arena (teste fora do tempo, coorte de 31/07, controle, peso IPW), onde o
+#   modelo paga e como o custo de fadiga [H] move o corte.
 # - **(b)** Lucro π de cada motor do torneio (decisão 31), com IC bootstrap, menos o custo de inferência.
-# - **(c)** Aplicação à base de 30/09 (`outputs/cache/score_30_09.parquet`) → `outputs/cache/carteira_30_09.parquet`.
-# - **(d)** Sensibilidade: p em nível × p só para ordenar; r; φ; k.
+# - **(c)** Aplicação à base de 30/09 → `outputs/cache/carteira_30_09.parquet`, com o P&L em dois blocos (política ×
+#   custo do aprendizado), o estresse de caixa e o dano evitado do "não perturbe".
+# - **(d)** Sensibilidade do lucro da política.
 #
 # **Como o lucro é medido na arena.** A arena só tem não tratados, com o desfecho sem contato (y). Contatar um ativo
 # com o desafio salva, em valor esperado, a fração "uplift relativo do estrato" de quem sairia (y = 1): é a premissa
 # "p em nível" [H]. No P2 parado, quem ficaria (y = 0) passa a desligar com probabilidade efeito / (1 − taxa do
-# controle). Daí saem os destinos de Siegel: persuadível, perdido, garantido e não perturbe.
+# controle). Os destinos de Siegel (persuadível, perdido, garantido, não perturbe) são **implícitos pelas premissas**:
+# não se observa o destino de uma pessoa, só o do estrato sorteado.
 
 # %%
 import sys; sys.path.insert(0, "../src")
@@ -30,33 +33,34 @@ c = pl.cenario(PREM, "base")
 R = json.loads((io.REPO / "outputs" / "results.json").read_text(encoding="utf-8"))
 TR = R["torneio_risco"]
 
-arena = pd.read_parquet(CACHE / "arena_teste.parquet")
-arena["plano"] = np.where(arena.publico.eq("P1"), "mensal", "anual")
-arena["parado"] = arena.zero_treino_2m.astype(bool)
-arena["receita_mes"] = pl.receita_liquida_mensal(arena.plano, arena.canal_cobranca, c)
-arena["V"] = pl.valor_retencao(arena.plano, arena.receita_mes, c)
+
+def _prep_arena(c):
+    a = pd.read_parquet(CACHE / "arena_teste.parquet")
+    a["plano"] = np.where(a.publico.eq("P1"), "mensal", "anual")
+    a["parado"] = a.zero_treino_2m.astype(bool)
+    a["receita_mes"] = pl.receita_liquida_mensal(a.plano, a.canal_cobranca, c)
+    a["V"] = pl.valor_retencao(a.plano, a.receita_mes, c)
+    return a
+
+
+arena = _prep_arena(c)
 {k: round(c[k], 4) if isinstance(c[k], float) else c[k] for k in
- ["persistencia_phi", "churn_pos_retencao_k", "resgate_r", "horizonte_meses", "religamento_anual"]}
+ ["persistencia_phi", "persistencia_phi_dano", "churn_pos_retencao_k", "resgate_r", "custo_fadiga_contato",
+  "horizonte_meses", "religamento_anual"]}
 
 # %% [markdown]
-# ## Valor de uma retenção e r de break-even do cupom
+# ## Valor de uma retenção e break-even do cupom (um só, usado também no E1 do notebook 14)
 # Mensal: φ × margem × Σ (1 − k)^t em 12 meses. Anual: φ × (1 − religamento) × margem de um ciclo.
+# O break-even usa `politica.break_even_cupom`, com o valor de retenção do mensal no mix de canais.
 
 # %%
 v_med = arena.groupby("publico").V.mean()
-ef = {k: c[k] for k in ["uplift_mensal_desafio", "uplift_mensal_cupom", "uplift_anual_ativo_desafio"]}
-ur = {k: pl.uplift_relativo(c, k) for k in ef}
-custo_contato = c["custo_push"] + c["custo_email"]
-# break-even: r em que o cupom empata com o desafio (incremento do cupom paga o resgate) e com "não fazer nada"
-r_be_vs_desafio = -(ef["uplift_mensal_cupom"] - ef["uplift_mensal_desafio"]) * v_med["P1"] / c["custo_cupom_mensal"]
-r_be_vs_nada = (-ef["uplift_mensal_cupom"] * v_med["P1"] - custo_contato) / c["custo_cupom_mensal"]
-# uplift do cupom (p.p.) que o empata com o desafio no r observado
-be_uplift_pp = (ef["uplift_mensal_desafio"] - c["resgate_r"] * c["custo_cupom_mensal"] / v_med["P1"]) * 100
-valor_tab = pd.DataFrame({"valor_medio_retencao_brl": v_med, "uplift_relativo_desafio":
-                          [ur["uplift_mensal_desafio"], ur["uplift_anual_ativo_desafio"]]})
-print(f"r break-even cupom × desafio: {r_be_vs_desafio:.3f}; cupom × nada: {r_be_vs_nada:.3f}; "
-      f"r base (clique): {c['resgate_r']:.3f}")
-valor_tab.round(3)
+ur = {k: pl.uplift_relativo(c, k) for k in ["uplift_mensal_desafio", "uplift_mensal_cupom", "uplift_anual_ativo_desafio"]}
+custo_contato = c["custo_push"] + c["custo_email"] + c["custo_fadiga_contato"]
+be = pl.break_even_cupom(c)
+print(f"cupom − desafio: precisa de {be['reducao_extra_necessaria']*100:.2f} p.p. a mais de redução; agosto deu "
+      f"{be['reducao_extra_observada_agosto']*100:.2f} p.p.; r de break-even {be['r_break_even']:.3f} × r base {be['r_base']:.3f}")
+pd.DataFrame({"valor_medio_retencao_brl": v_med})
 
 # %% [markdown]
 # ## (a) Curva de lucro de 3 políticas na arena
@@ -64,6 +68,10 @@ valor_tab.round(3)
 # - **π (uplift do estrato × risco):** ordena pelo ganho esperado p × uplift relativo × valor − custo; P2 parado vai
 #   para o fim (ganho negativo), ou seja, nunca é contatado antes do pico.
 # - **Todos:** contatar sem ordem; a reta liga zero ao lucro de contatar a coorte inteira.
+#
+# **De onde vem o lucro.** O ganho da π sobre as outras vem do **estrato**: deixar o P2 parado fora e dar a cada
+# estrato o seu uplift. No pico, a π contata quase todos os ativos, e aí a ordem do modelo pouco importa. O modelo
+# paga quando o contato é escasso: ver "onde o modelo paga" abaixo.
 #
 # Ponderação: `peso_ipw` (o controle representa os sorteados do público, ≈ coorte P1 + P2 de 31/07).
 
@@ -73,23 +81,30 @@ real = pl.valor_realizado(arena.publico, arena.parado, arena.rotulo, arena.V, c)
 g_hat = pl.ganho_contato(arena.publico, arena.parado, np.full(len(arena), "desafio"), arena.p_lgbm_recal, arena.V, c)
 ord_risco = np.lexsort((arena.user_id, -arena.p_lgbm_recal.to_numpy()))
 ord_pi = np.lexsort((arena.user_id, -g_hat))
+# só estrato, sem modelo: ativos em ordem sorteada (hash), P2 parado no fim
+ativo_a = ~(arena.publico.eq("P2") & arena.parado).to_numpy()
+ord_estrato = np.lexsort((pl.sorteio(arena.user_id, "ordem"), ~ativo_a))
 cv = {"Por risco": pl.curva(ord_risco, real, w_a), "π (uplift do estrato × risco)": pl.curva(ord_pi, real, w_a)}
+cv_estrato = pl.curva(ord_estrato, real, w_a)
 total = cv["Por risco"].lucro.iloc[-1]
 cv["Todos (sem ordem)"] = pd.DataFrame({"frac": [0, 1.0], "lucro": [0, total]})
 
 
-def _pico(df):
+def _pico(df, w=w_a):
     i = df.lucro.idxmax()
-    return {"frac": float(df.frac[i]), "lucro_brl": float(df.lucro[i]), "n_ponderado": float(df.frac[i] * w_a.sum())}
+    return {"frac": float(df.frac[i]), "lucro_brl": float(df.lucro[i]), "n_ponderado": float(df.frac[i] * w.sum())}
+
+
+def _em(df, f):
+    return float(np.interp(f, np.r_[0, df.frac], np.r_[0, df.lucro]))
 
 
 picos = {k: _pico(v) for k, v in cv.items() if k != "Todos (sem ordem)"}
-# lucro de cada política no ponto de operação dela: π e risco no pico; todos = contatar 100%
 lucro_politicas = {"pi_pico": picos["π (uplift do estrato × risco)"], "risco_pico": picos["Por risco"],
                    "todos_100pct_brl": float(total),
                    "pi_menos_risco_no_pico_brl": picos["π (uplift do estrato × risco)"]["lucro_brl"] - picos["Por risco"]["lucro_brl"],
-                   "pi_menos_todos_brl": picos["π (uplift do estrato × risco)"]["lucro_brl"] - float(total)}
-# destinos de Siegel de quem a política por risco contata até o pico dela e no total
+                   "pi_menos_todos_brl": picos["π (uplift do estrato × risco)"]["lucro_brl"] - float(total),
+                   "fonte_do_ganho": "estrato (P2 parado fora; uplift por estrato); no pico a ordem do modelo pouco pesa"}
 i_r = cv["Por risco"].lucro.idxmax()
 siegel_risco_pico = cv["Por risco"].loc[i_r, ["persuadivel", "perdido", "garantido", "nao_perturbe"]].to_dict()
 siegel_total = cv["Por risco"].iloc[-1][["persuadivel", "perdido", "garantido", "nao_perturbe"]].to_dict()
@@ -99,9 +114,15 @@ risco_p2 = {("parado" if k else "ativo"): {
     "p_medio": float(np.average(g.p_lgbm_recal, weights=g.peso_ipw)),
     "taxa_sem_contato": float(np.average(g.rotulo, weights=g.peso_ipw)), "n": int(len(g))}
     for k, g in p2.groupby("parado")}
-risco_p2
-# %%
-pd.DataFrame(picos).T.round(3), lucro_politicas, {k: round(v) for k, v in siegel_total.items()}
+# onde o modelo paga: 10% e 20% de contato (π × só risco × só estrato, sem modelo)
+onde_paga = {f"{int(f*100)}pct": {"pi_brl": _em(cv["π (uplift do estrato × risco)"], f), "so_risco_brl": _em(cv["Por risco"], f),
+                                  "so_estrato_sem_modelo_brl": _em(cv_estrato, f)} for f in (0.10, 0.20)}
+for v in onde_paga.values():
+    v["modelo_sobre_estrato_brl"] = v["pi_brl"] - v["so_estrato_sem_modelo_brl"]
+onde_paga["pico"] = {"pi_brl": picos["π (uplift do estrato × risco)"]["lucro_brl"],
+                     "so_estrato_sem_modelo_brl": _pico(cv_estrato)["lucro_brl"]}
+onde_paga["pico"]["modelo_sobre_estrato_brl"] = onde_paga["pico"]["pi_brl"] - onde_paga["pico"]["so_estrato_sem_modelo_brl"]
+risco_p2, pd.DataFrame(picos).T.round(3), pd.DataFrame(onde_paga).T.round(0)
 
 # %%
 COR = {"π (uplift do estrato × risco)": DATA["retencao"], "Por risco": DATA["risco"], "Todos (sem ordem)": DATA["neutro"]}
@@ -126,7 +147,6 @@ txt = alt.Chart(dp).mark_text(dy=-12, fontSize=12, fontWeight=600).encode(
 zero = alt.Chart(pd.DataFrame({"y": [0]})).mark_rule(color=MUTED).encode(y="y:Q")
 top = alt.layer(zero, base_ch, pts, txt).properties(width=620, height=300)
 
-# faixa dos destinos de Siegel na ordem "por risco": quem entra na fila a cada % contatado
 NOMES = {"persuadivel": "Persuadível", "garantido": "Garantido", "perdido": "Perdido", "nao_perturbe": "Não perturbe"}
 cr = cv["Por risco"]
 grade_b = np.linspace(0, 1, 26)  # faixas de 4 p.p. da coorte: composição de quem entra na fila
@@ -139,21 +159,51 @@ ESC_S = alt.Scale(domain=list(NOMES.values()), range=[DATA["retencao"], DATA["ne
 bot = alt.Chart(db[db.frac > 0]).mark_area(interpolate="step-before").encode(
     x=alt.X("frac:Q", title="% da coorte contatada, na ordem por risco", axis=alt.Axis(format="%")),
     y=alt.Y("pessoas_inc:Q", stack="normalize", title="Destino de quem entra", axis=alt.Axis(format="%")),
-    color=alt.Color("Destino:N", scale=ESC_S, legend=alt.Legend(orient="top", title="Destinos de Siegel")),
+    color=alt.Color("Destino:N", scale=ESC_S, legend=alt.Legend(orient="top", title="Destinos de Siegel (implícitos pelas premissas)")),
     order=alt.Order("Destino:N")).properties(width=620, height=120)
 ch_curva = alt.vconcat(top, bot).resolve_scale(color="independent").properties(title={
-    "text": "A π lucra mais em toda a curva: pesa o uplift do estrato e deixa o 'não perturbe' fora da fila",
+    "text": "A π lucra mais em toda a curva: o ganho vem do estrato, que deixa o 'não perturbe' fora da fila",
     "subtitle": ["Arena: coorte de 31/07, controle com peso IPW; lucro em 12 meses com p em nível [H] e premissas base",
                  "Fonte: outputs/cache/arena_teste.parquet; premissas.json; results.json (campanha, backtest)"]})
 viz.save_svg(ch_curva, "12_curva_lucro_politicas")
 ch_curva
 
 # %% [markdown]
+# ### Custo de fadiga [H]: o corte e o pico se mexem
+# Cada contato custa também `custo_fadiga_contato` (opt-out, canal gasto para ondas futuras), sem medida no data room.
+# Com fadiga maior, sai da fila quem tem p baixo: o corte (ganho esperado > 0) e o pico da curva recuam.
+
+# %%
+fad = []
+fad_curvas = []
+for nome in pl.CENARIOS:
+    cf = pl.cenario(PREM, "base", custo_fadiga_contato=nome)
+    rf = pl.valor_realizado(arena.publico, arena.parado, arena.rotulo, arena.V, cf)
+    gf = pl.ganho_contato(arena.publico, arena.parado, np.full(len(arena), "desafio"), arena.p_lgbm_recal, arena.V, cf)
+    cvf = pl.curva(np.lexsort((arena.user_id, -gf)), rf, w_a)
+    pk = _pico(cvf)
+    fad.append({"cenario": nome, "custo_fadiga_brl": cf["custo_fadiga_contato"],
+                "corte_frac_ganho_esperado_pos": float(w_a[gf > 0].sum() / w_a.sum()),
+                "pico_frac": pk["frac"], "pico_lucro_brl": pk["lucro_brl"]})
+    fad_curvas.append(pd.DataFrame({"Fadiga": f"R$ {cf['custo_fadiga_contato']:.2f} por contato".replace(".", ","),
+                                    "frac": grade, "lucro_mil": np.interp(grade, np.r_[0, cvf.frac], np.r_[0, cvf.lucro]) / 1000}))
+fad = pd.DataFrame(fad)
+ch_fad = alt.Chart(pd.concat(fad_curvas)).mark_line(strokeWidth=2.5).encode(
+    x=alt.X("frac:Q", title="% da coorte contatada, na ordem da π", axis=alt.Axis(format="%")),
+    y=alt.Y("lucro_mil:Q", title="Lucro acumulado (R$ mil, 12 meses)"),
+    color=alt.Color("Fadiga:N", scale=alt.Scale(range=[DATA["retencao"], DATA["valor"], DATA["risco"]]),
+                    legend=alt.Legend(orient="top", title="Custo de fadiga [H]"))
+).properties(width=560, height=260, title={
+    "text": "Com custo de fadiga, a π para antes: o corte e o pico recuam para quem tem mais risco",
+    "subtitle": ["Arena: coorte de 31/07, peso IPW; custo_fadiga_contato na faixa otimista / base / pessimista [H]",
+                 "Fonte: premissas.json; outputs/cache/arena_teste.parquet"]})
+viz.save_svg(ch_fad, "12_fadiga_corte")
+fad.round(3)
+
+# %% [markdown]
 # ## (b) Lucro π de cada motor do torneio (fecha a decisão 31)
 # Mesma regra π com as probabilidades de cada motor, na amostra da arena (2.000; peso `peso_ipw × peso_amostra`).
-# Dois pontos de operação:
-# - **π sem teto (no pico):** contata todo ativo com ganho esperado > 0. Com push + e-mail a R$ 0,01, o ganho é
-#   positivo para todo P1 e P2 ativo com qualquer p > 0: a ordem quase não muda o lucro, e o motor só pesa pelo custo.
+# - **π sem teto (no pico):** quase todo ativo tem ganho esperado > 0; a ordem pouco muda o lucro.
 # - **π com contato escasso:** só ~1 em cada 10 pagantes cabe (a capacidade do WhatsApp, `premissas.fracao_contato_escasso`).
 #   Aqui a ordem decide, e é onde a qualidade do risco vira R$.
 #
@@ -172,7 +222,6 @@ for m in MOT[1:]:
     probs[m] = am.user_id.map(resp[resp.motor == m].set_index("user_id")["p"]).fillna(am.publico.map(taxa_t)).to_numpy()
 real_m = pl.valor_realizado(am.publico, am.parado, am.rotulo, am.V, c)
 lucro_i = real_m.lucro.to_numpy()
-ativo = ~((am.publico == "P2") & am.parado).to_numpy()
 ghat = {m: pl.ganho_contato(am.publico, am.parado, np.full(len(am), "desafio"), probs[m], am.V, c) for m in MOT}
 inf_mes = {m: c["custo_inferencia_dia_base"][m] * c["dias_mes"] for m in MOT}
 FR = c["fracao_contato_escasso"]
@@ -211,8 +260,15 @@ for m in MOT:
 placar = pd.DataFrame(placar).set_index("motor")
 vencedor = placar.lucro_liq_escasso_brl.idxmax()
 ic_lgbm_vence = all(placar.loc[m, "ic_dif_vs_lgbm_escasso"][1] < 0 for m in MOT[1:])
+# contato escasso: modelo × estrato sem modelo (ativos sorteados) na mesma amostra
+o_est = np.lexsort((pl.sorteio(am.user_id, "ordem"), (am.publico.eq("P2") & am.parado).to_numpy()))
+k_est = np.searchsorted(np.cumsum(w_m[o_est]), FR * w_m.sum()) + 1
+escasso_estrato = float(np.sum((w_m * lucro_i)[o_est][:k_est]))
+onde_paga["escasso"] = {"fracao": FR, "pi_brl": ponto["lgbm"][1], "so_estrato_sem_modelo_brl": escasso_estrato,
+                        "modelo_sobre_estrato_brl": ponto["lgbm"][1] - escasso_estrato,
+                        "nota": "amostra da arena (2.000; peso_ipw × peso_amostra)"}
 placar[["custo_inferencia_mes_brl", "lucro_liq_sem_teto_brl", "lucro_liq_escasso_brl", "dif_vs_lgbm_escasso_brl",
-        "ic_dif_vs_lgbm_escasso"]].round(1)
+        "ic_dif_vs_lgbm_escasso"]].round(1), onde_paga["escasso"]
 
 # %%
 pt = placar.reset_index()
@@ -239,12 +295,18 @@ ch_mot
 # ## (c) Aplicação à base de 30/09
 # Contrato de `score_30_09.parquet`: `user_id`, `publico` (P1/P2/R), `p_churn` (NaN em R), `persona`, `zero_treino_2m`,
 # `dias_ate_renovacao`, `canal_cobranca`, `valor_mensal_brl` (receita líquida/mês; NaN → calculado pelas premissas).
-# Saída por cliente em `carteira_30_09.parquet`. Os cenários mantêm a decisão do base e mudam o mundo (premissas
-# pessimistas / otimistas, inclusive p em nível × absoluto e o uplift no extremo do IC).
+#
+# **P&L em dois blocos** (decisões fixas no base; o mundo muda por cenário):
+# - **Política:** a π aplicada a todo elegível (P1 e P2 ativos com ganho > 0), com desafio, menos a GenAI.
+# - **Custo do aprendizado:** E1 (cupom no lugar do desafio no braço B), E2 (WhatsApp no R, uplift zero no base) e o
+#   custo de oportunidade do holdout (elegíveis que a π deixou de contatar).
+# - **Pessimista** usa r = 2 × o clique [H]; r = 100% fica só no **estresse de caixa**, que não é cenário de lucro.
+# - **Orçamento:** o braço cupom é dimensionado antes do sorteio para caber nos R$ 40 mil com resgate de 100%; é a
+#   reserva do cupom que ocupa o orçamento, não os contatos.
 
 # %%
 ARQ_SCORE = CACHE / "score_30_09.parquet"
-carteira = None
+carteira, pnl_cen, estresse, uso, dano = None, None, None, None, None
 if ARQ_SCORE.exists():
     score = pd.read_parquet(ARQ_SCORE)
     faltam = {"user_id", "publico", "p_churn", "persona", "zero_treino_2m", "dias_ate_renovacao",
@@ -253,17 +315,62 @@ if ARQ_SCORE.exists():
     carteira = pl.decidir(score, c)
     carteira.to_parquet(CACHE / "carteira_30_09.parquet", index=False)
     res_cart = pl.resumo(carteira, c)
-    cen_cart = {n: pl.reavaliar(carteira, score, pl.cenario(PREM, n)) for n in pl.CENARIOS}
+    pnl_cen = {n: pl.pnl(carteira, score, pl.cenario(PREM, n)) for n in pl.CENARIOS}
+    estresse = pl.estresse_caixa(carteira, c)
+    estresse["lucro_realizado_brl"] = pl.reavaliar(carteira, score, pl.cenario(PREM, "base", resgate_r=c["resgate_estresse_caixa"]))
+    reserva_cupom = float(carteira.loc[carteira.oferta.eq("cupom"), "custo_reservado_brl"].sum())
+    uso = {"reservado_total_brl": res_cart["custo_reservado_brl"], "reserva_cupom_brl": reserva_cupom,
+           "contatos_brl": estresse["contatos_brl"], "genai_brl": c["genai_mes"],
+           "esperado_no_base_brl": res_cart["custo_esperado_brl"],
+           "fracao_orcamento_reservada": res_cart["custo_reservado_brl"] / c["orcamento_crm_mes"],
+           "fracao_orcamento_esperada_base": res_cart["custo_esperado_brl"] / c["orcamento_crm_mes"],
+           "fracao_e1_efetiva": res_cart["fracao_e1_efetiva"],
+           "leitura": "o orçamento aperta só pela reserva do braço cupom (resgate de 100%); os contatos da política "
+                      "custam pouco e nunca são cortados"}
     print(json.dumps(res_cart, ensure_ascii=False, indent=1))
-    print({k: round(v) for k, v in cen_cart.items()})
+    print(json.dumps({"pnl": pnl_cen, "estresse": estresse, "uso": uso}, ensure_ascii=False, indent=1))
 else:
-    res_cart, cen_cart = {"status": "pendente: score_30_09.parquet ainda não existe"}, None
+    res_cart = {"status": "pendente: score_30_09.parquet ainda não existe"}
     print(res_cart["status"])
 
 # %% [markdown]
-# ## (d) Sensibilidade
-# Uma premissa por vez no extremo pessimista e otimista, as outras no base, com a decisão fixa.
-# Roda na carteira de 30/09 se ela existir; senão, na arena (mesma π, coorte de 31/07).
+# ### Dano evitado do "não perturbe": um só número, com a ponte
+# 721 parados em 30/09 pela definição da S5 (`uso_mensal`) → parados por todas as origens (decisão 30) → fora do
+# holdout → × efeito da campanha × margem de um ciclo → × (1 − religamento) → × φ_dano [H].
+
+# %%
+if carteira is not None:
+    q = carteira[carteira.acao.eq("deixar quieto")]
+    sq = score.set_index("user_id").loc[q.user_id]
+    margem_ciclo = (sq["valor_mensal_brl"].astype(float).fillna(
+        pd.Series(pl.receita_liquida_mensal(sq.plano, sq.canal_cobranca, c), index=sq.index)) - c["custo_servir_mes"]) * 12
+    ef_d = c["uplift_anual_parado_qualquer"]
+    bruto = float(ef_d * margem_ciclo.sum())
+    com_rel = bruto * (1 - c["religamento_anual"])
+
+    def _dano(ef, phi_d):
+        return com_rel / ef_d * ef * phi_d
+
+    fx = PREM["uplift_anual_parado_qualquer"]["faixa"]
+    fd = PREM["persistencia_phi_dano"]["faixa"]
+    dano = {
+        "ponte_n": {"parados_S5_uso_mensal": R["campanha"]["n_P2_parado_30_09"],
+                    "parados_todas_origens": int(((score.publico == "P2") & score.zero_treino_2m.astype(bool)).sum()),
+                    "fora_do_holdout_deixar_quieto": int(len(q))},
+        "efeito_campanha": ef_d, "efeito_fonte": "campanha.anual_ligado_parado_qualquer",
+        "ponte_brl": {"efeito_x_margem_ciclo": bruto, "x_1_menos_religamento": com_rel,
+                      "x_phi_dano_base": _dano(ef_d, c["persistencia_phi_dano"])},
+        "dano_evitado_brl": _dano(ef_d, c["persistencia_phi_dano"]),
+        "faixa_brl": {"baixa": _dano(fx["otimista"], fd["pessimista"]), "alta": _dano(fx["pessimista"], fd["otimista"])},
+        "nota": "um só número de manchete; a S5 citava R$ por pessoa × 721 (uso_mensal). Faixa = IC do efeito × φ_dano [H]",
+    }
+    print(json.dumps(dano, ensure_ascii=False, indent=1))
+
+# %% [markdown]
+# ## (d) Sensibilidade do lucro da política
+# Uma premissa por vez no extremo pessimista e otimista, as outras no base, com a decisão fixa; o alvo é o bloco
+# "Política" do P&L (sem o custo do aprendizado). `modo_p` não é um cenário pessimista: aparece como a **alternativa**
+# "p absoluto" (p só ordena), num único ponto.
 
 # %%
 if carteira is not None:
@@ -272,22 +379,31 @@ else:
     alvo_cart = arena[["user_id", "publico", "persona", "zero_treino_2m", "dias_ate_renovacao",
                        "canal_cobranca"]].assign(p_churn=arena.p_lgbm_recal)
     alvo_dec, onde = pl.decidir(alvo_cart, c), "arena, 2.949 clientes sem peso"
-base_lucro = pl.reavaliar(alvo_dec, alvo_cart, c)
-SENS = ["modo_p", "resgate_r", "persistencia_phi", "churn_pos_retencao_k", "uplift_mensal_desafio",
+
+
+def _lp(cc):
+    return pl.pnl(alvo_dec, alvo_cart, cc)["lucro_politica_brl"]
+
+
+base_lucro = _lp(c)
+SENS = ["resgate_r", "persistencia_phi", "churn_pos_retencao_k", "custo_fadiga_contato", "uplift_mensal_desafio",
         "uplift_anual_ativo_desafio", "uplift_mensal_cupom", "uplift_whatsapp_R"]
 sens = []
 for k in SENS:
-    lo = pl.reavaliar(alvo_dec, alvo_cart, pl.cenario(PREM, "base", **{k: "pessimista"}))
-    hi = pl.reavaliar(alvo_dec, alvo_cart, pl.cenario(PREM, "base", **{k: "otimista"}))
-    sens.append({"premissa": k, "pessimista_brl": lo, "base_brl": base_lucro, "otimista_brl": hi, "amplitude_brl": hi - lo})
-sens = pd.DataFrame(sens).sort_values("amplitude_brl", ascending=False).reset_index(drop=True)
+    sens.append({"premissa": k, "pessimista_brl": _lp(pl.cenario(PREM, "base", **{k: "pessimista"})), "base_brl": base_lucro,
+                 "otimista_brl": _lp(pl.cenario(PREM, "base", **{k: "otimista"}))})
+alt_abs = _lp(pl.cenario(PREM, "base", modo_p=PREM["modo_p"]["alternativa"]))
+sens.append({"premissa": "modo_p", "pessimista_brl": alt_abs, "base_brl": base_lucro, "otimista_brl": alt_abs})
+sens = pd.DataFrame(sens)
+sens["amplitude_brl"] = (sens.otimista_brl - sens.pessimista_brl).abs().where(sens.premissa != "modo_p",
+                                                                                (alt_abs - base_lucro).__abs__())
+sens = sens.sort_values("amplitude_brl", ascending=False).reset_index(drop=True)
 
 # p em nível × p só para ordenar, na curva da arena: lucro realizado com o uplift absoluto do estrato
 c_abs = pl.cenario(PREM, "base", modo_p="absoluto")
 real_abs = real.copy()
 u_abs = np.where(arena.publico.eq("P1"), -c["uplift_mensal_desafio"], -c["uplift_anual_ativo_desafio"])
-nao_p = ~(arena.publico.eq("P2") & arena.parado).to_numpy()
-real_abs["lucro"] = np.where(nao_p, u_abs * arena.V - custo_contato, real.lucro)
+real_abs["lucro"] = np.where(ativo_a, u_abs * arena.V - custo_contato, real.lucro)
 g_abs = pl.ganho_contato(arena.publico, arena.parado, np.full(len(arena), "desafio"), arena.p_lgbm_recal, arena.V, c_abs)
 pico_abs = {"pi": _pico(pl.curva(np.lexsort((arena.user_id, -g_abs)), real_abs, w_a)),
             "risco": _pico(pl.curva(ord_risco, real_abs, w_a))}
@@ -297,25 +413,32 @@ sens.round(0), pico_abs
 # %%
 ds = sens.melt(id_vars=["premissa", "base_brl"], value_vars=["pessimista_brl", "otimista_brl"], var_name="lado",
                value_name="lucro")
-ROT = {"modo_p": "p em nível × absoluto [H]", "resgate_r": "Resgate do cupom r", "persistencia_phi": "Persistência φ [H]",
-       "churn_pos_retencao_k": "Churn após retido k [H]", "uplift_mensal_desafio": "Uplift desafio mensal (IC)",
-       "uplift_anual_ativo_desafio": "Uplift desafio anual ativo (IC)", "uplift_mensal_cupom": "Uplift cupom mensal (IC)",
-       "uplift_whatsapp_R": "Uplift WhatsApp em R [H]"}
+ds = ds[~((ds.premissa == "modo_p") & (ds.lado == "otimista_brl"))]
+# premissas que só mexem no custo do aprendizado (cupom, WhatsApp) têm amplitude zero aqui: ficam fora do gráfico
+ds = ds[ds.premissa.isin(sens.loc[sens.amplitude_brl > 0, "premissa"])]
+sens_graf = sens[sens.amplitude_brl > 0].reset_index(drop=True)
+ROT = {"modo_p": "p absoluto (alternativa) [H]", "resgate_r": "Resgate do cupom r [H]", "persistencia_phi": "Persistência φ [H]",
+       "churn_pos_retencao_k": "Churn após retido k [H]", "custo_fadiga_contato": "Custo de fadiga [H]",
+       "uplift_mensal_desafio": "Uplift desafio mensal (IC)", "uplift_anual_ativo_desafio": "Uplift desafio anual ativo (IC)",
+       "uplift_mensal_cupom": "Uplift cupom mensal (IC)", "uplift_whatsapp_R": "Uplift WhatsApp em R [H]"}
 ds["Premissa"] = ds.premissa.map(ROT)
-ds["lado"] = ds.lado.map({"pessimista_brl": "Pessimista", "otimista_brl": "Otimista"})
+ds["lado"] = np.where(ds.premissa.eq("modo_p"), "Alternativa",
+                      ds.lado.map({"pessimista_brl": "Pessimista", "otimista_brl": "Otimista"}))
 ds["mil"] = ds.lucro / 1000
 ds["base_mil"] = ds.base_brl / 1000
-ordem_s = [ROT[k] for k in sens.premissa]
+ordem_s = [ROT[k] for k in sens_graf.premissa]
 ch_sens = alt.layer(
     alt.Chart(ds).mark_bar(height=16).encode(
-        y=alt.Y("Premissa:N", sort=ordem_s, title=None), x=alt.X("base_mil:Q", title=f"Lucro esperado da π (R$ mil, {onde})"),
-        x2="mil:Q", color=alt.Color("lado:N", scale=alt.Scale(domain=["Pessimista", "Otimista"],
-                                                               range=[DATA["risco"], DATA["retencao"]]),
-                                     legend=alt.Legend(orient="top", title=None))),
+        y=alt.Y("Premissa:N", sort=ordem_s, title=None),
+        x=alt.X("base_mil:Q", title=f"Lucro da política (R$ mil, {onde})"), x2="mil:Q",
+        color=alt.Color("lado:N", scale=alt.Scale(domain=["Pessimista", "Otimista", "Alternativa"],
+                                                  range=[DATA["risco"], DATA["retencao"], DATA["valor"]]),
+                        legend=alt.Legend(orient="top", title=None))),
     alt.Chart(pd.DataFrame({"x": [base_lucro / 1000]})).mark_rule(color=INK).encode(x="x:Q"),
-).properties(width=560, height=280, title={
-    "text": f"{ROT[sens.premissa[0]]} e {ROT[sens.premissa[1]].lower()} são as premissas que mais mexem no lucro da π",
-    "subtitle": ["Uma premissa por vez no extremo da faixa; decisão fixa no base; inclui a GenAI de R$ 500/mês",
+).properties(width=560, height=300, title={
+    "text": f"{ROT[sens_graf.premissa[0]]} e {ROT[sens_graf.premissa[1]][0].lower() + ROT[sens_graf.premissa[1]][1:]} são as premissas que mais mexem no lucro da política",
+    "subtitle": ["Uma premissa por vez no extremo da faixa; decisão fixa no base; bloco Política (com GenAI de R$ 500/mês);",
+                 "r, uplift do cupom e WhatsApp mexem só no custo do aprendizado.",
                  "Fonte: premissas.json; results.json (campanha, backtest)"]})
 viz.save_svg(ch_sens, "12_sensibilidade")
 ch_sens
@@ -324,31 +447,58 @@ ch_sens
 # ## Registro em results.json
 
 # %%
+def _cen(chave):
+    return {n: (v[chave] if pnl_cen else None) for n, v in (pnl_cen or {}).items()} or None
+
+
 viz.record("politica", {
     "premissas": "premissas.json (tools/gerar_premissas.py)",
-    "regra": {"P1": "desafio (padrão, decisão 29 [H]); cupom só no braço de teste",
+    "regra": {"P1": "desafio (padrão, decisão 29 [H]); cupom só no braço B do E1 (80/20 por hash)",
               "P2 ativo": "desafio (decisão 28)", "P2 parado": "deixar quieto (zero atividade em todas as origens, decisão 30)",
-              "R": "braço de teste por WhatsApp (uplift zero no base)", "controle": "10% permanente",
-              "ganho": "p × uplift relativo do estrato × valor − custo (p em nível, decisão 42 [H])",
-              "corte": "pico da curva de lucro esperado (ganho marginal > 0), tetos e orçamento",
+              "R": "só no E2: WhatsApp × controle, 50/50 por hash fora do holdout (uplift zero no base)",
+              "holdout": "10% permanente, por hash",
+              "ganho": "p × uplift relativo do estrato × valor − custo de canal − custo de fadiga [H] (p em nível, decisão 42 [H])",
+              "corte": "pico da curva de lucro esperado (ganho marginal > 0)",
+              "orcamento": "o braço cupom é dimensionado antes do sorteio (resgate de 100%); excedente por hash volta ao "
+                           "desafio; ninguém da política fica sem contato por orçamento",
               "persona": "só briefing de tom; sem efeito no ganho"},
     "valor_medio_retencao_brl": v_med.to_dict(),
     "uplift_relativo": ur,
-    "break_even_r": {"cupom_vs_desafio": r_be_vs_desafio, "cupom_vs_nada": r_be_vs_nada, "r_base_clique": c["resgate_r"],
-                     "uplift_cupom_break_even_pp_no_r_base": be_uplift_pp},
+    "break_even": be,
     "curva_arena": {"n": int(len(arena)), "peso": "peso_ipw", "populacao_ponderada": float(w_a.sum()),
                     "picos": picos, "lucro_politicas": lucro_politicas,
-                    "siegel_risco_ate_pico": siegel_risco_pico, "risco_P2_parado_x_ativo": risco_p2, "siegel_contatar_todos": siegel_total,
-                    "figura": "outputs/figures/12_curva_lucro_politicas.svg"},
+                    "siegel": "destinos implícitos pelas premissas (não observados por pessoa)",
+                    "siegel_risco_ate_pico": siegel_risco_pico, "siegel_contatar_todos": siegel_total,
+                    "risco_P2_parado_x_ativo": risco_p2, "figura": "outputs/figures/12_curva_lucro_politicas.svg"},
+    "onde_o_modelo_paga": {**onde_paga, "fadiga": fad.to_dict(orient="records"),
+                           "leitura": "no pico, o ganho vem do estrato; o modelo paga quando o contato é escasso ou "
+                                      "quando a fadiga encurta a fila",
+                           "figura_fadiga": "outputs/figures/12_fadiga_corte.svg"},
     "torneio_lucro": {"n": int(len(am)), "peso": "peso_ipw × peso_amostra", "bootstrap_B": B,
                       "fracao_contato_escasso": FR, "custo_inferencia": "brl_por_dia_base × dias_mes",
                       "placar": {m: r.to_dict() for m, r in placar.iterrows()},
                       "vencedor_escasso": vencedor, "lgbm_vence_todos_ic": bool(ic_lgbm_vence),
                       "figura": "outputs/figures/12_lucro_motores.svg"},
-    "carteira_30_09": {"resumo": res_cart, "lucro_cenarios_brl": cen_cart,
+    "carteira_30_09": {"resumo": res_cart,
+                       "lucro_politica_cenarios_brl": _cen("lucro_politica_brl"),
+                       "custo_aprendizado_brl": _cen("custo_aprendizado_brl"),
+                       "lucro_realizado_cenarios_brl": _cen("lucro_realizado_brl"),
+                       "lucro_cenarios_brl": _cen("lucro_realizado_brl"),
+                       "estresse_caixa_brl": estresse, "uso_orcamento": uso,
+                       "nota_cenarios": "pessimista: r = 2 × clique [H], φ, k, fadiga e uplift no extremo; r = 100% só no "
+                                        "estresse de caixa; lucro_cenarios_brl = lucro realizado (compatibilidade)",
                        "arquivo": "outputs/cache/carteira_30_09.parquet" if carteira is not None else None},
-    "sensibilidade": {"onde": onde, "lucro_base_brl": base_lucro, "tabela": sens.to_dict(orient="records"),
+    "dano_evitado": dano,
+    "sensibilidade": {"onde": onde, "alvo": "lucro da política", "lucro_base_brl": base_lucro,
+                      "tabela": sens.to_dict(orient="records"),
                       "pico_arena_p_absoluto": pico_abs, "figura": "outputs/figures/12_sensibilidade.svg"},
 })
+# chaves antigas substituídas
+_p = viz.RES / "politica.json"
+_d = json.loads(_p.read_text(encoding="utf-8"))
+_d.pop("break_even_r", None)
+if dano:  # o app lê resumo.dano_evitado_brl: mesmo número da manchete (politica.dano_evitado)
+    _d["carteira_30_09"]["resumo"]["dano_evitado_brl"] = dano["dano_evitado_brl"]
+_p.write_text(json.dumps(_d, ensure_ascii=False, indent=2), encoding="utf-8")
 viz.merge_results()
 "ok"
