@@ -1,4 +1,4 @@
-"""Grava o vídeo de demo (~3 min) do app: narração TTS local (voz Maria, pt-BR) + navegação automática com Playwright
+"""Grava o vídeo de demo (~3 min) do app: narração ElevenLabs v4 (voz Sarah) via OpenRouter; reservas: gpt-audio e voz Maria local + navegação automática com Playwright
 + montagem com ffmpeg. Roteiro em docs/roteiro_video.json; números lidos do results.json na hora.
 Uso: python tools/gravar_video.py   → outputs/video/Vitaliza_S10_Demo.mp4
 O app roda local em modo demo (sem chave no processo): mostra as mensagens pré-geradas, sem custo.
@@ -46,7 +46,77 @@ def fala(txt):
     return txt
 
 
+VOZ = ("openai/gpt-audio", "coral")  # voz neural via OpenRouter (decisão 67); edge-tts deu 403 e a SAPI "Maria" fica de reserva
+SYS_VOZ = ("Você é um motor de texto para fala. Sua única tarefa é ler em voz alta, EXATAMENTE e na íntegra, o texto entre <ler> e "
+           "</ler>, em português do Brasil, com voz de narradora de vídeo corporativo: clara, calorosa e confiante, ritmo natural. "
+           "Não cumprimente, não comente, não responda, não acrescente nem omita palavras.")
+
+
+def _palavras(s):
+    return re.sub(r"[^\w ]", " ", s.lower()).split()
+
+
+ELEVEN = ("elevenlabs/eleven-v4", "Sarah")  # voz principal (decisão 67): ElevenLabs v4 pelo endpoint de fala do OpenRouter
+
+
 def tts(txt, destino: Path) -> float:
+    """ElevenLabs v4 (OpenRouter /audio/speech); se falhar, gpt-audio; por último, a voz local do Windows."""
+    import requests
+    sys.path.insert(0, str(REPO / "src"))
+    from vitaliza import llm
+    try:
+        r = requests.post("https://openrouter.ai/api/v1/audio/speech", timeout=180,
+                          headers={"Authorization": "Bearer " + llm._chave("OPENROUTER_API_KEY")},
+                          json={"model": ELEVEN[0], "input": txt, "voice": ELEVEN[1], "response_format": "mp3"})
+        r.raise_for_status()
+        mp3 = destino.with_suffix(".mp3")
+        mp3.write_bytes(r.content)
+        subprocess.run([FFMPEG, "-y", "-i", str(mp3), "-ar", "24000", "-ac", "1", str(destino)], check=True, capture_output=True)
+        llm._registrar({"quando": time.strftime("%Y-%m-%dT%H:%M:%S"), "tarefa": "video_narracao", "apelido": "voz",
+                        "modelo": ELEVEN[0], "modelo_usado": ELEVEN[0], "tokens_in": len(txt), "tokens_out": None,
+                        "custo_usd": len(txt) * 40 / 1e6, "latencia_s": None, "json_ok": None})
+        with wave.open(str(destino)) as w:
+            return w.getnframes() / w.getframerate()
+    except Exception as e:
+        print("ElevenLabs indisponível, usando gpt-audio:", str(e)[:100])
+        return tts_gpt_audio(txt, destino)
+
+
+def tts_gpt_audio(txt, destino: Path) -> float:
+    """Narração neural (gpt-audio via OpenRouter); confere a transcrição contra o roteiro e tenta de novo uma vez."""
+    import base64
+    sys.path.insert(0, str(REPO / "src"))
+    from vitaliza import llm
+    for _ in range(2):
+        try:
+            st = llm.cliente("gpt").chat.completions.create(
+                model=VOZ[0], modalities=["text", "audio"], audio={"voice": VOZ[1], "format": "pcm16"}, stream=True,
+                messages=[{"role": "system", "content": SYS_VOZ}, {"role": "user", "content": f"<ler>{txt}</ler>"}],
+                extra_body={"usage": {"include": True}})
+            pcm, transcricao, custo = b"", "", None
+            for ch in st:
+                if ch.choices and ch.choices[0].delta.audio:
+                    a = ch.choices[0].delta.audio
+                    pcm += base64.b64decode(a.data) if a.data else b""
+                    transcricao += a.transcript or ""
+                u = getattr(ch, "usage", None)
+                if u:
+                    custo = getattr(u, "cost", None) or (u.model_extra or {}).get("cost")
+            llm._registrar({"quando": time.strftime("%Y-%m-%dT%H:%M:%S"), "tarefa": "video_narracao", "apelido": "voz",
+                            "modelo": VOZ[0], "modelo_usado": VOZ[0], "tokens_in": None, "tokens_out": None,
+                            "custo_usd": custo, "latencia_s": None, "json_ok": None})
+            a, b = _palavras(txt), _palavras(transcricao)
+            if pcm and abs(len(a) - len(b)) <= 2:
+                with wave.open(str(destino), "wb") as w:
+                    w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(pcm)
+                return len(pcm) / 48000
+            print("transcrição diferente do roteiro; tentando de novo")
+        except Exception as e:
+            print("voz neural indisponível:", str(e)[:100])
+    return tts_sapi(txt, destino)
+
+
+def tts_sapi(txt, destino: Path) -> float:
     ps = (f"Add-Type -AssemblyName System.Speech; $s = New-Object System.Speech.Synthesis.SpeechSynthesizer; "
           f"$s.SelectVoice('Microsoft Maria Desktop'); $s.Rate = 0; $s.SetOutputToWaveFile('{destino}'); "
           f"$s.Speak([IO.File]::ReadAllText('{destino.with_suffix('.txt')}', [Text.Encoding]::UTF8)); $s.Dispose()")

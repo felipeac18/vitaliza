@@ -281,7 +281,9 @@ def _(CART, aba, mo):
                              "Deixar quieto": "deixar quieto"}, value="P1 · mensal", label="Fila")
     f_persona = mo.ui.dropdown(["Todas"] + sorted(CART.persona.dropna().unique().tolist()), value="Todas", label="Persona")
     f_ctrl = mo.ui.checkbox(label="Incluir controle e holdout", value=False)
-    mo.hstack([f_fila, f_persona, f_ctrl], justify="start", wrap=True, gap=1.2)
+    mo.vstack([mo.Html('<div class="vz-h2">Ficha do cliente</div><p class="vz-lead">Do risco à mensagem: o modelo pontua, '
+                       'a regra π decide canal e oferta, e a IA escreve com guardrails.</p>'),
+               mo.hstack([f_fila, f_persona, f_ctrl], justify="start", wrap=True, gap=1.2)], gap=0.3)
     return f_ctrl, f_fila, f_persona
 
 
@@ -295,20 +297,34 @@ def _(CANAL_ROT, CART, MSG, aba, f_ctrl, f_fila, f_persona, mo, pct):
         _a = _a[_a.acao == "contatar"]
     _com_msg = set(MSG.user_id) if not MSG.empty else set()
     _a = _a.assign(_m=_a.user_id.isin(_com_msg)).sort_values(["_m", "p_churn"], ascending=[False, False]).head(500)
-    _op = {}
-    for _r in _a.itertuples():
-        _risco = "fora do modelo" if _r.p_churn != _r.p_churn else f"risco {pct(_r.p_churn, 0)}"
-        _op[f"{_r.user_id} · {_r.persona} · {CANAL_ROT.get(_r.canal, _r.canal)} · {_risco}"] = _r.user_id
-    cliente = mo.ui.dropdown(_op, value=next(iter(_op), None), searchable=True, full_width=True,
-                             label="Cliente: busque por id, persona ou canal (com mensagem pronta primeiro)")
-    cliente
+    _lista = _a.assign(
+        Cliente=_a.user_id, Persona=_a.persona, Canal=_a.canal.map(lambda c: CANAL_ROT.get(c, c)),
+        Risco=_a.p_churn.map(lambda v: "fora do modelo" if v != v else pct(v, 0)),
+        Mensagem=_a._m.map({True: "✓ pronta", False: "template"}))[["Cliente", "Persona", "Canal", "Risco", "Mensagem"]]
+    cliente = mo.ui.table(_lista.reset_index(drop=True), selection="single", initial_selection=[0] if len(_lista) else None,
+                          page_size=6, show_column_summaries=False, show_data_types=False, show_download=False,
+                          label="")
+    mo.vstack([
+        mo.Html('<div class="vz-lbl" style="margin-top:6px">Escolha o cliente</div>'
+                f'<p class="vz-lead" style="margin:2px 0 6px">{len(_lista)} clientes no filtro, com mensagem pronta primeiro. '
+                'Use a busca para achar por id, persona ou canal e clique na linha.</p>'),
+        cliente,
+    ], gap=0.2)
     return (cliente,)
 
 
 @app.cell
-def _(CART, aba, cliente, mo):
-    mo.stop(aba.value != "Ficha do cliente" or cliente.value is None)
-    _r = CART[CART.user_id == cliente.value].iloc[0]
+def _(aba, cliente, mo):
+    mo.stop(aba.value != "Ficha do cliente")
+    _sel = cliente.value
+    cliente_id = None if _sel is None or len(_sel) == 0 else str(_sel["Cliente"].iloc[0])
+    return (cliente_id,)
+
+
+@app.cell
+def _(CART, aba, cliente_id, mo):
+    mo.stop(aba.value != "Ficha do cliente" or cliente_id is None)
+    _r = CART[CART.user_id == cliente_id].iloc[0]
 
     def _v(c, teto):
         x = _r.get(c)
@@ -356,10 +372,10 @@ def _(mo):
 
 
 @app.cell
-def _(BASE, C, CANAL_ROT, CART, ESTILO, MSG, R, aba, brl, cliente, date, gerar, get_n, icone, json, math, mo, os, pct,
+def _(BASE, C, CANAL_ROT, CART, ESTILO, MSG, R, aba, brl, cliente_id, date, gerar, get_n, icone, json, math, mo, os, pct,
       rescore, s_con, s_dias, s_posts, set_n):
-    mo.stop(aba.value != "Ficha do cliente" or cliente.value is None)
-    _r = CART[CART.user_id == cliente.value].iloc[0]
+    mo.stop(aba.value != "Ficha do cliente" or cliente_id is None)
+    _r = CART[CART.user_id == cliente_id].iloc[0]
     _tem_p = _r.p_churn == _r.p_churn
     _ROT = {"x_tempo_casa_meses": "tempo de casa", "x_dias_ate_renovacao": "dias até a próxima cobrança",
             "x_posts_3m": "posts no feed (3 meses)", "x_pct_ar_livre": "% de treinos ao ar livre",
@@ -429,7 +445,7 @@ def _(BASE, C, CANAL_ROT, CART, ESTILO, MSG, R, aba, brl, cliente, date, gerar, 
                      f'<div class="vz-txt" style="margin-top:6px">{_valor}</div><div class="vz-lead" style="margin-top:8px">{_r.motivo}</div></div>')
 
     # ---- mensagens: pré-geradas (principal, alternativa, roteiro CS) ou geradas agora
-    _m = MSG[MSG.user_id == cliente.value] if not MSG.empty else MSG
+    _m = MSG[MSG.user_id == cliente_id] if not MSG.empty else MSG
     _versoes = {}
     for _row in (_m.itertuples() if len(_m) else []):
         _d = json.loads(_row.resultado)
