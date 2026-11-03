@@ -11,6 +11,7 @@ Seções gravadas:
 """
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -31,7 +32,7 @@ c = pl.cenario(prem, "base")
 def _fila(d: pd.DataFrame) -> dict:
     ct = d[d.acao.eq("contatar")]
     return {"n": int(len(d)), "contatados": int(len(ct)), "holdout": int(d.acao.eq("holdout").sum()),
-            "controle_e2": int(d.acao.eq("controle E2").sum()),
+            "controle_e2": int(d.acao.eq("controle E2").sum()), "controle_e3": int(d.acao.eq("controle E3").sum()),
             "abaixo_corte": int(d.acao.eq("não contatar").sum()),
             "p_medio_contatados": float(ct.p_churn.mean()) if len(ct) else None,
             "p_medio": float(d.p_churn.mean()),
@@ -89,9 +90,33 @@ peso_morto = {"linhas": [{"linha": r.linha, "n": int(r.n), "custo_total_brl": fl
                           "fracao": float(r.peso_morto / r.custo_total) if r.custo_total else None} for r in pm.itertuples()],
               "total_custo_brl": float(pm.custo_total.sum()), "total_peso_morto_brl": float(pm.peso_morto.sum()),
               "cupom_peso_morto_brl": float(g.loc[g.bloco.eq("P1c"), "peso_morto"].sum()),
-              "nota": "custo (contato + fadiga [H] + cupom) × (1 − p̂ médio do grupo); no WhatsApp do E2 (uplift zero no base) todo o custo é peso morto. Hipótese [H]: o resgate não depende do risco"}
+              "nota": "custo (contato + fadiga [H] + cupom) × (1 − p̂ médio do grupo); no WhatsApp do E2 e na ligação do E3 (uplift zero no base) todo o custo é peso morto. Hipótese [H]: o resgate não depende do risco"}
 
-viz.record("plano_s10", {"fila": fila, "persona_fila": persona_fila, "canal_economia": canal_economia, "peso_morto": peso_morto,
+# E3 (ligação do CS) não está nos blocos agregados: vem de roi.por_linha (uplift zero no base, todo o custo é peso morto)
+_res = json.loads((REPO / "outputs" / "results.json").read_text(encoding="utf-8"))
+_e3 = next((l for l in _res.get("roi", {}).get("por_linha", {}).get("base", []) if l["linha"].startswith("E3")), None)
+if _e3:
+    _c = _e3["custo_contato"] + _e3["custo_fadiga"]
+    peso_morto["linhas"].append({"linha": _e3["linha"], "n": int(_e3["n"]), "custo_total_brl": float(_c), "custo_cupom_brl": 0.0,
+                                 "p_medio": 0.0, "peso_morto_brl": float(_c), "fracao": 1.0})
+    peso_morto["total_custo_brl"] += float(_c)
+    peso_morto["total_peso_morto_brl"] += float(_c)
+
+# ---- faixas de risco dentro do estrato (tercis de p̂ em P1 e P2 ativo): onde o modelo decide a ordem da fila
+faixas = {}
+for chave, f in [("P1", "P1"), ("P2_ativo", "P2")]:
+    d = carteira[carteira.fila.eq(f)].copy()
+    d["faixa"] = pd.qcut(d.p_churn.rank(method="first"), 3, labels=["baixo", "médio", "alto"])
+    faixas[chave] = {}
+    for fx, g in d.groupby("faixa", observed=True):
+        ct = g[g.acao.eq("contatar")]
+        faixas[chave][str(fx)] = {"n": int(len(g)), "p_medio": float(g.p_churn.mean()),
+                                  "contatados": int(len(ct)), "abaixo_corte": int(g.acao.eq("não contatar").sum()),
+                                  "ganho_medio_contato_brl": float(g.ganho_se_contatar_brl.mean()),
+                                  "ganho_total_brl": float(ct.ganho_se_contatar_brl.sum()),
+                                  "canal": "e-mail dia 0 + push dia 3"}
+
+viz.record("plano_s10", {"faixas_risco": faixas, "fila": fila, "persona_fila": persona_fila, "canal_economia": canal_economia, "peso_morto": peso_morto,
                          "fonte": "tools/resultados_s10.py: carteira_30_09.parquet, score_30_09.parquet, premissas.json (base)"})
 viz.merge_results()
 print("plano_s10 gravado:", {k: fila[k]["n"] for k in fila}, "| peso morto", round(peso_morto["total_peso_morto_brl"]))

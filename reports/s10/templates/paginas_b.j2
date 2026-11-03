@@ -66,8 +66,8 @@
 {% set vm = [R(CE ~ "app_store.valor_retencao_anual_brl"), R(CE ~ "web_pix.valor_retencao_anual_brl"), R(CE ~ "app_store.valor_retencao_mensal_brl"), R(CE ~ "web_pix.valor_retencao_mensal_brl")] %}
 <section class="page">
   {{ head("ROI · 1/4 · horizonte e receita por canal",
-    "Em 12 meses, uma saída evitada vale de " ~ brl(vm | min) ~ " a " ~ brl(vm | max) ~ ", e a loja leva " ~ pct(P("taxa_canal_app_store.valor"), 0) ~ " da receita",
-    "O valor de reter depende do plano e do canal; por isso o ganho é calculado cliente a cliente, não por média.") }}
+    "O LTV de 12 meses de uma retenção vale de " ~ brl(vm | min) ~ " a " ~ brl(vm | max) ~ ", e a loja leva " ~ pct(P("taxa_canal_app_store.valor"), 0) ~ " da receita",
+    "O LTV de 12 meses (valor de reter) depende do plano e do canal; por isso o ganho é calculado cliente a cliente, não por média.") }}
   <div class="body">
     <table class="tn">
       <tr><th>Canal</th><th class="r">Base</th><th class="r">Taxa</th><th class="r">Receita líq. mensal</th><th class="r">Margem mensal</th><th class="r">Valor de reter · mensal</th><th class="r">Valor de reter · anual</th></tr>
@@ -99,14 +99,15 @@
 </section>
 
 <!-- 10 · ROI: P&L por linha e peso morto -->
+{% set PM = "plano_s10.peso_morto." %}
 <section class="page">
   {{ head("ROI · 2/4 · P&L por linha",
-    "Dos " ~ mil(R("plano_s10.peso_morto.total_custo_brl")) ~ " de custo de contato, " ~ mil(R("plano_s10.peso_morto.total_peso_morto_brl")) ~ " vão para quem ficaria de qualquer jeito: só o desafio se paga",
-    "O desafio carrega o lucro; o cupom mal empata e o WhatsApp só custa até ser testado.") }}
+    "Dos " ~ mil(R(PM ~ "total_custo_brl")) ~ " de custo (cupom, fadiga e canal), " ~ mil(R(PM ~ "total_peso_morto_brl")) ~ " vão para quem ficaria de qualquer jeito",
+    "O desafio e o cupom dão lucro no base; o WhatsApp e a ligação só custam até serem testados.") }}
   <div class="body">
     {% if has("roi.por_linha") %}
     <table class="tn">
-      <tr><th>Linha (base, R$ mil)</th><th class="r">n</th><th class="r">Benefício</th><th class="r">Contato</th><th class="r">Fadiga [H]</th><th class="r">Cupom</th><th class="r">Lucro</th><th class="r">Pess. · Otim.</th></tr>
+      <tr><th>Linha (base, R$ mil)</th><th class="r">n</th><th class="r">Benefício</th><th class="r">Canal</th><th class="r">Fadiga [H]</th><th class="r">Cupom</th><th class="r">Lucro</th><th class="r">Pess. · Otim.</th></tr>
       {% for l in R("roi.por_linha.base") %}
       {% set i = loop.index0 %}
       <tr {% if loop.last %}class="sub"{% endif %}><td>{{ l.linha }}</td><td class="r">{{ n(l.n) if l.n else "—" }}</td><td class="r">{{ k(l.beneficio) }}</td><td class="r">{{ k(-l.custo_contato, 2) }}</td><td class="r">{{ k(-l.custo_fadiga) }}</td><td class="r">{{ k(-l.custo_cupom) }}</td><td class="r {{ cor(l.lucro) }}"><b>{{ k(l.lucro) }}</b></td><td class="r">{{ k(R("roi.por_linha.pessimista." ~ i ~ ".lucro")) }} · {{ k(R("roi.por_linha.otimista." ~ i ~ ".lucro")) }}</td></tr>
@@ -117,20 +118,20 @@
     <h2>Custo de quem ficaria de qualquer jeito</h2>
     <table class="tn">
       <tr><th>Linha</th><th class="r">Contatados</th><th class="r">p̂ médio</th><th class="r">Custo (R$ mil)</th><th class="r">Peso morto (R$ mil)</th><th class="r">Fração</th></tr>
-      {% for l in R("plano_s10.peso_morto.linhas") %}
+      {% for l in R(PM ~ "linhas") %}
       <tr><td>{{ l.linha }}</td><td class="r">{{ n(l.n) }}</td><td class="r">{{ pct(l.p_medio) if l.p_medio else "—" }}</td><td class="r">{{ k(l.custo_total_brl) }}</td><td class="r">{{ k(l.peso_morto_brl) }}</td><td class="r">{{ pct(l.fracao, 0) }}</td></tr>
       {% endfor %}
-      <tr class="tot"><td>Total</td><td class="r"></td><td class="r"></td><td class="r">{{ k(R("plano_s10.peso_morto.total_custo_brl")) }}</td><td class="r">{{ k(R("plano_s10.peso_morto.total_peso_morto_brl")) }}</td><td class="r">{{ pct(R("plano_s10.peso_morto.total_peso_morto_brl") / R("plano_s10.peso_morto.total_custo_brl"), 0) }}</td></tr>
+      <tr class="tot"><td>Total</td><td class="r"></td><td class="r"></td><td class="r">{{ k(R(PM ~ "total_custo_brl")) }}</td><td class="r">{{ k(R(PM ~ "total_peso_morto_brl")) }}</td><td class="r">{{ pct(R(PM ~ "total_peso_morto_brl") / R(PM ~ "total_custo_brl"), 0) }}</td></tr>
     </table>
-    <p class="small" style="margin-top:1.5mm">{{ R("plano_s10.peso_morto.nota") | limpa }}.</p>
+    <p class="small" style="margin-top:1.5mm">{{ R(PM ~ "nota") | limpa }}.</p>
     <h2>O que isso diz sobre a política</h2>
     <ul>
-      <li><b>O cupom desperdiça {{ mil(R("plano_s10.peso_morto.cupom_peso_morto_brl")) }} de {{ mil(R("plano_s10.peso_morto.linhas.1.custo_cupom_brl")) }} em descontos</b> concedidos a quem ficaria, e só se paga se reduzir a saída além do desafio em {{ pp(R("experimentos.e1.break_even.reducao_extra_necessaria"), 2, False) }}; agosto deu {{ pp(R("experimentos.e1.break_even.reducao_extra_observada_agosto"), 2, False) }}. Por isso é braço de teste (E1), não regra.</li>
-      <li><b>No WhatsApp do R todo o custo é peso morto no base</b> (efeito zero, não testado): é o preço do E2, {{ brl(R("plano_s10.peso_morto.linhas.3.custo_total_brl")) }}.</li>
-      {% if has("roi.por_linha") %}<li><b>O desafio custa só contato e fadiga</b>; mesmo desperdiçando {{ pct(R("plano_s10.peso_morto.linhas.0.fracao"), 0) }} do custo, o benefício é {{ num(R("roi.por_linha.base.0.beneficio") / R("plano_s10.peso_morto.linhas.0.custo_total_brl"), 1) }} vezes o custo no P1.</li>{% endif %}
+      <li><b>O cupom desperdiça {{ mil(R(PM ~ "cupom_peso_morto_brl")) }} de {{ mil(R(PM ~ "linhas.1.custo_cupom_brl")) }} em descontos</b> concedidos a quem ficaria. No base o E1 dá {{ mil(R("roi.por_linha.base.1.lucro")) }}, mas só paga com resgate até {{ pct(R("politica.break_even.r_break_even")) }} (clique: {{ pct(R("politica.break_even.r_base")) }}); por isso é braço de teste, não regra.</li>
+      <li><b>WhatsApp e ligação do CS no R custam {{ brl(R(PM ~ "linhas.3.custo_total_brl")) }} e {{ brl(R(PM ~ "linhas.4.custo_total_brl")) }} sem benefício no base</b> (efeito zero, não testado): é o preço do E2 e do E3.</li>
+      <li><b>O desafio custa só canal e fadiga</b>; mesmo com {{ pct(R(PM ~ "linhas.0.fracao"), 0) }} do custo em quem ficaria, o benefício é {{ num(R("roi.por_linha.base.0.beneficio") / R(PM ~ "linhas.0.custo_total_brl"), 1) }} vezes o custo no P1.</li>
     </ul>
   </div>
-  {{ foot("results.json (roi.por_linha, roi.lucro_cenarios_brl, plano_s10.peso_morto); src/vitaliza/roi.py. Benefício = p̂ × uplift relativo × valor de reter; custo de fadiga é econômico [H], os demais são caixa. Cenários pessimista e otimista mudam o mundo, não a decisão.") }}
+  {{ foot("results.json (roi.por_linha, roi.lucro_cenarios_brl, plano_s10.peso_morto); src/vitaliza/roi.py. Benefício = p̂ × uplift relativo × valor de reter (LTV de 12 meses); fadiga é custo econômico [H], os demais são caixa. Cenários pessimista e otimista mudam o mundo, não a decisão.") }}
 </section>
 
 <!-- 11 · ROI: caixa e GenAI -->
@@ -151,7 +152,7 @@
     <h2>Linha de GenAI: irrelevante para o P&amp;L</h2>
     <table class="tn">
       <tr><th>Item</th><th class="r">Valor</th><th>Observação</th></tr>
-      <tr><td>Geração do lote mensal (GPT-6 Luna, Jev e verificação)</td><td class="r">{{ brl(R("genai.custo.mes_3000_brl"), 2) }}</td><td>US$ {{ num(R("genai.custo.por_mil_usd"), 2) }} por mil mensagens; {{ R("genai.premissas.2") }}</td></tr>
+      <tr><td>Lote real de 30/09 ({{ n(R("genai.pregeracao.n_clientes")) }} clientes, GPT-6 Luna, Jev e verificação)</td><td class="r">{{ brl(R("genai.pregeracao.custo_total_usd") * R("genai.custo.cambio"), 2) }}</td><td>US$ {{ num(R("genai.custo.por_mil_usd"), 2) }} por mil mensagens; câmbio R$ {{ num(R("genai.custo.cambio"), 2) }}/US$</td></tr>
       <tr><td>Linha conservadora no ROI</td><td class="r">{{ brl(R("genai.custo.linha_roi_brl")) }}</td><td>inclui extração incremental, hospedagem e folga; o gasto real é {{ pct(R("genai.custo.fracao_da_linha_roi"), 1) }} dela</td></tr>
       <tr><td>Como fração do lucro base</td><td class="r">{{ pct(R("genai.custo.linha_roi_brl") / R("politica.carteira_30_09.lucro_cenarios_brl.base"), 1) }}</td><td>do orçamento de CRM: {{ pct(R("genai.custo.linha_roi_brl") / R("politica.carteira_30_09.resumo.orcamento_brl"), 2) }}</td></tr>
       <tr><td>Custo de inferência do motor de risco</td><td class="r">{{ brl(R("politica.torneio_lucro.placar.lgbm.custo_inferencia_mes_brl")) }}</td><td>LightGBM roda local; o LLM de risco custaria até {{ brl(R("politica.torneio_lucro.placar.gemini.custo_inferencia_mes_brl")) }}/mês</td></tr>
@@ -170,30 +171,29 @@
 {% if has("roi.bootstrap") %}
 <section class="page">
   {{ head("ROI · 4/4 · risco do resultado",
-    "A onda dá lucro em " ~ pct(R("roi.p_lucro_positivo.integrado"), 0) ~ " das simulações integradas; com todos os cupons resgatados, o caixa fecha em " ~ mil(R("politica.carteira_30_09.estresse_caixa_brl.caixa_total_brl"), 2),
+    "A onda dá lucro em " ~ pct(R("roi.p_lucro_positivo.integrado"), 1) ~ " das simulações integradas; com todos os cupons resgatados, o caixa fecha em " ~ mil(R("politica.carteira_30_09.estresse_caixa_brl.caixa_total_brl"), 2),
     "O risco está no pessimista conjunto, não no caixa: o braço cupom nasce dimensionado para o teto.") }}
   <div class="body">
     {{ fig("15_roi_bootstrap") }}
     <table class="tn" style="margin-top:2mm">
-      <tr><th>P(lucro &gt; 0) · uplifts sorteados</th><th class="r">Valor da onda</th><th class="r">Só a política</th><th class="r">Média (R$ mil)</th><th class="r">P5 a P95 (R$ mil)</th></tr>
+      <tr><th>Cenário</th><th class="r">P(lucro &gt; 0)</th><th class="r">Média</th><th class="r">P5 a P95</th><th class="r">Ponto do cenário</th></tr>
       {% for c in ["pessimista", "base", "otimista", "integrado"] %}
-      <tr {% if c == "integrado" %}class="hl"{% endif %}><td>{{ CENN[c] if c in CENN else "Integrado (premissas [H] triangulares)" }}</td><td class="r">{{ pct(R("roi.bootstrap." ~ c ~ ".p_lucro_pos"), 1) }}</td><td class="r">{{ pct(R("roi.bootstrap." ~ c ~ ".p_politica_pos"), 1) }}</td><td class="r">{{ k(R("roi.bootstrap." ~ c ~ ".media_brl")) }}</td><td class="r">{{ k(R("roi.bootstrap." ~ c ~ ".p05_brl")) }} a {{ k(R("roi.bootstrap." ~ c ~ ".p95_brl")) }}</td></tr>
+      <tr {% if c == "integrado" %}class="hl"{% endif %}><td>{{ CENN[c] if c in CENN else "Integrado" }}</td><td class="r">{{ plucro(R("roi.bootstrap." ~ c ~ ".p_lucro_pos")) }}</td><td class="r">{{ k(R("roi.faixa_simulada_brl." ~ c ~ ".onda.media")) }}</td><td class="r">{{ k(R("roi.faixa_simulada_brl." ~ c ~ ".onda.p05")) }} a {{ k(R("roi.faixa_simulada_brl." ~ c ~ ".onda.p95")) }}</td><td class="r">{{ k(R("roi.faixa_simulada_brl." ~ c ~ ".onda.ponto_cenario")) if R("roi.faixa_simulada_brl." ~ c ~ ".onda.ponto_cenario") is not none else "—" }}</td></tr>
       {% endfor %}
     </table>
-    <p class="small" style="margin-top:1.5mm">Uplifts por taxa ~ normal com erro-padrão binomial (reproduz o IC95% da campanha); B = {{ n(R("roi.metodo.B")) }}. Nos cenários as <span class="hm">[H]</span> ficam fixas; no integrado variam na faixa. O pessimista tem P = {{ pct(R("roi.p_lucro_positivo.pessimista"), 0) }} porque junta φ, k, fadiga e resgate no extremo: é suposição, não sorteio.</p>
+    <p class="small" style="margin-top:1mm">Valor da onda em R$ mil; B = {{ n(R("roi.metodo.B")) }}. {{ R("roi.nota_ponto_fora_da_faixa") }}</p>
     <h2>Estresse de caixa com resgate de {{ pct(P("resgate_estresse_caixa.valor"), 0) }} <span class="hm">[H]</span></h2>
     {% set EC = "politica.carteira_30_09.estresse_caixa_brl." %}
     <table class="tn">
-      <tr><td>Contatos (push, e-mail, WhatsApp)</td><td class="r">{{ brl(R(EC ~ "contatos_brl")) }}</td><td class="r">Teto de CRM</td><td class="r">{{ brl(R(EC ~ "orcamento_brl")) }}</td></tr>
+      <tr><td>Canais (e-mail, push, WhatsApp, ligação)</td><td class="r">{{ brl(R(EC ~ "contatos_brl")) }}</td><td class="r">Teto de CRM</td><td class="r">{{ brl(R(EC ~ "orcamento_brl")) }}</td></tr>
       <tr><td>Cupons do braço B, todos resgatados</td><td class="r">{{ brl(R(EC ~ "cupons_brl")) }}</td><td class="r">Folga</td><td class="r">{{ brl(R(EC ~ "folga_brl")) }}</td></tr>
       <tr><td>GenAI</td><td class="r">{{ brl(R(EC ~ "genai_brl")) }}</td><td class="r">Lucro com r = {{ pct(P("resgate_estresse_caixa.valor"), 0) }}</td><td class="r {{ cor(R(EC ~ 'lucro_realizado_brl')) }}">{{ brl(R(EC ~ "lucro_realizado_brl")) }}</td></tr>
       <tr class="tot"><td>Caixa total</td><td class="r">{{ brl(R(EC ~ "caixa_total_brl")) }}</td><td class="r">Uso esperado no base</td><td class="r">{{ brl(R("politica.carteira_30_09.uso_orcamento.esperado_no_base_brl")) }} ({{ pct(R("politica.carteira_30_09.uso_orcamento.fracao_orcamento_esperada_base"), 0) }})</td></tr>
     </table>
-    <p class="small" style="margin-top:1mm">Reserva de caixa, não cenário de lucro: o braço cupom ({{ n(R("politica.carteira_30_09.resumo.cupons")) }} pessoas) é dimensionado antes do sorteio como se todos resgatassem (decisão 54). Resgate real não observado: {{ n(R("campanha.cobrancas_com_desconto")) }} cobranças com desconto no data room.</p>
+    <p class="small" style="margin-top:1mm">Reserva de caixa, não cenário de lucro: o braço cupom ({{ n(R("politica.carteira_30_09.resumo.cupons")) }} pessoas) é dimensionado antes do sorteio como se todos resgatassem (decisão 54). Resgate real não observado: {{ n(R("campanha.cobrancas_com_desconto")) }} cobranças com desconto.</p>
   </div>
-  {{ foot("results.json (roi.bootstrap, roi.p_lucro_positivo, politica.carteira_30_09.estresse_caixa_brl); outputs/figures/15_roi_bootstrap.svg. Simulação em src/vitaliza/roi.py, notebook 15, semente 42.") }}
+  {{ foot("results.json (roi.bootstrap, roi.faixa_simulada_brl, roi.p_lucro_positivo, politica.carteira_30_09.estresse_caixa_brl); outputs/figures/15_roi_bootstrap.svg. Simulação em src/vitaliza/roi.py, notebook 15, semente 42.") }}
 </section>
-
 {% endif %}
 <!-- 13 · Sensibilidade -->
 {% set TB = R("politica.sensibilidade.tabela") | sort(attribute="amplitude_brl", reverse=true) | list %}

@@ -91,6 +91,20 @@ def _ajuste(nome, spec):
             p["height"], p["width"] = 70, 420
     if nome == "05_anual_parado_vs_ativo":
         spec["spec"]["width"] = 230
+    if nome == "15_roi_bootstrap":  # nunca "100,0%": o bootstrap diz "> 99,9%" quando todas as simulações dão lucro
+        def _t(o):
+            if isinstance(o, dict):
+                for k_, v_ in o.items():
+                    if k_ == "text" and isinstance(v_, str):
+                        o[k_] = v_.replace("= 100,0%", "> 99,9%").replace("= 0,0%", "< 0,1%")
+                    elif isinstance(v_, str) and k_ == "title":
+                        o[k_] = v_.replace("= 100,0%", "> 99,9%").replace("= 0,0%", "< 0,1%")
+                    else:
+                        _t(v_)
+            elif isinstance(o, list):
+                for v_ in o:
+                    _t(v_)
+        _t(spec)
     if nome == "12_curva_lucro_politicas":
         spec["vconcat"][1]["encoding"]["color"]["legend"]["title"] = "Destinos de Siegel [H]"
     return spec
@@ -141,8 +155,8 @@ def _shap(sp):
     sp["width"] = 220
     enc = sp.get("encoding", {})
     if "y" in enc:
-        enc["y"].setdefault("axis", {})["labelLimit"] = 190
-    sp["height"] = 230
+        enc["y"].setdefault("axis", {})["labelLimit"] = 345
+    sp["height"] = 165
 
 
 # nome -> (ajuste, largura total máxima)
@@ -150,7 +164,7 @@ PLANO = {
     "05_forest_resumo": (None, ALVO),
     "05_anual_parado_vs_ativo": (_alturas(spec=130), ALVO),
     "08_auc_modelos": (_alturas(todos=48), ALVO),
-    "08_shap_global": (_shap, 330),
+    "08_shap_global": (_shap, 640),
     "12_curva_lucro_politicas": (_alturas(v0=170, v1=60), ALVO),
     "12_lucro_motores": (None, ALVO),
     "12_sensibilidade": (_alturas(topo=230), ALVO),

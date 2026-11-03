@@ -95,6 +95,22 @@ def limpa(s):
     return s[:1].upper() + s[1:]
 
 
+def plucro(x):
+    """P(lucro > 0) sem arredondar para 100%: '> 99,9%' ou '< 0,1%' nos extremos."""
+    if x >= 0.9995:
+        return "&gt; 99,9%"
+    if x <= 0.0005:
+        return "&lt; 0,1%"
+    return pct(x, 1)
+
+
+def acento(s):
+    """Rótulos internos (conteudo, recomeco_leve) para texto de leitor."""
+    m = {"conteudo": "conteúdo", "recomeco_leve": "recomeço leve", "primeiro_passo": "primeiro passo",
+         "proximo_nivel": "próximo nível", "porta_aberta": "porta aberta"}
+    return m.get(str(s), str(s).replace("_", " "))
+
+
 def janela_dias():
     """Dias da janela da campanha (inclusivo), a partir de campanha.janela_inicio e janela_fim."""
     from datetime import date
@@ -112,7 +128,7 @@ env = jinja2.Environment(loader=jinja2.FileSystemLoader([HERE / "templates", HER
 CAPS = json.loads((REPO / "outputs" / "figures" / "s10" / "captions.json").read_text(encoding="utf-8"))
 env.filters["limpa"] = limpa
 env.globals.update(caps=CAPS, R=R, P=P, has=has, n=n, pct=pct, pp=pp, ic=ic, brl=brl, num=num, svg=svg, logo=logo, mil=mil, k=k,
-                   icn=icn, ppv=ppv, personas=pers, janela_dias=janela_dias)
+                   icn=icn, ppv=ppv, personas=pers, janela_dias=janela_dias, plucro=plucro, acento=acento)
 
 QA_EXTRA = """() => {
   const out = [];

@@ -9424,19 +9424,21 @@
         "contatados": 5409,
         "holdout": 641,
         "controle_e2": 0,
+        "controle_e3": 0,
         "abaixo_corte": 57,
         "p_medio_contatados": 0.14371744917660728,
         "p_medio": 0.1439118534148633,
-        "ganho_total_brl": 17915.41363530986,
-        "ganho_medio_contato_brl": 3.3121489434849063,
-        "cupom_E1B": 1085,
-        "desafio": 4324
+        "ganho_total_brl": 18167.39937598634,
+        "ganho_medio_contato_brl": 3.3587353255659718,
+        "cupom_E1B": 1009,
+        "desafio": 4400
       },
       "P2_ativo": {
         "n": 5787,
         "contatados": 5196,
         "holdout": 572,
         "controle_e2": 0,
+        "controle_e3": 0,
         "abaixo_corte": 19,
         "p_medio_contatados": 0.09410939249556667,
         "p_medio": 0.09398485188816894,
@@ -9445,20 +9447,22 @@
       },
       "R": {
         "n": 2250,
-        "contatados": 1031,
+        "contatados": 1028,
         "holdout": 231,
-        "controle_e2": 988,
+        "controle_e2": 846,
+        "controle_e3": 145,
         "abaixo_corte": 0,
         "p_medio_contatados": null,
         "p_medio": null,
-        "ganho_total_brl": -927.9000000000003,
-        "ganho_medio_contato_brl": -0.9000000000000004
+        "ganho_total_brl": -3653.2,
+        "ganho_medio_contato_brl": -3.5536964980544745
       },
       "quieto": {
         "n": 609,
         "contatados": 0,
         "holdout": 60,
         "controle_e2": 0,
+        "controle_e3": 0,
         "abaixo_corte": 0,
         "p_medio_contatados": null,
         "p_medio": 0.08440653110453997,
@@ -9603,21 +9607,21 @@
       "linhas": [
         {
           "linha": "P1 · desafio",
-          "n": 4324,
-          "custo_total_brl": 2205.2400000000002,
+          "n": 4400,
+          "custo_total_brl": 2244.0,
           "custo_cupom_brl": 0.0,
-          "p_medio": 0.14348784475453588,
-          "peso_morto_brl": 1888.8148652335074,
-          "fracao": 0.8565121552454641
+          "p_medio": 0.14332699631641746,
+          "peso_morto_brl": 1922.3742202659594,
+          "fracao": 0.8566730036835826
         },
         {
           "linha": "E1 · cupom no P1",
-          "n": 1085,
-          "custo_total_brl": 6961.040624999999,
-          "custo_cupom_brl": 6407.690624999999,
-          "p_medio": 0.14463248099323098,
-          "peso_morto_brl": 5954.2480491115775,
-          "fracao": 0.855367519006769
+          "n": 1009,
+          "custo_total_brl": 6473.446995967741,
+          "custo_cupom_brl": 5958.856995967741,
+          "p_medio": 0.1454201177443329,
+          "peso_morto_brl": 5532.0775716024145,
+          "fracao": 0.8545798822556672
         },
         {
           "linha": "P2 ativo · desafio",
@@ -9630,20 +9634,89 @@
         },
         {
           "linha": "E2 · WhatsApp em R",
-          "n": 1031,
-          "custo_total_brl": 927.9,
+          "n": 873,
+          "custo_total_brl": 785.7,
           "custo_cupom_brl": 0.0,
           "p_medio": 0.0,
-          "peso_morto_brl": 927.9,
+          "peso_morto_brl": 785.7,
+          "fracao": 1.0
+        },
+        {
+          "linha": "E3 · ligação do CS em R",
+          "n": 155,
+          "custo_total_brl": 2867.5,
+          "custo_cupom_brl": 0.0,
+          "p_medio": 0.0,
+          "peso_morto_brl": 2867.5,
           "fracao": 1.0
         }
       ],
-      "total_custo_brl": 12744.140624999998,
-      "total_peso_morto_brl": 11171.536788607533,
-      "cupom_peso_morto_brl": 5954.2480491115775,
-      "nota": "custo (contato + fadiga [H] + cupom) × (1 − p̂ médio do grupo); no WhatsApp do E2 (uplift zero no base) todo o custo é peso morto. Hipótese [H]: o resgate não depende do risco"
+      "total_custo_brl": 15020.60699596774,
+      "total_peso_morto_brl": 13508.225666130824,
+      "cupom_peso_morto_brl": 5532.0775716024145,
+      "nota": "custo (contato + fadiga [H] + cupom) × (1 − p̂ médio do grupo); no WhatsApp do E2 e na ligação do E3 (uplift zero no base) todo o custo é peso morto. Hipótese [H]: o resgate não depende do risco"
     },
-    "fonte": "tools/resultados_s10.py: carteira_30_09.parquet, score_30_09.parquet, premissas.json (base)"
+    "fonte": "tools/resultados_s10.py: carteira_30_09.parquet, score_30_09.parquet, premissas.json (base)",
+    "faixas_risco": {
+      "P1": {
+        "baixo": {
+          "n": 2036,
+          "p_medio": 0.07533683417765981,
+          "contatados": 1818,
+          "abaixo_corte": 1,
+          "ganho_medio_contato_brl": 1.0371096655021748,
+          "ganho_total_brl": 1731.4676787604994,
+          "canal": "e-mail dia 0 + push dia 3"
+        },
+        "médio": {
+          "n": 2035,
+          "p_medio": 0.12123683872345899,
+          "contatados": 1812,
+          "abaixo_corte": 2,
+          "ganho_medio_contato_brl": 2.6176341054388983,
+          "ganho_total_brl": 4603.2920247355905,
+          "canal": "e-mail dia 0 + push dia 3"
+        },
+        "alto": {
+          "n": 2036,
+          "p_medio": 0.23515075030285648,
+          "contatados": 1779,
+          "abaixo_corte": 54,
+          "ganho_medio_contato_brl": 6.626493791426917,
+          "ganho_total_brl": 11832.63967249025,
+          "canal": "e-mail dia 0 + push dia 3"
+        }
+      },
+      "P2_ativo": {
+        "baixo": {
+          "n": 1929,
+          "p_medio": 0.04392728879009629,
+          "contatados": 1722,
+          "abaixo_corte": 19,
+          "ganho_medio_contato_brl": 1.2639323674163665,
+          "ganho_total_brl": 2208.6970580178677,
+          "canal": "e-mail dia 0 + push dia 3"
+        },
+        "médio": {
+          "n": 1929,
+          "p_medio": 0.07975968643464458,
+          "contatados": 1752,
+          "abaixo_corte": 0,
+          "ganho_medio_contato_brl": 2.7182482523145284,
+          "ganho_total_brl": 4779.894623516284,
+          "canal": "e-mail dia 0 + push dia 3"
+        },
+        "alto": {
+          "n": 1929,
+          "p_medio": 0.158267580439766,
+          "contatados": 1722,
+          "abaixo_corte": 0,
+          "ganho_medio_contato_brl": 5.984023664537646,
+          "ganho_total_brl": 10298.210356503892,
+          "canal": "e-mail dia 0 + push dia 3"
+        }
+      }
+    }
   },
   "politica": {
     "premissas": "premissas.json (tools/gerar_premissas.py)",
