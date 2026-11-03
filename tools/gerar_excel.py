@@ -1167,16 +1167,27 @@ def recalcular(path: Path) -> str:
     except ImportError:
         win32com = None
     if win32com is not None:
+        # recalcula numa cópia fora do OneDrive (a sincronização trava o Save via COM) e devolve o arquivo
+        import tempfile
+        import time
+        tmp = Path(tempfile.mkdtemp()) / path.name
+        shutil.copy2(path, tmp)
         xl = win32com.client.DispatchEx("Excel.Application")
         xl.Visible = False
         xl.DisplayAlerts = False
         try:
-            wb = xl.Workbooks.Open(str(path.resolve()))
+            wb = xl.Workbooks.Open(str(tmp))
             xl.CalculateFull()
-            wb.Save()
+            for tentativa in range(10):  # Excel ocupado → "Call was rejected by callee": espera e tenta de novo
+                try:
+                    wb.Save()
+                    break
+                except Exception:
+                    time.sleep(2)
             wb.Close(SaveChanges=False)
         finally:
             xl.Quit()
+        shutil.copy2(tmp, path)
         return "Excel (COM)"
     soffice = shutil.which("soffice") or shutil.which("libreoffice")
     if soffice:
