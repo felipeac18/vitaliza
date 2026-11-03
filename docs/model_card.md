@@ -340,7 +340,6 @@ Fontes: `backtest.vars_texto.taxa_rotulo_treino_val`, `backtest.vars_texto.preva
   - posts no feed: 1.482.
   - É a limitação 4 vista por cliente.
 
-**ROI da política** (`roi`; valores atuais, o Excel ainda alinha o E3)
-- Valor de uma onda: R$ 33,8 mil no base, de −R$ 30,3 mil a R$ 155,1 mil entre os cenários (`roi.lucro_cenarios_brl`).
-- P(lucro > 0): 99,98% no base e 98,3% no integrado (`roi.p_lucro_positivo`).
-- Payback: 3 meses no base (`roi.payback_meses.base`).
+**ROI da política** (`roi`; inclui o E3 de ligação do CS)
+- Valor de uma onda: R$ 31,3 mil no base, de −R$ 32,2 mil a R$ 152,4 mil entre os cenários (`roi.lucro_cenarios_brl`); custo do aprendizado (E1, E2, E3 e holdout) de R$ 11,1 mil no base.
+- P(lucro > 0): > 99,9% no base (99,95%) e 97,6% no integrado (`roi.p_lucro_positivo`); payback de caixa em 4 meses no base (`roi.payback_meses`).
