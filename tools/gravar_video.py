@@ -4,6 +4,7 @@ Uso: python tools/gravar_video.py   → outputs/video/Vitaliza_S10_Demo.mp4
 O app roda local em modo demo (sem chave no processo): mostra as mensagens pré-geradas, sem custo.
 """
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -31,6 +32,7 @@ def mil_reais(v):
 
 
 VALORES = {
+    "onda": mil_reais(cart["lucro_realizado_cenarios_brl"]["base"]),
     "lucro_politica": mil_reais(cart["lucro_politica_cenarios_brl"]["base"]),
     "dano": mil_reais(R["politica"]["dano_evitado"]["dano_evitado_brl"]),
     "p_base": f'{R["roi"]["p_lucro_positivo"]["base"] * 100:.2f}'.replace(".", ",") + " por cento",
@@ -71,7 +73,8 @@ LEGENDA = """(t) => { let d = document.getElementById('vz-legenda'); if (!d) { d
   d.style.cssText = 'position:fixed;left:24px;bottom:24px;z-index:99999;background:#0D1B2A;color:#fff;padding:10px 18px;' +
   'border-radius:9999px;font:600 18px Archivo,Arial,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25)';
   document.body.appendChild(d); } d.textContent = t; }"""
-TITULOS = {"abertura": "Motor de retenção · carteira de 30/09", "carteira": "Carteira: o estrato decide, o risco ordena",
+TITULOS = {"abertura": "Motor de retenção · carteira de 30/09", "carteira": "Carteira: um canal por cliente, dentro dos tetos",
+           "mensagem": "Mensagem no formato do canal, com guardrails",
            "ficha": "Ficha: risco → regra π → mensagem com guardrails", "roi": "ROI: política × custo de aprender",
            "torneio": "Motor escolhido por teste, não por marca", "fecho": "Tudo sai do mesmo results.json"}
 
@@ -90,7 +93,7 @@ try:
             t0 = time.time()
             pg.evaluate(LEGENDA, TITULOS.get(c["id"], ""))
             if c["aba"]:
-                pg.get_by_role("tab", name=c["aba"]).first.click()
+                pg.get_by_role("tab", name=c["aba"], exact=True).first.click()
                 pg.wait_for_timeout(2500)
                 pg.mouse.wheel(0, 380)
             passos = c["acoes"] or []
@@ -106,6 +109,14 @@ try:
                         pg.get_by_text("JSON da mensagem").first.click()
                     elif a == "rolar":
                         pg.mouse.wheel(0, 420)
+                    elif a == "slider":
+                        s = pg.get_by_role("slider").first
+                        s.focus()
+                        for _ in range(8):
+                            s.press("ArrowLeft")
+                            pg.wait_for_timeout(120)
+                    elif a == "aba_msg":
+                        pg.get_by_role("tab", name=re.compile("alternativa|Prévia")).first.click()
                 except Exception as e:  # ação visual opcional: segue a narração
                     print("ação falhou:", a, str(e)[:80])
             resto = c["dur"] - (time.time() - t0)

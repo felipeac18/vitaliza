@@ -1,18 +1,18 @@
 {
   "titulo": "Vitaliza · motor de retenção em 3 minutos",
-  "nota": "Narração em pt-BR por TTS local (voz Maria, SAPI); o Felipe pode regravar a voz por cima. Números citados na narração são lidos do results.json no momento da gravação (chaves entre chaves duplas).",
+  "nota": "Narração em pt-BR por TTS local (voz Maria, SAPI); o Felipe pode regravar a voz por cima. Números lidos do results.json na hora (chaves entre chaves duplas).",
   "cenas": [
     {"id": "abertura", "aba": null, "acoes": [],
-     "fala": "Este é o motor de retenção da Vitaliza. A ideia central: a mesma mensagem segura um assinante e acorda outro. O lucro está em saber a quem falar, com o quê, e a quem calar. No topo, os números da carteira de hoje: {{lucro_politica}} de lucro da política no cenário base, e {{dano}} de dano evitado só por deixar quietos os anuais parados."},
-    {"id": "carteira", "aba": "Carteira", "acoes": ["fila:P1", "rolar", "toggle_risco", "fila:deixar quieto"],
-     "fala": "Na carteira, cada cliente ativo em trinta de setembro está numa fila. O estrato decide se contatamos e com qual oferta: no mensal, o desafio grátis é o padrão; o cupom vira um teste controlado. O risco, estimado pelo modelo, ordena a fila. Se eu ordeno só por risco, coloco na frente quem sairia de qualquer jeito. E a fila deixar quieto é a decisão mais lucrativa: na campanha de agosto, qualquer mensagem para o anual parado aumentou o desligamento."},
-    {"id": "ficha", "aba": "Ficha do cliente", "acoes": ["rolar", "abrir_json"],
-     "fala": "Na ficha, a integração entre o preditivo e o generativo fica visível. O modelo dá o risco calibrado e os três fatores que mais pesam. A regra pi decide a ação, a oferta e o canal. Só então a inteligência artificial escreve: o Jev escolhe o tom pela persona, o modelo de linguagem escreve no formato do canal, e os guardrails conferem tamanho, oferta única e a ausência de culpa, de dado de saúde e de jargão. Se reprovar duas vezes, entra um template seguro. A mensagem sai em JSON, com o custo."},
+     "fala": "Este é o motor de retenção da Vitaliza. A mesma mensagem segura um assinante e acorda outro: o lucro está em saber a quem falar, por qual canal, e a quem calar. Na carteira de hoje, o valor de uma onda no cenário base é de {{onda}}, já descontado o custo dos testes."},
+    {"id": "carteira", "aba": "Carteira", "acoes": ["rolar", "fila:R · renovação desligada", "fila:Deixar quieto"],
+     "fala": "Cada cliente sai com um canal claro. E-mail e push levam o padrão. WhatsApp e ligação do time são escassos: ficam dentro do teto e vão para os testes. Na fila deixar quieto, a decisão mais lucrativa é não mandar nada: na campanha de agosto, qualquer mensagem para o anual parado aumentou o desligamento. Isso evita {{dano}} de dano."},
+    {"id": "ficha", "aba": "Ficha do cliente", "acoes": ["rolar", "slider", "rolar"],
+     "fala": "Na ficha, o preditivo e o generativo se encontram. O modelo dá o risco calibrado e os fatores que mais pesam. Se eu mudo o comportamento, ele re-pontua ao vivo. A regra pi decide canal, oferta e plano de contato. Só então a inteligência artificial escreve, recebendo a persona, os fatos do treino e o contexto do modelo, sem nunca citá-lo. Os guardrails conferem tamanho, oferta única, culpa e dados de saúde."},
+    {"id": "mensagem", "aba": null, "acoes": ["rolar", "aba_msg"],
+     "fala": "A mensagem aparece no formato do canal, com a versão alternativa ao lado. A ligação do time ganha um roteiro. Tudo sai em JSON, com o custo: menos de dois reais por mil mensagens."},
     {"id": "roi", "aba": "ROI", "acoes": ["rolar"],
-     "fala": "No ROI, o resultado aparece em dois blocos: a política e o custo de aprender, que são os dois experimentos e o grupo de controle. No cenário base, a chance de lucro positivo é de {{p_base}}. E aqui está a honestidade do modelo: no pico, o ganho vem do estrato; quando o contato é escasso, o modelo de risco é o que paga."},
+     "fala": "No ROI, a política e o custo de aprender aparecem separados. A chance de lucro positivo no cenário base é maior que noventa e nove vírgula nove por cento. E a honestidade: no pico, o ganho vem do estrato; quando o contato é escasso, é o modelo que paga."},
     {"id": "torneio", "aba": "Torneio de motores", "acoes": ["rolar"],
-     "fala": "Cada motor foi escolhido por teste, não por marca. Colocamos o Jev, o GPT, o Gemini e o Haiku contra o LightGBM. No risco, o modelo clássico venceu, com AUC de {{auc}} fora do tempo. Na extração do onboarding, o regex empatou com o melhor modelo de linguagem e custa zero. A inteligência artificial ficou onde decide melhor: no texto, no tom e na verificação."},
-    {"id": "fecho", "aba": "Carteira", "acoes": [],
-     "fala": "Tudo o que aparece aqui sai do mesmo arquivo de resultados que alimenta o plano de intervenção e o modelo de ROI em Excel. Obrigado."}
+     "fala": "Cada motor foi escolhido por teste, não por marca. O Jev, o GPT, o Gemini e o Haiku enfrentaram o LightGBM: no risco, o modelo clássico venceu, com AUC de {{auc}}. A inteligência artificial ficou onde decide melhor, no texto, no tom e na verificação."}
   ]
 }

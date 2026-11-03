@@ -49,10 +49,13 @@ mp = pickle.loads((CACHE / "modelo_final.pkl").read_bytes())
     "platt_a": float(mp.cal.m.a_), "platt_b": float(mp.cal.m.b_), "horizonte": "60 dias"}, ensure_ascii=False),
     encoding="utf-8")
 
-for nome, alvo in [("mensagens_30_09_v2.parquet", "mensagens.parquet"), ("mensagens_30_09.parquet", "mensagens.parquet")]:
-    if (CACHE / nome).exists():
-        shutil.copy(CACHE / nome, OUT / alvo)
-        break
+# mensagens: v2 (principal + alternativa + roteiro CS) e a prévia em WhatsApp de P1/P2 (canal escasso, só ilustrativa)
+partes = [pd.read_parquet(CACHE / n) for n in ["mensagens_30_09_v2.parquet", "mensagens_30_09_previa_wa.parquet"]
+          if (CACHE / n).exists()]
+if not partes and (CACHE / "mensagens_30_09.parquet").exists():
+    partes = [pd.read_parquet(CACHE / "mensagens_30_09.parquet")]
+if partes:
+    pd.concat(partes, ignore_index=True)[["user_id", "canal", "resultado"]].to_parquet(OUT / "mensagens.parquet", index=False)
 
 # módulos para geração ao vivo (o app roda sem eles em modo demo)
 pkg = APP / "vitaliza"

@@ -433,7 +433,7 @@ def _(BASE, C, CANAL_ROT, CART, ESTILO, MSG, R, aba, brl, cliente, date, gerar, 
     _versoes = {}
     for _row in (_m.itertuples() if len(_m) else []):
         _d = json.loads(_row.resultado)
-        _versoes.setdefault(CANAL_ROT.get(_d.get("canal"), _d.get("canal")), _d)
+        _versoes.setdefault(CANAL_ROT.get(_d.get("canal"), _d.get("canal")), _d)  # principal, alternativa, prévia, roteiro
     _aviso = ""
     if gerar.value and _r.acao == "contatar":
         if not (os.environ.get("OPENROUTER_API_KEY") and os.environ.get("TYPESAFE_API_KEY")):
@@ -495,11 +495,14 @@ def _(BASE, C, CANAL_ROT, CART, ESTILO, MSG, R, aba, brl, cliente, date, gerar, 
             _versoes[CANAL_ROT.get(_ca, _ca)] = {**_mm.template(_of, _ca), "canal": _ca, "oferta": _of, "tom": "template seguro",
                                                 "guardrails": {}, "custo_usd": 0.0, "origem_app": "template seguro"}
         _abas = {}
-        for _c in sorted(_versoes, key=lambda c: (c != _canal, c)):
+        for _c in sorted(_versoes, key=lambda c: (c != _canal, _versoes[c].get("versao") == "previa_whatsapp", c)):
             _d = _versoes[_c]
             _usd = _d.get("custo_usd") or 0
-            _rot = ("Canal da regra · " if _c == _canal else "Versão alternativa · ") + _c
+            _rot = ("Canal da regra · " if _c == _canal else
+                    "Prévia · " if _d.get("versao") == "previa_whatsapp" else "Versão alternativa · ") + _c
             _origem = _d.get("origem_app") or ("template seguro" if _d.get("origem") == "template" else "pré-gerada em lote")
+            if _d.get("versao") == "previa_whatsapp":
+                _origem += " · não será enviada: WhatsApp fica reservado ao teste em R (teto de 1.500/mês)"
             _meta = (f'{_origem} · tom: {_d.get("tom")} · custo {brl(_usd * 5.5, 4)} (US$ {str(round(_usd, 5)).replace(".", ",")}) · '
                      f'{"vai para revisão humana" if _d.get("revisar_humano") else "liberada"}')
             _payload = {k: _d.get(k) for k in ["canal", "oferta", "assunto", "texto", "cta", "roteiro", "tom", "prob_tom", "revisar_humano",
