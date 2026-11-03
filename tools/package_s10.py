@@ -41,11 +41,14 @@ copia(S10 / "Plano_Intervencao_S10.pdf", NEG / "Vitaliza_S10_Plano_Intervencao.p
 copia(S10 / "Vitaliza_ROI_S10.xlsx", NEG / "Vitaliza_S10_Modelo_ROI.xlsx")
 html = S10 / "Plano_Intervencao_S10.html"
 if html.exists():
+    # HTML autocontido: os 3 CSS vão junto e as fontes da marca saem de assets/ com o caminho reescrito
+    raiz = Path("Vitaliza_S10_Plano_Intervencao")
     with zipfile.ZipFile(NEG / "Vitaliza_S10_Plano_Intervencao_HTML.zip", "w", zipfile.ZIP_DEFLATED) as z:
-        z.write(html, "Vitaliza_S10_Plano_Intervencao/index.html")
-        for f in (S10 / "assets").rglob("*") if (S10 / "assets").exists() else []:
-            if f.is_file():
-                z.write(f, Path("Vitaliza_S10_Plano_Intervencao") / f.relative_to(S10))
+        z.write(html, raiz / "index.html")
+        for css in ["vitaliza-doc.css", "report-layout.css", "plano.css"]:
+            z.writestr(str(raiz / css), (S10 / css).read_text(encoding="utf-8").replace("../../assets/fonts/", "fonts/"))
+        for f in (REPO / "assets" / "fonts" / "static").glob("*.ttf"):
+            z.write(f, raiz / "fonts" / "static" / f.name)
 else:
     faltando.append("reports/s10/Plano_Intervencao_S10.html")
 
@@ -60,9 +63,11 @@ notebooks_pdf.main(TEC / "Vitaliza_S10_Notebooks.pdf", nbs,
                     "app vem de outputs/results.json, gravado por estes notebooks."))
 copia(REPO / "docs" / "model_card.md", TEC / "Vitaliza_S10_Model_Card.md")
 copia(REPO / "outputs" / "video" / "Vitaliza_S10_Demo.mp4", TEC / "Vitaliza_S10_Demo.mp4")
+# sem outputs/piloto: as 50 respostas de onboarding são texto bruto do data room (ficam só no repositório privado)
 CODIGO = ["README.md", "decisoes.md", "premissas.json", "requirements.txt", "pytest.ini", ".gitignore", ".github", "src",
-          "notebooks", "tests", "tools", "docs", "app", "outputs/results.json", "outputs/results", "outputs/figures",
-          "outputs/piloto", "outputs/custos_api.jsonl"]
+          "notebooks", "tests", "tools", "docs", "app", "reports/s10/build.py", "reports/s10/graficos.py",
+          "reports/s10/templates", "reports/s10/plano.css", "reports/s10/report-layout.css", "reports/s10/vitaliza-doc.css",
+          "outputs/results.json", "outputs/results", "outputs/figures", "outputs/custos_api.jsonl"]
 subprocess.run(["git", "-C", str(REPO), "archive", "--format=zip", "--prefix=vitaliza/",
                 "-o", str(TEC / "Vitaliza_S10_Codigo.zip"), "HEAD", "--", *CODIGO], check=True)
 
@@ -72,8 +77,9 @@ subprocess.run(["git", "-C", str(REPO), "archive", "--format=zip", "--prefix=vit
 MBA em IA e Dados · Inteli · Módulo 2 · Felipe Cordeiro
 
 ## Onde está cada coisa
-- **App (Marimo no Hugging Face):** https://huggingface.co/spaces/FelipeCordeiro/vitaliza-mod2-mba
-- **Código (GitHub):** https://github.com/felipeac18/vitaliza
+- **App (Marimo no Hugging Face):** https://huggingface.co/spaces/FelipeCordeiro/vitaliza-mod2-mba (privado até a confirmação
+  do professor; o vídeo de demonstração mostra o app navegando)
+- **Código (GitHub, privado):** https://github.com/felipeac18/vitaliza (o zip na Trilha de Tecnologia tem o mesmo código)
 - **Trilha de Negócios:** Plano de Intervenção (PDF; HTML no zip) e modelo de ROI em Excel (6 abas, fórmulas vivas).
 - **Trilha de Tecnologia:** notebooks 08–15 executados (PDF), model card, código reproduzível (zip, sem dados brutos)
   e vídeo de demonstração.
@@ -81,7 +87,8 @@ MBA em IA e Dados · Inteli · Módulo 2 · Felipe Cordeiro
 ## Ideia central
 A mesma mensagem segura um assinante e acorda outro: o lucro da retenção está em saber a quem falar, com o quê,
 e a quem calar. O estrato decide se contatar e a oferta; o risco (LightGBM) ordena a fila; a persona decide como
-falar; a GenAI escreve a mensagem com guardrails; cada motor foi escolhido por teste, não por marca.
+falar; o canal respeita os tetos (WhatsApp e ligação do time só nos testes); a GenAI escreve a mensagem com guardrails;
+cada motor foi escolhido por teste, não por marca.
 
 ## Como os números se amarram
 Todo número do PDF, do Excel e do app sai de `outputs/results.json`, gravado pelos notebooks. O Excel tem uma aba

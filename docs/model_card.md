@@ -4,7 +4,7 @@
 **Responsável:** trilha de tecnologia do grupo (Felipe Cordeiro).
 **Fonte única dos números:** `outputs/results.json`. Todo número traz a chave entre parênteses. Os prefixos de seção (`backtest.`, `treino_final.`, `politica.`, `genai.`, `campanha.`, `torneio_risco.`, `extracao_torneio.`, `experimentos.`, `roi.`, `base.`) são os blocos desse arquivo.
 
-> **Status:** notebooks 01–15 fechados. A única pendência é do Felipe: conferir 10 rótulos (seção 10, item 1, em `NOTAS_REVISAO_FELIPE.md`). Os números de `roi` podem mudar levemente enquanto o Excel alinha o E3.
+> **Status:** notebooks 01–15 fechados. A única pendência é do Felipe: conferir 10 rótulos (seção 10, item 1, em `NOTAS_REVISAO_FELIPE.md`).
 
 > **Score de produção (decisão 51).** É o LightGBM do backtest (cortes jan–mai/26, com texto e canal) mais o Platt de produção refeito no controle de 31/07, com horizonte de 60 dias (`treino_final.producao`). O "treino final" do plano (coorte de 31/07, sorteados, braço como covariável, 50 dias) virou exibição de robustez, porque ordena pior no mesmo controle e rótulo:
 > - AUC de 0,627 contra 0,689;
@@ -194,7 +194,7 @@ Os números abaixo usam o LightGBM no teste com o Platt do treino, ou seja, **an
 | Jev 1.14 (Decisions API) | 0,535 | −0,164 [−0,208; −0,122] | −0,010 [−0,021; −0,000] | 0,040 | 1,8 | 1.174 |
 | GPT-6 Luna | 0,548 | −0,151 [−0,192; −0,113] | −0,003 [−0,010; 0,004] | 0,173 | 3,7 | 5.110 |
 | Gemini 3.1 Flash Lite | 0,526 | −0,173 [−0,217; −0,130] | −0,001 [−0,008; 0,005] | 0,210 | 1,4 | 6.211 |
-| Claude Haiku 5.5 | 0,562 | −0,137 [−0,175; −0,101] | −0,007 [−0,015; −0,001] | 0,187 | 2,1 | 5.532 |
+| Claude Haiku 5.5 | 0,562 | −0,137 [−0,175; −0,101] | −0,007 [−0,014; −0,001] | 0,187 | 2,1 | 5.532 |
 
 Fonte: `torneio_risco.placar.<motor>`, com os campos `auc_cru`, `dif_auc_vs_lgbm`, `ic_dif_auc_vs_lgbm`, `ganho_empilhado`, `ic_ganho_empilhado`, `usd_por_mil`, `lat_p50_s` e `brl_por_ano_base_diario`.
 
@@ -295,15 +295,19 @@ Fontes: `backtest.vars_texto.taxa_rotulo_treino_val`, `backtest.vars_texto.preva
   - A lesão em posts entra no score, mas **nunca** aparece no texto ao cliente.
   - O texto também nunca menciona o score, "vimos que você desligou" ou "você paga e não usa" (plano, risco 5).
   - Os guardrails da GenAI reprovam a mensagem que fizer isso.
-  - **Gerador: GPT-6 Luna (decisão 44).** Aprovação na 1ª tentativa de 100%, contra 95% do Haiku, em 20 clientes, com custo menor (`genai.modelo.placar`).
+  - **Gerador: GPT-6 Luna (decisão 44).** Aprovação na 1ª tentativa de 95%, contra 65% do Haiku, em 20 clientes, com custo e latência menores (`genai.modelo.placar`).
   - **Guardrails determinísticos** em 100% das saídas (`genai.guardrails`):
-    - 98,4% aprovadas com JSON válido (`genai.guardrails.aprovacao_deterministica_json_valido`);
+    - 85,7% aprovadas com JSON válido na 1ª passada (`genai.guardrails.aprovacao_deterministica_json_valido`);
     - 100% depois de nova tentativa e fallback (`genai.guardrails.aprovacao_final_pos_fallback`);
-    - a regra de saúde e lesão passou em 100% (`genai.guardrails.taxa_por_regra.proibido_saude_lesao`).
-  - **Jev como verificador (decisão 45).** Limiar de 0,65; 29% ficaram abaixo e foram para revisão humana nesta amostra (`genai.guardrails.jev.abaixo_limiar`).
-  - **Na carteira de 30/09 (decisão 58).** 3.000 mensagens: 2.998 pelo LLM, 2 por template e 235 (7,8%) para revisão humana (`outputs/cache/mensagens_30_09.parquet`).
+    - a regra de saúde e lesão passou em 97,1%; as reprovadas foram refeitas ou trocadas por template antes de sair (`genai.guardrails.taxa_por_regra.proibido_saude_lesao`).
+  - **Jev como verificador (decisão 45).** Limiar de 0,65; 22% ficaram abaixo e foram para revisão humana nesta amostra (`genai.guardrails.jev.abaixo_limiar`).
+  - **Na carteira de 30/09 (decisões 64 e 66).**
+    - Lote de 3.028 clientes e 6.056 mensagens, principal + alternativa (`genai.pregeracao.n_clientes`, `genai.pregeracao.n_mensagens`).
+    - Mais 2.000 prévias em WhatsApp para P1/P2, só ilustrativas (decisão 66).
+    - 19 em template (0,3%) (`genai.pregeracao.n_template`, `genai.pregeracao.taxa_template`).
+    - 13,6% para revisão humana (`genai.pregeracao.revisar_humano`).
   - **20 contrafactuais.** A oferta nunca muda quando se troca persona, canal ou plano (`genai.contrafactuais.oferta_igual`).
-  - **Juiz cego (Gemini, decisão 46).** Nota de 4,84 para as mensagens do LLM contra 3,88 dos templates; personalização de 4,6 contra 1,1 (`genai.juiz.notas`).
+  - **Juiz cego (Gemini, decisão 46).** Nota de 4,86 para as mensagens do LLM contra 3,90 dos templates; personalização de 4,80 contra 1,10 (`genai.juiz.notas`).
 - **"Não perturbe" é também ética.**
   - Qualquer mensagem ao anual ligado parado elevou o desligamento em +22,0 p.p. [16,9; 27,0] (`campanha.anual_ligado_parado_qualquer`).
   - Contatar quem não quer ser lembrado destrói valor e confiança. A π deixa esse grupo quieto (decisão 28).

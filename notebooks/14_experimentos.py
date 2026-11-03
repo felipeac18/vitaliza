@@ -1,7 +1,7 @@
 # %% [markdown]
 # # 14 · Desenho dos experimentos: E1, E2, E3 e holdout permanente (S10)
 #
-# **Pergunta:** com a base de 30/09, quais efeitos os 2 experimentos do plano conseguem detectar, em quanto tempo, e
+# **Pergunta:** com a base de 30/09, quais efeitos os 3 experimentos (E1, E2, E3) do plano conseguem detectar, em quanto tempo, e
 # com que regra a decisão muda?
 #
 # - **E1 · cupom opt-in × desafio no mensal (P1), 80/20.** Objetivo primário: **medir o resgate r**, o desconhecido

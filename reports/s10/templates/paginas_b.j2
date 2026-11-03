@@ -153,7 +153,7 @@
     <table class="tn">
       <tr><th>Item</th><th class="r">Valor</th><th>Observação</th></tr>
       <tr><td>Lote real de 30/09 ({{ n(R("genai.pregeracao.n_clientes")) }} clientes, GPT-6 Luna, Jev e verificação)</td><td class="r">{{ brl(R("genai.pregeracao.custo_total_usd") * R("genai.custo.cambio"), 2) }}</td><td>US$ {{ num(R("genai.custo.por_mil_usd"), 2) }} por mil mensagens; câmbio R$ {{ num(R("genai.custo.cambio"), 2) }}/US$</td></tr>
-      <tr><td>Linha conservadora no ROI</td><td class="r">{{ brl(R("genai.custo.linha_roi_brl")) }}</td><td>inclui extração incremental, hospedagem e folga; o gasto real é {{ pct(R("genai.custo.fracao_da_linha_roi"), 1) }} dela</td></tr>
+      <tr><td>Linha conservadora no ROI</td><td class="r">{{ brl(R("genai.custo.linha_roi_brl")) }}</td><td>inclui extração incremental, hospedagem e folga; lote: {{ pct(R("genai.pregeracao.custo_total_usd") * R("genai.custo.cambio") / R("genai.custo.linha_roi_brl"), 1) }}; em regime (lote mensal estimado): {{ pct(R("genai.custo.fracao_da_linha_roi"), 1) }}</td></tr>
       <tr><td>Como fração do lucro base</td><td class="r">{{ pct(R("genai.custo.linha_roi_brl") / R("politica.carteira_30_09.lucro_cenarios_brl.base"), 1) }}</td><td>do orçamento de CRM: {{ pct(R("genai.custo.linha_roi_brl") / R("politica.carteira_30_09.resumo.orcamento_brl"), 2) }}</td></tr>
       <tr><td>Custo de inferência do motor de risco</td><td class="r">{{ brl(R("politica.torneio_lucro.placar.lgbm.custo_inferencia_mes_brl")) }}</td><td>LightGBM roda local; o LLM de risco custaria até {{ brl(R("politica.torneio_lucro.placar.gemini.custo_inferencia_mes_brl")) }}/mês</td></tr>
     </table>

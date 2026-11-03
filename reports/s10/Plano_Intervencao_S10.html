@@ -29,7 +29,7 @@
 </header>
   <div class="body">
     <div class="card vital" style="margin-bottom:2.5mm">
-      <b>O pedido.</b> Para a base de 30/09 (14.753 pagantes): <b>10.605</b> assinantes do P1 e do P2 ativo com e-mail no dia 0 e push de lembrete no dia 3; <b>873</b> WhatsApp (de 1.500, só no E2) e <b>155</b> ligações do CS (de 300, só no E3); <b>549</b> anuais parados quietos e <b>1.504</b> (10%) fora de contato. Caixa reservado de R$ 40,0 mil no teto de R$ 40 mil; uso esperado de R$ 9,7 mil.
+      <b>O pedido.</b> Para a base de 30/09 (14.753 pagantes): <b>10.605</b> assinantes do P1 e do P2 ativo com e-mail no dia 0 e push de lembrete no dia 3; <b>873</b> WhatsApp (de 1.500, só no E2) e <b>155</b> ligações do CS (de 300, só no E3); <b>549</b> anuais parados quietos e <b>1.504</b> (10%) fora de contato. Caixa reservado de R$ 39,98 mil no teto de R$ 40 mil; uso esperado de R$ 9,7 mil.
     </div>
     <h2>Três recomendações</h2>
     <ol style="margin-bottom:2mm">
@@ -68,7 +68,7 @@
       <tr><td><b>6 meses</b></td><td>Holdout: o IC do lucro incremental exclui perda maior que a GenAI (R$ 500/mês); senão, revisão.</td></tr>
     </table>
   </div>
-  <footer><div class="source">Fonte: outputs/results.json (politica.carteira_30_09, roi, experimentos, campanha); premissas.json; decisões 28 a 65. Lucro = p̂ em nível × uplift relativo × valor − custo [H]; pessimista com resgate = 2 × clique observado; resgate de 100% só no estresse de caixa.</div><div style="display:flex;gap:10px;align-items:center"><span class="pgnum"></span><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="1 0 50 47" role="img" aria-label="Vitaliza" xmlns:c2pa="http://c2pa.org/manifest"><g transform="skewX(-9) translate(5 0)"><path d="M9.0 13.0 L19.6 33.6 Q22.6 39.2 25.8 33.7 L36.2 13.6" fill="none" stroke="#00B87F" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.0" cy="13.0" r="5.2" fill="#FF5A47"/><circle cx="39.42" cy="7.38" r="3.6" fill="none" stroke="#0D1B2A" stroke-width="3.0"/></g></svg></span></div></footer>
+  <footer><div class="source">Fonte: outputs/results.json (politica.carteira_30_09, roi, experimentos, campanha); premissas.json; decisões 28 a 66. Lucro = p̂ em nível × uplift relativo × valor − custo [H]; pessimista com resgate = 2 × clique observado; resgate de 100% só no estresse de caixa.</div><div style="display:flex;gap:10px;align-items:center"><span class="pgnum"></span><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="1 0 50 47" role="img" aria-label="Vitaliza" xmlns:c2pa="http://c2pa.org/manifest"><g transform="skewX(-9) translate(5 0)"><path d="M9.0 13.0 L19.6 33.6 Q22.6 39.2 25.8 33.7 L36.2 13.6" fill="none" stroke="#00B87F" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.0" cy="13.0" r="5.2" fill="#FF5A47"/><circle cx="39.42" cy="7.38" r="3.6" fill="none" stroke="#0D1B2A" stroke-width="3.0"/></g></svg></span></div></footer>
 </section>
 
 <!-- 2 · Matriz em 3 camadas -->
@@ -510,7 +510,7 @@ Que tal um próximo passo leve? Bora reservar 15 minutos para uma corrida, camin
     <table class="tn">
       <tr><th>Item</th><th class="r">Valor</th><th>Observação</th></tr>
       <tr><td>Lote real de 30/09 (3.028 clientes, GPT-6 Luna, Jev e verificação)</td><td class="r">R$ 8,19</td><td>US$ 0,25 por mil mensagens; câmbio R$ 5,50/US$</td></tr>
-      <tr><td>Linha conservadora no ROI</td><td class="r">R$ 500</td><td>inclui extração incremental, hospedagem e folga; o gasto real é 0,8% dela</td></tr>
+      <tr><td>Linha conservadora no ROI</td><td class="r">R$ 500</td><td>inclui extração incremental, hospedagem e folga; lote: 1,6%; em regime (lote mensal estimado): 0,8%</td></tr>
       <tr><td>Como fração do lucro base</td><td class="r">1,6%</td><td>do orçamento de CRM: 1,25%</td></tr>
       <tr><td>Custo de inferência do motor de risco</td><td class="r">R$ 0</td><td>LightGBM roda local; o LLM de risco custaria até R$ 511/mês</td></tr>
     </table>
@@ -713,14 +713,14 @@ Que tal um próximo passo leve? Bora reservar 15 minutos para uma corrida, camin
       <div>
         <h2 style="margin-top:0">Gerador: teste em 20 clientes</h2>
         <table class="tn">
-          <tr><th>Modelo</th><th class="r">Aprov. 1ª</th><th class="r">US$/msg</th><th class="r">p50</th></tr>
+          <tr><th>Modelo</th><th class="r">Aprov. 1ª</th><th class="r">US$ m/msg</th><th class="r">p50</th></tr>
           
           <tr class="hl"><td>GPT-6 Luna</td><td class="r">95%</td><td class="r">0,25 m</td><td class="r">4,6 s</td></tr>
           
           <tr ><td>Claude Haiku 5.5</td><td class="r">65%</td><td class="r">0,46 m</td><td class="r">7,3 s</td></tr>
           
         </table>
-        <p class="small" style="margin-top:1mm">m = milésimo de dólar (decisão 44).</p>
+        
       </div>
       <div>
         <h2 style="margin-top:0">Juiz cego: Gemini, 30 textos</h2>
@@ -743,12 +743,12 @@ Que tal um próximo passo leve? Bora reservar 15 minutos para uma corrida, camin
     <h2>Lote real de 30/09: escopo e guardrails</h2>
     <table class="tn">
       <tr><th>Verificação</th><th class="r">Resultado</th><th>Leitura</th></tr>
-      <tr><td>Escopo (6.056 mensagens, principal e alternativa)</td><td class="r">3.028 clientes</td><td>GenAI em 1.000 P1, 1.000 P2, 1.028 R (WhatsApp) e 155 roteiros de CS; o resto (8.605) recebe template seguro</td></tr>
-      <tr><td>Cobertura por braço do E1</td><td class="r">18,5% · 18,5%</td><td>igual entre A e B: seleção neutra, para o texto não enviesar o teste</td></tr>
+      <tr><td>Escopo (6.056 mensagens, principal e alternativa)</td><td class="r">3.028 clientes</td><td>GenAI em 1.000 P1, 1.000 P2 e 1.028 R (1.028 WhatsApp + 155 roteiros de CS); o resto (8.605) recebe template seguro</td></tr>
+      <tr><td>Cobertura por braço do E1</td><td class="r">18,5% · 18,5%</td><td>igual entre A e B (seleção neutra)</td></tr>
       <tr><td>Aprovação na 1ª tentativa</td><td class="r">96,3%</td><td>revisão humana em 13,6%; template em 0,3% (19 mensagens)</td></tr>
-      <tr><td>Jev: sem culpa · na voz da marca</td><td class="r">98,3% · 100%</td><td>confiança média 0,71; abaixo de 0,65 vai para revisão</td></tr>
+      <tr><td>Jev, teste de 60: sem culpa · na voz</td><td class="r">98,3% · 100%</td><td>confiança média 0,71; abaixo de 0,65 vai para revisão</td></tr>
     </table>
-    <p class="small" style="margin-top:1.5mm">Custo do lote real: R$ 8,19 (1,6% da linha de R$ 500 do ROI); p50 de 4,6 s. O gate vale para a reprovação final. Jev descalibrado: limiar operacional (decisão 45). Efeito da redação no churn <b>não testado</b>.</p>
+    <p class="small" style="margin-top:1.5mm">Custo do lote: R$ 8,19 (1,6% da linha de R$ 500 do ROI). Prévia de WhatsApp ilustrativa (decisão 66, não enviada): 2.000 P1/P2. O gate vale para a reprovação final. Efeito da redação no churn <b>não testado</b>.</p>
   </div>
   <footer><div class="source">Fonte: results.json (genai, genai.pregeracao); src/vitaliza/mensagens.py e llm.py; notebook 13; decisões 44 a 46 e 62 a 65. Gerador, Jev e juiz via OpenRouter; chaves só no deploy do app; texto nunca cita score, faixa de risco, saúde ou renovação desligada.</div><div style="display:flex;gap:10px;align-items:center"><span class="pgnum"></span><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="1 0 50 47" role="img" aria-label="Vitaliza" xmlns:c2pa="http://c2pa.org/manifest"><g transform="skewX(-9) translate(5 0)"><path d="M9.0 13.0 L19.6 33.6 Q22.6 39.2 25.8 33.7 L36.2 13.6" fill="none" stroke="#00B87F" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.0" cy="13.0" r="5.2" fill="#FF5A47"/><circle cx="39.42" cy="7.38" r="3.6" fill="none" stroke="#0D1B2A" stroke-width="3.0"/></g></svg></span></div></footer>
 </section>
@@ -759,8 +759,8 @@ Que tal um próximo passo leve? Bora reservar 15 minutos para uma corrida, camin
 <section class="page">
   <header>
   <div class="kicker">Experimentos · 1/2</div>
-  <h1>Dois experimentos pagam o aprendizado: o E1 detecta 2,9 p.p. no mensal e o E2, 3,5 p.p. no religamento</h1>
-  <p class="subhead">Cada um tem critério de parada em R$ fixado antes; o holdout de 10% mede a política inteira.</p>
+  <h1>Três experimentos e um holdout: o E1 detecta 2,9 p.p. no mensal; o E2, 3,5 p.p. e o E3, 9,9 p.p. no religamento</h1>
+  <p class="subhead">Cada um tem critério de parada fixado antes; o holdout de 10% mede a política.</p>
 </header>
   <div class="body">
     <table>
@@ -781,7 +781,7 @@ Que tal um próximo passo leve? Bora reservar 15 minutos para uma corrida, camin
       <li>SRM: qui-quadrado da alocação (80/20 no E1, 50/50 no E2, 90/10 no holdout) com p < 0,001 interrompe e audita o sorteio</li>
       <li>Dano: saída do braço cupom acima da do desafio com IC95% unilateral acima de zero no dia 30 [H]</li>
     </ul>
-    <h2>Uma leitura honesta</h2>
+    <h2>Leitura honesta</h2>
     <ul>
       <li><b>O gate de valor esperado é exigente.</b> Se o efeito extra do cupom for o de agosto (2,2 p.p.), a chance de aprovar é de 1,0%; no break-even (4,6 p.p.) é de 50%. Um E1 inconclusivo mantém o desafio (decisão 29).</li>
     </ul>

@@ -28,7 +28,7 @@ TITULOS = {
     "11_treino_final": "Score de produção de 30/09, treino do plano como robustez, heatmaps",
     "12_regra_pi": "Regra π, curva de lucro de 3 políticas, torneio em R$, carteira de 30/09",
     "13_avaliacao_genai": "GenAI: mensagens, guardrails, contrafactuais, juiz cego e custo",
-    "14_experimentos": "Desenho dos 2 experimentos e do holdout, com MDE e poder",
+    "14_experimentos": "Desenho dos 3 experimentos (E1, E2, E3) e do holdout, com MDE e poder",
     "15_roi_bootstrap": "ROI: fluxo de caixa por renovação e bootstrap de P(lucro > 0)",
 }
 CAPA_S5 = ("Vitaliza · EDA em código", "Notebooks executados da Semana 5 (MBA em IA e Dados · Inteli · Módulo 2). O código-fonte "

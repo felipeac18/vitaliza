@@ -65,12 +65,12 @@
       <div>
         <h2 style="margin-top:0">Gerador: teste em {{ n(R("genai.modelo.n_clientes")) }} clientes</h2>
         <table class="tn">
-          <tr><th>Modelo</th><th class="r">Aprov. 1ª</th><th class="r">US$/msg</th><th class="r">p50</th></tr>
+          <tr><th>Modelo</th><th class="r">Aprov. 1ª</th><th class="r">US$ m/msg</th><th class="r">p50</th></tr>
           {% for i, nome in [(0, "GPT-6 Luna"), (1, "Claude Haiku 5.5")] %}
           <tr {% if i == 0 %}class="hl"{% endif %}><td>{{ nome }}</td><td class="r">{{ pct(R("genai.modelo.placar." ~ i ~ ".aprov_1a"), 0) }}</td><td class="r">{{ num(R("genai.modelo.placar." ~ i ~ ".custo_medio_usd") * 1000, 2) }} m</td><td class="r">{{ num(R("genai.modelo.placar." ~ i ~ ".lat_p50_s"), 1) }} s</td></tr>
           {% endfor %}
         </table>
-        <p class="small" style="margin-top:1mm">m = milésimo de dólar (decisão 44).</p>
+        
       </div>
       <div>
         <h2 style="margin-top:0">Juiz cego: Gemini, {{ n(R("genai.juiz.n")) }} textos</h2>
@@ -85,12 +85,12 @@
     <h2>Lote real de 30/09: escopo e guardrails</h2>
     <table class="tn">
       <tr><th>Verificação</th><th class="r">Resultado</th><th>Leitura</th></tr>
-      <tr><td>Escopo ({{ n(R(PG ~ "n_mensagens")) }} mensagens, principal e alternativa)</td><td class="r">{{ n(R(PG ~ "n_clientes")) }} clientes</td><td>GenAI em {{ n(R(PG ~ "por_fila.P1")) }} P1, {{ n(R(PG ~ "por_fila.P2")) }} P2, {{ n(R(PG ~ "por_canal.whatsapp")) }} R (WhatsApp) e {{ n(R(PG ~ "por_canal.ligacao_cs")) }} roteiros de CS; o resto ({{ n(R(PG ~ "n_contataveis") - R(PG ~ "n_clientes")) }}) recebe template seguro</td></tr>
-      <tr><td>Cobertura por braço do E1</td><td class="r">{{ pct(R(PG ~ "cobertura_por_braco.E1-A"), 1) }} · {{ pct(R(PG ~ "cobertura_por_braco.E1-B"), 1) }}</td><td>igual entre A e B: seleção neutra, para o texto não enviesar o teste</td></tr>
+      <tr><td>Escopo ({{ n(R(PG ~ "n_mensagens")) }} mensagens, principal e alternativa)</td><td class="r">{{ n(R(PG ~ "n_clientes")) }} clientes</td><td>GenAI em {{ n(R(PG ~ "por_fila.P1")) }} P1, {{ n(R(PG ~ "por_fila.P2")) }} P2 e {{ n(R(PG ~ "por_fila.R")) }} R ({{ n(R(PG ~ "por_canal.whatsapp")) }} WhatsApp + {{ n(R(PG ~ "por_canal.ligacao_cs")) }} roteiros de CS); o resto ({{ n(R(PG ~ "n_contataveis") - R(PG ~ "n_clientes")) }}) recebe template seguro</td></tr>
+      <tr><td>Cobertura por braço do E1</td><td class="r">{{ pct(R(PG ~ "cobertura_por_braco.E1-A"), 1) }} · {{ pct(R(PG ~ "cobertura_por_braco.E1-B"), 1) }}</td><td>igual entre A e B (seleção neutra)</td></tr>
       <tr><td>Aprovação na 1ª tentativa</td><td class="r">{{ pct(R(PG ~ "aprovacao_1a"), 1) }}</td><td>revisão humana em {{ pct(R(PG ~ "revisar_humano"), 1) }}; template em {{ pct(R(PG ~ "taxa_template"), 1) }} ({{ n(R(PG ~ "n_template")) }} mensagens)</td></tr>
-      <tr><td>Jev: sem culpa · na voz da marca</td><td class="r">{{ pct(R("genai.guardrails.jev.sem_culpa"), 1) }} · {{ pct(R("genai.guardrails.jev.na_voz"), 0) }}</td><td>confiança média {{ num(R("genai.guardrails.jev.confianca_media"), 2) }}; abaixo de {{ num(R("genai.guardrails.jev.limiar"), 2) }} vai para revisão</td></tr>
+      <tr><td>Jev, teste de {{ n(R("genai.guardrails.jev.n")) }}: sem culpa · na voz</td><td class="r">{{ pct(R("genai.guardrails.jev.sem_culpa"), 1) }} · {{ pct(R("genai.guardrails.jev.na_voz"), 0) }}</td><td>confiança média {{ num(R("genai.guardrails.jev.confianca_media"), 2) }}; abaixo de {{ num(R("genai.guardrails.jev.limiar"), 2) }} vai para revisão</td></tr>
     </table>
-    <p class="small" style="margin-top:1.5mm">Custo do lote real: {{ brl(R(PG ~ "custo_total_usd") * R("genai.custo.cambio"), 2) }} ({{ pct(R(PG ~ "custo_total_usd") * R("genai.custo.cambio") / R("genai.custo.linha_roi_brl"), 1) }} da linha de {{ brl(R("genai.custo.linha_roi_brl")) }} do ROI); p50 de {{ num(R(PG ~ "lat_p50_s"), 1) }} s. O gate vale para a reprovação final. Jev descalibrado: limiar operacional (decisão 45). Efeito da redação no churn <b>não testado</b>.</p>
+    <p class="small" style="margin-top:1.5mm">Custo do lote: {{ brl(R(PG ~ "custo_total_usd") * R("genai.custo.cambio"), 2) }} ({{ pct(R(PG ~ "custo_total_usd") * R("genai.custo.cambio") / R("genai.custo.linha_roi_brl"), 1) }} da linha de {{ brl(R("genai.custo.linha_roi_brl")) }} do ROI). Prévia de WhatsApp ilustrativa (decisão 66, não enviada): {{ n(R(PG ~ "por_fila.P1") + R(PG ~ "por_fila.P2")) }} P1/P2. O gate vale para a reprovação final. Efeito da redação no churn <b>não testado</b>.</p>
   </div>
   {{ foot("results.json (genai, genai.pregeracao); src/vitaliza/mensagens.py e llm.py; notebook 13; decisões 44 a 46 e 62 a 65. Gerador, Jev e juiz via OpenRouter; chaves só no deploy do app; texto nunca cita score, faixa de risco, saúde ou renovação desligada.") }}
 </section>
@@ -100,8 +100,8 @@
 {% set E2 = "experimentos.e2." %}
 <section class="page">
   {{ head("Experimentos · 1/2",
-    "Dois experimentos pagam o aprendizado: o E1 detecta " ~ ppv(R(E1 ~ "desenhos.0.mde_pp")) ~ " no mensal e o E2, " ~ ppv(R(E2 ~ "desenhos.0.mde_pp")) ~ " no religamento",
-    "Cada um tem critério de parada em R$ fixado antes; o holdout de " ~ pct(P("controle_permanente.valor"), 0) ~ " mede a política inteira.") }}
+    "Três experimentos e um holdout: o E1 detecta " ~ ppv(R(E1 ~ "desenhos.0.mde_pp")) ~ " no mensal; o E2, " ~ ppv(R(E2 ~ "desenhos.0.mde_pp")) ~ " e o E3, " ~ ppv(R("experimentos.e3.desenhos.0.mde_pp")) ~ " no religamento",
+    "Cada um tem critério de parada fixado antes; o holdout de " ~ pct(P("controle_permanente.valor"), 0) ~ " mede a política.") }}
   <div class="body">
     <table>
       <tr><th style="width:27mm"></th><th>E1 · cupom opt-in × desafio (P1)</th><th>E2 · WhatsApp para quem desligou (R)</th></tr>
@@ -121,7 +121,7 @@
       <li>{{ R(E1 ~ "guardrails.0") | limpa }}</li>
       <li>{{ R(E1 ~ "guardrails.2") | limpa }}</li>
     </ul>
-    <h2>Uma leitura honesta</h2>
+    <h2>Leitura honesta</h2>
     <ul>
       <li><b>O gate de valor esperado é exigente.</b> Se o efeito extra do cupom for o de agosto ({{ ppv(-R(E1 ~ "efeito_observado_agosto.efeito") * 100) }}), a chance de aprovar é de {{ pct(R("experimentos.gates.tabela.0.poder_gate_valor_no_ref"), 1) }}; no break-even ({{ ppv(R("experimentos.gates.tabela.0.break_even_pp")) }}) é de {{ pct(R("experimentos.gates.tabela.0.poder_gate_valor_no_break_even"), 0) }}. Um E1 inconclusivo mantém o desafio (decisão 29).</li>
     </ul>

@@ -254,7 +254,7 @@
 <!-- 8 · Imediato x monitorar (duas colunas) -->
 <section>
   <div class="title">Primeiro calar o anual parado, depois desafiar quem ainda responde</div>
-  <div class="subhead">Hoje são 609 anuais ligados e parados em todas as origens: deixá-los quietos evita cerca de R$ 25,1 mil (prelim.). O desafio não tem custo de oferta.</div>
+  <div class="subhead">Dos 609 anuais ligados e parados (todas as origens), os 549 fora do holdout ficam quietos, e isso evita cerca de R$ 25,1 mil (prelim.). O desafio não tem custo de oferta.</div>
   <div class="content">
     <div style="flex:1;display:flex;flex-direction:column;gap:10px">
       <div class="label">Imediato</div>
@@ -279,19 +279,19 @@
 <!-- 9 · S10 (tabela) -->
 <section>
   <div class="title">A S10 transforma o diagnóstico em decisão de contato e ROI</div>
-  <div class="subhead">O mesmo código segue: base por data, personas e efeitos por estrato alimentam o modelo, a regra π e o app. Mudanças do plano em decisoes.md (28 a 58).</div>
+  <div class="subhead">O mesmo código alimenta o modelo, a regra π e o app. Mudanças do plano em decisoes.md (28 a 66).</div>
   <div class="content col">
     <table class="compact">
       <tr><th style="width:18%">Peça</th><th>O que a S10 entrega</th><th style="width:33%">Limitação que endereça</th></tr>
-      <tr><td><b>Modelo</b></td><td>Torneio LightGBM × Jev × GPT × Gemini × Haiku: vence o LightGBM (AUC 0,687); score = backtest recalibrado no controle de 31/07</td><td>Leakage e campanha contaminando o rótulo</td></tr>
-      <tr><td><b>Texto e imagem</b></td><td>Regex vence a extração (empata com o melhor LLM, custo zero); texto entra no modelo; heatmaps ficam fora</td><td>Sinais de lesão e prazo só por regex</td></tr>
-      <tr><td><b>Regra π</b></td><td>Estrato decide se e com qual oferta; risco ordena; persona dá o tom. P2 ativo recebe o desafio; P2 parado fica quieto</td><td>Heterogeneidade achada, não pré-registrada</td></tr>
-      <tr><td><b>ROI</b></td><td>P&amp;L em dois blocos: política R$ 42,4 mil − aprendizado R$ 8,6 mil (base); E1 80/20, E2 50/50, holdout de 10%</td><td>Janela de 51 dias; resgate não observado</td></tr>
-      <tr><td><b>App</b></td><td>Marimo no Hugging Face Space (privado): carteira, ficha com mensagem do GPT-6 Luna e guardrails do Jev, ROI</td><td>Mensagem genérica que acorda o anual parado</td></tr>
+      <tr><td><b>Modelo</b></td><td>Torneio de 5 motores: vence o LightGBM (AUC 0,699 na arena; 0,687 no teste fora do tempo); score = backtest recalibrado</td><td>Leakage e campanha contaminando o rótulo</td></tr>
+      <tr><td><b>Texto e imagem</b></td><td>Regex vence a extração (custo zero); texto entra no modelo; heatmaps fora</td><td>Sinais de lesão e prazo só por regex</td></tr>
+      <tr><td><b>Regra π</b></td><td>Estrato decide se e com qual oferta; risco ordena; persona dá o tom. P2 ativo recebe o desafio; P2 parado fica quieto; padrão = e-mail + push</td><td>Heterogeneidade achada, não pré-registrada</td></tr>
+      <tr><td><b>ROI</b></td><td>Política R$ 42,4 mil − aprendizado R$ 11,1 mil = R$ 31,3 mil/onda; E1 80/20; E2 WhatsApp 873/1.500; E3 CS 155/300; holdout 10%</td><td>Janela de 51 dias; resgate não observado</td></tr>
+      <tr><td><b>App</b></td><td>Marimo no HF Space (privado): carteira, ficha (GPT-6 Luna + guardrails do Jev), ROI</td><td>Mensagem genérica que acorda o anual parado</td></tr>
     </table>
-    <div class="callout" style="font-size:17px;line-height:24px"><b>Três perguntas ao professor:</b> aceita "desligou ou saiu" como desfecho do anual? Aceita o score de produção do backtest recalibrado no lugar do treino na coorte sorteada? Qual horizonte de LTV usar no ROI?</div>
+    <div class="callout" style="font-size:17px;line-height:24px"><b>Três perguntas ao professor:</b> aceita "desligou ou saiu" como desfecho do anual? Aceita o score do backtest recalibrado no lugar do treino na coorte sorteada? Qual horizonte de LTV usar no ROI?</div>
   </div>
-  <div class="foot"><div class="source">Fonte: decisoes.md (28 a 58); docs/s10_estrutura.md; outputs/results.json (backtest, politica, experimentos).</div><div class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="1 0 50 47" role="img" aria-label="Vitaliza" xmlns:c2pa="http://c2pa.org/manifest"><g transform="skewX(-9) translate(5 0)"><path d="M9.0 13.0 L19.6 33.6 Q22.6 39.2 25.8 33.7 L36.2 13.6" fill="none" stroke="#00B87F" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.0" cy="13.0" r="5.2" fill="#FF5A47"/><circle cx="39.42" cy="7.38" r="3.6" fill="none" stroke="#0D1B2A" stroke-width="3.0"/></g></svg></div></div>
+  <div class="foot"><div class="source">Fonte: decisoes.md (28 a 66); docs/s10_estrutura.md; outputs/results.json (backtest, politica, experimentos).</div><div class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="1 0 50 47" role="img" aria-label="Vitaliza" xmlns:c2pa="http://c2pa.org/manifest"><g transform="skewX(-9) translate(5 0)"><path d="M9.0 13.0 L19.6 33.6 Q22.6 39.2 25.8 33.7 L36.2 13.6" fill="none" stroke="#00B87F" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.0" cy="13.0" r="5.2" fill="#FF5A47"/><circle cx="39.42" cy="7.38" r="3.6" fill="none" stroke="#0D1B2A" stroke-width="3.0"/></g></svg></div></div>
 </section>
 
 </div></div>

@@ -14,7 +14,7 @@ Case do MBA em IA e Dados (Inteli, Módulo 2). Este repositório guarda:
 | **Risco** (LightGBM do backtest + Platt de produção) | **A ordem** da fila e o ganho esperado (p em nível, [H]); horizonte de 60 dias | `notebooks/08` e `11`, decisão 51, `docs/model_card.md` |
 | **Canal** (regra π) | P1 e P2: e-mail no dia 0 e push no dia 3. R: WhatsApp (E2) ou ligação do CS (E3), dentro dos tetos | `notebooks/12`, decisão 59 |
 | **Persona** (k-means + Ward) | **Como falar**: o tom do briefing da GenAI | `notebooks/04` |
-| **GenAI** (GPT-6 Luna + Jev) | Texto em JSON com guardrails, com versão principal e alternativa; o Jev verifica culpa e voz e manda para revisão humana abaixo de 0,65 | `notebooks/13`, decisões 44–46 e 58 |
+| **GenAI** (GPT-6 Luna + Jev) | Texto em JSON com guardrails, com versão principal e alternativa; o Jev verifica culpa e voz e manda para revisão humana abaixo de 0,65 | `notebooks/13`, decisões 44–46 e 64–66 |
 
 **Os três públicos em 30/09** (`results.json: base.publico_*`)
 - **P1:** mensal com renovação ligada, 6.107.
@@ -62,7 +62,7 @@ flowchart LR
 - **ROI:** cenários e curva.
 
 **Uso da API**
-- As mensagens são pré-geradas para os 3.000 de maior ganho (decisão 58): visitar o app não custa nada.
+- As mensagens são pré-geradas para 3.028 clientes, em 6.056 mensagens (principal + alternativa), com seleção neutra entre braços (decisão 64): visitar o app não custa nada.
 - Geração ao vivo: até 5 por sessão e US$ 0,50 por dia.
 - Sem chave, o app entra em modo demo. Se a API cair, usa as mensagens pré-geradas e depois um template.
 
@@ -148,16 +148,17 @@ A rodada local de 02/11/2026 coletou e passou **90 testes**:
 
 Cada chamada grava uma linha em `outputs/custos_api.jsonl`: tarefa, modelo, tokens, custo em US$, latência e JSON válido. O teto por rodada está em `src/vitaliza/llm.py`.
 
-Soma do log em 02/11/2026, 20:21, com 28.321 chamadas:
+Soma do log em 02/11/2026, 21:23, com 51.605 chamadas:
 
 | Tarefa | Chamadas | US$ |
 |---|---|---|
+| Pré-geração de mensagens (v1 + v2 + prévias de WhatsApp) | 34.468 | 2,53 |
 | Torneio de risco (v1 + v2) | 16.002 | 2,26 |
-| Pré-geração de mensagens (v1 + v2) | 11.196 | 0,66 |
+| Narração do vídeo | 12 | 0,25 |
 | Avaliação e testes da GenAI | 763 | 0,10 |
 | Torneio de extração | 348 | 0,10 |
 | Conexão, app ao vivo e debug | 12 | 0,004 |
-| **Total** | **28.321** | **3,12** |
+| **Total** | **51.605** | **5,24** |
 
 Para recalcular:
 
@@ -166,13 +167,13 @@ python -c "import pandas as pd; d=pd.read_json('outputs/custos_api.jsonl', lines
 ```
 
 **Custo em produção**
-- Mensagens: US$ 0,57 por mês para 3.000, cerca de 0,6% da linha de R$ 500 por mês do ROI (`genai.custo`).
+- Mensagens: US$ 0,74 por mês para 3.000, 0,8% da linha de R$ 500 por mês do ROI (`genai.custo.mes_3000_usd`, `genai.custo.fracao_da_linha_roi`).
 - Risco pelo LightGBM: R$ 0. Um LLM custaria de R$ 96 a R$ 511 por mês (`politica.torneio_lucro.placar.*.custo_inferencia_mes_brl`).
 
 ## Documentação e links
 
 - **Model card:** [`docs/model_card.md`](docs/model_card.md). Uso, dados, rótulo, backtest, métricas com IC, calibração, erros, torneio em AUC e em R$, GenAI, limitações, LGPD e monitoramento.
-- **Decisões de execução:** [`decisoes.md`](decisoes.md). Da 1 à 63, cada escolha com o motivo.
+- **Decisões de execução:** [`decisoes.md`](decisoes.md). Da 1 à 66, cada escolha com o motivo.
 - **Pendências do Felipe:** [`NOTAS_REVISAO_FELIPE.md`](NOTAS_REVISAO_FELIPE.md).
 - **Plano de Intervenção e Excel de ROI:** `reports/s10/` (`Plano_Intervencao_S10.pdf`/`.html`, `Vitaliza_ROI_S10.xlsx`).
 - **Plano elevado:** `../02_Plano_Elevado.md`, fora do repo.

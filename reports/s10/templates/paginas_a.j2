@@ -20,7 +20,7 @@
     "Contatamos quem o desafio retém, calamos quem ele afasta e pagamos " ~ mil(R(CS ~ "custo_aprendizado_brl.base.total")) ~ " para descobrir o que ainda não se sabe.") }}
   <div class="body">
     <div class="card vital" style="margin-bottom:2.5mm">
-      <b>O pedido.</b> Para a base de 30/09 ({{ n(R("base.ativos_30_09")) }} pagantes): <b>{{ n(R(UO ~ "e-mail.usado")) }}</b> assinantes do P1 e do P2 ativo com e-mail no dia 0 e push de lembrete no dia 3; <b>{{ n(R(UO ~ "whatsapp.usado")) }}</b> WhatsApp (de {{ n(R(UO ~ "whatsapp.teto")) }}, só no E2) e <b>{{ n(R(UO ~ "ligacao_cs.usado")) }}</b> ligações do CS (de {{ n(R(UO ~ "ligacao_cs.teto")) }}, só no E3); <b>{{ n(R(CS ~ "resumo.por_fila_acao.deixar quieto | deixar quieto")) }}</b> anuais parados quietos e <b>{{ n(R("experimentos.convencoes.n_por_experimento.holdout")) }}</b> ({{ pct(P("controle_permanente.valor"), 0) }}) fora de contato. Caixa reservado de {{ mil(R(CS ~ "estresse_caixa_brl.caixa_total_brl")) }} no teto de {{ mil(R(CS ~ "resumo.orcamento_brl"), 0) }}; uso esperado de {{ mil(R(CS ~ "resumo.custo_esperado_brl")) }}.
+      <b>O pedido.</b> Para a base de 30/09 ({{ n(R("base.ativos_30_09")) }} pagantes): <b>{{ n(R(UO ~ "e-mail.usado")) }}</b> assinantes do P1 e do P2 ativo com e-mail no dia 0 e push de lembrete no dia 3; <b>{{ n(R(UO ~ "whatsapp.usado")) }}</b> WhatsApp (de {{ n(R(UO ~ "whatsapp.teto")) }}, só no E2) e <b>{{ n(R(UO ~ "ligacao_cs.usado")) }}</b> ligações do CS (de {{ n(R(UO ~ "ligacao_cs.teto")) }}, só no E3); <b>{{ n(R(CS ~ "resumo.por_fila_acao.deixar quieto | deixar quieto")) }}</b> anuais parados quietos e <b>{{ n(R("experimentos.convencoes.n_por_experimento.holdout")) }}</b> ({{ pct(P("controle_permanente.valor"), 0) }}) fora de contato. Caixa reservado de {{ mil(R(CS ~ "estresse_caixa_brl.caixa_total_brl"), 2) }} no teto de {{ mil(R(CS ~ "resumo.orcamento_brl"), 0) }}; uso esperado de {{ mil(R(CS ~ "resumo.custo_esperado_brl")) }}.
     </div>
     <h2>Três recomendações</h2>
     <ol style="margin-bottom:2mm">
@@ -53,7 +53,7 @@
       <tr><td><b>6 meses</b></td><td>Holdout: o IC do lucro incremental exclui perda maior que a GenAI ({{ brl(P("genai_mes.valor")) }}/mês); senão, revisão.</td></tr>
     </table>
   </div>
-  {{ foot("outputs/results.json (politica.carteira_30_09, roi, experimentos, campanha); premissas.json; decisões 28 a 65. Lucro = p̂ em nível × uplift relativo × valor − custo [H]; pessimista com resgate = 2 × clique observado; resgate de 100% só no estresse de caixa.") }}
+  {{ foot("outputs/results.json (politica.carteira_30_09, roi, experimentos, campanha); premissas.json; decisões 28 a 66. Lucro = p̂ em nível × uplift relativo × valor − custo [H]; pessimista com resgate = 2 × clique observado; resgate de 100% só no estresse de caixa.") }}
 </section>
 
 <!-- 2 · Matriz em 3 camadas -->

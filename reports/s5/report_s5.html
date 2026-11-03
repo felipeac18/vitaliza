@@ -46,7 +46,7 @@
       <li><b>O churn subiu por decisão do assinante, não por falha de cobrança.</b> A alta está dentro do mensal; o principal suspeito <span class="h">[H]</span> é o reajuste de 01/03: o desligamento do mensal saltou em março e abril e voltou em junho. É evidência de diferença em diferenças, não prova.</li>
       <li><b>Quatro jeitos de usar o app</b> com o mesmo ritmo de saída e reações opostas à mensagem. Com a renovação ligada e sem mensagem, o anual das quatro desliga entre 10% e 11%; o que separa Em pausa e Perdendo o ritmo é que a maioria já desligou (57% e 67%) e que a mensagem acelera a saída de quem ainda não desligou.</li>
       <li><b>A mesma mensagem tem efeitos opostos.</b> No mensal, o cupom reduz a saída; no anual ativo, o desafio reduz; no anual parado, qualquer mensagem leva o desligamento de 8% para 30%. O efeito médio do cupom (−1,9 p.p. [−3,2; −0,6], n.s. após Holm) esconde os dois sinais.</li>
-      <li><b>Disparar para todos destrói valor no anual.</b> Deixar quietos os 609 anuais ligados e parados de hoje (zero atividade em todas as origens) evita cerca de R$ 25,1 mil (faixa 9,7–30,8 mil, prelim.).</li>
+      <li><b>Disparar para todos destrói valor no anual.</b> Dos 609 anuais ligados e parados de hoje (zero atividade em todas as origens), os 549 fora do holdout ficam quietos, e isso evita cerca de R$ 25,1 mil (faixa 9,7–30,8 mil, prelim.).</li>
     </ol>
     <div class="callout">
       <b>O que fazer já:</b> tirar o anual com renovação ligada e zero treino em 2 meses, em todas as origens, de toda comunicação de retenção (aba "deixar quieto"); usar o desafio no anual ativo e, no mensal, testar desafio × cupom opt-in em sorteio contínuo <span class="h">[H]</span>; o cupom não vira regra. <b>Monitorar:</b> quem está perdendo o ritmo e quem posta sobre lesão.
@@ -480,7 +480,7 @@
           <li>Receita líquida por canal (loja 15%, cartão 3,5%, Pix 0,99%) − custo de servir R$ 4,20/mês</li>
           <li>Mensal retido vale 3 meses de margem (R$ 93,69); anual desligado custa 1 ciclo (R$ 215,22)</li>
           <li>Oferta: R$ 35,91 (mensal) e R$ 25,00 (anual) para quem resgata; e-mail R$ 0,01</li>
-          <li>Sem desconto temporal; religamento posterior ignorado</li>
+          <li>Sem desconto temporal; a tabela ignora o religamento posterior (o número da base de hoje já o desconta)</li>
         </ul>
       </div>
     </div>
@@ -499,7 +499,7 @@
     <table>
       <tr><th style="width:17%">Prioridade</th><th style="width:30%">Quem</th><th>O quê</th><th style="width:26%">Por quê</th></tr>
       <tr><td><span class="pill naoperturbe">Imediato</span></td><td>Anual ligado com zero treino em 2 meses, todas as origens (609 em 30/09; 583 são Em pausa)</td><td><b>Deixar quieto:</b> fora de push e e-mail de retenção</td><td>Qualquer mensagem: +22,0 p.p. [16,9; 27,0]</td></tr>
-      <tr><td><span class="pill vital">Imediato · teste</span></td><td>Mensal (P1), sobretudo Rotina firme</td><td>Desafio padrão; cupom opt-in só num braço de 20% <span class="h">[H]</span>; nada de cupom para todos</td><td>Cupom −5,6 p.p. (Holm ✓) com custo; desafio −3,5 p.p. sem custo, <span class="ns">n.s. após Holm</span></td></tr>
+      <tr><td><span class="pill vital">Imediato · teste</span></td><td>Mensal (P1), sobretudo Rotina firme</td><td>Desafio padrão; cupom opt-in só num braço de 19% <span class="h">[H]</span>; nada de cupom para todos</td><td>Cupom −5,6 p.p. (Holm ✓) com custo; desafio −3,5 p.p. sem custo, <span class="ns">n.s. após Holm</span></td></tr>
       <tr><td><span class="pill persuadivel">Imediato</span></td><td>Anual ativo (Rotina firme)</td><td>Desafio; nunca cupom</td><td>Desafio −3,4 p.p.; cupom <span class="ns">n.s.</span> e com custo</td></tr>
       <tr><td><span class="pill neutro">Monitorar</span></td><td>Perdendo o ritmo (867)</td><td>Sinal de queda no mês, só com a renovação ligada (pode ser eco da decisão); no anual, o estrato decide: parado quieto, ativo com desafio <span class="h">[H]</span></td><td>Sem mensagem, o mensal sai 40% (n=40) <span class="h">[H]</span>; no anual, qualquer mensagem +11,6 p.p. [3,7; 19,5]✓</td></tr>
       <tr><td><span class="pill neutro">Monitorar</span></td><td>Autores de posts de lesão ou pausa</td><td>Oferta de pausa da assinatura <span class="h">[H]</span></td><td>39% saem em 90 dias contra 18%; 87% postam com a renovação ainda ligada</td></tr>
@@ -544,14 +544,14 @@
   <header>
     <div class="kicker">9 · Próximos passos</div>
     <h1>A S10 transforma o diagnóstico em decisão: quem contatar, com o quê e quanto rende</h1>
-    <p class="subhead">O que a S10 entrega em 20/12. Onde ela mudou o plano original, o motivo está em decisoes.md (28 a 58).</p>
+    <p class="subhead">O que a S10 entrega em 20/12. Onde ela mudou o plano original, o motivo está em decisoes.md (28 a 66).</p>
   </header>
   <div class="body">
     <div class="grid2" style="font-size:14px;line-height:21px">
       <div>
         <h2>Modelo (tecnologia)</h2>
         <ul>
-          <li><b>Torneio de motores</b> no mesmo teste fora do tempo: LightGBM calibrado × Jev × GPT × Gemini × Haiku, via OpenRouter. Venceu o LightGBM (AUC 0,687); com contato escasso, rende mais que cada LLM, com IC da diferença abaixo de zero.</li>
+          <li><b>Torneio de motores</b> no mesmo teste fora do tempo: LightGBM calibrado × Jev × GPT × Gemini × Haiku, via OpenRouter. Venceu o LightGBM (AUC 0,699 na arena; 0,687 no teste fora do tempo); com contato escasso, rende mais que cada LLM, com IC da diferença abaixo de zero.</li>
           <li><b>Score de produção</b> = modelo do backtest (jan–mai/26, com texto e canal) recalibrado no controle de 31/07, horizonte de 60 dias. O treino na coorte sorteada ordenou pior (−0,062 de AUC) e ficou como robustez.</li>
           <li><b>Objetivo 5:</b> o regex vence a extração do onboarding (empata com o melhor LLM, a custo zero) e o texto entra no modelo; os heatmaps ficam fora (ganho de AUC n.s.).</li>
           <li><b>App Marimo</b> no Hugging Face Space, privado: carteira, ficha e ROI. Mensagens pelo GPT-6 Luna, com guardrails conferidos pelo Jev.</li>
@@ -562,8 +562,8 @@
         <ul>
           <li><b>Regra π:</b> o estrato decide se e com qual oferta; o risco ordena; a persona só muda o tom. P1 e P2 ativo recebem o desafio; o P2 parado (zero atividade em todas as origens) fica quieto.</li>
           <li><b>"Não perturbe":</b> R$ 25,1 mil evitados (faixa 9,7–30,8 mil), com a ponte 721 → 609 → 549 pessoas.</li>
-          <li><b>P&amp;L em dois blocos</b> (cenário base): política R$ 42,4 mil − custo do aprendizado R$ 8,6 mil = R$ 33,8 mil.</li>
-          <li><b>Experimentos:</b> E1 80/20 no P1 (cupom só no braço B; MDE 2,9 p.p.); E2 50/50 no R (WhatsApp; MDE 3,2 p.p.); holdout permanente de 10%.</li>
+          <li><b>P&amp;L em dois blocos</b> (cenário base): política R$ 42,4 mil − custo do aprendizado R$ 11,1 mil = R$ 31,3 mil por onda. Canais: e-mail + push no padrão (10.605); WhatsApp (873/1.500) e CS (155/300) só nos testes.</li>
+          <li><b>Experimentos:</b> E1 80/20 no P1 (cupom só no braço B; MDE 2,9 p.p.); E2 50/50 no R (WhatsApp; MDE 3,5 p.p.); E3 50/50 nos 300 R de maior valor (ligação do CS; MDE 9,9 p.p.); holdout permanente de 10%.</li>
         </ul>
       </div>
     </div>
@@ -575,7 +575,7 @@
     </ol>
     <p class="source" style="margin-top:3mm"><b>Glossário:</b> p.p. = pontos percentuais · IC95% = intervalo de confiança de 95% · n.s. = não significativo · Holm = correção para muitos testes ao mesmo tempo · DiD = diferença em diferenças · k-means e Ward = métodos de agrupamento · silhueta = quão separados estão os grupos · "não perturbe" = cliente que sai porque foi contatado (Siegel, 2013) · [H] = hipótese a testar.</p>
   </div>
-  <footer><div class="source">Fonte: decisoes.md (28 a 58); docs/s10_estrutura.md; notebooks 08 a 15 e outputs/results.json (seções backtest, treino_final, politica, experimentos).</div><div style="display:flex;gap:10px;align-items:center"><span class="pgnum">13</span><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="1 0 50 47" role="img" aria-label="Vitaliza" xmlns:c2pa="http://c2pa.org/manifest"><g transform="skewX(-9) translate(5 0)"><path d="M9.0 13.0 L19.6 33.6 Q22.6 39.2 25.8 33.7 L36.2 13.6" fill="none" stroke="#00B87F" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.0" cy="13.0" r="5.2" fill="#FF5A47"/><circle cx="39.42" cy="7.38" r="3.6" fill="none" stroke="#0D1B2A" stroke-width="3.0"/></g></svg></span></div></footer>
+  <footer><div class="source">Fonte: decisoes.md (28 a 66); docs/s10_estrutura.md; notebooks 08 a 15 e outputs/results.json (seções backtest, treino_final, politica, experimentos).</div><div style="display:flex;gap:10px;align-items:center"><span class="pgnum">13</span><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="1 0 50 47" role="img" aria-label="Vitaliza" xmlns:c2pa="http://c2pa.org/manifest"><g transform="skewX(-9) translate(5 0)"><path d="M9.0 13.0 L19.6 33.6 Q22.6 39.2 25.8 33.7 L36.2 13.6" fill="none" stroke="#00B87F" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.0" cy="13.0" r="5.2" fill="#FF5A47"/><circle cx="39.42" cy="7.38" r="3.6" fill="none" stroke="#0D1B2A" stroke-width="3.0"/></g></svg></span></div></footer>
 </section>
 
 </body>

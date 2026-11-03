@@ -117,7 +117,7 @@ def _(C, R, brl_mil, mo, num, pct):
     </style>
     <div class="vz-ks">
       {_k(brl_mil(_onda["base"]), "Valor de uma onda · base", f"depois do custo dos testes; pessimista {brl_mil(_onda['pessimista'])}", True)}
-      {_k(pct(_pp["integrado"]), "Chance de lucro positivo", f"integrando os cenários; no pessimista, {pct(_pp['pessimista'], 0)}")}
+      {_k(pct(_pp["integrado"]), "Chance de lucro positivo", "integrando os cenários; > 99,9% no base e < 0,1% no pessimista")}
       {_k(brl_mil(_dano), "Dano evitado ao calar", f"{num(_quietos)} anuais parados ficam sem mensagem")}
       {_k(num(_res["contatados"]), "Contatos nesta onda", "cada um com uma oferta, um canal e um plano de contato")}
     </div>""")
@@ -600,10 +600,10 @@ def _(C, R, alt, aba, brl_mil, mo, pct, pd):
     _est = _cart["estresse_caixa_brl"]
     _pb = R["roi"].get("payback_meses", {})
     _onda = _cart["lucro_realizado_cenarios_brl"]
-    _itens = [("Pessimista", brl_mil(_onda["pessimista"]), f"chance de lucro {pct(_pp['pessimista'], 0)}; não se paga em 23 meses"),
+    _itens = [("Pessimista", brl_mil(_onda["pessimista"]), "chance de lucro < 0,1%; não se paga em 23 meses"),
               ("Base", brl_mil(_onda["base"]), f"chance de lucro > 99,9%; payback em {_pb.get('base', '—')} meses"),
-              ("Otimista", brl_mil(_onda["otimista"]), f"chance de lucro {pct(_pp['otimista'], 0)}; payback em {_pb.get('otimista', '—')} mês"),
-              ("Estresse de caixa", brl_mil(_est["caixa_total_brl"]), f"de {brl_mil(_est['orcamento_brl'])} se 100% resgatarem o cupom")]
+              ("Otimista", brl_mil(_onda["otimista"]), f"chance de lucro > 99,9%; payback em {_pb.get('otimista', '—')} mês"),
+              ("Estresse de caixa", "R$ " + f"{_est['caixa_total_brl'] / 1000:.2f}".replace(".", ",") + " mil", f"de {brl_mil(_est['orcamento_brl'])} se 100% resgatarem o cupom")]
     _card = (f'<div class="vz-card"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px">'
              + "".join(f'<div><div class="vz-lbl">{t}</div><div style="font:800 26px Archivo;font-stretch:80%;margin:4px 0">{v}</div>'
                        f'<div class="vz-lead">{s}</div></div>' for t, v, s in _itens) + "</div></div>")

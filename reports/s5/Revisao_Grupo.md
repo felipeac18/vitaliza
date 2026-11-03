@@ -7,7 +7,7 @@
 2. **O churn subiu por decisão do assinante** (5,6% → 6,6%; 92% voluntário), quase toda a alta dentro do mensal (+0,85 p.p. de +0,99 p.p.). Principal suspeito [H]: o reajuste de 01/03 (DiD +1,4 p.p. [0,9; 1,8] no painel; IC agregado cruza zero).
 3. **Quatro personas de comportamento** saem no mesmo ritmo com a renovação ligada (anual entre 10% e 11%) e reagem à mensagem em direções opostas; dias de treino e tendência reconhecem 97% delas.
 4. **A mesma mensagem tem efeitos opostos:** mensal com cupom −5,6 p.p. [−8,0; −3,3]; anual ativo com desafio −3,4 p.p.; anual parado com qualquer mensagem +22,0 p.p. [16,9; 27,0].
-5. **Calar vale dinheiro:** deixar quietos os 609 anuais ligados e parados de hoje (todas as origens) evita ~R$ 25,1 mil (faixa 9,7–30,8 mil; mesma chave da S10, decisão 57). Posts de lesão antecedem saída (39% × 18% em 90 dias).
+5. **Calar vale dinheiro:** dos 609 anuais ligados e parados de hoje (todas as origens), os 549 fora do holdout ficam quietos, e isso evita ~R$ 25,1 mil (faixa 9,7–30,8 mil; mesma chave da S10, decisão 57). Posts de lesão antecedem saída (39% × 18% em 90 dias).
 
 ## Para o grupo decidir
 - **Desafio no mensal:** −3,5 p.p. com p = 0,005 sem ajuste, mas **n.s. após Holm** (30 testes). A S10 manteve o desafio como padrão do mensal (decisão 29), com o cupom só no braço B do E1 (80/20).
