@@ -1,0 +1,174 @@
+{
+  "video": "tecnologia",
+  "titulo": "Vitaliza · Semana 5 · Trilha de Tecnologia",
+  "saida": "Trilha de Tecnologia/Vitaliza_S5_Video_Tecnologia.mp4",
+  "nota": "Modelo do roteiro. {{chave|formato}} vem de outputs/results.json e é formatado em pt-BR por tools/gravar_video_s5.py (tela: algarismos; fala: por extenso). [[marca]] = instante da animação sincronizado com a fala. Os campos fala_tela, fala_audio, marcas_s e duracao_s são gravados pelo script.",
+  "cenas": [
+    {
+      "id": "abertura",
+      "tipo": "capa",
+      "escuro": true,
+      "legenda": "Semana 5 · Trilha de Tecnologia",
+      "titulo": "Os dados dizem a verdade?",
+      "sub": "Só confiamos num número depois que a base fecha",
+      "ident": [
+        "Vídeo explicativo do entregável da Semana 5",
+        "Trilha de Tecnologia · análise exploratória em código",
+        "MBA em IA e Dados · Inteli · Módulo 2"
+      ],
+      "fonte": "",
+      "fala": "Vídeo explicativo do entregável da Semana 5, Trilha de Tecnologia: a análise exploratória em código. [[gancho]] Antes de qualquer modelo, uma investigação: os dados dizem a verdade? [[frase]] Só confiamos num número depois que a base fecha.",
+      "titulo2": "Antes de qualquer modelo, uma investigação.",
+      "fala_audio": "Vídeo explicativo do entregável da Semana 5, Trilha de Tecnologia: a análise exploratória em código. Antes de qualquer modelo, uma investigação: os dados dizem a verdade? Só confiamos num número depois que a base fecha.",
+      "fala_tela": "Vídeo explicativo do entregável da Semana 5, Trilha de Tecnologia: a análise exploratória em código. Antes de qualquer modelo, uma investigação: os dados dizem a verdade? Só confiamos num número depois que a base fecha.",
+      "duracao_s": 16.12,
+      "marcas_s": {
+        "gancho": 7.46,
+        "frase": 12.49
+      }
+    },
+    {
+      "id": "fusos",
+      "tipo": "fusos",
+      "legenda": "Pista 1 · Fusos horários",
+      "titulo": "Três relógios, um fuso: tudo em horário de Brasília",
+      "sub": "Cada sistema grava a hora de um jeito; o corte de 30/09 depende disso",
+      "fonte": "Fonte: results.json (qualidade) · notebook 01 · hora média de início do treino por origem",
+      "fala": "Os {{qualidade.inventario|len}} arquivos batem, mas cada sistema grava a hora de um jeito. [[relogios]] As lojas gravam em UTC; o site, em horário de Brasília. [[ev44]] Lidos crus, {{qualidade.eventos_30_09_viram_01_10_crus|int}} eventos de 30 de setembro caem em outubro. [[garmin]] O Garmin grava UTC sem o Z: o treino médio parecia começar às {{qualidade.hora_media_treino.hora_crua.garmin|hora}}; corrigido, às {{qualidade.hora_media_treino.hora_brt.garmin|hora}}, como o app.",
+      "fala_audio": "Os doze arquivos batem, mas cada sistema grava a hora de um jeito. As lojas gravam em UTC; o site, em horário de Brasília. Lidos crus, quarenta e quatro eventos de 30 de setembro caem em outubro. O Garmin grava UTC sem o Z: o treino médio parecia começar às catorze e trinta e cinco; corrigido, às doze e dezesseis, como o app.",
+      "fala_tela": "Os 12 arquivos batem, mas cada sistema grava a hora de um jeito. As lojas gravam em UTC; o site, em horário de Brasília. Lidos crus, 44 eventos de 30 de setembro caem em outubro. O Garmin grava UTC sem o Z: o treino médio parecia começar às 14h35; corrigido, às 12h16, como o app.",
+      "duracao_s": 24.68,
+      "marcas_s": {
+        "relogios": 5.23,
+        "ev44": 9.43,
+        "garmin": 14.88
+      }
+    },
+    {
+      "id": "formatos",
+      "tipo": "formatos",
+      "legenda": "Pista 2 · Formatos e contas internas",
+      "titulo": "“R$ 34,90” vira número; contas internas saem",
+      "sub": "Cada problema encontrado vira uma regra em src/vitaliza/io.py",
+      "fonte": "Fonte: results.json (qualidade) · notebook 01 · pagamentos.csv, usuarios.csv, assinaturas.csv",
+      "fala": "A planilha se limpa por regras: {{qualidade.cobrancas_formato_rs|intf}} cobranças em texto, como {{qualidade.valores_distintos.0|brl2}}, viram número. [[sexo]] {{qualidade.sexo_grafias|lenn}} grafias de sexo viram duas. [[internas]] E {{qualidade.ativas_internas|intf}} contas internas saem: de {{qualidade.ativas_retrato|int}} para {{qualidade.base_ativa|int}} pagantes, [[bate]] exatamente o enunciado.",
+      "fala_audio": "A planilha se limpa por regras: dezenove mil setecentas e cinquenta cobranças em texto, como trinta e quatro reais e noventa centavos, viram número. seis grafias de sexo viram duas. E sessenta contas internas saem: de catorze mil oitocentos e treze para catorze mil setecentos e cinquenta e três pagantes, exatamente o enunciado.",
+      "fala_tela": "A planilha se limpa por regras: 19.750 cobranças em texto, como R$ 34,90, viram número. 6 grafias de sexo viram duas. E 60 contas internas saem: de 14.813 para 14.753 pagantes, exatamente o enunciado.",
+      "duracao_s": 23.48,
+      "marcas_s": {
+        "sexo": 10.66,
+        "internas": 13.03,
+        "bate": 21.72
+      }
+    },
+    {
+      "id": "status",
+      "tipo": "status",
+      "legenda": "Pista 3 · Status por data e leakage",
+      "titulo": "Status reconstruído por data, sem vazar o futuro",
+      "sub": "O cadastro é um retrato de 01/10; o passado sai dos eventos",
+      "fonte": "Fonte: results.json (base.reconciliacao) · notebook 02 · tests/test_leakage.py",
+      "fala": "O cadastro é um retrato de outubro; o status de cada data sai dos eventos: [[regra]] ativo é quem começou antes e ainda não terminou. [[recon]] Bate com o enunciado nas {{base.reconciliacao|lenf}} datas. [[cad]] E um teste apaga tudo depois do corte e exige o mesmo resultado. [[passa]] Passou: sem vazamento do futuro.",
+      "fala_audio": "O cadastro é um retrato de outubro; o status de cada data sai dos eventos: ativo é quem começou antes e ainda não terminou. Bate com o enunciado nas quatro datas. E um teste apaga tudo depois do corte e exige o mesmo resultado. Passou: sem vazamento do futuro.",
+      "fala_tela": "O cadastro é um retrato de outubro; o status de cada data sai dos eventos: ativo é quem começou antes e ainda não terminou. Bate com o enunciado nas 4 datas. E um teste apaga tudo depois do corte e exige o mesmo resultado. Passou: sem vazamento do futuro.",
+      "duracao_s": 19.8,
+      "marcas_s": {
+        "regra": 5.84,
+        "recon": 9.53,
+        "cad": 12.48,
+        "passa": 17.36
+      }
+    },
+    {
+      "id": "churn",
+      "tipo": "churn_tec",
+      "legenda": "Pista 4 · Churn por plano e canal",
+      "titulo": "O churn subiu em todo plano e canal, mais no mensal",
+      "sub": "Média do churn mensal, 2025 contra jan–set/2026",
+      "fonte": "Fonte: results.json (churn) · notebook 03 · decomposição shift-share por plano",
+      "fala": "Com isso, churn é perdas do mês sobre ativos no início. [[plano]] No mensal, foi de {{churn.media_por_plano.mensal_2025|pct1}} para {{churn.media_por_plano.mensal_2026|pct1}}; no anual, de {{churn.media_por_plano.anual_2025|pct1}} para {{churn.media_por_plano.anual_2026|pct1}}. [[canal]] Todos os canais sobem. [[decomp]] Na decomposição, quase toda a alta vem de dentro do mensal.",
+      "fala_audio": "Com isso, churn é perdas do mês sobre ativos no início. No mensal, foi de nove por cento para dez vírgula oito por cento; no anual, de dois vírgula seis por cento para três vírgula três por cento. Todos os canais sobem. Na decomposição, quase toda a alta vem de dentro do mensal.",
+      "fala_tela": "Com isso, churn é perdas do mês sobre ativos no início. No mensal, foi de 9,0% para 10,8%; no anual, de 2,6% para 3,3%. Todos os canais sobem. Na decomposição, quase toda a alta vem de dentro do mensal.",
+      "duracao_s": 20.52,
+      "marcas_s": {
+        "plano": 4.3,
+        "canal": 14.44,
+        "decomp": 16.15
+      }
+    },
+    {
+      "id": "clusters",
+      "tipo": "clusters",
+      "legenda": "Pista 5 · Clusters",
+      "titulo": "k = {{clusters.k_escolhido|int}} estável, quatro personas, árvore de {{clusters.arvore.max_depth|int}} níveis",
+      "sub": "k-means em {{clusters.variaveis|len}} variáveis (log1p + padronização), sem plano e sem canal",
+      "fonte": "Fonte: results.json (clusters) · notebook 04 · ARI em sementes e reamostragens de 80% · árvore com holdout de 30%",
+      "fala": "As personas vêm de um K-means em {{clusters.variaveis|lenf}} variáveis de comportamento, sem plano nem canal. [[k]] Testamos k de {{clusters.k_testados.0|int}} a {{clusters.k_testados.-1|int}}; [[est]] entre os estáveis, k igual a {{clusters.k_escolhido|int}} teve a maior silhueta. [[fusao]] Os {{clusters.k_escolhido|int}} grupos viram quatro personas, [[arvore]] e uma árvore de {{clusters.arvore.max_depth|intf}} níveis reconhece {{clusters.arvore.acuracia_holdout_30|pct0}} delas em dados novos.",
+      "fala_audio": "As personas vêm de um K-means em oito variáveis de comportamento, sem plano nem canal. Testamos k de três a oito; entre os estáveis, k igual a cinco teve a maior silhueta. Os cinco grupos viram quatro personas, e uma árvore de três níveis reconhece noventa e seis por cento delas em dados novos.",
+      "fala_tela": "As personas vêm de um K-means em 8 variáveis de comportamento, sem plano nem canal. Testamos k de 3 a 8; entre os estáveis, k igual a 5 teve a maior silhueta. Os 5 grupos viram quatro personas, e uma árvore de 3 níveis reconhece 96% delas em dados novos.",
+      "duracao_s": 21.88,
+      "marcas_s": {
+        "k": 6.58,
+        "est": 8.6,
+        "fusao": 12.85,
+        "arvore": 15.74
+      }
+    },
+    {
+      "id": "campanha",
+      "tipo": "campanha_tec",
+      "legenda": "Pista 6 · Campanha: IC e Holm",
+      "titulo": "Sorteio balanceado; Holm apaga as falsas descobertas",
+      "sub": "Efeito contra o controle (p.p.), IC95% Wald; negativo = menos saída",
+      "fonte": "Fonte: results.json (campanha) · notebook 05 · cheio = significativo após Holm ({{campanha.n_testes_holm|int}} testes); oco = n.s.",
+      "fala": "A campanha sorteou {{campanha.n_sorteados|int}} assinantes em quatro grupos, [[srm]] equilibrados: p igual a {{campanha.srm_p|dec2}}. [[forest]] Cada efeito entra com seu intervalo de confiança. [[holm]] Depois, Holm corrige os {{campanha.n_testes_holm|int}} testes e apaga o que pode ser sorte: o desafio no mensal cai. [[parado]] O anual parado resiste, com z de {{campanha.anual_ligado_parado_qualquer.z|dec1}}.",
+      "fala_audio": "A campanha sorteou catorze mil cento e vinte assinantes em quatro grupos, equilibrados: p igual a zero vírgula seis. Cada efeito entra com seu intervalo de confiança. Depois, Holm corrige os trinta testes e apaga o que pode ser sorte: o desafio no mensal cai. O anual parado resiste, com z de seis vírgula seis.",
+      "fala_tela": "A campanha sorteou 14.120 assinantes em quatro grupos, equilibrados: p igual a 0,60. Cada efeito entra com seu intervalo de confiança. Depois, Holm corrige os 30 testes e apaga o que pode ser sorte: o desafio no mensal cai. O anual parado resiste, com z de 6,6.",
+      "duracao_s": 23.72,
+      "marcas_s": {
+        "srm": 5.8,
+        "forest": 9.07,
+        "holm": 12.86,
+        "parado": 19.85
+      }
+    },
+    {
+      "id": "texto",
+      "tipo": "texto",
+      "legenda": "Pista 7 · Texto e piloto de extração",
+      "titulo": "O texto dá sinais; o piloto mede o custo da extração",
+      "sub": "Sinais por regex (piloto) nos posts; extração do onboarding preparada para a Semana 10",
+      "fonte": "Fonte: results.json (texto, extracao) · notebooks 06 e 07 · saída = fim da assinatura em até 90 dias do post",
+      "fala": "No feed, o regex acha dois sinais. [[lesao]] Quem posta sobre lesão sai {{texto.posts_lesao_sai_90d|pct0}} em noventa dias, contra {{texto.posts_demais_sai_90d|pct0}}. [[intencao]] Já {{texto.posts_intencao_depois_desligar_pct|pct0}} dos posts de intenção de sair vêm depois do desligamento: eco, não sinal. [[piloto]] O piloto de extração separou {{extracao.amostra_n|intf}} respostas para rotular [[custo]] e estima {{extracao.custo.base_inteira_batch.usd|usd}} para a base inteira, em lote.",
+      "fala_audio": "No feed, o regex acha dois sinais. Quem posta sobre lesão sai trinta e nove por cento em noventa dias, contra dezoito por cento. Já noventa e três por cento dos posts de intenção de sair vêm depois do desligamento: eco, não sinal. O piloto de extração separou cinquenta respostas para rotular e estima quatro dólares e quarenta centavos para a base inteira, em lote.",
+      "fala_tela": "No feed, o regex acha dois sinais. Quem posta sobre lesão sai 39% em noventa dias, contra 18%. Já 93% dos posts de intenção de sair vêm depois do desligamento: eco, não sinal. O piloto de extração separou 50 respostas para rotular e estima US$ 4,40 para a base inteira, em lote.",
+      "duracao_s": 26.12,
+      "marcas_s": {
+        "lesao": 2.74,
+        "intencao": 9.36,
+        "piloto": 16.55,
+        "custo": 20.94
+      }
+    },
+    {
+      "id": "repro",
+      "tipo": "repro",
+      "escuro": true,
+      "legenda": "Chegada · Reprodutibilidade",
+      "titulo": "Um results.json, todos os números",
+      "sub": "Do dado bruto ao vídeo, sem número digitado à mão",
+      "fonte": "",
+      "fala": "Reprodutibilidade. [[nb]] Os notebooks gravam cada número num único results.json; [[docs]] o report, o deck e este vídeo leem dali. [[ci]] Os testes rodam a cada push no GitHub Actions. [[fim]] A Semana 5 é diagnóstico; a Semana 10 transforma isso em decisão, com o app e o plano de intervenção.",
+      "fala_audio": "Reprodutibilidade. Os notebooks gravam cada número num único results ponto jason; o report, o deck e este vídeo leem dali. Os testes rodam a cada push no GitHub Actions. A Semana 5 é diagnóstico; a Semana 10 transforma isso em decisão, com o app e o plano de intervenção.",
+      "fala_tela": "Reprodutibilidade. Os notebooks gravam cada número num único results.json; o report, o deck e este vídeo leem dali. Os testes rodam a cada push no GitHub Actions. A Semana 5 é diagnóstico; a Semana 10 transforma isso em decisão, com o app e o plano de intervenção.",
+      "duracao_s": 21.64,
+      "marcas_s": {
+        "nb": 1.78,
+        "docs": 6.74,
+        "ci": 10.0,
+        "fim": 13.73
+      }
+    }
+  ],
+  "duracao_total_s": 197.96
+}

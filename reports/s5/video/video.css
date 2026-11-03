@@ -1,0 +1,44 @@
+/* Vídeo S5 · marca Vitaliza (tokens de Marca Vitaliza/vitaliza.css). Quadro fixo 1920×1080; todo texto ≥ 28px. */
+:root {
+  --surface: #F5F8F6; --raised: #FFFFFF; --line: #DCE3DF; --ink: #0D1B2A; --muted: #4A5A68;
+  --asfalto: #0D1B2A; --asf-raised: #16273A; --asf-line: #24364A; --on-asf-muted: #A9B8C4;
+  --vital: #00C389; --vital-strong: #007653; --vital-soft: #D6F6E9; --pulso: #FF5A47; --sol: #FFC83D;
+  --ret: #00876A; --risco: #C43B15; --valor: #3A5BD9; --neutro: #8A939C;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--surface); }
+body { font-family: "Archivo", Arial, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+#stage { position: absolute; inset: 0; overflow: hidden; background: var(--surface); }
+.cena { position: absolute; inset: 0; background: var(--surface); will-change: opacity, transform; }
+.cena.escuro { background: var(--asfalto); color: #fff; }
+.inner { position: absolute; inset: 0; transform-origin: 50% 45%; }
+.abs { position: absolute; }
+.leg { position: absolute; left: 96px; top: 52px; padding: 8px 22px; border-radius: 9999px; background: var(--asfalto);
+  color: #fff; font: 600 28px/1.2 "Archivo"; letter-spacing: .04em; text-transform: uppercase; }
+.escuro .leg { background: var(--vital); color: var(--ink); }
+.tit { position: absolute; left: 96px; top: 118px; width: 1728px; font: 800 56px/1.1 "Archivo"; letter-spacing: -.01em; }
+.tit .w { display: inline-block; white-space: pre; }
+.sub { position: absolute; left: 96px; top: 200px; width: 1728px; font: 400 32px/1.3 "Archivo"; color: var(--muted); }
+.escuro .sub { color: var(--on-asf-muted); }
+.fonte { position: absolute; left: 96px; top: 978px; width: 1560px; font: 400 28px/1.2 "Archivo"; color: var(--muted);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.escuro .fonte { color: var(--on-asf-muted); }
+.marca { position: absolute; right: 96px; top: 966px; height: 52px; }
+.hl { background-image: linear-gradient(var(--sol), var(--sol)); background-repeat: no-repeat; background-position: 0 85%;
+  background-size: 0% 82%; padding: 0 .08em; margin: 0 -.04em; color: inherit; }
+.escuro .hl.on { color: var(--ink); }
+.num { font-family: "Archivo Cond", "Archivo"; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.mono { font-family: "JetBrains Mono", monospace; }
+.card { position: absolute; background: var(--raised); border: 2px solid var(--line); border-radius: 20px; padding: 22px 28px; }
+.escuro .card { background: var(--asf-raised); border-color: var(--asf-line); }
+.t28 { font-size: 28px; line-height: 1.25; } .t30 { font-size: 30px; line-height: 1.25; } .t32 { font-size: 32px; line-height: 1.25; }
+.t36 { font-size: 36px; line-height: 1.2; } .b { font-weight: 700; } .sb { font-weight: 600; } .mut { color: var(--muted); }
+.escuro .mut { color: var(--on-asf-muted); }
+.pill { display: inline-block; padding: 4px 16px; border-radius: 9999px; font: 700 28px/1.3 "Archivo"; }
+svg text { font-family: "Archivo"; }
+/* HUD: a rota-câmera, o split e a parada */
+#hud { position: absolute; inset: 0; pointer-events: none; }
+#split { position: absolute; right: 96px; top: 56px; font: 400 28px/1.2 "JetBrains Mono"; color: var(--muted); text-align: right; }
+#split b { color: var(--ink); font-weight: 400; }
+#stage.escuro #split, #stage.escuro #split b { color: var(--on-asf-muted); }
+#stage.escuro #split b { color: #fff; }
