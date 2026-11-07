@@ -9,3 +9,4 @@ app/data/*.parquet
 app/custos_app.jsonl
 outputs/video/
 outputs/video/_build/
+__marimo__/
