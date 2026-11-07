@@ -11,3 +11,8 @@ nbformat
 nbclient
 ipykernel
 pytest
+openpyxl
+pillow
+lightgbm
+requests
+pypdf

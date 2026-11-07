@@ -56,42 +56,47 @@
     }
   },
   "datasets": {
-    "data-42482a370391498d3cc735e6aac467d9": [
+    "data-50b7b5110fd032eae71787bf0530ae7f": [
+      {
+        "k": 5
+      }
+    ],
+    "data-f62e77a6c577171b5ef208c00567caf5": [
       {
         "k": 3,
         "m": "silhueta",
         "métrica": "Silhueta",
-        "v": 0.33714041199006634
+        "v": 0.33713526239590724
       },
       {
         "k": 4,
         "m": "silhueta",
         "métrica": "Silhueta",
-        "v": 0.22614808914981852
+        "v": 0.22636925188823773
       },
       {
         "k": 5,
         "m": "silhueta",
         "métrica": "Silhueta",
-        "v": 0.2427434785265293
+        "v": 0.24308186846506066
       },
       {
         "k": 6,
         "m": "silhueta",
         "métrica": "Silhueta",
-        "v": 0.23617622155280796
+        "v": 0.23630889896686091
       },
       {
         "k": 7,
         "m": "silhueta",
         "métrica": "Silhueta",
-        "v": 0.22607895177639573
+        "v": 0.22618780313401157
       },
       {
         "k": 8,
         "m": "silhueta",
         "métrica": "Silhueta",
-        "v": 0.2249046076339561
+        "v": 0.2250437359890413
       },
       {
         "k": 3,
@@ -103,108 +108,103 @@
         "k": 4,
         "m": "ari_sementes_media",
         "métrica": "ARI entre sementes (média)",
-        "v": 0.9986699491561317
+        "v": 0.9986860351892374
       },
       {
         "k": 5,
         "m": "ari_sementes_media",
         "métrica": "ARI entre sementes (média)",
-        "v": 0.9999811005160161
+        "v": 0.9995628213643627
       },
       {
         "k": 6,
         "m": "ari_sementes_media",
         "métrica": "ARI entre sementes (média)",
-        "v": 0.9996998334934633
+        "v": 0.9998557770463276
       },
       {
         "k": 7,
         "m": "ari_sementes_media",
         "métrica": "ARI entre sementes (média)",
-        "v": 0.9934605539800941
+        "v": 0.9913859189440719
       },
       {
         "k": 8,
         "m": "ari_sementes_media",
         "métrica": "ARI entre sementes (média)",
-        "v": 0.9972005972277634
+        "v": 0.9976363570919545
       },
       {
         "k": 3,
         "m": "ari_boot_media",
         "métrica": "ARI bootstrap 80% (média)",
-        "v": 0.8997837076528556
+        "v": 0.9323154923948647
       },
       {
         "k": 4,
         "m": "ari_boot_media",
         "métrica": "ARI bootstrap 80% (média)",
-        "v": 0.996438329493939
+        "v": 0.9961739036427428
       },
       {
         "k": 5,
         "m": "ari_boot_media",
         "métrica": "ARI bootstrap 80% (média)",
-        "v": 0.9965990063190929
+        "v": 0.996748426569907
       },
       {
         "k": 6,
         "m": "ari_boot_media",
         "métrica": "ARI bootstrap 80% (média)",
-        "v": 0.9922373486278016
+        "v": 0.992918494485614
       },
       {
         "k": 7,
         "m": "ari_boot_media",
         "métrica": "ARI bootstrap 80% (média)",
-        "v": 0.8531782465473846
+        "v": 0.8294227539909966
       },
       {
         "k": 8,
         "m": "ari_boot_media",
         "métrica": "ARI bootstrap 80% (média)",
-        "v": 0.7802038617361251
+        "v": 0.7732050045493704
       },
       {
         "k": 3,
         "m": "ari_boot_p10",
         "métrica": "ARI bootstrap 80% (p10)",
-        "v": 0.34960941956799435
+        "v": 0.9281540252400541
       },
       {
         "k": 4,
         "m": "ari_boot_p10",
         "métrica": "ARI bootstrap 80% (p10)",
-        "v": 0.9944178911253524
+        "v": 0.9935868188296854
       },
       {
         "k": 5,
         "m": "ari_boot_p10",
         "métrica": "ARI bootstrap 80% (p10)",
-        "v": 0.9945887964672996
+        "v": 0.9948299776694081
       },
       {
         "k": 6,
         "m": "ari_boot_p10",
         "métrica": "ARI bootstrap 80% (p10)",
-        "v": 0.9848422865459824
+        "v": 0.9898124374948067
       },
       {
         "k": 7,
         "m": "ari_boot_p10",
         "métrica": "ARI bootstrap 80% (p10)",
-        "v": 0.7233768791240482
+        "v": 0.71287199285608
       },
       {
         "k": 8,
         "m": "ari_boot_p10",
         "métrica": "ARI bootstrap 80% (p10)",
-        "v": 0.7206703628388379
-      }
-    ],
-    "data-50b7b5110fd032eae71787bf0530ae7f": [
-      {
-        "k": 5
+        "v": 0.7216058554786753
       }
     ]
   },
@@ -212,7 +212,7 @@
   "layer": [
     {
       "data": {
-        "name": "data-42482a370391498d3cc735e6aac467d9"
+        "name": "data-f62e77a6c577171b5ef208c00567caf5"
       },
       "encoding": {
         "color": {

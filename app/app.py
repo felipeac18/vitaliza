@@ -495,6 +495,8 @@ def _(BASE, C, CANAL_ROT, CART, ESTILO, MSG, R, aba, brl, cliente_id, date, gera
         _cf = d.get("jev_confianca")
         if d.get("revisar_humano") and _cf is not None:
             _out += f'<span class="vz-chip warn">Jev: confiança {str(round(_cf, 2)).replace(".", ",")} &lt; 0,65 → revisão humana</span>'
+        if d.get("motivo_revisao"):
+            _out += f'<span class="vz-chip warn">revisão: {d["motivo_revisao"]}</span>'
         if (d.get("n_tentativas") or 1) > 1:
             _out += f'<span class="vz-chip warn">aprovada na {d.get("n_tentativas")}ª tentativa</span>'
         return _out

@@ -1478,10 +1478,10 @@
         "y": 0.8
       }
     ],
-    "data-b6ebd75b8a62f576df42924fe5696ef7": [
+    "data-5e03b09e192a89ad6cf37025771edeb2": [
       {
         "rot": "break-even do cupom (r base)",
-        "x": 4.555384264394473
+        "x": 4.555143852243926
       }
     ]
   },
@@ -1549,7 +1549,7 @@
     },
     {
       "data": {
-        "name": "data-b6ebd75b8a62f576df42924fe5696ef7"
+        "name": "data-5e03b09e192a89ad6cf37025771edeb2"
       },
       "encoding": {
         "x": {
@@ -1564,7 +1564,7 @@
     },
     {
       "data": {
-        "name": "data-b6ebd75b8a62f576df42924fe5696ef7"
+        "name": "data-5e03b09e192a89ad6cf37025771edeb2"
       },
       "encoding": {
         "text": {

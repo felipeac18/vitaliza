@@ -56,201 +56,201 @@
     }
   },
   "data": {
-    "name": "data-c7f7d51c6634475e277a6e767fdd5851"
+    "name": "data-dc4164d896c7c172cf66da53921ee72a"
   },
   "datasets": {
-    "data-c7f7d51c6634475e277a6e767fdd5851": [
+    "data-dc4164d896c7c172cf66da53921ee72a": [
       {
         "persona": "Rotina firme",
         "var": "dias_ativos_mes",
         "variavel": "Dias ativos/mês",
-        "z": 0.4284797265957219
+        "z": 0.427799597538637
       },
       {
         "persona": "Treina em companhia",
         "var": "dias_ativos_mes",
         "variavel": "Dias ativos/mês",
-        "z": 0.5205150307725585
+        "z": 0.5200911510689263
       },
       {
         "persona": "Perdendo o ritmo",
         "var": "dias_ativos_mes",
         "variavel": "Dias ativos/mês",
-        "z": -0.3511595066949613
+        "z": -0.35058067651582436
       },
       {
         "persona": "Em pausa",
         "var": "dias_ativos_mes",
         "variavel": "Dias ativos/mês",
-        "z": -2.010873872257681
+        "z": -2.011129801023795
       },
       {
         "persona": "Rotina firme",
         "var": "tendencia",
         "variavel": "Tendência (último mês)",
-        "z": 0.26124207321273707
+        "z": 0.2601489184898576
       },
       {
         "persona": "Treina em companhia",
         "var": "tendencia",
         "variavel": "Tendência (último mês)",
-        "z": 0.10867468803694096
+        "z": 0.10619764937534133
       },
       {
         "persona": "Perdendo o ritmo",
         "var": "tendencia",
         "variavel": "Tendência (último mês)",
-        "z": -2.275909377393937
+        "z": -2.2831246551188284
       },
       {
         "persona": "Em pausa",
         "var": "tendencia",
         "variavel": "Tendência (último mês)",
-        "z": 0.2567400366929948
+        "z": 0.2564081682019789
       },
       {
         "persona": "Rotina firme",
         "var": "minutos_mes",
         "variavel": "Minutos/mês",
-        "z": 0.39218408213969375
+        "z": 0.3920089410402857
       },
       {
         "persona": "Treina em companhia",
         "var": "minutos_mes",
         "variavel": "Minutos/mês",
-        "z": 0.45366560104281695
+        "z": 0.4535174861723021
       },
       {
         "persona": "Perdendo o ritmo",
         "var": "minutos_mes",
         "variavel": "Minutos/mês",
-        "z": -0.05038122378555394
+        "z": -0.050987890929262994
       },
       {
         "persona": "Em pausa",
         "var": "minutos_mes",
         "variavel": "Minutos/mês",
-        "z": -2.0174211107246296
+        "z": -2.017968631266749
       },
       {
         "persona": "Rotina firme",
         "var": "pct_ar_livre",
         "variavel": "% ao ar livre",
-        "z": -0.08081873579595629
+        "z": -0.08140201026638431
       },
       {
         "persona": "Treina em companhia",
         "var": "pct_ar_livre",
         "variavel": "% ao ar livre",
-        "z": -0.02844439241914869
+        "z": -0.030085172905548255
       },
       {
         "persona": "Perdendo o ritmo",
         "var": "pct_ar_livre",
         "variavel": "% ao ar livre",
-        "z": 0.31385669088286733
+        "z": 0.3201926380580167
       },
       {
         "persona": "Em pausa",
         "var": "pct_ar_livre",
         "variavel": "% ao ar livre",
-        "z": 0.18515965483776156
+        "z": 0.18607389942838756
       },
       {
         "persona": "Rotina firme",
         "var": "sessoes_app_mes",
         "variavel": "Sessões no app/mês",
-        "z": 0.3300299371216119
+        "z": 0.32901338779291894
       },
       {
         "persona": "Treina em companhia",
         "var": "sessoes_app_mes",
         "variavel": "Sessões no app/mês",
-        "z": 0.37906382853702775
+        "z": 0.3827928560789947
       },
       {
         "persona": "Perdendo o ritmo",
         "var": "sessoes_app_mes",
         "variavel": "Sessões no app/mês",
-        "z": -0.45417277727347516
+        "z": -0.4540112701235325
       },
       {
         "persona": "Em pausa",
         "var": "sessoes_app_mes",
         "variavel": "Sessões no app/mês",
-        "z": -1.415565759784965
+        "z": -1.4154852452020055
       },
       {
         "persona": "Rotina firme",
         "var": "conexoes",
         "variavel": "Conexões (seguidores + seguindo)",
-        "z": -0.07536057813970992
+        "z": -0.07438836394701547
       },
       {
         "persona": "Treina em companhia",
         "var": "conexoes",
         "variavel": "Conexões (seguidores + seguindo)",
-        "z": 0.5311817900388136
+        "z": 0.531445011825354
       },
       {
         "persona": "Perdendo o ritmo",
         "var": "conexoes",
         "variavel": "Conexões (seguidores + seguindo)",
-        "z": 0.10861158789436004
+        "z": 0.10681064117226952
       },
       {
         "persona": "Em pausa",
         "var": "conexoes",
         "variavel": "Conexões (seguidores + seguindo)",
-        "z": 0.09797367205364459
+        "z": 0.09611176935385612
       },
       {
         "persona": "Rotina firme",
         "var": "posts_3m",
         "variavel": "Posts no feed (3 meses)",
-        "z": 0.12420485561347519
+        "z": 0.12357603975815648
       },
       {
         "persona": "Treina em companhia",
         "var": "posts_3m",
         "variavel": "Posts no feed (3 meses)",
-        "z": 0.2583846074195344
+        "z": 0.26080328195013597
       },
       {
         "persona": "Perdendo o ritmo",
         "var": "posts_3m",
         "variavel": "Posts no feed (3 meses)",
-        "z": 0.07799522140662843
+        "z": 0.0797504396928715
       },
       {
         "persona": "Em pausa",
         "var": "posts_3m",
         "variavel": "Posts no feed (3 meses)",
-        "z": -0.744275003897166
+        "z": -0.7433053865763327
       },
       {
         "persona": "Rotina firme",
         "var": "treinos_companhia_3m",
         "variavel": "Treinos com companhia (3 meses)",
-        "z": -0.21857783989596768
+        "z": -0.21767505452141697
       },
       {
         "persona": "Treina em companhia",
         "var": "treinos_companhia_3m",
         "variavel": "Treinos com companhia (3 meses)",
-        "z": 3.941409942395104
+        "z": 3.9486069421181025
       },
       {
         "persona": "Perdendo o ritmo",
         "var": "treinos_companhia_3m",
         "variavel": "Treinos com companhia (3 meses)",
-        "z": -0.1840071352271724
+        "z": -0.1851837496187685
       },
       {
         "persona": "Em pausa",
         "var": "treinos_companhia_3m",
         "variavel": "Treinos com companhia (3 meses)",
-        "z": -0.23754267126743703
+        "z": -0.23742089406221908
       }
     ]
   },

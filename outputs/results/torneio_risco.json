@@ -5,7 +5,7 @@
     "P1": 0.18546959004290808,
     "P2": 0.12298726618914184
   },
-  "taxa_observada_ipw": 0.11658309808321903,
+  "taxa_observada_ipw": 0.11658293833394331,
   "cobertura_respostas": {
     "jev": 1.0,
     "gpt": 0.995,
@@ -20,10 +20,10 @@
   },
   "placar": {
     "lgbm": {
-      "auc_cru": 0.69912,
-      "brier_cru": 0.09701,
-      "p_media_cru": 0.15407,
-      "brier_recal": 0.09547,
+      "auc_cru": 0.70027,
+      "brier_cru": 0.09693,
+      "p_media_cru": 0.15384,
+      "brier_recal": 0.09543,
       "auc_empilhado_lgbm": null,
       "taxa_obs": 0.11658,
       "usd_por_mil": 0.0,
@@ -37,95 +37,95 @@
       "ic_ganho_empilhado": null
     },
     "jev": {
-      "auc_cru": 0.53514,
+      "auc_cru": 0.53516,
       "brier_cru": 0.20047,
       "p_media_cru": 0.40984,
       "brier_recal": 0.10354,
-      "auc_empilhado_lgbm": 0.68906,
+      "auc_empilhado_lgbm": 0.6903,
       "taxa_obs": 0.11658,
       "usd_por_mil": 0.03963,
       "lat_p50_s": 1.836,
       "lat_p95_s": 2.12915,
       "brl_por_dia_base": 3.21592,
       "brl_por_ano_base_diario": 1173.81169,
-      "dif_auc_vs_lgbm": -0.16398,
+      "dif_auc_vs_lgbm": -0.16511,
       "ic_dif_auc_vs_lgbm": [
-        -0.20832182666122973,
-        -0.12194102773620924
+        -0.20918137145586782,
+        -0.12288536556593674
       ],
-      "ganho_empilhado": -0.01006,
+      "ganho_empilhado": -0.00997,
       "ic_ganho_empilhado": [
-        -0.02059886344642136,
-        -0.0003984551901390679
+        -0.020551431508713122,
+        -0.0004933878732337276
       ]
     },
     "gpt": {
-      "auc_cru": 0.54829,
+      "auc_cru": 0.54825,
       "brier_cru": 0.10666,
-      "p_media_cru": 0.14437,
+      "p_media_cru": 0.14436,
       "brier_recal": 0.10302,
-      "auc_empilhado_lgbm": 0.6966,
+      "auc_empilhado_lgbm": 0.69779,
       "taxa_obs": 0.11658,
       "usd_por_mil": 0.17254,
       "lat_p50_s": 3.699,
       "lat_p95_s": 5.888,
       "brl_por_dia_base": 14.00042,
       "brl_por_ano_base_diario": 5110.15409,
-      "dif_auc_vs_lgbm": -0.15084,
+      "dif_auc_vs_lgbm": -0.15202,
       "ic_dif_auc_vs_lgbm": [
-        -0.192420866373126,
-        -0.11293182513181345
+        -0.19381678918277145,
+        -0.11489253356231234
       ],
-      "ganho_empilhado": -0.00252,
+      "ganho_empilhado": -0.00248,
       "ic_ganho_empilhado": [
-        -0.00962424578484045,
-        0.004341204798679645
+        -0.009554664354218872,
+        0.004142627069499867
       ]
     },
     "gemini": {
-      "auc_cru": 0.52604,
+      "auc_cru": 0.52599,
       "brier_cru": 0.13979,
-      "p_media_cru": 0.2115,
+      "p_media_cru": 0.21149,
       "brier_recal": 0.10308,
-      "auc_empilhado_lgbm": 0.69832,
+      "auc_empilhado_lgbm": 0.69987,
       "taxa_obs": 0.11658,
       "usd_por_mil": 0.20972,
       "lat_p50_s": 1.365,
       "lat_p95_s": 1.711,
       "brl_por_dia_base": 17.01696,
       "brl_por_ano_base_diario": 6211.19221,
-      "dif_auc_vs_lgbm": -0.17308,
+      "dif_auc_vs_lgbm": -0.17428,
       "ic_dif_auc_vs_lgbm": [
-        -0.2173619630356078,
-        -0.12992413571356762
+        -0.218956427017404,
+        -0.13062824600972825
       ],
-      "ganho_empilhado": -0.0008,
+      "ganho_empilhado": -0.0004,
       "ic_ganho_empilhado": [
-        -0.007489006324569086,
-        0.0054433516445918356
+        -0.007081440615469822,
+        0.005734203598081627
       ]
     },
     "haiku": {
-      "auc_cru": 0.56195,
+      "auc_cru": 0.56193,
       "brier_cru": 0.10465,
-      "p_media_cru": 0.12579,
+      "p_media_cru": 0.12578,
       "brier_recal": 0.10291,
-      "auc_empilhado_lgbm": 0.69185,
+      "auc_empilhado_lgbm": 0.69307,
       "taxa_obs": 0.11658,
       "usd_por_mil": 0.1868,
       "lat_p50_s": 2.1045,
       "lat_p95_s": 2.81305,
       "brl_por_dia_base": 15.15722,
       "brl_por_ano_base_diario": 5532.38383,
-      "dif_auc_vs_lgbm": -0.13717,
+      "dif_auc_vs_lgbm": -0.13834,
       "ic_dif_auc_vs_lgbm": [
-        -0.17473457148727467,
-        -0.10070989972973853
+        -0.17538031512138097,
+        -0.1024738414133487
       ],
-      "ganho_empilhado": -0.00727,
+      "ganho_empilhado": -0.0072,
       "ic_ganho_empilhado": [
-        -0.014453930352383165,
-        -0.0005879708365864743
+        -0.013992421262625636,
+        -0.000694024029612822
       ]
     }
   },

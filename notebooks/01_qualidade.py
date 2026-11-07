@@ -21,7 +21,7 @@ for k, n in esperado.items():
     df = io.tabela(k, low_memory=False)
     inv.append({"arquivo": k, "linhas": len(df), "esperado": n, "bate": len(df) == n,
                 "colunas": df.shape[1], "nulos_pct": float(df.isna().mean().mean())})
-atv = io.atividades()
+atv = io.atividades(dedup=False)  # arquivo cru, para conferir com o dicionário
 inv.append({"arquivo": "atividades.parquet", "linhas": len(atv), "esperado": 1254475, "bate": len(atv) == 1254475,
             "colunas": atv.shape[1] - 1, "nulos_pct": float(atv.isna().mean().mean())})
 inv = pd.DataFrame(inv); inv
@@ -79,8 +79,49 @@ ativas_int = int(((a_all.status_atual == "ativa") & (a_all.canal_aquisicao == "i
 dup_user = int(a_all.user_id.duplicated().sum())
 print("ativas no retrato:", ativas, "| internas:", ativas_int, "| base:", ativas - ativas_int, "| user_id duplicado em assinaturas:", dup_user)
 
+# %% [markdown]
+# ## Treinos de relógio gravados duas vezes
+# O mesmo treino de relógio aparece como `garmin`/`apple_health` e de novo como `app`: mesmo user_id, tipo e
+# duração (idêntica), início a até 2 minutos e as demais colunas iguais (distância, ritmo, fc_media, gps_ok,
+# treino_com). O dicionário não traz regra de duplicidade; a regra vem dos dados (decisão 69): par = mesmo
+# user_id, tipo e duracao_min, início a até 5 min **depois** de converter o Garmin para BRT. Fica o registro
+# do relógio (a fonte original, com fc_media); sai a cópia "app". `io.atividades()` já devolve a base sem eles.
+
+# %%
+pares = io.pares_app_relogio(atv)
+A = atv.set_index("atividade_id")
+dur_dif = (A.loc[pares.atividade_id_app, "duracao_min"].values != A.loc[pares.atividade_id_relogio, "duracao_min"].values).sum()
+iguais = {c: float((A.loc[pares.atividade_id_app, c].fillna(-1).values == A.loc[pares.atividade_id_relogio, c].fillna(-1).values).mean())
+          for c in ["distancia_km", "ritmo_min_km", "fc_media", "gps_ok", "treino_com"]}
+# sensibilidade: janela e fuso (Garmin lido cru, sem converter)
+sens_janela = {w: len(io.pares_app_relogio(atv, w)) for w in [0, 1, 2, 5, 10, 60]}
+atv_cru = atv.assign(inicio=pd.to_datetime(atv.inicio_raw, format="mixed"))
+pares_cru = io.pares_app_relogio(atv_cru)
+# mesmo minuto + tipo + usuário, sem exigir duração (contagem ingênua, inclui pares da mesma origem)
+k = atv.duplicated(["user_id", "inicio", "tipo"], keep=False)
+mesmo_minuto = atv[k].groupby(["user_id", "inicio", "tipo"]).origem.apply(lambda s: "+".join(sorted(s))).value_counts()
+atv_d = io.atividades()
+dedup = {
+    "regra": "mesmo user_id, tipo e duracao_min; |início app - início relógio| <= 5 min com Garmin em BRT; "
+             "pares 1 para 1; mantém o registro do relógio, remove a cópia 'app'",
+    "pares": len(pares), "por_origem": pares.merge(atv[["atividade_id", "origem"]], left_on="atividade_id_relogio",
+                                                    right_on="atividade_id").origem.value_counts().to_dict(),
+    "contas": int(pares.user_id.nunique()),
+    "dt_min_dist": {int(k): int(v) for k, v in pares.dt_min.value_counts().sort_index().items()},
+    "pares_com_duracao_diferente": int(dur_dif), "colunas_iguais_pct": iguais,
+    "sensibilidade_janela_min": sens_janela,
+    "pares_sem_converter_garmin": pares_cru.merge(atv[["atividade_id", "origem"]], left_on="atividade_id_relogio",
+                                                  right_on="atividade_id").origem.value_counts().to_dict(),
+    "mesmo_minuto_tipo_usuario": {str(k): int(v) for k, v in mesmo_minuto.items()},
+    "linhas_antes": len(atv), "linhas_depois": len(atv_d), "removidas": len(atv) - len(atv_d),
+    "bate_com_revisao_9383": len(atv) - len(atv_d) == 9383,
+}
+print({k: v for k, v in dedup.items() if k not in ("dt_min_dist", "mesmo_minuto_tipo_usuario")})
+pd.Series(dedup["dt_min_dist"], name="pares por diferença de início (min)")
+
 # %%
 viz.record("qualidade", {
+    "dedup_atividades": dedup,
     "inventario": inv.to_dict("records"),
     "eventos_30_09_viram_01_10_crus": fuso_30_09,
     "pct_eventos_utc": pct_utc,

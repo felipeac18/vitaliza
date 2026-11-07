@@ -1,6 +1,6 @@
 # S10 · o que foi entregue
 
-Entrega em 20/12/2026, com nota. O plano de partida é `../../02_Plano_Elevado.md`; cada desvio do plano, com o motivo, está em `../decisoes.md` (decisões 28 a 66). Os números ficam em `outputs/results.json` (seções `backtest`, `torneio_risco`, `treino_final`, `extracao_torneio`, `genai`, `politica`, `experimentos`, `roi`, `plano_s10`); este resumo não repete valores.
+Entrega em 20/12/2026, com nota. O plano de partida é `plano_elevado.md`; cada desvio do plano, com o motivo, está em `../decisoes.md` (decisões 28 a 66). Os números ficam em `outputs/results.json` (seções `backtest`, `torneio_risco`, `treino_final`, `extracao_torneio`, `genai`, `politica`, `experimentos`, `roi`, `plano_s10`); este resumo não repete valores.
 
 ## Modelagem (notebooks 08 a 11)
 - **Backtest:** treino empilhado com cortes de jan a mai/26; teste fora do tempo em 31/07, só com não tratados (IPW).

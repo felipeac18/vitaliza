@@ -336,12 +336,12 @@
       "nota": "a janela da campanha tem 51 dias; parte do efeito pode ser churn adiado (plano, risco 4). Otimista = S5 (efeito persiste no horizonte)"
     },
     "churn_pos_retencao_k": {
-      "valor": 0.0697385529958553,
+      "valor": 0.0697279930280531,
       "unidade": "fração por mês (mensal retido)",
       "fonte": "results.json: backtest.taxa_base.P1.taxa_controle_ipw (2 meses → mensal) [H]",
       "faixa": {
-        "pessimista": 0.1394771059917106,
-        "base": 0.0697385529958553,
+        "pessimista": 0.1394559860561062,
+        "base": 0.0697279930280531,
         "otimista": 0.05622263425763091
       },
       "nota": "retido sai depois na taxa do P1 controle; pessimista = o dobro [H]; otimista = churn médio de 2025 (results.json: base.churn_medio_2025). Não se aplica ao anual, que paga o ciclo inteiro"

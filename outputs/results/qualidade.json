@@ -131,5 +131,53 @@
   "treinos_tipo_ingles": 376930,
   "ativas_retrato": 14813,
   "ativas_internas": 60,
-  "base_ativa": 14753
+  "base_ativa": 14753,
+  "dedup_atividades": {
+    "regra": "mesmo user_id, tipo e duracao_min; |início app - início relógio| <= 5 min com Garmin em BRT; pares 1 para 1; mantém o registro do relógio, remove a cópia 'app'",
+    "pares": 9383,
+    "por_origem": {
+      "garmin": 5199,
+      "apple_health": 4184
+    },
+    "contas": 4942,
+    "dt_min_dist": {
+      "-2": 1893,
+      "-1": 1852,
+      "0": 1899,
+      "1": 1875,
+      "2": 1864
+    },
+    "pares_com_duracao_diferente": 0,
+    "colunas_iguais_pct": {
+      "distancia_km": 1.0,
+      "ritmo_min_km": 1.0,
+      "fc_media": 0.9998934242779495,
+      "gps_ok": 1.0,
+      "treino_com": 1.0
+    },
+    "sensibilidade_janela_min": {
+      "0": 1899,
+      "1": 5626,
+      "2": 9383,
+      "5": 9383,
+      "10": 9385,
+      "60": 9392
+    },
+    "pares_sem_converter_garmin": {
+      "apple_health": 4184
+    },
+    "mesmo_minuto_tipo_usuario": {
+      "app+garmin": 1061,
+      "app+apple_health": 913,
+      "app+app": 397,
+      "garmin+garmin": 110,
+      "apple_health+apple_health": 72,
+      "app+garmin+garmin": 4,
+      "app+apple_health+apple_health": 2
+    },
+    "linhas_antes": 1254475,
+    "linhas_depois": 1245092,
+    "removidas": 9383,
+    "bate_com_revisao_9383": true
+  }
 }

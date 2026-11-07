@@ -176,7 +176,7 @@ python -c "import pandas as pd; d=pd.read_json('outputs/custos_api.jsonl', lines
 - **Decisões de execução:** [`decisoes.md`](decisoes.md). Da 1 à 66, cada escolha com o motivo.
 - **Pendências do Felipe:** [`NOTAS_REVISAO_FELIPE.md`](NOTAS_REVISAO_FELIPE.md).
 - **Plano de Intervenção e Excel de ROI:** `reports/s10/` (`Plano_Intervencao_S10.pdf`/`.html`, `Vitaliza_ROI_S10.xlsx`).
-- **Plano elevado:** `../02_Plano_Elevado.md`, fora do repo.
+- **Plano elevado:** `docs/plano_elevado.md` (cópia versionada do plano).
 - **App:** Hugging Face Space **privado** "Vitaliza Mod 2 MBA" (`FelipeCordeiro/vitaliza-mod2-mba`, decisão 32). O acesso do professor está pendente com o Felipe.
 - **Código:** `github.com/felipeac18/vitaliza` (privado).
 - **Entregáveis da S5:** `reports/s5/` (report A4 e mini deck; `arquivo_v1/` guarda a v1).

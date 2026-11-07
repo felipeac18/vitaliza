@@ -16,8 +16,8 @@
  },
  "08_shap_global": {
   "fonte": null,
-  "largura": 325.0,
-  "fator": 0.45
+  "largura": 583.0,
+  "fator": 1.0
  },
  "12_curva_lucro_politicas": {
   "fonte": "outputs/cache/arena_teste.parquet; premissas.json; results.json (campanha, backtest)",
@@ -36,8 +36,8 @@
  },
  "14_poder_experimentos": {
   "fonte": null,
-  "largura": 627.0,
-  "fator": 1.0
+  "largura": 625.0,
+  "fator": 0.9
  },
  "15_roi_bootstrap": {
   "fonte": "carteira_30_09.parquet; premissas.json; results.json (campanha, politica)",

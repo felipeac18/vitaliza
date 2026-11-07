@@ -56,69 +56,69 @@
     }
   },
   "data": {
-    "name": "data-6de182b81fd0b979757d1c84f63815fe"
+    "name": "data-24145d7d42e0ef6c258aa2aa50ef9f5e"
   },
   "datasets": {
-    "data-6de182b81fd0b979757d1c84f63815fe": [
+    "data-24145d7d42e0ef6c258aa2aa50ef9f5e": [
       {
         "Feature": "Meses desde o início da assinatura vigente",
         "feature": "x_tempo_casa_meses",
-        "shap_abs_medio": 0.2874828749187965
+        "shap_abs_medio": 0.28298294426382975
       },
       {
         "Feature": "Dias do corte até a próxima cobrança",
         "feature": "x_dias_ate_renovacao",
-        "shap_abs_medio": 0.2749585863838127
+        "shap_abs_medio": 0.2692098052093334
       },
       {
         "Feature": "Posts no feed nos 3 meses antes do corte",
         "feature": "x_posts_3m",
-        "shap_abs_medio": 0.16104665596274767
+        "shap_abs_medio": 0.1586225654007647
       },
       {
         "Feature": "% dos treinos ao ar livre",
         "feature": "x_pct_ar_livre",
-        "shap_abs_medio": 0.13183135056864947
+        "shap_abs_medio": 0.13042926240794633
       },
       {
         "Feature": "1 = cobrança pela App Store",
         "feature": "x_canal_app_store",
-        "shap_abs_medio": 0.09820472010413125
+        "shap_abs_medio": 0.09651159274604265
       },
       {
         "Feature": "Dias com treino no último mês completo antes do corte",
         "feature": "x_dias_ult_mes_taxa",
-        "shap_abs_medio": 0.08075271209407665
+        "shap_abs_medio": 0.07792609160431004
       },
       {
         "Feature": "Dias do corte até o evento do onboarding; vazio se não há evento futuro",
         "feature": "x_dias_ate_evento",
-        "shap_abs_medio": 0.058280984978951456
-      },
-      {
-        "Feature": "1 = anual com renovação ligada",
-        "feature": "x_publico_P2",
-        "shap_abs_medio": 0.05609763053313317
+        "shap_abs_medio": 0.05640200523192371
       },
       {
         "Feature": "1 = onboarding",
         "feature": "x_evento_futuro",
-        "shap_abs_medio": 0.05487493711078101
+        "shap_abs_medio": 0.05355290440199299
+      },
+      {
+        "Feature": "1 = anual com renovação ligada",
+        "feature": "x_publico_P2",
+        "shap_abs_medio": 0.05299260303371547
       },
       {
         "Feature": "Tendência",
         "feature": "x_tendencia",
-        "shap_abs_medio": 0.0478486954840648
+        "shap_abs_medio": 0.04853063703814838
       },
       {
         "Feature": "Minutos de treino por mês",
         "feature": "x_minutos_mes",
-        "shap_abs_medio": 0.03988766929689537
+        "shap_abs_medio": 0.03700469589648666
       },
       {
         "Feature": "Vezes que desligou a renovação automática antes do corte",
         "feature": "x_desligou_antes",
-        "shap_abs_medio": 0.036276589432593466
+        "shap_abs_medio": 0.03430604204934787
       }
     ]
   },

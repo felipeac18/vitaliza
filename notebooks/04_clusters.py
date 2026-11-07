@@ -93,7 +93,7 @@ X0.corr().round(2)
 #   cheio nas linhas comuns. Reporto média e percentil 10 (o p10 pega instabilidade que a média esconde).
 #
 # **Regra de escolha (fixada antes de olhar os grupos):** entre os k estáveis (ARI entre sementes ≥ 0,95 e p10 do
-# bootstrap ≥ 0,90), o de maior silhueta.
+# bootstrap ≥ 0,90), o de maior silhueta, com k ≥ 4 (são 4 personas; decisão 70).
 
 # %%
 KS = list(range(3, 9))
@@ -104,7 +104,9 @@ est["estavel"] = (est["ari_sementes_media"] >= 0.95) & (est["ari_boot_p10"] >= 0
 est.round(3)
 
 # %%
-K = int(est.loc[est["estavel"], "silhueta"].idxmax())
+# k < 4 não é elegível: a fusão vai de k grupos para 4 personas (decisão 70). Com a dedup de atividades (decisão 69),
+# o p10 do bootstrap de k = 3 passou de 0,35 para 0,93 (1 de 20 reamostras ainda cai para ARI 0,35): k = 3 não muda.
+K = int(est.loc[est["estavel"] & (est.index >= 4), "silhueta"].idxmax())
 print("k escolhido:", K)
 
 # %%
@@ -554,7 +556,8 @@ for i, n in enumerate(NOMES):
         "campanha": {pl: {r["braco"]: {k: r[k] for k in ["n_braco", "n_controle", "taxa_braco", "taxa_controle",
                                                        "dif_pp", "ic_lo_pp", "ic_hi_pp", "z", "H"]}
                           for _, r in g.iterrows()} for pl, g in efp.groupby("plano_camp")},
-        "selo": selos.loc[i].to_dict(),
+        "selo": {k: v for k, v in selos2.loc[i].items()},  # regra vigente (v2), a mesma do relatório
+        "selo_v1": selos.loc[i].to_dict(),
     })
 
 rev = {}
@@ -580,7 +583,7 @@ v2 = {
                                     f"{F.EXPO_MIN} mês); tendência = log((taxa do último mês + 1) / (média + 1)); "
                                     "treinos antes do início da assinatura vigente não entram",
                  "tendencia_por_tempo_casa": tend_casa.reset_index().astype({"tempo_casa_meses": str}).to_dict(orient="records")},
-    "estabilidade": {"regra": "entre k com ARI sementes ≥ 0,95 e p10 do bootstrap ≥ 0,90, maior silhueta",
+    "estabilidade": {"regra": "entre k ≥ 4 com ARI sementes ≥ 0,95 e p10 do bootstrap ≥ 0,90, maior silhueta",
                      "n_sementes": 10, "n_bootstrap": 20, "frac_bootstrap": 0.8,
                      "por_k": {int(k): r.to_dict() for k, r in est.iterrows()}, "k_escolhido": K},
     "fusao": {"metodo": "Ward sobre os centróides padronizados do k escolhido, corte em 4; nomes por regra sobre os centróides fundidos",

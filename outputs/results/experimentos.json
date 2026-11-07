@@ -34,7 +34,7 @@
       "B": "só cupom opt-in (uma oferta por cliente)"
     },
     "alocacao": "80/20 por hash do user_id; fração reduzida antes do sorteio se não couber no orçamento",
-    "fracao_efetiva": 0.1866519485789448,
+    "fracao_efetiva": 0.18665189709549823,
     "uplift_braco_B": "cupom de agosto (campanha.mensal_cupom), premissa [H]",
     "desfecho": "saiu em 2 meses-calendário após o envio (rótulo P1 do modelo)",
     "taxa_base": 0.11126373626373626,
@@ -47,17 +47,17 @@
     },
     "efeito_observado_fonte": "campanha.mensal_cupom_vs_desafio",
     "break_even": {
-      "valor_retencao_P1_brl": 129.64231560707444,
-      "reducao_extra_necessaria": 0.04555384264394473,
+      "valor_retencao_P1_brl": 129.64915789107422,
+      "reducao_extra_necessaria": 0.045551438522439265,
       "reducao_extra_observada_agosto": 0.021827116545426392,
-      "r_break_even": 0.07880027657963144,
+      "r_break_even": 0.07880443551391994,
       "r_base": 0.1644585253456221
     },
     "break_even_r_pessimista": {
-      "valor_retencao_P1_brl": 129.64231560707444,
-      "reducao_extra_necessaria": 0.09110768528788946,
+      "valor_retencao_P1_brl": 129.64915789107422,
+      "reducao_extra_necessaria": 0.09110287704487853,
       "reducao_extra_observada_agosto": 0.021827116545426392,
-      "r_break_even": 0.07880027657963144,
+      "r_break_even": 0.07880443551391994,
       "r_base": 0.3289170506912442
     },
     "break_even_fonte": "politica.break_even_cupom (mesmo valor de retenção da π; = politica.break_even)",
@@ -71,7 +71,7 @@
         "mde_pp": 2.934649,
         "mde_relativo": 0.263756,
         "poder_no_efeito_ref": 0.525616,
-        "p_confirmar_desafio": 0.645885,
+        "p_confirmar_desafio": 0.645797,
         "escopo": "P1 elegível (fora do holdout)",
         "alocacao": "80/20 (desenho da π)"
       },
@@ -83,7 +83,7 @@
         "mde_pp": 2.288958,
         "mde_relativo": 0.205724,
         "poder_no_efeito_ref": 0.759648,
-        "p_confirmar_desafio": 0.826011,
+        "p_confirmar_desafio": 0.825935,
         "escopo": "P1 elegível (fora do holdout)",
         "alocacao": "50/50 (referência)"
       },
@@ -95,7 +95,7 @@
         "mde_pp": 3.553594,
         "mde_relativo": 0.319385,
         "poder_no_efeito_ref": 0.370966,
-        "p_confirmar_desafio": 0.478566,
+        "p_confirmar_desafio": 0.478489,
         "escopo": "2/3 do P1 (T2 + T3)",
         "alocacao": "80/20 (desenho da π)"
       },
@@ -107,7 +107,7 @@
         "mde_pp": 2.772635,
         "mde_relativo": 0.249195,
         "poder_no_efeito_ref": 0.585472,
-        "p_confirmar_desafio": 0.657862,
+        "p_confirmar_desafio": 0.657774,
         "escopo": "2/3 do P1 (T2 + T3)",
         "alocacao": "50/50 (referência)"
       },
@@ -119,7 +119,7 @@
         "mde_pp": 4.899206,
         "mde_relativo": 0.440324,
         "poder_no_efeito_ref": 0.19982,
-        "p_confirmar_desafio": 0.270004,
+        "p_confirmar_desafio": 0.269958,
         "escopo": "1/3 do P1 (T3)",
         "alocacao": "80/20 (desenho da π)"
       },
@@ -131,7 +131,7 @@
         "mde_pp": 3.82368,
         "mde_relativo": 0.343659,
         "poder_no_efeito_ref": 0.336818,
-        "p_confirmar_desafio": 0.387238,
+        "p_confirmar_desafio": 0.387173,
         "escopo": "1/3 do P1 (T3)",
         "alocacao": "50/50 (referência)"
       }
@@ -158,43 +158,43 @@
     "taxas_fonte": "backtest.uplift_por_tercil.estratos.mensal.{desafio,cupom}.tercis[*].taxa_t",
     "taxas_por_tercil": {
       "desafio": {
-        "T1": 0.05217391304347826,
-        "T2": 0.07741935483870968,
-        "T3": 0.17173913043478262
+        "T1": 0.048672566371681415,
+        "T2": 0.0824524312896406,
+        "T3": 0.16956521739130434
       },
       "cupom": {
-        "T1": 0.03794642857142857,
-        "T2": 0.051111111111111114,
-        "T3": 0.1383219954648526
+        "T1": 0.0400890868596882,
+        "T2": 0.04708520179372197,
+        "T3": 0.13963963963963963
       }
     },
     "p_hat_medio_por_tercil": {
-      "T1": 0.10271676295383994,
-      "T2": 0.16469344839648617,
-      "T3": 0.3016162219023259
+      "T1": 0.1026816186523089,
+      "T2": 0.16504868252929406,
+      "T3": 0.30141272817386894
     },
-    "interacao_observada_agosto": -0.019189650497880323,
-    "cupom_menos_desafio_T3_agosto": -0.03341713496993001,
+    "interacao_observada_agosto": -0.021342098239671495,
+    "cupom_menos_desafio_T3_agosto": -0.02992557775166471,
     "desenhos": [
       {
         "alocacao": "80/20 (desenho da π)",
         "n_t": 1009,
         "n_c": 4373,
-        "se_interacao_pp": 2.438092,
-        "mde_interacao_pp": 6.830524,
-        "poder_na_interacao_observada": 0.12042,
-        "mde_cupom_menos_desafio_T3_pp": 6.018442,
-        "poder_T3_no_efeito_observado": 0.308477
+        "se_interacao_pp": 2.449468,
+        "mde_interacao_pp": 6.862395,
+        "poder_na_interacao_observada": 0.13815,
+        "mde_cupom_menos_desafio_T3_pp": 5.984044,
+        "poder_T3_no_efeito_observado": 0.256244
       },
       {
         "alocacao": "50/50 (referência)",
         "n_t": 2691,
         "n_c": 2691,
-        "se_interacao_pp": 1.967949,
-        "mde_interacao_pp": 5.513376,
-        "poder_na_interacao_observada": 0.162348,
-        "mde_cupom_menos_desafio_T3_pp": 4.697757,
-        "poder_T3_no_efeito_observado": 0.498196
+        "se_interacao_pp": 1.96326,
+        "mde_interacao_pp": 5.50024,
+        "poder_na_interacao_observada": 0.191362,
+        "mde_cupom_menos_desafio_T3_pp": 4.670911,
+        "poder_T3_no_efeito_observado": 0.418056
       }
     ],
     "criterio": "Exploratória [H]. Se a interação contínua braço × logit(p̂) tiver p < 0,05 e o cupom pagar no T3, a π passa a oferecer cupom só acima do limiar de p̂. Caso contrário, a regra do cientista de dados (limite inferior do IC > 0) continua."
@@ -273,20 +273,20 @@
       "P2": "campanha.anual_ligado_ativo_desafio.efeito × (1 − fração de P2 parado em 30/09, todas as origens)"
     },
     "fracao_parado_P2": 0.0952157598499062,
-    "custo_oportunidade_base_brl": 4355.36155846122,
+    "custo_oportunidade_base_brl": 4355.292317396019,
     "desenhos": [
       {
         "desenho": "P1 · 90/10",
         "n_t": 5466,
         "n_c": 641,
-        "p0": 0.134614,
-        "mde_pp": 3.658996,
-        "mde_relativo": 0.271815,
-        "poder_no_efeito_ref": 0.752934,
+        "p0": 0.134594,
+        "mde_pp": 3.658735,
+        "mde_relativo": 0.271835,
+        "poder_no_efeito_ref": 0.752994,
         "publico": "P1",
-        "valor_retencao_brl": 129.75734,
-        "mde_lucro_por_cliente_brl": 4.747816,
-        "mde_lucro_onda_brl": 25951.563878,
+        "valor_retencao_brl": 129.764189,
+        "mde_lucro_por_cliente_brl": 4.747728,
+        "mde_lucro_onda_brl": 25951.082497,
         "efeito_ref_pp": -3.45696,
         "ondas_para_80pct": 2.0
       },
@@ -294,14 +294,14 @@
         "desenho": "P2 · 90/10",
         "n_t": 5764,
         "n_c": 632,
-        "p0": 0.100394,
-        "mde_pp": 3.165464,
-        "mde_relativo": 0.315305,
-        "poder_no_efeito_ref": 0.781573,
+        "p0": 0.100407,
+        "mde_pp": 3.165674,
+        "mde_relativo": 0.315285,
+        "poder_no_efeito_ref": 0.781518,
         "publico": "P2",
         "valor_retencao_brl": 103.522904,
-        "mde_lucro_por_cliente_brl": 3.27698,
-        "mde_lucro_onda_brl": 18888.514201,
+        "mde_lucro_por_cliente_brl": 3.277198,
+        "mde_lucro_onda_brl": 18889.768179,
         "efeito_ref_pp": -3.09487,
         "ondas_para_80pct": 2.0
       },
@@ -314,9 +314,9 @@
         "mde_relativo": 1.006123,
         "poder_no_efeito_ref": null,
         "publico": "R",
-        "valor_retencao_brl": 105.795684,
-        "mde_lucro_por_cliente_brl": 5.903587,
-        "mde_lucro_onda_brl": 11919.34267,
+        "valor_retencao_brl": 105.796199,
+        "mde_lucro_por_cliente_brl": 5.903616,
+        "mde_lucro_onda_brl": 11919.400635,
         "efeito_ref_pp": null,
         "ondas_para_80pct": null
       },
@@ -324,10 +324,10 @@
         "desenho": "P1 + P2 · 90/10",
         "n_t": 11230,
         "n_c": 1273,
-        "p0": 0.116462,
-        "mde_pp": 2.483382,
-        "mde_relativo": 0.213235,
-        "poder_no_efeito_ref": 0.959846,
+        "p0": 0.11646,
+        "mde_pp": 2.483357,
+        "mde_relativo": 0.213237,
+        "poder_no_efeito_ref": 0.959849,
         "publico": "P1+P2",
         "valor_retencao_brl": null,
         "mde_lucro_por_cliente_brl": null,
@@ -384,8 +384,8 @@
     "escolha": "A · 50/50 dentro do grupo (desenho da π)",
     "taxa_base": 0.05546218487394958,
     "taxa_base_fonte": "campanha.religamento_desligados_desafio.p_c",
-    "valor_retencao_grupo_brl": 123.54015142215802,
-    "break_even_aumento": 0.149748885581193,
+    "valor_retencao_grupo_brl": 123.54366994613602,
+    "break_even_aumento": 0.14974462073261902,
     "break_even_fonte": "(premissas.custo_cs + premissas.custo_fadiga_contato) ÷ politica.valor_retencao (grupo)",
     "uplift_base": "zero (premissas.uplift_cs, [H]); custo no custo do aprendizado",
     "duracao": {
@@ -409,12 +409,12 @@
         "n_t": 1009,
         "n_c": 4373,
         "efeito_ref_pp": 2.182712,
-        "break_even_pp": 4.555384,
+        "break_even_pp": 4.555144,
         "se_pp": 1.016483,
         "poder_gate_ic_no_ref": 9e-06,
-        "efeito_80pct_gate_ic_pp": 7.403147,
-        "poder_gate_valor_no_ref": 0.009793,
-        "efeito_80pct_gate_valor_pp": 5.410878,
+        "efeito_80pct_gate_ic_pp": 7.402907,
+        "poder_gate_valor_no_ref": 0.009799,
+        "efeito_80pct_gate_valor_pp": 5.410637,
         "poder_gate_valor_no_break_even": 0.5
       },
       {
@@ -435,22 +435,22 @@
         "n_t": 155,
         "n_c": 145,
         "efeito_ref_pp": 0.226277,
-        "break_even_pp": 14.974889,
+        "break_even_pp": 14.974462,
         "se_pp": 2.668717,
         "poder_gate_ic_no_ref": 0.0,
-        "efeito_80pct_gate_ic_pp": 22.451526,
+        "efeito_80pct_gate_ic_pp": 22.451099,
         "poder_gate_valor_no_ref": 0.0,
-        "efeito_80pct_gate_valor_pp": 17.220937,
+        "efeito_80pct_gate_valor_pp": 17.220511,
         "poder_gate_valor_no_break_even": 0.5
       }
     ],
     "e1_resgate": {
       "n_braco_B": 1009,
       "r_clique": 0.1644585253456221,
-      "r_break_even": 0.07880027657963144,
+      "r_break_even": 0.07880443551391994,
       "meia_largura_ic95_no_clique_pp": 2.2872556545033897,
-      "poder_r_acima_break_even_se_r_igual_clique": 0.9999999938406687,
-      "r_max_com_80pct_para_concluir_abaixo_do_break_even": 0.06018371509381833,
+      "poder_r_acima_break_even_se_r_igual_clique": 0.9999999938277895,
+      "r_max_com_80pct_para_concluir_abaixo_do_break_even": 0.06018734812047597,
       "nota": "r_be usa a redução extra de agosto; no fim do teste é refeito com a redução medida no E1"
     }
   }

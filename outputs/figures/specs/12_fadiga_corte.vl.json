@@ -56,10 +56,10 @@
     }
   },
   "data": {
-    "name": "data-253dfa3dbcc252f50089facfb5c02407"
+    "name": "data-a36bc14b6deed27d60cf15622a5ebe1b"
   },
   "datasets": {
-    "data-253dfa3dbcc252f50089facfb5c02407": [
+    "data-a36bc14b6deed27d60cf15622a5ebe1b": [
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.0,
@@ -68,1002 +68,1002 @@
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.005,
-        "lucro_mil": 0.6272362751457103
+        "lucro_mil": 0.7507325080067344
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.01,
-        "lucro_mil": 1.3163398090154321
+        "lucro_mil": 1.424364363412885
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.015,
-        "lucro_mil": 1.8755413631009406
+        "lucro_mil": 2.018131199080506
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.02,
-        "lucro_mil": 2.955232883724426
+        "lucro_mil": 2.790618599155278
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.025,
-        "lucro_mil": 3.8903751965287796
+        "lucro_mil": 3.7529438117543537
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.03,
-        "lucro_mil": 4.229128027760097
+        "lucro_mil": 4.462763892197015
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.035,
-        "lucro_mil": 5.0501082653852265
+        "lucro_mil": 4.753444525953027
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.04,
-        "lucro_mil": 5.612634204227068
+        "lucro_mil": 5.576078162812035
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.045,
-        "lucro_mil": 6.084044041174049
+        "lucro_mil": 5.924170687750714
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.05,
-        "lucro_mil": 6.708083907802525
+        "lucro_mil": 6.436303726492029
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.055,
-        "lucro_mil": 6.591162207802525
+        "lucro_mil": 6.833047038655811
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.06,
-        "lucro_mil": 6.765430033781098
+        "lucro_mil": 7.040891294379885
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.065,
-        "lucro_mil": 7.187080285524958
+        "lucro_mil": 7.294407947901161
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.07,
-        "lucro_mil": 7.337186270571946
+        "lucro_mil": 7.5090203273223475
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.075,
-        "lucro_mil": 7.6946990990159705
+        "lucro_mil": 7.654339320157737
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.08,
-        "lucro_mil": 8.470026930950526
+        "lucro_mil": 8.136693130670388
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.085,
-        "lucro_mil": 8.681032744686586
+        "lucro_mil": 8.731695342795932
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.09,
-        "lucro_mil": 8.941799306166734
+        "lucro_mil": 8.993236052889477
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.095,
-        "lucro_mil": 9.236811676357787
+        "lucro_mil": 9.199884011422157
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.1,
-        "lucro_mil": 9.316001505052279
+        "lucro_mil": 9.744388203418682
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.105,
-        "lucro_mil": 9.682077441054767
+        "lucro_mil": 9.88552193212698
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.11,
-        "lucro_mil": 10.579641733276357
+        "lucro_mil": 10.202717634425062
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.115,
-        "lucro_mil": 10.811560537667436
+        "lucro_mil": 10.480369721567639
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.12,
-        "lucro_mil": 10.934639088230172
+        "lucro_mil": 10.663173285570275
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.125,
-        "lucro_mil": 11.059944710885757
+        "lucro_mil": 10.979568193282079
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.13,
-        "lucro_mil": 10.948880360046978
+        "lucro_mil": 11.063598785917822
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.135,
-        "lucro_mil": 10.981339227726064
+        "lucro_mil": 11.221447987771741
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.14,
-        "lucro_mil": 10.986211347744456
+        "lucro_mil": 11.62046355322014
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.145,
-        "lucro_mil": 11.741865382760313
+        "lucro_mil": 11.836091829230437
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.15,
-        "lucro_mil": 11.76445676280205
+        "lucro_mil": 12.43128567890391
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.155,
-        "lucro_mil": 12.006881358139328
+        "lucro_mil": 12.518856207390865
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.16,
-        "lucro_mil": 12.178240574676941
+        "lucro_mil": 12.54145524673381
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.165,
-        "lucro_mil": 12.577093465514766
+        "lucro_mil": 12.556778764253494
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.17,
-        "lucro_mil": 12.797333676823119
+        "lucro_mil": 12.935938733241883
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.17500000000000002,
-        "lucro_mil": 13.196802712595609
+        "lucro_mil": 12.842608754027403
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.18,
-        "lucro_mil": 13.25068577547109
+        "lucro_mil": 13.43808992550789
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.185,
-        "lucro_mil": 13.278244291660249
+        "lucro_mil": 13.321168225507886
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.19,
-        "lucro_mil": 13.976724551518588
+        "lucro_mil": 13.500954314711187
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.195,
-        "lucro_mil": 13.859802851518591
+        "lucro_mil": 13.820347488571057
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.2,
-        "lucro_mil": 14.043072481939921
+        "lucro_mil": 14.180687254762327
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.20500000000000002,
-        "lucro_mil": 14.349789555599635
+        "lucro_mil": 14.363531807980749
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.21,
-        "lucro_mil": 14.232867855599634
+        "lucro_mil": 14.574886885800563
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.215,
-        "lucro_mil": 14.738222368752181
+        "lucro_mil": 14.549119248322636
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.22,
-        "lucro_mil": 14.7405315533409
+        "lucro_mil": 14.959446103021444
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.225,
-        "lucro_mil": 14.77307294976612
+        "lucro_mil": 14.978414515036338
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.23,
-        "lucro_mil": 14.795603434459535
+        "lucro_mil": 14.861492815036337
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.23500000000000001,
-        "lucro_mil": 15.179071282162713
+        "lucro_mil": 14.995354106207696
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.24,
-        "lucro_mil": 15.49879703944739
+        "lucro_mil": 15.121035777451647
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.245,
-        "lucro_mil": 15.38187533944739
+        "lucro_mil": 15.470000804559312
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.25,
-        "lucro_mil": 15.264953639447388
+        "lucro_mil": 15.546902713631535
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.255,
-        "lucro_mil": 15.605197498920907
+        "lucro_mil": 15.588691843588139
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.26,
-        "lucro_mil": 15.747030152294
+        "lucro_mil": 15.47177014358814
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.265,
-        "lucro_mil": 16.130432773571417
+        "lucro_mil": 15.628999931255462
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.27,
-        "lucro_mil": 16.017557587192847
+        "lucro_mil": 15.947072644221763
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.275,
-        "lucro_mil": 16.19828059618924
+        "lucro_mil": 16.156621759839854
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.28,
-        "lucro_mil": 16.377433180917457
+        "lucro_mil": 16.34311374957375
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.28500000000000003,
-        "lucro_mil": 16.38029096531102
+        "lucro_mil": 16.226192049573747
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.29,
-        "lucro_mil": 16.3773513489404
+        "lucro_mil": 16.390381376470696
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.295,
-        "lucro_mil": 16.635507926248234
+        "lucro_mil": 16.584173393483717
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.3,
-        "lucro_mil": 17.143077609762145
+        "lucro_mil": 16.703735620131805
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.305,
-        "lucro_mil": 17.617215448227128
+        "lucro_mil": 17.127466083823645
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.31,
-        "lucro_mil": 17.67207098666412
+        "lucro_mil": 17.188978148782798
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.315,
-        "lucro_mil": 17.555149286664125
+        "lucro_mil": 17.579385802867403
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.32,
-        "lucro_mil": 17.55478565739039
+        "lucro_mil": 18.007601623201
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.325,
-        "lucro_mil": 17.804115807954773
+        "lucro_mil": 18.145269661428937
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.33,
-        "lucro_mil": 17.814571873127186
+        "lucro_mil": 18.14919096367596
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.335,
-        "lucro_mil": 17.697650173127194
+        "lucro_mil": 18.03226926367596
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.34,
-        "lucro_mil": 17.835003336101938
+        "lucro_mil": 18.218018745076165
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.34500000000000003,
-        "lucro_mil": 18.025822901460526
+        "lucro_mil": 18.249562720877254
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.35000000000000003,
-        "lucro_mil": 18.255037477913337
+        "lucro_mil": 18.222991967648536
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.355,
-        "lucro_mil": 18.25121195801682
+        "lucro_mil": 18.494116684285252
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.36,
-        "lucro_mil": 18.630339109078747
+        "lucro_mil": 18.49169022825956
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.365,
-        "lucro_mil": 18.527331106143883
+        "lucro_mil": 18.506437200831453
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.37,
-        "lucro_mil": 18.69055471842777
+        "lucro_mil": 19.004227882480915
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.375,
-        "lucro_mil": 18.891135277199254
+        "lucro_mil": 18.88730618248092
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.38,
-        "lucro_mil": 19.326211660821475
+        "lucro_mil": 19.001735942077865
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.385,
-        "lucro_mil": 19.554235300969502
+        "lucro_mil": 19.14686314589946
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.39,
-        "lucro_mil": 19.559985142962336
+        "lucro_mil": 19.158693513222325
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.395,
-        "lucro_mil": 19.681538524860493
+        "lucro_mil": 19.40397767712796
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.4,
-        "lucro_mil": 19.564616824860487
+        "lucro_mil": 19.657548068208985
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.405,
-        "lucro_mil": 19.567779436646475
+        "lucro_mil": 19.953714484468136
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.41000000000000003,
-        "lucro_mil": 19.450857736646476
+        "lucro_mil": 19.94798252479743
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.41500000000000004,
-        "lucro_mil": 19.33393603664647
+        "lucro_mil": 20.246997613777065
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.42,
-        "lucro_mil": 19.330231590947665
+        "lucro_mil": 20.364363470540788
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.425,
-        "lucro_mil": 19.36376177311307
+        "lucro_mil": 20.397846035128882
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.43,
-        "lucro_mil": 19.65330690380263
+        "lucro_mil": 20.436924488677793
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.435,
-        "lucro_mil": 19.692431572559578
+        "lucro_mil": 20.613275358147384
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.44,
-        "lucro_mil": 19.68926457676348
+        "lucro_mil": 20.49635365814738
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.445,
-        "lucro_mil": 19.992395076521454
+        "lucro_mil": 20.647453874744166
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.45,
-        "lucro_mil": 19.997300949439392
+        "lucro_mil": 20.696981257868583
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.455,
-        "lucro_mil": 20.181124074604885
+        "lucro_mil": 20.674857151662653
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.46,
-        "lucro_mil": 20.58278761317351
+        "lucro_mil": 20.94825242338413
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.465,
-        "lucro_mil": 20.594866196666864
+        "lucro_mil": 20.95243644183524
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.47000000000000003,
-        "lucro_mil": 20.712433281499507
+        "lucro_mil": 21.250020041507316
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.47500000000000003,
-        "lucro_mil": 20.7440627341167
+        "lucro_mil": 21.55322922893789
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.48,
-        "lucro_mil": 20.911747095008433
+        "lucro_mil": 21.43630752893788
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.485,
-        "lucro_mil": 21.389490762578752
+        "lucro_mil": 21.31938582893789
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.49,
-        "lucro_mil": 21.382988357869223
+        "lucro_mil": 21.202464128937894
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.495,
-        "lucro_mil": 21.41260441176868
+        "lucro_mil": 21.379293875574607
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.5,
-        "lucro_mil": 21.295682711768674
+        "lucro_mil": 21.52958273801571
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.505,
-        "lucro_mil": 21.933697263220537
+        "lucro_mil": 21.412661038015703
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.51,
-        "lucro_mil": 22.21876170101912
+        "lucro_mil": 21.414753776051498
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.515,
-        "lucro_mil": 22.101840001019113
+        "lucro_mil": 21.297832076051495
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.52,
-        "lucro_mil": 21.984918301019118
+        "lucro_mil": 21.445560473318306
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.525,
-        "lucro_mil": 21.987048115954515
+        "lucro_mil": 21.635822991219943
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.53,
-        "lucro_mil": 21.87012641595451
+        "lucro_mil": 21.691801936407934
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.535,
-        "lucro_mil": 21.86846339530024
+        "lucro_mil": 21.718900910821656
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.54,
-        "lucro_mil": 21.923204068047767
+        "lucro_mil": 22.06866693012068
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.545,
-        "lucro_mil": 21.974019398227973
+        "lucro_mil": 22.106060621740003
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.55,
-        "lucro_mil": 22.001099448628707
+        "lucro_mil": 22.171417834268038
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.555,
-        "lucro_mil": 21.997318651901395
+        "lucro_mil": 22.285964222794913
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.56,
-        "lucro_mil": 21.8803969519014
+        "lucro_mil": 22.284318198592988
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.5650000000000001,
-        "lucro_mil": 21.763475251901397
+        "lucro_mil": 22.45771721674724
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.5700000000000001,
-        "lucro_mil": 21.908390452766216
+        "lucro_mil": 22.340795516747235
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.5750000000000001,
-        "lucro_mil": 22.108152965184612
+        "lucro_mil": 22.223873816747236
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.58,
-        "lucro_mil": 22.256152914795326
+        "lucro_mil": 22.24837455642049
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.585,
-        "lucro_mil": 22.255906760115625
+        "lucro_mil": 22.277536676161397
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.59,
-        "lucro_mil": 22.295142894017637
+        "lucro_mil": 22.281217077364975
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.595,
-        "lucro_mil": 22.31967086664432
+        "lucro_mil": 22.35202186240242
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.6,
-        "lucro_mil": 22.20274916664433
+        "lucro_mil": 22.391208787839275
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.605,
-        "lucro_mil": 22.2925665110942
+        "lucro_mil": 22.274287087839276
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.61,
-        "lucro_mil": 22.1756448110942
+        "lucro_mil": 22.301744539704117
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.615,
-        "lucro_mil": 22.211804929101017
+        "lucro_mil": 22.30208173982564
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.62,
-        "lucro_mil": 22.39142398098182
+        "lucro_mil": 22.36880573087207
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.625,
-        "lucro_mil": 22.306012290303705
+        "lucro_mil": 22.25188403087207
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.63,
-        "lucro_mil": 22.189090590303692
+        "lucro_mil": 22.134962330872067
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.635,
-        "lucro_mil": 22.236980819330498
+        "lucro_mil": 22.114236664111043
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.64,
-        "lucro_mil": 22.272559100293634
+        "lucro_mil": 22.188194959961592
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.645,
-        "lucro_mil": 22.273417860451225
+        "lucro_mil": 22.071273259961597
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.65,
-        "lucro_mil": 22.56640938851176
+        "lucro_mil": 22.119180268237994
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.655,
-        "lucro_mil": 22.566797290002015
+        "lucro_mil": 22.304066948190663
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.66,
-        "lucro_mil": 22.449875590002012
+        "lucro_mil": 22.453811459899242
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.665,
-        "lucro_mil": 22.784988071686488
+        "lucro_mil": 22.56573191819883
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.67,
-        "lucro_mil": 22.960730536500243
+        "lucro_mil": 22.978204157387726
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.675,
-        "lucro_mil": 22.84380883650024
+        "lucro_mil": 23.01108110619299
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.68,
-        "lucro_mil": 22.839205865187996
+        "lucro_mil": 22.89415940619299
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.685,
-        "lucro_mil": 22.722284165188
+        "lucro_mil": 22.77723770619299
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.6900000000000001,
-        "lucro_mil": 22.6388346018027
+        "lucro_mil": 22.983811922644595
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.6950000000000001,
-        "lucro_mil": 22.604999478074163
+        "lucro_mil": 22.866890222644596
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.7000000000000001,
-        "lucro_mil": 22.635392765260953
+        "lucro_mil": 22.887696220917125
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.705,
-        "lucro_mil": 22.79366667258082
+        "lucro_mil": 22.99351745076572
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.71,
-        "lucro_mil": 23.021581558369373
+        "lucro_mil": 22.989062728947268
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.715,
-        "lucro_mil": 23.12831248452824
+        "lucro_mil": 23.10961660739764
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.72,
-        "lucro_mil": 23.01139078452824
+        "lucro_mil": 23.139734076377476
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.725,
-        "lucro_mil": 22.89446908452824
+        "lucro_mil": 23.299578187218643
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.73,
-        "lucro_mil": 23.03874986709889
+        "lucro_mil": 23.18265648721863
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.735,
-        "lucro_mil": 23.03557180143863
+        "lucro_mil": 23.3213925945748
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.74,
-        "lucro_mil": 23.0714703990712
+        "lucro_mil": 23.327492707850674
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.745,
-        "lucro_mil": 23.067015990215584
+        "lucro_mil": 23.45325121259719
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.75,
-        "lucro_mil": 22.950094290215585
+        "lucro_mil": 23.602583697129205
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.755,
-        "lucro_mil": 23.341971632373873
+        "lucro_mil": 23.634328139724516
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.76,
-        "lucro_mil": 23.38288334256535
+        "lucro_mil": 23.63874150881602
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.765,
-        "lucro_mil": 23.505247065614746
+        "lucro_mil": 23.52181980881603
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.77,
-        "lucro_mil": 23.53707285177871
+        "lucro_mil": 23.404898108816024
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.775,
-        "lucro_mil": 23.905139014005517
+        "lucro_mil": 23.436056058420494
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.78,
-        "lucro_mil": 24.076372696539394
+        "lucro_mil": 23.613365354563722
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.785,
-        "lucro_mil": 24.110119571179567
+        "lucro_mil": 23.61444699867663
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.79,
-        "lucro_mil": 23.993197871179568
+        "lucro_mil": 23.609273401128178
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.795,
-        "lucro_mil": 23.876276171179573
+        "lucro_mil": 23.642967121672044
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.8,
-        "lucro_mil": 23.75935447117958
+        "lucro_mil": 23.52604542167204
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.805,
-        "lucro_mil": 23.642432771179575
+        "lucro_mil": 23.820348142964125
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.81,
-        "lucro_mil": 23.6164855048299
+        "lucro_mil": 23.703426442964115
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.8150000000000001,
-        "lucro_mil": 23.52236123411043
+        "lucro_mil": 23.854219622161573
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.8200000000000001,
-        "lucro_mil": 23.55934843611342
+        "lucro_mil": 23.891156902700285
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.8250000000000001,
-        "lucro_mil": 23.84471026636456
+        "lucro_mil": 23.889508123117775
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.8300000000000001,
-        "lucro_mil": 24.059538919453598
+        "lucro_mil": 23.772586423117772
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.835,
-        "lucro_mil": 24.12805356027181
+        "lucro_mil": 23.803759833392117
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.84,
-        "lucro_mil": 24.320659762834854
+        "lucro_mil": 24.131998889742004
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.845,
-        "lucro_mil": 24.203738062834855
+        "lucro_mil": 24.304284415886332
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.85,
-        "lucro_mil": 24.08681636283486
+        "lucro_mil": 24.355019653644387
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.855,
-        "lucro_mil": 24.236445185140667
+        "lucro_mil": 24.23809795364439
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.86,
-        "lucro_mil": 24.119523485140668
+        "lucro_mil": 24.12117625364439
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.865,
-        "lucro_mil": 24.00260178514065
+        "lucro_mil": 24.00425455364439
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.87,
-        "lucro_mil": 24.029498628528614
+        "lucro_mil": 23.953895070300316
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.875,
-        "lucro_mil": 24.059044835699535
+        "lucro_mil": 24.060255824243814
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.88,
-        "lucro_mil": 23.942123135699518
+        "lucro_mil": 23.943334124243812
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.885,
-        "lucro_mil": 23.940885709098744
+        "lucro_mil": 23.942167848752632
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.89,
-        "lucro_mil": 23.823964009098752
+        "lucro_mil": 23.970189234252363
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.895,
-        "lucro_mil": 24.131773590525487
+        "lucro_mil": 23.99043863191073
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.9,
-        "lucro_mil": 24.07407145759273
+        "lucro_mil": 24.014175415043255
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.905,
-        "lucro_mil": 24.03849813024356
+        "lucro_mil": 24.039947237412225
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.91,
-        "lucro_mil": 24.075291783551698
+        "lucro_mil": 23.923025537412233
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.915,
-        "lucro_mil": 23.958370083551696
+        "lucro_mil": 23.959838371371905
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.92,
-        "lucro_mil": 23.841448383551683
+        "lucro_mil": 23.842916671371892
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.925,
-        "lucro_mil": 23.724526683551684
+        "lucro_mil": 23.725994971371886
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.93,
-        "lucro_mil": 23.607604983551685
+        "lucro_mil": 23.60907327137189
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.935,
-        "lucro_mil": 23.490683283551686
+        "lucro_mil": 23.49215157137189
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.9400000000000001,
-        "lucro_mil": 23.552103131699436
+        "lucro_mil": 23.554206107840393
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.9450000000000001,
-        "lucro_mil": 21.644602538971544
+        "lucro_mil": 21.654557523289835
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.9500000000000001,
-        "lucro_mil": 18.784429598828574
+        "lucro_mil": 18.794384583146794
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.9550000000000001,
-        "lucro_mil": 16.093541841914867
+        "lucro_mil": 16.103599928210425
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.96,
-        "lucro_mil": 13.770027339621494
+        "lucro_mil": 13.779810114305873
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.965,
-        "lucro_mil": 11.264359572609235
+        "lucro_mil": 11.27378372641545
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.97,
-        "lucro_mil": 8.557461047180764
+        "lucro_mil": 8.56595960844709
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.975,
-        "lucro_mil": 5.898234940280224
+        "lucro_mil": 5.907330483251789
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.98,
-        "lucro_mil": 3.223640815263768
+        "lucro_mil": 3.232604631699191
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.985,
-        "lucro_mil": 0.38439605573350205
+        "lucro_mil": 0.39483880022045215
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.99,
-        "lucro_mil": -2.1610317996238733
+        "lucro_mil": -2.152613911684855
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 0.995,
-        "lucro_mil": -5.305572912804998
+        "lucro_mil": -5.297276610676783
       },
       {
         "Fadiga": "R$ 2,00 por contato",
         "frac": 1.0,
-        "lucro_mil": -8.729325134042897
+        "lucro_mil": -8.72102883191493
       },
       {
         "Fadiga": "R$ 0,50 por contato",
@@ -1073,1002 +1073,1002 @@
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.005,
-        "lucro_mil": 0.7144912751457102
+        "lucro_mil": 0.8379875080067344
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.01,
-        "lucro_mil": 1.4908498090154318
+        "lucro_mil": 1.5988743634128848
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.015,
-        "lucro_mil": 2.1373063631009406
+        "lucro_mil": 2.2798961990805053
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.02,
-        "lucro_mil": 3.304252883724427
+        "lucro_mil": 3.1396385991552784
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.025,
-        "lucro_mil": 4.32665019652878
+        "lucro_mil": 4.189218811754353
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.03,
-        "lucro_mil": 4.752658027760095
+        "lucro_mil": 4.986293892197013
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.035,
-        "lucro_mil": 5.660893265385223
+        "lucro_mil": 5.364229525953025
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.04,
-        "lucro_mil": 6.310674204227063
+        "lucro_mil": 6.274118162812032
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.045,
-        "lucro_mil": 6.869339041174045
+        "lucro_mil": 6.709465687750713
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.05,
-        "lucro_mil": 7.580633907802521
+        "lucro_mil": 7.3088537264920275
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.055,
-        "lucro_mil": 7.550967207802518
+        "lucro_mil": 7.79285203865581
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.06,
-        "lucro_mil": 7.812490033781089
+        "lucro_mil": 8.087951294379883
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.065,
-        "lucro_mil": 8.32139528552495
+        "lucro_mil": 8.428722947901159
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.07,
-        "lucro_mil": 8.558756270571937
+        "lucro_mil": 8.730590327322345
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.075,
-        "lucro_mil": 9.003524099015964
+        "lucro_mil": 8.963164320157734
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.08,
-        "lucro_mil": 9.866106930950519
+        "lucro_mil": 9.532773130670385
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.085,
-        "lucro_mil": 10.164367744686572
+        "lucro_mil": 10.215030342795924
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.09,
-        "lucro_mil": 10.512389306166725
+        "lucro_mil": 10.563826052889468
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.095,
-        "lucro_mil": 10.894656676357782
+        "lucro_mil": 10.857729011422153
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.1,
-        "lucro_mil": 11.061101505052267
+        "lucro_mil": 11.489488203418675
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.105,
-        "lucro_mil": 11.514432441054755
+        "lucro_mil": 11.717876932126973
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.11,
-        "lucro_mil": 12.499251733276342
+        "lucro_mil": 12.122327634425053
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.115,
-        "lucro_mil": 12.81842553766742
+        "lucro_mil": 12.487234721567628
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.12,
-        "lucro_mil": 13.02875908823015
+        "lucro_mil": 12.757293285570261
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.125,
-        "lucro_mil": 13.241319710885735
+        "lucro_mil": 13.160943193282058
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.13,
-        "lucro_mil": 13.217510360046953
+        "lucro_mil": 13.332228785917806
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.135,
-        "lucro_mil": 13.337224227726042
+        "lucro_mil": 13.577332987771724
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.14,
-        "lucro_mil": 13.429351347744431
+        "lucro_mil": 14.063603553220123
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.145,
-        "lucro_mil": 14.272260382760283
+        "lucro_mil": 14.366486829230418
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.15,
-        "lucro_mil": 14.382106762802017
+        "lucro_mil": 15.048935678903891
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.155,
-        "lucro_mil": 14.711786358139294
+        "lucro_mil": 15.223761207390845
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.16,
-        "lucro_mil": 14.970400574676907
+        "lucro_mil": 15.333615246733793
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.165,
-        "lucro_mil": 15.456508465514728
+        "lucro_mil": 15.43619376425348
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.17,
-        "lucro_mil": 15.764003676823084
+        "lucro_mil": 15.902608733241872
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.17500000000000002,
-        "lucro_mil": 16.250727712595566
+        "lucro_mil": 15.896533754027395
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.18,
-        "lucro_mil": 16.391865775471043
+        "lucro_mil": 16.579269925507887
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.185,
-        "lucro_mil": 16.506679291660202
+        "lucro_mil": 16.54960322550788
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.19,
-        "lucro_mil": 17.292414551518533
+        "lucro_mil": 16.81664431471118
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.195,
-        "lucro_mil": 17.262747851518537
+        "lucro_mil": 17.223292488571044
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.2,
-        "lucro_mil": 17.533272481939868
+        "lucro_mil": 17.670887254762324
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.20500000000000002,
-        "lucro_mil": 17.927244555599582
+        "lucro_mil": 17.940986807980757
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.21,
-        "lucro_mil": 17.897577855599582
+        "lucro_mil": 18.239596885800562
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.215,
-        "lucro_mil": 18.490187368752125
+        "lucro_mil": 18.30108424832264
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.22,
-        "lucro_mil": 18.57975155334085
+        "lucro_mil": 18.798666103021446
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.225,
-        "lucro_mil": 18.699547949766067
+        "lucro_mil": 18.90488951503634
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.23,
-        "lucro_mil": 18.809333434459486
+        "lucro_mil": 18.87522281503634
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.23500000000000001,
-        "lucro_mil": 19.28005628216267
+        "lucro_mil": 19.096339106207697
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.24,
-        "lucro_mil": 19.687037039447358
+        "lucro_mil": 19.309275777451646
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.245,
-        "lucro_mil": 19.657370339447354
+        "lucro_mil": 19.74549580455932
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.25,
-        "lucro_mil": 19.627703639447354
+        "lucro_mil": 19.909652713631537
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.255,
-        "lucro_mil": 20.05520249892088
+        "lucro_mil": 20.03869684358814
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.26,
-        "lucro_mil": 20.28429015229398
+        "lucro_mil": 20.009030143588134
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.265,
-        "lucro_mil": 20.754947773571395
+        "lucro_mil": 20.25351493125546
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.27,
-        "lucro_mil": 20.72932758719283
+        "lucro_mil": 20.65884264422176
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.275,
-        "lucro_mil": 20.99730559618922
+        "lucro_mil": 20.95564675983986
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.28,
-        "lucro_mil": 21.263713180917435
+        "lucro_mil": 21.229393749573752
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.28500000000000003,
-        "lucro_mil": 21.353825965311
+        "lucro_mil": 21.19972704957375
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.29,
-        "lucro_mil": 21.43814134894038
+        "lucro_mil": 21.451171376470697
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.295,
-        "lucro_mil": 21.78355292624823
+        "lucro_mil": 21.732218393483723
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.3,
-        "lucro_mil": 22.378377609762143
+        "lucro_mil": 21.93903562013181
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.305,
-        "lucro_mil": 22.939770448227126
+        "lucro_mil": 22.450021083823643
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.31,
-        "lucro_mil": 23.081880986664107
+        "lucro_mil": 22.598788148782795
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.315,
-        "lucro_mil": 23.0522142866641
+        "lucro_mil": 23.076450802867402
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.32,
-        "lucro_mil": 23.13910565739036
+        "lucro_mil": 23.591921623200996
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.325,
-        "lucro_mil": 23.475690807954734
+        "lucro_mil": 23.816844661428938
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.33,
-        "lucro_mil": 23.573401873127153
+        "lucro_mil": 23.90802096367597
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.335,
-        "lucro_mil": 23.543735173127157
+        "lucro_mil": 23.878354263675966
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.34,
-        "lucro_mil": 23.768343336101896
+        "lucro_mil": 24.151358745076173
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.34500000000000003,
-        "lucro_mil": 24.04641790146048
+        "lucro_mil": 24.27015772087725
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.35000000000000003,
-        "lucro_mil": 24.362887477913286
+        "lucro_mil": 24.33084196764853
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.355,
-        "lucro_mil": 24.446316958016762
+        "lucro_mil": 24.689221684285243
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.36,
-        "lucro_mil": 24.91269910907869
+        "lucro_mil": 24.774050228259554
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.365,
-        "lucro_mil": 24.896946106143826
+        "lucro_mil": 24.876052200831445
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.37,
-        "lucro_mil": 25.147424718427715
+        "lucro_mil": 25.46109788248091
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.375,
-        "lucro_mil": 25.435260277199188
+        "lucro_mil": 25.43143118248091
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.38,
-        "lucro_mil": 25.957591660821407
+        "lucro_mil": 25.63311594207786
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.385,
-        "lucro_mil": 26.272870300969434
+        "lucro_mil": 25.865498145899455
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.39,
-        "lucro_mil": 26.365875142962267
+        "lucro_mil": 25.964583513222326
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.395,
-        "lucro_mil": 26.57468352486043
+        "lucro_mil": 26.297122677127955
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.4,
-        "lucro_mil": 26.54501682486043
+        "lucro_mil": 26.63794806820899
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.405,
-        "lucro_mil": 26.635434436646424
+        "lucro_mil": 27.021369484468142
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.41000000000000003,
-        "lucro_mil": 26.605767736646428
+        "lucro_mil": 27.10289252479743
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.41500000000000004,
-        "lucro_mil": 26.57610103664642
+        "lucro_mil": 27.489162613777058
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.42,
-        "lucro_mil": 26.659651590947618
+        "lucro_mil": 27.693783470540783
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.425,
-        "lucro_mil": 26.780436773113017
+        "lucro_mil": 27.814521035128884
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.43,
-        "lucro_mil": 27.157236903802577
+        "lucro_mil": 27.940854488677793
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.435,
-        "lucro_mil": 27.283616572559517
+        "lucro_mil": 28.204460358147376
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.44,
-        "lucro_mil": 27.36770457676343
+        "lucro_mil": 28.17479365814737
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.445,
-        "lucro_mil": 27.758090076521405
+        "lucro_mil": 28.41314887474415
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.45,
-        "lucro_mil": 27.850250949439346
+        "lucro_mil": 28.549931257868572
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.455,
-        "lucro_mil": 28.121329074604855
+        "lucro_mil": 28.615062151662638
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.46,
-        "lucro_mil": 28.610247613173478
+        "lucro_mil": 28.975712423384106
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.465,
-        "lucro_mil": 28.70958119666682
+        "lucro_mil": 29.067151441835218
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.47000000000000003,
-        "lucro_mil": 28.914403281499467
+        "lucro_mil": 29.45199004150729
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.47500000000000003,
-        "lucro_mil": 29.033287734116655
+        "lucro_mil": 29.842454228937864
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.48,
-        "lucro_mil": 29.28822709500839
+        "lucro_mil": 29.812787528937868
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.485,
-        "lucro_mil": 29.853225762578713
+        "lucro_mil": 29.78312082893787
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.49,
-        "lucro_mil": 29.93397835786918
+        "lucro_mil": 29.75345412893787
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.495,
-        "lucro_mil": 30.050849411768635
+        "lucro_mil": 30.017538875574584
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.5,
-        "lucro_mil": 30.02118271176864
+        "lucro_mil": 30.255082738015684
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.505,
-        "lucro_mil": 30.746452263220505
+        "lucro_mil": 30.225416038015688
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.51,
-        "lucro_mil": 31.11877170101908
+        "lucro_mil": 30.314763776051485
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.515,
-        "lucro_mil": 31.089105001019092
+        "lucro_mil": 30.285097076051485
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.52,
-        "lucro_mil": 31.059438301019092
+        "lucro_mil": 30.52008047331831
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.525,
-        "lucro_mil": 31.148823115954492
+        "lucro_mil": 30.797597991219945
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.53,
-        "lucro_mil": 31.11915641595449
+        "lucro_mil": 30.940831936407932
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.535,
-        "lucro_mil": 31.204748395300214
+        "lucro_mil": 31.055185910821656
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.54,
-        "lucro_mil": 31.346744068047744
+        "lucro_mil": 31.492206930120688
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.545,
-        "lucro_mil": 31.484814398227954
+        "lucro_mil": 31.616855621740005
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.55,
-        "lucro_mil": 31.599149448628683
+        "lucro_mil": 31.769467834268053
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.555,
-        "lucro_mil": 31.682623651901377
+        "lucro_mil": 31.97126922279492
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.56,
-        "lucro_mil": 31.652956951901366
+        "lucro_mil": 32.05687819859299
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.5650000000000001,
-        "lucro_mil": 31.623290251901366
+        "lucro_mil": 32.31753221674726
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.5700000000000001,
-        "lucro_mil": 31.855460452766188
+        "lucro_mil": 32.28786551674726
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.5750000000000001,
-        "lucro_mil": 32.142477965184575
+        "lucro_mil": 32.25819881674725
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.58,
-        "lucro_mil": 32.37773291479529
+        "lucro_mil": 32.36995455642052
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.585,
-        "lucro_mil": 32.46474176011559
+        "lucro_mil": 32.48637167616142
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.59,
-        "lucro_mil": 32.59123289401758
+        "lucro_mil": 32.577307077365
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.595,
-        "lucro_mil": 32.70301586664427
+        "lucro_mil": 32.735366862402444
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.6,
-        "lucro_mil": 32.673349166644265
+        "lucro_mil": 32.861808787839315
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.605,
-        "lucro_mil": 32.850421511094126
+        "lucro_mil": 32.832142087839294
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.61,
-        "lucro_mil": 32.82075481109414
+        "lucro_mil": 32.946854539704134
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.615,
-        "lucro_mil": 32.94416992910095
+        "lucro_mil": 33.03444673982564
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.62,
-        "lucro_mil": 33.21104398098176
+        "lucro_mil": 33.18842573087206
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.625,
-        "lucro_mil": 33.21288729030367
+        "lucro_mil": 33.15875903087206
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.63,
-        "lucro_mil": 33.183220590303655
+        "lucro_mil": 33.12909233087205
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.635,
-        "lucro_mil": 33.31836581933045
+        "lucro_mil": 33.19562166411102
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.64,
-        "lucro_mil": 33.44119910029358
+        "lucro_mil": 33.35683495996158
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.645,
-        "lucro_mil": 33.52931286045118
+        "lucro_mil": 33.32716825996159
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.65,
-        "lucro_mil": 33.90955938851172
+        "lucro_mil": 33.46233026823799
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.655,
-        "lucro_mil": 33.997202290001965
+        "lucro_mil": 33.73447194819065
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.66,
-        "lucro_mil": 33.967535590001965
+        "lucro_mil": 33.971471459899234
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.665,
-        "lucro_mil": 34.38990307168644
+        "lucro_mil": 34.17064691819881
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.67,
-        "lucro_mil": 34.6529005365002
+        "lucro_mil": 34.6703741573877
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.675,
-        "lucro_mil": 34.62323383650019
+        "lucro_mil": 34.79050610619295
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.68,
-        "lucro_mil": 34.70588586518795
+        "lucro_mil": 34.76083940619296
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.685,
-        "lucro_mil": 34.67621916518795
+        "lucro_mil": 34.731172706192936
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.6900000000000001,
-        "lucro_mil": 34.68002460180265
+        "lucro_mil": 35.02500192264454
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.6950000000000001,
-        "lucro_mil": 34.73344447807413
+        "lucro_mil": 34.99533522264456
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.7000000000000001,
-        "lucro_mil": 34.851092765260894
+        "lucro_mil": 35.1033962209171
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.705,
-        "lucro_mil": 35.09662167258076
+        "lucro_mil": 35.29647245076568
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.71,
-        "lucro_mil": 35.411791558369316
+        "lucro_mil": 35.37927272894723
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.715,
-        "lucro_mil": 35.60577748452819
+        "lucro_mil": 35.58708160739759
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.72,
-        "lucro_mil": 35.57611078452819
+        "lucro_mil": 35.704454076377424
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.725,
-        "lucro_mil": 35.54644408452817
+        "lucro_mil": 35.95155318721859
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.73,
-        "lucro_mil": 35.77797986709883
+        "lucro_mil": 35.921886487218586
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.735,
-        "lucro_mil": 35.86205680143858
+        "lucro_mil": 36.14787759457475
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.74,
-        "lucro_mil": 35.98521039907114
+        "lucro_mil": 36.24123270785062
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.745,
-        "lucro_mil": 36.068010990215534
+        "lucro_mil": 36.45424621259713
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.75,
-        "lucro_mil": 36.03834429021552
+        "lucro_mil": 36.69083369712914
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.755,
-        "lucro_mil": 36.51747663237381
+        "lucro_mil": 36.809833139724454
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.76,
-        "lucro_mil": 36.645643342565286
+        "lucro_mil": 36.90150150881597
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.765,
-        "lucro_mil": 36.855262065614674
+        "lucro_mil": 36.87183480881598
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.77,
-        "lucro_mil": 36.97434285177864
+        "lucro_mil": 36.842168108815976
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.775,
-        "lucro_mil": 37.429664014005425
+        "lucro_mil": 36.96058105842043
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.78,
-        "lucro_mil": 37.688152696539305
+        "lucro_mil": 37.225145354563644
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.785,
-        "lucro_mil": 37.809154571179484
+        "lucro_mil": 37.31348199867658
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.79,
-        "lucro_mil": 37.77948787117949
+        "lucro_mil": 37.39556340112813
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.795,
-        "lucro_mil": 37.7498211711795
+        "lucro_mil": 37.516512121671994
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.8,
-        "lucro_mil": 37.7201544711795
+        "lucro_mil": 37.48684542167199
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.805,
-        "lucro_mil": 37.690487771179484
+        "lucro_mil": 37.86840314296408
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.81,
-        "lucro_mil": 37.75179550482981
+        "lucro_mil": 37.83873644296407
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.8150000000000001,
-        "lucro_mil": 37.74492623411034
+        "lucro_mil": 38.07678462216154
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.8200000000000001,
-        "lucro_mil": 37.869168436113334
+        "lucro_mil": 38.200976902700255
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.8250000000000001,
-        "lucro_mil": 38.241785266364474
+        "lucro_mil": 38.286583123117744
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.8300000000000001,
-        "lucro_mil": 38.54386891945353
+        "lucro_mil": 38.256916423117744
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.835,
-        "lucro_mil": 38.69963856027174
+        "lucro_mil": 38.3753448333921
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.84,
-        "lucro_mil": 38.97949976283477
+        "lucro_mil": 38.790838889741984
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.845,
-        "lucro_mil": 38.94983306283477
+        "lucro_mil": 39.05037941588633
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.85,
-        "lucro_mil": 38.92016636283477
+        "lucro_mil": 39.1883696536444
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.855,
-        "lucro_mil": 39.15705018514057
+        "lucro_mil": 39.1587029536444
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.86,
-        "lucro_mil": 39.12738348514057
+        "lucro_mil": 39.12903625364441
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.865,
-        "lucro_mil": 39.097716785140555
+        "lucro_mil": 39.099369553644394
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.87,
-        "lucro_mil": 39.21186862852853
+        "lucro_mil": 39.13626507030033
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.875,
-        "lucro_mil": 39.32866983569946
+        "lucro_mil": 39.32988082424383
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.88,
-        "lucro_mil": 39.29900313569947
+        "lucro_mil": 39.30021412424383
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.885,
-        "lucro_mil": 39.38502070909872
+        "lucro_mil": 39.38630284875267
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.89,
-        "lucro_mil": 39.35535400909872
+        "lucro_mil": 39.50157923425239
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.895,
-        "lucro_mil": 39.75041859052545
+        "lucro_mil": 39.609083631910764
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.9,
-        "lucro_mil": 39.779971457592694
+        "lucro_mil": 39.72007541504328
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.905,
-        "lucro_mil": 39.83165313024353
+        "lucro_mil": 39.833102237412255
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.91,
-        "lucro_mil": 39.955701783551675
+        "lucro_mil": 39.803435537412255
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.915,
-        "lucro_mil": 39.92603508355166
+        "lucro_mil": 39.927503371371934
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.92,
-        "lucro_mil": 39.896368383551646
+        "lucro_mil": 39.89783667137192
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.925,
-        "lucro_mil": 39.866701683551646
+        "lucro_mil": 39.868169971371934
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.93,
-        "lucro_mil": 39.83703498355165
+        "lucro_mil": 39.838503271371934
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.935,
-        "lucro_mil": 39.807368283551654
+        "lucro_mil": 39.808836571371934
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.9400000000000001,
-        "lucro_mil": 39.95604313169941
+        "lucro_mil": 39.95814610784044
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.9450000000000001,
-        "lucro_mil": 38.135797538971524
+        "lucro_mil": 38.14575252328988
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.9500000000000001,
-        "lucro_mil": 35.36287959882854
+        "lucro_mil": 35.37283458314685
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.9550000000000001,
-        "lucro_mil": 32.759246841914845
+        "lucro_mil": 32.76930492821047
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.96,
-        "lucro_mil": 30.522987339621473
+        "lucro_mil": 30.532770114305933
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.965,
-        "lucro_mil": 28.10457457260921
+        "lucro_mil": 28.11399872641551
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.97,
-        "lucro_mil": 25.48493104718074
+        "lucro_mil": 25.49342960844715
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.975,
-        "lucro_mil": 22.912959940280203
+        "lucro_mil": 22.92205548325185
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.98,
-        "lucro_mil": 20.325620815263747
+        "lucro_mil": 20.334584631699247
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.985,
-        "lucro_mil": 17.573631055733486
+        "lucro_mil": 17.584073800220516
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.99,
-        "lucro_mil": 15.115458200376109
+        "lucro_mil": 15.123876088315214
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 0.995,
-        "lucro_mil": 12.05817208719499
+        "lucro_mil": 12.066468389323285
       },
       {
         "Fadiga": "R$ 0,50 por contato",
         "frac": 1.0,
-        "lucro_mil": 8.721674865957064
+        "lucro_mil": 8.72997116808512
       },
       {
         "Fadiga": "R$ 0,00 por contato",
@@ -2078,1002 +2078,1002 @@
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.005,
-        "lucro_mil": 0.7435762751457102
+        "lucro_mil": 0.8670725080067344
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.01,
-        "lucro_mil": 1.5490198090154317
+        "lucro_mil": 1.6570443634128849
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.015,
-        "lucro_mil": 2.2245613631009404
+        "lucro_mil": 2.3671511990805048
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.02,
-        "lucro_mil": 3.420592883724427
+        "lucro_mil": 3.2559785991552768
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.025,
-        "lucro_mil": 4.472075196528779
+        "lucro_mil": 4.334643811754352
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.03,
-        "lucro_mil": 4.9271680277600955
+        "lucro_mil": 5.160803892197011
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.035,
-        "lucro_mil": 5.864488265385222
+        "lucro_mil": 5.567824525953025
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.04,
-        "lucro_mil": 6.543354204227063
+        "lucro_mil": 6.506798162812034
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.045,
-        "lucro_mil": 7.131104041174043
+        "lucro_mil": 6.971230687750715
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.05,
-        "lucro_mil": 7.87148390780252
+        "lucro_mil": 7.599703726492029
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.055,
-        "lucro_mil": 7.87090220780252
+        "lucro_mil": 8.112787038655812
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.06,
-        "lucro_mil": 8.161510033781092
+        "lucro_mil": 8.436971294379886
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.065,
-        "lucro_mil": 8.699500285524955
+        "lucro_mil": 8.806827947901166
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.07,
-        "lucro_mil": 8.965946270571942
+        "lucro_mil": 9.137780327322348
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.075,
-        "lucro_mil": 9.43979909901597
+        "lucro_mil": 9.399439320157736
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.08,
-        "lucro_mil": 10.33146693095052
+        "lucro_mil": 9.99813313067039
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.085,
-        "lucro_mil": 10.658812744686571
+        "lucro_mil": 10.709475342795926
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.09,
-        "lucro_mil": 11.035919306166722
+        "lucro_mil": 11.08735605288947
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.095,
-        "lucro_mil": 11.447271676357778
+        "lucro_mil": 11.410344011422154
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.1,
-        "lucro_mil": 11.642801505052265
+        "lucro_mil": 12.071188203418673
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.105,
-        "lucro_mil": 12.125217441054756
+        "lucro_mil": 12.328661932126973
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.11,
-        "lucro_mil": 13.139121733276344
+        "lucro_mil": 12.762197634425053
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.115,
-        "lucro_mil": 13.487380537667422
+        "lucro_mil": 13.15618972156763
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.12,
-        "lucro_mil": 13.726799088230154
+        "lucro_mil": 13.45533328557027
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.125,
-        "lucro_mil": 13.968444710885738
+        "lucro_mil": 13.888068193282063
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.13,
-        "lucro_mil": 13.97372036004696
+        "lucro_mil": 14.088438785917809
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.135,
-        "lucro_mil": 14.122519227726048
+        "lucro_mil": 14.362627987771729
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.14,
-        "lucro_mil": 14.243731347744442
+        "lucro_mil": 14.877983553220128
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.145,
-        "lucro_mil": 15.115725382760298
+        "lucro_mil": 15.209951829230423
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.15,
-        "lucro_mil": 15.254656762802036
+        "lucro_mil": 15.921485678903895
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.155,
-        "lucro_mil": 15.61342135813931
+        "lucro_mil": 16.12539620739085
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.16,
-        "lucro_mil": 15.901120574676927
+        "lucro_mil": 16.26433524673379
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.165,
-        "lucro_mil": 16.416313465514744
+        "lucro_mil": 16.395998764253473
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.17,
-        "lucro_mil": 16.752893676823106
+        "lucro_mil": 16.891498733241864
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.17500000000000002,
-        "lucro_mil": 17.268702712595594
+        "lucro_mil": 16.91450875402738
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.18,
-        "lucro_mil": 17.43892577547107
+        "lucro_mil": 17.626329925507868
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.185,
-        "lucro_mil": 17.582824291660227
+        "lucro_mil": 17.625748225507863
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.19,
-        "lucro_mil": 18.39764455151857
+        "lucro_mil": 17.921874314711157
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.195,
-        "lucro_mil": 18.397062851518573
+        "lucro_mil": 18.357607488571027
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.2,
-        "lucro_mil": 18.696672481939906
+        "lucro_mil": 18.834287254762295
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.20500000000000002,
-        "lucro_mil": 19.119729555599616
+        "lucro_mil": 19.133471807980722
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.21,
-        "lucro_mil": 19.119147855599618
+        "lucro_mil": 19.461166885800534
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.215,
-        "lucro_mil": 19.740842368752165
+        "lucro_mil": 19.5517392483226
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.22,
-        "lucro_mil": 19.859491553340884
+        "lucro_mil": 20.07840610302141
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.225,
-        "lucro_mil": 20.008372949766112
+        "lucro_mil": 20.213714515036312
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.23,
-        "lucro_mil": 20.14724343445953
+        "lucro_mil": 20.213132815036307
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.23500000000000001,
-        "lucro_mil": 20.64705128216271
+        "lucro_mil": 20.463334106207665
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.24,
-        "lucro_mil": 21.083117039447387
+        "lucro_mil": 20.705355777451615
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.245,
-        "lucro_mil": 21.08253533944739
+        "lucro_mil": 21.170660804559283
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.25,
-        "lucro_mil": 21.081953639447388
+        "lucro_mil": 21.363902713631514
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.255,
-        "lucro_mil": 21.538537498920913
+        "lucro_mil": 21.52203184358811
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.26,
-        "lucro_mil": 21.79671015229401
+        "lucro_mil": 21.52145014358811
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.265,
-        "lucro_mil": 22.296452773571424
+        "lucro_mil": 21.795019931255432
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.27,
-        "lucro_mil": 22.29991758719285
+        "lucro_mil": 22.229432644221728
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.275,
-        "lucro_mil": 22.596980596189248
+        "lucro_mil": 22.555321759839817
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.28,
-        "lucro_mil": 22.89247318091747
+        "lucro_mil": 22.858153749573713
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.28500000000000003,
-        "lucro_mil": 23.011670965311026
+        "lucro_mil": 22.857572049573715
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.29,
-        "lucro_mil": 23.12507134894041
+        "lucro_mil": 23.138101376470658
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.295,
-        "lucro_mil": 23.49956792624825
+        "lucro_mil": 23.448233393483687
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.3,
-        "lucro_mil": 24.123477609762165
+        "lucro_mil": 23.684135620131766
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.305,
-        "lucro_mil": 24.713955448227157
+        "lucro_mil": 24.224206083823603
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.31,
-        "lucro_mil": 24.885150986664136
+        "lucro_mil": 24.402058148782746
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.315,
-        "lucro_mil": 24.884569286664135
+        "lucro_mil": 24.90880580286736
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.32,
-        "lucro_mil": 25.000545657390397
+        "lucro_mil": 25.45336162320095
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.325,
-        "lucro_mil": 25.36621580795478
+        "lucro_mil": 25.70736966142889
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.33,
-        "lucro_mil": 25.493011873127198
+        "lucro_mil": 25.827630963675922
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.335,
-        "lucro_mil": 25.4924301731272
+        "lucro_mil": 25.82704926367592
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.34,
-        "lucro_mil": 25.746123336101945
+        "lucro_mil": 26.129138745076126
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.34500000000000003,
-        "lucro_mil": 26.053282901460527
+        "lucro_mil": 26.277022720877213
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.35000000000000003,
-        "lucro_mil": 26.398837477913332
+        "lucro_mil": 26.366791967648496
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.355,
-        "lucro_mil": 26.511351958016807
+        "lucro_mil": 26.75425668428521
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.36,
-        "lucro_mil": 27.006819109078734
+        "lucro_mil": 26.868170228259512
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.365,
-        "lucro_mil": 27.020151106143867
+        "lucro_mil": 26.999257200831416
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.37,
-        "lucro_mil": 27.29971471842776
+        "lucro_mil": 27.613387882480872
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.375,
-        "lucro_mil": 27.616635277199244
+        "lucro_mil": 27.612806182480867
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.38,
-        "lucro_mil": 28.168051660821465
+        "lucro_mil": 27.84357594207781
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.385,
-        "lucro_mil": 28.512415300969494
+        "lucro_mil": 28.105043145899405
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.39,
-        "lucro_mil": 28.634505142962322
+        "lucro_mil": 28.233213513222275
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.395,
-        "lucro_mil": 28.87239852486047
+        "lucro_mil": 28.594837677127916
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.4,
-        "lucro_mil": 28.871816824860463
+        "lucro_mil": 28.964748068208955
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.405,
-        "lucro_mil": 28.991319436646446
+        "lucro_mil": 29.377254484468097
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.41000000000000003,
-        "lucro_mil": 28.990737736646448
+        "lucro_mil": 29.487862524797386
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.41500000000000004,
-        "lucro_mil": 28.99015603664645
+        "lucro_mil": 29.90321761377703
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.42,
-        "lucro_mil": 29.10279159094764
+        "lucro_mil": 30.136923470540754
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.425,
-        "lucro_mil": 29.252661773113044
+        "lucro_mil": 30.286746035128854
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.43,
-        "lucro_mil": 29.658546903802602
+        "lucro_mil": 30.44216448867777
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.435,
-        "lucro_mil": 29.81401157255954
+        "lucro_mil": 30.734855358147353
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.44,
-        "lucro_mil": 29.92718457676345
+        "lucro_mil": 30.734273658147366
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.445,
-        "lucro_mil": 30.346655076521426
+        "lucro_mil": 31.00171387474414
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.45,
-        "lucro_mil": 30.46790094943936
+        "lucro_mil": 31.167581257868562
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.455,
-        "lucro_mil": 30.768064074604865
+        "lucro_mil": 31.261797151662627
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.46,
-        "lucro_mil": 31.2860676131735
+        "lucro_mil": 31.651532423384094
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.465,
-        "lucro_mil": 31.414486196666854
+        "lucro_mil": 31.772056441835208
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.47000000000000003,
-        "lucro_mil": 31.6483932814995
+        "lucro_mil": 32.185980041507285
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.47500000000000003,
-        "lucro_mil": 31.796362734116695
+        "lucro_mil": 32.605529228937854
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.48,
-        "lucro_mil": 32.080387095008426
+        "lucro_mil": 32.604947528937856
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.485,
-        "lucro_mil": 32.67447076257875
+        "lucro_mil": 32.60436582893785
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.49,
-        "lucro_mil": 32.78430835786921
+        "lucro_mil": 32.60378412893785
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.495,
-        "lucro_mil": 32.93026441176868
+        "lucro_mil": 32.89695387557458
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.5,
-        "lucro_mil": 32.92968271176868
+        "lucro_mil": 33.16358273801568
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.505,
-        "lucro_mil": 33.684037263220546
+        "lucro_mil": 33.16300103801567
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.51,
-        "lucro_mil": 34.08544170101912
+        "lucro_mil": 33.281433776051486
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.515,
-        "lucro_mil": 34.084860001019116
+        "lucro_mil": 33.28085207605149
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.52,
-        "lucro_mil": 34.08427830101912
+        "lucro_mil": 33.54492047331831
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.525,
-        "lucro_mil": 34.20274811595451
+        "lucro_mil": 33.85152299121994
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.53,
-        "lucro_mil": 34.202166415954515
+        "lucro_mil": 34.02384193640792
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.535,
-        "lucro_mil": 34.31684339530025
+        "lucro_mil": 34.16728091082164
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.54,
-        "lucro_mil": 34.487924068047796
+        "lucro_mil": 34.633386930120665
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.545,
-        "lucro_mil": 34.65507939822802
+        "lucro_mil": 34.787120621739966
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.55,
-        "lucro_mil": 34.79849944862874
+        "lucro_mil": 34.968817834267995
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.555,
-        "lucro_mil": 34.91105865190142
+        "lucro_mil": 35.199704222794864
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.56,
-        "lucro_mil": 34.91047695190141
+        "lucro_mil": 35.31439819859294
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.5650000000000001,
-        "lucro_mil": 34.9098952519014
+        "lucro_mil": 35.60413721674721
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.5700000000000001,
-        "lucro_mil": 35.17115045276622
+        "lucro_mil": 35.603555516747214
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.5750000000000001,
-        "lucro_mil": 35.4872529651846
+        "lucro_mil": 35.602973816747216
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.58,
-        "lucro_mil": 35.751592914795324
+        "lucro_mil": 35.74381455642049
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.585,
-        "lucro_mil": 35.8676867601156
+        "lucro_mil": 35.88931667616141
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.59,
-        "lucro_mil": 36.02326289401761
+        "lucro_mil": 36.009337077364975
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.595,
-        "lucro_mil": 36.1641308666443
+        "lucro_mil": 36.196481862402415
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.6,
-        "lucro_mil": 36.16354916664429
+        "lucro_mil": 36.35200878783926
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.605,
-        "lucro_mil": 36.36970651109415
+        "lucro_mil": 36.35142708783926
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.61,
-        "lucro_mil": 36.36912481109414
+        "lucro_mil": 36.49522453970411
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.615,
-        "lucro_mil": 36.521624929100966
+        "lucro_mil": 36.61190173982565
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.62,
-        "lucro_mil": 36.817583980981766
+        "lucro_mil": 36.79496573087208
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.625,
-        "lucro_mil": 36.848512290303645
+        "lucro_mil": 36.794384030872074
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.63,
-        "lucro_mil": 36.84793059030365
+        "lucro_mil": 36.79380233087208
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.635,
-        "lucro_mil": 37.012160819330454
+        "lucro_mil": 36.88941666411105
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.64,
-        "lucro_mil": 37.16407910029359
+        "lucro_mil": 37.079714959961606
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.645,
-        "lucro_mil": 37.281277860451176
+        "lucro_mil": 37.0791332599616
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.65,
-        "lucro_mil": 37.69060938851172
+        "lucro_mil": 37.243380268238
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.655,
-        "lucro_mil": 37.80733729000196
+        "lucro_mil": 37.544606948190676
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.66,
-        "lucro_mil": 37.806755590001956
+        "lucro_mil": 37.810691459899246
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.665,
-        "lucro_mil": 38.258208071686425
+        "lucro_mil": 38.038951918198826
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.67,
-        "lucro_mil": 38.55029053650018
+        "lucro_mil": 38.56776415738769
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.675,
-        "lucro_mil": 38.5497088365002
+        "lucro_mil": 38.71698110619295
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.68,
-        "lucro_mil": 38.66144586518796
+        "lucro_mil": 38.71639940619295
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.685,
-        "lucro_mil": 38.66086416518795
+        "lucro_mil": 38.715817706192944
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.6900000000000001,
-        "lucro_mil": 38.69375460180265
+        "lucro_mil": 39.03873192264454
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.6950000000000001,
-        "lucro_mil": 38.7762594780741
+        "lucro_mil": 39.038150222644546
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.7000000000000001,
-        "lucro_mil": 38.9229927652609
+        "lucro_mil": 39.175296220917055
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.705,
-        "lucro_mil": 39.197606672580775
+        "lucro_mil": 39.39745745076565
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.71,
-        "lucro_mil": 39.541861558369334
+        "lucro_mil": 39.50934272894719
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.715,
-        "lucro_mil": 39.7649324845282
+        "lucro_mil": 39.746236607397535
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.72,
-        "lucro_mil": 39.76435078452819
+        "lucro_mil": 39.89269407637739
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.725,
-        "lucro_mil": 39.76376908452819
+        "lucro_mil": 40.16887818721857
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.73,
-        "lucro_mil": 40.02438986709884
+        "lucro_mil": 40.16829648721856
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.735,
-        "lucro_mil": 40.13755180143859
+        "lucro_mil": 40.42337259457472
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.74,
-        "lucro_mil": 40.28979039907116
+        "lucro_mil": 40.545812707850594
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.745,
-        "lucro_mil": 40.40167599021552
+        "lucro_mil": 40.7879112125971
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.75,
-        "lucro_mil": 40.401094290215525
+        "lucro_mil": 41.05358369712909
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.755,
-        "lucro_mil": 40.909311632373814
+        "lucro_mil": 41.20166813972439
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.76,
-        "lucro_mil": 41.066563342565296
+        "lucro_mil": 41.32242150881589
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.765,
-        "lucro_mil": 41.30526706561468
+        "lucro_mil": 41.32183980881589
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.77,
-        "lucro_mil": 41.453432851778636
+        "lucro_mil": 41.32125810881588
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.775,
-        "lucro_mil": 41.937839014005434
+        "lucro_mil": 41.46875605842035
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.78,
-        "lucro_mil": 42.225412696539316
+        "lucro_mil": 41.76240535456356
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.785,
-        "lucro_mil": 42.37549957117949
+        "lucro_mil": 41.87982699867647
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.79,
-        "lucro_mil": 42.37491787117948
+        "lucro_mil": 41.990993401128016
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.795,
-        "lucro_mil": 42.374336171179465
+        "lucro_mil": 42.14102712167188
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.8,
-        "lucro_mil": 42.37375447117946
+        "lucro_mil": 42.14044542167188
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.805,
-        "lucro_mil": 42.37317277117946
+        "lucro_mil": 42.55108814296396
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.81,
-        "lucro_mil": 42.463565504829795
+        "lucro_mil": 42.550506442963965
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.8150000000000001,
-        "lucro_mil": 42.48578123411031
+        "lucro_mil": 42.81763962216143
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.8200000000000001,
-        "lucro_mil": 42.6391084361133
+        "lucro_mil": 42.97091690270012
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.8250000000000001,
-        "lucro_mil": 43.040810266364424
+        "lucro_mil": 43.08560812311761
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.8300000000000001,
-        "lucro_mil": 43.371978919453475
+        "lucro_mil": 43.08502642311761
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.835,
-        "lucro_mil": 43.556833560271684
+        "lucro_mil": 43.23253983339196
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.84,
-        "lucro_mil": 43.86577976283473
+        "lucro_mil": 43.67711888974185
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.845,
-        "lucro_mil": 43.86519806283473
+        "lucro_mil": 43.965744415886185
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.85,
-        "lucro_mil": 43.86461636283474
+        "lucro_mil": 44.132819653644226
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.855,
-        "lucro_mil": 44.13058518514056
+        "lucro_mil": 44.13223795364423
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.86,
-        "lucro_mil": 44.13000348514056
+        "lucro_mil": 44.13165625364424
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.865,
-        "lucro_mil": 44.12942178514057
+        "lucro_mil": 44.13107455364425
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.87,
-        "lucro_mil": 44.27265862852855
+        "lucro_mil": 44.19705507030017
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.875,
-        "lucro_mil": 44.41854483569948
+        "lucro_mil": 44.419755824243666
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.88,
-        "lucro_mil": 44.41796313569947
+        "lucro_mil": 44.41917412424367
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.885,
-        "lucro_mil": 44.533065709098715
+        "lucro_mil": 44.53434784875249
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.89,
-        "lucro_mil": 44.53248400909871
+        "lucro_mil": 44.6787092342522
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.895,
-        "lucro_mil": 44.956633590525435
+        "lucro_mil": 44.81529863191057
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.9,
-        "lucro_mil": 45.01527145759268
+        "lucro_mil": 44.95537541504311
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.905,
-        "lucro_mil": 45.09603813024352
+        "lucro_mil": 45.09748723741207
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.91,
-        "lucro_mil": 45.24917178355166
+        "lucro_mil": 45.09690553741205
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.915,
-        "lucro_mil": 45.248590083551655
+        "lucro_mil": 45.250058371371736
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.92,
-        "lucro_mil": 45.248008383551664
+        "lucro_mil": 45.249476671371745
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.925,
-        "lucro_mil": 45.247426683551666
+        "lucro_mil": 45.24889497137174
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.93,
-        "lucro_mil": 45.24684498355167
+        "lucro_mil": 45.248313271371735
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.935,
-        "lucro_mil": 45.24626328355167
+        "lucro_mil": 45.24773157137173
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.9400000000000001,
-        "lucro_mil": 45.424023131699435
+        "lucro_mil": 45.42612610784024
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.9450000000000001,
-        "lucro_mil": 43.632862538971544
+        "lucro_mil": 43.64281752328968
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.9500000000000001,
-        "lucro_mil": 40.88902959882858
+        "lucro_mil": 40.89898458314665
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.9550000000000001,
-        "lucro_mil": 38.31448184191487
+        "lucro_mil": 38.32453992821028
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.96,
-        "lucro_mil": 36.10730733962149
+        "lucro_mil": 36.117090114305725
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.965,
-        "lucro_mil": 33.71797957260923
+        "lucro_mil": 33.72740372641531
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.97,
-        "lucro_mil": 31.127421047180746
+        "lucro_mil": 31.135919608446944
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.975,
-        "lucro_mil": 28.584534940280207
+        "lucro_mil": 28.593630483251648
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.98,
-        "lucro_mil": 26.02628081526374
+        "lucro_mil": 26.035244631699044
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.985,
-        "lucro_mil": 23.303376055733484
+        "lucro_mil": 23.313818800220314
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.99,
-        "lucro_mil": 20.874288200376103
+        "lucro_mil": 20.882706088315004
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 0.995,
-        "lucro_mil": 17.84608708719498
+        "lucro_mil": 17.85438338932307
       },
       {
         "Fadiga": "R$ 0,00 por contato",
         "frac": 1.0,
-        "lucro_mil": 14.53867486595705
+        "lucro_mil": 14.546971168084898
       }
     ]
   },

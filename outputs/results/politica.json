@@ -13,7 +13,7 @@
     "persona": "só briefing de tom; sem efeito no ganho"
   },
   "valor_medio_retencao_brl": {
-    "P1": 129.8458746106503,
+    "P1": 129.85272763812148,
     "P2": 103.37108500576326
   },
   "uplift_relativo": {
@@ -24,57 +24,57 @@
   "curva_arena": {
     "n": 2949,
     "peso": "peso_ipw",
-    "populacao_ponderada": 11634.0,
+    "populacao_ponderada": 11633.999999999998,
     "picos": {
       "Por risco": {
-        "frac": 0.9026512274141585,
-        "lucro_brl": 28997.820743887085,
-        "n_ponderado": 10501.44437973632
+        "frac": 0.9087394379983105,
+        "lucro_brl": 28918.507043924383,
+        "n_ponderado": 10572.274621672343
       },
       "π (uplift do estrato × risco)": {
-        "frac": 0.9358517046033153,
-        "lucro_brl": 39980.65637870837,
-        "n_ponderado": 10887.69873135497
+        "frac": 0.9355207257617134,
+        "lucro_brl": 39984.72316484943,
+        "n_ponderado": 10883.848123511772
       }
     },
     "lucro_politicas": {
       "pi_pico": {
-        "frac": 0.9358517046033153,
-        "lucro_brl": 39980.65637870837,
-        "n_ponderado": 10887.69873135497
+        "frac": 0.9355207257617134,
+        "lucro_brl": 39984.72316484943,
+        "n_ponderado": 10883.848123511772
       },
       "risco_pico": {
-        "frac": 0.9026512274141585,
-        "lucro_brl": 28997.820743887085,
-        "n_ponderado": 10501.44437973632
+        "frac": 0.9087394379983105,
+        "lucro_brl": 28918.507043924383,
+        "n_ponderado": 10572.274621672343
       },
-      "todos_100pct_brl": 8721.674865957018,
-      "pi_menos_risco_no_pico_brl": 10982.835634821287,
-      "pi_menos_todos_brl": 31258.981512751354,
+      "todos_100pct_brl": 8729.971168085072,
+      "pi_menos_risco_no_pico_brl": 11066.216120925044,
+      "pi_menos_todos_brl": 31254.751996764353,
       "fonte_do_ganho": "estrato (P2 parado fora; uplift por estrato); no pico a ordem do modelo pouco pesa"
     },
     "siegel": "destinos implícitos pelas premissas (não observados por pessoa)",
     "siegel_risco_ate_pico": {
-      "persuadivel": 380.3960398074936,
-      "perdido": 948.367350371991,
-      "garantido": 9124.777556717041,
-      "nao_perturbe": 47.90343283980562
+      "persuadivel": 381.8206715950511,
+      "perdido": 950.4957310171734,
+      "garantido": 9190.98024999329,
+      "nao_perturbe": 48.97796906679382
     },
     "siegel_contatar_todos": {
-      "persuadivel": 390.6680782717365,
-      "perdido": 964.2563828056404,
-      "garantido": 10130.38282961216,
-      "nao_perturbe": 148.692709310474
+      "persuadivel": 390.68668415579117,
+      "perdido": 964.2098892755484,
+      "garantido": 10130.444244048202,
+      "nao_perturbe": 148.65918252043943
     },
     "risco_P2_parado_x_ativo": {
       "ativo": {
-        "p_medio": 0.09399072219590797,
-        "taxa_sem_contato": 0.10050892962812448,
+        "p_medio": 0.09368676848754978,
+        "taxa_sem_contato": 0.10052622806222088,
         "n": 1400
       },
       "parado": {
-        "p_medio": 0.09325629941505684,
-        "taxa_sem_contato": 0.09947778791113138,
+        "p_medio": 0.09324804200407696,
+        "taxa_sem_contato": 0.09945519005719887,
         "n": 178
       }
     },
@@ -90,15 +90,15 @@
       "lgbm": {
         "nome": "LightGBM",
         "custo_inferencia_mes_brl": 0.0,
-        "lucro_liq_sem_teto_brl": 40271.67156999629,
+        "lucro_liq_sem_teto_brl": 40272.045874802214,
         "ic_sem_teto": [
-          34730.641864189,
-          46132.48403998745
+          34722.40146482037,
+          46133.45652731723
         ],
-        "lucro_liq_escasso_brl": 12305.847970550414,
+        "lucro_liq_escasso_brl": 12676.57360416833,
         "ic_escasso": [
-          9883.466477079708,
-          15530.839869250458
+          9871.70905028835,
+          15392.96897367126
         ],
         "dif_vs_lgbm_sem_teto_brl": 0.0,
         "ic_dif_vs_lgbm_sem_teto": [
@@ -115,100 +115,100 @@
       "jev": {
         "nome": "Jev",
         "custo_inferencia_mes_brl": 96.47760000000001,
-        "lucro_liq_sem_teto_brl": 40155.20403127135,
+        "lucro_liq_sem_teto_brl": 40158.38800313475,
         "ic_sem_teto": [
-          34605.50751732446,
-          46021.82626342768
+          34605.56117792978,
+          46028.31393576264
         ],
-        "lucro_liq_escasso_brl": 5812.568623709898,
+        "lucro_liq_escasso_brl": 5815.580038742064,
         "ic_escasso": [
-          3564.6178954578586,
-          7819.3669928175705
+          3574.1165376324957,
+          7823.480366397776
         ],
-        "dif_vs_lgbm_sem_teto_brl": -116.46753872493719,
+        "dif_vs_lgbm_sem_teto_brl": -113.65787166746304,
         "ic_dif_vs_lgbm_sem_teto": [
-          -131.2311838718184,
-          -102.30446373528412
+          -127.98767626554036,
+          -102.067499044738
         ],
-        "dif_vs_lgbm_escasso_brl": -6493.279346840516,
+        "dif_vs_lgbm_escasso_brl": -6860.993565426266,
         "ic_dif_vs_lgbm_escasso": [
-          -10387.7127954007,
-          -4136.545533945176
+          -10214.475203294289,
+          -3977.7008483160785
         ],
         "p_lgbm_melhor_escasso": 1.0
       },
       "gpt": {
         "nome": "GPT-6 Luna",
         "custo_inferencia_mes_brl": 420.0126,
-        "lucro_liq_sem_teto_brl": 39831.66903127135,
+        "lucro_liq_sem_teto_brl": 39834.85300313475,
         "ic_sem_teto": [
-          34281.97251732446,
-          45698.29126342768
+          34282.02617792978,
+          45704.77893576264
         ],
-        "lucro_liq_escasso_brl": 5036.274099382801,
+        "lucro_liq_escasso_brl": 5033.690175574877,
         "ic_escasso": [
-          2943.836050775529,
-          6995.059561988683
+          2941.6778915809396,
+          6991.330314388225
         ],
-        "dif_vs_lgbm_sem_teto_brl": -440.0025387249407,
+        "dif_vs_lgbm_sem_teto_brl": -437.19287166746653,
         "ic_dif_vs_lgbm_sem_teto": [
-          -454.7661838718219,
-          -425.8394637352876
+          -451.52267626554385,
+          -425.6024990447415
         ],
-        "dif_vs_lgbm_escasso_brl": -7269.573871167613,
+        "dif_vs_lgbm_escasso_brl": -7642.883428593454,
         "ic_dif_vs_lgbm_escasso": [
-          -10468.774370000638,
-          -4859.979791750433
+          -10481.786706364095,
+          -4938.239845751914
         ],
         "p_lgbm_melhor_escasso": 1.0
       },
       "gemini": {
         "nome": "Gemini 3.1 Flash Lite",
         "custo_inferencia_mes_brl": 510.5088,
-        "lucro_liq_sem_teto_brl": 39741.172831271346,
+        "lucro_liq_sem_teto_brl": 39744.356803134746,
         "ic_sem_teto": [
-          34191.47631732446,
-          45607.79506342768
+          34191.52997792978,
+          45614.28273576264
         ],
-        "lucro_liq_escasso_brl": 4619.275177795843,
+        "lucro_liq_escasso_brl": 4622.401471352097,
         "ic_escasso": [
-          2654.4674552950655,
-          6656.026434510388
+          2654.4372563182487,
+          6665.061534018834
         ],
-        "dif_vs_lgbm_sem_teto_brl": -530.4987387249421,
+        "dif_vs_lgbm_sem_teto_brl": -527.6890716674679,
         "ic_dif_vs_lgbm_sem_teto": [
-          -545.2623838718233,
-          -516.335663735289
+          -542.0188762655453,
+          -516.098699044743
         ],
-        "dif_vs_lgbm_escasso_brl": -7686.572792754571,
+        "dif_vs_lgbm_escasso_brl": -8054.172132816233,
         "ic_dif_vs_lgbm_escasso": [
-          -11025.996714087392,
-          -5188.633860202948
+          -10850.603040608748,
+          -5231.985930992164
         ],
         "p_lgbm_melhor_escasso": 1.0
       },
       "haiku": {
         "nome": "Claude Haiku 5.5",
         "custo_inferencia_mes_brl": 454.7166,
-        "lucro_liq_sem_teto_brl": 39796.96503127135,
+        "lucro_liq_sem_teto_brl": 39800.14900313475,
         "ic_sem_teto": [
-          34247.26851732446,
-          45663.58726342768
+          34247.32217792978,
+          45670.07493576264
         ],
-        "lucro_liq_escasso_brl": 5224.13343684697,
+        "lucro_liq_escasso_brl": 5221.894882574596,
         "ic_escasso": [
-          3096.9765559806906,
-          7102.061874668558
+          3095.555640660439,
+          7097.893067896849
         ],
-        "dif_vs_lgbm_sem_teto_brl": -474.7065387249386,
+        "dif_vs_lgbm_sem_teto_brl": -471.89687166746444,
         "ic_dif_vs_lgbm_sem_teto": [
-          -489.4701838718198,
-          -460.5434637352855
+          -486.22667626554176,
+          -460.3064990447394
         ],
-        "dif_vs_lgbm_escasso_brl": -7081.714533703444,
+        "dif_vs_lgbm_escasso_brl": -7454.678721593735,
         "ic_dif_vs_lgbm_escasso": [
-          -10590.748834706119,
-          -4819.880067343486
+          -10443.172837466696,
+          -4820.26079572633
         ],
         "p_lgbm_melhor_escasso": 1.0
       }
@@ -230,9 +230,9 @@
         "P1 | contatar": 5409,
         "P1 | holdout": 641,
         "P1 | não contatar": 57,
-        "P2 | contatar": 5196,
+        "P2 | contatar": 5197,
         "P2 | holdout": 572,
-        "P2 | não contatar": 19,
+        "P2 | não contatar": 18,
         "R | contatar": 1028,
         "R | controle E2": 846,
         "R | controle E3": 145,
@@ -241,12 +241,12 @@
         "deixar quieto | holdout": 60
       },
       "por_canal": {
-        "e-mail": 10605,
+        "e-mail": 10606,
         "ligacao_cs": 155,
         "whatsapp": 873
       },
       "por_braco_contatados": {
-        "padrão": 9596,
+        "padrão": 9597,
         "teste cs": 155,
         "teste cupom": 1009,
         "teste whatsapp": 873
@@ -261,10 +261,10 @@
         "E3-ligação": 155,
         "holdout": 1504
       },
-      "fracao_e1_efetiva": 0.1866519485789448,
-      "contatados": 11633,
-      "email": 10605,
-      "push": 10605,
+      "fracao_e1_efetiva": 0.18665189709549823,
+      "contatados": 11634,
+      "email": 10606,
+      "push": 10606,
       "whatsapp": 873,
       "teto_whatsapp": 1500,
       "cs": 155,
@@ -272,77 +272,77 @@
       "push_max_por_cliente": 1,
       "teto_push_semana": 1,
       "cupons": 1009,
-      "custo_esperado_brl": 9704.10699596774,
-      "custo_reservado_brl": 39978.439999999995,
+      "custo_esperado_brl": 9704.11699596774,
+      "custo_reservado_brl": 39978.45,
       "orcamento_brl": 40000.0,
       "genai_brl": 500.0,
-      "lucro_esperado_brl": 31301.00141402438,
+      "lucro_esperado_brl": 31347.4628756396,
       "dano_evitado_brl": 25068.91832981067
     },
     "lucro_politica_cenarios_brl": {
-      "pessimista": -16530.77327725168,
-      "base": 42417.39237393002,
-      "otimista": 166338.2051687175
+      "pessimista": -16535.254727663556,
+      "base": 42457.629361520565,
+      "otimista": 166506.77476960918
     },
     "custo_aprendizado_brl": {
       "pessimista": {
-        "E1_cupom": 10851.546757471093,
+        "E1_cupom": 10849.201676071021,
         "E2_whatsapp": 3174.824345659252,
-        "E3_ligacao_cs": 3294.6645893638747,
-        "holdout_oportunidade": -1639.9074282370448,
-        "total": 15681.128264257175
+        "E3_ligacao_cs": 3294.6733635513465,
+        "holdout_oportunidade": -1642.3448106684116,
+        "total": 15676.354574613208
       },
       "base": {
-        "E1_cupom": 3107.8294014444173,
+        "E1_cupom": 3101.6741684849467,
         "E2_whatsapp": 785.7000000000002,
         "E3_ligacao_cs": 2867.5,
-        "holdout_oportunidade": 4355.36155846122,
-        "total": 11116.390959905637
+        "holdout_oportunidade": 4355.292317396019,
+        "total": 11110.166485880965
       },
       "otimista": {
-        "E1_cupom": 91.12091412009345,
+        "E1_cupom": 78.76309162254418,
         "E2_whatsapp": -4781.514798404911,
         "E3_ligacao_cs": 1647.154878398886,
-        "holdout_oportunidade": 16951.4251432323,
-        "total": 13908.186137346369
+        "holdout_oportunidade": 16954.76451945302,
+        "total": 13899.167691069539
       }
     },
     "lucro_realizado_cenarios_brl": {
-      "pessimista": -32211.901541508858,
-      "base": 31301.00141402438,
-      "otimista": 152430.01903137116
+      "pessimista": -32211.609302276767,
+      "base": 31347.4628756396,
+      "otimista": 152607.60707853962
     },
     "lucro_cenarios_brl": {
-      "pessimista": -32211.901541508858,
-      "base": 31301.00141402438,
-      "otimista": 152430.01903137116
+      "pessimista": -32211.609302276767,
+      "base": 31347.4628756396,
+      "otimista": 152607.60707853962
     },
     "estresse_caixa_brl": {
-      "contatos_brl": 3245.2500000000005,
+      "contatos_brl": 3245.26,
       "cupons_brl": 36233.189999999995,
       "genai_brl": 500.0,
-      "caixa_total_brl": 39978.439999999995,
+      "caixa_total_brl": 39978.45,
       "orcamento_brl": 40000.0,
-      "folga_brl": 21.560000000004948,
-      "lucro_realizado_brl": 1026.6684099921263
+      "folga_brl": 21.55000000000291,
+      "lucro_realizado_brl": 1073.1298716073459
     },
     "uso_orcamento": {
-      "reservado_total_brl": 39978.439999999995,
+      "reservado_total_brl": 39978.45,
       "reserva_cupom_brl": 36243.28,
-      "contatos_brl": 3245.2500000000005,
+      "contatos_brl": 3245.26,
       "genai_brl": 500.0,
-      "esperado_no_base_brl": 9704.10699596774,
-      "fracao_orcamento_reservada": 0.9994609999999998,
-      "fracao_orcamento_esperada_base": 0.24260267489919352,
-      "fracao_e1_efetiva": 0.1866519485789448,
+      "esperado_no_base_brl": 9704.11699596774,
+      "fracao_orcamento_reservada": 0.99946125,
+      "fracao_orcamento_esperada_base": 0.24260292489919352,
+      "fracao_e1_efetiva": 0.18665189709549823,
       "canais": {
         "e-mail": {
-          "usado": 10605,
+          "usado": 10606,
           "teto": null,
-          "custo_brl": 106.05
+          "custo_brl": 106.06
         },
         "push": {
-          "usado": 10605,
+          "usado": 10606,
           "teto_por_cliente_semana": 1,
           "max_por_cliente": 1
         },
@@ -365,139 +365,139 @@
   "sensibilidade": {
     "onde": "carteira de 30/09",
     "alvo": "lucro da política",
-    "lucro_base_brl": 42417.39237393002,
+    "lucro_base_brl": 42457.629361520565,
     "tabela": [
       {
         "premissa": "persistencia_phi",
-        "pessimista_brl": 17947.40118696501,
-        "base_brl": 42417.39237393002,
-        "otimista_brl": 91357.37474786004,
-        "amplitude_brl": 73409.97356089503
+        "pessimista_brl": 17967.009680760282,
+        "base_brl": 42457.629361520565,
+        "otimista_brl": 91438.86872304112,
+        "amplitude_brl": 73471.85904228083
       },
       {
         "premissa": "uplift_mensal_desafio",
-        "pessimista_brl": 23554.848500817963,
-        "base_brl": 42417.39237393002,
-        "otimista_brl": 61279.93624704208,
-        "amplitude_brl": 37725.08774622412
+        "pessimista_brl": 23535.00425553434,
+        "base_brl": 42457.629361520565,
+        "otimista_brl": 61380.254467506806,
+        "amplitude_brl": 37845.25021197247
       },
       {
         "premissa": "uplift_anual_ativo_desafio",
-        "pessimista_brl": 29965.752415180123,
-        "base_brl": 42417.39237393002,
-        "otimista_brl": 54869.03233267991,
-        "amplitude_brl": 24903.27991749979
+        "pessimista_brl": 30030.715128221324,
+        "base_brl": 42457.629361520565,
+        "otimista_brl": 54884.543594819814,
+        "amplitude_brl": 24853.82846659849
       },
       {
         "premissa": "custo_fadiga_contato",
-        "pessimista_brl": 24703.89237393002,
-        "base_brl": 42417.39237393002,
-        "otimista_brl": 48321.89237393002,
-        "amplitude_brl": 23618.000000000004
+        "pessimista_brl": 24741.12936152057,
+        "base_brl": 42457.629361520565,
+        "otimista_brl": 48363.129361520565,
+        "amplitude_brl": 23621.999999999996
       },
       {
         "premissa": "churn_pos_retencao_k",
-        "pessimista_brl": 34919.77906151919,
-        "base_brl": 42417.39237393002,
-        "otimista_brl": 44308.78903500825,
-        "amplitude_brl": 9389.009973489061
+        "pessimista_brl": 34936.91773926157,
+        "base_brl": 42457.629361520565,
+        "otimista_brl": 44353.53296142283,
+        "amplitude_brl": 9416.615222161265
       },
       {
         "premissa": "modo_p",
-        "pessimista_brl": 40995.30950041476,
-        "base_brl": 42417.39237393002,
-        "otimista_brl": 40995.30950041476,
-        "amplitude_brl": 1422.0828735152609
+        "pessimista_brl": 41002.45170750474,
+        "base_brl": 42457.629361520565,
+        "otimista_brl": 41002.45170750474,
+        "amplitude_brl": 1455.1776540158244
       },
       {
         "premissa": "resgate_r",
-        "pessimista_brl": 42417.39237393002,
-        "base_brl": 42417.39237393002,
-        "otimista_brl": 42417.39237393002,
+        "pessimista_brl": 42457.629361520565,
+        "base_brl": 42457.629361520565,
+        "otimista_brl": 42457.629361520565,
         "amplitude_brl": 0.0
       },
       {
         "premissa": "uplift_mensal_cupom",
-        "pessimista_brl": 42417.39237393002,
-        "base_brl": 42417.39237393002,
-        "otimista_brl": 42417.39237393002,
+        "pessimista_brl": 42457.629361520565,
+        "base_brl": 42457.629361520565,
+        "otimista_brl": 42457.629361520565,
         "amplitude_brl": 0.0
       },
       {
         "premissa": "uplift_whatsapp_R",
-        "pessimista_brl": 42417.39237393002,
-        "base_brl": 42417.39237393002,
-        "otimista_brl": 42417.39237393002,
+        "pessimista_brl": 42457.629361520565,
+        "base_brl": 42457.629361520565,
+        "otimista_brl": 42457.629361520565,
         "amplitude_brl": 0.0
       }
     ],
     "pico_arena_p_absoluto": {
       "pi": {
-        "frac": 0.9407767390471383,
-        "lucro_brl": 38350.428191130646,
-        "n_ponderado": 10944.996582074407
+        "frac": 0.9407915783179108,
+        "lucro_brl": 38352.30612600437,
+        "n_ponderado": 10945.169222150573
       },
       "risco": {
-        "frac": 0.919714354805309,
-        "lucro_brl": 26059.555722819237,
-        "n_ponderado": 10699.956803804966
+        "frac": 0.9140529828649188,
+        "lucro_brl": 26062.458204896528,
+        "n_ponderado": 10634.092402650464
       }
     },
     "figura": "outputs/figures/12_sensibilidade.svg"
   },
   "break_even": {
-    "valor_retencao_P1_brl": 129.64231560707444,
-    "reducao_extra_necessaria": 0.04555384264394473,
+    "valor_retencao_P1_brl": 129.64915789107422,
+    "reducao_extra_necessaria": 0.045551438522439265,
     "reducao_extra_observada_agosto": 0.021827116545426392,
-    "r_break_even": 0.07880027657963144,
+    "r_break_even": 0.07880443551391994,
     "r_base": 0.1644585253456221
   },
   "onde_o_modelo_paga": {
     "10pct": {
-      "pi_brl": 11061.101505052267,
-      "so_risco_brl": 6692.564719598242,
-      "so_estrato_sem_modelo_brl": 4443.549494524171,
-      "modelo_sobre_estrato_brl": 6617.552010528097
+      "pi_brl": 11489.488203418676,
+      "so_risco_brl": 6657.953939846988,
+      "so_estrato_sem_modelo_brl": 4442.887414882145,
+      "modelo_sobre_estrato_brl": 7046.600788536531
     },
     "20pct": {
-      "pi_brl": 17533.272481939868,
-      "so_risco_brl": 8242.212035075734,
-      "so_estrato_sem_modelo_brl": 8068.5165156661,
-      "modelo_sobre_estrato_brl": 9464.75596627377
+      "pi_brl": 17670.887254762325,
+      "so_risco_brl": 9899.568364226452,
+      "so_estrato_sem_modelo_brl": 8067.928484727498,
+      "modelo_sobre_estrato_brl": 9602.958770034827
     },
     "pico": {
-      "pi_brl": 39980.65637870837,
-      "so_estrato_sem_modelo_brl": 39961.93518049881,
-      "modelo_sobre_estrato_brl": 18.721198209561408
+      "pi_brl": 39984.72316484943,
+      "so_estrato_sem_modelo_brl": 39963.94576690767,
+      "modelo_sobre_estrato_brl": 20.777397941754316
     },
     "escasso": {
       "fracao": 0.10167423574866129,
-      "pi_brl": 12305.847970550414,
-      "so_estrato_sem_modelo_brl": 3879.209629444149,
-      "modelo_sobre_estrato_brl": 8426.638341106265,
+      "pi_brl": 12676.57360416833,
+      "so_estrato_sem_modelo_brl": 3879.138471295918,
+      "modelo_sobre_estrato_brl": 8797.435132872411,
       "nota": "amostra da arena (2.000; peso_ipw × peso_amostra)"
     },
     "fadiga": [
       {
         "cenario": "pessimista",
         "custo_fadiga_brl": 2.0,
-        "corte_frac_ganho_esperado_pos": 0.810396140544707,
-        "pico_frac": 0.8381037114809835,
-        "pico_lucro_brl": 24365.003218301634
+        "corte_frac_ganho_esperado_pos": 0.8108753443583058,
+        "pico_frac": 0.8472365486608849,
+        "pico_lucro_brl": 24419.64113933171
       },
       {
         "cenario": "base",
         "custo_fadiga_brl": 0.5,
-        "corte_frac_ganho_esperado_pos": 0.9384926927438002,
-        "pico_frac": 0.9358517046033153,
-        "pico_lucro_brl": 39980.65637870837
+        "corte_frac_ganho_esperado_pos": 0.9388285639969408,
+        "pico_frac": 0.9355207257617134,
+        "pico_lucro_brl": 39984.72316484943
       },
       {
         "cenario": "otimista",
         "custo_fadiga_brl": 0.0,
-        "corte_frac_ganho_esperado_pos": 0.9407767390471371,
-        "pico_frac": 0.9358517046033153,
-        "pico_lucro_brl": 45424.50574438588
+        "corte_frac_ganho_esperado_pos": 0.9407915783179128,
+        "pico_frac": 0.9355207257617134,
+        "pico_lucro_brl": 45426.64722660511
       }
     ],
     "leitura": "no pico, o ganho vem do estrato; o modelo paga quando o contato é escasso ou quando a fadiga encurta a fila",

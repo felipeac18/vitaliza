@@ -27,6 +27,8 @@ MODELOS = {
     "haiku": "anthropic/claude-haiku-5.5",
 }
 CHAVE_POR_MODELO = {"jev": "TYPESAFE_API_KEY"}
+# Privacidade (obrigatório em toda chamada): zero retenção, sem treino com os dados, sem fallback para provedor sem ZDR
+PROVEDOR_ZDR = {"zdr": True, "data_collection": "deny", "allow_fallbacks": False}
 TETO_RODADA_USD = 2.0  # acima disso, avisar o Felipe antes (kickoff)
 _TRAVA = threading.Lock()  # chamadas em paralelo gravam no mesmo JSONL
 
@@ -82,7 +84,7 @@ def decidir(estado, perguntas: dict, tarefa: str, teto_usd: float | None = None)
     t0 = time.perf_counter()
     r = requests.post("https://openrouter.ai/api/alpha/decisions",
                       headers={"Authorization": "Bearer " + _chave("TYPESAFE_API_KEY")},
-                      json={"model": JEV, "state": estado, "questions": perguntas}, timeout=60)
+                      json={"model": JEV, "state": estado, "questions": perguntas, "provider": PROVEDOR_ZDR}, timeout=60)
     lat = time.perf_counter() - t0
     r.raise_for_status()
     d = r.json()
@@ -101,7 +103,7 @@ def chamar(apelido: str, mensagens: list[dict], tarefa: str, json_schema: dict |
     if teto_usd is not None and gasto_total(tarefa) >= teto_usd:
         raise RuntimeError(f"teto de US$ {teto_usd} atingido na tarefa {tarefa}")
     modelo = MODELOS.get(apelido, apelido)
-    extra = {"usage": {"include": True}, **kw.pop("extra_body", {})}  # ex.: {"reasoning": {...}}
+    extra = {"usage": {"include": True}, **kw.pop("extra_body", {}), "provider": PROVEDOR_ZDR}  # ex.: {"reasoning": {...}}
     rf = None
     if json_schema is not None:
         rf = {"type": "json_schema", "json_schema": {"name": "saida", "strict": True, "schema": json_schema}}

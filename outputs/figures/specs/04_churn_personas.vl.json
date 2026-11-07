@@ -56,18 +56,18 @@
     }
   },
   "data": {
-    "name": "data-90b32b88d01b38339df5fa3649301587"
+    "name": "data-7d26e862ae516cd419e347135212776b"
   },
   "datasets": {
-    "data-90b32b88d01b38339df5fa3649301587": [
+    "data-7d26e862ae516cd419e347135212776b": [
       {
-        "n": 1249,
+        "n": 1250,
         "persona": "Rotina firme",
         "persona_id": 0,
         "plano": "anual",
         "plano_rot": "Anual (desligou ou saiu)",
-        "rot": "10% · n=1.249",
-        "taxa": 0.10328262610088071
+        "rot": "10% · n=1.250",
+        "taxa": 0.1032
       },
       {
         "n": 1232,
@@ -97,13 +97,13 @@
         "taxa": 0.08247422680412371
       },
       {
-        "n": 301,
+        "n": 300,
         "persona": "Perdendo o ritmo",
         "persona_id": 2,
         "plano": "anual",
         "plano_rot": "Anual (desligou ou saiu)",
-        "rot": "14% · n=301",
-        "taxa": 0.14285714285714285
+        "rot": "14% · n=300",
+        "taxa": 0.14333333333333334
       },
       {
         "n": 40,

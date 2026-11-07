@@ -55,7 +55,22 @@ partes = [pd.read_parquet(CACHE / n) for n in ["mensagens_30_09_v2.parquet", "me
 if not partes and (CACHE / "mensagens_30_09.parquet").exists():
     partes = [pd.read_parquet(CACHE / "mensagens_30_09.parquet")]
 if partes:
-    pd.concat(partes, ignore_index=True)[["user_id", "canal", "resultado"]].to_parquet(OUT / "mensagens.parquet", index=False)
+    msg = pd.concat(partes, ignore_index=True)[["user_id", "canal", "resultado"]]
+    # decisão 71: mensagens que citam um nº de treinos calculado antes da deduplicação vão para revisão humana
+    afet = CACHE / "mensagens_afetadas_dedup.csv"
+    if afet.exists():
+        a = pd.read_csv(afet)
+        a = a[a["cita_numero_que_muda"].astype(str).str.lower() == "true"]
+        ids = set(zip(a["user_id"].astype(str), a["canal"].astype(str)))
+        def _marca(row):
+            if (row.user_id, str(row.canal)) not in ids:
+                return row.resultado
+            d = json.loads(row.resultado)
+            d["revisar_humano"] = True
+            d["motivo_revisao"] = "cita nº de treinos calculado antes da deduplicação app × relógio (decisão 71)"
+            return json.dumps(d, ensure_ascii=False)
+        msg["resultado"] = msg.apply(_marca, axis=1)
+    msg.to_parquet(OUT / "mensagens.parquet", index=False)
 
 # módulos para geração ao vivo (o app roda sem eles em modo demo)
 pkg = APP / "vitaliza"
