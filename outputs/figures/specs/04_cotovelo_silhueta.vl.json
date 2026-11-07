@@ -61,7 +61,7 @@
         "k": 5
       }
     ],
-    "data-bf81fad34e2d3b54ceb741db5396db06": [
+    "data-fa45b54c263a95a1c93a41ab87d8da07": [
       {
         "cor": "fora",
         "estavel": null,
@@ -95,20 +95,20 @@
       {
         "cor": "escolhido",
         "estavel": true,
-        "inercia": 54728.04739058716,
-        "inercia_mil": 54.728047390587165,
+        "inercia": 54728.04739058717,
+        "inercia_mil": 54.72804739058717,
         "k": 5,
-        "queda_inercia_pct": 0.1286705187873809,
+        "queda_inercia_pct": 0.12867051878738078,
         "rot_sil": "0,24",
         "silhueta": 0.24308186846506066
       },
       {
         "cor": "elegivel",
         "estavel": true,
-        "inercia": 49463.770706456715,
-        "inercia_mil": 49.463770706456714,
+        "inercia": 49463.77070645671,
+        "inercia_mil": 49.46377070645671,
         "k": 6,
-        "queda_inercia_pct": 0.09618974063810404,
+        "queda_inercia_pct": 0.09618974063810437,
         "rot_sil": "",
         "silhueta": 0.23630889896686091
       },
@@ -118,7 +118,7 @@
         "inercia": 46022.46075849438,
         "inercia_mil": 46.02246075849438,
         "k": 7,
-        "queda_inercia_pct": 0.06957233342328117,
+        "queda_inercia_pct": 0.06957233342328106,
         "rot_sil": "",
         "silhueta": 0.22618780313401157
       },
@@ -140,7 +140,7 @@
       "layer": [
         {
           "data": {
-            "name": "data-bf81fad34e2d3b54ceb741db5396db06"
+            "name": "data-fa45b54c263a95a1c93a41ab87d8da07"
           },
           "encoding": {
             "x": {
@@ -174,7 +174,7 @@
         },
         {
           "data": {
-            "name": "data-bf81fad34e2d3b54ceb741db5396db06"
+            "name": "data-fa45b54c263a95a1c93a41ab87d8da07"
           },
           "encoding": {
             "color": {
@@ -248,7 +248,7 @@
       "layer": [
         {
           "data": {
-            "name": "data-bf81fad34e2d3b54ceb741db5396db06"
+            "name": "data-fa45b54c263a95a1c93a41ab87d8da07"
           },
           "encoding": {
             "x": {
@@ -286,7 +286,7 @@
         },
         {
           "data": {
-            "name": "data-bf81fad34e2d3b54ceb741db5396db06"
+            "name": "data-fa45b54c263a95a1c93a41ab87d8da07"
           },
           "encoding": {
             "color": {
@@ -330,7 +330,7 @@
         },
         {
           "data": {
-            "name": "data-bf81fad34e2d3b54ceb741db5396db06"
+            "name": "data-fa45b54c263a95a1c93a41ab87d8da07"
           },
           "encoding": {
             "text": {

@@ -853,12 +853,23 @@ print("ok")
 # %% [markdown]
 # ## 11. Leitura (v2)
 #
-# | Persona | 30/09 | Quem é | Saída no controle 01/08–30/09 | Campanha (vs. controle) | Selo v2 [H] |
-# |---|---|---|---|---|---|
-# | **Rotina firme** | 10.799 (73,2%) | ~9 dias de treino/mês, estável; 2 sotaques: mais ao ar livre (57%) e mais vídeo/indoor (43%) | mensal 14,2% · anual 10,3% | mensal: cupom −6,2 p.p. [−8,6; −3,7], desafio −4,1; anual ligado: desafio −4,4 [−6,4; −2,4] | persuadível nos dois planos |
-# | **Treina em companhia** | 778 (5,3%) | ~10 dias/mês, treina com outras pessoas, mais conexões e posts | mensal 8,2% · anual 9,1% (n < 100) | nada distinguível de zero; braços com n < 100 | sem leitura (n pequeno) |
-# | **Perdendo o ritmo** | 867 (5,9%) | treinava ~5 dias/mês e caiu no último mês; 3/4 anual | anual 14,3% · mensal 40,0% (n = 40) | anual ligado: qualquer mensagem +11,6 p.p. [+3,7; +19,5] (sig. após Holm) | anual: braços com n < 100 → "sem leitura" pela regra, mas "qualquer" aponta não perturbe |
-# | **Em pausa** | 2.309 (15,7%) | quase zero treino; 96% anual | anual 20,0% · mensal 10,0% (n = 20) | anual ligado: qualquer mensagem +21,9 p.p. [+16,5; +27,3] | anual não perturbe |
+# Tabela-resumo montada a partir do `results.json` (não digitada), para não sair de sincronia com a base deduplicada.
+# Saída no controle = braço controle da campanha, 01/08–30/09; selo v2 = regra vigente, sempre **[H]**.
+
+# %%
+import json as _json
+_res = _json.loads((io.REPO / "outputs" / "results.json").read_text(encoding="utf-8"))["clusters"]
+_lin = []
+for _p in _res["personas"]:
+    _cc = _res["revisao"][_p["nome"]]["churn_controle"]
+    _taxa = lambda pl: (f"{_cc[pl]['taxa']:.1%} (n = {_cc[pl]['n']})" if pl in _cc else "—")
+    _lin.append({"Persona": _p["nome"], "30/09": f"{_p['n_0930']:,}".replace(",", "."),
+                 "% da base": f"{_p['pct_0930']:.1%}", "Saída no controle · mensal": _taxa("mensal"),
+                 "Saída no controle · anual": _taxa("anual"),
+                 "Selo v2 · mensal": _p["selo"].get("mensal"), "Selo v2 · anual ligado": _p["selo"].get("anual ligado")})
+pd.DataFrame(_lin)
+
+# %% [markdown]
 #
 # - A **árvore** de profundidade 3 reproduz 96% das personas no holdout (CV 5 folds também 96%): as personas seguem legíveis por regra.
 # - As duas personas de baixa atividade continuam sendo as que pioram quando recebem mensagem no anual; a conclusão
