@@ -1,18 +1,22 @@
 {
-  "titulo": "Vitaliza · motor de retenção em 3 minutos",
-  "nota": "Narração em pt-BR por TTS local (voz Maria, SAPI); o Felipe pode regravar a voz por cima. Números lidos do results.json na hora (chaves entre chaves duplas).",
+  "titulo": "Vitaliza · motor de retenção em 3 minutos · Grupo 13",
+  "nota": "Narração em pt-BR por Kokoro local (voz pf_dora), sem API externa. Rótulo 'Narração gerada por IA (voz sintética)' na tela na abertura e no fecho. Números lidos do results.json na hora (chaves entre chaves duplas) e escritos por extenso para a voz.",
   "cenas": [
     {"id": "abertura", "aba": null, "acoes": [],
-     "fala": "Este é o motor de retenção da Vitaliza. A mesma mensagem segura um assinante e acorda outro: o lucro está em saber a quem falar, por qual canal, e a quem calar. Na carteira de hoje, o valor de uma onda no cenário base é de {{onda}}, já descontado o custo dos testes."},
+     "fala": "Este é o motor de retenção da Vitaliza, do Grupo treze. A mesma mensagem segura um assinante e acorda outro: o lucro está em saber a quem falar, por qual canal, e a quem calar. Na carteira de hoje, uma onda vale {{onda}} no cenário base, já descontado o custo dos testes."},
     {"id": "carteira", "aba": "Carteira", "acoes": ["rolar", "fila:R · renovação desligada", "fila:Deixar quieto"],
-     "fala": "Cada cliente sai com um canal claro. E-mail e push levam o padrão. WhatsApp e ligação do time são escassos: ficam dentro do teto e vão para os testes. Na fila deixar quieto, a decisão mais lucrativa é não mandar nada: na campanha de agosto, qualquer mensagem para o anual parado aumentou o desligamento. Isso evita {{dano}} de dano."},
-    {"id": "ficha", "aba": "Ficha do cliente", "acoes": ["rolar", "slider", "rolar"],
-     "fala": "Na ficha, o preditivo e o generativo se encontram. O modelo dá o risco calibrado e os fatores que mais pesam. Se eu mudo o comportamento, ele re-pontua ao vivo. A regra pi decide canal, oferta e plano de contato. Só então a inteligência artificial escreve, recebendo a persona, os fatos do treino e o contexto do modelo, sem nunca citá-lo. Os guardrails conferem tamanho, oferta única, culpa e dados de saúde."},
-    {"id": "mensagem", "aba": null, "acoes": ["rolar", "aba_msg"],
-     "fala": "A mensagem aparece no formato do canal, com a versão alternativa ao lado. A ligação do time ganha um roteiro. Tudo sai em JSON, com o custo: menos de dois reais por mil mensagens."},
-    {"id": "roi", "aba": "ROI", "acoes": ["rolar"],
-     "fala": "No ROI, a política e o custo de aprender aparecem separados. A chance de lucro positivo no cenário base é maior que noventa e nove vírgula nove por cento. E a honestidade: no pico, o ganho vem do estrato; quando o contato é escasso, é o modelo que paga."},
+     "fala": "Cada cliente sai com um canal. E-mail e push levam o padrão. WhatsApp e ligação do time são escassos: ficam dentro do teto e vão para os testes. Na fila deixar quieto, o lucro é não mandar nada: em agosto, qualquer mensagem para o anual parado aumentou o desligamento. Calar evita {{dano}} de dano."},
+    {"id": "ficha", "aba": "Ficha do cliente", "acoes": ["linha:1", "rolar", "slider"],
+     "fala": "Na ficha, o preditivo e o generativo se encontram. A persona escolhe o briefing da inteligência artificial: o tom, o que valorizar e o que evitar. O score ordena a fila, e a regra pi decide canal e oferta. Eu escolho o cliente na tabela, mudo o comportamento, e o modelo re-pontua ao vivo."},
+    {"id": "mensagem", "aba": null, "acoes": ["ver_msg", "aba_msg", "abrir_json"],
+     "fala": "Só então a mensagem é escrita, no formato do canal, com a versão alternativa ao lado. Os guardrails conferem tamanho, oferta única, culpa e dados de saúde, e tudo sai em JSON com o custo. Aqui o app está em modo demonstração: as mensagens foram geradas antes, em lote."},
+    {"id": "modelo", "aba": "Modelo de risco", "acoes": ["radio:300 · capacidade do CS", "radio:Ligação do CS", "rolar"],
+     "fala": "Na aba do modelo de risco, a matriz de confusão vira dinheiro. Depois de remover os duplicados, a A U C no teste é de {{auc}}. Os trezentos primeiros da fila acertam metade. Mas a ligação do time custa {{custo_cs}} por contato, e só se paga acima de {{be_cs}} de precisão: a fila do C S não se paga, por isso é só teste. A política fica com e-mail e push, que pagam com recall alto."},
+    {"id": "roi", "aba": "ROI", "acoes": ["rolar", "rolar"],
+     "fala": "No R O I, cada indicador tem meta e gate contra o holdout. A meta é evitar {{evitadas}} das {{saidas}} saídas esperadas em dois meses. O desafio grátis corta o desligamento do mensal em {{uplift_p1}}. O payback do caixa é de {{payback}} meses, e a chance de lucro no cenário base passa de noventa e nove vírgula nove por cento."},
     {"id": "torneio", "aba": "Torneio de motores", "acoes": ["rolar"],
-     "fala": "Cada motor foi escolhido por teste, não por marca. O Jev, o GPT, o Gemini e o Haiku enfrentaram o LightGBM: no risco, o modelo clássico venceu, com AUC de {{auc}}. A inteligência artificial ficou onde decide melhor, no texto, no tom e na verificação."}
+     "fala": "Cada motor foi escolhido por teste, não por marca. O Jev, o GPT, o Gemini e o Haiku enfrentaram o LightGBM, e no risco o modelo clássico venceu. A inteligência artificial ficou onde decide melhor: no texto, no tom e na verificação."},
+    {"id": "fecho", "aba": null, "acoes": ["rodape"],
+     "fala": "Tudo sai do mesmo arquivo de resultados. Vitaliza, motor de retenção, pelo Grupo treze. Esta narração foi gerada por inteligência artificial, com voz sintética."}
   ]
 }

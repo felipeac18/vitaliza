@@ -295,6 +295,13 @@ function hud() {
   S('circle', { cx: X0, cy: Y, r: 11, fill: C.pulso }, svg);
   const anel = S('circle', { cx: X1, cy: Y, r: 10, fill: 'none', stroke: '#7F909E', 'stroke-width': 5 }, svg);
   const corre = pessoa(svg, { cam: C.vital, lim: '#7F909E', lim2: '#A3B0BA' });
+  // rótulo de IA: discreto e legível na abertura e no fechamento (política: narração sintética sempre identificada)
+  const ia = E('div', '', box, { position: 'absolute', left: '96px', top: '976px', padding: '6px 20px', borderRadius: '9999px',
+    background: 'rgba(13,27,42,.78)', border: '2px solid #3B4C5E', color: '#DDE5EA', font: '400 28px/1.25 Archivo', whiteSpace: 'nowrap' },
+    '<span style="color:#00C389">●</span> ' + (RT.rotulo_ia || 'Narração gerada por IA (voz sintética)'));
+  const c1 = RT.cenas[0], cN = RT.cenas[N - 1];
+  H((t) => { const op = Math.max(cl((c1.inicio + c1.dur - 0.4 - t) / 0.4) * cl((t - 0.2) / 0.4), cl((t - cN.inicio - 0.6) / 0.5));
+    ia.style.opacity = op.toFixed(3); });
   const split = E('div', '', box, { position: 'absolute' }); split.id = 'split';
   const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
   H((t) => {
@@ -307,6 +314,13 @@ function hud() {
     stage.classList.toggle('escuro', !!RT.cenas[k].escuro);
     split.innerHTML = `<b>${mmss(t)}</b> · split ${mmss(Math.max(0, t - RT.cenas[k].inicio))}`;
   });
+}
+
+// autoria do grupo no fechamento (o rótulo de IA fica no HUD)
+function autoria(c, R, top, t) {
+  if (!c.autoria) return;
+  const a = E('div', 'abs', R, { left: '96px', top: top + 'px', width: '1728px', textAlign: 'center', font: '700 36px/1.2 Archivo', color: '#fff', letterSpacing: '.02em' }, c.autoria);
+  entra(a, t - 0.3, { dy: 16 });
 }
 
 // ---------------- cenas ----------------
@@ -462,6 +476,13 @@ B.churn = (c, R, t0, D, bt) => {
   cards.forEach(([mk, big, txt], i) => { const cd = E('div', 'card', R, { left: '1250px', top: (350 + i * 192) + 'px', width: '574px', height: '172px' });
     E('div', 'num', cd, { fontSize: '64px', lineHeight: '1', color: i === 2 ? C.risco : C.ink }, big); E('div', 't28 mut', cd, { marginTop: '10px' }, txt);
     entra(cd, bt(mk, 0.3 + i * 0.2) - 0.2, { dx: 80, dy: 0 }); });
+  // contexto de mercado (revisão do Grupo 13): LTV do mensal ≈ 2,3× o CAC
+  const mk = RES.mercado;
+  if (mk && c.marcas && c.marcas.ltv != null) {
+    const lt = E('div', 'abs t28', R, { left: '1250px', top: '918px', padding: '4px 18px', borderRadius: '12px', background: C.vitalSoft, color: C.ink, whiteSpace: 'nowrap' },
+      `<b>LTV do mensal ≈ ${nf(mk.ltv_sobre_cac, 1)}× o CAC</b> (R$ ${nf(mk.cac, 0)})`);
+    entra(lt, bt('ltv', 0.67) - 0.2, { dy: 14 });
+  }
 };
 
 B.personas = (c, R, t0, D, bt) => {
@@ -549,6 +570,17 @@ B.personas = (c, R, t0, D, bt) => {
     E('div', 't36 b', l, null, `<span style="color:${PCOL[k]}">${GL[k]}</span> ${p.nome}`);
     E('div', 't28 mut', l, null, `${pct(p.pct_0930, 0)} · ${nf(p.n_0930)} · ${nf(p.medias_features_0731.dias_ativos_mes, 1)} dias ativos/mês`);
     entra(l, tps[k] - 0.3, { dx: -40, dy: 0 }); });
+  // quadro de segmento útil (revisão do Grupo 13): critérios atendidos por persona, de 5
+  const su = RES.clusters.segmento_util;
+  if (su && c.marcas && c.marcas.util != null) {
+    const tu = bt('util', 0.75);
+    const q = E('div', 'abs', R, { left: '96px', top: '282px', width: '1728px', display: 'flex', gap: '14px', alignItems: 'center' });
+    E('div', 't28 b', q, { marginRight: '6px' }, 'Segmento útil:');
+    PERS.forEach((p, k) => { const r = su[p.nome]; if (!r) return; const ok = r.n_ok === 5;
+      E('div', 'pill', q, { background: ok ? C.vitalSoft : '#FBE5DF', color: C.ink, fontWeight: 600 },
+        `<span style="color:${PCOL[k]}">${GL[k]}</span> ${p.nome} <b>${r.n_ok}/5</b>`); });
+    entra(q, tu - 0.2, { dy: 16 });
+  }
 };
 
 B.virada = (c, R, t0, D, bt) => {
@@ -720,6 +752,7 @@ B.fecho = (c, R, t0, D, bt) => {
   const lk = E('img', 'abs', R, { left: '760px', top: '500px', height: '84px' }); lk.src = AS['lockup-reverse']; entra(lk, tf + 1.2);
   const s10 = E('div', 'abs t32', R, { left: '96px', top: '632px', width: '1728px', textAlign: 'center', color: C.onAsfM }, 'Semana 10: o diagnóstico vira decisão, com o app e o plano de intervenção');
   entra(s10, tf + 1.6);
+  autoria(c, R, 708, bt('grupo', 0.85));
 };
 
 // ---------- Tecnologia ----------
@@ -730,6 +763,15 @@ B.fusos = (c, R, t0, D, bt) => {
   const ok = q.inventario.filter((f) => f.bate).length;
   const it = E('div', 'abs t30', R, { left: (96 + q.inventario.length * 56 + 20) + 'px', top: '298px' }, `<b>${ok} de ${q.inventario.length}</b> arquivos batem com o dicionário`);
   entra(it, t0 + 0.6, { dx: 30, dy: 0 });
+  // dedup app × relógio (revisão do Grupo 13): só possível depois de pôr o Garmin em horário de Brasília
+  const dd = q.dedup_atividades;
+  if (dd && c.marcas && c.marcas.dedup != null) {
+    const tDd = bt('dedup', 0.78);
+    A(it, [{ opacity: 1 }, { opacity: 0 }], tDd - 0.3, 0.3);
+    const dl = E('div', 'abs t30', R, { left: (96 + q.inventario.length * 56 + 20) + 'px', top: '298px', whiteSpace: 'nowrap' },
+      `<span class="hl" style="background-size:100% 82%"><b>${nf(dd.pares)}</b></span> treinos em dobro (app × relógio) removidos`);
+    entra(dl, tDd, { dx: 30, dy: 0 });
+  }
   const hm = q.hora_media_treino;
   const rel = [
     { x: 420, nome: 'App Store · Google Play', sub: 'UTC com “Z”', sub2: `${nf(q.eventos_30_09_viram_01_10_crus)} eventos voltam a 30/09`, ini: 1 + 10 / 60, fim: 22 + 10 / 60, tf: tE, dev: 'cel' },
@@ -935,19 +977,38 @@ B.clusters = (c, R, t0, D, bt) => {
   const kc = E('div', 'abs t28 mut', R, { left: '96px', top: '300px' }, 'k-means: centróides (anéis) e pontos'); entra(kc, t0 + 1.6);
   const nomes = [[0, merged[0]], [1, cent5[0]], [2, cent5[2]], [3, cent5[4]]];
   nomes.forEach(([p, [x, y]]) => { const l = E('div', 'abs t28 b', R, { left: (x - 140) + 'px', top: (y + (p === 0 ? 120 : 60)) + 'px', width: '280px', textAlign: 'center', color: PCOL[p] }, `${GL[p]} ${PERS[p].nome}`); entra(l, tF + 1.2 + p * 0.15, { dy: 10 }); });
-  // silhuetas por k
-  const est = cl5.v2.estabilidade.por_k, ks = cl5.k_testados, BY = 600, SCs = 230 / 0.35;
-  const hd = E('div', 'abs t28 mut', R, { left: '1110px', top: '300px' }, 'silhueta por k'); entra(hd, tK - 0.3);
-  ks.forEach((k, i) => { const x = 1130 + i * 115, s = cl5.silhuetas[k], tt = tK + i * 0.12, chosen = k === cl5.k_escolhido, ok = est[k].estavel;
-    const bar = S('rect', { x, y: BY - s * SCs, width: 80, height: s * SCs, rx: 8, fill: C.muted }, svg); bar.style.transformBox = 'fill-box'; bar.style.transformOrigin = 'center bottom';
+  // cotovelo + silhueta por k (revisão do Grupo 13): barras = silhueta; linha = inércia (cotovelo)
+  const cv = cl5.cotovelo, est = cl5.v2.estabilidade.por_k, ks = cv ? cv.k : cl5.k_testados, BY = cv ? 620 : 600, SCs = (cv ? 180 : 230) / 0.35;
+  const sil = (k) => (cv ? cv.silhueta[k] : cl5.silhuetas[k]), PX = cv ? 100 : 115, BW = cv ? 72 : 80;
+  const hd = E('div', 'abs t28 mut', R, { left: '1110px', top: '290px' }, cv ? 'silhueta (barras) e inércia (linha) por k' : 'silhueta por k'); entra(hd, tK - 0.3);
+  ks.forEach((k, i) => { const x = 1130 + i * PX, sv = sil(k), tt = tK + i * 0.12, chosen = k === cl5.k_escolhido, poucos = k < 4;
+    const ok = est[k] ? est[k].estavel : true;
+    const bar = S('rect', { x, y: BY - sv * SCs, width: BW, height: sv * SCs, rx: 8, fill: C.muted }, svg); bar.style.transformBox = 'fill-box'; bar.style.transformOrigin = 'center bottom';
     A(bar, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], tt, 0.6);
-    A(bar, [{ fill: C.muted }, { fill: chosen ? C.sol : ok ? '#B8C3BD' : '#E6EBE8' }], tE, 0.5);
-    T(svg, x + 40, BY + 36, 'k=' + k, { s: 28, f: C.muted, a: 'middle' });
-    const v = T(svg, x + 40, BY - s * SCs - 12, nf(s, 2), { s: 28, w: chosen ? 800 : 400, a: 'middle' }); A(v, [{ opacity: 0 }, { opacity: 1 }], tt + 0.4, 0.3);
-    if (!ok) { const x1 = L(svg, x + 6, BY - s * SCs + 6, x + 74, BY - 6, C.risco, 5); A(x1, [{ opacity: 0 }, { opacity: 1 }], tE + 0.3, 0.3);
-      const lt = T(svg, x + 40, BY + 70, 'instável', { s: 28, f: C.risco, w: 700, a: 'middle' }); A(lt, [{ opacity: 0 }, { opacity: 1 }], tE + 0.3, 0.3); }
-    if (chosen) { const lt = T(svg, x + 40, BY + 70, 'estável', { s: 28, f: C.vitalS, w: 700, a: 'middle' }); A(lt, [{ opacity: 0 }, { opacity: 1 }], tE + 0.4, 0.3); }
+    A(bar, [{ fill: C.muted }, { fill: chosen ? C.sol : poucos ? '#E6EBE8' : ok ? '#B8C3BD' : '#E6EBE8' }], tE, 0.5);
+    T(svg, x + BW / 2, BY + 36, 'k=' + k, { s: 28, f: C.muted, a: 'middle' });
+    const v = T(svg, x + BW / 2, BY - sv * SCs - 12, nf(sv, 2), { s: 28, w: chosen ? 800 : 400, a: 'middle' }); A(v, [{ opacity: 0 }, { opacity: 1 }], tt + 0.4, 0.3);
+    if (!ok && !poucos) { const x1 = L(svg, x + 6, BY - sv * SCs + 6, x + BW - 6, BY - 6, C.risco, 5); A(x1, [{ opacity: 0 }, { opacity: 1 }], tE + 0.3, 0.3);
+      if (!cv) { const lt = T(svg, x + BW / 2, BY + 80, 'instável', { s: 28, f: C.risco, w: 700, a: 'middle' }); A(lt, [{ opacity: 0 }, { opacity: 1 }], tE + 0.3, 0.3); } }
+    if (chosen) { const lt = T(svg, x + BW / 2, BY + 80, 'escolhido', { s: 28, f: C.vitalS, w: 700, a: 'middle' }); A(lt, [{ opacity: 0 }, { opacity: 1 }], tE + 0.4, 0.3); }
   });
+  if (cv) {
+    // k < 4 não chega às quatro personas: chave sob k=2 e k=3
+    const x2 = 1130 + PX + BW; const br = L(svg, 1130, BY + 52, x2, BY + 52, C.muted, 4); A(br, [{ opacity: 0 }, { opacity: 1 }], tE + 0.3, 0.3);
+    const lb = T(svg, (1130 + x2) / 2, BY + 84, '< 4 grupos', { s: 28, f: C.muted, w: 700, a: 'middle' }); A(lb, [{ opacity: 0 }, { opacity: 1 }], tE + 0.3, 0.3);
+    // instáveis (k ≥ 4): um rótulo só, com chave
+    const inst = ks.map((k, i) => [k, i]).filter(([k]) => k >= 4 && est[k] && !est[k].estavel);
+    if (inst.length) { const xa = 1130 + inst[0][1] * PX, xb = 1130 + inst[inst.length - 1][1] * PX + BW;
+      const bi = L(svg, xa, BY + 52, xb, BY + 52, C.risco, 4); A(bi, [{ opacity: 0 }, { opacity: 1 }], tE + 0.3, 0.3);
+      const li = T(svg, (xa + xb) / 2, BY + 84, 'instáveis', { s: 28, f: C.risco, w: 700, a: 'middle' }); A(li, [{ opacity: 0 }, { opacity: 1 }], tE + 0.3, 0.3); }
+    // inércia normalizada no mesmo quadro (topo = k=2), traçada como uma rota
+    const ins = ks.map((k) => cv.inercia[k]), iMax = Math.max(...ins), iMin = Math.min(...ins);
+    const yI = (v) => 342 + ((iMax - v) / (iMax - iMin)) * 80;
+    const d = ks.map((k, i) => `${i ? 'L' : 'M'} ${(1130 + i * PX + BW / 2).toFixed(1)} ${yI(cv.inercia[k]).toFixed(1)}`).join(' ');
+    const ln = S('path', { d, stroke: C.valor, 'stroke-width': 6, fill: 'none', 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+    tracar(ln, tK + 0.2, 1.2);
+    ks.forEach((k, i) => { const dt = S('circle', { cx: 1130 + i * PX + BW / 2, cy: yI(cv.inercia[k]), r: 8, fill: C.valor }, svg); A(dt, [{ opacity: 0 }, { opacity: 1 }], tK + 0.2 + i * 0.17, 0.2); });
+  }
   // árvore que cresce
   const nd = [[1560, 720], [1400, 810], [1720, 810], [1330, 900], [1470, 900], [1650, 900], [1790, 900]], ed = [[0, 1], [0, 2], [1, 3], [1, 4], [2, 5], [2, 6]];
   ed.forEach(([a, b], i) => { const ln = L(svg, nd[a][0], nd[a][1], nd[b][0], nd[b][1], C.ink, 5); tracar(ln, tA + 0.1 + (i < 2 ? 0 : 0.5), 0.5); });
@@ -955,7 +1016,7 @@ B.clusters = (c, R, t0, D, bt) => {
   nd.forEach(([x, y], i) => { const n = i < 3 ? S('circle', { cx: x, cy: y, r: 16, fill: C.ink }, svg) : S('path', { d: glyph(folhas[i - 3], 14), transform: `translate(${x},${y})`, fill: PCOL[folhas[i - 3]] }, svg);
     A(n, [{ opacity: 0 }, { opacity: 1 }], tA + (i === 0 ? 0 : i < 3 ? 0.4 : 0.9), 0.3); });
   const av = cl5.v2.arvore_validacao;
-  const ta = E('div', 'abs', R, { left: '1100px', top: '700px', width: '240px' });
+  const ta = E('div', 'abs', R, { left: '1100px', top: (cv ? 740 : 700) + 'px', width: '240px' });
   E('div', 't28 b', ta, null, `árvore de ${cl5.arvore.max_depth} níveis`); E('div', 't28', ta, null, `holdout: <b>${pct(av.acuracia_holdout_30, 0)}</b>`); E('div', 't28', ta, null, `CV-5: <b>${pct(av.cv5_media, 0)}</b>`);
   entra(ta, tA + 0.6, { dx: -20, dy: 0 });
 };
@@ -1087,6 +1148,7 @@ B.repro = (c, R, t0, D, bt) => {
   const lk = E('img', 'abs', R, { left: '760px', top: '510px', height: '84px' }); lk.src = AS['lockup-reverse']; entra(lk, tF + 1.2);
   const s10 = E('div', 'abs t32', R, { left: '96px', top: '640px', width: '1728px', textAlign: 'center', color: C.onAsfM }, 'Semana 10: o diagnóstico vira decisão, com o app e o plano de intervenção');
   entra(s10, tF + 1.6);
+  autoria(c, R, 716, bt('grupo', 0.85));
   const leg = E('div', 'leg', R, null, c.legenda); entra(leg, t0 + 0.05, { dx: -40, dy: 0 });
   const h = E('h1', 'tit', R, { color: '#fff' }); palavras(h, c.titulo, t0 + 0.3, { escuro: true }); A(h, [{ opacity: 1 }, { opacity: 0 }], tF - 0.3, 0.5);
   const sb = E('div', 'sub', R, null, c.sub ? 'Do dado bruto ao vídeo, sem número digitado à mão' : ''); entra(sb, t0 + 1.2, { dy: 14 }); A(sb, [{ opacity: 1 }, { opacity: 0 }], tF - 0.3, 0.5);

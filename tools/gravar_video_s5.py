@@ -3,9 +3,12 @@
 Fluxo (reprodutível):
   1. lê docs/roteiro_video_s5_<video>.json; cada {{chave|formato}} sai de outputs/results.json e é formatado em pt-BR
      (tela: algarismos; fala: por extenso). Nada de número digitado à mão;
-  2. narração por cena: ElevenLabs v4 (voz Sarah) via OpenRouter /audio/speech, com cache por texto em
-     outputs/cache/video_s5/ (não regenera áudio sem mudança). Custo registrado em outputs/custos_api.jsonl
-     (tarefa video_s5_narracao, caracteres × 40 / 1e6) com teto de US$ 1,50 por rodada;
+  2. narração por cena: Kokoro LOCAL e offline (voz pf_dora, pt-br), só pelo script aprovado
+     `npm run narration -- --beats ...` em C:/Users/Cordeiro/kokoro-tts. Nenhuma API externa, nenhuma chave.
+     Cada rodada exige as linhas `[verify] ... OK` e a última linha `[offline-guard] blocked network attempts: 0`;
+     sem isso o áudio é descartado e o script para. Cache por texto em outputs/cache/video_s5_kokoro/
+     (não regenera áudio sem mudança), com o log de cada rodada. Siglas e termos em inglês são reescritos
+     só no texto falado (PRONUNCIA); números saem por extenso;
   3. duração da cena = áudio + 0,6 s; as marcas [[nome]] da fala viram instantes de animação;
   4. cenas em HTML + SVG animadas por código (reports/s5/video/video.js), sem rede; o tempo é controlado por
      window.seek(t), então cada quadro é determinístico. Playwright tira um quadro a cada 1/30 s;
@@ -16,6 +19,7 @@ Uso:
   python tools/gravar_video_s5.py negocios             # só um
   python tools/gravar_video_s5.py negocios --quadros 5,30,61   # PNGs de conferência, sem gravar
   python tools/gravar_video_s5.py --so-audio           # só narração e roteiro final
+A tela leva o rótulo "Narração gerada por IA (voz sintética)" na abertura e no fechamento.
 Saídas: Entregaveis Semana 5/Trilha de .../Vitaliza_S5_Video_*.mp4 e cópia em outputs/video/ (ignorado pelo git).
 """
 from __future__ import annotations
@@ -23,6 +27,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -36,19 +41,20 @@ import imageio_ffmpeg
 REPO = Path(__file__).resolve().parents[1]
 RAIZ = REPO.parent
 VID = REPO / "reports" / "s5" / "video"
-CACHE = REPO / "outputs" / "cache" / "video_s5"
+CACHE = REPO / "outputs" / "cache" / "video_s5_kokoro"
+KOKORO = Path(r"C:\Users\Cordeiro\kokoro-tts")
+NODE = Path(r"C:\Users\Cordeiro\tools\node")
 OUTV = REPO / "outputs" / "video"
 BUILD = OUTV / "_build"
 ENTREGA = RAIZ / "Entregaveis Semana 5"
 FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
 FPS = 30
 LEAD, FOLGA = 0.30, 0.60          # áudio entra 0,3 s depois do início da cena; cena = áudio + 0,6 s
-MODELO, VOZ = "elevenlabs/eleven-v4", "Sarah"
-TAREFA, TETO_USD = "video_s5_narracao", 1.50
-sys.path.insert(0, str(REPO / "src"))
+VOZ, LINGUA, VELOC = "pf_dora", "pt-br", 1.0   # Kokoro local (escolha do Felipe)
+ROTULO_IA = "Narração gerada por IA (voz sintética)"
 
 RES = json.loads((REPO / "outputs" / "results.json").read_text(encoding="utf-8"))
-SECOES = ["base", "churn", "campanha", "clusters", "extracao", "texto", "qualidade"]
+SECOES = ["base", "churn", "campanha", "clusters", "extracao", "texto", "qualidade", "mercado"]
 
 
 # ---------- números por extenso (pt-BR) ----------
@@ -172,69 +178,120 @@ def resolver(s: str, modo: str) -> str:
     return _PH.sub(lambda m: FMT[m.group(2)][i](busca(m.group(1).strip())), s)
 
 
+# Só no texto falado: o Kokoro (pt-br) lê siglas e termos em inglês com regras do português.
+PRONUNCIA = [
+    (r"results\.json", "rizâlts ponto jêisson"),
+    (r"\bGitHub Actions\b", "Guít-Râb Éctions"),
+    (r"\b[Kk]-means\b", "cá-mins"),
+    (r"\bk igual\b", "cá igual"),
+    (r"\bk de\b", "cá de"),
+    (r"\bchurn\b", "tchârn"),
+    (r"\bapp\b", "ép"),
+    (r"\be-mail\b", "imêiu"),
+    (r"\bfeed\b", "fíd"),
+    (r"\bGarmin\b", "Gármin"),
+    (r"\bUTC\b", "u tê cê"),
+    (r"\bo Z\b", "o zê"),
+    (r"\bz de\b", "zê de"),
+    (r"\bp igual\b", "pê igual"),
+    (r"\bHolm\b", "Rôlm"),
+    (r"\bMBA\b", "ême bê á"),
+    (r"\bIA\b", "i á"),
+    (r"\bInteli\b", "Intéli"),
+]
+
+
+def _digitos(txt: str) -> str:
+    """Algarismos que sobraram no texto falado (Semana 5, Grupo 13, 2025) saem por extenso."""
+    return re.sub(r"\d+", lambda m: extenso(int(m.group())), txt)
+
+
+def para_voz(txt: str) -> str:
+    partes = re.split(r"(\[\[\w+\]\])", txt)          # marcas [[p1]] ficam intactas
+    for i in range(0, len(partes), 2):
+        for pad, novo in PRONUNCIA:
+            partes[i] = re.sub(pad, novo, partes[i])
+        partes[i] = _digitos(partes[i])
+    return "".join(partes)
+
+
 def preparar_fala(modelo: str):
     """Devolve (texto para a voz, texto de tela, {marca: fração da fala})."""
-    audio = resolver(modelo, "fala")
-    audio = audio.replace("results.json", "results ponto jason").replace("k-means", "K-means")
-    limpo, marcas, pos = "", {}, 0
+    audio = para_voz(resolver(modelo, "fala"))
+    audio = re.sub(r"\s*(?<!\[)\[[a-z ]+\](?!\])\s*", " ", audio)   # tags de entrega (ex.: [pause]) não valem no Kokoro
+    limpo, marcas = "", {}
     for tok in re.split(r"(\[\[\w+\]\])", audio):
         m = re.fullmatch(r"\[\[(\w+)\]\]", tok)
         if m:
-            marcas[m.group(1)] = len(re.sub(r"\[[a-z ]+\]", "", limpo))
+            marcas[m.group(1)] = len(re.sub(r"\s+", " ", limpo).lstrip())
         else:
             limpo += tok
     limpo = re.sub(r"\s+", " ", limpo).strip()
-    sem_tags = re.sub(r"\s*\[[a-z ]+\]\s*", " ", limpo).strip()
-    total = max(len(sem_tags), 1)
+    total = max(len(limpo), 1)
     tela = re.sub(r"\s*\[\[\w+\]\]\s*", " ", resolver(modelo, "tela"))
     tela = re.sub(r"\s*\[[a-z ]+\]\s*", " ", tela).strip()
-    return limpo, tela, {k: v / total for k, v in marcas.items()}
+    return limpo, tela, {k: min(1.0, v / total) for k, v in marcas.items()}
 
 
-# ---------- narração ----------
-def gasto_tarefa() -> float:
-    log = REPO / "outputs" / "custos_api.jsonl"
-    tot = 0.0
-    if log.exists():
-        for ln in log.read_text(encoding="utf-8").splitlines():
-            try:
-                r = json.loads(ln)
-            except json.JSONDecodeError:
-                continue
-            if r.get("tarefa") == TAREFA and r.get("custo_usd"):
-                tot += float(r["custo_usd"])
-    return tot
-
-
+# ---------- narração (Kokoro local, offline) ----------
 def _wav_dur(p: Path) -> float:
     with wave.open(str(p)) as w:
         return w.getnframes() / w.getframerate()
 
 
-def narrar(texto: str) -> Path:
-    """MP3 da ElevenLabs v4 em cache por texto; devolve o WAV 48 kHz mono."""
+def _chave(texto: str) -> str:
+    return hashlib.sha1(f"kokoro|{VOZ}|{LINGUA}|{VELOC}|{texto}".encode("utf-8")).hexdigest()[:16]
+
+
+def _conferir_log(log: str, rc: int):
+    """Regras do Felipe: todas as linhas [verify] OK e a última linha com 0 tentativas de rede bloqueadas."""
+    esperados = set(json.loads((KOKORO / "models.lock.json").read_text(encoding="utf-8"))["files"])
+    ok = set(re.findall(r"^\[verify\] (\S+): OK", log, flags=re.M))
+    linhas = [ln.strip() for ln in log.splitlines() if ln.strip()]
+    ultima = linhas[-1] if linhas else ""
+    if rc != 0 or ok != esperados or ultima != "[offline-guard] blocked network attempts: 0":
+        raise RuntimeError(f"Kokoro reprovado (rc={rc}, verify OK={sorted(ok)}, última linha={ultima!r}); "
+                           "áudio descartado")
+    return [ln for ln in linhas if ln.startswith("[verify]")] + [ultima]
+
+
+def narrar_lote(video: str, textos: list[str]) -> dict[str, Path]:
+    """Gera, numa rodada só do script aprovado, as falas que ainda não estão no cache. Devolve {texto: WAV 48 kHz}."""
     CACHE.mkdir(parents=True, exist_ok=True)
-    chave = hashlib.sha1(f"{MODELO}|{VOZ}|{texto}".encode("utf-8")).hexdigest()[:16]
-    mp3, wav = CACHE / f"{chave}.mp3", CACHE / f"{chave}.wav"
-    if not mp3.exists():
-        import requests
-        from vitaliza import llm
-        custo = len(texto) * 40 / 1e6
-        if gasto_tarefa() + custo > TETO_USD:
-            raise RuntimeError(f"teto de US$ {TETO_USD:.2f} da narração seria ultrapassado")
-        t0 = time.time()
-        r = requests.post("https://openrouter.ai/api/v1/audio/speech", timeout=240,
-                          headers={"Authorization": "Bearer " + llm._chave("OPENROUTER_API_KEY")},
-                          json={"model": MODELO, "input": texto, "voice": VOZ, "response_format": "mp3"})
-        r.raise_for_status()
-        mp3.write_bytes(r.content)
-        llm._registrar({"quando": time.strftime("%Y-%m-%dT%H:%M:%S"), "tarefa": TAREFA, "apelido": "voz",
-                        "modelo": MODELO, "modelo_usado": MODELO, "tokens_in": len(texto), "tokens_out": None,
-                        "custo_usd": custo, "latencia_s": round(time.time() - t0, 2), "json_ok": None})
-    if not wav.exists() or wav.stat().st_mtime < mp3.stat().st_mtime:
-        subprocess.run([FFMPEG, "-y", "-i", str(mp3), "-ar", "48000", "-ac", "1", "-sample_fmt", "s16", str(wav)],
-                       check=True, capture_output=True)
-    return wav
+    falta = {}
+    for tx in textos:
+        k = _chave(tx)
+        if not (CACHE / f"{k}.wav").exists():
+            falta[k] = tx
+    if falta:
+        tmp = KOKORO / "output" / f"vitaliza_s5_{video}"          # caminho sem espaços para o npm
+        if tmp.exists():
+            shutil.rmtree(tmp)
+        tmp.mkdir(parents=True)
+        beats = tmp / "beats.json"
+        beats.write_text(json.dumps([{"id": k, "text": tx} for k, tx in falta.items()], ensure_ascii=False, indent=1),
+                         encoding="utf-8")
+        env = dict(os.environ, PATH=str(NODE) + os.pathsep + os.environ.get("PATH", ""))
+        cmd = [str(NODE / "npm.cmd"), "run", "narration", "--", "--beats", str(beats), "--out-dir", str(tmp),
+               "--voice", VOZ, "--lang", LINGUA]
+        print("kokoro: npm", " ".join(cmd[1:]), flush=True)
+        r = subprocess.run(cmd, cwd=KOKORO, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace")
+        log = (r.stdout or "") + ("\n[stderr]\n" + r.stderr if (r.stderr or "").strip() else "")
+        carimbo = time.strftime("%Y%m%d-%H%M%S")
+        (CACHE / f"kokoro_{video}_{carimbo}.log").write_text(log, encoding="utf-8")
+        conf = _conferir_log(r.stdout or "", r.returncode)
+        for ln in conf:
+            print("  " + ln)
+        for k in falta:
+            src = tmp / f"{k}.wav"
+            if not src.exists():
+                raise RuntimeError(f"Kokoro não gerou {src}")
+            subprocess.run([FFMPEG, "-y", "-i", str(src), "-ar", "48000", "-ac", "1", "-sample_fmt", "s16",
+                            str(CACHE / f"{k}.wav")], check=True, capture_output=True)
+            (CACHE / f"{k}.txt").write_text(falta[k] + "\n", encoding="utf-8")
+    else:
+        print("kokoro: todas as falas já estão no cache (nenhuma rodada nova)")
+    return {tx: CACHE / f"{_chave(tx)}.wav" for tx in textos}
 
 
 # ---------- roteiro ----------
@@ -242,9 +299,10 @@ def carregar(video: str) -> dict:
     p = REPO / "docs" / f"roteiro_video_s5_{video}.json"
     rot = json.loads(p.read_text(encoding="utf-8"))
     t = 0.0
-    for c in rot["cenas"]:
-        audio, tela, fr = preparar_fala(c["fala"])
-        wav = narrar(audio)
+    prep = [preparar_fala(c["fala"]) for c in rot["cenas"]]
+    wavs = narrar_lote(video, [a for a, _, _ in prep])
+    for c, (audio, tela, fr) in zip(rot["cenas"], prep):
+        wav = wavs[audio]
         da = _wav_dur(wav)
         c["fala_audio"], c["fala_tela"] = audio, tela
         c["duracao_s"] = round(da + FOLGA, 3)
@@ -293,6 +351,7 @@ def montar_html(video: str, rot: dict) -> Path:
     dados = {
         "video": video,
         "total": rot["duracao_total_s"],
+        "rotulo_ia": ROTULO_IA,
         "cenas": [{**textos_tela(c), "inicio": c["inicio"], "dur": c["dur"], "marcas": c["marcas_s"]}
                   for c in rot["cenas"]],
     }
@@ -397,7 +456,6 @@ def main():
             quadros(v, html, [float(x) for x in a.quadros.split(",")])
         else:
             gravar(v, rot, html)
-    print(f"gasto acumulado da tarefa {TAREFA}: US$ {gasto_tarefa():.4f}")
 
 
 if __name__ == "__main__":

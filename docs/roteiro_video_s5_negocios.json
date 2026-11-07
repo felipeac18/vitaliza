@@ -2,7 +2,7 @@
   "video": "negocios",
   "titulo": "Vitaliza · Semana 5 · Trilha de Negócios",
   "saida": "Trilha de Negocios/Vitaliza_S5_Video_Negocios.mp4",
-  "nota": "Modelo do roteiro. {{chave|formato}} vem de outputs/results.json e é formatado em pt-BR por tools/gravar_video_s5.py (tela: algarismos; fala: por extenso). [[marca]] = instante da animação sincronizado com a fala. [pause] = tag de entrega da ElevenLabs v4. Os campos fala_tela, fala_audio, marcas_s e duracao_s são gravados pelo script.",
+  "nota": "Modelo do roteiro. {{chave|formato}} vem de outputs/results.json e é formatado em pt-BR por tools/gravar_video_s5.py (tela: algarismos; fala: por extenso). [[marca]] = instante da animação sincronizado com a fala. Narração: Kokoro local (pf_dora, pt-br), via npm run narration; siglas e termos em inglês são reescritos só no texto falado. Os campos fala_tela, fala_audio, marcas_s e duracao_s são gravados pelo script.",
   "cenas": [
     {
       "id": "abertura",
@@ -14,18 +14,18 @@
       "ident": [
         "Vídeo explicativo do entregável da Semana 5",
         "Trilha de Negócios · Customer Segmentation Report",
-        "MBA em IA e Dados · Inteli · Módulo 2"
+        "Grupo 13 · MBA em IA e Dados · Inteli · Módulo 2"
       ],
       "fonte": "",
-      "fala": "Vídeo explicativo do entregável da Semana 5, Trilha de Negócios: o Customer Segmentation Report da Vitaliza. Em três minutos, o que descobrimos. [[gancho]] Por que alguém que pagou o ano inteiro desiste? [[gancho2]] E por que uma mensagem pode apressar essa saída? [[frase]] A resposta: a mesma mensagem segura um assinante e acorda outro.",
+      "fala": "Vídeo explicativo do entregável da Semana 5, Trilha de Negócios, do Grupo 13: o relatório de segmentação de clientes da Vitaliza. [[gancho]] Por que alguém que pagou o ano inteiro desiste? [[gancho2]] E por que uma mensagem pode apressar essa saída? [[frase]] A resposta: a mesma mensagem segura um assinante e acorda outro.",
       "titulo2": "E por que uma simples mensagem pode apressar essa saída?",
-      "fala_audio": "Vídeo explicativo do entregável da Semana 5, Trilha de Negócios: o Customer Segmentation Report da Vitaliza. Em três minutos, o que descobrimos. Por que alguém que pagou o ano inteiro desiste? E por que uma mensagem pode apressar essa saída? A resposta: a mesma mensagem segura um assinante e acorda outro.",
-      "fala_tela": "Vídeo explicativo do entregável da Semana 5, Trilha de Negócios: o Customer Segmentation Report da Vitaliza. Em três minutos, o que descobrimos. Por que alguém que pagou o ano inteiro desiste? E por que uma mensagem pode apressar essa saída? A resposta: a mesma mensagem segura um assinante e acorda outro.",
-      "duracao_s": 21.72,
+      "fala_audio": "Vídeo explicativo do entregável da Semana cinco, Trilha de Negócios, do Grupo treze: o relatório de segmentação de clientes da Vitaliza. Por que alguém que pagou o ano inteiro desiste? E por que uma mensagem pode apressar essa saída? A resposta: a mesma mensagem segura um assinante e acorda outro.",
+      "fala_tela": "Vídeo explicativo do entregável da Semana 5, Trilha de Negócios, do Grupo 13: o relatório de segmentação de clientes da Vitaliza. Por que alguém que pagou o ano inteiro desiste? E por que uma mensagem pode apressar essa saída? A resposta: a mesma mensagem segura um assinante e acorda outro.",
+      "duracao_s": 17.453,
       "marcas_s": {
-        "gancho": 10.31,
-        "gancho2": 13.69,
-        "frase": 17.14
+        "gancho": 8.05,
+        "gancho2": 10.76,
+        "frase": 13.53
       }
     },
     {
@@ -36,15 +36,15 @@
       "sub": "Contagem igual à do enunciado depois de corrigir fusos, formatos e contas internas",
       "fonte": "Fonte: results.json (base) · notebooks 01 e 02 · ativo em D: início < D ≤ data_fim",
       "fala": "A Vitaliza é um app de treino: corrida, caminhada e pedal, com desafios e amigos. [[dados]] A base fecha com o enunciado: {{base.ativos_30_09|int}} pagantes. [[p1]] São três públicos: {{base.publico_P1|int}} no mensal, [[p2]] {{base.publico_P2|int}} no anual com renovação ligada [[r]] e {{base.publico_R|int}} que já desligaram a renovação. [[c84]] Para {{base.anual_rotulo_60d_vazio_pct|pct0}} dos anuais, sair em sessenta dias é impossível.",
-      "fala_audio": "A Vitaliza é um app de treino: corrida, caminhada e pedal, com desafios e amigos. A base fecha com o enunciado: catorze mil setecentos e cinquenta e três pagantes. São três públicos: seis mil cento e sete no mensal, seis mil trezentos e noventa e seis no anual com renovação ligada e dois mil duzentos e cinquenta que já desligaram a renovação. Para oitenta e quatro por cento dos anuais, sair em sessenta dias é impossível.",
+      "fala_audio": "A Vitaliza é um ép de treino: corrida, caminhada e pedal, com desafios e amigos. A base fecha com o enunciado: catorze mil setecentos e cinquenta e três pagantes. São três públicos: seis mil cento e sete no mensal, seis mil trezentos e noventa e seis no anual com renovação ligada e dois mil duzentos e cinquenta que já desligaram a renovação. Para oitenta e quatro por cento dos anuais, sair em sessenta dias é impossível.",
       "fala_tela": "A Vitaliza é um app de treino: corrida, caminhada e pedal, com desafios e amigos. A base fecha com o enunciado: 14.753 pagantes. São três públicos: 6.107 no mensal, 6.396 no anual com renovação ligada e 2.250 que já desligaram a renovação. Para 84% dos anuais, sair em sessenta dias é impossível.",
-      "duracao_s": 31.08,
+      "duracao_s": 26.194,
       "marcas_s": {
-        "dados": 6.19,
-        "p1": 12.16,
-        "p2": 15.97,
-        "r": 20.79,
-        "c84": 25.39
+        "dados": 5.2,
+        "p1": 10.16,
+        "p2": 13.31,
+        "r": 17.3,
+        "c84": 21.11
       },
       "intro": "Corrida, caminhada e pedal, com desafios e amigos"
     },
@@ -55,14 +55,15 @@
       "titulo": "O churn subiu por decisão do assinante, dentro do mensal",
       "sub": "Churn mensal = perdas do mês ÷ ativos no início do mês",
       "fonte": "Fonte: results.json (churn) · notebook 03 · diferença em diferenças mensal × anual, desfecho desligou",
-      "fala": "O churn mensal subiu de {{churn.media_2025|pct1}} em 2025 para {{churn.media_2026_jan_set|pct1}} em 2026. [[vol]] É decisão do assinante: {{churn.composicao_perdas_share.2026.voluntário|pct0}} das perdas são renovação desligada. [[mens]] E a alta mora no mensal, de {{churn.media_por_plano.mensal_2025|pct1}} para {{churn.media_por_plano.mensal_2026|pct1}}. [[reaj]] O principal suspeito, ainda hipótese, é o reajuste de março.",
-      "fala_audio": "O churn mensal subiu de cinco vírgula seis por cento em 2025 para seis vírgula seis por cento em 2026. É decisão do assinante: noventa e dois por cento das perdas são renovação desligada. E a alta mora no mensal, de nove por cento para dez vírgula oito por cento. O principal suspeito, ainda hipótese, é o reajuste de março.",
-      "fala_tela": "O churn mensal subiu de 5,6% em 2025 para 6,6% em 2026. É decisão do assinante: 92% das perdas são renovação desligada. E a alta mora no mensal, de 9,0% para 10,8%. O principal suspeito, ainda hipótese, é o reajuste de março.",
-      "duracao_s": 25.16,
+      "fala": "O churn mensal subiu de {{churn.media_2025|pct1}} em 2025 para {{churn.media_2026_jan_set|pct1}} em 2026. [[vol]] É decisão do assinante: {{churn.composicao_perdas_share.2026.voluntário|pct0}} das perdas são renovação desligada. [[mens]] E a alta mora no mensal, de {{churn.media_por_plano.mensal_2025|pct1}} para {{churn.media_por_plano.mensal_2026|pct1}}. [[ltv]] Com esse churn, um assinante mensal vale só {{mercado.ltv_sobre_cac|dec1}} vezes o custo de trazê-lo. [[reaj]] O principal suspeito, ainda hipótese, é o reajuste de março.",
+      "fala_audio": "O tchârn mensal subiu de cinco vírgula seis por cento em dois mil e vinte e cinco para seis vírgula seis por cento em dois mil e vinte e seis. É decisão do assinante: noventa e dois por cento das perdas são renovação desligada. E a alta mora no mensal, de nove por cento para dez vírgula oito por cento. Com esse tchârn, um assinante mensal vale só dois vírgula três vezes o custo de trazê-lo. O principal suspeito, ainda hipótese, é o reajuste de março.",
+      "fala_tela": "O churn mensal subiu de 5,6% em 2025 para 6,6% em 2026. É decisão do assinante: 92% das perdas são renovação desligada. E a alta mora no mensal, de 9,0% para 10,8%. Com esse churn, um assinante mensal vale só 2,3 vezes o custo de trazê-lo. O principal suspeito, ainda hipótese, é o reajuste de março.",
+      "duracao_s": 27.026,
       "marcas_s": {
-        "vol": 8.11,
-        "mens": 14.63,
-        "reaj": 20.46
+        "vol": 8.62,
+        "mens": 13.57,
+        "ltv": 17.99,
+        "reaj": 23.23
       }
     },
     {
@@ -72,16 +73,17 @@
       "titulo": "Quatro ritmos de treino, quatro personas",
       "sub": "Agrupadas só pelo comportamento, sem olhar quem saiu",
       "fonte": "Fonte: results.json (clusters) · notebook 04 · k-means em 8 variáveis, fusão Ward · ritmo = dias ativos/mês",
-      "fala": "Cada treino deixa um rastro. Sem olhar quem saiu, [[cl]] os rastros se agrupam em quatro personas, com ritmos diferentes. [[p0]] Rotina firme, {{clusters.personas.0.pct_0930|pct0}}, treina com regularidade. [[p1]] Treina em companhia, {{clusters.personas.1.pct_0930|pct0}}. [[p2]] Perdendo o ritmo, {{clusters.personas.2.pct_0930|pct0}}, caiu no último mês. [[p3]] E Em pausa, {{clusters.personas.3.pct_0930|pct0}}, quase não treina.",
-      "fala_audio": "Cada treino deixa um rastro. Sem olhar quem saiu, os rastros se agrupam em quatro personas, com ritmos diferentes. Rotina firme, setenta e três por cento, treina com regularidade. Treina em companhia, cinco por cento. Perdendo o ritmo, seis por cento, caiu no último mês. E Em pausa, dezesseis por cento, quase não treina.",
-      "fala_tela": "Cada treino deixa um rastro. Sem olhar quem saiu, os rastros se agrupam em quatro personas, com ritmos diferentes. Rotina firme, 73%, treina com regularidade. Treina em companhia, 5%. Perdendo o ritmo, 6%, caiu no último mês. E Em pausa, 16%, quase não treina.",
-      "duracao_s": 24.28,
+      "fala": "Cada treino deixa um rastro. Sem olhar quem saiu, [[cl]] os rastros se agrupam em quatro personas. [[p0]] Rotina firme, {{clusters.personas.0.pct_0930|pct0}}, treina com regularidade. [[p1]] Treina em companhia, {{clusters.personas.1.pct_0930|pct0}}. [[p2]] Perdendo o ritmo, {{clusters.personas.2.pct_0930|pct0}}, caiu no último mês. [[p3]] E a Em pausa, {{clusters.personas.3.pct_0930|pct0}}, quase não treina. [[util]] No teste de segmento útil, três passam nos cinco critérios; Treina em companhia ainda não tem leitura para agir.",
+      "fala_audio": "Cada treino deixa um rastro. Sem olhar quem saiu, os rastros se agrupam em quatro personas. Rotina firme, setenta e três por cento, treina com regularidade. Treina em companhia, cinco por cento. Perdendo o ritmo, seis por cento, caiu no último mês. E a Em pausa, dezesseis por cento, quase não treina. No teste de segmento útil, três passam nos cinco critérios; Treina em companhia ainda não tem leitura para agir.",
+      "fala_tela": "Cada treino deixa um rastro. Sem olhar quem saiu, os rastros se agrupam em quatro personas. Rotina firme, 73%, treina com regularidade. Treina em companhia, 5%. Perdendo o ritmo, 6%, caiu no último mês. E a Em pausa, 16%, quase não treina. No teste de segmento útil, três passam nos cinco critérios; Treina em companhia ainda não tem leitura para agir.",
+      "duracao_s": 23.512,
       "marcas_s": {
-        "cl": 3.98,
-        "p0": 8.83,
-        "p1": 13.68,
-        "p2": 16.55,
-        "p3": 20.6
+        "cl": 3.07,
+        "p0": 5.39,
+        "p1": 8.99,
+        "p2": 11.09,
+        "p3": 14.08,
+        "util": 17.01
       }
     },
     {
@@ -91,16 +93,16 @@
       "titulo": "A mesma mensagem segura um e acorda outro",
       "sub": "Campanha de 10/08 sorteada: o efeito é da própria mensagem",
       "fonte": "Fonte: results.json (campanha) · notebook 05 · mensal = saiu; anual = desligou ou saiu · IC95% Wald",
-      "fala": "Agora, a virada. A campanha de agosto foi sorteada: o efeito é da mensagem. [pause] [[split]] A mesma mensagem chega a dois assinantes. [[desce]] No mensal, o cupom reduziu a saída em {{campanha.mensal_cupom.efeito|ppabs1}}. [[sobe]] No anual parado, a mensagem lembra que a assinatura existe, e o desligamento vai de {{campanha.anual_ligado_parado_qualquer.p_c|pct0}} para {{campanha.anual_ligado_parado_qualquer.p_t|pct0}}. [[uau]] Mais {{campanha.anual_ligado_parado_qualquer.efeito|ppabs0}}.",
+      "fala": "Agora, a virada. A campanha de agosto foi sorteada: o efeito é da mensagem. [[split]] A mesma mensagem chega a dois assinantes. [[desce]] No mensal, o cupom reduziu a saída em {{campanha.mensal_cupom.efeito|ppabs1}}. [[sobe]] No anual parado, a mensagem lembra que a assinatura existe, e o desligamento vai de {{campanha.anual_ligado_parado_qualquer.p_c|pct0}} para {{campanha.anual_ligado_parado_qualquer.p_t|pct0}}. [[uau]] Mais {{campanha.anual_ligado_parado_qualquer.efeito|ppabs0}}.",
       "mensagem": "Bora voltar pra rotina? O desafio de agosto já começou.",
-      "fala_audio": "Agora, a virada. A campanha de agosto foi sorteada: o efeito é da mensagem. [pause] A mesma mensagem chega a dois assinantes. No mensal, o cupom reduziu a saída em cinco vírgula seis pontos percentuais. No anual parado, a mensagem lembra que a assinatura existe, e o desligamento vai de oito por cento para trinta por cento. Mais vinte e dois pontos percentuais.",
+      "fala_audio": "Agora, a virada. A campanha de agosto foi sorteada: o efeito é da mensagem. A mesma mensagem chega a dois assinantes. No mensal, o cupom reduziu a saída em cinco vírgula seis pontos percentuais. No anual parado, a mensagem lembra que a assinatura existe, e o desligamento vai de oito por cento para trinta por cento. Mais vinte e dois pontos percentuais.",
       "fala_tela": "Agora, a virada. A campanha de agosto foi sorteada: o efeito é da mensagem. A mesma mensagem chega a dois assinantes. No mensal, o cupom reduziu a saída em 5,6 p.p.. No anual parado, a mensagem lembra que a assinatura existe, e o desligamento vai de 8% para 30%. Mais 22 p.p..",
-      "duracao_s": 27.0,
+      "duracao_s": 20.909,
       "marcas_s": {
-        "split": 6.04,
-        "desce": 9.25,
-        "sobe": 15.07,
-        "uau": 24.24
+        "split": 4.66,
+        "desce": 7.07,
+        "sobe": 11.49,
+        "uau": 18.49
       }
     },
     {
@@ -113,12 +115,12 @@
       "fala": "Por persona, o padrão se repete. [[p0]] Na Rotina firme, o desafio reduz a saída do anual. [[p23]] Em Perdendo o ritmo e Em pausa, qualquer mensagem aumenta o desligamento. [[siegel]] É o cliente não perturbe. [[media]] Na média da base, o cupom mostra só {{campanha.base_toda_cupom.efeito|ppabs1}}: a média esconde os dois sinais.",
       "fala_audio": "Por persona, o padrão se repete. Na Rotina firme, o desafio reduz a saída do anual. Em Perdendo o ritmo e Em pausa, qualquer mensagem aumenta o desligamento. É o cliente não perturbe. Na média da base, o cupom mostra só um vírgula nove pontos percentuais: a média esconde os dois sinais.",
       "fala_tela": "Por persona, o padrão se repete. Na Rotina firme, o desafio reduz a saída do anual. Em Perdendo o ritmo e Em pausa, qualquer mensagem aumenta o desligamento. É o cliente não perturbe. Na média da base, o cupom mostra só 1,9 p.p.: a média esconde os dois sinais.",
-      "duracao_s": 21.96,
+      "duracao_s": 17.325,
       "marcas_s": {
-        "p0": 2.76,
-        "p23": 6.63,
-        "siegel": 12.21,
-        "media": 14.22
+        "p0": 2.22,
+        "p23": 5.2,
+        "siegel": 9.51,
+        "media": 11.02
       }
     },
     {
@@ -128,16 +130,16 @@
       "titulo": "Primeiro calar o anual parado, depois desafiar",
       "sub": "Priorização preliminar; a regra final de contato sai na Semana 10",
       "fonte": "Fonte: results.json (politica.dano_evitado, campanha) · notebooks 04 a 06 · valores em R$ preliminares",
-      "fala": "Daí a prioridade. [[quieto]] Primeiro, calar o anual parado. [[funil]] São {{politica.dano_evitado.ponte_n.parados_todas_origens|intf}} pessoas; as {{politica.dano_evitado.ponte_n.fora_do_holdout_deixar_quieto|intf}} fora do controle saem do push e do e-mail, [[rs]] evitando cerca de {{politica.dano_evitado.dano_evitado_brl|brlmil}}, valor preliminar. [[desafio]] Depois, desafio no anual ativo e teste de desafio contra cupom no mensal. [[monitorar]] E monitorar quem perde o ritmo ou posta sobre lesão.",
-      "fala_audio": "Daí a prioridade. Primeiro, calar o anual parado. São seiscentas e nove pessoas; as quinhentas e quarenta e nove fora do controle saem do push e do e-mail, evitando cerca de vinte e cinco mil reais, valor preliminar. Depois, desafio no anual ativo e teste de desafio contra cupom no mensal. E monitorar quem perde o ritmo ou posta sobre lesão.",
-      "fala_tela": "Daí a prioridade. Primeiro, calar o anual parado. São 609 pessoas; as 549 fora do controle saem do push e do e-mail, evitando cerca de R$ 25,1 mil, valor preliminar. Depois, desafio no anual ativo e teste de desafio contra cupom no mensal. E monitorar quem perde o ritmo ou posta sobre lesão.",
-      "duracao_s": 25.4,
+      "fala": "Daí a prioridade. [[quieto]] Primeiro, calar o anual parado. [[funil]] São {{politica.dano_evitado.ponte_n.parados_todas_origens|intf}} pessoas; as {{politica.dano_evitado.ponte_n.fora_do_holdout_deixar_quieto|intf}} fora do controle saem das notificações e do e-mail, [[rs]] evitando cerca de {{politica.dano_evitado.dano_evitado_brl|brlmil}}, valor preliminar. [[desafio]] Depois, desafio no anual ativo e teste de desafio contra cupom no mensal. [[monitorar]] E monitorar quem perde o ritmo ou posta sobre lesão.",
+      "fala_audio": "Daí a prioridade. Primeiro, calar o anual parado. São seiscentas e nove pessoas; as quinhentas e quarenta e nove fora do controle saem das notificações e do imêiu, evitando cerca de vinte e cinco mil reais, valor preliminar. Depois, desafio no anual ativo e teste de desafio contra cupom no mensal. E monitorar quem perde o ritmo ou posta sobre lesão.",
+      "fala_tela": "Daí a prioridade. Primeiro, calar o anual parado. São 609 pessoas; as 549 fora do controle saem das notificações e do e-mail, evitando cerca de R$ 25,1 mil, valor preliminar. Depois, desafio no anual ativo e teste de desafio contra cupom no mensal. E monitorar quem perde o ritmo ou posta sobre lesão.",
+      "duracao_s": 19.928,
       "marcas_s": {
-        "quieto": 1.6,
-        "funil": 3.99,
-        "rs": 11.72,
-        "desafio": 16.21,
-        "monitorar": 21.63
+        "quieto": 1.29,
+        "funil": 3.05,
+        "rs": 9.33,
+        "desafio": 12.69,
+        "monitorar": 16.76
       }
     },
     {
@@ -153,17 +155,19 @@
         "Qual horizonte de LTV usar na conta de ROI: 3 meses, 12 meses ou vida útil?"
       ],
       "fonte": "",
-      "fala": "Ficam três perguntas. [[q1]] Desligar a renovação vale como desfecho do anual? [[q2]] O score pode ser o backtest recalibrado? [[q3]] E qual horizonte de valor do cliente usar? [[fim]] A Semana 5 é diagnóstico; a Semana 10 transforma isso em decisão, com o app e o plano de intervenção.",
-      "fala_audio": "Ficam três perguntas. Desligar a renovação vale como desfecho do anual? O score pode ser o backtest recalibrado? E qual horizonte de valor do cliente usar? A Semana 5 é diagnóstico; a Semana 10 transforma isso em decisão, com o app e o plano de intervenção.",
-      "fala_tela": "Ficam três perguntas. Desligar a renovação vale como desfecho do anual? O score pode ser o backtest recalibrado? E qual horizonte de valor do cliente usar? A Semana 5 é diagnóstico; a Semana 10 transforma isso em decisão, com o app e o plano de intervenção.",
-      "duracao_s": 19.8,
+      "fala": "Ficam três perguntas. [[q1]] Desligar a renovação vale como desfecho do anual? [[q2]] O escore de risco pode vir do teste retroativo recalibrado? [[q3]] E qual horizonte de valor do cliente usar? [[fim]] A Semana 5 é diagnóstico; a Semana 10 transforma isso em decisão. [[grupo]] Grupo 13, MBA em IA e Dados, Inteli.",
+      "fala_audio": "Ficam três perguntas. Desligar a renovação vale como desfecho do anual? O escore de risco pode vir do teste retroativo recalibrado? E qual horizonte de valor do cliente usar? A Semana cinco é diagnóstico; a Semana dez transforma isso em decisão. Grupo treze, ême bê á em i á e Dados, Intéli.",
+      "fala_tela": "Ficam três perguntas. Desligar a renovação vale como desfecho do anual? O escore de risco pode vir do teste retroativo recalibrado? E qual horizonte de valor do cliente usar? A Semana 5 é diagnóstico; a Semana 10 transforma isso em decisão. Grupo 13, MBA em IA e Dados, Inteli.",
+      "duracao_s": 17.475,
       "marcas_s": {
-        "q1": 1.94,
-        "q2": 5.75,
-        "q3": 8.89,
-        "fim": 12.18
-      }
+        "q1": 1.58,
+        "q2": 4.48,
+        "q3": 7.95,
+        "fim": 10.45,
+        "grupo": 14.57
+      },
+      "autoria": "Grupo 13 · MBA em IA e Dados · Inteli · Módulo 2"
     }
   ],
-  "duracao_total_s": 196.4
+  "duracao_total_s": 169.82
 }

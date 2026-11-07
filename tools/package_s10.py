@@ -82,7 +82,7 @@ subprocess.run(["git", "-C", str(REPO), "archive", "--format=zip", "--prefix=vit
 - **Código (GitHub, privado):** https://github.com/felipeac18/vitaliza (o zip na Trilha de Tecnologia tem o mesmo código)
 - **Trilha de Negócios:** Plano de Intervenção (PDF; HTML no zip) e modelo de ROI em Excel (6 abas, fórmulas vivas).
 - **Trilha de Tecnologia:** notebooks 08–15 executados (PDF), model card, código reproduzível (zip, sem dados brutos)
-  e vídeo de demonstração.
+  e vídeo de demonstração (narração gerada por IA, voz sintética local).
 
 ## Ideia central
 A mesma mensagem segura um assinante e acorda outro: o lucro da retenção está em saber a quem falar, com o quê,
