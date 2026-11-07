@@ -516,3 +516,99 @@ if dano:  # o app lê resumo.dano_evitado_brl: mesmo número da manchete (politi
 _p.write_text(json.dumps(_d, ensure_ascii=False, indent=2), encoding="utf-8")
 viz.merge_results()
 "ok"
+
+# %% [markdown]
+# ## (e) Matriz de confusão e trade-off precisão × recall, justificado em R$ (revisão do Grupo 13, S10)
+# Mesma arena (controle de 31/07, peso IPW) e mesmo score dos pontos de operação do notebook 08 (`p_lgbm`): a fila é
+# única (P1 + P2), do maior p̂ para o menor. Para cada tamanho de fila (300 = teto do CS, 1.500 = teto do WhatsApp,
+# 3.000 = e-mail + push a ~1/4 da coorte) e cada canal:
+# - **VP** (sai e foi contatado): vale, em média, uplift relativo do estrato × valor de reter (LTV de 12 meses) [H];
+# - **FP** (ficaria e foi contatado): custa o canal + a fadiga [H]; no P2 parado, ainda há o dano do "não perturbe";
+# - **FN** (sai sem contato): perde o LTV de 12 meses; o que a política deixa de capturar é uplift × LTV.
+# Lucro esperado da fila = benefício dos VP − dano nos parados contatados − tamanho da fila × custo por contato.
+# Precisão de break-even = custo por contato ÷ valor médio de um VP: abaixo dela, o canal perde dinheiro.
+
+# %%
+from vitaliza import modelo as M
+
+y_a = arena.rotulo.to_numpy().astype(bool)
+p_a = arena.p_lgbm.to_numpy()
+V_a = arena.V.to_numpy()
+ativo_a = ~(arena.publico.eq("P2") & arena.parado).to_numpy()
+u_a = np.where(arena.publico.eq("P1"), ur["uplift_mensal_desafio"], ur["uplift_anual_ativo_desafio"])
+bruto_a = (real.lucro + custo_contato).to_numpy()  # benefício (VP) ou dano (parado), antes do custo do contato
+CANAIS_FILA = {"email_push": ("e-mail + push", c["custo_email"] + c["custo_push"]),
+               "whatsapp": ("WhatsApp", c["custo_whatsapp"]), "ligacao_cs": ("ligação do CS", c["custo_cs"])}
+
+
+def _fila(kk):
+    sel = M._top_k_mask(p_a, w_a, kk)
+    cf = M.confusao(y_a, sel, w_a)
+    n_sel = float(w_a[sel].sum())
+    v_vp = float((u_a * V_a * w_a)[sel & y_a & ativo_a].sum() / max(w_a[sel & y_a].sum(), 1e-9))
+    out = {**cf, "k_populacao": n_sel, "frac_populacao": n_sel / w_a.sum(), "limiar_p": float(p_a[sel].min()),
+           "beneficio_brl": float((bruto_a * w_a)[sel].sum()),
+           "valor_medio_vp_brl": v_vp,
+           "ltv_fn_brl": float((V_a * w_a)[~sel & y_a].sum()),
+           "ganho_nao_capturado_fn_brl": float((u_a * V_a * w_a)[~sel & y_a & ativo_a].sum()),
+           "por_canal": {}}
+    for ch, (nome, cc) in CANAIS_FILA.items():
+        cu = cc + c["custo_fadiga_contato"]
+        out["por_canal"][ch] = {"nome": nome, "custo_contato_brl": cu, "custo_fp_brl": cf["fp"] * cu,
+                                "custo_fila_brl": n_sel * cu, "lucro_brl": out["beneficio_brl"] - n_sel * cu,
+                                "precisao_break_even": cu / v_vp if v_vp > 0 else None}
+    return out
+
+
+FILAS = {"300": 300, "1500": 1500, "3000": 3000}
+tof_pontos = {k: _fila(v) for k, v in FILAS.items()}
+curva_pr = []
+for f in np.unique(np.r_[np.linspace(0.01, 0.1, 10), np.linspace(0.12, 1.0, 45), [v / w_a.sum() for v in FILAS.values()]]):
+    d = _fila(f * w_a.sum())
+    curva_pr.append({"frac": float(f), "k_populacao": d["k_populacao"], "precisao": d["precisao"], "recall": d["recall"],
+                     "limiar_p": d["limiar_p"], **{f"lucro_{ch}_brl": d["por_canal"][ch]["lucro_brl"] for ch in CANAIS_FILA}})
+cpr = pd.DataFrame(curva_pr)
+i_pico = cpr.lucro_email_push_brl.idxmax()
+escolhido = {"canal": "email_push", "frac": float(cpr.frac[i_pico]), "k_populacao": float(cpr.k_populacao[i_pico]),
+             "precisao": float(cpr.precisao[i_pico]), "recall": float(cpr.recall[i_pico]),
+             "lucro_brl": float(cpr.lucro_email_push_brl[i_pico]),
+             "regra": "e-mail + push até o pico do lucro esperado: contato barato favorece o recall; WhatsApp e CS só "
+                      "onde a precisão passa do break-even (no P1/P2, o CS não passa; por isso fica no R, como teste E3)"}
+escolhido["ponto"] = _fila(escolhido["k_populacao"])
+tof = {"fonte": "notebooks/12_regra_pi.py (e): arena_teste.parquet (p_lgbm, peso_ipw), premissas base",
+       "populacao": float(w_a.sum()), "fadiga_brl": c["custo_fadiga_contato"],
+       "valor_vp": "uplift relativo do estrato (desafio) × valor de reter, média ponderada dos VP ativos [H]",
+       "pontos": tof_pontos, "curva": curva_pr, "escolhido": escolhido,
+       "conferencia_08": {k: {"vp_08": R["backtest"]["pontos_operacao"]["total"][f"top_{k}_{'cs' if k == '300' else 'whatsapp'}"]["vp"],
+                              "vp_aqui": tof_pontos[k]["vp"]} for k in ["300", "1500"]},
+       "figura": "outputs/figures/12_precisao_recall.svg"}
+pd.DataFrame({k: {"VP": v["vp"], "FP": v["fp"], "FN": v["fn"], "precisão": v["precisao"], "recall": v["recall"],
+                  **{f"lucro {x['nome']}": x["lucro_brl"] for x in v["por_canal"].values()},
+                  **{f"break-even {x['nome']}": x["precisao_break_even"] for x in v["por_canal"].values()}}
+              for k, v in tof_pontos.items()}).round(3)
+
+# %%
+ROT = {"300": "Top 300 · CS", "1500": "Top 1.500 · WhatsApp", "3000": "Top 3.000 · e-mail + push"}
+dpts = pd.DataFrame([{"ponto": ROT[k], "recall": v["recall"], "precisao": v["precisao"]} for k, v in tof_pontos.items()]
+                    + [{"ponto": "Pico do lucro · e-mail + push", "recall": escolhido["recall"], "precisao": escolhido["precisao"]}])
+be_pr = pd.DataFrame([{"canal": f"break-even {v['nome']}", "y": v["precisao_break_even"]}
+                   for ch, v in tof_pontos["1500"]["por_canal"].items() if ch != "email_push"])
+linha_pr = alt.Chart(cpr).mark_line(strokeWidth=2.5, color=DATA["valor"]).encode(
+    x=alt.X("recall:Q", title="Recall: % de quem sai que entra na fila", axis=alt.Axis(format="%"), scale=alt.Scale(domain=[0, 1])),
+    y=alt.Y("precisao:Q", title="Precisão: % da fila que sairia", axis=alt.Axis(format="%"), scale=alt.Scale(domain=[0, 0.8])))
+pts_pr = alt.Chart(dpts).mark_point(size=90, filled=True, color=INK).encode(x="recall:Q", y="precisao:Q")
+txt_pr = alt.Chart(dpts[dpts.recall < 0.8]).mark_text(align="left", dx=8, dy=-8, fontSize=12, fontWeight=600, color=INK).encode(
+    x="recall:Q", y="precisao:Q", text="ponto:N")
+txt_pr2 = alt.Chart(dpts[dpts.recall >= 0.8]).mark_text(align="right", dx=-4, dy=-12, fontSize=12, fontWeight=600, color=INK).encode(
+    x="recall:Q", y="precisao:Q", text="ponto:N")
+r_be = alt.Chart(be_pr).mark_rule(strokeDash=[5, 4], color=DATA["risco"]).encode(y="y:Q")
+t_be = alt.Chart(be_pr.assign(x=0.5)).mark_text(align="center", dy=-7, fontSize=12, color=DATA["risco"]).encode(
+    x="x:Q", y="y:Q", text="canal:N")
+ch_pr = alt.layer(linha_pr, r_be, t_be, pts_pr, txt_pr, txt_pr2).properties(width=620, height=260, title={
+    "text": "Precisão × recall: o canal caro pede precisão; o barato, recall",
+    "subtitle": ["Fila única P1 + P2 por p̂; linhas tracejadas = precisão mínima para o canal pagar o contato [H]",
+                 "Fonte: outputs/cache/arena_teste.parquet (controle de 31/07, IPW); premissas.json (base)"]})
+viz.save_svg(ch_pr, "12_precisao_recall")
+viz.record("politica", {"trade_off_fila": tof})
+viz.merge_results()
+ch_pr

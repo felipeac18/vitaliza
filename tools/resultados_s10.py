@@ -116,7 +116,44 @@ for chave, f in [("P1", "P1"), ("P2_ativo", "P2")]:
                                   "ganho_total_brl": float(ct.ganho_se_contatar_brl.sum()),
                                   "canal": "e-mail dia 0 + push dia 3"}
 
+# ---- KPIs de retenção da onda (base): saídas evitadas, uplift, LTV de 12 meses e payback (revisão do Grupo 13)
+# saídas evitadas = Σ p̂ × uplift relativo do estrato (p em nível [H]); retidos em 12 meses = × φ; R tem uplift zero no base
+gg = roi.ganho_grupos(roi.agregar_carteira(carteira, score), c)
+_ct = gg[gg.bloco.isin(roi.CONTATADOS)]
+kpis = {"publicos": {}}
+for chave, blocos, up in [("P1_desafio", ["P1d"], "uplift_mensal_desafio"), ("P1_cupom_E1B", ["P1c"], "uplift_mensal_cupom"),
+                          ("P2_ativo", ["P2"], "uplift_anual_ativo_desafio")]:
+    d = _ct[_ct.bloco.isin(blocos)]
+    u = pl.uplift_relativo(c, up)
+    n_, sp = float(d.n.sum()), float(d.soma_p.sum())
+    kpis["publicos"][chave] = {"n": int(n_), "saidas_sem_contato": sp, "saidas_evitadas": u * sp,
+                               "taxa_sem_contato": sp / n_, "taxa_com_contato": sp / n_ * (1 - u),
+                               "uplift_pp": -u * sp / n_ * 100, "uplift_relativo": u,
+                               "retidos_12m": u * sp * c["persistencia_phi"],
+                               "ltv_12m_brl": float((d.valor_retencao * d.n).sum() / n_)}
+_pub = kpis["publicos"].values()
+kpis["total"] = {"contatados_com_efeito": int(sum(x["n"] for x in _pub)),
+                 "saidas_sem_contato": sum(x["saidas_sem_contato"] for x in _pub),
+                 "saidas_evitadas": sum(x["saidas_evitadas"] for x in _pub),
+                 "retidos_12m": sum(x["retidos_12m"] for x in _pub)}
+kpis["total"]["uplift_pp"] = -kpis["total"]["saidas_evitadas"] / kpis["total"]["contatados_com_efeito"] * 100
+kpis["nota"] = ("cenário base, carteira de 30/09; saídas evitadas na janela de 2 meses = p̂ × uplift relativo do estrato [H]; "
+                "retidos em 12 meses = × φ; R (WhatsApp e CS) com efeito zero no base; LTV de 12 meses = valor de reter")
+
+# ---- decisão 74: mensagens pré-geradas que citam nº de treinos anterior à dedup (vão para revisão humana no app)
+_af = CACHE / "mensagens_afetadas_dedup.csv"
+if _af.exists():
+    a = pd.read_csv(_af)
+    m = a["cita_numero_que_muda"].astype(str).str.lower().eq("true")
+    mensagens_dedup = {"n_mensagens": int(len(a)), "afetadas": int(m.sum()), "clientes_afetados": int(a.loc[m, "user_id"].nunique()),
+                       "fatos_mudam": int(a["fatos_mudam"].astype(str).str.lower().eq("true").sum()),
+                       "acao": "revisão humana no app, com o motivo (decisão 74)",
+                       "fonte": "outputs/cache/mensagens_afetadas_dedup.csv"}
+else:
+    mensagens_dedup = None
+
 viz.record("plano_s10", {"faixas_risco": faixas, "fila": fila, "persona_fila": persona_fila, "canal_economia": canal_economia, "peso_morto": peso_morto,
+                         "kpis_retencao": kpis, "mensagens_dedup": mensagens_dedup,
                          "fonte": "tools/resultados_s10.py: carteira_30_09.parquet, score_30_09.parquet, premissas.json (base)"})
 viz.merge_results()
 print("plano_s10 gravado:", {k: fila[k]["n"] for k in fila}, "| peso morto", round(peso_morto["total_peso_morto_brl"]))

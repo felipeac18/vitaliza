@@ -58,7 +58,7 @@ nbs = sorted((REPO / "notebooks").glob("1[0-5]_*.ipynb")) + sorted((REPO / "note
 nbs = sorted(nbs)
 notebooks_pdf.main(TEC / "Vitaliza_S10_Notebooks.pdf", nbs,
                    ("Vitaliza · modelo, decisão e GenAI em código",
-                    "Notebooks executados da Semana 10 (MBA em IA e Dados · Inteli · Módulo 2): backtest, torneio de motores, "
+                    "Notebooks executados da Semana 10 (Grupo 13 · MBA em IA e Dados · Inteli · Módulo 2): backtest, torneio de motores, "
                     "score de produção, regra π, GenAI, experimentos e ROI. Todo número do Plano de Intervenção, do Excel e do "
                     "app vem de outputs/results.json, gravado por estes notebooks."))
 copia(REPO / "docs" / "model_card.md", TEC / "Vitaliza_S10_Model_Card.md")
@@ -74,7 +74,7 @@ subprocess.run(["git", "-C", str(REPO), "archive", "--format=zip", "--prefix=vit
 # 3. Leia-me
 (OUT / "00_LEIA-ME.md").write_text(f"""# Vitaliza · Entrega da Semana 10
 
-MBA em IA e Dados · Inteli · Módulo 2 · Felipe Cordeiro
+**Grupo 13 · MBA em IA e Dados · Inteli · Módulo 2**
 
 ## Onde está cada coisa
 - **App (Marimo no Hugging Face):** https://huggingface.co/spaces/FelipeCordeiro/vitaliza-mod2-mba (privado até a confirmação
@@ -93,6 +93,11 @@ cada motor foi escolhido por teste, não por marca.
 ## Como os números se amarram
 Todo número do PDF, do Excel e do app sai de `outputs/results.json`, gravado pelos notebooks. O Excel tem uma aba
 de checks que confere o próprio P&L contra o Python.
+
+## Privacidade
+As chamadas de IA (OpenRouter) exigem zero retenção e nenhum treino com os dados (`zdr`, `data_collection: deny`, sem
+fallback). A geração ao vivo de mensagens só acontece no app publicado; o lote de 30/09 foi pré-gerado, e as mensagens que
+citam um número de treinos anterior à deduplicação vão para revisão humana.
 """ + ("\n## Pendências deste rascunho\n" + "\n".join(f"- {f}" for f in faltando) + "\n" if faltando else ""), encoding="utf-8")
 print("ok:", {p.name: sorted(x.name for x in p.iterdir()) for p in (OUT, NEG, TEC)})
 print("faltando:", faltando)

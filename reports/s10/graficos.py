@@ -167,6 +167,7 @@ PLANO = {
     "08_shap_global": (_shap, 640),
     "12_curva_lucro_politicas": (_alturas(v0=170, v1=60), ALVO),
     "12_lucro_motores": (None, ALVO),
+    "12_precisao_recall": (_alturas(topo=215), ALVO),
     "12_sensibilidade": (_alturas(topo=230), ALVO),
     "14_poder_experimentos": (_alturas(topo=125), ALVO),
     "15_roi_bootstrap": (_alturas(todos=42), ALVO),

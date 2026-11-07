@@ -24,6 +24,7 @@ def _():
     CART = pd.read_parquet(DATA / "carteira_app.parquet").reset_index(drop=True)
     MSG = pd.read_parquet(DATA / "mensagens.parquet") if (DATA / "mensagens.parquet").exists() else pd.DataFrame()
     MOD = json.loads((DATA / "modelo_app.json").read_text(encoding="utf-8"))
+    PREM = json.loads((DATA / "premissas.json").read_text(encoding="utf-8"))["premissas"]
     C = {"vital": "#00C389", "vital_strong": "#007653", "vital_soft": "#D6F6E9", "pulso": "#FF5A47", "sol": "#FFC83D",
          "asfalto": "#0D1B2A", "ink": "#0D1B2A", "muted": "#4A5A68", "line": "#DCE3DF", "surface": "#F3F6F4",
          "raised": "#FFFFFF", "retencao": "#00876A", "risco": "#C43B15", "valor": "#3A5BD9", "neutro": "#8A939C"}
@@ -52,7 +53,7 @@ def _():
             "legend": {"labelColor": C["ink"], "titleColor": C["muted"], "labelFontSize": 12, "orient": "bottom"},
             "view": {"stroke": None},
             "locale": {"number": {"decimal": ",", "thousands": ".", "grouping": [3], "currency": ["R$ ", ""]}}}})
-    return BASE, C, CART, DATA, MOD, MSG, R, alt, brl, brl_mil, date, json, math, mo, np, num, os, pct, pd
+    return BASE, C, CART, DATA, MOD, MSG, PREM, R, alt, brl, brl_mil, date, json, math, mo, np, num, os, pct, pd
 
 
 @app.cell
@@ -213,7 +214,7 @@ def _(aba, mo):
 
 
 @app.cell
-def _(CANAL_ROT, CART, ESTILO, R, aba, brl, brl_mil, fila, medidor, mo, num, ordem, pct):
+def _(CANAL_ROT, CART, ESTILO, PREM, R, aba, brl, brl_mil, fila, medidor, mo, num, ordem, pct):
     mo.stop(aba.value != "Carteira")
     _res = R["politica"]["carteira_30_09"]["resumo"]
     _fid = {"P1 · mensal": "P1", "P2 · anual ativo": "P2", "R · renovação desligada": "R", "Deixar quieto": "deixar quieto"}[fila.value]
@@ -232,9 +233,11 @@ def _(CANAL_ROT, CART, ESTILO, R, aba, brl, brl_mil, fila, medidor, mo, num, ord
             + "</div>")
     _f = CART[CART.fila == _fid].copy()
     _txt = {"P1": "Mensal com renovação ligada. O desafio grátis é o padrão; um sorteio de 20% recebe cupom (teste E1).",
-            "P2": "Anual com renovação ligada e treinando. O desafio grátis reduziu o desligamento em 3,4 p.p. na campanha de agosto.",
+            "P2": "Anual com renovação ligada e treinando. O desafio grátis reduziu o desligamento em "
+                  f"{num(-PREM['uplift_anual_ativo_desafio']['valor'] * 100, 1)} p.p. na campanha de agosto.",
             "R": "Renovação já desligada. Os canais escassos vão para cá, dentro dos tetos, como testes: ligação do time e WhatsApp.",
-            "deixar quieto": "Anual sem treinar há 2 meses. Qualquer mensagem aumentou o desligamento em 22 p.p.: aqui, o lucro é não contatar."}[_fid]
+            "deixar quieto": "Anual sem treinar há 2 meses. Qualquer mensagem aumentou o desligamento em "
+                             f"{num(PREM['uplift_anual_parado_qualquer']['valor'] * 100)} p.p.: aqui, o lucro é não contatar."}[_fid]
     if _fid == "R":
         _f["_o"] = (_f.acao != "contatar").astype(int)
         _f = _f.sort_values(["_o", "dias_ate_renovacao"])
@@ -281,8 +284,18 @@ def _(CART, aba, mo):
                              "Deixar quieto": "deixar quieto"}, value="P1 · mensal", label="Fila")
     f_persona = mo.ui.dropdown(["Todas"] + sorted(CART.persona.dropna().unique().tolist()), value="Todas", label="Persona")
     f_ctrl = mo.ui.checkbox(label="Incluir controle e holdout", value=False)
-    mo.vstack([mo.Html('<div class="vz-h2">Ficha do cliente</div><p class="vz-lead">Do risco à mensagem: o modelo pontua, '
-                       'a regra π decide canal e oferta, e a IA escreve com guardrails.</p>'),
+    _passo = ('<div style="flex:1;min-width:150px;background:{bg};border-radius:14px;padding:10px 12px;font-size:14px">'
+              '<b style="display:block">{t}</b>{d}</div>')
+    _seta = '<div style="align-self:center;font-weight:800;color:#4A5A68">→</div>'
+    _fluxo = ('<div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px">'
+              + _passo.format(bg="#D6F6E9", t="1 · Persona (negócio)", d="o segmento de uso escolhe o briefing: tom, o que valorizar e o que evitar")
+              + _seta + _passo.format(bg="#E6ECFB", t="2 · Score (modelo)", d="o risco ordena a fila e vira faixa de risco e 3 fatores")
+              + _seta + _passo.format(bg="#F3F6F4", t="3 · Prompt", d="briefing + oferta e canal da π + faixa + fatores + números do treino")
+              + _seta + _passo.format(bg="#D6F6E9", t="4 · Mensagem", d="JSON com guardrails; faixa e fatores nunca aparecem no texto")
+              + "</div>")
+    mo.vstack([mo.Html('<div class="vz-h2">Ficha do cliente</div><p class="vz-lead">Do risco à mensagem: a persona alimenta o '
+                       'briefing da GenAI e o score ordena a fila; a regra π decide canal e oferta, e a IA escreve com guardrails.</p>'
+                       + _fluxo),
                mo.hstack([f_fila, f_persona, f_ctrl], justify="start", wrap=True, gap=1.2)], gap=0.3)
     return f_ctrl, f_fila, f_persona
 
@@ -437,12 +450,19 @@ def _(BASE, C, CANAL_ROT, CART, ESTILO, MSG, R, aba, brl, cliente_id, date, gera
         if _tem_p and _p0 and abs(_p1 - _p0) >= 0.0005:
             _valor += f'<br>Com o re-score: <b>≈ {brl(_g * _p1 / _p0, 2)}</b>. O estrato decide a ação; o risco muda a posição na fila.'
     _plano = _r.get("plano_contato") if isinstance(_r.get("plano_contato"), str) else f"{_canal} no dia 0"
+    try:
+        from vitaliza import mensagens as _mb
+        _bp = _mb.PERSONAS.get(_r.persona) or {}
+    except Exception:  # noqa: BLE001
+        _bp = {}
+    _briefing = (f'<div class="vz-txt" style="margin-top:6px"><b>Briefing da GenAI ({_r.persona}):</b> tom {_bp.get("tom")}; '
+                 f'valorizar {_bp.get("valorizar")}</div>' if _bp else "")
     _decisao_html = (f'<div class="vz-card"><div class="vz-lbl">Decisão da regra π</div>'
                      f'<div style="display:flex;align-items:center;gap:10px;margin:8px 0;flex-wrap:wrap">{icone(_canal)}<div class="vz-big">{_canal}</div>'
                      f'<span class="vz-tag" style="border-color:{_siegel[1]};color:{_siegel[1]}">{_siegel[0]}</span></div>'
                      f'<div class="vz-txt"><b>Oferta:</b> {str(_r.oferta).replace("_", " ")}</div>'
                      f'<div class="vz-txt"><b>Plano de contato:</b> {_plano}</div>'
-                     f'<div class="vz-txt" style="margin-top:6px">{_valor}</div><div class="vz-lead" style="margin-top:8px">{_r.motivo}</div></div>')
+                     f'<div class="vz-txt" style="margin-top:6px">{_valor}</div>{_briefing}<div class="vz-lead" style="margin-top:8px">{_r.motivo}</div></div>')
 
     # ---- mensagens: pré-geradas (principal, alternativa, roteiro CS) ou geradas agora
     _m = MSG[MSG.user_id == cliente_id] if not MSG.empty else MSG
@@ -553,7 +573,7 @@ def _(BASE, C, CANAL_ROT, CART, ESTILO, MSG, R, aba, brl, cliente_id, date, gera
 
 
 @app.cell
-def _(C, R, alt, aba, brl_mil, mo, pct, pd):
+def _(C, R, alt, aba, brl, brl_mil, mo, pct, pd):
     mo.stop(aba.value != "ROI")
     _pol = R["politica"]
     _cart = _pol["carteira_30_09"]
@@ -609,10 +629,36 @@ def _(C, R, alt, aba, brl_mil, mo, pct, pd):
     _card = (f'<div class="vz-card"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px">'
              + "".join(f'<div><div class="vz-lbl">{t}</div><div style="font:800 26px Archivo;font-stretch:80%;margin:4px 0">{v}</div>'
                        f'<div class="vz-lead">{s}</div></div>' for t, v, s in _itens) + "</div></div>")
+    _kp = R["plano_s10"]["kpis_retencao"]
+    _pu, _tt = _kp["publicos"], _kp["total"]
+    _hd = R["experimentos"]["holdout"]["desenhos"]
+
+    def _ppv(x):
+        return f"{x:.1f}".replace(".", ",").replace("-", "−") + " p.p."
+
+    _kpis = pd.DataFrame([
+        {"KPI": "Saídas evitadas em 2 meses (P1 + P2 ativo)", "Meta (base)": f"{_tt['saidas_evitadas']:,.0f}".replace(",", ".") + " de " + f"{_tt['saidas_sem_contato']:,.0f}".replace(",", "."),
+         "Gate · ação": "abaixo de zero em 2 ondas contra o holdout: pausa a política"},
+        {"KPI": "Uplift · P1 com desafio", "Meta (base)": _ppv(_pu["P1_desafio"]["uplift_pp"]) + f" ({pct(_pu['P1_desafio']['taxa_sem_contato'])} → {pct(_pu['P1_desafio']['taxa_com_contato'])})",
+         "Gate · ação": f"menor efeito detectável por onda {_ppv(_hd[0]['mde_pp'])}: leitura em {_hd[0]['ondas_para_80pct']:.0f} ondas"},
+        {"KPI": "Uplift · P2 ativo com desafio", "Meta (base)": _ppv(_pu["P2_ativo"]["uplift_pp"]) + f" ({pct(_pu['P2_ativo']['taxa_sem_contato'])} → {pct(_pu['P2_ativo']['taxa_com_contato'])})",
+         "Gate · ação": f"menor efeito detectável por onda {_ppv(_hd[1]['mde_pp'])}: leitura em {_hd[1]['ondas_para_80pct']:.0f} ondas"},
+        {"KPI": "Uplift · cupom (teste E1-B)", "Meta (base)": _ppv(_pu["P1_cupom_E1B"]["uplift_pp"]),
+         "Gate · ação": "vira regra só se passar no gate de valor esperado do E1"},
+        {"KPI": "LTV de 12 meses de um retido", "Meta (base)": f"P1 {brl(_pu['P1_desafio']['ltv_12m_brl'])} · P2 {brl(_pu['P2_ativo']['ltv_12m_brl'])}",
+         "Gate · ação": "saída de quem foi retido acima do cenário pessimista: rever o LTV"},
+        {"KPI": "Payback de caixa", "Meta (base)": f"mês {_pb.get('base', '—')}", "Gate · ação": "passou de 12 meses: pausa e revisão"},
+        {"KPI": "Lucro da onda", "Meta (base)": brl_mil(_onda["base"]),
+         "Gate · ação": "em 6 meses, a faixa do lucro contra o holdout exclui perda maior que a linha de GenAI"},
+    ])
     mo.vstack([
         mo.Html('<div class="vz-h2">Saber a quem falar e a quem calar vale dinheiro</div>'
                 '<p class="vz-lead">Valor de uma onda depois do custo dos testes. A conta completa, com premissas em azul e checks, '
                 'está no Excel de 6 abas.</p>' + _card),
+        mo.Html('<div class="vz-h2">KPIs de retenção: meta e gate</div><p class="vz-lead">Cada KPI é medido contra o holdout de '
+                '10% e tem um gate que pausa ou escala a política. O R (WhatsApp e ligação) só entra se E2 ou E3 passarem.</p>'),
+        mo.ui.table(_kpis, selection=None, show_column_summaries=False, show_data_types=False, show_download=False,
+                    pagination=False, wrapped_columns=["KPI", "Meta (base)", "Gate · ação"]),
         mo.as_html(_g3), mo.as_html(_g1), mo.as_html(_g4), mo.as_html(_g2),
         mo.Html('<div class="vz-src">Fonte: results.politica (notebook 12), results.roi (notebook 15) e premissas.json. '
                 'GenAI entra como R$ 500/mês. Premissas [H] com faixa no Excel.</div>'),
@@ -632,7 +678,7 @@ def _(C, R, alt, aba, mo, pd):
     _p["auc_cru"] = _p.auc_cru.astype(float)
     _p = _p[["motor", "nome", "auc_cru", "custo_ano", "destaque"]].fillna(0.0)
     _auc = alt.Chart(_p, title=alt.Title("O modelo clássico ordena o risco; os LLMs ficam perto do acaso",
-                                         subtitle="AUC na arena (2.000 clientes fora do tempo; no teste completo, 0,687). 0,5 = moeda")).mark_bar(
+                                         subtitle=f"AUC na arena (2.000 clientes fora do tempo; no teste completo, {R['backtest']['teste']['lgbm']['ipw']['total']['auc']:.3f}".replace(".", ",") + "). 0,5 = moeda")).mark_bar(
         cornerRadiusEnd=6).encode(y=alt.Y("nome:N", sort="-x", title=None),
                                   x=alt.X("auc_cru:Q", title="AUC", scale=alt.Scale(domain=[0, 0.75]), axis=alt.Axis(format=".2f")),
                                   color=alt.Color("destaque:N", legend=None, scale=alt.Scale(
@@ -663,6 +709,62 @@ def _(C, R, alt, aba, mo, pd):
         mo.as_html(_auc + _ref), mo.as_html(_custo), mo.as_html(_ext),
         mo.Html('<div class="vz-src">Fonte: results (torneio_risco, extracao_torneio, genai). LLMs via OpenRouter, sem exemplos '
                 '(zero-shot); Jev pela Decisions API. Custos reais do campo usage.cost.</div>'),
+    ], gap=0.8)
+    return
+
+
+@app.cell
+def _(aba, mo):
+    mo.stop(aba.value != "Modelo de risco")
+    fila_k = mo.ui.radio({"300 · capacidade do CS": "300", "1.500 · teto do WhatsApp": "1500", "3.000 · e-mail + push": "3000"},
+                         value="1.500 · teto do WhatsApp", inline=True, label="Tamanho da fila (os de maior risco primeiro)")
+    canal_k = mo.ui.radio({"E-mail + push": "email_push", "WhatsApp": "whatsapp", "Ligação do CS": "ligacao_cs"},
+                          value="WhatsApp", inline=True, label="Canal")
+    mo.vstack([fila_k, canal_k], gap=0.3)
+    return canal_k, fila_k
+
+
+@app.cell
+def _(C, R, alt, aba, brl, canal_k, fila_k, mo, num, pct, pd):
+    mo.stop(aba.value != "Modelo de risco")
+    _to = R["politica"]["trade_off_fila"]
+    _d = _to["pontos"][fila_k.value]
+    _c = _d["por_canal"][canal_k.value]
+    _cel = ('<td style="padding:10px 14px;text-align:center;border-radius:10px;background:{bg}"><div style="font:800 26px Archivo;'
+            'font-stretch:80%">{v}</div><div style="font-size:12px;color:#4A5A68">{t}</div></td>')
+    _mat = ('<table style="border-collapse:separate;border-spacing:6px"><tr><th></th><th>Sai</th><th>Fica</th></tr>'
+            '<tr><th style="text-align:right">Na fila</th>' + _cel.format(bg="#DDF3EA", v=num(_d["vp"]), t="acerto (VP)")
+            + _cel.format(bg="#FBE7E1", v=num(_d["fp"]), t=f"falso positivo: {brl(_c['custo_contato_brl'], 2)} cada")
+            + '</tr><tr><th style="text-align:right">Fora</th>' + _cel.format(bg="#FFF3D6", v=num(_d["fn"]), t="falso negativo: receita perdida")
+            + _cel.format(bg="#F3F6F4", v=num(_d["vn"]), t="fica, sem contato") + "</tr></table>")
+    _cor = C["retencao"] if _c["lucro_brl"] >= 0 else C["risco"]
+    _kpis = (f'<div class="vz-grid">'
+             f'<div class="vz-card"><div class="vz-lbl">Precisão</div><div class="vz-big">{pct(_d["precisao"], 0)}</div>'
+             f'<div class="vz-lead">da fila sairia; o canal só paga acima de {pct(_c["precisao_break_even"], 1)}</div></div>'
+             f'<div class="vz-card"><div class="vz-lbl">Recall</div><div class="vz-big">{pct(_d["recall"], 0)}</div>'
+             f'<div class="vz-lead">de quem sai entra na fila; fora dela ficam {brl(_d["ltv_fn_brl"])} de LTV</div></div>'
+             f'<div class="vz-card"><div class="vz-lbl">R$ esperado da fila</div><div class="vz-big" style="color:{_cor}">{brl(_c["lucro_brl"])}</div>'
+             f'<div class="vz-lead">benefício dos acertos − {brl(_c["custo_fila_brl"])} de contato e fadiga</div></div></div>')
+    _cv = pd.DataFrame(_to["curva"])
+    _pt = pd.DataFrame([{"recall": _d["recall"], "precisao": _d["precisao"], "rot": fila_k.value}])
+    _be = pd.DataFrame([{"y": _c["precisao_break_even"], "t": f"mínimo para pagar: {_c['nome']}"}])
+    _ch = (alt.Chart(_cv).mark_line(color=C["valor"], strokeWidth=2.5).encode(
+        x=alt.X("recall:Q", title="recall (quem sai e entra na fila)", axis=alt.Axis(format=".0%")),
+        y=alt.Y("precisao:Q", title="precisão (da fila, quem sairia)", axis=alt.Axis(format=".0%"), scale=alt.Scale(domain=[0, 0.8])))
+        + alt.Chart(_be).mark_rule(strokeDash=[5, 4], color=C["risco"]).encode(y="y:Q")
+        + alt.Chart(_pt).mark_point(size=160, filled=True, color=C["ink"]).encode(x="recall:Q", y="precisao:Q")
+        ).properties(width="container", height=260, title=alt.Title("Precisão × recall ao longo da fila",
+                                                                     subtitle="Linha tracejada: precisão mínima para o canal escolhido pagar o contato"))
+    _esc = _to["escolhido"]
+    mo.vstack([
+        mo.Html('<div class="vz-h2">Matriz de confusão e o trade-off em R$</div><p class="vz-lead">Escolha o tamanho da fila e o canal. '
+                'Cada falso positivo custa o contato e a fadiga; cada falso negativo é a receita de quem sai sem ser chamado. '
+                f'A política usa e-mail + push até o pico ({pct(_esc["frac"], 0)} da coorte, recall de {pct(_esc["recall"], 0)}): '
+                'o contato é barato, então vale o recall. A ligação do CS só pagaria com precisão acima de '
+                f'{pct(_to["pontos"]["300"]["por_canal"]["ligacao_cs"]["precisao_break_even"], 0)}.</p>'),
+        mo.Html(f'<div class="vz-grid"><div class="vz-card">{_mat}</div></div>'), mo.Html(_kpis), mo.as_html(_ch),
+        mo.Html('<div class="vz-src">Fonte: results.politica.trade_off_fila (notebook 12, seção e), teste fora do tempo de 31/07 com peso '
+                'IPW; mesmas contagens de backtest.pontos_operacao. Valor de um acerto = efeito do desafio × LTV de 12 meses [H].</div>'),
     ], gap=0.8)
     return
 
@@ -701,12 +803,19 @@ def _(C, R, alt, aba, mo, pct, pd):
     mo.vstack([
         mo.Html('<div class="vz-h2">O risco ordena a fila, e a ponta da fila acerta</div>'
                 '<p class="vz-lead">Backtest com cortes de jan a mai/26; teste em 31/07 só no grupo controle da campanha (IPW). '
-                'AUC 0,687 no teste completo.</p>'),
+                f'AUC {_b["teste"]["lgbm"]["ipw"]["total"]["auc"]:.3f}'.replace(".", ",") + ' no teste completo.</p>'),
         mo.Html('<div class="vz-grid">' + _card("Top 300 · capacidade do CS", _op["top_300_cs"])
                 + _card("Top 1.500 · teto de WhatsApp", _op["top_1500_whatsapp"]) + "</div>"),
         mo.as_html((_lim + _c).properties(width="container", height=300)), mo.as_html(_sh),
         mo.Html('<div class="vz-src">Fonte: outputs/results/backtest.json (teste, pontos_operacao, curva_calibracao, shap_global).</div>'),
     ], gap=0.8)
+    return
+
+
+@app.cell
+def _(mo):
+    mo.Html('<div style="margin:28px 0 8px;text-align:center;font-size:12px;color:#8A939C">'
+            'Grupo 13 · MBA em IA e Dados · Inteli · Módulo 2</div>')
     return
 
 

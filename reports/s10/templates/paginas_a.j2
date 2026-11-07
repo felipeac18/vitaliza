@@ -24,7 +24,7 @@
     </div>
     <h2>Três recomendações</h2>
     <ol style="margin-bottom:2mm">
-      <li><b>Desafio, com custo de caixa zero, para o mensal e o anual ativo.</b> Reduz a saída em {{ pp(-R("campanha.mensal_desafio.efeito"), 1, False) }} no mensal <span class="nsv">(n.s. após Holm)</span> e em {{ pp(-R("campanha.anual_ligado_ativo_desafio.efeito"), 1, False) }} no anual ativo (✓ Holm) <span class="hm">[H]</span>.</li>
+      <li><b>Desafio, com custo de caixa zero, para o mensal e o anual ativo.</b> Reduz a saída em {{ pp(-R("campanha.mensal_desafio.efeito"), 1, False) }} no mensal <span class="nsv">(sem confirmação estatística¹)</span> e em {{ pp(-R("campanha.anual_ligado_ativo_desafio.efeito"), 1, False) }} no anual ativo (confirmado¹) <span class="hm">[H]</span>.</li>
       <li><b>Deixar quieto o anual parado.</b> Qualquer mensagem eleva o desligamento de {{ pct(R("campanha.anual_ligado_parado_qualquer.p_c"), 0) }} para {{ pct(R("campanha.anual_ligado_parado_qualquer.p_t"), 0) }}; calar evita {{ mil(R("politica.dano_evitado.dano_evitado_brl")) }}, valor que não está dentro do realizado abaixo.</li>
       <li><b>Cupom, WhatsApp e ligação do CS só como teste.</b> O E1 tem como objetivo primário medir o resgate r: o cupom só paga com r até {{ pct(R("politica.break_even.r_break_even")) }} (cliques: {{ pct(R("politica.break_even.r_base")) }}). Cada um vira regra pelo gate de valor esperado.</li>
     </ol>
@@ -53,7 +53,7 @@
       <tr><td><b>6 meses</b></td><td>Holdout: o IC do lucro incremental exclui perda maior que a GenAI ({{ brl(P("genai_mes.valor")) }}/mês); senão, revisão.</td></tr>
     </table>
   </div>
-  {{ foot("outputs/results.json (politica.carteira_30_09, roi, experimentos, campanha); premissas.json; decisões 28 a 66. Lucro = p̂ em nível × uplift relativo × valor − custo [H]; pessimista com resgate = 2 × clique observado; resgate de 100% só no estresse de caixa.") }}
+  {{ foot("outputs/results.json (politica.carteira_30_09, roi, experimentos, campanha); premissas.json; decisões 28 a 66. ¹ Correção de Holm para múltiplos testes. Lucro = p̂ × uplift relativo × valor − custo [H]; pessimista com resgate = 2 × clique; resgate de 100% só no estresse de caixa.") }}
 </section>
 
 <!-- 2 · Matriz em 3 camadas -->
@@ -158,25 +158,25 @@
 
 <!-- 5 · Risco -->
 <section class="page">
-  {{ head("Camada do risco",
-    "O risco ordena a fila com AUC " ~ num(R("backtest.teste.lgbm.ipw.total.auc"), 3) ~ " no teste fora do tempo, calibrado e sem LLM no score",
+  {{ head("Camada do risco · 1/2",
+    "O risco ordena a fila: em " ~ pct(R("backtest.teste.lgbm.ipw.total.auc"), 0) ~ " dos pares, quem sai fica à frente de quem fica, num mês que o modelo nunca viu",
     "O modelo vale onde o contato é escasso; a fila que ele ordena é a que o CRM consegue atender.") }}
   <div class="body">
     <table class="tn">
-      <tr><th>Teste completo (31/07, IPW)</th><th class="r">Total [IC95%]</th><th class="r">P1</th><th class="r">P2</th></tr>
-      {% for m, nome in [("logistica", "Regressão logística"), ("arvore", "Árvore"), ("rf", "Random Forest"), ("lgbm", "LightGBM + Platt")] %}
+      <tr><th>Acerto da ordem (AUC¹) · teste de 31/07</th><th class="r">Total [faixa²]</th><th class="r">P1</th><th class="r">P2</th></tr>
+      {% for m, nome in [("logistica", "Regressão logística"), ("arvore", "Árvore"), ("rf", "Random Forest"), ("lgbm", "LightGBM, recalibrado³")] %}
       <tr {% if m == "lgbm" %}class="hl"{% endif %}><td>{{ nome }}</td><td class="r">{{ num(R("backtest.teste." ~ m ~ ".ipw.total.auc"), 3) }} {{ icn(R("backtest.teste." ~ m ~ ".ipw.total.auc_ic.0"), R("backtest.teste." ~ m ~ ".ipw.total.auc_ic.1")) }}</td><td class="r">{{ num(R("backtest.teste." ~ m ~ ".ipw.P1.auc"), 3) }}</td><td class="r">{{ num(R("backtest.teste." ~ m ~ ".ipw.P2.auc"), 3) }}</td></tr>
       {% endfor %}
     </table>
-    <p class="small" style="margin-top:1mm">AUC no braço controle da coorte de 31/07, ponderado por IPW; treino empilhado de janeiro a maio/26.</p>
+    <p class="small" style="margin-top:1mm">Teste no grupo que não recebeu a campanha de agosto, reponderado para representar a base; treino com os cortes de janeiro a maio/26.</p>
     <div style="margin-top:2mm">
       <div class="tight">
         <h2 style="margin-top:0">O que entrou, pela regra fixada antes, e o que o modelo entrega</h2>
         <ul>
-          <li><b>Texto do onboarding e posts:</b> ΔAUC {{ num(R("backtest.vars_texto.dif_auc"), 3) }} {{ icn(R("backtest.vars_texto.dif_auc_ic.0"), R("backtest.vars_texto.dif_auc_ic.1")) }} (decisão 40).</li>
-          <li><b>Canal de cobrança:</b> ΔAUC {{ num(R("backtest.canal.dif_auc"), 3) }} {{ icn(R("backtest.canal.dif_auc_ic.0"), R("backtest.canal.dif_auc_ic.1")) }} (decisão 39).</li>
-          <li><b>Mapas de calor:</b> fora; ΔAUC {{ num(R("treino_final.regra_heatmaps.dif_auc"), 3) }} {{ icn(R("treino_final.regra_heatmaps.dif_auc_ic.0"), R("treino_final.regra_heatmaps.dif_auc_ic.1")) }} inclui zero (decisão 52).</li>
-          <li><b>Operação:</b> ganho sobre a logística ΔAUC {{ num(R("backtest.dif_auc_lgbm_menos_logistica_ipw.dif_auc"), 3) }} {{ icn(R("backtest.dif_auc_lgbm_menos_logistica_ipw.ic.0"), R("backtest.dif_auc_lgbm_menos_logistica_ipw.ic.1")) }}; viés de nível do p̂ no total: {{ num(R("backtest.calibracao_producao.antes.total.vies_pp"), 1) }} p.p. antes do Platt e {{ num(R("backtest.calibracao_producao.oof_global.total.vies_pp"), 1) }} depois; precisão de {{ pct(R("backtest.pontos_operacao.total.top_1500_whatsapp.precisao"), 0) }} no top {{ n(R("politica.carteira_30_09.resumo.teto_whatsapp")) }} (WhatsApp) e {{ pct(R("backtest.pontos_operacao.total.top_300_cs.precisao"), 0) }} no top {{ n(R("politica.carteira_30_09.resumo.teto_cs")) }} (CS).</li>
+          <li><b>Texto do onboarding e posts:</b> entrou; melhora a ordem em {{ num(R("backtest.vars_texto.dif_auc") * 100, 1) }} pontos, com margem que exclui zero (decisão 40).</li>
+          <li><b>Canal de cobrança:</b> entrou; ganho pequeno ({{ num(R("backtest.canal.dif_auc") * 100, 1) }} ponto), mas acima de zero (decisão 39).</li>
+          <li><b>Mapas de calor:</b> ficaram fora; o ganho ({{ num(R("treino_final.regra_heatmaps.dif_auc") * 100, 1) }} ponto) pode ser zero (decisão 52).</li>
+          <li><b>Operação:</b> {{ num(R("backtest.dif_auc_lgbm_menos_logistica_ipw.dif_auc") * 100, 1) }} pontos de ordem acima da regressão logística; o risco médio previsto passava o observado em {{ num(R("backtest.calibracao_producao.antes.total.vies_pp"), 1) }} p.p. e, recalibrado, erra {{ num(R("backtest.calibracao_producao.oof_global.total.vies_pp"), 1) }} p.p.; acerta {{ pct(R("backtest.pontos_operacao.total.top_1500_whatsapp.precisao"), 0) }} nos {{ n(R("politica.carteira_30_09.resumo.teto_whatsapp")) }} primeiros da fila (teto do WhatsApp) e {{ pct(R("backtest.pontos_operacao.total.top_300_cs.precisao"), 0) }} nos {{ n(R("politica.carteira_30_09.resumo.teto_cs")) }} primeiros (CS). Matriz e trade-off em R$ na página seguinte.</li>
         </ul>
       </div>
     </div>
@@ -185,13 +185,49 @@
       <div class="tight">
         <h2 style="margin-top:1mm">Escolhas que protegem a decisão</h2>
         <ul>
-          <li><b>Produção = backtest + Platt</b> (decisão 51): no mesmo controle, o modelo do plano ordena pior, AUC {{ num(R("treino_final.comparacao_auc.1.auc"), 2) }} × {{ num(R("treino_final.comparacao_auc.2.auc"), 2) }}.</li>
-          <li><b>Nenhum LLM no score:</b> AUC zero-shot (arena de {{ n(R("torneio_risco.arena_n")) }}) {{ num([R("torneio_risco.placar.jev.auc_cru"), R("torneio_risco.placar.gpt.auc_cru"), R("torneio_risco.placar.gemini.auc_cru"), R("torneio_risco.placar.haiku.auc_cru")] | min, 2) }} a {{ num([R("torneio_risco.placar.jev.auc_cru"), R("torneio_risco.placar.gpt.auc_cru"), R("torneio_risco.placar.gemini.auc_cru"), R("torneio_risco.placar.haiku.auc_cru")] | max, 2) }} contra {{ num(R("torneio_risco.placar.lgbm.auc_cru"), 2) }} do LightGBM na mesma arena (o teste completo dá {{ num(R("backtest.teste.lgbm.ipw.total.auc"), 3) }}).</li>
+          <li><b>Produção = modelo do backtest, recalibrado</b> (decisão 51): no mesmo teste, o modelo alternativo do plano ordena pior ({{ num(R("treino_final.comparacao_auc.1.auc"), 2) }} × {{ num(R("treino_final.comparacao_auc.2.auc"), 2) }}).</li>
+          <li><b>Nenhum LLM no score:</b> sem exemplos, os LLMs acertam a ordem em {{ pct([R("torneio_risco.placar.jev.auc_cru"), R("torneio_risco.placar.gpt.auc_cru"), R("torneio_risco.placar.gemini.auc_cru"), R("torneio_risco.placar.haiku.auc_cru")] | min, 0) }} a {{ pct([R("torneio_risco.placar.jev.auc_cru"), R("torneio_risco.placar.gpt.auc_cru"), R("torneio_risco.placar.gemini.auc_cru"), R("torneio_risco.placar.haiku.auc_cru")] | max, 0) }} dos pares (moeda = 50%), contra {{ pct(R("torneio_risco.placar.lgbm.auc_cru"), 0) }} do LightGBM na mesma amostra de {{ n(R("torneio_risco.arena_n")) }}.</li>
         </ul>
       </div>
     </div>
   </div>
-  {{ foot("results.json (backtest, treino_final, torneio_risco); figura 08_shap_global. Coorte de teste: ativos em 31/07 não sorteados, peso IPW; treino empilhado de janeiro a maio/26. Platt global refeito no controle (decisão 41).") }}
+  {{ foot("results.json (backtest, treino_final, torneio_risco); figura 08_shap_global (importância SHAP). Notas: ¹ AUC = chance de quem sai receber risco maior que quem fica; pontos = AUC × 100. ² IC95% bootstrap. ³ Platt global refeito no controle (decisão 41). Teste: controle de 31/07, peso IPW; treino de janeiro a maio/26.") }}
+</section>
+
+<!-- 5b · Matriz de confusão e trade-off precisão × recall em R$ -->
+{% set TO = "politica.trade_off_fila." %}
+{% set BE_CS = R(TO ~ "pontos.300.por_canal.ligacao_cs.precisao_break_even") %}
+<section class="page">
+  {{ head("Camada do risco · 2/2 · matriz de confusão em R$",
+    "Contato barato pede recall, contato caro pede precisão: a ligação do CS só pagaria com " ~ pct(BE_CS, 0) ~ " de acerto, e os 300 primeiros da fila acertam " ~ pct(R(TO ~ "pontos.300.precisao"), 0),
+    "Cada falso positivo custa o contato e a fadiga; cada falso negativo é a receita de quem sai sem ser chamado.") }}
+  <div class="body">
+    <div class="grid3" style="margin-bottom:1mm">
+      {% for kq, nome in [("300", "Top 300 · CS"), ("1500", "Top 1.500 · WhatsApp"), ("3000", "Top 3.000 · e-mail")] %}
+      {% set d = R(TO ~ "pontos." ~ kq) %}
+      <div>
+        <table class="cm" style="width:100%">
+          <tr><th style="text-align:left">{{ nome }}</th><th>Sai</th><th>Fica</th></tr>
+          <tr><td style="text-align:left">Na fila</td><td class="vp">{{ n(d.vp) }}</td><td class="fp">{{ n(d.fp) }}</td></tr>
+          <tr><td style="text-align:left">Fora</td><td class="fn">{{ n(d.fn) }}</td><td>{{ n(d.vn) }}</td></tr>
+        </table>
+        <div class="small" style="margin-top:.5mm">precisão <b>{{ pct(d.precisao, 0) }}</b> · recall <b>{{ pct(d.recall, 0) }}</b></div>
+      </div>
+      {% endfor %}
+    </div>
+    {{ fig("12_precisao_recall") }}
+    <table class="tn">
+      <tr><th>Fila · canal</th><th class="r">Precisão · mínima</th><th class="r">Custo dos FP</th><th class="r">LTV dos FN</th><th class="r">Lucro esperado</th></tr>
+      {% for kq, ch, nome in [("300", "ligacao_cs", "Top 300 · ligação do CS"), ("1500", "whatsapp", "Top 1.500 · WhatsApp"), ("3000", "email_push", "Top 3.000 · e-mail + push")] %}
+      {% set d = R(TO ~ "pontos." ~ kq) %}{% set cc = d.por_canal[ch] %}
+      <tr><td>{{ nome }}</td><td class="r">{{ pct(d.precisao, 0) }} · {{ pct(cc.precisao_break_even, 0 if cc.precisao_break_even > 0.1 else 1) }}</td><td class="r">{{ brl(cc.custo_fp_brl) }}</td><td class="r">{{ brl(d.ltv_fn_brl) }}</td><td class="r {{ cor(cc.lucro_brl) }}">{{ brl(cc.lucro_brl) }}</td></tr>
+      {% endfor %}
+      {% set e = R(TO ~ "escolhido.ponto") %}{% set ce = e.por_canal.email_push %}
+      <tr class="hl"><td>Escolhido · e-mail + push até o pico ({{ pct(e.frac_populacao, 0) }} da coorte)</td><td class="r">{{ pct(e.precisao, 0) }} · {{ pct(ce.precisao_break_even, 1) }}</td><td class="r">{{ brl(ce.custo_fp_brl) }}</td><td class="r">{{ brl(e.ltv_fn_brl) }}</td><td class="r">{{ brl(ce.lucro_brl) }}</td></tr>
+    </table>
+    <div class="callout" style="margin-top:2mm"><b>Por que este ponto.</b> Um acerto vale em média {{ brl(R(TO ~ "pontos.1500.valor_medio_vp_brl"), 2) }} (efeito do desafio × LTV de 12 meses) e um erro custa {{ brl(R(TO ~ "pontos.1500.por_canal.email_push.custo_contato_brl"), 2) }} no e-mail com push: vale contatar quase toda a coorte e pegar {{ pct(e.recall, 0) }} de quem sai. No CS, cada erro custa {{ brl(R(TO ~ "pontos.300.por_canal.ligacao_cs.custo_contato_brl"), 2) }} e a fila de 300 perde {{ brl(-R(TO ~ "pontos.300.por_canal.ligacao_cs.lucro_brl")) }}: a ligação sai do P1 e do P2 e vira teste no R (E3). Os {{ n(R(TO ~ "pontos.1500.fn")) }} que saem fora da fila de 1.500 levam {{ mil(R(TO ~ "pontos.1500.ltv_fn_brl")) }} de LTV: por isso a fila longa e barata vence <span class="hm">[H]</span>.</div>
+  </div>
+  {{ foot("results.json (politica.trade_off_fila, backtest.pontos_operacao); notebook 12, seção (e); figura 12_precisao_recall. Pessoas da base representada (peso IPW); fila única P1 + P2 pelo risco; teste de 31/07. Precisão mínima = custo por contato (canal + fadiga [H]) ÷ valor médio de um acerto; LTV dos FN = valor de reter de quem sai fora da fila.") }}
 </section>
 
 <!-- 6 · Persona -->

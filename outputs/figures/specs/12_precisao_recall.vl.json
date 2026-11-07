@@ -1,0 +1,883 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+  "config": {
+    "axis": {
+      "domainColor": "#DCE3DF",
+      "gridColor": "#DCE3DF",
+      "labelColor": "#4A5A68",
+      "labelFont": "Archivo",
+      "labelFontSize": 12,
+      "tickColor": "#DCE3DF",
+      "titleColor": "#4A5A68",
+      "titleFont": "Archivo",
+      "titleFontSize": 12,
+      "titleFontWeight": 600
+    },
+    "background": "#FFFFFF",
+    "font": "Archivo",
+    "header": {
+      "labelColor": "#0D1B2A",
+      "labelFont": "Archivo",
+      "labelFontSize": 13,
+      "titleFontSize": 13
+    },
+    "legend": {
+      "labelColor": "#0D1B2A",
+      "labelFont": "Archivo",
+      "labelFontSize": 12,
+      "titleColor": "#4A5A68",
+      "titleFont": "Archivo",
+      "titleFontSize": 12
+    },
+    "range": {
+      "category": [
+        "#00876A",
+        "#C43B15",
+        "#3A5BD9",
+        "#8A939C"
+      ]
+    },
+    "text": {
+      "color": "#0D1B2A",
+      "font": "Archivo",
+      "fontSize": 12
+    },
+    "title": {
+      "anchor": "start",
+      "color": "#0D1B2A",
+      "font": "Archivo",
+      "fontSize": 18,
+      "fontWeight": 700,
+      "subtitleColor": "#4A5A68",
+      "subtitleFontSize": 13
+    },
+    "view": {
+      "stroke": null
+    }
+  },
+  "datasets": {
+    "data-10286957205387a3ee561995d009d782": [
+      {
+        "canal": "break-even WhatsApp",
+        "x": 0.5,
+        "y": 0.031479604286690624
+      },
+      {
+        "canal": "break-even ligação do CS",
+        "x": 0.5,
+        "y": 0.6470807547819739
+      }
+    ],
+    "data-2bc5f51d6fcb2b7ae8387931c81c7d72": [
+      {
+        "ponto": "Pico do lucro · e-mail + push",
+        "precisao": 0.128671612795641,
+        "recall": 0.9722249554776733
+      }
+    ],
+    "data-3408f08884ceadb8c0b7b2f3f7cde7e8": [
+      {
+        "ponto": "Top 300 · CS",
+        "precisao": 0.4952668993902947,
+        "recall": 0.10879079329200914
+      },
+      {
+        "ponto": "Top 1.500 · WhatsApp",
+        "precisao": 0.30190166441164973,
+        "recall": 0.33336327113394093
+      },
+      {
+        "ponto": "Top 3.000 · e-mail + push",
+        "precisao": 0.21169937067436892,
+        "recall": 0.4683315891261072
+      }
+    ],
+    "data-43fe5bc97f2b5d53bc04dd51cdf07f77": [
+      {
+        "ponto": "Top 300 · CS",
+        "precisao": 0.4952668993902947,
+        "recall": 0.10879079329200914
+      },
+      {
+        "ponto": "Top 1.500 · WhatsApp",
+        "precisao": 0.30190166441164973,
+        "recall": 0.33336327113394093
+      },
+      {
+        "ponto": "Top 3.000 · e-mail + push",
+        "precisao": 0.21169937067436892,
+        "recall": 0.4683315891261072
+      },
+      {
+        "ponto": "Pico do lucro · e-mail + push",
+        "precisao": 0.128671612795641,
+        "recall": 0.9722249554776733
+      }
+    ],
+    "data-8fb715647011e618291ec47e1c0a42eb": [
+      {
+        "canal": "break-even WhatsApp",
+        "y": 0.031479604286690624
+      },
+      {
+        "canal": "break-even ligação do CS",
+        "y": 0.6470807547819739
+      }
+    ],
+    "data-c1d617397e00c7954ebe4b7d184deb93": [
+      {
+        "frac": 0.01,
+        "k_populacao": 115.98902811360492,
+        "limiar_p": 0.5695534101625574,
+        "lucro_email_push_brl": 1589.7860648286098,
+        "lucro_ligacao_cs_brl": -496.85655093514265,
+        "lucro_whatsapp_brl": 1544.550343864304,
+        "precisao": 0.44444027942213205,
+        "recall": 0.03804732927632902
+      },
+      {
+        "frac": 0.020000000000000004,
+        "k_populacao": 232.57405815449735,
+        "limiar_p": 0.4635066017073787,
+        "lucro_email_push_brl": 2961.8913419023174,
+        "lucro_ligacao_cs_brl": -1222.1159642970897,
+        "lucro_whatsapp_brl": 2871.1874592220634,
+        "precisao": 0.45955382468766764,
+        "recall": 0.07888446988787627
+      },
+      {
+        "frac": 0.0257864878803507,
+        "k_populacao": 297.6178566217116,
+        "limiar_p": 0.411807229397761,
+        "lucro_email_push_brl": 3779.8761944114376,
+        "lucro_ligacao_cs_brl": -1574.2690462131545,
+        "lucro_whatsapp_brl": 3663.80523032897,
+        "precisao": 0.4952668993902947,
+        "recall": 0.10879079329200914
+      },
+      {
+        "frac": 0.030000000000000006,
+        "k_populacao": 345.84368944798166,
+        "limiar_p": 0.39660632711257926,
+        "lucro_email_push_brl": 3415.67909131349,
+        "lucro_ligacao_cs_brl": -2806.0488818556996,
+        "lucro_whatsapp_brl": 3280.8000524287772,
+        "precisao": 0.48165502282598066,
+        "recall": 0.12294469806903702
+      },
+      {
+        "frac": 0.04000000000000001,
+        "k_populacao": 464.1458270348227,
+        "limiar_p": 0.3624604762196108,
+        "lucro_email_push_brl": 2701.6298484624895,
+        "lucro_ligacao_cs_brl": -5648.353579893971,
+        "lucro_whatsapp_brl": 2520.612975918909,
+        "precisao": 0.46045785693288477,
+        "recall": 0.15773867689364715
+      },
+      {
+        "frac": 0.05000000000000001,
+        "k_populacao": 581.1804785975605,
+        "limiar_p": 0.33680070756565117,
+        "lucro_email_push_brl": 2895.9141027499736,
+        "lucro_ligacao_cs_brl": -7559.52270722014,
+        "lucro_whatsapp_brl": 2669.253716096925,
+        "precisao": 0.4224505356135395,
+        "recall": 0.1812094068921302
+      },
+      {
+        "frac": 0.06000000000000001,
+        "k_populacao": 696.5995003850592,
+        "limiar_p": 0.3158813663537825,
+        "lucro_email_push_brl": 3867.207441123493,
+        "lucro_ligacao_cs_brl": -8664.617570803723,
+        "lucro_whatsapp_brl": 3595.53363597332,
+        "precisao": 0.4263097569434935,
+        "recall": 0.21918068841522717
+      },
+      {
+        "frac": 0.07,
+        "k_populacao": 813.4072115373081,
+        "limiar_p": 0.3012212933584776,
+        "lucro_email_push_brl": 4085.0659937943988,
+        "lucro_ligacao_cs_brl": -10548.129741761772,
+        "lucro_whatsapp_brl": 3767.8371812948485,
+        "precisao": 0.3997383671339808,
+        "recall": 0.2399814693836519
+      },
+      {
+        "frac": 0.08,
+        "k_populacao": 929.2107781815282,
+        "limiar_p": 0.28854586447653363,
+        "lucro_email_push_brl": 4838.948258382354,
+        "lucro_ligacao_cs_brl": -11877.553641103339,
+        "lucro_whatsapp_brl": 4476.556054891558,
+        "precisao": 0.3757273665715904,
+        "recall": 0.25768012520091904
+      },
+      {
+        "frac": 0.09000000000000001,
+        "k_populacao": 1045.0736537049772,
+        "limiar_p": 0.2752098937538843,
+        "lucro_email_push_brl": 5938.953641921329,
+        "lucro_ligacao_cs_brl": -12861.92138823121,
+        "lucro_whatsapp_brl": 5531.374916976388,
+        "precisao": 0.367457625209884,
+        "recall": 0.2834314371223908
+      },
+      {
+        "frac": 0.1,
+        "k_populacao": 1160.931596094052,
+        "limiar_p": 0.26462446607260454,
+        "lucro_email_push_brl": 6665.038020070564,
+        "lucro_ligacao_cs_brl": -14220.121393661435,
+        "lucro_whatsapp_brl": 6212.2746975938835,
+        "precisao": 0.3516933233153695,
+        "recall": 0.3013454304767446
+      },
+      {
+        "frac": 0.12,
+        "k_populacao": 1394.9515450517297,
+        "limiar_p": 0.24870325528328904,
+        "lucro_email_push_brl": 7369.031248642701,
+        "lucro_ligacao_cs_brl": -17726.147046837916,
+        "lucro_whatsapp_brl": 6825.000146072526,
+        "precisao": 0.30925749375205197,
+        "recall": 0.31840011052335265
+      },
+      {
+        "frac": 0.1289324394017535,
+        "k_populacao": 1496.0922943153216,
+        "limiar_p": 0.2432674300464623,
+        "lucro_email_push_brl": 7871.646005721038,
+        "lucro_ligacao_cs_brl": -19043.054369011596,
+        "lucro_whatsapp_brl": 7288.170010938063,
+        "precisao": 0.30190166441164973,
+        "recall": 0.33336327113394093
+      },
+      {
+        "frac": 0.13999999999999999,
+        "k_populacao": 1626.125002155169,
+        "limiar_p": 0.23827930524106938,
+        "lucro_email_push_brl": 8187.360180817128,
+        "lucro_ligacao_cs_brl": -21066.628607954364,
+        "lucro_whatsapp_brl": 7553.171429976612,
+        "precisao": 0.2850339526371804,
+        "recall": 0.34209315008642555
+      },
+      {
+        "frac": 0.16,
+        "k_populacao": 1860.7834707993757,
+        "limiar_p": 0.22666506590023072,
+        "lucro_email_push_brl": 8755.62125579047,
+        "lucro_ligacao_cs_brl": -24719.8733838903,
+        "lucro_whatsapp_brl": 8029.915702178713,
+        "precisao": 0.2621687146509961,
+        "recall": 0.3600564207995711
+      },
+      {
+        "frac": 0.18,
+        "k_populacao": 2090.561518186453,
+        "limiar_p": 0.2183560840855119,
+        "lucro_email_push_brl": 9171.263377786447,
+        "lucro_ligacao_cs_brl": -28437.938334387847,
+        "lucro_whatsapp_brl": 8355.944385693729,
+        "precisao": 0.24826960982178395,
+        "recall": 0.383071964758267
+      },
+      {
+        "frac": 0.2,
+        "k_populacao": 2326.0142689019413,
+        "limiar_p": 0.2099889283760429,
+        "lucro_email_push_brl": 9951.057546675098,
+        "lucro_ligacao_cs_brl": -31893.939150870825,
+        "lucro_whatsapp_brl": 9043.911981803341,
+        "precisao": 0.23660343197521694,
+        "recall": 0.4061881693683486
+      },
+      {
+        "frac": 0.22,
+        "k_populacao": 2556.5877050995387,
+        "limiar_p": 0.20383880528976164,
+        "lucro_email_push_brl": 9116.413641959625,
+        "lucro_ligacao_cs_brl": -36876.599172781076,
+        "lucro_whatsapp_brl": 8119.344436970805,
+        "precisao": 0.2247881544191344,
+        "recall": 0.4241583033784964
+      },
+      {
+        "frac": 0.24,
+        "k_populacao": 2790.650135054535,
+        "limiar_p": 0.19687070577496762,
+        "lucro_email_push_brl": 10126.851075589459,
+        "lucro_ligacao_cs_brl": -40076.94485404163,
+        "lucro_whatsapp_brl": 9038.49752291819,
+        "precisao": 0.2218761377810342,
+        "recall": 0.45699331299947293
+      },
+      {
+        "frac": 0.257864878803507,
+        "k_populacao": 2997.3677451911417,
+        "limiar_p": 0.19094510281052246,
+        "lucro_email_push_brl": 10503.816144752687,
+        "lucro_ligacao_cs_brl": -43418.829591235946,
+        "lucro_whatsapp_brl": 9334.842724128142,
+        "precisao": 0.21169937067436892,
+        "recall": 0.4683315891261072
+      },
+      {
+        "frac": 0.26,
+        "k_populacao": 3021.0446246533184,
+        "limiar_p": 0.19047556210798217,
+        "lucro_email_push_brl": 10643.551038571426,
+        "lucro_ligacao_cs_brl": -43705.04175894177,
+        "lucro_whatsapp_brl": 9465.343634956633,
+        "precisao": 0.2113409237824064,
+        "recall": 0.47123180786054314
+      },
+      {
+        "frac": 0.28,
+        "k_populacao": 3255.9445603188215,
+        "limiar_p": 0.18519129359233524,
+        "lucro_email_push_brl": 11750.17456060768,
+        "lucro_ligacao_cs_brl": -46824.268079527916,
+        "lucro_whatsapp_brl": 10480.35618208334,
+        "precisao": 0.20683772846066523,
+        "recall": 0.49705061630250835
+      },
+      {
+        "frac": 0.3,
+        "k_populacao": 3486.0012918327748,
+        "limiar_p": 0.18035558496327844,
+        "lucro_email_push_brl": 12355.250804038718,
+        "lucro_ligacao_cs_brl": -50357.9124360329,
+        "lucro_whatsapp_brl": 10995.710300223936,
+        "precisao": 0.2010633905771915,
+        "recall": 0.5173142017159925
+      },
+      {
+        "frac": 0.32,
+        "k_populacao": 3719.3118483430685,
+        "limiar_p": 0.17451011419263093,
+        "lucro_email_push_brl": 13779.525359468977,
+        "lucro_ligacao_cs_brl": -53130.894792222825,
+        "lucro_whatsapp_brl": 12328.99373861518,
+        "precisao": 0.2024528043448272,
+        "recall": 0.5557509914007873
+      },
+      {
+        "frac": 0.33999999999999997,
+        "k_populacao": 3951.733902969578,
+        "limiar_p": 0.1693623245289484,
+        "lucro_email_push_brl": 13819.672563135286,
+        "lucro_ligacao_cs_brl": -57272.02035128743,
+        "lucro_whatsapp_brl": 12278.49634097715,
+        "precisao": 0.1945464945730426,
+        "recall": 0.56742041671946
+      },
+      {
+        "frac": 0.36,
+        "k_populacao": 4187.390807159383,
+        "limiar_p": 0.16473022764827683,
+        "lucro_email_push_brl": 14661.647515594967,
+        "lucro_ligacao_cs_brl": -60669.51310520234,
+        "lucro_whatsapp_brl": 13028.565100802807,
+        "precisao": 0.1921407980032619,
+        "recall": 0.5938228991173241
+      },
+      {
+        "frac": 0.38,
+        "k_populacao": 4417.032435149738,
+        "limiar_p": 0.16014131146078786,
+        "lucro_email_push_brl": 15487.282782514205,
+        "lucro_ligacao_cs_brl": -63975.13072582959,
+        "lucro_whatsapp_brl": 13764.640132805807,
+        "precisao": 0.18850815793139036,
+        "recall": 0.6145462791780212
+      },
+      {
+        "frac": 0.4,
+        "k_populacao": 4650.093914013256,
+        "limiar_p": 0.15556653642141802,
+        "lucro_email_push_brl": 16246.4479695976,
+        "lucro_ligacao_cs_brl": -67408.74154350087,
+        "lucro_whatsapp_brl": 14432.91134313243,
+        "precisao": 0.18420450273042108,
+        "recall": 0.6322019362048197
+      },
+      {
+        "frac": 0.42,
+        "k_populacao": 4884.774043263801,
+        "limiar_p": 0.15012046619214098,
+        "lucro_email_push_brl": 17161.32406552638,
+        "lucro_ligacao_cs_brl": -70715.7609727894,
+        "lucro_whatsapp_brl": 15256.262188653496,
+        "precisao": 0.18120270762086457,
+        "recall": 0.6532854980316868
+      },
+      {
+        "frac": 0.44,
+        "k_populacao": 5115.175888286576,
+        "limiar_p": 0.1457346475313382,
+        "lucro_email_push_brl": 17814.82273761826,
+        "lucro_ligacao_cs_brl": -74207.19149265725,
+        "lucro_whatsapp_brl": 15819.904141186493,
+        "precisao": 0.17705498503804243,
+        "recall": 0.6684402397401369
+      },
+      {
+        "frac": 0.46,
+        "k_populacao": 5349.166423839796,
+        "limiar_p": 0.14176036920303506,
+        "lucro_email_push_brl": 18532.536410885154,
+        "lucro_ligacao_cs_brl": -77698.96755399278,
+        "lucro_whatsapp_brl": 16446.361505587633,
+        "precisao": 0.17461853092081203,
+        "recall": 0.6893984388906367
+      },
+      {
+        "frac": 0.48,
+        "k_populacao": 5580.887665339867,
+        "limiar_p": 0.1384148702736159,
+        "lucro_email_push_brl": 18705.634797908067,
+        "lucro_ligacao_cs_brl": -81694.53430155615,
+        "lucro_whatsapp_brl": 16529.088608425518,
+        "precisao": 0.16881181641874596,
+        "recall": 0.6953444288585323
+      },
+      {
+        "frac": 0.5,
+        "k_populacao": 5815.524294453248,
+        "limiar_p": 0.13355235947305255,
+        "lucro_email_push_brl": 19191.697972910224,
+        "lucro_ligacao_cs_brl": -85429.58408430371,
+        "lucro_whatsapp_brl": 16923.643498073456,
+        "precisao": 0.16543382599982284,
+        "recall": 0.7100796127853484
+      },
+      {
+        "frac": 0.52,
+        "k_populacao": 6046.431999222896,
+        "limiar_p": 0.1298728411666088,
+        "lucro_email_push_brl": 19446.70550348149,
+        "lucro_ligacao_cs_brl": -89328.6061625384,
+        "lucro_whatsapp_brl": 17088.59702378456,
+        "precisao": 0.16043988948653176,
+        "recall": 0.7159874050654318
+      },
+      {
+        "frac": 0.54,
+        "k_populacao": 6281.573639331794,
+        "limiar_p": 0.1269212551425402,
+        "lucro_email_push_brl": 20544.134610216664,
+        "lucro_ligacao_cs_brl": -92461.3751613623,
+        "lucro_whatsapp_brl": 18094.320890877265,
+        "precisao": 0.15936504754696368,
+        "recall": 0.7388484858048052
+      },
+      {
+        "frac": 0.56,
+        "k_populacao": 6511.176740646271,
+        "limiar_p": 0.1242674484480206,
+        "lucro_email_push_brl": 21024.5511881146,
+        "lucro_ligacao_cs_brl": -96111.51837611181,
+        "lucro_whatsapp_brl": 18485.192259262552,
+        "precisao": 0.15616067612382145,
+        "recall": 0.7504556304293789
+      },
+      {
+        "frac": 0.5800000000000001,
+        "k_populacao": 6745.189324093682,
+        "limiar_p": 0.12005579241181957,
+        "lucro_email_push_brl": 22208.593142330712,
+        "lucro_ligacao_cs_brl": -99137.36279811463,
+        "lucro_whatsapp_brl": 19577.969305934177,
+        "precisao": 0.1561369436008745,
+        "recall": 0.7773089590196723
+      },
+      {
+        "frac": 0.6,
+        "k_populacao": 6977.178263263461,
+        "limiar_p": 0.11660779178334177,
+        "lucro_email_push_brl": 23011.68416618388,
+        "lucro_ligacao_cs_brl": -102507.75278992578,
+        "lucro_whatsapp_brl": 20290.58464351113,
+        "precisao": 0.15438115402425673,
+        "recall": 0.7950015176344065
+      },
+      {
+        "frac": 0.62,
+        "k_populacao": 7211.798225484024,
+        "limiar_p": 0.11304557353168938,
+        "lucro_email_push_brl": 23652.34375790611,
+        "lucro_ligacao_cs_brl": -106087.90631855148,
+        "lucro_whatsapp_brl": 20839.74244996734,
+        "precisao": 0.1531204891132652,
+        "recall": 0.81502462499825
+      },
+      {
+        "frac": 0.64,
+        "k_populacao": 7443.748636299153,
+        "limiar_p": 0.10939267818372192,
+        "lucro_email_push_brl": 23827.576744158418,
+        "lucro_ligacao_cs_brl": -110085.46122286335,
+        "lucro_whatsapp_brl": 20924.514776001746,
+        "precisao": 0.1504624114646446,
+        "recall": 0.8266345875521447
+      },
+      {
+        "frac": 0.66,
+        "k_populacao": 7677.839742122485,
+        "limiar_p": 0.10623325962537883,
+        "lucro_email_push_brl": 24220.5981954055,
+        "lucro_ligacao_cs_brl": -113903.73876537802,
+        "lucro_whatsapp_brl": 21226.24069597773,
+        "precisao": 0.14790445646153855,
+        "recall": 0.8381353500522168
+      },
+      {
+        "frac": 0.68,
+        "k_populacao": 7908.306241670494,
+        "limiar_p": 0.10305204146486101,
+        "lucro_email_push_brl": 24528.19765947914,
+        "lucro_ligacao_cs_brl": -117742.23162817306,
+        "lucro_whatsapp_brl": 21443.95822522765,
+        "precisao": 0.14502073909173752,
+        "recall": 0.8464619651567624
+      },
+      {
+        "frac": 0.7,
+        "k_populacao": 8140.911038316446,
+        "limiar_p": 0.09989884882034639,
+        "lucro_email_push_brl": 24847.784688763924,
+        "lucro_ligacao_cs_brl": -121607.20489054895,
+        "lucro_whatsapp_brl": 21672.829383820506,
+        "precisao": 0.14233287128569197,
+        "recall": 0.8552086304495199
+      },
+      {
+        "frac": 0.72,
+        "k_populacao": 8375.009962489283,
+        "limiar_p": 0.09709024263266683,
+        "lucro_email_push_brl": 24956.53409833562,
+        "lucro_ligacao_cs_brl": -125709.89512684658,
+        "lucro_whatsapp_brl": 21690.280212964797,
+        "precisao": 0.13928432822902664,
+        "recall": 0.8609569611520156
+      },
+      {
+        "frac": 0.74,
+        "k_populacao": 8608.235818603422,
+        "limiar_p": 0.09333827664412543,
+        "lucro_email_push_brl": 25651.6972205812,
+        "lucro_ligacao_cs_brl": -129210.46515609436,
+        "lucro_whatsapp_brl": 22294.485251325867,
+        "precisao": 0.13836155145774046,
+        "recall": 0.8790699500845838
+      },
+      {
+        "frac": 0.76,
+        "k_populacao": 8840.99983653671,
+        "limiar_p": 0.08966316614162653,
+        "lucro_email_push_brl": 26846.573915228608,
+        "lucro_ligacao_cs_brl": -132203.0131440668,
+        "lucro_whatsapp_brl": 23398.58397897929,
+        "precisao": 0.1386862543520074,
+        "recall": 0.9049584862044232
+      },
+      {
+        "frac": 0.78,
+        "k_populacao": 9073.206521881279,
+        "limiar_p": 0.08574185740871247,
+        "lucro_email_push_brl": 27479.90938881335,
+        "lucro_ligacao_cs_brl": -135747.07593983086,
+        "lucro_whatsapp_brl": 23941.358845279654,
+        "precisao": 0.13730914957275336,
+        "recall": 0.9195050720826189
+      },
+      {
+        "frac": 0.8,
+        "k_populacao": 9306.482993528896,
+        "limiar_p": 0.08134748776546541,
+        "lucro_email_push_brl": 27815.02402192301,
+        "lucro_ligacao_cs_brl": -139608.60503166183,
+        "lucro_whatsapp_brl": 24185.495654446742,
+        "precisao": 0.135130312455858,
+        "recall": 0.9281800393042451
+      },
+      {
+        "frac": 0.8200000000000001,
+        "k_populacao": 9536.993633589474,
+        "limiar_p": 0.07687416016593504,
+        "lucro_email_push_brl": 27957.572762910047,
+        "lucro_ligacao_cs_brl": -143612.9427053646,
+        "lucro_whatsapp_brl": 24238.14524581015,
+        "precisao": 0.13310057505789216,
+        "recall": 0.9368828306499086
+      },
+      {
+        "frac": 0.84,
+        "k_populacao": 9768.931973052073,
+        "limiar_p": 0.07259526453126994,
+        "lucro_email_push_brl": 28163.600249310344,
+        "lucro_ligacao_cs_brl": -147579.48594589645,
+        "lucro_whatsapp_brl": 24353.71677982004,
+        "precisao": 0.13072018271142813,
+        "recall": 0.9425048357594001
+      },
+      {
+        "frac": 0.86,
+        "k_populacao": 10002.131461971261,
+        "limiar_p": 0.06731301791642899,
+        "lucro_email_push_brl": 28793.92309008832,
+        "lucro_ligacao_cs_brl": -151144.42191077466,
+        "lucro_whatsapp_brl": 24893.09181991953,
+        "precisao": 0.13013135628533268,
+        "recall": 0.9606570408501194
+      },
+      {
+        "frac": 0.88,
+        "k_populacao": 10237.411594997602,
+        "limiar_p": 0.06272002335967916,
+        "lucro_email_push_brl": 28901.532910390233,
+        "lucro_ligacao_cs_brl": -155269.50168361663,
+        "lucro_whatsapp_brl": 24908.942388341165,
+        "precisao": 0.128671612795641,
+        "recall": 0.9722249554776733
+      },
+      {
+        "frac": 0.9,
+        "k_populacao": 10469.936537131827,
+        "limiar_p": 0.05539487989637006,
+        "lucro_email_push_brl": 28803.04252928196,
+        "lucro_ligacao_cs_brl": -159551.11577371962,
+        "lucro_whatsapp_brl": 24719.767279800544,
+        "precisao": 0.12690777294777705,
+        "recall": 0.9806773113809887
+      },
+      {
+        "frac": 0.92,
+        "k_populacao": 10700.913128446104,
+        "limiar_p": 0.04837759783922819,
+        "lucro_email_push_brl": 28608.31785454444,
+        "lucro_ligacao_cs_brl": -163901.10932620097,
+        "lucro_whatsapp_brl": 24434.96173445046,
+        "precisao": 0.12483672774352425,
+        "recall": 0.9859549466862874
+      },
+      {
+        "frac": 0.9400000000000001,
+        "k_populacao": 10933.69523371444,
+        "limiar_p": 0.0404324236724408,
+        "lucro_email_push_brl": 27172.27604173054,
+        "lucro_ligacao_cs_brl": -169524.90121279223,
+        "lucro_whatsapp_brl": 22908.134900581907,
+        "precisao": 0.12355680055469055,
+        "recall": 0.9970741883983991
+      },
+      {
+        "frac": 0.96,
+        "k_populacao": 11167.886513976571,
+        "limiar_p": 0.03056926660524273,
+        "lucro_email_push_brl": 25574.443347850232,
+        "lucro_ligacao_cs_brl": -175335.83503858827,
+        "lucro_whatsapp_brl": 21218.96760739937,
+        "precisao": 0.12096580670184445,
+        "recall": 0.9970741883983991
+      },
+      {
+        "frac": 0.98,
+        "k_populacao": 11399.506562174603,
+        "limiar_p": 0.014757856939402628,
+        "lucro_email_push_brl": 19658.863442667964,
+        "lucro_ligacao_cs_brl": -185418.25961085316,
+        "lucro_whatsapp_brl": 15213.05588341987,
+        "precisao": 0.11885572117016932,
+        "recall": 1.0
+      },
+      {
+        "frac": 1.0,
+        "k_populacao": 11633.999999999998,
+        "limiar_p": 0.007822603018137976,
+        "lucro_email_push_brl": 8729.971168085085,
+        "lucro_ligacao_cs_brl": -200565.6888319149,
+        "lucro_whatsapp_brl": 4192.711168085087,
+        "precisao": 0.11646008023305315,
+        "recall": 1.0
+      }
+    ]
+  },
+  "height": 260,
+  "layer": [
+    {
+      "data": {
+        "name": "data-c1d617397e00c7954ebe4b7d184deb93"
+      },
+      "encoding": {
+        "x": {
+          "axis": {
+            "format": "%"
+          },
+          "field": "recall",
+          "scale": {
+            "domain": [
+              0,
+              1
+            ]
+          },
+          "title": "Recall: % de quem sai que entra na fila",
+          "type": "quantitative"
+        },
+        "y": {
+          "axis": {
+            "format": "%"
+          },
+          "field": "precisao",
+          "scale": {
+            "domain": [
+              0,
+              0.8
+            ]
+          },
+          "title": "Precisão: % da fila que sairia",
+          "type": "quantitative"
+        }
+      },
+      "mark": {
+        "color": "#3A5BD9",
+        "strokeWidth": 2.5,
+        "type": "line"
+      }
+    },
+    {
+      "data": {
+        "name": "data-8fb715647011e618291ec47e1c0a42eb"
+      },
+      "encoding": {
+        "y": {
+          "field": "y",
+          "type": "quantitative"
+        }
+      },
+      "mark": {
+        "color": "#C43B15",
+        "strokeDash": [
+          5,
+          4
+        ],
+        "type": "rule"
+      }
+    },
+    {
+      "data": {
+        "name": "data-10286957205387a3ee561995d009d782"
+      },
+      "encoding": {
+        "text": {
+          "field": "canal",
+          "type": "nominal"
+        },
+        "x": {
+          "field": "x",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "y",
+          "type": "quantitative"
+        }
+      },
+      "mark": {
+        "align": "center",
+        "color": "#C43B15",
+        "dy": -7,
+        "fontSize": 12,
+        "type": "text"
+      }
+    },
+    {
+      "data": {
+        "name": "data-43fe5bc97f2b5d53bc04dd51cdf07f77"
+      },
+      "encoding": {
+        "x": {
+          "field": "recall",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "precisao",
+          "type": "quantitative"
+        }
+      },
+      "mark": {
+        "color": "#0D1B2A",
+        "filled": true,
+        "size": 90,
+        "type": "point"
+      }
+    },
+    {
+      "data": {
+        "name": "data-3408f08884ceadb8c0b7b2f3f7cde7e8"
+      },
+      "encoding": {
+        "text": {
+          "field": "ponto",
+          "type": "nominal"
+        },
+        "x": {
+          "field": "recall",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "precisao",
+          "type": "quantitative"
+        }
+      },
+      "mark": {
+        "align": "left",
+        "color": "#0D1B2A",
+        "dx": 8,
+        "dy": -8,
+        "fontSize": 12,
+        "fontWeight": 600,
+        "type": "text"
+      }
+    },
+    {
+      "data": {
+        "name": "data-2bc5f51d6fcb2b7ae8387931c81c7d72"
+      },
+      "encoding": {
+        "text": {
+          "field": "ponto",
+          "type": "nominal"
+        },
+        "x": {
+          "field": "recall",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "precisao",
+          "type": "quantitative"
+        }
+      },
+      "mark": {
+        "align": "right",
+        "color": "#0D1B2A",
+        "dx": -4,
+        "dy": -12,
+        "fontSize": 12,
+        "fontWeight": 600,
+        "type": "text"
+      }
+    }
+  ],
+  "title": {
+    "subtitle": [
+      "Fila única P1 + P2 por p̂; linhas tracejadas = precisão mínima para o canal pagar o contato [H]",
+      "Fonte: outputs/cache/arena_teste.parquet (controle de 31/07, IPW); premissas.json (base)"
+    ],
+    "text": "Precisão × recall: o canal caro pede precisão; o barato, recall"
+  },
+  "width": 620
+}

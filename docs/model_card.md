@@ -1,14 +1,15 @@
 # Model card · risco de churn da Vitaliza (S10)
 
-**Versão:** S10, 02/11/2026.
-**Responsável:** trilha de tecnologia do grupo (Felipe Cordeiro).
+**Autoria:** Grupo 13 · MBA em IA e Dados · Inteli · Módulo 2.
+**Versão:** S10, 07/11/2026 (com a deduplicação app × relógio, decisão 69, e a revisão do Grupo 13).
+**Responsável:** trilha de tecnologia do Grupo 13 (Felipe Cordeiro).
 **Fonte única dos números:** `outputs/results.json`. Todo número traz a chave entre parênteses. Os prefixos de seção (`backtest.`, `treino_final.`, `politica.`, `genai.`, `campanha.`, `torneio_risco.`, `extracao_torneio.`, `experimentos.`, `roi.`, `base.`) são os blocos desse arquivo.
 
-> **Status:** notebooks 01–15 fechados. A única pendência é do Felipe: conferir 10 rótulos (seção 10, item 1, em `NOTAS_REVISAO_FELIPE.md`).
+> **Status:** notebooks 01–15 fechados e re-rodados com a dedup (09 e 13 não: decisão 71). A única pendência é do Felipe: conferir 10 rótulos (seção 10, item 1, em `NOTAS_REVISAO_FELIPE.md`).
 
 > **Score de produção (decisão 51).** É o LightGBM do backtest (cortes jan–mai/26, com texto e canal) mais o Platt de produção refeito no controle de 31/07, com horizonte de 60 dias (`treino_final.producao`). O "treino final" do plano (coorte de 31/07, sorteados, braço como covariável, 50 dias) virou exibição de robustez, porque ordena pior no mesmo controle e rótulo:
-> - AUC de 0,627 contra 0,689;
-> - diferença de −0,062 [−0,086; −0,039] (`treino_final.robustez.modelo_backtest.dif_auc_final_menos_backtest`, `treino_final.robustez.modelo_backtest.dif_auc_ic`).
+> - AUC de 0,625 contra 0,690;
+> - diferença de −0,066 [−0,089; −0,042] (`treino_final.robustez.modelo_backtest.dif_auc_final_menos_backtest`, `treino_final.robustez.modelo_backtest.dif_auc_ic`).
 
 ---
 
@@ -40,6 +41,9 @@
 | Carteira pontuada em 30/09: P1 · P2 · R | 6.107 · 6.396 · 2.250 | `base.publico_P1`, `base.publico_P2`, `base.publico_R` |
 
 - **Regra das variáveis.** Toda variável usa só dado anterior ao corte. Fusos em BRT (decisões 1 e 2).
+- **Qualidade: deduplicação app × relógio (decisão 69).** O mesmo treino aparecia duas vezes, gravado no app e importado do relógio: mesmo usuário, tipo e duração, início a até 5 minutos, com o Garmin já em BRT. Fica o registro do relógio e sai a cópia do app: 9.383 linhas de 1.254.475 (5.199 Garmin, 4.184 Apple Health; 4.942 contas). A contagem é a mesma com janela de 2 ou 5 minutos (`qualidade.dedup_atividades`).
+  - Os pares caem no mesmo dia: dias ativos não mudam; treinos e minutos caem ~3,7% em ~13% dos assinantes.
+  - Efeito no modelo: AUC de 0,689 no teste e onda de R$ 31,3 mil no base, quase iguais aos de antes (`backtest.teste.lgbm.ipw.total.auc`, `roi.lucro_cenarios_brl.base`). Todo número deste card é do `results.json` depois da dedup.
 - **Teste de leakage na CI.** Status, variáveis, texto e rótulo não mudam quando o dado posterior ao corte é apagado (`tests/test_leakage.py`).
 - **Fora do modelo.**
   - O braço da campanha nunca é variável (`test_braco_da_campanha_nao_e_feature`).
@@ -57,7 +61,7 @@
 - O anual só expira na renovação.
 - Com o rótulo "saiu em 60 dias", 84% dos anuais teriam rótulo vazio por construção (`base.anual_rotulo_60d_vazio_pct`). A AUC sairia inflada.
 
-**Modelo único com indicador de público.** A escolha veio da validação: um modelo com `publico_P2` deu AUC de 0,675, contra 0,672 com um modelo por público (`backtest.validacao.um_ou_por_publico`).
+**Modelo único com indicador de público.** A escolha veio da validação: um modelo com `publico_P2` deu AUC de 0,674, contra 0,672 com um modelo por público (`backtest.validacao.um_ou_por_publico`).
 
 ## 4. Desenho do backtest: IPW e os 254
 
@@ -73,7 +77,7 @@
   - Os 54 de P1/P2 têm todos rótulo 1 (`backtest.os_254.rotulo_1_P1_P2`).
   - Sem eles, a taxa da coorte cai 0,41 p.p. (`backtest.taxa_base.total.efeito_254_pp`).
 - **Sensibilidade.**
-  - Com os 254 somados ao controle, a AUC do LightGBM vai a 0,691 (`backtest.sensibilidade_254.lgbm.auc_controle_mais_254`).
+  - Com os 254 somados ao controle, a AUC do LightGBM vai a 0,692 (`backtest.sensibilidade_254.lgbm.auc_controle_mais_254`).
   - A p̂ média deles é de 0,296 (`backtest.sensibilidade_254.lgbm.p_media_nos_254`): o modelo os teria posto no topo da fila.
 - **Sem peso.** Tudo é reportado também sem peso (`backtest.teste.*.sem_peso`); as conclusões não mudam.
 
@@ -83,23 +87,23 @@
 
 | Modelo | AUC [IC95%] | Brier [IC95%] | Lift no decil do topo | Chave |
 |---|---|---|---|---|
-| Logística | 0,634 [0,601; 0,668] | 0,101 [0,093; 0,108] | 2,33 | `backtest.teste.logistica.ipw.total` |
-| Árvore | 0,648 [0,620; 0,677] | 0,100 [0,092; 0,107] | 1,99 | `backtest.teste.arvore.ipw.total` |
-| Random Forest | 0,667 [0,636; 0,697] | 0,099 [0,092; 0,106] | 2,72 | `backtest.teste.rf.ipw.total` |
-| **LightGBM (escolhido)** | **0,687 [0,656; 0,718]** | **0,098 [0,091; 0,105]** | **2,96** | `backtest.teste.lgbm.ipw.total`, `backtest.modelo_escolhido` |
+| Logística | 0,634 [0,601; 0,667] | 0,101 [0,093; 0,108] | 2,33 | `backtest.teste.logistica.ipw.total` |
+| Árvore | 0,647 [0,618; 0,677] | 0,100 [0,092; 0,107] | 1,99 | `backtest.teste.arvore.ipw.total` |
+| Random Forest | 0,668 [0,638; 0,697] | 0,099 [0,092; 0,106] | 2,71 | `backtest.teste.rf.ipw.total` |
+| **LightGBM (escolhido)** | **0,688 [0,658; 0,720]** | **0,098 [0,090; 0,104]** | **3,02** | `backtest.teste.lgbm.ipw.total`, `backtest.modelo_escolhido` |
 
-- **LightGBM × logística:** +0,053 de AUC [0,032; 0,076] (`backtest.dif_auc_lgbm_menos_logistica_ipw`).
+- **LightGBM × logística:** +0,055 de AUC [0,033; 0,077] (`backtest.dif_auc_lgbm_menos_logistica_ipw`).
 - **Resumo do LightGBM:**
   - PR-AUC de 0,265 (`backtest.teste.lgbm.ipw.total.pr_auc`);
-  - o decil do topo captura 29,6% dos que saem (`backtest.teste.lgbm.ipw.total.captura_top10`);
-  - sem peso, a AUC é de 0,688 (`backtest.teste.lgbm.sem_peso.total.auc`).
+  - o decil do topo captura 30,1% dos que saem (`backtest.teste.lgbm.ipw.total.captura_top10`);
+  - sem peso, a AUC é de 0,689 (`backtest.teste.lgbm.sem_peso.total.auc`).
 
 ### 5.2 Por público (LightGBM, IPW)
 
 | Público | n | AUC [IC95%] | PR-AUC | Lift no topo 10% | Chave |
 |---|---|---|---|---|---|
-| P1 | 1.371 | 0,693 [0,649; 0,737] | 0,298 | 3,11 | `backtest.teste.lgbm.ipw.P1` |
-| P2 | 1.578 | 0,680 [0,641; 0,724] | 0,241 | 2,48 | `backtest.teste.lgbm.ipw.P2` |
+| P1 | 1.371 | 0,695 [0,652; 0,739] | 0,296 | 3,05 | `backtest.teste.lgbm.ipw.P1` |
+| P2 | 1.578 | 0,681 [0,641; 0,725] | 0,239 | 2,53 | `backtest.teste.lgbm.ipw.P2` |
 
 ### 5.3 Pontos de operação
 
@@ -107,14 +111,14 @@ Os pontos de operação seguem os tetos do enunciado. As contagens são de pesso
 
 | Ponto | Limiar de p̂ | Precisão [IC95%] | Recall [IC95%] | VP · FP · FN | Chave |
 |---|---|---|---|---|---|
-| Top 300 (teto de CS) | 0,41 | 49% [38%; 61%] | 10,9% [8,3%; 13,3%] | 147 · 151 · 1.208 | `backtest.pontos_operacao.total.top_300_cs` |
-| Top 1.500 (teto de WhatsApp) | 0,24 | 30% [26%; 36%] | 33,6% [28,9%; 38,5%] | 456 · 1.043 · 899 | `backtest.pontos_operacao.total.top_1500_whatsapp` |
-| Top 10% | 0,27 | 34% [29%; 41%] | 29,6% [26,0%; 34,4%] | 401 · 761 · 954 | `backtest.pontos_operacao.total.decis.top_10pct` |
-| Top 30% | 0,18 | 20% [18%; 23%] | 52,6% [47,4%; 57,4%] | 712 · 2.775 · 643 | `backtest.pontos_operacao.total.decis.top_30pct` |
+| Top 300 (teto de CS) | 0,41 | 50% [37%; 60%] | 10,9% [8,2%; 13,3%] | 147 · 150 · 1.207 | `backtest.pontos_operacao.total.top_300_cs` |
+| Top 1.500 (teto de WhatsApp) | 0,24 | 30% [26%; 35%] | 33,3% [29,0%; 38,2%] | 452 · 1.044 · 903 | `backtest.pontos_operacao.total.top_1500_whatsapp` |
+| Top 10% | 0,26 | 35% [29%; 41%] | 30,1% [26,0%; 34,4%] | 408 · 753 · 947 | `backtest.pontos_operacao.total.decis.top_10pct` |
+| Top 30% | 0,18 | 20% [17%; 23%] | 51,7% [46,8%; 57,0%] | 701 · 2.785 · 654 | `backtest.pontos_operacao.total.decis.top_30pct` |
 
 - **Por público, no top 300**
-  - P1: precisão de 44% [33%; 57%] e recall de 17,8% (`backtest.pontos_operacao.P1.top_300_cs`).
-  - P2: precisão de 37% [27%; 49%] e recall de 17,8% (`backtest.pontos_operacao.P2.top_300_cs`).
+  - P1: precisão de 46% [33%; 57%] e recall de 18,4% (`backtest.pontos_operacao.P1.top_300_cs`).
+  - P2: precisão de 38% [27%; 49%] e recall de 18,3% (`backtest.pontos_operacao.P2.top_300_cs`).
 - **Trade-off precisão × recall.**
   - Em canal escasso e caro, como CS e WhatsApp, vale a precisão: cada contato errado gasta capacidade.
   - Em canal de custo zero (push do desafio), vale o recall, limitado só pelo "não perturbe" do anual parado, que o estrato decide.
@@ -122,17 +126,42 @@ Os pontos de operação seguem os tetos do enunciado. As contagens são de pesso
 
   | Contato | Lucro da π | Só estrato, sem modelo | Ganho do modelo sobre o estrato |
   |---|---|---|---|
-  | 10% da base | R$ 11,1 mil | R$ 4,4 mil | R$ 6,6 mil |
-  | 20% da base | R$ 17,5 mil | R$ 8,1 mil | R$ 9,5 mil |
-  | Contato escasso (10,2%, teto de WhatsApp) | R$ 12,3 mil | R$ 3,9 mil | R$ 8,4 mil |
-  | Pico da curva | R$ 40,0 mil | R$ 40,0 mil | R$ 19 |
+  | 10% da base | R$ 11,5 mil | R$ 4,4 mil | R$ 7,0 mil |
+  | 20% da base | R$ 17,7 mil | R$ 8,1 mil | R$ 9,6 mil |
+  | Contato escasso (10,2%, teto de WhatsApp) | R$ 12,7 mil | R$ 3,9 mil | R$ 8,8 mil |
+  | Pico da curva | R$ 40,0 mil | R$ 40,0 mil | R$ 21 |
 
   Chaves das linhas: `.10pct`, `.20pct`, `.escasso` e `.pico`.
 
   **Leitura**
   - No pico, quase todo elegível é contatado e o ganho vem do estrato.
-  - O modelo paga quando o contato é escasso ou quando a fadiga encurta a fila (decisão 56). Com fadiga pessimista de R$ 2,00, o pico cai para 84% da base e R$ 24,4 mil (`politica.onde_o_modelo_paga.fadiga`).
-  - **Ponto escolhido:** pico do lucro esperado (ganho marginal > 0, `politica.regra.corte`). Na carteira de 30/09, isso dá 11.633 contatados (`politica.carteira_30_09.resumo.contatados`).
+  - O modelo paga quando o contato é escasso ou quando a fadiga encurta a fila (decisão 56). Com fadiga pessimista de R$ 2,00, o pico cai para 85% da base e R$ 24,4 mil (`politica.onde_o_modelo_paga.fadiga`).
+  - **Ponto escolhido:** pico do lucro esperado (ganho marginal > 0, `politica.regra.corte`). Na carteira de 30/09, isso dá 11.634 contatados (`politica.carteira_30_09.resumo.contatados`).
+
+### 5.4 Matriz de confusão e trade-off precisão × recall em R$
+
+Fonte: `politica.trade_off_fila` (notebook 12, seção (e)), na mesma arena e com o mesmo score dos pontos de operação (as contagens batem com `backtest.pontos_operacao`, conferido em `.conferencia_08`). Fila única P1 + P2 pelo p̂; pessoas da população representada pelo IPW. Figura: `outputs/figures/12_precisao_recall.svg`.
+
+- **Falso positivo** (contatado que ficaria): custa o canal mais a fadiga [H].
+- **Falso negativo** (sai sem contato): perde o LTV de 12 meses (valor de reter); a parte que a política poderia capturar é uplift × LTV.
+- **Verdadeiro positivo:** vale, em média, uplift relativo do estrato × LTV, R$ 28,59 na fila de 1.500 (`.pontos.1500.valor_medio_vp_brl`) [H].
+- **Precisão mínima** para o canal pagar = custo por contato ÷ valor médio de um VP.
+
+| Fila · canal | VP · FP · FN · VN | Precisão · recall | Custo por contato | Precisão mínima | Custo dos FP | LTV dos FN | Lucro esperado |
+|---|---|---|---|---|---|---|---|
+| Top 300 · ligação do CS | 147 · 150 · 1.207 · 10.129 | 50% · 11% | R$ 18,50 | 65,7% | R$ 2.779 | R$ 143.308 | −R$ 1.574 |
+| Top 1.500 · WhatsApp | 452 · 1.044 · 903 · 9.235 | 30% · 33% | R$ 0,90 | 3,1% | R$ 940 | R$ 105.861 | R$ 7.288 |
+| Top 3.000 · e-mail + push | 635 · 2.363 · 720 · 7.916 | 21% · 47% | R$ 0,51 | 1,7% | R$ 1.205 | R$ 82.844 | R$ 10.504 |
+| **Escolhido:** e-mail + push até o pico (88% da coorte) | 1.317 · 8.920 · 38 · 1.359 | 13% · 97% | R$ 0,51 | 1,5% | R$ 4.549 | R$ 3.841 | R$ 28.902 |
+
+Chaves: `politica.trade_off_fila.pontos.<300|1500|3000>` (`vp`, `fp`, `fn`, `vn`, `precisao`, `recall`, `ltv_fn_brl`, `por_canal.<canal>.custo_fp_brl`, `.precisao_break_even`, `.lucro_brl`) e `politica.trade_off_fila.escolhido`.
+
+**Por que este ponto de operação**
+- No e-mail com push, um erro custa R$ 0,51 e um acerto vale ~R$ 29: a precisão mínima é 1,8%. Vale ir fundo na fila e privilegiar o **recall**: no pico, 97% de quem sai é contatado, com precisão de 13%.
+- Na ligação do CS, cada erro custa R$ 18,50: a precisão mínima é 66%, e os 300 primeiros acertam 50%. A fila de 300 perde R$ 1.574; por isso o CS sai do P1 e do P2 e vira teste no R (E3).
+- O WhatsApp pagaria na fila de 1.500 (precisão mínima de 3,1%), mas o e-mail com push rende mais nas mesmas pessoas (R$ 7.872 contra R$ 7.288) e o efeito do WhatsApp no P1/P2 nunca foi medido. Ele fica com o R, como teste E2.
+- Os 903 que saem fora da fila de 1.500 levam R$ 105.861 de LTV: é o custo do falso negativo que empurra a política para a fila longa e barata.
+- A conta usa a mesma premissa de valor da π (p em nível, φ, k, fadiga): é hipótese [H], e os experimentos e o holdout a confirmam ou não.
 
 ## 6. Calibração
 
@@ -140,7 +169,7 @@ Os pontos de operação seguem os tetos do enunciado. As contagens são de pesso
 - **No teste, com o Platt do treino, o modelo superestima o risco**
   - O viés de nível é de +3,8 p.p. no total (`backtest.calibracao_producao.antes.total.vies_pp`).
   - Por público: +5,2 p.p. no P1 e +2,5 p.p. no P2 (`backtest.calibracao_producao.antes.P1.vies_pp`, `backtest.calibracao_producao.antes.P2.vies_pp`).
-  - ECE: 0,052 no P1 e 0,034 no P2 (`backtest.ece_teste_ipw.lgbm`).
+  - ECE: 0,052 no P1 e 0,026 no P2 (`backtest.ece_teste_ipw.lgbm`).
 - **Causa testada e descartada: sazonalidade do treino**
   - Os cortes de 2025 não reduzem o viés (`backtest.sensibilidade_sazonal.reduz_vies`): com o ano de 2025 no treino, o viés fica em +4,1 p.p. (`backtest.sensibilidade_sazonal.vies_total_pp.B_ano_2025`).
   - A leitura [H] é de deslocamento depois do reajuste de mar–mai (`backtest.sensibilidade_sazonal.recomendacao`).
@@ -148,14 +177,14 @@ Os pontos de operação seguem os tetos do enunciado. As contagens são de pesso
   - Platt global refeito no controle da coorte de 31/07 com pesos IPW, avaliado fora da dobra (`backtest.calibracao_producao.nota`, `backtest.calibracao_producao.escolha`).
   - Viés total: 0,0 p.p. (`backtest.calibracao_producao.oof_global.total.vies_pp`).
   - Por público: +0,7 p.p. no P1 e −0,6 p.p. no P2 (`backtest.calibracao_producao.oof_global.P1.vies_pp`, `backtest.calibracao_producao.oof_global.P2.vies_pp`).
-  - ECE: 0,019 (`backtest.calibracao_producao.oof_global.total.ece`).
-  - A ordenação não muda: AUC de 0,686 (`backtest.calibracao_producao.oof_global.total.auc`).
+  - ECE: 0,021 (`backtest.calibracao_producao.oof_global.total.ece`).
+  - A ordenação não muda: AUC de 0,688 (`backtest.calibracao_producao.oof_global.total.auc`).
 - **Curva de calibração por decil:** `backtest.curva_calibracao`, com o gráfico no notebook 08.
-- **Pontuação de 30/09.** Usa o Platt de produção com a = −1,021 e b = 0,321 (`treino_final.producao.coeficientes_platt`).
+- **Pontuação de 30/09.** Usa o Platt de produção com a = −1,051 e b = 0,273 (`treino_final.producao.coeficientes_platt`).
   - p̂ média: 14,4% no P1 e 9,3% no P2 (`treino_final.producao.p_medio_por_publico.producao_60d`).
 - **Robustez: modelo do plano (50 dias)**
-  - Platt no controle fora da dobra: viés de 0,0 p.p. no total, −1,6 p.p. no P1 e +1,4 p.p. no P2 (`treino_final.calibracao.controle_oof`).
-  - Correlação de ordem com o score de produção em 30/09: 0,58 (`treino_final.producao.spearman_p_producao_vs_plano.total`).
+  - Platt no controle fora da dobra: viés de 0,0 p.p. no total, −1,7 p.p. no P1 e +1,5 p.p. no P2 (`treino_final.calibracao.controle_oof`).
+  - Correlação de ordem com o score de produção em 30/09: 0,60 (`treino_final.producao.spearman_p_producao_vs_plano.total`).
 
 ## 7. Erros por plano e canal
 
@@ -163,21 +192,21 @@ Os números abaixo usam o LightGBM no teste com o Platt do treino, ou seja, **an
 
 | Público | Canal | n | Taxa obs. | p̂ média | Calib. (p.p.) | AUC |
 |---|---|---|---|---|---|---|
-| P1 | App Store | 520 | 10,4% | 16,8% | +6,4 | 0,666 |
-| P1 | Google Play | 435 | 14,0% | 18,9% | +5,0 | 0,706 |
-| P1 | Web cartão | 254 | 17,0% | 21,4% | +4,3 | 0,637 |
-| P1 | Web Pix | 162 | 16,1% | 19,9% | +3,9 | 0,762 |
-| P2 | App Store | 590 | 8,7% | 10,9% | +2,2 | 0,681 |
-| P2 | Google Play | 544 | 9,7% | 13,4% | +3,7 | 0,691 |
+| P1 | App Store | 520 | 10,4% | 16,8% | +6,3 | 0,670 |
+| P1 | Google Play | 435 | 14,0% | 18,9% | +5,0 | 0,704 |
+| P1 | Web cartão | 254 | 17,0% | 21,4% | +4,3 | 0,645 |
+| P1 | Web Pix | 162 | 16,1% | 19,9% | +3,8 | 0,755 |
+| P2 | App Store | 590 | 8,7% | 11,0% | +2,3 | 0,681 |
+| P2 | Google Play | 544 | 9,7% | 13,3% | +3,6 | 0,695 |
 | P2 | Web cartão | 309 | 12,9% | 14,1% | +1,2 | 0,648 |
-| P2 | Web Pix | 135 | 10,5% | 12,7% | +2,2 | 0,658 |
+| P2 | Web Pix | 135 | 10,5% | 12,7% | +2,1 | 0,666 |
 
 **Leitura**
 - O excesso de risco é maior nas lojas (App Store e Google Play) do mensal.
 - A ordenação é pior no web cartão, nos dois públicos.
 - Os grupos de Web Pix são pequenos (n de 135 a 162): os ICs são largos.
 
-**Por persona** (`backtest.erros_persona`). O modelo superestima todas as personas. O maior excesso é em "Perdendo o ritmo": p̂ média de 21,7% contra 15,4% observados.
+**Por persona** (`backtest.erros_persona`). O modelo superestima todas as personas. O maior excesso é em "Perdendo o ritmo": p̂ média de 21,6% contra 15,4% observados.
 
 **Depois da calibração de produção.**
 - O nível é corrigido por público: +0,7 p.p. no P1 e −0,6 p.p. no P2 (`backtest.calibracao_producao.oof_global`).
@@ -190,11 +219,11 @@ Os números abaixo usam o LightGBM no teste com o Platt do treino, ou seja, **an
 
 | Motor | AUC crua | Δ AUC vs LightGBM [IC95%] | Ganho empilhado [IC95%] | US$ por mil | Latência p50 (s) | R$ por ano (re-score diário) |
 |---|---|---|---|---|---|---|
-| **LightGBM** | **0,699** | — | — | 0 | local | 0 |
-| Jev 1.14 (Decisions API) | 0,535 | −0,164 [−0,208; −0,122] | −0,010 [−0,021; −0,000] | 0,040 | 1,8 | 1.174 |
-| GPT-6 Luna | 0,548 | −0,151 [−0,192; −0,113] | −0,003 [−0,010; 0,004] | 0,173 | 3,7 | 5.110 |
-| Gemini 3.1 Flash Lite | 0,526 | −0,173 [−0,217; −0,130] | −0,001 [−0,008; 0,005] | 0,210 | 1,4 | 6.211 |
-| Claude Haiku 5.5 | 0,562 | −0,137 [−0,175; −0,101] | −0,007 [−0,014; −0,001] | 0,187 | 2,1 | 5.532 |
+| **LightGBM** | **0,700** | — | — | 0 | local | 0 |
+| Jev 1.14 (Decisions API) | 0,535 | −0,165 [−0,209; −0,123] | −0,010 [−0,021; −0,000] | 0,040 | 1,8 | 1.174 |
+| GPT-6 Luna | 0,548 | −0,152 [−0,194; −0,115] | −0,003 [−0,010; 0,004] | 0,173 | 3,7 | 5.110 |
+| Gemini 3.1 Flash Lite | 0,526 | −0,174 [−0,219; −0,131] | −0,001 [−0,008; 0,005] | 0,210 | 1,4 | 6.211 |
+| Claude Haiku 5.5 | 0,562 | −0,138 [−0,175; −0,102] | −0,007 [−0,014; −0,001] | 0,187 | 2,1 | 5.532 |
 
 Fonte: `torneio_risco.placar.<motor>`, com os campos `auc_cru`, `dif_auc_vs_lgbm`, `ic_dif_auc_vs_lgbm`, `ganho_empilhado`, `ic_ganho_empilhado`, `usd_por_mil`, `lat_p50_s` e `brl_por_ano_base_diario`.
 
@@ -220,10 +249,10 @@ Fonte: `torneio_risco.placar.<motor>`, com os campos `auc_cru`, `dif_auc_vs_lgbm
 
 **Lucro líquido da π por motor** (critério final da decisão 31, `politica.torneio_lucro.placar`, bootstrap B = 1.000). O custo de inferência já está descontado.
 - **Com contato escasso** (10,2% da base, `politica.torneio_lucro.fracao_contato_escasso`):
-  - LightGBM: R$ 12,3 mil [9,9; 15,5].
+  - LightGBM: R$ 12,7 mil [9,9; 15,4].
   - Jev: R$ 5,8 mil. GPT: R$ 5,0 mil. Gemini: R$ 4,6 mil. Haiku: R$ 5,2 mil.
-  - As diferenças contra o LightGBM vão de −R$ 6,5 mil a −R$ 7,7 mil, com IC todo abaixo de zero (`.ic_dif_vs_lgbm_escasso`).
-- **Sem teto:** todos empatam perto de R$ 40 mil. Só o custo de inferência separa os motores (−R$ 116 a −R$ 530 por mês, `.dif_vs_lgbm_sem_teto_brl`).
+  - As diferenças contra o LightGBM vão de −R$ 6,9 mil a −R$ 8,1 mil, com IC todo abaixo de zero (`.ic_dif_vs_lgbm_escasso`).
+- **Sem teto:** todos empatam perto de R$ 40 mil. Só o custo de inferência separa os motores (−R$ 114 a −R$ 528 por mês, `.dif_vs_lgbm_sem_teto_brl`).
 - **Decisão 36 confirmada em R$** (decisão 48).
 
 ## 9. Variáveis de texto (objetivo 5)
@@ -238,14 +267,14 @@ Fonte: `torneio_risco.placar.<motor>`, com os campos `auc_cru`, `dif_auc_vs_lgbm
 
 Fontes: `backtest.vars_texto.taxa_rotulo_treino_val`, `backtest.vars_texto.prevalencia_teste`, `backtest.vars_texto.fonte`.
 
-- **Ganho de AUC na validação:** +0,016 [0,011; 0,022] (`backtest.vars_texto.dif_auc`, `backtest.vars_texto.dif_auc_ic`). Na logística, +0,012 (`backtest.vars_texto.dif_auc_logistica`). **Entram** (decisão 40).
+- **Ganho de AUC na validação:** +0,014 [0,009; 0,020] (`backtest.vars_texto.dif_auc`, `backtest.vars_texto.dif_auc_ic`). Na logística, +0,012 (`backtest.vars_texto.dif_auc_logistica`). **Entram** (decisão 40).
 - **SHAP médio:**
-  - dias até o evento: 0,058;
-  - evento futuro: 0,055;
+  - dias até o evento: 0,056;
+  - evento futuro: 0,054;
   - lesão: 0,033;
   - evento passado: 0,027.
-  - Fonte: `backtest.shap_global`. As 4 estão entre as 18 de maior peso, de 27.
-- **Canal de cobrança:** mesma regra; ganho de +0,003 [0,0004; 0,005] (`backtest.canal.dif_auc`, `backtest.canal.dif_auc_ic`). Entra (decisão 39).
+  - Fonte: `backtest.shap_global`. As 4 estão entre as 16 de maior peso, de 27.
+- **Canal de cobrança:** mesma regra; ganho de +0,004 [0,002; 0,006] (`backtest.canal.dif_auc`, `backtest.canal.dif_auc_ic`). Entra (decisão 39).
 - **Posts de "intenção de sair":** **não** entram. Vêm depois do desligamento: 93% em `texto.posts_intencao_depois_desligar_pct`. São eco, não sinal.
 
 ## 10. Limitações
@@ -259,13 +288,13 @@ Fontes: `backtest.vars_texto.taxa_rotulo_treino_val`, `backtest.vars_texto.preva
    - `relogio_conectado` é o cadastro atual: entra em todos os cortes, embora o relógio possa ter sido conectado depois.
    - `plano_atual` é o fallback do plano.
    - Fonte: `backtest.campos_estaticos`.
-   - O risco de vazamento é baixo: o SHAP do relógio é 0,0015, o penúltimo da lista (`backtest.shap_global.x_relogio`).
+   - O risco de vazamento é baixo: o SHAP do relógio é 0,0012, o 25º de 27 (`backtest.shap_global.x_relogio`).
 3. **LLM zero-shot**
    - O torneio compara LLM **sem exemplos** contra ML treinado. Não vale como "LLM × ML" em geral.
    - Um braço few-shot fica para depois (decisão 36).
 4. **O calendário domina o SHAP**
-   - As duas variáveis de maior peso são de calendário: tempo de casa (0,288) e dias até a renovação (0,275) (`backtest.shap_global.x_tempo_casa_meses`, `backtest.shap_global.x_dias_ate_renovacao`).
-   - Somadas, dão 0,56: quase o mesmo que as 13 variáveis de uso e engajamento juntas (treinos, minutos, sessões, posts, conexões e proporções), que somam 0,60 (soma dos valores de `backtest.shap_global`).
+   - As duas variáveis de maior peso são de calendário: tempo de casa (0,283) e dias até a renovação (0,269) (`backtest.shap_global.x_tempo_casa_meses`, `backtest.shap_global.x_dias_ate_renovacao`).
+   - Somadas, dão 0,55: quase o mesmo que as 13 variáveis de uso e engajamento juntas (treinos, minutos, sessões, posts, conexões e proporções), que somam 0,59 (soma dos valores de `backtest.shap_global`).
    - Consequência: parte do score diz **quando** a pessoa pode sair, não **por quê**.
    - Na Ficha, o top-3 SHAP pode trazer fatores que o CRM não move. O briefing da GenAI deve priorizar os fatores de comportamento.
 5. **Janela de 60 dias (decisão 51)**
@@ -279,9 +308,13 @@ Fontes: `backtest.vars_texto.taxa_rotulo_treino_val`, `backtest.vars_texto.preva
 7. **Deslocamento depois do reajuste [H]**
    - O viés de nível (seção 6) não vem da sazonalidade.
    - Se a relação entre variáveis e saída mudou depois de mar–mai, ela pode mudar de novo. Por isso o Platt é refeito a cada coorte.
-8. **Heterogeneidade achada, não pré-registrada**
+8. **Mensagens pré-geradas antes da dedup (decisões 71 e 74)**
+   - As 6.056 mensagens do lote de 30/09 foram geradas antes da deduplicação, e não foram regeradas porque esta máquina não faz chamadas de API (decisão 73).
+   - 809 mensagens, de 409 clientes, citam um número de treinos que mudou com a dedup (`plano_s10.mensagens_dedup`). No app, todas vão para **revisão humana**, com o motivo; não saem como estão.
+   - As respostas dos LLMs no torneio de risco também são da versão sem dedup (notebook 10 re-rodado só do cache).
+9. **Heterogeneidade achada, não pré-registrada**
    - Estratos e tercis vieram da análise (`campanha.heterogeneidade_pre_registrada`).
-   - As 9 interações por tercil têm menor p = 0,053 (`backtest.uplift_por_tercil.leitura.menor_p_Q`).
+   - Das 9 interações por tercil, 1 tem p < 0,05 sem correção (menor p = 0,021, `backtest.uplift_por_tercil.leitura.menor_p_Q`); com 9 testes, não sobrevive a uma correção para múltiplos testes.
    - Os experimentos confirmam (`experimentos`, decisões 53, 60 e 61):
      - **E1 · cupom × desafio no P1.** Desenho 80/20: 1.009 × 4.373, MDE de 2,9 p.p. (`experimentos.e1.desenhos`). Objetivo primário: medir o resgate r com precisão de ±2,3 p.p. (`experimentos.gates.e1_resgate.meia_largura_ic95_no_clique_pp`). Break-even: 4,56 p.p. (`experimentos.e1.break_even.reducao_extra_necessaria`).
      - **E2 · WhatsApp no R.** 873 × 846, MDE de 3,5 p.p. (`experimentos.e2.desenhos`).
@@ -316,6 +349,8 @@ Fontes: `backtest.vars_texto.taxa_rotulo_treino_val`, `backtest.vars_texto.preva
   - As fichas enviadas aos LLMs do torneio são tipadas e **sem ids** (`src/vitaliza/torneio.py`, `ficha`).
   - Os dados brutos não estão no repositório. O Space fica privado até o professor autorizar (decisão 32).
   - O free tier do Gemini foi descartado porque usa os dados para treino (plano, seção 8).
+  - **Zero retenção (decisão 73).** Toda chamada ao OpenRouter leva `provider: {"zdr": true, "data_collection": "deny", "allow_fallbacks": false}` (`src/vitaliza/llm.py`, `PROVEDOR_ZDR`): só provedores sem retenção e sem treino nos dados, sem cair para outro provedor.
+  - Nenhuma chamada de API é feita na máquina de desenvolvimento. A geração ao vivo fica só no app publicado (Space privado), com teto de 5 por sessão e US$ 0,50 por dia.
 - **Proxy de renda [H].**
   - O canal de cobrança (Pix × cartão × loja) pode carregar renda.
   - Ele entra porque explica falha de pagamento (`backtest.canal.decisao`), mas o erro por canal é monitorado (seção 7) e a oferta não varia por canal.
@@ -326,7 +361,7 @@ Fontes: `backtest.vars_texto.taxa_rotulo_treino_val`, `backtest.vars_texto.preva
 | O quê | Como | Gatilho | Fonte |
 |---|---|---|---|
 | Calibração por público | p̂ média × taxa observada no **holdout permanente**, que não recebe contato e dá rótulo limpo | \|viés\| > 2 p.p. em 2 leituras seguidas [H] → refazer o Platt | `experimentos.holdout`, decisão 41 |
-| Ordenação | AUC no holdout a cada 2 meses | AUC abaixo do limite inferior do IC do teste (0,656) [H] → retreinar | `backtest.teste.lgbm.ipw.total.auc_ic` |
+| Ordenação | AUC no holdout a cada 2 meses | AUC abaixo do limite inferior do IC do teste (0,658) [H] → retreinar | `backtest.teste.lgbm.ipw.total.auc_ic` |
 | Deriva das variáveis | PSI das 27 variáveis no corte de pontuação × treino | PSI > 0,2 [H] em variável do top-10 SHAP → revisão | `backtest.features_modelo`, `backtest.shap_global` |
 | Erro por canal e persona | Tabela da seção 7 refeita a cada coorte | Excesso > 5 p.p. num grupo [H] | `backtest.erros_plano_canal` |
 | Custo de API | `outputs/custos_api.jsonl`, uma linha por chamada | Teto por tarefa em `src/vitaliza/llm.py`; até 5 gerações ao vivo por sessão e US$ 0,50 por dia (plano, seção 4) | log JSONL |
@@ -335,13 +370,13 @@ Fontes: `backtest.vars_texto.taxa_rotulo_treino_val`, `backtest.vars_texto.preva
 | Disponibilidade | O app tem fallback próprio: sem chave, entra em modo demo; se a API cai, usa as mensagens pré-geradas e depois o template. Vídeo de demo como garantia. O cron de `/health` do plano não está no repositório: a CI só tem `ci.yml` | Space dormindo → vídeo | `app/app.py`, `.github/workflows/` |
 
 **Artefato de produção** (`treino_final.score_30_09`)
-- Modelo: `outputs/cache/modelo_final.pkl` (`modelo_score` = "producao"), gerado em 02/11/2026. SHA-256: `034f6caa…0eec877`.
+- Modelo: `outputs/cache/modelo_final.pkl` (`modelo_score` = "producao"), gerado em 07/11/2026, depois da dedup. SHA-256: `58249d76…633b9d6`.
 - Treino: 60.326 linhas (`treino_final.producao.n_treino`). Platt: 2.949 controles (`treino_final.producao.n_controle_platt`).
 - Pontuação de 30/09: 14.753 clientes (`treino_final.score_30_09.n`).
 - **Fator SHAP nº 1 mais frequente na carteira** (`treino_final.score_30_09.fator1_mais_frequente`):
-  - tempo de casa: 4.864;
-  - dias até a próxima cobrança: 3.453;
-  - posts no feed: 1.482.
+  - tempo de casa: 4.911;
+  - dias até a próxima cobrança: 3.480;
+  - posts no feed: 1.512.
   - É a limitação 4 vista por cliente.
 
 **ROI da política** (`roi`; inclui o E3 de ligação do CS)

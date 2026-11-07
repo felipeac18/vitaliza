@@ -86,7 +86,7 @@ def icn(lo, hi, d=3):
 
 def ppv(x, d=1):
     """Valor já em pontos percentuais (ex.: mde_pp = 2,86) -> '2,9 p.p.'."""
-    return _br(f"{x:.{d}f}") + " p.p."
+    return _br(f"{x:.{d}f}").replace("-", "−") + " p.p."
 
 
 def limpa(s):
@@ -132,7 +132,7 @@ env.globals.update(caps=CAPS, R=R, P=P, has=has, n=n, pct=pct, pp=pp, ic=ic, brl
 
 QA_EXTRA = """() => {
   const out = [];
-  const pgs = [...document.querySelectorAll('.page')];
+  const pgs = [...document.querySelectorAll('.page:not(.cover)')];
   pgs.forEach((pg, i) => {
     const h = pg.querySelector('h1');
     if (!h) out.push({pagina: i + 1, sem_titulo: true});

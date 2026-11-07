@@ -57,3 +57,15 @@ figure.f { margin: 1mm 0 2mm; }
 .p1 .body h2 { margin: 2mm 0 1mm; }
 table.nw td { white-space: nowrap; }
 table.nw2 td.r { white-space: nowrap; }
+.cover h1.display { color: var(--on-asfalto); }
+.cover .meta b { color: var(--vital); font-weight: 700; }
+.cm { border-collapse: collapse; }
+.cm td, .cm th { text-align: center; padding: 4px 8px; }
+.cm td.vp { background: #DDF3EA; font-weight: 700; } .cm td.fp { background: #FBE7E1; } .cm td.fn { background: #FFF3D6; }
+.flow4 { display: grid; grid-template-columns: 1fr 14px 1fr 14px 1.35fr 14px 1fr; align-items: stretch; gap: 1.5mm; margin: 2mm 0 3mm; }
+.flow4 .st { border: 1px solid var(--line); border-radius: var(--radius-md); padding: 2.5mm 3mm; font-size: 14px; line-height: 18px; background: var(--surface); }
+.flow4 .st b { display: block; font-size: 14px; margin-bottom: .5mm; }
+.flow4 .st.out { background: var(--vital-soft); border-color: transparent; }
+.flow4 .st.mod { background: #E6ECFB; border-color: transparent; }
+.flow4 .ar { align-self: center; font-weight: 800; color: var(--ink-muted); font-size: 16px; text-align: center; }
+.nota { font-size: 14px; line-height: 19px; color: var(--ink-muted); border-top: 1px solid var(--line); padding-top: 1.5mm; margin-top: 2mm; }

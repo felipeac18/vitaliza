@@ -56,373 +56,26 @@
     }
   },
   "datasets": {
-    "data-470ad40e9be8acce1cc2239f622dff07": [
+    "data-1c49cf6a77ba8c02f58bd94ff02a13d7": [
       {
         "Cenário": "Pessimista",
-        "acum_mil": -32.211901541508844,
+        "acum_mil": -32.21160930227678,
         "mes": 23
       },
       {
         "Cenário": "Base",
-        "acum_mil": 31.301001414024373,
+        "acum_mil": 31.34746287563959,
         "mes": 23
       },
       {
         "Cenário": "Otimista",
-        "acum_mil": 152.43001903137127,
+        "acum_mil": 152.60760707853973,
         "mes": 23
       }
     ],
     "data-55672ce95fe3912ed1dadf289adb32df": [
       {
         "x": 12
-      }
-    ],
-    "data-762ece1ac7ece5667d700d77c16f1a62": [
-      {
-        "Cenário": "Pessimista",
-        "acum_mil": -30.224291177514985,
-        "mes": 1
-      },
-      {
-        "Cenário": "Pessimista",
-        "acum_mil": -33.43181619334637,
-        "mes": 2
-      },
-      {
-        "Cenário": "Pessimista",
-        "acum_mil": -36.75452653597455,
-        "mes": 3
-      },
-      {
-        "Cenário": "Pessimista",
-        "acum_mil": -36.13350528479469,
-        "mes": 4
-      },
-      {
-        "Cenário": "Pessimista",
-        "acum_mil": -35.58696523335829,
-        "mes": 5
-      },
-      {
-        "Cenário": "Pessimista",
-        "acum_mil": -35.13166728829307,
-        "mes": 6
-      },
-      {
-        "Cenário": "Pessimista",
-        "acum_mil": -34.67012947248621,
-        "mes": 7
-      },
-      {
-        "Cenário": "Pessimista",
-        "acum_mil": -34.157583038228175,
-        "mes": 8
-      },
-      {
-        "Cenário": "Pessimista",
-        "acum_mil": -33.687146087771346,
-        "mes": 9
-      },
-      {
-        "Cenário": "Pessimista",
-        "acum_mil": -33.08735094364097,
-        "mes": 10
-      },
-      {
-        "Cenário": "Pessimista",
-        "acum_mil": -32.43166895007201,
-        "mes": 11
-      },
-      {
-        "Cenário": "Pessimista",
-        "acum_mil": -31.79235801189972,
-        "mes": 12
-      },
-      {
-        "Cenário": "Pessimista",
-        "acum_mil": -31.8516805679459,
-        "mes": 13
-      },
-      {
-        "Cenário": "Pessimista",
-        "acum_mil": -31.906814999109766,
-        "mes": 14
-      },
-      {
-        "Cenário": "Pessimista",
-        "acum_mil": -31.95843560780467,
-        "mes": 15
-      },
-      {
-        "Cenário": "Pessimista",
-        "acum_mil": -32.005963838513956,
-        "mes": 16
-      },
-      {
-        "Cenário": "Pessimista",
-        "acum_mil": -32.04968913877592,
-        "mes": 17
-      },
-      {
-        "Cenário": "Pessimista",
-        "acum_mil": -32.090266870218755,
-        "mes": 18
-      },
-      {
-        "Cenário": "Pessimista",
-        "acum_mil": -32.12686683887378,
-        "mes": 19
-      },
-      {
-        "Cenário": "Pessimista",
-        "acum_mil": -32.15815090355535,
-        "mes": 20
-      },
-      {
-        "Cenário": "Pessimista",
-        "acum_mil": -32.18425763528373,
-        "mes": 21
-      },
-      {
-        "Cenário": "Pessimista",
-        "acum_mil": -32.20262217078068,
-        "mes": 22
-      },
-      {
-        "Cenário": "Pessimista",
-        "acum_mil": -32.211901541508844,
-        "mes": 23
-      },
-      {
-        "Cenário": "Base",
-        "acum_mil": -6.653587772393879,
-        "mes": 1
-      },
-      {
-        "Cenário": "Base",
-        "acum_mil": -3.6724515908541027,
-        "mes": 2
-      },
-      {
-        "Cenário": "Base",
-        "acum_mil": -1.3204345628619303,
-        "mes": 3
-      },
-      {
-        "Cenário": "Base",
-        "acum_mil": 3.5099833531320956,
-        "mes": 4
-      },
-      {
-        "Cenário": "Base",
-        "acum_mil": 7.717604603160047,
-        "mes": 5
-      },
-      {
-        "Cenário": "Base",
-        "acum_mil": 11.390381810175185,
-        "mes": 6
-      },
-      {
-        "Cenário": "Base",
-        "acum_mil": 14.983341718759112,
-        "mes": 7
-      },
-      {
-        "Cenário": "Base",
-        "acum_mil": 18.63302023807413,
-        "mes": 8
-      },
-      {
-        "Cenário": "Base",
-        "acum_mil": 21.990759141462593,
-        "mes": 9
-      },
-      {
-        "Cenário": "Base",
-        "acum_mil": 25.867559633105408,
-        "mes": 10
-      },
-      {
-        "Cenário": "Base",
-        "acum_mil": 29.829325775223847,
-        "mes": 11
-      },
-      {
-        "Cenário": "Base",
-        "acum_mil": 33.599594399369174,
-        "mes": 12
-      },
-      {
-        "Cenário": "Base",
-        "acum_mil": 33.238266235439006,
-        "mes": 13
-      },
-      {
-        "Cenário": "Base",
-        "acum_mil": 32.90880616103507,
-        "mes": 14
-      },
-      {
-        "Cenário": "Base",
-        "acum_mil": 32.604920237743904,
-        "mes": 15
-      },
-      {
-        "Cenário": "Base",
-        "acum_mil": 32.33823390464759,
-        "mes": 16
-      },
-      {
-        "Cenário": "Base",
-        "acum_mil": 32.10210168556162,
-        "mes": 17
-      },
-      {
-        "Cenário": "Base",
-        "acum_mil": 31.89120351905092,
-        "mes": 18
-      },
-      {
-        "Cenário": "Base",
-        "acum_mil": 31.707441877366975,
-        "mes": 19
-      },
-      {
-        "Cenário": "Base",
-        "acum_mil": 31.554149623697803,
-        "mes": 20
-      },
-      {
-        "Cenário": "Base",
-        "acum_mil": 31.429252335992878,
-        "mes": 21
-      },
-      {
-        "Cenário": "Base",
-        "acum_mil": 31.343566417529594,
-        "mes": 22
-      },
-      {
-        "Cenário": "Base",
-        "acum_mil": 31.301001414024373,
-        "mes": 23
-      },
-      {
-        "Cenário": "Otimista",
-        "acum_mil": 10.96582896413023,
-        "mes": 1
-      },
-      {
-        "Cenário": "Otimista",
-        "acum_mil": 25.907828975283895,
-        "mes": 2
-      },
-      {
-        "Cenário": "Otimista",
-        "acum_mil": 38.75269468801138,
-        "mes": 3
-      },
-      {
-        "Cenário": "Otimista",
-        "acum_mil": 55.76370780547561,
-        "mes": 4
-      },
-      {
-        "Cenário": "Otimista",
-        "acum_mil": 70.54150380096836,
-        "mes": 5
-      },
-      {
-        "Cenário": "Otimista",
-        "acum_mil": 83.5421751835712,
-        "mes": 6
-      },
-      {
-        "Cenário": "Otimista",
-        "acum_mil": 96.20496433470666,
-        "mes": 7
-      },
-      {
-        "Cenário": "Otimista",
-        "acum_mil": 108.89091216809312,
-        "mes": 8
-      },
-      {
-        "Cenário": "Otimista",
-        "acum_mil": 120.59375938057623,
-        "mes": 9
-      },
-      {
-        "Cenário": "Otimista",
-        "acum_mil": 133.878224388537,
-        "mes": 10
-      },
-      {
-        "Cenário": "Otimista",
-        "acum_mil": 147.28623176557124,
-        "mes": 11
-      },
-      {
-        "Cenário": "Otimista",
-        "acum_mil": 160.0095513314244,
-        "mes": 12
-      },
-      {
-        "Cenário": "Otimista",
-        "acum_mil": 158.78658686471687,
-        "mes": 13
-      },
-      {
-        "Cenário": "Otimista",
-        "acum_mil": 157.67644548062998,
-        "mes": 14
-      },
-      {
-        "Cenário": "Otimista",
-        "acum_mil": 156.65611825692585,
-        "mes": 15
-      },
-      {
-        "Cenário": "Otimista",
-        "acum_mil": 155.77127412914996,
-        "mes": 16
-      },
-      {
-        "Cenário": "Otimista",
-        "acum_mil": 154.99561111529016,
-        "mes": 17
-      },
-      {
-        "Cenário": "Otimista",
-        "acum_mil": 154.3100863491193,
-        "mes": 18
-      },
-      {
-        "Cenário": "Otimista",
-        "acum_mil": 153.71867803238806,
-        "mes": 19
-      },
-      {
-        "Cenário": "Otimista",
-        "acum_mil": 153.2289078304875,
-        "mes": 20
-      },
-      {
-        "Cenário": "Otimista",
-        "acum_mil": 152.83279458353488,
-        "mes": 21
-      },
-      {
-        "Cenário": "Otimista",
-        "acum_mil": 152.56319814028896,
-        "mes": 22
-      },
-      {
-        "Cenário": "Otimista",
-        "acum_mil": 152.43001903137127,
-        "mes": 23
       }
     ],
     "data-a0a55d106695e8d630baff0f16eee66d": [
@@ -434,6 +87,353 @@
       {
         "t": "horizonte de 12 meses",
         "x": 12
+      }
+    ],
+    "data-bf4cf24184b035ab8e1cdbafb253195f": [
+      {
+        "Cenário": "Pessimista",
+        "acum_mil": -30.224109415814244,
+        "mes": 1
+      },
+      {
+        "Cenário": "Pessimista",
+        "acum_mil": -33.431055224525174,
+        "mes": 2
+      },
+      {
+        "Cenário": "Pessimista",
+        "acum_mil": -36.75126284509459,
+        "mes": 3
+      },
+      {
+        "Cenário": "Pessimista",
+        "acum_mil": -36.12985599737992,
+        "mes": 4
+      },
+      {
+        "Cenário": "Pessimista",
+        "acum_mil": -35.583656046542714,
+        "mes": 5
+      },
+      {
+        "Cenário": "Pessimista",
+        "acum_mil": -35.131183511360696,
+        "mes": 6
+      },
+      {
+        "Cenário": "Pessimista",
+        "acum_mil": -34.67497291024924,
+        "mes": 7
+      },
+      {
+        "Cenário": "Pessimista",
+        "acum_mil": -34.16255747396824,
+        "mes": 8
+      },
+      {
+        "Cenário": "Pessimista",
+        "acum_mil": -33.691835766647,
+        "mes": 9
+      },
+      {
+        "Cenário": "Pessimista",
+        "acum_mil": -33.092746408238064,
+        "mes": 10
+      },
+      {
+        "Cenário": "Pessimista",
+        "acum_mil": -32.43653031089034,
+        "mes": 11
+      },
+      {
+        "Cenário": "Pessimista",
+        "acum_mil": -31.792784169396022,
+        "mes": 12
+      },
+      {
+        "Cenário": "Pessimista",
+        "acum_mil": -31.851926811721707,
+        "mes": 13
+      },
+      {
+        "Cenário": "Pessimista",
+        "acum_mil": -31.90689569233334,
+        "mes": 14
+      },
+      {
+        "Cenário": "Pessimista",
+        "acum_mil": -31.958332371666202,
+        "mes": 15
+      },
+      {
+        "Cenário": "Pessimista",
+        "acum_mil": -32.005689519604275,
+        "mes": 16
+      },
+      {
+        "Cenário": "Pessimista",
+        "acum_mil": -32.049269231528186,
+        "mes": 17
+      },
+      {
+        "Cenário": "Pessimista",
+        "acum_mil": -32.08976316037007,
+        "mes": 18
+      },
+      {
+        "Cenário": "Pessimista",
+        "acum_mil": -32.12637830074893,
+        "mes": 19
+      },
+      {
+        "Cenário": "Pessimista",
+        "acum_mil": -32.15769228412266,
+        "mes": 20
+      },
+      {
+        "Cenário": "Pessimista",
+        "acum_mil": -32.183838569039914,
+        "mes": 21
+      },
+      {
+        "Cenário": "Pessimista",
+        "acum_mil": -32.20226637974135,
+        "mes": 22
+      },
+      {
+        "Cenário": "Pessimista",
+        "acum_mil": -32.21160930227678,
+        "mes": 23
+      },
+      {
+        "Cenário": "Base",
+        "acum_mil": -6.641979945560198,
+        "mes": 1
+      },
+      {
+        "Cenário": "Base",
+        "acum_mil": -3.655687258438819,
+        "mes": 2
+      },
+      {
+        "Cenário": "Base",
+        "acum_mil": -1.2894367244045917,
+        "mes": 3
+      },
+      {
+        "Cenário": "Base",
+        "acum_mil": 3.545772142993842,
+        "mes": 4
+      },
+      {
+        "Cenário": "Base",
+        "acum_mil": 7.755023075960488,
+        "mes": 5
+      },
+      {
+        "Cenário": "Base",
+        "acum_mil": 11.418182870933634,
+        "mes": 6
+      },
+      {
+        "Cenário": "Base",
+        "acum_mil": 14.990156408572377,
+        "mes": 7
+      },
+      {
+        "Cenário": "Base",
+        "acum_mil": 18.64256862457022,
+        "mes": 8
+      },
+      {
+        "Cenário": "Base",
+        "acum_mil": 22.0049163054971,
+        "mes": 9
+      },
+      {
+        "Cenário": "Base",
+        "acum_mil": 25.8817585527443,
+        "mes": 10
+      },
+      {
+        "Cenário": "Base",
+        "acum_mil": 29.84915740326963,
+        "mes": 11
+      },
+      {
+        "Cenário": "Base",
+        "acum_mil": 33.64277771041466,
+        "mes": 12
+      },
+      {
+        "Cenário": "Base",
+        "acum_mil": 33.282270519412194,
+        "mes": 13
+      },
+      {
+        "Cenário": "Base",
+        "acum_mil": 32.95356587667393,
+        "mes": 14
+      },
+      {
+        "Cenário": "Base",
+        "acum_mil": 32.65051925027701,
+        "mes": 15
+      },
+      {
+        "Cenário": "Base",
+        "acum_mil": 32.38461359318012,
+        "mes": 16
+      },
+      {
+        "Cenário": "Base",
+        "acum_mil": 32.149145715222765,
+        "mes": 17
+      },
+      {
+        "Cenário": "Base",
+        "acum_mil": 31.938629952380168,
+        "mes": 18
+      },
+      {
+        "Cenário": "Base",
+        "acum_mil": 31.754799079875458,
+        "mes": 19
+      },
+      {
+        "Cenário": "Base",
+        "acum_mil": 31.601370302787036,
+        "mes": 20
+      },
+      {
+        "Cenário": "Base",
+        "acum_mil": 31.47629252802877,
+        "mes": 21
+      },
+      {
+        "Cenário": "Base",
+        "acum_mil": 31.390317875444797,
+        "mes": 22
+      },
+      {
+        "Cenário": "Base",
+        "acum_mil": 31.34746287563959,
+        "mes": 23
+      },
+      {
+        "Cenário": "Otimista",
+        "acum_mil": 11.005523224662,
+        "mes": 1
+      },
+      {
+        "Cenário": "Otimista",
+        "acum_mil": 25.965705923263144,
+        "mes": 2
+      },
+      {
+        "Cenário": "Otimista",
+        "acum_mil": 38.85729330894202,
+        "mes": 3
+      },
+      {
+        "Cenário": "Otimista",
+        "acum_mil": 55.88569243018009,
+        "mes": 4
+      },
+      {
+        "Cenário": "Otimista",
+        "acum_mil": 70.67113036060314,
+        "mes": 5
+      },
+      {
+        "Cenário": "Otimista",
+        "acum_mil": 83.644419548134,
+        "mes": 6
+      },
+      {
+        "Cenário": "Otimista",
+        "acum_mil": 96.24439957062181,
+        "mes": 7
+      },
+      {
+        "Cenário": "Otimista",
+        "acum_mil": 108.94168896676851,
+        "mes": 8
+      },
+      {
+        "Cenário": "Otimista",
+        "acum_mil": 120.66177977555452,
+        "mes": 9
+      },
+      {
+        "Cenário": "Otimista",
+        "acum_mil": 133.94925323495642,
+        "mes": 10
+      },
+      {
+        "Cenário": "Otimista",
+        "acum_mil": 147.3777473803084,
+        "mes": 11
+      },
+      {
+        "Cenário": "Otimista",
+        "acum_mil": 160.17690036322745,
+        "mes": 12
+      },
+      {
+        "Cenário": "Otimista",
+        "acum_mil": 158.95650013334873,
+        "mes": 13
+      },
+      {
+        "Cenário": "Otimista",
+        "acum_mil": 157.84871827371555,
+        "mes": 14
+      },
+      {
+        "Cenário": "Otimista",
+        "acum_mil": 156.8310125201402,
+        "mes": 15
+      },
+      {
+        "Cenário": "Otimista",
+        "acum_mil": 155.94860676527725,
+        "mes": 16
+      },
+      {
+        "Cenário": "Otimista",
+        "acum_mil": 155.17501876257967,
+        "mes": 17
+      },
+      {
+        "Cenário": "Otimista",
+        "acum_mil": 154.4906884006774,
+        "mes": 18
+      },
+      {
+        "Cenário": "Otimista",
+        "acum_mil": 153.89906384755847,
+        "mes": 19
+      },
+      {
+        "Cenário": "Otimista",
+        "acum_mil": 153.40886722674952,
+        "mes": 20
+      },
+      {
+        "Cenário": "Otimista",
+        "acum_mil": 153.01219024433902,
+        "mes": 21
+      },
+      {
+        "Cenário": "Otimista",
+        "acum_mil": 152.74169196542834,
+        "mes": 22
+      },
+      {
+        "Cenário": "Otimista",
+        "acum_mil": 152.60760707853973,
+        "mes": 23
       }
     ]
   },
@@ -475,7 +475,7 @@
     },
     {
       "data": {
-        "name": "data-762ece1ac7ece5667d700d77c16f1a62"
+        "name": "data-bf4cf24184b035ab8e1cdbafb253195f"
       },
       "encoding": {
         "color": {
@@ -529,7 +529,7 @@
     },
     {
       "data": {
-        "name": "data-470ad40e9be8acce1cc2239f622dff07"
+        "name": "data-1c49cf6a77ba8c02f58bd94ff02a13d7"
       },
       "encoding": {
         "color": {

@@ -16,7 +16,7 @@ CACHE = REPO / "outputs" / "cache"
 MARCA = REPO.parent / "Marca Vitaliza"
 
 secoes = {}
-for s in ["backtest", "torneio_risco", "extracao_torneio", "politica", "treino_final", "genai", "experimentos", "roi"]:
+for s in ["backtest", "torneio_risco", "extracao_torneio", "politica", "treino_final", "genai", "experimentos", "roi", "plano_s10"]:
     p = RES / f"{s}.json"
     if p.exists():
         secoes[s] = json.loads(p.read_text(encoding="utf-8"))

@@ -1,5 +1,7 @@
 # Vitaliza · churn de um app de assinatura de treino
 
+**Grupo 13 · MBA em IA e Dados · Inteli · Módulo 2**
+
 Case do MBA em IA e Dados (Inteli, Módulo 2). Este repositório guarda:
 - a EDA da Semana 5;
 - o motor de retenção da Semana 10: um modelo preditivo de churn, uma regra de decisão π com lucro e canal por cliente, uma GenAI com guardrails, três experimentos com holdout e um app Marimo.
@@ -59,7 +61,8 @@ flowchart LR
   - 3 fatores SHAP;
   - mensagem pré-gerada no canal da regra e uma **versão alternativa** em outro canal;
   - roteiro de ligação para o E3.
-- **ROI:** cenários e curva.
+- **ROI:** KPIs de retenção (saídas evitadas, uplift, LTV de 12 meses, payback) com meta e gate, cenários e curva.
+- **Modelo de risco:** matriz de confusão com seletor do tamanho da fila (300, 1.500 ou 3.000) e do canal, com precisão, recall e R$ esperado.
 
 **Uso da API**
 - As mensagens são pré-geradas para 3.028 clientes, em 6.056 mensagens (principal + alternativa), com seleção neutra entre braços (decisão 64): visitar o app não custa nada.
@@ -75,13 +78,14 @@ python -m playwright install chromium
 
 - **Dados.** Os dados brutos **não** estão no repositório. Coloque o data room em `../Case/Exhibits - Módulo 2-.../Exhibits - Módulo 2/` (o caminho fica em `src/vitaliza/io.py`).
 - **Chaves.** As chamadas de LLM (notebooks 09, 10 e 13) usam a chave do OpenRouter, lida por `src/vitaliza/llm.py`. Sem chave, os notebooks leem as respostas em cache e não gastam.
+- **Privacidade (decisão 73).** Toda chamada ao OpenRouter exige zero retenção e nenhum treino com os dados: `provider: {"zdr": true, "data_collection": "deny", "allow_fallbacks": false}` em `src/vitaliza/llm.py` (`PROVEDOR_ZDR`). Sem provedor ZDR para um modelo, a chamada falha em vez de cair para outro. A máquina de desenvolvimento não faz chamadas de API: a geração ao vivo fica só no app publicado (Space).
 
 ```bash
 python tools/build_nb.py notebooks/0*.py notebooks/1*.py   # executa os notebooks e grava outputs/
 python tools/gerar_premissas.py                            # premissas.json (Excel + app)
 python tools/gerar_excel.py                                # reports/s10/Vitaliza_ROI_S10.xlsx
 python tools/export_app_data.py                            # app/data/ só com agregados e a amostra da arena
-PYTHONPATH=src python -m pytest -q tests                   # 90 testes
+PYTHONPATH=src python -m pytest -q tests                   # 95 testes
 python reports/s5/build.py --pdf                           # report e deck da S5
 python reports/s10/build.py                                # Plano de Intervenção da S10
 marimo run app/app.py                                      # app local
@@ -172,8 +176,8 @@ python -c "import pandas as pd; d=pd.read_json('outputs/custos_api.jsonl', lines
 
 ## Documentação e links
 
-- **Model card:** [`docs/model_card.md`](docs/model_card.md). Uso, dados, rótulo, backtest, métricas com IC, calibração, erros, torneio em AUC e em R$, GenAI, limitações, LGPD e monitoramento.
-- **Decisões de execução:** [`decisoes.md`](decisoes.md). Da 1 à 66, cada escolha com o motivo.
+- **Model card:** [`docs/model_card.md`](docs/model_card.md). Uso, dados (com a deduplicação app × relógio), rótulo, backtest, métricas com IC, matriz de confusão e trade-off precisão × recall em R$, calibração, erros, torneio em AUC e em R$, GenAI, limitações, LGPD e monitoramento.
+- **Decisões de execução:** [`decisoes.md`](decisoes.md). Da 1 à 75, cada escolha com o motivo.
 - **Pendências do Felipe:** [`NOTAS_REVISAO_FELIPE.md`](NOTAS_REVISAO_FELIPE.md).
 - **Plano de Intervenção e Excel de ROI:** `reports/s10/` (`Plano_Intervencao_S10.pdf`/`.html`, `Vitaliza_ROI_S10.xlsx`).
 - **Plano elevado:** `docs/plano_elevado.md` (cópia versionada do plano).

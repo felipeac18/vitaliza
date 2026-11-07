@@ -297,5 +297,58 @@
         "canal": "e-mail dia 0 + push dia 3"
       }
     }
+  },
+  "kpis_retencao": {
+    "publicos": {
+      "P1_desafio": {
+        "n": 4400,
+        "saidas_sem_contato": 632.8817409302998,
+        "saidas_evitadas": 150.02377218284977,
+        "taxa_sem_contato": 0.14383675930234086,
+        "taxa_com_contato": 0.10974044744260227,
+        "uplift_pp": -3.409631185973858,
+        "uplift_relativo": 0.23704866562009427,
+        "retidos_12m": 75.01188609142488,
+        "ltv_12m_brl": 129.9030577468588
+      },
+      "P1_cupom_E1B": {
+        "n": 1009,
+        "saidas_sem_contato": 146.99925206949155,
+        "saidas_evitadas": 56.84759808401665,
+        "taxa_sem_contato": 0.14568805953368835,
+        "taxa_com_contato": 0.08934752624923181,
+        "uplift_pp": -5.634053328445654,
+        "uplift_relativo": 0.38672032193158956,
+        "retidos_12m": 28.423799042008326,
+        "ltv_12m_brl": 129.38493914083037
+      },
+      "P2_ativo": {
+        "n": 5197,
+        "saidas_sem_contato": 488.00143535186396,
+        "saidas_evitadas": 191.61178585177677,
+        "taxa_sem_contato": 0.09390060330033942,
+        "taxa_com_contato": 0.05703091196846011,
+        "uplift_pp": -3.6869691331879313,
+        "uplift_relativo": 0.39264594726779606,
+        "retidos_12m": 95.80589292588839,
+        "ltv_12m_brl": 103.49412359291169
+      }
+    },
+    "total": {
+      "contatados_com_efeito": 10606,
+      "saidas_sem_contato": 1267.8824283516553,
+      "saidas_evitadas": 398.4831561186432,
+      "retidos_12m": 199.2415780593216,
+      "uplift_pp": -3.757148369966464
+    },
+    "nota": "cenário base, carteira de 30/09; saídas evitadas na janela de 2 meses = p̂ × uplift relativo do estrato [H]; retidos em 12 meses = × φ; R (WhatsApp e CS) com efeito zero no base; LTV de 12 meses = valor de reter"
+  },
+  "mensagens_dedup": {
+    "n_mensagens": 6056,
+    "afetadas": 809,
+    "clientes_afetados": 409,
+    "fatos_mudam": 820,
+    "acao": "revisão humana no app, com o motivo (decisão 74)",
+    "fonte": "outputs/cache/mensagens_afetadas_dedup.csv"
   }
 }

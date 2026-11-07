@@ -3,9 +3,57 @@
 {% set ET = "extracao_torneio." %}
 {% set NOMES_M = {"lgbm": "LightGBM", "jev": "Jev", "gpt": "GPT-6 Luna", "gemini": "Gemini 3.1 Flash Lite", "haiku": "Claude Haiku 5.5", "regex": "Regex"} %}
 
+<!-- 14a · Alinhamento: da persona à mensagem -->
+{% set EX = R("genai.exemplos_reais.P1_desafio") %}
+<section class="page">
+  {{ head("Alinhamento ambidestro · 1/3 · da persona à mensagem",
+    "A persona escreve o briefing da GenAI e o score ordena a fila: as duas leituras entram no mesmo prompt, montado cliente a cliente",
+    "O segmento de negócio diz como falar; o modelo diz quem vem primeiro e o que pesa no risco; a π diz o que oferecer.") }}
+  <div class="body">
+    <div class="flow4">
+      <div style="display:grid;gap:1.5mm">
+        <div class="st out"><b>Persona · negócio</b>4 segmentos de uso (S5)</div>
+        <div class="st mod"><b>Score · modelo</b>risco de sair em 60 dias</div>
+      </div>
+      <div class="ar">→</div>
+      <div style="display:grid;gap:1.5mm">
+        <div class="st out"><b>Briefing</b>tom, o que valorizar e evitar</div>
+        <div class="st mod"><b>Fila</b>ordem, faixa de risco e 3 fatores</div>
+      </div>
+      <div class="ar">→</div>
+      <div class="st"><b>Prompt por cliente</b>briefing + oferta e canal da π + faixa de risco + fatores + números do treino; faixa e fatores orientam, nunca aparecem</div>
+      <div class="ar">→</div>
+      <div class="st out"><b>Mensagem</b>JSON com guardrails e revisão humana</div>
+    </div>
+    <h2>Briefing por persona (o que a GenAI recebe)</h2>
+    <table>
+      <tr><th style="width:34mm">Persona</th><th>Tom</th><th>Valorizar</th></tr>
+      {% for nome in ["Rotina firme", "Treina em companhia", "Perdendo o ritmo", "Em pausa"] %}
+      {% set b = personas()[nome] %}
+      <tr><td><b>{{ nome }}</b></td><td>{{ b.tom }}</td><td>{{ b.valorizar }}</td></tr>
+      {% endfor %}
+    </table>
+    <h2>Um prompt real, montado pela carteira de 30/09</h2>
+    <div class="grid2">
+      <div class="card">
+        <div class="small"><b>Entrada</b></div>
+        <div>Fila <b>{{ EX.contexto_modelo.segmento }}</b> · persona <b>{{ EX.contexto_modelo.persona }}</b> · oferta <b>{{ acento(EX.oferta) }}</b> por <b>{{ EX.canal }}</b></div>
+        <div>Faixa de risco <b>{{ EX.contexto_modelo.faixa_risco }}</b> · fatores: {% for f in EX.contexto_modelo.fatores_comportamento %}{{ f.fator }}{{ ", " if not loop.last else "" }}{% endfor %}</div>
+      </div>
+      <div class="card vital">
+        <div class="small"><b>Saída</b> · tom "{{ acento(EX.tom) }}"</div>
+        <div><b>Assunto:</b> {{ EX.assunto }}</div>
+        <div><b>CTA:</b> {{ EX.cta }}</div>
+      </div>
+    </div>
+    <p style="margin-top:2mm"><b>A persona muda o tom, não a oferta</b> (trocá-la em {{ n(R("genai.contrafactuais.n")) }} casos mudou o tom em {{ pct(R("genai.contrafactuais.por_atributo.persona.tom_mudou"), 0) }} e a oferta em {{ pct(1 - R("genai.contrafactuais.por_atributo.persona.oferta_igual"), 0) }}); <b>o score muda a ordem e o foco</b>, nunca a oferta nem o texto citado.</p>
+  </div>
+  {{ foot("src/vitaliza/mensagens.py (PERSONAS, briefing) e politica.py; results.json (genai.exemplos_reais, genai.contrafactuais); notebooks 04, 11, 12 e 13; decisões 21, 42 e 65. Fatores = 3 maiores contribuições SHAP de comportamento do cliente.") }}
+</section>
+
 <!-- 14 · Motor de decisão por teste -->
 <section class="page">
-  {{ head("Alinhamento ambidestro · 1/2 · motor de decisão",
+  {{ head("Alinhamento ambidestro · 2/3 · motor de decisão",
     "Cada motor vem de um teste, não de uma marca: LightGBM no risco, regex na extração, GPT-6 Luna no texto",
     "A regra do torneio foi fixada antes: vence o maior lucro líquido ou acerto; empate estatístico vai para o mais barato e rápido.") }}
   <div class="body">
@@ -19,7 +67,7 @@
     </table>
     <h2>Torneio de risco: LLMs zero-shot não entram no score</h2>
     <table class="tn">
-      <tr><th>Motor (arena)</th><th class="r">AUC cru</th><th class="r">Δ AUC vs LightGBM [IC95%]</th><th class="r">Ganho empilhado [IC95%]</th><th class="r">Latência p50</th></tr>
+      <tr><th>Motor (arena)</th><th class="r">Ordem¹</th><th class="r">Δ vs LightGBM²</th><th class="r">Combinado²</th><th class="r">Tempo</th></tr>
       {% for m in ["lgbm", "jev", "gpt", "gemini", "haiku"] %}
       {% set d = R(TR ~ m) %}
       <tr {% if m == "lgbm" %}class="hl"{% endif %}><td>{{ NOMES_M[m] }}</td><td class="r">{{ num(d.auc_cru, 3) }}</td>
@@ -31,20 +79,20 @@
     <p class="small" style="margin-top:1mm">Mesma ficha para todos. O Jev saiu descalibrado (média {{ num(R(TR ~ "jev.p_media_cru"), 2) }} contra {{ num(R(TR ~ "jev.taxa_obs"), 3) }} observado).</p>
     <h2>Torneio de extração: regex empata com o melhor e custa zero</h2>
     <table class="tn">
-      <tr><th>Motor</th><th class="r">Linha inteira [IC Wilson]</th><th class="r">Recall do evento com prazo</th><th class="r">Falha de formato</th><th class="r">p McNemar</th><th class="r">Base inteira</th></tr>
+      <tr><th>Motor</th><th class="r">Linha certa²</th><th class="r">Evento com prazo</th><th class="r">Falha de formato</th><th class="r">Pareado³</th><th class="r">Base inteira</th></tr>
       {% for m in ["regex", "gpt", "gemini", "jev", "haiku"] %}
       <tr {% if m == R(ET ~ "vencedor") %}class="hl"{% endif %}><td>{{ NOMES_M[m] }}{% if m in R(ET ~ "empatados") %} <span class="small">(empate)</span>{% endif %}</td><td class="r">{{ pct(R(ET ~ "acerto." ~ m ~ ".linha_inteira"), 0) }} {{ ic(R(ET ~ "linha_inteira_ic_wilson." ~ m ~ ".0"), R(ET ~ "linha_inteira_ic_wilson." ~ m ~ ".1"), 0) }}</td><td class="r">{{ pct(R(ET ~ "evento_com_prazo." ~ m ~ ".recall"), 0) }}</td><td class="r">{{ pct(R(ET ~ "falha_formato." ~ m), 0) }}</td><td class="r">{{ num(R(ET ~ "p_mcnemar_vs_melhor." ~ m), 3) }}</td><td class="r">{{ brl(R(ET ~ "custo." ~ m ~ ".brl_base_inteira")) }}</td></tr>
       {% endfor %}
     </table>
-    <p class="small" style="margin-top:1mm">{{ n(R(ET ~ "n")) }} onboardings rotulados às cegas por IA (decisão 33; limitação <span class="hm">[H]</span>, o autor confere uma amostra); base inteira = {{ n(R(ET ~ "n_onboarding_base")) }} textos. Empate = p de McNemar &gt; 0,05 contra o melhor; vence o mais barato.</p>
+    <p class="small" style="margin-top:1mm">{{ n(R(ET ~ "n")) }} onboardings rotulados às cegas por IA (decisão 33; limitação <span class="hm">[H]</span>, o autor confere uma amostra); base inteira = {{ n(R(ET ~ "n_onboarding_base")) }} textos. Empate = sem diferença estatística contra o melhor; vence o mais barato.</p>
   </div>
-  {{ foot("results.json (torneio_risco, extracao_torneio, genai.modelo, politica.torneio_lucro); notebooks 09, 10 e 13; decisões 31, 34, 36, 38, 44 e 46. Todos os modelos via OpenRouter; câmbio R$ " ~ num(R("torneio_risco.cambio_brl_usd"), 2) ~ "/US$.") }}
+  {{ foot("results.json (torneio_risco, extracao_torneio, genai.modelo, politica.torneio_lucro); notebooks 09, 10 e 13; decisões 31 a 46. ¹ AUC; ² entre colchetes, IC95% (Wilson na extração); ³ p de McNemar. OpenRouter com zero retenção; câmbio R$ " ~ num(R("torneio_risco.cambio_brl_usd"), 2) ~ "/US$.") }}
 </section>
 
 <!-- 15 · GenAI -->
 {% set PG = "genai.pregeracao." %}
 <section class="page">
-  {{ head("Alinhamento ambidestro · 2/2 · GenAI com guardrails",
+  {{ head("Alinhamento ambidestro · 3/3 · GenAI com guardrails",
     "A GenAI escreve sob guardrails e custa " ~ brl(R("genai.custo.por_mil_brl"), 2) ~ " por mil mensagens: " ~ pct(R(PG ~ "aprovacao_1a"), 1) ~ " passam na 1ª tentativa e " ~ pct(R(PG ~ "taxa_template"), 1) ~ " caem em template",
     "Gerador, verificador e juiz são três modelos diferentes; a oferta vem da π e o texto nunca a altera.") }}
   <div class="body">
@@ -92,7 +140,7 @@
     </table>
     <p class="small" style="margin-top:1.5mm">Custo do lote: {{ brl(R(PG ~ "custo_total_usd") * R("genai.custo.cambio"), 2) }} ({{ pct(R(PG ~ "custo_total_usd") * R("genai.custo.cambio") / R("genai.custo.linha_roi_brl"), 1) }} da linha de {{ brl(R("genai.custo.linha_roi_brl")) }} do ROI). Prévia de WhatsApp ilustrativa (decisão 66, não enviada): {{ n(R(PG ~ "por_fila.P1") + R(PG ~ "por_fila.P2")) }} P1/P2. O gate vale para a reprovação final. Efeito da redação no churn <b>não testado</b>.</p>
   </div>
-  {{ foot("results.json (genai, genai.pregeracao); src/vitaliza/mensagens.py e llm.py; notebook 13; decisões 44 a 46 e 62 a 65. Gerador, Jev e juiz via OpenRouter; chaves só no deploy do app; texto nunca cita score, faixa de risco, saúde ou renovação desligada.") }}
+  {{ foot("results.json (genai, genai.pregeracao); src/vitaliza/mensagens.py e llm.py; notebook 13; decisões 44 a 46 e 62 a 65. OpenRouter com zero retenção (decisão 73); geração ao vivo só no app publicado; o texto nunca cita score, risco ou saúde.") }}
 </section>
 
 <!-- 16 · Experimentos -->

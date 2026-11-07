@@ -29,6 +29,11 @@
   "largura": 634.0,
   "fator": 0.9
  },
+ "12_precisao_recall": {
+  "fonte": "outputs/cache/arena_teste.parquet (controle de 31/07, IPW); premissas.json (base)",
+  "largura": 621.0,
+  "fator": 0.9
+ },
  "12_sensibilidade": {
   "fonte": "premissas.json; results.json (campanha, backtest)",
   "largura": 647.0,
