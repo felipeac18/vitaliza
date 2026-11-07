@@ -1643,5 +1643,444 @@
       }
     }
   },
+  "cotovelo": {
+    "k": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "inercia": {
+      "2": 85375.63906634015,
+      "3": 73125.37852361397,
+      "4": 62809.819443298045,
+      "5": 54728.04739058716,
+      "6": 49463.770706456715,
+      "7": 46022.46075849438,
+      "8": 43182.297489636905
+    },
+    "silhueta": {
+      "2": 0.31451589706008826,
+      "3": 0.33713526239590724,
+      "4": 0.22636925188823773,
+      "5": 0.24308186846506066,
+      "6": 0.23630889896686091,
+      "7": 0.22618780313401157,
+      "8": 0.2250437359890413
+    },
+    "queda_inercia_pct": {
+      "3": 0.14348660433694982,
+      "4": 0.14106674438594224,
+      "5": 0.1286705187873809,
+      "6": 0.09618974063810404,
+      "7": 0.06957233342328117,
+      "8": 0.061712546918371025
+    },
+    "k_maior_silhueta": 3,
+    "k_escolhido": 5,
+    "regra": "k ≥ 4 (fusão em 4 personas; decisão 70), estável (ARI sementes ≥ 0,95 e p10 bootstrap ≥ 0,90), maior silhueta",
+    "nota": "k = 2 só nesta leitura (mesma semente, n_init e amostra de silhueta); estabilidade em k = 3 a 8"
+  },
+  "distribuicao": {
+    "quantis_0731": {
+      "Rotina firme": {
+        "dias_ativos_mes": {
+          "p10": 4.333333333333333,
+          "p25": 6.333333333333333,
+          "p50": 8.454545454545455,
+          "p75": 11.272727272727273,
+          "p90": 14.0
+        },
+        "tendencia": {
+          "p10": -0.34830669426821587,
+          "p25": -0.1670540846631662,
+          "p50": 0.0,
+          "p75": 0.11778303565638346,
+          "p90": 0.25131442828090617
+        },
+        "minutos_mes": {
+          "p10": 210.6,
+          "p25": 306.05,
+          "p50": 442.0833333333333,
+          "p75": 640.0166666666667,
+          "p90": 880.0458333333333
+        },
+        "pct_ar_livre": {
+          "p10": 0.09090909090909091,
+          "p25": 0.16,
+          "p50": 0.7058823529411765,
+          "p75": 0.8181818181818182,
+          "p90": 0.8787878787878788
+        },
+        "sessoes_app_mes": {
+          "p10": 3.0,
+          "p25": 4.666666666666667,
+          "p50": 9.666666666666666,
+          "p75": 15.5,
+          "p90": 22.211111111111112
+        },
+        "conexoes": {
+          "p10": 0.0,
+          "p25": 1.0,
+          "p50": 3.0,
+          "p75": 5.0,
+          "p90": 7.0
+        },
+        "posts_3m": {
+          "p10": 0.0,
+          "p25": 1.0,
+          "p50": 1.0,
+          "p75": 3.0,
+          "p90": 4.0
+        },
+        "treinos_companhia_3m": {
+          "p10": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p90": 0.0
+        }
+      },
+      "Treina em companhia": {
+        "dias_ativos_mes": {
+          "p10": 5.333333333333333,
+          "p25": 6.666666666666667,
+          "p50": 9.138503401360545,
+          "p75": 11.780956112852664,
+          "p90": 14.666666666666666
+        },
+        "tendencia": {
+          "p10": -0.44183275227903934,
+          "p25": -0.2231435513142097,
+          "p50": -0.04082199452025494,
+          "p75": 0.11069954494708249,
+          "p90": 0.22314355131420976
+        },
+        "minutos_mes": {
+          "p10": 253.0656756756757,
+          "p25": 331.31842105263155,
+          "p50": 481.5666666666667,
+          "p75": 682.15,
+          "p90": 927.9966666666667
+        },
+        "pct_ar_livre": {
+          "p10": 0.10714285714285714,
+          "p25": 0.16666666666666666,
+          "p50": 0.7142857142857143,
+          "p75": 0.813953488372093,
+          "p90": 0.8720629047178539
+        },
+        "sessoes_app_mes": {
+          "p10": 3.0,
+          "p25": 5.0,
+          "p50": 10.333333333333334,
+          "p75": 16.333333333333332,
+          "p90": 22.0
+        },
+        "conexoes": {
+          "p10": 1.0,
+          "p25": 3.0,
+          "p50": 5.0,
+          "p75": 7.0,
+          "p90": 9.0
+        },
+        "posts_3m": {
+          "p10": 0.0,
+          "p25": 1.0,
+          "p50": 2.0,
+          "p75": 3.0,
+          "p90": 4.0
+        },
+        "treinos_companhia_3m": {
+          "p10": 2.0,
+          "p25": 2.0,
+          "p50": 4.0,
+          "p75": 6.0,
+          "p90": 9.0
+        }
+      },
+      "Perdendo o ritmo": {
+        "dias_ativos_mes": {
+          "p10": 1.6666666666666667,
+          "p25": 2.6666666666666665,
+          "p50": 4.333333333333333,
+          "p75": 6.333333333333333,
+          "p90": 8.333333333333334
+        },
+        "tendencia": {
+          "p10": -1.791759469228055,
+          "p25": -1.3862943611198906,
+          "p50": -0.9808292530117264,
+          "p75": -0.7731898882334819,
+          "p90": -0.6061358035703154
+        },
+        "minutos_mes": {
+          "p10": 76.56477477477478,
+          "p25": 132.26666666666665,
+          "p50": 216.66666666666669,
+          "p75": 345.73333333333335,
+          "p90": 512.3366666666666
+        },
+        "pct_ar_livre": {
+          "p10": 0.14285714285714285,
+          "p25": 0.5,
+          "p50": 0.7613871635610766,
+          "p75": 0.8571428571428571,
+          "p90": 0.9375
+        },
+        "sessoes_app_mes": {
+          "p10": 1.6666666666666667,
+          "p25": 2.3333333333333335,
+          "p50": 4.0,
+          "p75": 7.0,
+          "p90": 10.974390243902437
+        },
+        "conexoes": {
+          "p10": 0.0,
+          "p25": 2.0,
+          "p50": 3.0,
+          "p75": 5.0,
+          "p90": 7.0
+        },
+        "posts_3m": {
+          "p10": 0.0,
+          "p25": 1.0,
+          "p50": 1.0,
+          "p75": 2.0,
+          "p90": 3.0
+        },
+        "treinos_companhia_3m": {
+          "p10": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p90": 0.0
+        }
+      },
+      "Em pausa": {
+        "dias_ativos_mes": {
+          "p10": 0.0,
+          "p25": 0.0,
+          "p50": 0.3333333333333333,
+          "p75": 0.6666666666666666,
+          "p90": 1.3333333333333333
+        },
+        "tendencia": {
+          "p10": -0.36542371218300784,
+          "p25": -0.2876820724517809,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p90": 0.4054651081081644
+        },
+        "minutos_mes": {
+          "p10": 0.0,
+          "p25": 0.0,
+          "p50": 14.149999999999999,
+          "p75": 41.06666666666667,
+          "p90": 72.61666666666667
+        },
+        "pct_ar_livre": {
+          "p10": 0.0,
+          "p25": 0.25,
+          "p50": 0.8571428571428571,
+          "p75": 1.0,
+          "p90": 1.0
+        },
+        "sessoes_app_mes": {
+          "p10": 0.6666666666666666,
+          "p25": 1.0,
+          "p50": 1.3333333333333333,
+          "p75": 2.0,
+          "p90": 2.6666666666666665
+        },
+        "conexoes": {
+          "p10": 0.0,
+          "p25": 2.0,
+          "p50": 3.0,
+          "p75": 5.0,
+          "p90": 7.0
+        },
+        "posts_3m": {
+          "p10": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 1.0,
+          "p90": 2.0
+        },
+        "treinos_companhia_3m": {
+          "p10": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p90": 0.0
+        }
+      }
+    },
+    "pares_iqr_sobreposto_de_6": {
+      "dias_ativos_mes": 2,
+      "tendencia": 3,
+      "minutos_mes": 3,
+      "pct_ar_livre": 6,
+      "sessoes_app_mes": 3,
+      "conexoes": 6,
+      "posts_3m": 6,
+      "treinos_companhia_3m": 3
+    },
+    "silhueta_4_personas": {
+      "geral": 0.2918761943382909,
+      "Rotina firme": 0.2806055323304184,
+      "Treina em companhia": 0.3542678471669282,
+      "Perdendo o ritmo": 0.24813185683061953,
+      "Em pausa": 0.35327905346951577,
+      "pct_negativa": 0.013833333333333333
+    },
+    "nota": "escala original; pct_ar_livre sem treino fica de fora; coorte de 31/07"
+  },
+  "segmento_util": {
+    "Rotina firme": {
+      "mensuravel": {
+        "ok": true,
+        "recall_arvore_cv5": 0.9872288668153254
+      },
+      "substancial": {
+        "ok": true,
+        "n_0930": 10805,
+        "pct_0930": 0.7323934115095235
+      },
+      "diferenciavel": {
+        "ok": true,
+        "selos": {
+          "anual ligado": "[H] persuadível",
+          "mensal": "[H] persuadível"
+        }
+      },
+      "acessivel": {
+        "ok": true,
+        "pct_abriu_app_3m": 0.9996959254003649
+      },
+      "acionavel": {
+        "ok": true
+      },
+      "n_ok": 5
+    },
+    "Treina em companhia": {
+      "mensuravel": {
+        "ok": true,
+        "recall_arvore_cv5": 0.9986338797814208
+      },
+      "substancial": {
+        "ok": true,
+        "n_0930": 777,
+        "pct_0930": 0.052667254117806546
+      },
+      "diferenciavel": {
+        "ok": false,
+        "selos": {
+          "anual ligado": "[H] sem leitura (n pequeno)",
+          "mensal": "[H] sem leitura (n pequeno)"
+        }
+      },
+      "acessivel": {
+        "ok": true,
+        "pct_abriu_app_3m": 1.0
+      },
+      "acionavel": {
+        "ok": false
+      },
+      "n_ok": 3
+    },
+    "Perdendo o ritmo": {
+      "mensuravel": {
+        "ok": true,
+        "recall_arvore_cv5": 0.8090778097982709
+      },
+      "substancial": {
+        "ok": true,
+        "n_0930": 863,
+        "pct_0930": 0.05849657696739646
+      },
+      "diferenciavel": {
+        "ok": true,
+        "selos": {
+          "anual ligado": "[H] não perturbe",
+          "mensal": "[H] sem leitura (n pequeno)"
+        }
+      },
+      "acessivel": {
+        "ok": true,
+        "pct_abriu_app_3m": 1.0
+      },
+      "acionavel": {
+        "ok": true
+      },
+      "n_ok": 5
+    },
+    "Em pausa": {
+      "mensuravel": {
+        "ok": true,
+        "recall_arvore_cv5": 0.958455522971652
+      },
+      "substancial": {
+        "ok": true,
+        "n_0930": 2308,
+        "pct_0930": 0.1564427574052735
+      },
+      "diferenciavel": {
+        "ok": true,
+        "selos": {
+          "anual ligado": "[H] não perturbe",
+          "mensal": "[H] sem leitura (n pequeno)"
+        }
+      },
+      "acessivel": {
+        "ok": true,
+        "pct_abriu_app_3m": 0.9858260019550342
+      },
+      "acionavel": {
+        "ok": true
+      },
+      "n_ok": 5
+    }
+  },
+  "rostos": {
+    "regra": "frase de onboarding (objetivo_texto) ou post do feed (90 dias até 31/07) de assinantes da persona; sem tema de saúde, 4+ palavras, até 70 caracteres, sem erro de digitação, 10+ autores na persona; maior lift; emojis removidos; ilustrativa e anonimizada, sem user_id. Nome fictício e JTBD = [H]",
+    "por_persona": {
+      "Rotina firme": {
+        "nome_ficticio": "Carla",
+        "frase": "passou a viagem com as amigas! valeu cada treino",
+        "fonte": "post",
+        "autores_na_persona": 11,
+        "lift": 1.3037367389688492,
+        "jtbd": "Manter o hábito de treinar sem esforço de decisão, vendo que está evoluindo."
+      },
+      "Treina em companhia": {
+        "nome_ficticio": "Diego",
+        "frase": "treinar junto com meu namorado",
+        "fonte": "onboarding",
+        "autores_na_persona": 31,
+        "lift": 2.358140341746899,
+        "jtbd": "Treinar junto com quem gosta; o app é o ponto de encontro do grupo."
+      },
+      "Perdendo o ritmo": {
+        "nome_ficticio": "Marina",
+        "frase": "não renovei, depois eu volto",
+        "fonte": "post",
+        "autores_na_persona": 19,
+        "lift": 7.387718909332741,
+        "jtbd": "Voltar à rotina depois de uma pausa (lesão, viagem, prazo cumprido) sem recomeçar do zero."
+      },
+      "Em pausa": {
+        "nome_ficticio": "Paulo",
+        "frase": "completei uma prova de 10k!! chorei na chegada",
+        "fonte": "post",
+        "autores_na_persona": 12,
+        "lift": 1.751045111374555,
+        "jtbd": "Chegar a uma meta pontual (prova, viagem, verão); cumprida a meta, o app perde a função."
+      }
+    }
+  },
   "nota_composicao": "churn do controle no anual por persona mistura quem já tinha desligado a renovação em 31/07; com renovação ligada, as personas saem em ritmo parecido"
 }

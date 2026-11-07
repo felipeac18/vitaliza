@@ -109,6 +109,37 @@ est.round(3)
 K = int(est.loc[est["estavel"] & (est.index >= 4), "silhueta"].idxmax())
 print("k escolhido:", K)
 
+# %% [markdown]
+# ### Cotovelo e silhueta lado a lado (k = 2 a 8)
+#
+# O método da aula: **inércia** (soma das distâncias ao centróide; o "cotovelo" é onde ela para de cair rápido) e
+# **silhueta** (quão separados estão os grupos), de k = 2 a 8. k = 2 entra só nesta leitura (mesma semente, mesmo
+# n_init e a mesma amostra de 6.000 linhas da silhueta); a grade de estabilidade continua em k = 3 a 8.
+
+# %%
+from sklearn.cluster import KMeans
+from sklearn.metrics import silhouette_samples, silhouette_score
+KS_COT = list(range(2, 9))
+km2 = KMeans(n_clusters=2, random_state=C.SEED, n_init=20).fit(fit["Z"])
+_idx_sil = np.random.RandomState(C.SEED).choice(len(fit["Z"]), size=min(6000, len(fit["Z"])), replace=False)
+cot = pd.DataFrame({
+    "inercia": {2: float(km2.inertia_), **{k: float(fit["modelos"][k].inertia_) for k in KS}},
+    "silhueta": {2: float(silhouette_score(fit["Z"][_idx_sil], km2.labels_[_idx_sil])), **{k: fit["silhueta"][k] for k in KS}},
+}).sort_index()
+cot["queda_inercia_pct"] = -cot["inercia"].pct_change()   # quanto a inércia cai ao somar 1 grupo
+cot["estavel"] = est["estavel"].reindex(cot.index)
+K_SIL_MAX = int(cot["silhueta"].idxmax())
+print("maior silhueta em k =", K_SIL_MAX, "| escolhido (k ≥ 4, estável):", K)
+cot.round(3)
+
+# %% [markdown]
+# **Leitura.** O cotovelo não é nítido: cada grupo a mais tira 13–14% da inércia até k = 5 e só 10% e 7% depois,
+# então a curva começa a achatar em k = 5. A silhueta é maior em k = 3 (0,34) e k = 2 (0,31), mas 2 ou 3 grupos não
+# se dividem em 4 personas. Antes da remoção dos treinos duplicados (decisão 69), k = 3 era instável e saía sozinho
+# da regra; depois dela, ficou estável e a regra antiga o escolheria. Por isso a regra passou a exigir k ≥ 4
+# (decisão 70): é uma restrição de negócio (4 personas operáveis), declarada, não um achado dos dados. Entre 4 e 8,
+# k = 5 tem a maior silhueta e é estável.
+
 # %%
 def perfil(km, f):
     t = pd.DataFrame(km.cluster_centers_, columns=fit["vars"]).round(2)
@@ -438,6 +469,125 @@ les["lesao_entre_quem_postou"] = les["lesao"] / les["postou"]
 les.round(3)
 
 # %% [markdown]
+# ## 8b. Distribuição das 8 variáveis por persona (quartis e sobreposição)
+#
+# A média padronizada do perfil esconde a dispersão. Aqui: p10, p25, mediana, p75 e p90 de cada variável, na escala
+# original, por persona (coorte de 31/07). Duas medidas de sobreposição explicam a silhueta baixa:
+# (a) para cada variável, quantos dos 6 pares de personas têm intervalos interquartis (p25–p75) que se cruzam;
+# (b) a silhueta das próprias 4 personas, geral e por persona, na mesma amostra de 6.000 linhas.
+
+# %%
+QS = {"p10": 0.10, "p25": 0.25, "p50": 0.50, "p75": 0.75, "p90": 0.90}
+quartis = {n: {v: {q: float(f0.loc[f0["persona"].eq(n), v].quantile(x)) for q, x in QS.items()}
+               for v in fit["vars"]} for n in NOMES}
+pares_iqr = {}
+for v in fit["vars"]:
+    k_ = 0
+    for i_ in range(4):
+        for j_ in range(i_ + 1, 4):
+            a_, b_ = quartis[NOMES[i_]][v], quartis[NOMES[j_]][v]
+            k_ += int(a_["p25"] <= b_["p75"] and b_["p25"] <= a_["p75"])
+    pares_iqr[v] = k_
+sil_pid = silhouette_samples(fit["Z"][_idx_sil], f0["persona_id"].values[_idx_sil])
+sil_personas = {"geral": float(sil_pid.mean()),
+                **{NOMES[p_]: float(sil_pid[f0["persona_id"].values[_idx_sil] == p_].mean()) for p_ in range(4)},
+                "pct_negativa": float((sil_pid < 0).mean())}
+print("pares de personas com IQR sobreposto (de 6):", pares_iqr)
+print("silhueta das 4 personas:", {k: round(v, 3) for k, v in sil_personas.items()})
+pd.DataFrame({(n, v): quartis[n][v] for n in NOMES for v in fit["vars"]}).T.round(1)
+
+# %% [markdown]
+# ## 8c. As personas são segmentos úteis? (mensurável, substancial, diferenciável, acessível, acionável)
+#
+# Regra fixa, aplicada igual às quatro:
+# - **Mensurável:** a árvore rasa reconhece a persona (sensibilidade por persona na validação cruzada de 5 folds ≥ 80%).
+# - **Substancial:** pelo menos 5% dos pagantes em 30/09.
+# - **Diferenciável:** a reação à campanha tem leitura em pelo menos um plano (selo diferente de "sem leitura").
+# - **Acessível:** todo pagante recebe e-mail e push; registra-se a % que abriu o app nos 3 meses até 31/07.
+# - **Acionável:** existe uma ação própria sustentada pelo sorteio (selo persuadível ou não perturbe em algum plano).
+
+# %%
+from sklearn.model_selection import StratifiedKFold, cross_val_predict
+from sklearn.tree import DecisionTreeClassifier
+_Xa = C._x_arvore(f0, fit["vars"])
+_pred = cross_val_predict(DecisionTreeClassifier(max_depth=3, random_state=C.SEED, min_samples_leaf=50), _Xa,
+                          f0["persona_id"].values, cv=StratifiedKFold(5, shuffle=True, random_state=C.SEED))
+recall_arv = {NOMES[p_]: float((_pred[f0["persona_id"].values == p_] == p_).mean()) for p_ in range(4)}
+usa_app = f0.assign(u=f0["sessoes_app_mes"] > 0).groupby("persona")["u"].mean()
+seg_util = {}
+for i, n in enumerate(NOMES):
+    s_ = selos2.loc[i]
+    seg_util[n] = {
+        "mensuravel": {"ok": recall_arv[n] >= 0.80, "recall_arvore_cv5": recall_arv[n]},
+        "substancial": {"ok": float(tam.loc[n, "pct_0930"]) >= 0.05, "n_0930": int(tam.loc[n, "n_0930"]),
+                        "pct_0930": float(tam.loc[n, "pct_0930"])},
+        "diferenciavel": {"ok": any("sem leitura" not in v for v in s_.values), "selos": s_.to_dict()},
+        "acessivel": {"ok": True, "pct_abriu_app_3m": float(usa_app.loc[n])},
+        "acionavel": {"ok": any(("persuad" in v) or ("não perturbe" in v) for v in s_.values)},
+    }
+    seg_util[n]["n_ok"] = sum(int(seg_util[n][c]["ok"]) for c in ["mensuravel", "substancial", "diferenciavel", "acessivel", "acionavel"])
+pd.DataFrame({n: {c: ("✓" if d[c]["ok"] else "✗") for c in ["mensuravel", "substancial", "diferenciavel", "acessivel", "acionavel"]}
+              for n, d in seg_util.items()})
+
+# %% [markdown]
+# ## 8d. Cartões com rosto: frase real, anonimizada, e "que progresso busca"
+#
+# Uma frase em 1ª pessoa por persona, escolhida por regra (sem leitura manual de perfis):
+# - fontes: `objetivo_texto` do onboarding e posts do feed dos 90 dias até 31/07, de assinantes da persona em 31/07;
+# - fora: tema de saúde (médico, dor, lesão, peso, exames etc.), frases com menos de 4 palavras ou mais de 70
+#   caracteres e frases com erro de digitação (palavra rara no corpus, ou variante de uma frase quase igual
+#   que tem 3× mais autores);
+# - a frase precisa aparecer para pelo menos 10 autores diferentes da persona (é recorrente, não individual);
+# - vence a de maior **lift** (fatia da persona entre os autores da frase ÷ fatia da persona na base).
+# Emojis saem; nada de `user_id`. A frase é **ilustrativa e anonimizada**. Nome fictício e "que progresso busca"
+# (Jobs-to-be-Done) são hipóteses [H] de redação, apoiadas no perfil e na frase.
+
+# %%
+import re as _re
+SAUDE = (r"m[eé]dic|colesterol|\bdor\b|dores|les[aã]o|fisio|joelho|tornozelo|panturrilha|ombro|canela|lombar|fascite|"
+         r"repouso|machuc|doendo|peso|emagrec|gordur|press[aã]o|diabet|ansiedad|depress|gr[aá]vid|cirurgi|sa[uú]de|"
+         r"rem[eé]dio|exame|cora[cç][aã]o|corpo destru|terapi|insônia|ins[oô]nia")
+_EMO = _re.compile(r"[^\w\s,.!?/'’:;()%+-]")
+_fp = io.tabela("feed_posts")
+_fp["data_hora"] = io.to_brt(_fp["data_hora"])
+_fp = _fp[(_fp["data_hora"] >= "2026-05-03") & (_fp["data_hora"] < "2026-08-01")][["user_id", "texto"]].assign(fonte="post")
+_ob = io.tabela("onboarding")[["user_id", "objetivo_texto"]].rename(columns={"objetivo_texto": "texto"}).assign(fonte="onboarding")
+corpus = pd.concat([_fp, _ob]).dropna(subset=["texto"])
+corpus["frase"] = corpus["texto"].map(lambda s: _re.sub(r"\s+", " ", _EMO.sub("", str(s))).strip(" ,"))
+_tok = corpus["frase"].str.lower().str.findall(r"\w+").explode().value_counts()
+_ok_tok = lambda s: all(_tok.get(t, 0) >= 30 for t in _re.findall(r"\w+", s.lower()))
+cand = corpus.merge(f0[["user_id", "persona"]], on="user_id")
+cand = cand[~cand["frase"].str.contains(SAUDE, case=False) & cand["frase"].str.split().str.len().ge(4)
+            & cand["frase"].str.len().le(70)]
+cand = cand[cand["frase"].map(_ok_tok)]
+aut = cand.drop_duplicates(["fonte", "frase", "user_id"])
+cnt_f = aut.groupby(["fonte", "persona", "frase"])["user_id"].nunique().rename("autores").reset_index()
+tot_f = aut.groupby(["fonte", "frase"])["user_id"].nunique()
+cnt_f["lift"] = (cnt_f["autores"] / cnt_f.set_index(["fonte", "frase"]).index.map(tot_f).values) / cnt_f["persona"].map(
+    f0["persona"].value_counts(normalize=True))
+cnt_f = cnt_f[cnt_f["autores"] >= 10]
+# variante com erro de digitação: há uma frase quase igual (similaridade ≥ 0,9) com 3× mais autores no corpus
+from difflib import SequenceMatcher as _SM
+_aut_tot = corpus.drop_duplicates(["frase", "user_id"]).groupby("frase")["user_id"].nunique()
+_freq = _aut_tot[_aut_tot >= 30]
+def _typo(s):
+    return any(f_ != s and c_ > 3 * _aut_tot.get(s, 0) and abs(len(f_) - len(s)) <= 3
+               and _SM(None, f_.lower(), s.lower()).ratio() >= 0.9 for f_, c_ in _freq.items())
+cnt_f = cnt_f[~cnt_f["frase"].map(_typo)].sort_values(["persona", "lift", "autores"], ascending=[True, False, False])
+top_f = cnt_f.groupby("persona").head(1).set_index("persona").reindex(NOMES)
+print(cnt_f.groupby("persona").head(3).to_string())
+
+NOME_FICT = {"Rotina firme": "Carla", "Treina em companhia": "Diego", "Perdendo o ritmo": "Marina", "Em pausa": "Paulo"}
+JTBD = {"Rotina firme": "Manter o hábito de treinar sem esforço de decisão, vendo que está evoluindo.",
+        "Treina em companhia": "Treinar junto com quem gosta; o app é o ponto de encontro do grupo.",
+        "Perdendo o ritmo": "Voltar à rotina depois de uma pausa (lesão, viagem, prazo cumprido) sem recomeçar do zero.",
+        "Em pausa": "Chegar a uma meta pontual (prova, viagem, verão); cumprida a meta, o app perde a função."}
+rostos = {n: {"nome_ficticio": NOME_FICT[n], "frase": str(top_f.loc[n, "frase"]), "fonte": str(top_f.loc[n, "fonte"]),
+              "autores_na_persona": int(top_f.loc[n, "autores"]), "lift": float(top_f.loc[n, "lift"]),
+              "jtbd": JTBD[n]} for n in NOMES}
+pd.DataFrame(rostos).T
+
+# %% [markdown]
 # ## 9. Gráficos
 
 # %%
@@ -531,6 +681,58 @@ ch_k = alt.layer(
     alt.Chart(pd.DataFrame({"k": [K]})).mark_rule(color=viz.MUTED, strokeDash=[4, 3]).encode(x="k:O"),
 ).properties(width=420, height=220)
 p = viz.save_svg(ch_k, "04_estabilidade_k")
+display(SVG(p.read_text(encoding="utf-8")))
+
+# %%
+# Cotovelo (inércia) e silhueta lado a lado, k = 2 a 8; linha tracejada = k escolhido
+dc = cot.reset_index().rename(columns={"index": "k"})
+dc["inercia_mil"] = dc["inercia"] / 1000
+dc["rot_sil"] = np.where(dc["k"].isin([K, K_SIL_MAX]), dc["silhueta"].map(lambda v: f"{v:.2f}".replace(".", ",")), "")  # rótulo só no k escolhido e no de maior silhueta
+dc["cor"] = np.where(dc["k"] == K, "escolhido", np.where(dc["k"] < 4, "fora", "elegivel"))
+_xk = alt.X("k:O", title="Número de grupos (k)", axis=alt.Axis(labelAngle=0, labelFontSize=12, titleFontSize=12))
+_cor_k = alt.Color("cor:N", scale=alt.Scale(domain=["escolhido", "elegivel", "fora"],
+                                            range=[viz.DATA["valor"], viz.INK, viz.DATA["neutro"]]), legend=None)
+_rule = alt.Chart(pd.DataFrame({"k": [K]})).mark_rule(color=viz.MUTED, strokeDash=[4, 3]).encode(x="k:O")
+ch_ine = alt.layer(
+    alt.Chart(dc).mark_line(color=viz.INK, strokeWidth=2).encode(x=_xk, y=alt.Y("inercia_mil:Q", title="Inércia (mil)",
+        scale=alt.Scale(zero=False), axis=alt.Axis(labelFontSize=12, titleFontSize=12))),
+    alt.Chart(dc).mark_point(filled=True, size=70, opacity=1).encode(x=_xk, y="inercia_mil:Q", color=_cor_k),
+    _rule).properties(width=250, height=190, title=alt.Title("Cotovelo: inércia", fontSize=13, anchor="start"))
+ch_sil = alt.layer(
+    alt.Chart(dc).mark_line(color=viz.INK, strokeWidth=2).encode(x=_xk, y=alt.Y("silhueta:Q", title="Silhueta",
+        scale=alt.Scale(domain=[0, 0.4]), axis=alt.Axis(labelFontSize=12, titleFontSize=12, format=".1f"))),
+    alt.Chart(dc).mark_point(filled=True, size=70, opacity=1).encode(x=_xk, y="silhueta:Q", color=_cor_k),
+    alt.Chart(dc).mark_text(dy=-13, dx=4, fontSize=12, color=viz.INK).encode(x=_xk, y="silhueta:Q", text="rot_sil:N"),
+    _rule).properties(width=250, height=190, title=alt.Title("Silhueta", fontSize=13, anchor="start"))
+ch_cot = alt.hconcat(ch_ine, ch_sil, spacing=40)
+p = viz.save_svg(ch_cot, "04_cotovelo_silhueta")
+display(SVG(p.read_text(encoding="utf-8")))
+
+# %%
+# Distribuição das 8 variáveis por persona: barra = p25–p75, traço = mediana, linha fina = p10–p90 (escala original)
+UNID = {"dias_ativos_mes": "dias/mês", "tendencia": "log, último mês × média", "minutos_mes": "min/mês",
+        "pct_ar_livre": "% dos treinos", "sessoes_app_mes": "sessões/mês", "conexoes": "conexões",
+        "posts_3m": "posts em 3 meses", "treinos_companhia_3m": "treinos em 3 meses"}
+bx = pd.DataFrame([{"persona": n, "var": v, **quartis[n][v]} for n in NOMES for v in fit["vars"]])
+if bx.loc[bx["var"].eq("pct_ar_livre"), "p90"].max() <= 1:
+    for q in QS:
+        bx.loc[bx["var"].eq("pct_ar_livre"), q] *= 100
+paineis = []
+for iv, v in enumerate(fit["vars"]):
+    d_ = bx[bx["var"].eq(v)]
+    hi = float(d_["p90"].max()) * 1.05 if d_["p90"].max() > 0 else 1.0
+    lo = min(0.0, float(d_["p10"].min()) * 1.05)
+    xs = alt.Scale(domain=[lo, hi], nice=False)
+    b_ = alt.Chart(d_).encode(y=alt.Y("persona:N", sort=NOMES, title=None,
+                                      axis=alt.Axis(labelFontSize=12, labelLimit=150, labels=iv % 2 == 0, ticks=iv % 2 == 0)))
+    paineis.append(alt.layer(
+        b_.mark_rule(color=viz.MUTED, strokeWidth=1.5).encode(
+            x=alt.X("p10:Q", scale=xs, title=UNID[v], axis=alt.Axis(labelFontSize=12, titleFontSize=12, tickCount=4)), x2="p90:Q"),
+        b_.mark_bar(height=13).encode(x="p25:Q", x2="p75:Q", color=alt.Color("persona:N", scale=esc_cor, legend=None)),
+        b_.mark_tick(color=viz.INK, thickness=2.5, size=17).encode(x="p50:Q"),
+    ).properties(width=200, height=92, title=alt.Title(F.ROTULO[v], fontSize=13, anchor="start")))
+ch_box = alt.vconcat(*[alt.hconcat(paineis[i], paineis[i + 1], spacing=24) for i in range(0, 8, 2)], spacing=14)
+p = viz.save_svg(ch_box, "04_boxplots_personas")
 display(SVG(p.read_text(encoding="utf-8")))
 
 # %% [markdown]
@@ -631,6 +833,20 @@ viz.record("clusters", {
     "revisao": rev, "n_testes_holm_personas": int(len(efall)),
     "nota_tendencia": "corrigida na v2: média e tendência só com o tempo como assinante (proporcional)",
     "v2": v2,
+    "cotovelo": {"k": KS_COT, "inercia": {int(k): float(v) for k, v in cot["inercia"].items()},
+                 "silhueta": {int(k): float(v) for k, v in cot["silhueta"].items()},
+                 "queda_inercia_pct": {int(k): float(v) for k, v in cot["queda_inercia_pct"].dropna().items()},
+                 "k_maior_silhueta": K_SIL_MAX, "k_escolhido": K,
+                 "regra": "k ≥ 4 (fusão em 4 personas; decisão 70), estável (ARI sementes ≥ 0,95 e p10 bootstrap ≥ 0,90), maior silhueta",
+                 "nota": "k = 2 só nesta leitura (mesma semente, n_init e amostra de silhueta); estabilidade em k = 3 a 8"},
+    "distribuicao": {"quantis_0731": quartis, "pares_iqr_sobreposto_de_6": pares_iqr,
+                     "silhueta_4_personas": sil_personas,
+                     "nota": "escala original; pct_ar_livre sem treino fica de fora; coorte de 31/07"},
+    "segmento_util": seg_util,
+    "rostos": {"regra": "frase de onboarding (objetivo_texto) ou post do feed (90 dias até 31/07) de assinantes da persona; "
+                        "sem tema de saúde, 4+ palavras, até 70 caracteres, sem erro de digitação, 10+ autores na persona; "
+                        "maior lift; emojis removidos; ilustrativa e anonimizada, sem user_id. Nome fictício e JTBD = [H]",
+               "por_persona": rostos},
 })
 print("ok")
 

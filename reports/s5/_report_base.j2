@@ -8,7 +8,7 @@
     <p class="subhead">Só dá para confiar no resto se a contagem bate. Bate, depois de corrigir fusos, formatos e contas internas.</p>
   </header>
   <div class="body">
-    <div class="grid3" style="margin-bottom:5mm">
+    <div class="grid3" style="margin-bottom:3mm">
       <div class="kpi"><div class="v">{{ n(R("base.ativos_30_09")) }}</div><div class="t">pagantes ativos em 30/09 ({{ n(R("qualidade.ativas_retrato")) }} no retrato − {{ n(R("qualidade.ativas_internas")) }} contas internas)</div></div>
       <div class="kpi"><div class="v">{{ pct(R("base.churn_medio_2025")) }} → {{ pct(R("base.churn_medio_2026")) }}</div><div class="t">churn médio mensal, 2025 → jan–set/2026</div></div>
       <div class="kpi"><div class="v">{{ pct(R("base.churn_abr26")) }}</div><div class="t">pior mês: abril/26, {{ n(R("base.perdas_abr26")) }} perdas sobre {{ n(R("base.ativos_abr26")) }} ativos</div></div>
@@ -20,6 +20,7 @@
       <tr><td>Garmin grava em UTC sem "Z"</td><td>Treinos Garmin começam {{ num(R("qualidade.hora_media_treino.hora_crua.garmin") - R("qualidade.hora_media_treino.hora_crua.app")) }}h "mais tarde" que os do app</td><td>Garmin −3h; médias alinham ({{ num(R("qualidade.hora_media_treino.hora_brt.garmin")) }}h × {{ num(R("qualidade.hora_media_treino.hora_brt.app")) }}h)</td></tr>
       <tr><td>Valor em dois formatos ("34.90" e "R$ 34,90")</td><td>{{ n(R("qualidade.cobrancas_formato_rs")) }} cobranças viram texto</td><td>Converte para número</td></tr>
       <tr><td>Tipos de treino em inglês; sexo em 6 grafias</td><td>{{ n(R("qualidade.treinos_tipo_ingles")) }} treinos em categorias duplicadas</td><td>Tradução e padronização</td></tr>
+      <tr><td>Relógio repetido como "app"</td><td>{{ n(R("qualidade.dedup_atividades.removidas")) }} treinos em dobro</td><td>Sai a cópia "app"</td></tr>
       <tr><td>{{ n(R("qualidade.ativas_internas")) }} assinaturas do canal "interno"</td><td>Base inflada</td><td>Fora de toda a análise</td></tr>
       <tr><td><code class="mono">assinaturas.csv</code> é retrato de 01/10</td><td>Status do passado errado</td><td>Status por data a partir dos eventos</td></tr>
     </table>
@@ -31,6 +32,6 @@
       </div>
     </div>
   </div>
-  {{ foot("eventos_assinatura.csv, assinaturas.csv, pagamentos.csv, atividades.parquet. Ativo em D: início < D ≤ data_fim, sem canal interno; churn = perdas do mês ÷ ativos no início do mês. Notebooks 01 e 02.", pg) }}
+  {{ foot("eventos_assinatura.csv, assinaturas.csv, pagamentos.csv, atividades.parquet (sem as cópias; decisão 69). Ativo em D: início < D ≤ data_fim, sem canal interno; churn = perdas do mês ÷ ativos no início do mês. Notebooks 01 e 02.", pg) }}
 </section>
 {% endmacro %}

@@ -1,0 +1,22 @@
+{
+  "preco_mensal": 39.9,
+  "taxa_loja": 0.15,
+  "custo_servir_mes": 4.2,
+  "cac": 118.0,
+  "margem_mensal_loja": 29.72,
+  "churn_mensal_2026": 0.10826960653619423,
+  "vida_media_meses": 9.236202402432328,
+  "ltv_mensal_loja": 274.4999354002888,
+  "ltv_sobre_cac": 2.3262706389854984,
+  "retidos_12m": 0.2528149960059579,
+  "formulas": {
+    "margem": "preço × (1 − taxa da loja) − custo de servir",
+    "ltv": "margem ÷ churn mensal (vida média geométrica)",
+    "retidos_12m": "(1 − churn mensal)^12"
+  },
+  "H": "sem desconto temporal; churn constante; o horizonte de LTV é pergunta ao professor",
+  "fontes": {
+    "preco_taxa_custo_cac": "enunciado, seção 03 (premissas.json)",
+    "churn": "results.json: churn.media_por_plano.mensal_2026 (notebook 03)"
+  }
+}

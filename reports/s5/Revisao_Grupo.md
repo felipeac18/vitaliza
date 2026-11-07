@@ -1,6 +1,6 @@
-# Vitaliza S5 · revisão com o grupo (v2 de 02/11)
+# Vitaliza S5 · revisão com o grupo (v3 de 07/11)
 
-**Arquivos da entrega (`Entregaveis Semana 5/`):** `00_LEIA-ME.pdf`; Negócios: report (13 p.); Tecnologia: deck PDF (9 slides), notebooks em PDF, deck HTML (zip) e código (zip). Repositório privado: https://github.com/felipeac18/vitaliza (CI ativo). Todo número vem de `results.json`. Esta nota é interna e fica no repositório.
+**Arquivos da entrega (`Entregaveis Semana 5/`):** `00_LEIA-ME.pdf`; Negócios: report (16 p., com 2 anexos); Tecnologia: deck PDF (9 slides), notebooks em PDF, deck HTML (zip) e código (zip). Repositório privado: https://github.com/felipeac18/vitaliza (CI ativo). Todo número vem de `results.json`. Esta nota é interna e fica no repositório.
 
 ## 5 achados
 1. **A base fecha com o enunciado:** 14.753 pagantes em 30/09 em três públicos (P1 6.107, P2 6.396, R 2.250). Para 84% dos anuais, "sair em 60 dias" é impossível.
@@ -9,14 +9,17 @@
 4. **A mesma mensagem tem efeitos opostos:** mensal com cupom −5,6 p.p. [−8,0; −3,3]; anual ativo com desafio −3,4 p.p.; anual parado com qualquer mensagem +22,0 p.p. [16,9; 27,0].
 5. **Calar vale dinheiro:** dos 609 anuais ligados e parados de hoje (todas as origens), os 549 fora do holdout ficam quietos, e isso evita ~R$ 25,1 mil (faixa 9,7–30,8 mil; mesma chave da S10, decisão 57). Posts de lesão antecedem saída (39% × 18% em 90 dias).
 
-## Para o grupo decidir
-- **Desafio no mensal:** −3,5 p.p. com p = 0,005 sem ajuste, mas **n.s. após Holm** (30 testes). A S10 manteve o desafio como padrão do mensal (decisão 29), com o cupom só no braço B do E1 (80/20).
-- **Personas mudaram na v2:** com a tendência corrigida e a fusão só por comportamento, "Começando agora" (artefato da tendência inflada) saiu e entrou "Treina em companhia". A v1 fica em `vitaliza/reports/s5/arquivo_v1/`. Conferir se o grupo concorda com os nomes.
+## Decidido pelo grupo (07/11; pendências 4 a 6)
+- **Desafio no mensal:** −3,5 p.p. com p = 0,005 sem ajuste, mas **n.s. após Holm** (30 testes). Decidido: desafio como padrão do mensal (decisão 29), com o cupom só no braço B do E1 (80/20).
+- **Personas mudaram na v2:** com a tendência corrigida e a fusão só por comportamento, "Começando agora" (artefato da tendência inflada) saiu e entrou "Treina em companhia". A v1 fica em `vitaliza/reports/s5/arquivo_v1/`. Decidido: personas da v2, com o selo v2 como selo oficial (`clusters.personas[].selo`).
 
-## 3 perguntas ao professor
+- **Score de produção:** decidido pelo grupo usar o backtest recalibrado (decisão 51); falta o aval do professor (pergunta 2).
+
+## 3 perguntas ao professor e um pedido
 1. Aceita "desligou a renovação ou saiu" como desfecho do anual?
 2. Aceita o score de produção do backtest recalibrado no controle de 31/07 (60 dias) no lugar do treino na coorte sorteada (decisão 51)?
 3. Qual horizonte de LTV usar no ROI (3 meses, 12 meses ou vida útil)?
+4. O material do case pode ser público (repositório, deck no GitHub Pages e app)?
 
 ## O que mudou da v1 para a v2
 - **Leitura corrigida das personas:** com a renovação ligada, as quatro saem no mesmo ritmo; o que as separa é quantas já desligaram e como reagem à mensagem.
@@ -27,7 +30,7 @@
 
 ## O que fica para depois
 - **Rótulos do piloto:** feitos na S10 por um rotulador cego (decisão 33); Felipe confere 10.
-- **Professor:** as 3 perguntas acima e se o material do case pode ficar público (aí o repositório vira público e o deck vai para o GitHub Pages).
+- **Professor:** as 3 perguntas e o pedido acima (se for público, o repositório abre e o deck vai para o GitHub Pages).
 - **Melhorias sugeridas pelo revisor (não bloqueiam):** gráfico de churn × uso, tendência, tempo de casa e canal na EDA; usar o gráfico de estabilidade por k (`04_estabilidade_k.svg`); testar "o risco é o parceiro sair" com `amizades.csv`; trocar canal e tempo de casa nos cartões por atributos que distinguem (relógio, % ao ar livre); mostrar que a queda de Perdendo o ritmo vem antes do desligamento.
 - **S10:** o torneio de extração já rodou e o regex venceu (decisão 38); Treina em companhia e o mensal de 3 personas sem amostra para ler a reação (próximo experimento).
 - **Entrega:** subir `Entregaveis Semana 5/` para o Google Drive, deixar pública e enviar o link na Adalove.

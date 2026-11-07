@@ -1,6 +1,6 @@
-# Vitaliza S5 · revisão com o grupo (v2 de 02/11)
+# Vitaliza S5 · revisão com o grupo (v3 de 07/11)
 
-**Arquivos da entrega (`Entregaveis Semana 5/`):** `00_LEIA-ME.pdf`; Negócios: report (13 p.); Tecnologia: deck PDF (9 slides), notebooks em PDF, deck HTML (zip) e código (zip). Repositório privado: https://github.com/felipeac18/vitaliza (CI ativo). Todo número vem de `results.json`. Esta nota é interna e fica no repositório.
+**Arquivos da entrega (`Entregaveis Semana 5/`):** `00_LEIA-ME.pdf`; Negócios: report (16 p., com 2 anexos); Tecnologia: deck PDF (9 slides), notebooks em PDF, deck HTML (zip) e código (zip). Repositório privado: https://github.com/felipeac18/vitaliza (CI ativo). Todo número vem de `results.json`. Esta nota é interna e fica no repositório.
 
 ## 5 achados
 1. **A base fecha com o enunciado:** {{ n(R("base.ativos_30_09")) }} pagantes em 30/09 em três públicos (P1 {{ n(R("base.publico_P1")) }}, P2 {{ n(R("base.publico_P2")) }}, R {{ n(R("base.publico_R")) }}). Para {{ pct(R("base.anual_rotulo_60d_vazio_pct"), 0) }} dos anuais, "sair em 60 dias" é impossível.
@@ -9,14 +9,17 @@
 4. **A mesma mensagem tem efeitos opostos:** mensal com cupom {{ pp(R("campanha.mensal_cupom.efeito")) }} {{ ic(R("campanha.mensal_cupom.ic_lo"), R("campanha.mensal_cupom.ic_hi")) }}; anual ativo com desafio {{ pp(R("campanha.anual_ligado_ativo_desafio.efeito")) }}; anual parado com qualquer mensagem {{ pp(R("campanha.anual_ligado_parado_qualquer.efeito")) }} {{ ic(R("campanha.anual_ligado_parado_qualquer.ic_lo"), R("campanha.anual_ligado_parado_qualquer.ic_hi")) }}.
 5. **Calar vale dinheiro:** dos {{ n(R("politica.dano_evitado.ponte_n.parados_todas_origens")) }} anuais ligados e parados de hoje (todas as origens), os {{ n(R("politica.dano_evitado.ponte_n.fora_do_holdout_deixar_quieto")) }} fora do holdout ficam quietos, e isso evita ~{{ brl(R("politica.dano_evitado.dano_evitado_brl") / 1000, 1) }} mil (faixa {{ num(R("politica.dano_evitado.faixa_brl.baixa") / 1000) }}–{{ num(R("politica.dano_evitado.faixa_brl.alta") / 1000) }} mil; mesma chave da S10, decisão 57). Posts de lesão antecedem saída ({{ pct(R("texto.posts_lesao_sai_90d"), 0) }} × {{ pct(R("texto.posts_demais_sai_90d"), 0) }} em 90 dias).
 
-## Para o grupo decidir
-- **Desafio no mensal:** {{ pp(R("campanha.mensal_desafio.efeito")) }} com p = {{ num(R("campanha.mensal_desafio.p"), 3) }} sem ajuste, mas **n.s. após Holm** ({{ R("campanha.n_testes_holm") }} testes). A S10 manteve o desafio como padrão do mensal (decisão 29), com o cupom só no braço B do E1 (80/20).
-- **Personas mudaram na v2:** com a tendência corrigida e a fusão só por comportamento, "Começando agora" (artefato da tendência inflada) saiu e entrou "Treina em companhia". A v1 fica em `vitaliza/reports/s5/arquivo_v1/`. Conferir se o grupo concorda com os nomes.
+## Decidido pelo grupo (07/11; pendências 4 a 6)
+- **Desafio no mensal:** {{ pp(R("campanha.mensal_desafio.efeito")) }} com p = {{ num(R("campanha.mensal_desafio.p"), 3) }} sem ajuste, mas **n.s. após Holm** ({{ R("campanha.n_testes_holm") }} testes). Decidido: desafio como padrão do mensal (decisão 29), com o cupom só no braço B do E1 (80/20).
+- **Personas mudaram na v2:** com a tendência corrigida e a fusão só por comportamento, "Começando agora" (artefato da tendência inflada) saiu e entrou "Treina em companhia". A v1 fica em `vitaliza/reports/s5/arquivo_v1/`. Decidido: personas da v2, com o selo v2 como selo oficial (`clusters.personas[].selo`).
 
-## 3 perguntas ao professor
+- **Score de produção:** decidido pelo grupo usar o backtest recalibrado (decisão 51); falta o aval do professor (pergunta 2).
+
+## 3 perguntas ao professor e um pedido
 1. Aceita "desligou a renovação ou saiu" como desfecho do anual?
 2. Aceita o score de produção do backtest recalibrado no controle de 31/07 (60 dias) no lugar do treino na coorte sorteada (decisão 51)?
 3. Qual horizonte de LTV usar no ROI (3 meses, 12 meses ou vida útil)?
+4. O material do case pode ser público (repositório, deck no GitHub Pages e app)?
 
 ## O que mudou da v1 para a v2
 - **Leitura corrigida das personas:** com a renovação ligada, as quatro saem no mesmo ritmo; o que as separa é quantas já desligaram e como reagem à mensagem.
@@ -27,7 +30,7 @@
 
 ## O que fica para depois
 - **Rótulos do piloto:** feitos na S10 por um rotulador cego (decisão 33); Felipe confere 10.
-- **Professor:** as 3 perguntas acima e se o material do case pode ficar público (aí o repositório vira público e o deck vai para o GitHub Pages).
+- **Professor:** as 3 perguntas e o pedido acima (se for público, o repositório abre e o deck vai para o GitHub Pages).
 - **Melhorias sugeridas pelo revisor (não bloqueiam):** gráfico de churn × uso, tendência, tempo de casa e canal na EDA; usar o gráfico de estabilidade por k (`04_estabilidade_k.svg`); testar "o risco é o parceiro sair" com `amizades.csv`; trocar canal e tempo de casa nos cartões por atributos que distinguem (relógio, % ao ar livre); mostrar que a queda de Perdendo o ritmo vem antes do desligamento.
 - **S10:** o torneio de extração já rodou e o regex venceu (decisão 38); Treina em companhia e o mensal de 3 personas sem amostra para ler a reação (próximo experimento).
 - **Entrega:** subir `Entregaveis Semana 5/` para o Google Drive, deixar pública e enviar o link na Adalove.
