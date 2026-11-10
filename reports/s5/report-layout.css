@@ -53,7 +53,7 @@ figure.w480 svg { max-width: 480px; margin: 0 auto; }
 figure.w580 svg { max-width: 580px; margin: 0 auto; }
 figure.w500 svg { max-width: 500px; margin: 0 auto; }
 table.tight td { padding: 4px 8px; }
-/* revisão do Grupo 13 (07/11): contexto de mercado, rosto das personas, segmento útil, anexos */
+/* revisão do Grupo 12 (07/11): contexto de mercado, rosto das personas, segmento útil, anexos */
 .box.mercado { padding: 3mm 4mm; margin-top: 3mm; }
 .box.mercado p { font: 400 13px/18px var(--font-sans); margin: 1.2mm 0 0 !important; }
 .box.mercado .source { margin-top: 1.5mm; }
@@ -67,3 +67,29 @@ table.util .ok { color: var(--data-retencao); font-weight: 800; }
 table.util .no { color: var(--data-risco); font-weight: 800; }
 .notas p { font-size: 13.5px; line-height: 20px; }
 .notas h2 { margin-top: 3mm !important; }
+/* segmentação em três níveis (09/11): árvore, cartões de segmento, antes × depois */
+table.arvore td, table.arvore th { font-size: 14px; line-height: 18px; padding: 2.5px 8px; vertical-align: middle; }
+table.arvore td.n1, table.arvore td.n2 { background: var(--surface); border-right: 3px solid var(--surface-raised); border-bottom: 3px solid var(--surface-raised); }
+table.arvore td.n1 { font-weight: 700; }
+table.arvore td.n2 { font-weight: 600; }
+table.arvore td .sub { display: block; font: 400 12px/16px var(--font-sans); color: var(--ink-muted); }
+table.arvore .dot { margin-right: 6px; vertical-align: -1px; }
+table.arvore .barra { display: inline-block; height: 10px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+table.arvore .pill, table.prio .pill { white-space: nowrap; }
+.persona.seg .left .selos { line-height: 20px; margin-top: 1mm; }
+.persona.seg h3 .dot { width: 13px; height: 13px; }
+table.prio td, table.prio th { font-size: 14px; line-height: 18px; padding: 4px 7px; }
+table.prio tr.grupo td { background: var(--surface); font-weight: 700; padding: 4px 7px; }
+table.prio .dot { margin-right: 6px; vertical-align: -1px; }
+.kpi.mini .v { font-size: 27px; }
+.kpi.mini { padding: 3mm 4mm; }
+figure.w587 svg { max-width: 587px; margin: 0 auto; }
+figure.w613 svg { max-width: 613px; margin: 0 auto; }
+.persona.wide.seg { grid-template-columns: 49mm 1fr; padding: 2mm 4mm 2mm 5.5mm; }
+.persona.wide.seg .rows .row { grid-template-columns: 25mm 1fr; }
+table.mod td { padding: 2.5px 8px; }
+table.prio tr.grupo td { font-size: 13.5px; }
+.persona.wide.seg .left .quem { margin: 1mm 0 1.2mm; }
+table.prio th { vertical-align: bottom; }
+.persona.wide.seg .rows .row { padding: .45mm 0; }
+table.lim2 td { padding: 3px 8px; }

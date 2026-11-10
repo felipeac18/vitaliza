@@ -1,0 +1,314 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+  "config": {
+    "axis": {
+      "domainColor": "#DCE3DF",
+      "gridColor": "#DCE3DF",
+      "labelColor": "#4A5A68",
+      "labelFont": "Archivo",
+      "labelFontSize": 12,
+      "tickColor": "#DCE3DF",
+      "titleColor": "#4A5A68",
+      "titleFont": "Archivo",
+      "titleFontSize": 12,
+      "titleFontWeight": 600
+    },
+    "background": "#FFFFFF",
+    "font": "Archivo",
+    "header": {
+      "labelColor": "#0D1B2A",
+      "labelFont": "Archivo",
+      "labelFontSize": 13,
+      "titleFontSize": 13
+    },
+    "legend": {
+      "labelColor": "#0D1B2A",
+      "labelFont": "Archivo",
+      "labelFontSize": 12,
+      "titleColor": "#4A5A68",
+      "titleFont": "Archivo",
+      "titleFontSize": 12
+    },
+    "range": {
+      "category": [
+        "#00876A",
+        "#C43B15",
+        "#3A5BD9",
+        "#8A939C"
+      ]
+    },
+    "text": {
+      "color": "#0D1B2A",
+      "font": "Archivo",
+      "fontSize": 12
+    },
+    "title": {
+      "anchor": "start",
+      "color": "#0D1B2A",
+      "font": "Archivo",
+      "fontSize": 18,
+      "fontWeight": 700,
+      "subtitleColor": "#4A5A68",
+      "subtitleFontSize": 13
+    },
+    "view": {
+      "stroke": null
+    }
+  },
+  "data": {
+    "name": "data-d8701bd4fef204cad849318edec20a00"
+  },
+  "datasets": {
+    "data-d8701bd4fef204cad849318edec20a00": [
+      {
+        "braco": "desafio",
+        "dif_pp": -6.0945273631840795,
+        "estrato": "anual ligado ativo",
+        "grupo": "Caminhada",
+        "ic_hi_pp": -0.5511266854391704,
+        "ic_lo_pp": -11.637928040928989,
+        "leitura": "sinal (IC < 0), n.s. após Holm",
+        "n_braco": 134,
+        "n_controle": 120,
+        "p": 0.03117249131024802,
+        "p_holm": 0.4987598609639683,
+        "sig_holm": false,
+        "taxa_braco": 0.022388059701492536,
+        "taxa_controle": 0.08333333333333333,
+        "z": -2.154863832917127
+      },
+      {
+        "braco": "desafio",
+        "dif_pp": -6.247831540740345,
+        "estrato": "anual ligado ativo",
+        "grupo": "Corrida",
+        "ic_hi_pp": -2.6513730241555096,
+        "ic_lo_pp": -9.84429005732518,
+        "leitura": "significativo após Holm",
+        "n_braco": 421,
+        "n_controle": 445,
+        "p": 0.0006617695118833478,
+        "p_holm": 0.013897159749550303,
+        "sig_holm": true,
+        "taxa_braco": 0.0498812351543943,
+        "taxa_controle": 0.11235955056179775,
+        "z": -3.404946772882432
+      },
+      {
+        "braco": "desafio",
+        "dif_pp": -3.919964057636147,
+        "estrato": "anual ligado ativo",
+        "grupo": "Estúdio",
+        "ic_hi_pp": -0.9015418556238944,
+        "ic_lo_pp": -6.938386259648401,
+        "leitura": "sinal (IC < 0), n.s. após Holm",
+        "n_braco": 423,
+        "n_controle": 442,
+        "p": 0.010914872021540178,
+        "p_holm": 0.1964676963877232,
+        "sig_holm": false,
+        "taxa_braco": 0.03546099290780142,
+        "taxa_controle": 0.0746606334841629,
+        "z": -2.545412483331469
+      },
+      {
+        "braco": "desafio",
+        "dif_pp": -2.5969810095763677,
+        "estrato": "anual ligado ativo",
+        "grupo": "Pedal",
+        "ic_hi_pp": 3.21346422563762,
+        "ic_lo_pp": -8.407426244790356,
+        "leitura": "n.s.",
+        "n_braco": 101,
+        "n_controle": 122,
+        "p": 0.38101761336115403,
+        "p_holm": 1.0,
+        "sig_holm": false,
+        "taxa_braco": 0.039603960396039604,
+        "taxa_controle": 0.06557377049180328,
+        "z": -0.8760228472547033
+      },
+      {
+        "braco": "desafio",
+        "dif_pp": 1.0215581488348433,
+        "estrato": "mensal",
+        "grupo": "Caminhada",
+        "ic_hi_pp": 7.272730121061491,
+        "ic_lo_pp": -5.229613823391804,
+        "leitura": "n.s.",
+        "n_braco": 173,
+        "n_controle": 159,
+        "p": 0.748740487969815,
+        "p_holm": 1.0,
+        "sig_holm": false,
+        "taxa_braco": 0.09826589595375723,
+        "taxa_controle": 0.0880503144654088,
+        "z": 0.3203005741342765
+      },
+      {
+        "braco": "desafio",
+        "dif_pp": -3.1777698610616327,
+        "estrato": "mensal",
+        "grupo": "Corrida",
+        "ic_hi_pp": 1.7722086086785764,
+        "ic_lo_pp": -8.127748330801843,
+        "leitura": "n.s.",
+        "n_braco": 401,
+        "n_controle": 420,
+        "p": 0.20829270127606359,
+        "p_holm": 1.0,
+        "sig_holm": false,
+        "taxa_braco": 0.1396508728179551,
+        "taxa_controle": 0.17142857142857143,
+        "z": -1.2582739431607444
+      },
+      {
+        "braco": "desafio",
+        "dif_pp": -5.854044573726314,
+        "estrato": "mensal",
+        "grupo": "Estúdio",
+        "ic_hi_pp": -2.064673319608891,
+        "ic_lo_pp": -9.643415827843736,
+        "leitura": "significativo após Holm",
+        "n_braco": 485,
+        "n_controle": 482,
+        "p": 0.0024624017901184736,
+        "p_holm": 0.04924803580236947,
+        "sig_holm": true,
+        "taxa_braco": 0.07216494845360824,
+        "taxa_controle": 0.13070539419087138,
+        "z": -3.027923788685612
+      },
+      {
+        "braco": "desafio",
+        "dif_pp": -6.321839080459769,
+        "estrato": "mensal",
+        "grupo": "Pedal",
+        "ic_hi_pp": 2.4826073746823245,
+        "ic_lo_pp": -15.126285535601863,
+        "leitura": "n.s.",
+        "n_braco": 116,
+        "n_controle": 114,
+        "p": 0.1593281110146958,
+        "p_holm": 1.0,
+        "sig_holm": false,
+        "taxa_braco": 0.10344827586206896,
+        "taxa_controle": 0.16666666666666666,
+        "z": -1.4073348802597918
+      }
+    ]
+  },
+  "facet": {
+    "column": {
+      "field": "estrato",
+      "title": null,
+      "type": "nominal"
+    }
+  },
+  "spec": {
+    "height": 230,
+    "layer": [
+      {
+        "encoding": {
+          "x": {
+            "field": "ic_lo_pp",
+            "title": "Efeito do desafio na saída (p.p.; negativo = retém)",
+            "type": "quantitative"
+          },
+          "x2": {
+            "field": "ic_hi_pp"
+          },
+          "y": {
+            "axis": {
+              "labelFontSize": 13,
+              "labelLimit": 220
+            },
+            "field": "grupo",
+            "sort": [
+              "Corrida",
+              "Pedal",
+              "Caminhada",
+              "Força",
+              "Estúdio",
+              "Treina em companhia",
+              "Perdendo o ritmo",
+              "Em pausa"
+            ],
+            "title": null,
+            "type": "nominal"
+          }
+        },
+        "mark": {
+          "color": "#00876A",
+          "strokeWidth": 2,
+          "type": "rule"
+        }
+      },
+      {
+        "encoding": {
+          "fill": {
+            "condition": {
+              "test": "datum.sig_holm",
+              "value": "#00876A"
+            },
+            "value": "white"
+          },
+          "x": {
+            "field": "dif_pp",
+            "type": "quantitative"
+          },
+          "y": {
+            "axis": {
+              "labelFontSize": 13,
+              "labelLimit": 220
+            },
+            "field": "grupo",
+            "sort": [
+              "Corrida",
+              "Pedal",
+              "Caminhada",
+              "Força",
+              "Estúdio",
+              "Treina em companhia",
+              "Perdendo o ritmo",
+              "Em pausa"
+            ],
+            "title": null,
+            "type": "nominal"
+          }
+        },
+        "mark": {
+          "color": "#00876A",
+          "size": 110,
+          "type": "point"
+        }
+      },
+      {
+        "encoding": {
+          "x": {
+            "datum": 0
+          },
+          "y": {
+            "value": 0
+          },
+          "y2": {
+            "value": 230
+          }
+        },
+        "mark": {
+          "color": "#4A5A68",
+          "strokeDash": [
+            4,
+            4
+          ],
+          "type": "rule"
+        }
+      }
+    ],
+    "width": 330
+  },
+  "title": {
+    "subtitle": "Desafio × controle por modalidade, campanha de 10/08, IC95% · ponto oco = n.s. após Holm · n ≥ 100 por braço · exploratório",
+    "text": "O desafio retém na mesma direção em quase todo esporte"
+  }
+}

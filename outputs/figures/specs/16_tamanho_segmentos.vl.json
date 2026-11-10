@@ -1,0 +1,309 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+  "config": {
+    "axis": {
+      "domainColor": "#DCE3DF",
+      "gridColor": "#DCE3DF",
+      "labelColor": "#4A5A68",
+      "labelFont": "Archivo",
+      "labelFontSize": 12,
+      "tickColor": "#DCE3DF",
+      "titleColor": "#4A5A68",
+      "titleFont": "Archivo",
+      "titleFontSize": 12,
+      "titleFontWeight": 600
+    },
+    "background": "#FFFFFF",
+    "font": "Archivo",
+    "header": {
+      "labelColor": "#0D1B2A",
+      "labelFont": "Archivo",
+      "labelFontSize": 13,
+      "titleFontSize": 13
+    },
+    "legend": {
+      "labelColor": "#0D1B2A",
+      "labelFont": "Archivo",
+      "labelFontSize": 12,
+      "titleColor": "#4A5A68",
+      "titleFont": "Archivo",
+      "titleFontSize": 12
+    },
+    "range": {
+      "category": [
+        "#00876A",
+        "#C43B15",
+        "#3A5BD9",
+        "#8A939C"
+      ]
+    },
+    "text": {
+      "color": "#0D1B2A",
+      "font": "Archivo",
+      "fontSize": 12
+    },
+    "title": {
+      "anchor": "start",
+      "color": "#0D1B2A",
+      "font": "Archivo",
+      "fontSize": 18,
+      "fontWeight": 700,
+      "subtitleColor": "#4A5A68",
+      "subtitleFontSize": 13
+    },
+    "view": {
+      "stroke": null
+    }
+  },
+  "data": {
+    "name": "data-c633d0bf12b2aad42879d423304d566f"
+  },
+  "datasets": {
+    "data-c633d0bf12b2aad42879d423304d566f": [
+      {
+        "n_0731": 300,
+        "n_0930": 354,
+        "nivel1": "Rotina firme",
+        "nivel2": "Corrida",
+        "pct": 0.023995119636684065,
+        "pct_0731": 0.021379703534777653,
+        "pct_0930": 0.023995119636684065,
+        "rot": "354",
+        "segmento": "Corredor de prova"
+      },
+      {
+        "n_0731": 454,
+        "n_0930": 532,
+        "nivel1": "Rotina firme",
+        "nivel2": "Corrida",
+        "pct": 0.036060462278858535,
+        "pct_0731": 0.03235461801596351,
+        "pct_0930": 0.036060462278858535,
+        "rot": "532",
+        "segmento": "Corredor de longa distância"
+      },
+      {
+        "n_0731": 1955,
+        "n_0930": 2106,
+        "nivel1": "Rotina firme",
+        "nivel2": "Corrida",
+        "pct": 0.14275062699112046,
+        "pct_0731": 0.13932440136830102,
+        "pct_0930": 0.14275062699112046,
+        "rot": "2.106",
+        "segmento": "Corredor de 10 km"
+      },
+      {
+        "n_0731": 866,
+        "n_0930": 911,
+        "nivel1": "Rotina firme",
+        "nivel2": "Corrida",
+        "pct": 0.06175015251135362,
+        "pct_0731": 0.061716077537058156,
+        "pct_0930": 0.06175015251135362,
+        "rot": "911",
+        "segmento": "Corredor de 5 km"
+      },
+      {
+        "n_0731": 958,
+        "n_0930": 1048,
+        "nivel1": "Rotina firme",
+        "nivel2": "Pedal",
+        "pct": 0.07103639937639802,
+        "pct_0731": 0.06827251995438996,
+        "pct_0930": 0.07103639937639802,
+        "rot": "1.048",
+        "segmento": "Ciclista"
+      },
+      {
+        "n_0731": 1128,
+        "n_0930": 1252,
+        "nivel1": "Rotina firme",
+        "nivel2": "Caminhada",
+        "pct": 0.08486409543821595,
+        "pct_0731": 0.08038768529076397,
+        "pct_0930": 0.08486409543821595,
+        "rot": "1.252",
+        "segmento": "Caminhante"
+      },
+      {
+        "n_0731": 471,
+        "n_0930": 458,
+        "nivel1": "Rotina firme",
+        "nivel2": "Força",
+        "pct": 0.031044533315257913,
+        "pct_0731": 0.03356613454960091,
+        "pct_0930": 0.031044533315257913,
+        "rot": "458",
+        "segmento": "Força"
+      },
+      {
+        "n_0731": 3734,
+        "n_0930": 4144,
+        "nivel1": "Rotina firme",
+        "nivel2": "Estúdio",
+        "pct": 0.28089202196163493,
+        "pct_0731": 0.26610604332953247,
+        "pct_0930": 0.28089202196163493,
+        "rot": "4.144",
+        "segmento": "Estúdio"
+      },
+      {
+        "n_0731": 732,
+        "n_0930": 777,
+        "nivel1": "Treina em companhia",
+        "nivel2": "—",
+        "pct": 0.052667254117806546,
+        "pct_0731": 0.05216647662485747,
+        "pct_0930": 0.052667254117806546,
+        "rot": "777",
+        "segmento": "Treina em companhia"
+      },
+      {
+        "n_0731": 1388,
+        "n_0930": 863,
+        "nivel1": "Perdendo o ritmo",
+        "nivel2": "—",
+        "pct": 0.05849657696739646,
+        "pct_0731": 0.09891676168757127,
+        "pct_0930": 0.05849657696739646,
+        "rot": "863",
+        "segmento": "Perdendo o ritmo"
+      },
+      {
+        "n_0731": 2046,
+        "n_0930": 2308,
+        "nivel1": "Em pausa",
+        "nivel2": "—",
+        "pct": 0.1564427574052735,
+        "pct_0731": 0.1458095781071836,
+        "pct_0930": 0.1564427574052735,
+        "rot": "2.308",
+        "segmento": "Em pausa"
+      }
+    ]
+  },
+  "height": 360,
+  "layer": [
+    {
+      "encoding": {
+        "color": {
+          "field": "segmento",
+          "legend": null,
+          "scale": {
+            "domain": [
+              "Corredor de prova",
+              "Corredor de longa distância",
+              "Corredor de 10 km",
+              "Corredor de 5 km",
+              "Ciclista",
+              "Caminhante",
+              "Força",
+              "Estúdio",
+              "Treina em companhia",
+              "Perdendo o ritmo",
+              "Em pausa"
+            ],
+            "range": [
+              "#C43B15",
+              "#D9682B",
+              "#E39A3B",
+              "#C08000",
+              "#3A5BD9",
+              "#00876A",
+              "#5B6B7A",
+              "#7A8F2A",
+              "#6A4BC9",
+              "#1C86B8",
+              "#C2417F"
+            ]
+          },
+          "type": "nominal"
+        },
+        "x": {
+          "axis": {
+            "format": ".0%"
+          },
+          "field": "pct",
+          "title": "% da base em 30/09",
+          "type": "quantitative"
+        },
+        "y": {
+          "axis": {
+            "labelFontSize": 13,
+            "labelLimit": 260
+          },
+          "field": "segmento",
+          "sort": [
+            "Corredor de prova",
+            "Corredor de longa distância",
+            "Corredor de 10 km",
+            "Corredor de 5 km",
+            "Ciclista",
+            "Caminhante",
+            "Força",
+            "Estúdio",
+            "Treina em companhia",
+            "Perdendo o ritmo",
+            "Em pausa"
+          ],
+          "title": null,
+          "type": "nominal"
+        }
+      },
+      "mark": {
+        "height": 22,
+        "type": "bar"
+      }
+    },
+    {
+      "encoding": {
+        "text": {
+          "field": "rot",
+          "type": "nominal"
+        },
+        "x": {
+          "axis": {
+            "format": ".0%"
+          },
+          "field": "pct",
+          "title": "% da base em 30/09",
+          "type": "quantitative"
+        },
+        "y": {
+          "axis": {
+            "labelFontSize": 13,
+            "labelLimit": 260
+          },
+          "field": "segmento",
+          "sort": [
+            "Corredor de prova",
+            "Corredor de longa distância",
+            "Corredor de 10 km",
+            "Corredor de 5 km",
+            "Ciclista",
+            "Caminhante",
+            "Força",
+            "Estúdio",
+            "Treina em companhia",
+            "Perdendo o ritmo",
+            "Em pausa"
+          ],
+          "title": null,
+          "type": "nominal"
+        }
+      },
+      "mark": {
+        "align": "left",
+        "dx": 5,
+        "fontSize": 13,
+        "type": "text"
+      }
+    }
+  ],
+  "title": {
+    "subtitle": "Assinantes por segmento em 30/09/2026 (11 segmentos; 4 personas no nível 1)",
+    "text": "A persona de 73% vira oito segmentos por esporte"
+  },
+  "width": 560
+}

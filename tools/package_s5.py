@@ -3,8 +3,6 @@
 Entregaveis Semana 5/
   00_LEIA-ME.pdf
   Trilha de Negocios/Vitaliza_S5_Customer_Segmentation_Report.pdf
-                     Vitaliza_S5_Video_Negocios.mp4      (vídeo explicativo, ~3 min; tools/gravar_video_s5.py)
-  Trilha de Tecnologia/Vitaliza_S5_Video_Tecnologia.mp4  (vídeo explicativo, ~3 min)
   Trilha de Tecnologia/Vitaliza_S5_EDA_Mini_Deck.pdf
                        Vitaliza_S5_EDA_Notebooks.pdf      (notebooks executados, legíveis no Drive)
                        Vitaliza_S5_Mini_Deck_HTML.zip     (deck em reveal.js, autocontido)
@@ -34,24 +32,16 @@ sys.path.insert(0, str(REPO / "tools"))
 VIDEO_NEG, VIDEO_TEC = "Vitaliza_S5_Video_Negocios.mp4", "Vitaliza_S5_Video_Tecnologia.mp4"
 ESPERADOS = {
     OUT: {"00_LEIA-ME.pdf", "Trilha de Negocios", "Trilha de Tecnologia"},
-    NEG: {"Vitaliza_S5_Customer_Segmentation_Report.pdf", VIDEO_NEG},
+    NEG: {"Vitaliza_S5_Customer_Segmentation_Report.pdf"},
     TEC: {"Vitaliza_S5_EDA_Mini_Deck.pdf", "Vitaliza_S5_EDA_Notebooks.pdf", "Vitaliza_S5_Mini_Deck_HTML.zip",
-          "Vitaliza_S5_Codigo.zip", VIDEO_TEC},
+          "Vitaliza_S5_Codigo.zip"},
 }
 
 # 1. PDFs principais
 shutil.copy2(S5 / "Vitaliza_S5_Customer_Segmentation_Report.pdf", NEG)
 shutil.copy2(S5 / "Vitaliza_S5_EDA_Mini_Deck.pdf", TEC)
 
-# 1b. Vídeos explicativos (gerados por tools/gravar_video_s5.py em outputs/video/, fora do git)
-VID = REPO / "outputs" / "video"
-for nome, pasta in ((VIDEO_NEG, NEG), (VIDEO_TEC, TEC)):
-    if (VID / nome).exists():
-        shutil.copy2(VID / nome, pasta)
-    elif not (pasta / nome).exists():
-        print(f"aviso: {nome} não encontrado; rode tools/gravar_video_s5.py")
-
-# 2. Notebooks num PDF só
+# 1b. Vídeos curtos da S5 fora do pacote (decisão 85): as três videoaulas longas ficam em ../Video_Explicativo.
 import notebooks_pdf  # noqa: E402
 notebooks_pdf.main(TEC / "Vitaliza_S5_EDA_Notebooks.pdf")
 

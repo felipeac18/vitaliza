@@ -350,5 +350,1118 @@
     "fatos_mudam": 820,
     "acao": "revisão humana no app, com o motivo (decisão 74)",
     "fonte": "outputs/cache/mensagens_afetadas_dedup.csv"
+  },
+  "segmentos": {
+    "por_id": {
+      "corrida_prova": {
+        "segmento": "Corredor de prova",
+        "n": 354,
+        "contatados": 320,
+        "desafio": 293,
+        "cupom_e1b": 27,
+        "whatsapp_e2": 3,
+        "ligacao_e3": 5,
+        "holdout": 27,
+        "nao_perturbe": 0,
+        "controle_e2_e3": 7,
+        "ganho_total_brl": 2139.080670405839,
+        "pct_dos_contatos": 0.027505587072374077,
+        "pct_do_ganho_p1_p2": 0.06293630849183363,
+        "P1": {
+          "n": 181,
+          "contatados": 167,
+          "holdout": 14,
+          "p_medio": 0.2649390575951496,
+          "p10": 0.08123335105170029,
+          "p90": 0.5634170642268593,
+          "lift": 1.8355647229747165,
+          "ganho_total_brl": 1301.2277108624098,
+          "ganho_medio_contato_brl": 7.791782699774909,
+          "ganho_contato_terco_alto_brl": 15.885816680157886,
+          "ganho_contato_terco_baixo_brl": 1.959710642972849,
+          "razao_terco_alto_baixo": 8.1062052385751,
+          "e1_a": 139,
+          "e1_b": 27,
+          "e1_mde_pp": null,
+          "e1_leitura": "sem leitura"
+        },
+        "P2_ativo": {
+          "n": 155,
+          "contatados": 145,
+          "holdout": 10,
+          "p_medio": 0.1712228339001058,
+          "p10": 0.04140366243659575,
+          "p90": 0.3721113704369144,
+          "lift": 1.8255260200452228,
+          "ganho_total_brl": 933.0529595434291,
+          "ganho_medio_contato_brl": 6.434847996851235,
+          "ganho_contato_terco_alto_brl": 13.337714247656224,
+          "ganho_contato_terco_baixo_brl": 1.4716634786674907,
+          "razao_terco_alto_baixo": 9.063019121554055
+        },
+        "R": {
+          "n": 18,
+          "contatados": 8,
+          "holdout": 3
+        },
+        "quieto": {
+          "n": 0,
+          "contatados": 0,
+          "holdout": 0
+        },
+        "holdout_p1_p2": {
+          "tratados": 312,
+          "holdout": 24,
+          "mde_pp": null
+        }
+      },
+      "corrida_longa": {
+        "segmento": "Corredor de longa distância",
+        "n": 532,
+        "contatados": 465,
+        "desafio": 430,
+        "cupom_e1b": 35,
+        "whatsapp_e2": 9,
+        "ligacao_e3": 1,
+        "holdout": 49,
+        "nao_perturbe": 0,
+        "controle_e2_e3": 18,
+        "ganho_total_brl": 1805.8506189612972,
+        "pct_dos_contatos": 0.03996905621454358,
+        "pct_do_ganho_p1_p2": 0.051617363466717595,
+        "P1": {
+          "n": 228,
+          "contatados": 208,
+          "holdout": 20,
+          "p_medio": 0.15205040855524365,
+          "p10": 0.07726782763410915,
+          "p90": 0.2431620000906364,
+          "lift": 1.0534436431958076,
+          "ganho_total_brl": 785.0616744900478,
+          "ganho_medio_contato_brl": 3.7743349735098453,
+          "ganho_contato_terco_alto_brl": 6.501535142218775,
+          "ganho_contato_terco_baixo_brl": 1.5157337293861275,
+          "razao_terco_alto_baixo": 4.28936495650321,
+          "e1_a": 172,
+          "e1_b": 35,
+          "e1_taxa_base": 0.11721007568524781,
+          "e1_mde_pp": 11.720907568524781,
+          "e1_leitura": "sinal"
+        },
+        "P2_ativo": {
+          "n": 273,
+          "contatados": 247,
+          "holdout": 26,
+          "p_medio": 0.11780233091399665,
+          "p10": 0.04614996865509099,
+          "p90": 0.20487109299578435,
+          "lift": 1.255972789417462,
+          "ganho_total_brl": 1047.3889444712495,
+          "ganho_medio_contato_brl": 4.240441070733803,
+          "ganho_contato_terco_alto_brl": 7.136585965390113,
+          "ganho_contato_terco_baixo_brl": 1.9015810042938306,
+          "razao_terco_alto_baixo": 3.752974997791561
+        },
+        "R": {
+          "n": 31,
+          "contatados": 10,
+          "holdout": 3
+        },
+        "quieto": {
+          "n": 0,
+          "contatados": 0,
+          "holdout": 0
+        },
+        "holdout_p1_p2": {
+          "tratados": 455,
+          "holdout": 46,
+          "mde_pp": 10.23465391173064
+        }
+      },
+      "corrida_10k": {
+        "segmento": "Corredor de 10 km",
+        "n": 2106,
+        "contatados": 1866,
+        "desafio": 1727,
+        "cupom_e1b": 139,
+        "whatsapp_e2": 18,
+        "ligacao_e3": 14,
+        "holdout": 205,
+        "nao_perturbe": 0,
+        "controle_e2_e3": 35,
+        "ganho_total_brl": 6491.536803856017,
+        "pct_dos_contatos": 0.16039195461578132,
+        "pct_do_ganho_p1_p2": 0.19060874518203216,
+        "P1": {
+          "n": 949,
+          "contatados": 847,
+          "holdout": 102,
+          "p_medio": 0.14951752976159874,
+          "p10": 0.07901773441389252,
+          "p90": 0.2331930558693798,
+          "lift": 1.0358952190284285,
+          "ganho_total_brl": 3098.4402490333823,
+          "ganho_medio_contato_brl": 3.658134886698208,
+          "ganho_contato_terco_alto_brl": 6.411106342190299,
+          "ganho_contato_terco_baixo_brl": 1.4599112262671137,
+          "razao_terco_alto_baixo": 4.391435744064404,
+          "e1_a": 705,
+          "e1_b": 139,
+          "e1_taxa_base": 0.11525757244684437,
+          "e1_mde_pp": 7.292631029299915,
+          "e1_leitura": "principal"
+        },
+        "P2_ativo": {
+          "n": 1085,
+          "contatados": 987,
+          "holdout": 98,
+          "p_medio": 0.10403789252770489,
+          "p10": 0.045955747305396616,
+          "p90": 0.16924518228363838,
+          "lift": 1.1092205143082634,
+          "ganho_total_brl": 3668.2965548226352,
+          "ganho_medio_contato_brl": 3.7166125175507956,
+          "ganho_contato_terco_alto_brl": 6.171214203289956,
+          "ganho_contato_terco_baixo_brl": 1.68893233693645,
+          "razao_terco_alto_baixo": 3.653914409906975
+        },
+        "R": {
+          "n": 72,
+          "contatados": 32,
+          "holdout": 5
+        },
+        "quieto": {
+          "n": 0,
+          "contatados": 0,
+          "holdout": 0
+        },
+        "holdout_p1_p2": {
+          "tratados": 1834,
+          "holdout": 200,
+          "mde_pp": 5.821196240075315
+        }
+      },
+      "corrida_5k": {
+        "segmento": "Corredor de 5 km",
+        "n": 911,
+        "contatados": 797,
+        "desafio": 719,
+        "cupom_e1b": 78,
+        "whatsapp_e2": 4,
+        "ligacao_e3": 2,
+        "holdout": 102,
+        "nao_perturbe": 0,
+        "controle_e2_e3": 12,
+        "ganho_total_brl": 2650.3676879909467,
+        "pct_dos_contatos": 0.06850610280213168,
+        "pct_do_ganho_p1_p2": 0.07580049131526152,
+        "P1": {
+          "n": 466,
+          "contatados": 420,
+          "holdout": 46,
+          "p_medio": 0.14494402381775687,
+          "p10": 0.0759260752384035,
+          "p90": 0.22927659066081935,
+          "lift": 1.0042088144377563,
+          "ganho_total_brl": 1419.2631005584528,
+          "ganho_medio_contato_brl": 3.379197858472507,
+          "ganho_contato_terco_alto_brl": 5.919806858623356,
+          "ganho_contato_terco_baixo_brl": 1.2404492616318972,
+          "razao_terco_alto_baixo": 4.772308744684517,
+          "e1_a": 340,
+          "e1_b": 78,
+          "e1_taxa_base": 0.11173202468332179,
+          "e1_mde_pp": 9.165566185831418,
+          "e1_leitura": "sinal"
+        },
+        "P2_ativo": {
+          "n": 425,
+          "contatados": 371,
+          "holdout": 54,
+          "p_medio": 0.09540930959813326,
+          "p10": 0.04363662166577621,
+          "p90": 0.14449355688735746,
+          "lift": 1.0172251752798205,
+          "ganho_total_brl": 1271.7045874324936,
+          "ganho_medio_contato_brl": 3.427775168281654,
+          "ganho_contato_terco_alto_brl": 5.471396126578561,
+          "ganho_contato_terco_baixo_brl": 1.619883980237515,
+          "razao_terco_alto_baixo": 3.3776469138094196
+        },
+        "R": {
+          "n": 20,
+          "contatados": 6,
+          "holdout": 2
+        },
+        "quieto": {
+          "n": 0,
+          "contatados": 0,
+          "holdout": 0
+        },
+        "holdout_p1_p2": {
+          "tratados": 791,
+          "holdout": 100,
+          "mde_pp": 7.535555961185428
+        }
+      },
+      "pedal": {
+        "segmento": "Ciclista",
+        "n": 1048,
+        "contatados": 931,
+        "desafio": 826,
+        "cupom_e1b": 105,
+        "whatsapp_e2": 8,
+        "ligacao_e3": 2,
+        "holdout": 105,
+        "nao_perturbe": 0,
+        "controle_e2_e3": 12,
+        "ganho_total_brl": 3635.120851773624,
+        "pct_dos_contatos": 0.08002406738868832,
+        "pct_do_ganho_p1_p2": 0.1036409056547042,
+        "P1": {
+          "n": 533,
+          "contatados": 475,
+          "holdout": 58,
+          "p_medio": 0.15838002149604297,
+          "p10": 0.07393231331641523,
+          "p90": 0.238376271320775,
+          "lift": 1.0972968007093722,
+          "ganho_total_brl": 1802.8898063722934,
+          "ganho_medio_contato_brl": 3.795557487099565,
+          "ganho_contato_terco_alto_brl": 7.181704675208538,
+          "ganho_contato_terco_baixo_brl": 1.0943511726537891,
+          "razao_terco_alto_baixo": 6.562522940230407,
+          "e1_a": 368,
+          "e1_b": 105,
+          "e1_taxa_base": 0.12208934183716916,
+          "e1_mde_pp": 8.675270025882675,
+          "e1_leitura": "principal"
+        },
+        "P2_ativo": {
+          "n": 491,
+          "contatados": 446,
+          "holdout": 45,
+          "p_medio": 0.1127064768613926,
+          "p10": 0.046893777238396245,
+          "p90": 0.18490006590288752,
+          "lift": 1.2016423361976016,
+          "ganho_total_brl": 1876.4310454013307,
+          "ganho_medio_contato_brl": 4.20724449641554,
+          "ganho_contato_terco_alto_brl": 6.902235317608527,
+          "ganho_contato_terco_baixo_brl": 1.7785543054506103,
+          "razao_terco_alto_baixo": 3.8808122397251137
+        },
+        "R": {
+          "n": 24,
+          "contatados": 10,
+          "holdout": 2
+        },
+        "quieto": {
+          "n": 0,
+          "contatados": 0,
+          "holdout": 0
+        },
+        "holdout_p1_p2": {
+          "tratados": 921,
+          "holdout": 103,
+          "mde_pp": 7.940004084025808
+        }
+      },
+      "caminhada": {
+        "segmento": "Caminhante",
+        "n": 1252,
+        "contatados": 1112,
+        "desafio": 1000,
+        "cupom_e1b": 112,
+        "whatsapp_e2": 9,
+        "ligacao_e3": 6,
+        "holdout": 131,
+        "nao_perturbe": 0,
+        "controle_e2_e3": 9,
+        "ganho_total_brl": 3784.190234461533,
+        "pct_dos_contatos": 0.09558191507649992,
+        "pct_do_ganho_p1_p2": 0.10994978454726131,
+        "P1": {
+          "n": 714,
+          "contatados": 631,
+          "holdout": 83,
+          "p_medio": 0.15276592090060623,
+          "p10": 0.07890278647125874,
+          "p90": 0.246083591298926,
+          "lift": 1.0584008934854474,
+          "ganho_total_brl": 2304.499347996024,
+          "ganho_medio_contato_brl": 3.6521384278859332,
+          "ganho_contato_terco_alto_brl": 6.695109577395321,
+          "ganho_contato_terco_baixo_brl": 1.259674072267384,
+          "razao_terco_alto_baixo": 5.314953863696091,
+          "e1_a": 517,
+          "e1_b": 112,
+          "e1_taxa_base": 0.11776163787406763,
+          "e1_mde_pp": 8.126708869877804,
+          "e1_leitura": "principal"
+        },
+        "P2_ativo": {
+          "n": 512,
+          "contatados": 466,
+          "holdout": 46,
+          "p_medio": 0.09940289308431997,
+          "p10": 0.044227916730681105,
+          "p90": 0.16687029186987168,
+          "lift": 1.059803553415473,
+          "ganho_total_brl": 1598.790886465509,
+          "ganho_medio_contato_brl": 3.43088173061268,
+          "ganho_contato_terco_alto_brl": 6.1828177428275755,
+          "ganho_contato_terco_baixo_brl": 1.5296273200843558,
+          "razao_terco_alto_baixo": 4.042041915469061
+        },
+        "R": {
+          "n": 26,
+          "contatados": 15,
+          "holdout": 2
+        },
+        "quieto": {
+          "n": 0,
+          "contatados": 0,
+          "holdout": 0
+        },
+        "holdout_p1_p2": {
+          "tratados": 1097,
+          "holdout": 129,
+          "mde_pp": 7.120225307012797
+        }
+      },
+      "forca": {
+        "segmento": "Força",
+        "n": 458,
+        "contatados": 411,
+        "desafio": 359,
+        "cupom_e1b": 52,
+        "whatsapp_e2": 3,
+        "ligacao_e3": 2,
+        "holdout": 33,
+        "nao_perturbe": 0,
+        "controle_e2_e3": 14,
+        "ganho_total_brl": 983.7784925790537,
+        "pct_dos_contatos": 0.03532748839608046,
+        "pct_do_ganho_p1_p2": 0.028829841745894844,
+        "P1": {
+          "n": 252,
+          "contatados": 236,
+          "holdout": 16,
+          "p_medio": 0.12298927858451672,
+          "p10": 0.06339554428533693,
+          "p90": 0.18301346214022066,
+          "lift": 0.8521007930013175,
+          "ganho_total_brl": 590.4105582924176,
+          "ganho_medio_contato_brl": 2.5017396537814305,
+          "ganho_contato_terco_alto_brl": 4.8015840498868405,
+          "ganho_contato_terco_baixo_brl": 0.9783055147068697,
+          "razao_terco_alto_baixo": 4.908061927183905,
+          "e1_a": 184,
+          "e1_b": 52,
+          "e1_taxa_base": 0.09480791790261911,
+          "e1_mde_pp": 9.480691790261911,
+          "e1_leitura": "sinal"
+        },
+        "P2_ativo": {
+          "n": 186,
+          "contatados": 170,
+          "holdout": 16,
+          "p_medio": 0.0755289717725117,
+          "p10": 0.03411166396631525,
+          "p90": 0.11332521865238233,
+          "lift": 0.8052670318400568,
+          "ganho_total_brl": 433.06793428663616,
+          "ganho_medio_contato_brl": 2.5474584369802127,
+          "ganho_contato_terco_alto_brl": 4.364068201982683,
+          "ganho_contato_terco_baixo_brl": 1.1102127401899125,
+          "razao_terco_alto_baixo": 3.930839598576546
+        },
+        "R": {
+          "n": 20,
+          "contatados": 5,
+          "holdout": 1
+        },
+        "quieto": {
+          "n": 0,
+          "contatados": 0,
+          "holdout": 0
+        },
+        "holdout_p1_p2": {
+          "tratados": 406,
+          "holdout": 32,
+          "mde_pp": 9.187544228599362
+        }
+      },
+      "estudio": {
+        "segmento": "Estúdio",
+        "n": 4144,
+        "contatados": 3665,
+        "desafio": 3305,
+        "cupom_e1b": 360,
+        "whatsapp_e2": 31,
+        "ligacao_e3": 29,
+        "holdout": 429,
+        "nao_perturbe": 0,
+        "controle_e2_e3": 50,
+        "ganho_total_brl": 8224.040293711407,
+        "pct_dos_contatos": 0.3150249269382843,
+        "pct_do_ganho_p1_p2": 0.2475570758917292,
+        "P1": {
+          "n": 2110,
+          "contatados": 1883,
+          "holdout": 227,
+          "p_medio": 0.11718868811065508,
+          "p10": 0.06568078317298505,
+          "p90": 0.1646375588889968,
+          "lift": 0.8119128367864443,
+          "ganho_total_brl": 4551.58785452444,
+          "ganho_medio_contato_brl": 2.4172001351696446,
+          "ganho_contato_terco_alto_brl": 4.656410623215462,
+          "ganho_contato_terco_baixo_brl": 0.8522144758816043,
+          "razao_terco_alto_baixo": 5.46389524585166,
+          "e1_a": 1508,
+          "e1_b": 360,
+          "e1_taxa_base": 0.09033645574134888,
+          "e1_mde_pp": 4.285292662312914,
+          "e1_leitura": "principal"
+        },
+        "P2_ativo": {
+          "n": 1912,
+          "contatados": 1722,
+          "holdout": 190,
+          "p_medio": 0.07312927465724123,
+          "p10": 0.03636629477583448,
+          "p90": 0.11032418879080857,
+          "lift": 0.7796821876672902,
+          "ganho_total_brl": 4236.852439186966,
+          "ganho_medio_contato_brl": 2.4604253421527096,
+          "ganho_contato_terco_alto_brl": 4.023909033033974,
+          "ganho_contato_terco_baixo_brl": 1.1689185814484722,
+          "razao_terco_alto_baixo": 3.44242028221309
+        },
+        "R": {
+          "n": 122,
+          "contatados": 60,
+          "holdout": 12
+        },
+        "quieto": {
+          "n": 0,
+          "contatados": 0,
+          "holdout": 0
+        },
+        "holdout_p1_p2": {
+          "tratados": 3605,
+          "holdout": 417,
+          "mde_pp": 3.7207177612405133
+        }
+      },
+      "companhia": {
+        "segmento": "Treina em companhia",
+        "n": 777,
+        "contatados": 677,
+        "desafio": 617,
+        "cupom_e1b": 60,
+        "whatsapp_e2": 6,
+        "ligacao_e3": 6,
+        "holdout": 82,
+        "nao_perturbe": 0,
+        "controle_e2_e3": 16,
+        "ganho_total_brl": 1540.6482509086454,
+        "pct_dos_contatos": 0.058191507649991404,
+        "pct_do_ganho_p1_p2": 0.04667654394830201,
+        "P1": {
+          "n": 399,
+          "contatados": 357,
+          "holdout": 41,
+          "p_medio": 0.11393017584571402,
+          "p10": 0.0362399361531084,
+          "p90": 0.19584844605231952,
+          "lift": 0.7893370406120422,
+          "ganho_total_brl": 877.7578908301131,
+          "ganho_medio_contato_brl": 2.4587055765549386,
+          "ganho_contato_terco_alto_brl": 5.411031037667585,
+          "ganho_contato_terco_baixo_brl": 0.4326457698334948,
+          "razao_terco_alto_baixo": 12.506839116328443,
+          "e1_a": 297,
+          "e1_b": 60,
+          "e1_taxa_base": 0.08782458830985634,
+          "e1_mde_pp": 8.661583969008054,
+          "e1_leitura": "sinal"
+        },
+        "P2_ativo": {
+          "n": 348,
+          "contatados": 308,
+          "holdout": 39,
+          "p_medio": 0.07443222636822527,
+          "p10": 0.02135828602509987,
+          "p90": 0.14137733119921772,
+          "lift": 0.7935738643618339,
+          "ganho_total_brl": 779.2903600785326,
+          "ganho_medio_contato_brl": 2.5301635067484822,
+          "ganho_contato_terco_alto_brl": 4.881116775612988,
+          "ganho_contato_terco_baixo_brl": 0.693753531981585,
+          "razao_terco_alto_baixo": 7.035808180566571
+        },
+        "R": {
+          "n": 30,
+          "contatados": 12,
+          "holdout": 2
+        },
+        "quieto": {
+          "n": 0,
+          "contatados": 0,
+          "holdout": 0
+        },
+        "holdout_p1_p2": {
+          "tratados": 665,
+          "holdout": 80,
+          "mde_pp": 6.970636958127538
+        }
+      },
+      "perdendo": {
+        "segmento": "Perdendo o ritmo",
+        "n": 863,
+        "contatados": 530,
+        "desafio": 496,
+        "cupom_e1b": 34,
+        "whatsapp_e2": 176,
+        "ligacao_e3": 30,
+        "holdout": 108,
+        "nao_perturbe": 24,
+        "controle_e2_e3": 201,
+        "ganho_total_brl": 1476.5813615724428,
+        "pct_dos_contatos": 0.045556128588619564,
+        "pct_do_ganho_p1_p2": 0.061688463937815595,
+        "P1": {
+          "n": 176,
+          "contatados": 154,
+          "holdout": 22,
+          "p_medio": 0.3069750378157479,
+          "p10": 0.1198173667309673,
+          "p90": 0.5955440432542234,
+          "lift": 2.126800613556392,
+          "ganho_total_brl": 1419.0891765294095,
+          "ganho_medio_contato_brl": 9.214864782658504,
+          "ganho_contato_terco_alto_brl": 16.983407226052332,
+          "ganho_contato_terco_baixo_brl": 3.0953633778594285,
+          "razao_terco_alto_baixo": 5.4867248696975475,
+          "e1_a": 120,
+          "e1_b": 34,
+          "e1_taxa_base": 0.23663578255229087,
+          "e1_mde_pp": 19.422962427865194,
+          "e1_leitura": "sinal"
+        },
+        "P2_ativo": {
+          "n": 196,
+          "contatados": 170,
+          "holdout": 26,
+          "p_medio": 0.1281520740475035,
+          "p10": 0.031156025340322427,
+          "p90": 0.27527904993745045,
+          "lift": 1.366318617486305,
+          "ganho_total_brl": 770.8921850430334,
+          "ganho_medio_contato_brl": 4.534659912017843,
+          "ganho_contato_terco_alto_brl": 9.573365656157389,
+          "ganho_contato_terco_baixo_brl": 1.1627675238353234,
+          "razao_terco_alto_baixo": 8.23325854903496
+        },
+        "R": {
+          "n": 466,
+          "contatados": 206,
+          "holdout": 59
+        },
+        "quieto": {
+          "n": 25,
+          "contatados": 0,
+          "holdout": 1
+        },
+        "holdout_p1_p2": {
+          "tratados": 324,
+          "holdout": 48,
+          "mde_pp": 13.875128528324002
+        }
+      },
+      "pausa": {
+        "segmento": "Em pausa",
+        "n": 2308,
+        "contatados": 860,
+        "desafio": 853,
+        "cupom_e1b": 7,
+        "whatsapp_e2": 606,
+        "ligacao_e3": 58,
+        "holdout": 233,
+        "nao_perturbe": 525,
+        "controle_e2_e3": 617,
+        "ganho_total_brl": -883.7323905812048,
+        "pct_dos_contatos": 0.07392126525700533,
+        "pct_do_ganho_p1_p2": 0.020694475818447914,
+        "P1": {
+          "n": 99,
+          "contatados": 31,
+          "holdout": 12,
+          "p_medio": 0.1835063527088024,
+          "p10": 0.10114402187702444,
+          "p90": 0.24244014504163378,
+          "lift": 1.271378371054492,
+          "ganho_total_brl": 103.85296381168368,
+          "ganho_medio_contato_brl": 3.3500956068285057,
+          "ganho_contato_terco_alto_brl": 7.149450748150053,
+          "ganho_contato_terco_baixo_brl": 2.5011543899286623,
+          "razao_terco_alto_baixo": 2.858460388106617,
+          "e1_a": 23,
+          "e1_b": 7,
+          "e1_mde_pp": null,
+          "e1_leitura": "sem leitura"
+        },
+        "P2_ativo": {
+          "n": 204,
+          "contatados": 165,
+          "holdout": 22,
+          "p_medio": 0.09573300411343276,
+          "p10": 0.013447852580405316,
+          "p90": 0.25236340248732186,
+          "lift": 1.0206763082085624,
+          "ganho_total_brl": 630.8146456071116,
+          "ganho_medio_contato_brl": 3.823119064285525,
+          "ganho_contato_terco_alto_brl": 8.051079946173335,
+          "ganho_contato_terco_baixo_brl": 0.21961061400613704,
+          "razao_terco_alto_baixo": 36.660705051115364
+        },
+        "R": {
+          "n": 1421,
+          "contatados": 664,
+          "holdout": 140
+        },
+        "quieto": {
+          "n": 584,
+          "contatados": 0,
+          "holdout": 59
+        },
+        "holdout_p1_p2": {
+          "tratados": 196,
+          "holdout": 34,
+          "mde_pp": 11.037234567321843
+        }
+      }
+    },
+    "topo_fila": {
+      "300": {
+        "por_faixa": {
+          "alto": 0.58,
+          "médio": 0.17333333333333334,
+          "baixo": 0.24666666666666667
+        },
+        "por_segmento": {
+          "corrida_prova": 0.26,
+          "corrida_longa": 0.016666666666666666,
+          "corrida_10k": 0.04666666666666667,
+          "corrida_5k": 0.03,
+          "pedal": 0.08,
+          "caminhada": 0.08666666666666667,
+          "forca": 0.02666666666666667,
+          "estudio": 0.17333333333333334,
+          "companhia": 0.04666666666666667,
+          "perdendo": 0.22333333333333333,
+          "pausa": 0.01
+        }
+      },
+      "1500": {
+        "por_faixa": {
+          "alto": 0.37266666666666665,
+          "médio": 0.4553333333333333,
+          "baixo": 0.172
+        },
+        "por_segmento": {
+          "corrida_prova": 0.094,
+          "corrida_longa": 0.058,
+          "corrida_10k": 0.20266666666666666,
+          "corrida_5k": 0.06866666666666667,
+          "pedal": 0.11666666666666667,
+          "caminhada": 0.12666666666666668,
+          "forca": 0.019333333333333334,
+          "estudio": 0.112,
+          "companhia": 0.04066666666666666,
+          "perdendo": 0.104,
+          "pausa": 0.05733333333333333
+        }
+      },
+      "3000": {
+        "por_faixa": {
+          "alto": 0.313,
+          "médio": 0.4736666666666667,
+          "baixo": 0.21333333333333335
+        },
+        "por_segmento": {
+          "corrida_prova": 0.062,
+          "corrida_longa": 0.06133333333333333,
+          "corrida_10k": 0.212,
+          "corrida_5k": 0.084,
+          "pedal": 0.12166666666666667,
+          "caminhada": 0.136,
+          "forca": 0.021,
+          "estudio": 0.152,
+          "companhia": 0.04033333333333333,
+          "perdendo": 0.068,
+          "pausa": 0.041666666666666664
+        }
+      },
+      "base_p1_p2": {
+        "por_faixa": {
+          "alto": 0.18774171851353624,
+          "médio": 0.3744745249705734,
+          "baixo": 0.43778375651589035
+        },
+        "por_segmento": {
+          "corrida_prova": 0.028249537581974106,
+          "corrida_longa": 0.04212207835883639,
+          "corrida_10k": 0.17101059357659323,
+          "corrida_5k": 0.07491172019505633,
+          "pedal": 0.08609382882125441,
+          "caminhada": 0.10307718177232218,
+          "forca": 0.03682529006221624,
+          "estudio": 0.3381536909366067,
+          "companhia": 0.06280477551706742,
+          "perdendo": 0.03127627375147133,
+          "pausa": 0.02547502942660165
+        },
+        "n": 11894
+      }
+    },
+    "por_faixa": {
+      "alto": {
+        "n": 2797,
+        "contatados": 2246,
+        "nao_perturbe": 24,
+        "p_medio_p1_p2": 0.16131745765095032,
+        "ganho_total_brl": 9056.633502713203,
+        "ganho_medio_contato_p1_p2_brl": 4.938386432760041
+      },
+      "médio": {
+        "n": 6577,
+        "contatados": 4635,
+        "nao_perturbe": 525,
+        "p_medio_p1_p2": 0.1258491089703895,
+        "ganho_total_brl": 12042.362335727292,
+        "ganho_medio_contato_p1_p2_brl": 3.597667773284148
+      },
+      "baixo": {
+        "n": 5379,
+        "contatados": 4753,
+        "nao_perturbe": 0,
+        "p_medio_p1_p2": 0.0966955150661984,
+        "ganho_total_brl": 10748.467037199105,
+        "ganho_medio_contato_p1_p2_brl": 2.4527303330194834
+      }
+    },
+    "razao_terco_min": 2.858460388106617,
+    "razao_terco_max": 36.660705051115364,
+    "razao_terco_mediana": 4.840185335934211,
+    "total_contatados": 11634,
+    "total_nao_perturbe": 549,
+    "e1_taxa_base": 0.11126373626373626,
+    "exemplo_prompt": {
+      "user_id": "u_003a5b4f",
+      "segmento": "Estúdio",
+      "gancho": "Série nova de aulas e desafio de frequência semanal.",
+      "driver": "Conteúdo e novidade: a renomeação do funcional para HIIT em abr/26 coincide com a mudança de catálogo [H]."
+    },
+    "fases": {
+      "ordem": [
+        "Chegando (até 6 meses)",
+        "Firmando (6 a 24 meses)",
+        "Veterano (2 anos ou mais)"
+      ],
+      "por_fase": {
+        "Chegando (até 6 meses)": {
+          "nome": "Chegando",
+          "faixa_meses": "até 6 meses",
+          "n": 5138,
+          "pct_base": 0.34826814885108115,
+          "contatados": 4310,
+          "pct_dos_contatos": 0.37046587588103835,
+          "nao_perturbe": 72,
+          "holdout": 506,
+          "p_P1": 0.17705500178771155,
+          "p_P2": 0.1123289073821235,
+          "ganho_total_brl": 16814.39119543026,
+          "ganho_p1_p2_brl": 17871.691195430263,
+          "pct_do_ganho_p1_p2": 0.5034185208889083,
+          "ganho_medio_contato_p1_p2_brl": 4.345171698378377,
+          "pct_top_300": 0.7666666666666667,
+          "pct_top_1500": 0.708,
+          "pct_fila_p1_p2": 0.38876744577097694,
+          "tempo_casa_mediana_meses": 2.431011826544021,
+          "e1_a": 2045,
+          "e1_b": 458,
+          "e1_taxa_base": 0.13648519827849998,
+          "e1_mde_pp": 4.676974528841348,
+          "holdout_p1_p2": {
+            "tratados": 4113,
+            "holdout": 455,
+            "mde_pp": 4.521352211276746
+          },
+          "gancho": "Formação de hábito e primeira meta: desafio curto.",
+          "tom": "Boas-vindas e incentivo: celebrar os primeiros treinos, sem cobrar constância.",
+          "frequencia": "Padrão da regra π (e-mail no dia 0 e push no dia 3)."
+        },
+        "Firmando (6 a 24 meses)": {
+          "nome": "Firmando",
+          "faixa_meses": "6 a 24 meses",
+          "n": 7681,
+          "pct_base": 0.5206398698569782,
+          "contatados": 5812,
+          "pct_dos_contatos": 0.4995702252019942,
+          "nao_perturbe": 345,
+          "holdout": 798,
+          "p_P1": 0.12667780234699574,
+          "p_P2": 0.09798952590317686,
+          "ganho_total_brl": 13523.295338126629,
+          "ganho_p1_p2_brl": 15863.995338126628,
+          "pct_do_ganho_p1_p2": 0.44686476401015124,
+          "ganho_medio_contato_p1_p2_brl": 3.129610443504957,
+          "pct_top_300": 0.22666666666666666,
+          "pct_top_1500": 0.2826666666666667,
+          "pct_fila_p1_p2": 0.47662687069110476,
+          "tempo_casa_mediana_meses": 11.662286465177397,
+          "e1_a": 1885,
+          "e1_b": 462,
+          "e1_taxa_base": 0.0976512654047728,
+          "e1_mde_pp": 3.9885658299818556,
+          "holdout_p1_p2": {
+            "tratados": 5069,
+            "holdout": 589,
+            "mde_pp": 3.456120167003259
+          },
+          "gancho": "Próximo passo: subir um degrau na meta.",
+          "tom": "Parceria: reconhecer a rotina que está se formando.",
+          "frequencia": "Padrão da regra π."
+        },
+        "Veterano (2 anos ou mais)": {
+          "nome": "Veterano",
+          "faixa_meses": "2 anos ou mais",
+          "n": 1934,
+          "pct_base": 0.13109198129194063,
+          "contatados": 1512,
+          "pct_dos_contatos": 0.1299638989169675,
+          "nao_perturbe": 132,
+          "holdout": 200,
+          "p_P1": 0.0684292608882359,
+          "p_P2": 0.0477607835374792,
+          "ganho_total_brl": 1509.7763420827123,
+          "ganho_p1_p2_brl": 1764.9763420827123,
+          "pct_do_ganho_p1_p2": 0.04971671510094059,
+          "ganho_medio_contato_p1_p2_brl": 1.239449678428871,
+          "pct_top_300": 0.006666666666666667,
+          "pct_top_1500": 0.009333333333333334,
+          "pct_fila_p1_p2": 0.13460568353791827,
+          "tempo_casa_mediana_meses": 45.203679369250985,
+          "e1_a": 443,
+          "e1_b": 89,
+          "e1_taxa_base": 0.05274960405569457,
+          "e1_mde_pp": 5.2748604055694575,
+          "holdout_p1_p2": {
+            "tratados": 1424,
+            "holdout": 169,
+            "mde_pp": 3.821762803414884
+          },
+          "gancho": "Reconhecimento e novidade, com uma meta nova.",
+          "tom": "Respeito de quem conhece a pessoa: sem explicar o básico, sem insistir.",
+          "frequencia": "Um contato por onda [H]."
+        }
+      },
+      "segmento_x_fase": {
+        "corrida_prova": {
+          "Chegando (até 6 meses)": {
+            "n": 321,
+            "contatados": 290,
+            "p_P1": 0.2757485264094381
+          },
+          "Firmando (6 a 24 meses)": {
+            "n": 33,
+            "contatados": 30,
+            "p_P1": null
+          },
+          "Veterano (2 anos ou mais)": {
+            "n": 0,
+            "contatados": 0,
+            "p_P1": null
+          }
+        },
+        "corrida_longa": {
+          "Chegando (até 6 meses)": {
+            "n": 186,
+            "contatados": 161,
+            "p_P1": 0.18663503476504092
+          },
+          "Firmando (6 a 24 meses)": {
+            "n": 276,
+            "contatados": 241,
+            "p_P1": 0.13061854782388418
+          },
+          "Veterano (2 anos ou mais)": {
+            "n": 70,
+            "contatados": 63,
+            "p_P1": null
+          }
+        },
+        "corrida_10k": {
+          "Chegando (até 6 meses)": {
+            "n": 747,
+            "contatados": 671,
+            "p_P1": 0.18139171567420265
+          },
+          "Firmando (6 a 24 meses)": {
+            "n": 1054,
+            "contatados": 927,
+            "p_P1": 0.13806427936058122
+          },
+          "Veterano (2 anos ou mais)": {
+            "n": 305,
+            "contatados": 268,
+            "p_P1": 0.06664211088174049
+          }
+        },
+        "corrida_5k": {
+          "Chegando (até 6 meses)": {
+            "n": 366,
+            "contatados": 323,
+            "p_P1": 0.18420410267189133
+          },
+          "Firmando (6 a 24 meses)": {
+            "n": 414,
+            "contatados": 361,
+            "p_P1": 0.12208021331158836
+          },
+          "Veterano (2 anos ou mais)": {
+            "n": 131,
+            "contatados": 113,
+            "p_P1": 0.06772736147868025
+          }
+        },
+        "pedal": {
+          "Chegando (até 6 meses)": {
+            "n": 412,
+            "contatados": 368,
+            "p_P1": 0.2034185129081863
+          },
+          "Firmando (6 a 24 meses)": {
+            "n": 504,
+            "contatados": 449,
+            "p_P1": 0.13276305203432653
+          },
+          "Veterano (2 anos ou mais)": {
+            "n": 132,
+            "contatados": 114,
+            "p_P1": 0.0649921674547874
+          }
+        },
+        "caminhada": {
+          "Chegando (até 6 meses)": {
+            "n": 486,
+            "contatados": 416,
+            "p_P1": 0.19165708349873958
+          },
+          "Firmando (6 a 24 meses)": {
+            "n": 604,
+            "contatados": 548,
+            "p_P1": 0.12815472799226413
+          },
+          "Veterano (2 anos ou mais)": {
+            "n": 162,
+            "contatados": 148,
+            "p_P1": 0.07296183189789668
+          }
+        },
+        "forca": {
+          "Chegando (até 6 meses)": {
+            "n": 237,
+            "contatados": 217,
+            "p_P1": 0.13832045180375405
+          },
+          "Firmando (6 a 24 meses)": {
+            "n": 163,
+            "contatados": 144,
+            "p_P1": 0.11469188605276466
+          },
+          "Veterano (2 anos ou mais)": {
+            "n": 58,
+            "contatados": 50,
+            "p_P1": null
+          }
+        },
+        "estudio": {
+          "Chegando (até 6 meses)": {
+            "n": 1489,
+            "contatados": 1323,
+            "p_P1": 0.13915929554889864
+          },
+          "Firmando (6 a 24 meses)": {
+            "n": 2128,
+            "contatados": 1868,
+            "p_P1": 0.10839595191254638
+          },
+          "Veterano (2 anos ou mais)": {
+            "n": 527,
+            "contatados": 474,
+            "p_P1": 0.06409022996754864
+          }
+        },
+        "companhia": {
+          "Chegando (até 6 meses)": {
+            "n": 316,
+            "contatados": 277,
+            "p_P1": 0.14754010249468674
+          },
+          "Firmando (6 a 24 meses)": {
+            "n": 306,
+            "contatados": 267,
+            "p_P1": 0.10344964732182323
+          },
+          "Veterano (2 anos ou mais)": {
+            "n": 155,
+            "contatados": 133,
+            "p_P1": 0.043284935051696054
+          }
+        },
+        "perdendo": {
+          "Chegando (até 6 meses)": {
+            "n": 252,
+            "contatados": 156,
+            "p_P1": 0.3735928839445088
+          },
+          "Firmando (6 a 24 meses)": {
+            "n": 518,
+            "contatados": 315,
+            "p_P1": 0.30366661638515596
+          },
+          "Veterano (2 anos ou mais)": {
+            "n": 93,
+            "contatados": 59,
+            "p_P1": null
+          }
+        },
+        "pausa": {
+          "Chegando (até 6 meses)": {
+            "n": 326,
+            "contatados": 108,
+            "p_P1": 0.19812607122543527
+          },
+          "Firmando (6 a 24 meses)": {
+            "n": 1681,
+            "contatados": 662,
+            "p_P1": null
+          },
+          "Veterano (2 anos ou mais)": {
+            "n": 301,
+            "contatados": 90,
+            "p_P1": null
+          }
+        }
+      },
+      "nota": "fase = tempo da assinatura vigente em 30/09 (até 6, de 6 a 24, acima de 24 meses); gancho, tom e frequência por fase são hipóteses [H] para o E1 lido por fase; MDE com taxa-base do E1 × lift da fase [H]"
+    },
+    "nota": "carteira de 30/09 × segmentos v3 (decisão 78); a oferta vem do estrato (fila), não do segmento; MDE do E1 por segmento com taxa-base do E1 × lift do segmento [H], α 5% e poder 80%; razão dos terços = ganho por contato do terço de maior p̂ ÷ terço de menor p̂ dentro do segmento e do público",
+    "fonte": "tools/resultados_s10.py: carteira_30_09.parquet × segmentos_0930.parquet"
   }
 }

@@ -245,17 +245,75 @@ def faixas_risco(df: pd.DataFrame, col_p: str = "p_churn", col_grupo: str = "pub
     return df.groupby(col_grupo, group_keys=False)[col_p].apply(um).reindex(df.index)
 
 
+# Fase de tempo de casa (segundo eixo dos segmentos de risco, notebook 16, seção 8): mesmos cortes de 6 e 24 meses.
+# A orientação por fase é hipótese [H], lida no E1 por fase; não muda a oferta nem a regra π (o tempo de casa já
+# está no score).
+FASES = ["Chegando (até 6 meses)", "Firmando (6 a 24 meses)", "Veterano (2 anos ou mais)"]
+BRIEFING_FASE = {
+    FASES[0]: {"gancho": "Formação de hábito e primeira meta: desafio curto.",
+               "tom": "Boas-vindas e incentivo: celebrar os primeiros treinos, sem cobrar constância.",
+               "frequencia": "Padrão da regra π (e-mail no dia 0 e push no dia 3)."},
+    FASES[1]: {"gancho": "Próximo passo: subir um degrau na meta.",
+               "tom": "Parceria: reconhecer a rotina que está se formando.",
+               "frequencia": "Padrão da regra π."},
+    FASES[2]: {"gancho": "Reconhecimento e novidade, com uma meta nova.",
+               "tom": "Respeito de quem conhece a pessoa: sem explicar o básico, sem insistir.",
+               "frequencia": "Um contato por onda [H]."},
+}
+
+
+def fase_tempo_de_casa(meses) -> str | None:
+    """Fase pelo tempo da assinatura vigente, em meses: até 6, de 6 a 24, acima de 24 (mesma regra do notebook 16)."""
+    try:
+        m = float(meses)
+    except (TypeError, ValueError):
+        return None
+    if m != m:
+        return None
+    return FASES[0] if m <= 6 else FASES[1] if m <= 24 else FASES[2]
+
+
+def _segmento_v3(linha) -> tuple[str | None, str | None]:
+    """Nome e gancho do segmento v3 (decisão 78) do cliente. Lê `segmento_nome` e `segmento_gancho` da linha (o app
+    leva as duas colunas); se só houver o id em `segmento`, busca a ficha em segmentos.py quando o módulo existe."""
+    nome, gancho = _get(linha, "segmento_nome"), _get(linha, "segmento_gancho")
+    sid = _get(linha, "segmento")
+    if sid is not None and (nome is None or gancho is None):
+        try:
+            from . import segmentos as _sg
+            nome = nome or _sg.NOME.get(str(sid))
+            gancho = gancho or (_sg.FICHA.get(str(sid)) or {}).get("gancho")
+        except Exception:  # noqa: BLE001 — no app publicado o módulo de segmentos não vai junto
+            pass
+    return (str(nome) if nome is not None else None), (str(gancho) if gancho is not None else None)
+
+
 def contexto_modelo(linha) -> dict:
     """Payload do preditivo que vai ao LLM (e é mostrado no app). Só fatores de comportamento: pagamento, lesão,
-    evento pessoal e canal de cobrança ficam de fora."""
+    evento pessoal e canal de cobrança ficam de fora. Com a segmentação v3 (decisões 78 e 82), leva também o
+    segmento do cliente e o gancho do segmento, como contexto que nunca pode ser citado.
+    A chave `segmento` continua sendo a fila (P1, P2, R), como nas mensagens pré-geradas."""
+    seg_nome, seg_gancho = _segmento_v3(linha)
+    extra = {}
+    if seg_nome:
+        extra["segmento_v3"] = seg_nome
+    if seg_gancho:
+        extra["gancho_do_segmento"] = seg_gancho
+    # a fase só entra junto com o segmento (linhas da carteira v3): as mensagens pré-geradas não mudam
+    fase = (_get(linha, "fase") or fase_tempo_de_casa(_get(linha, "tempo_casa_meses"))) if extra else None
+    if fase in BRIEFING_FASE:
+        extra["fase_tempo_de_casa"] = fase
+        extra["orientacao_da_fase"] = BRIEFING_FASE[fase]["gancho"] + " " + BRIEFING_FASE[fase]["tom"]
     fatores = []
     for i in (1, 2, 3):
         var = _get(linha, f"fator{i}_var") or _get(linha, f"fator{i}")
         if var in FATORES_COMPORTAMENTO:
             fatores.append({"fator": FATORES_COMPORTAMENTO[var], "direcao": _get(linha, f"direcao{i}")})
     return {"segmento": _get(linha, "fila") or _get(linha, "publico"), "persona": _get(linha, "persona"),
-            "faixa_risco": _get(linha, "faixa_risco"), "fatores_comportamento": fatores[:3],
-            "uso": "contexto para escolher o foco e o tom: NUNCA citar no texto (nem risco, nem faixa, nem fatores)"}
+            **extra, "faixa_risco": _get(linha, "faixa_risco"), "fatores_comportamento": fatores[:3],
+            "uso": ("contexto para escolher o foco e o tom: NUNCA citar no texto (nem risco, nem faixa, nem fatores, "
+                    "nem o nome do segmento, nem o nome da fase de tempo de casa)" if extra else
+                    "contexto para escolher o foco e o tom: NUNCA citar no texto (nem risco, nem faixa, nem fatores)")}
 
 
 def _numeros_permitidos(fts: dict, chave_oferta: str) -> set[int]:
@@ -280,7 +338,17 @@ def _norm(s: str) -> str:
 PROIBIDAS = {
     "jargao_dados": [r"\bscore", r"\brisco", r"\bchurn", r"\balgoritmo", r"\bprobabilidade", r"\bmodelo preditivo",
                      r"\bshap\b", r"\btercil", r"\bfaixa (de )?(risco|alta|media|baixa)", r"\bfatores? de",
-                     r"\bperdendo o ritmo\b", r"\bem pausa\b", r"\bpersona\b", r"\bsegmento\b"],
+                     r"\bperdendo o ritmo\b", r"\bem pausa\b", r"\bpersona\b", r"\bsegmento\b",
+                     # nomes dos segmentos v3 (decisão 82). "Rotina firme", "força" e "estúdio" são fala comum
+                     # ("sua rotina firme", "treino de força") e só são barrados quando usados como rótulo.
+                     r"\bcorredor(es|a|as)? de prova\b", r"\bcorredor(es|a|as)? de longa distancia\b",
+                     r"\bcorredor(es|a|as)? de (5|10) ?km\b", r"\btreina em companhia\b", r"\bmodalidade principal\b",
+                     r"\b(perfil|grupo|tipo|categoria|classificad[oa]s? como|publico) (de |do |da |e )?"
+                     r"(ciclistas?|caminhantes?|forca|estudio|corredor(es|a|as)?|rotina firme)\b",
+                     # fase de tempo de casa como rótulo (citar "14 meses de Vitaliza" continua permitido)
+                     r"\bfase (de |do |da )?(tempo de casa|chegando|firmando|veteran[oa]s?)\b",
+                     r"\b(perfil|grupo|tipo|categoria|classificad[oa]s? como|publico) (de |do |da |e )?"
+                     r"(chegando|firmando|veteran[oa]s?)\b"],
     "culpa": [r"cancel", r"vimos que voce deslig", r"\bdesligou", r"paga e nao usa", r"\binativ", r"\bsumi(u|d)",
               r"\babandon", r"\bdesist", r"\bpreguica", r"\bparou de\b", r"\bfaz tempo que voce nao\b",
               r"\bnotamos que\b", r"\bpercebemos que voce\b"],
@@ -552,8 +620,10 @@ def montar_prompt(persona: str, tom: str, oferta: str, canal: str, plano: str, f
                "inclusive no push.\n"
                "- Seja caloroso e específico: use os números reais da lista de fatos do treino (quantos o canal pedir), "
                "sem inventar números. Não cite zeros nem queda. Nunca passe do tamanho do canal.\n"
-               "- `contexto_do_modelo` (faixa de risco e fatores) serve só para escolher foco e tom: NUNCA cite risco, "
-               "faixa, fator, modelo ou dado de comportamento negativo no texto.\n"
+               "- `contexto_do_modelo` (segmento, gancho do segmento, fase de tempo de casa, faixa de risco e fatores) "
+               "serve só para escolher foco e tom: o gancho e a orientação da fase ajustam o ângulo do desafio, sem mudar "
+               "a oferta. NUNCA cite risco, faixa, fator, modelo, o nome do segmento, o nome da fase ou dado de "
+               "comportamento negativo no texto.\n"
                f"- {REGRAS_CANAL[canal]}\n"
                + ("" if canal == "ligacao_cs" else
                   f"- {EMOJI_REGRA}\n- `cta`: 2 a 4 palavras para o botão, com verbo de movimento, sem emoji "

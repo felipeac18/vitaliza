@@ -49,6 +49,15 @@
 .reveal .persona-row { display: flex; gap: 12px; align-items: flex-start; background: var(--surface-raised); border-radius: var(--radius-md); padding: 12px 16px; font: 400 16px/23px var(--font-sans); }
 .reveal .persona-row .glyph { width: 20px; height: 20px; flex: none; margin-top: 2px; }
 .reveal .slide-number { display: none; }
+/* segmentação em três níveis (09/11): árvore no slide */
+.reveal table.arvore { font-size: 16px; line-height: 22px; border-radius: 0; }
+.reveal table.arvore th { font-size: 15px; padding: 6px 10px; }
+.reveal table.arvore td { padding: 6px 10px; vertical-align: middle; white-space: nowrap; }
+.reveal table.arvore td.n1, .reveal table.arvore td.n2 { background: var(--surface); border-right: 3px solid var(--surface-raised); border-bottom: 3px solid var(--surface-raised); font-weight: 700; }
+.reveal table.arvore td .sub { display: block; font: 400 14px/19px var(--font-sans); color: var(--ink-muted); }
+.reveal table.arvore .dot { margin-right: 8px; }
+.reveal table.arvore .barra { display: inline-block; height: 12px; border-radius: 2px; vertical-align: middle; margin-right: 8px; }
+.reveal table.arvore .pill { white-space: nowrap; font-size: 14px; }
 
 /* PDF: layout estático, um slide por página, sem reveal.js (html.static via ?static) */
 @page { size: 1280px 720px; margin: 0; }

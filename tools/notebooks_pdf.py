@@ -13,8 +13,9 @@ from playwright.sync_api import sync_playwright
 from pypdf import PdfReader, PdfWriter
 
 REPO = Path(__file__).resolve().parents[1]
-NBS = sorted((REPO / "notebooks").glob("0[1-7]_*.ipynb"))  # S5; a S10 passa a lista dela
+NBS = sorted((REPO / "notebooks").glob("0[1-7]_*.ipynb")) + sorted((REPO / "notebooks").glob("16_*.ipynb"))  # S5 (com a segmentação v3); a S10 passa a lista dela
 TITULOS = {
+    "16_segmentos_risco": "Segmentação unificada (v3): persona, esporte e risco na mesma árvore",
     "01_qualidade": "Qualidade dos dados: inventário, fusos, formatos, contas internas",
     "02_status_por_data": "Status por data e os três públicos (reconciliação com o enunciado)",
     "03_churn": "Churn por plano, canal e período; diferença em diferenças do reajuste",

@@ -1,0 +1,123 @@
+{% from "_macros.j2" import head, foot, cor, fig %}
+{# Segmentação v3 (decisão 78): os segmentos de risco do Plano são os mesmos 11 segmentos do Report da S5 #}
+{% set SEG = R("segmentos.lista") %}
+{% set SID = R("segmentos.por_id") %}
+{% set PS = R("plano_s10.segmentos.por_id") %}
+{% set AL = "segmentos.alinhamento." %}
+{% set FXC = {"alto": "alto", "médio": "medio", "baixo": "baixo"} %}
+{% set TC = "segmentos.tempo_de_casa." %}
+{% set FASES = R("segmentos.tempo_de_casa.fases") %}
+{% set TCS = R("segmentos.tempo_de_casa.por_segmento") %}
+{% set PF = R("plano_s10.segmentos.fases.por_fase") %}
+{% macro selo(f) -%}<span class="fx {{ FXC[f] }}">{{ f }}</span>{%- endmacro %}
+{% macro no(sid) -%}
+<div class="no" style="border-left-color:{{ SID[sid].cor }}"><b>{{ SID[sid].segmento }}</b><span class="q">{{ n(SID[sid].n) }} · {{ pct(SID[sid].pct_base, 0) }}</span> {{ selo(SID[sid].faixa) }}</div>
+{%- endmacro %}
+
+<!-- S1 · Uma só segmentação, da persona ao risco -->
+<section class="page">
+  {{ head("Segmentos de risco · 1/3 · uma só segmentação, com dois eixos de risco",
+    "Persona e risco são a mesma árvore, e o risco tem dois eixos: segmento e tempo de casa explicam " ~ pct(R(TC ~ "eta2_score.P1.segmento_x_fase")) ~ " da variação do score no mensal, contra " ~ pct(R(AL ~ "eta2_score.P1.persona_4")) ~ " das personas",
+    "Resposta ao feedback do professor (09/11): persona e segmento de risco deviam ser parecidos. O segmento diz o que a pessoa faz; a fase, há quanto tempo é assinante.") }}
+  <div class="body">
+    <div class="arv">
+      <div class="nv">Nível 1<br>persona</div>
+      <div class="ln" style="grid-template-columns:1.25fr 1fr 1fr 1fr">
+        <div class="no abre"><b>Rotina firme</b><span class="q">{{ n(R("plano_s10.persona_fila.Rotina firme.n")) }} · {{ pct(R("plano_s10.persona_fila.Rotina firme.pct_da_base"), 0) }} · abre por modalidade ↓</span></div>
+        {{ no("companhia") }}{{ no("perdendo") }}{{ no("pausa") }}
+      </div>
+      <div class="nv">Nível 2<br>modalidade</div>
+      <div class="ln" style="grid-template-columns:1.25fr 1fr 1fr 1fr 1fr">
+        <div class="no abre"><b>Corrida</b><span class="q">{{ n(R("segmentos.nivel2.corrida.n")) }} · {{ pct(R("segmentos.nivel2.corrida.pct_da_base"), 0) }} · abre por corredor ↓</span></div>
+        {{ no("pedal") }}{{ no("caminhada") }}{{ no("forca") }}{{ no("estudio") }}
+      </div>
+      <div class="nv">Nível 3<br>corredor</div>
+      <div class="ln" style="grid-template-columns:repeat(4, 1fr)">
+        {{ no("corrida_prova") }}{{ no("corrida_longa") }}{{ no("corrida_10k") }}{{ no("corrida_5k") }}
+      </div>
+    </div>
+    <p class="small" style="margin:0 0 .3mm;line-height:1.3"><b>Segundo eixo, a fase de tempo de casa:</b> Chegando (até 6 meses), Firmando (6 a 24) e Veterano (2 anos ou mais). O tempo de casa já é o fator de maior peso do score: a π não muda; a fase muda a leitura, a prioridade e o tom. <b>Cuidado:</b> {{ pct(R(TC ~ "corredor_de_prova.pct_por_fase." ~ FASES[0]), 0) }} do Corredor de prova está chegando e sai mais que os demais corredores chegando ({{ pct(R(TC ~ "corredor_de_prova.comparacao_chegando.P1.prova_chegando.taxa"), 0) }} contra {{ pct(R(TC ~ "corredor_de_prova.comparacao_chegando.P1.demais_corredores_chegando.taxa"), 0) }}).</p>
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) 292px;gap:5mm;align-items:start">
+      <div>
+        <h2 style="margin-top:.3mm">Mapa: segmento × fase (saída no mensal)</h2>
+        <table class="tn seg seg2" style="table-layout:fixed;width:100%">
+          <colgroup><col><col style="width:68px"><col style="width:66px"><col style="width:66px"></colgroup>
+          <tr><th>Segmento</th>{% for f in FASES %}<th class="m" style="padding:3px 2px">{{ f.split(" (")[0] }}</th>{% endfor %}</tr>
+          {% for s in SEG %}
+          <tr><td><span class="dot" style="background:{{ s.cor }}"></span>{{ s.segmento | replace("Corredor de longa distância", "Corredor de longa dist.") }}</td>
+            {% for f in FASES %}{% set c = TCS[s.segmento_id].P1[f] %}{% if c.taxa is not none %}<td class="m" style="background:rgba(196,59,21,{{ "%.2f" | format([c.taxa * 1.7, 0.8] | min) }})">{{ pct(c.taxa, 0) }}</td>{% else %}<td class="m" style="color:var(--data-neutro)">n&lt;100</td>{% endif %}{% endfor %}</tr>
+          {% endfor %}
+          <tr class="tot"><td>Mensal (P1)</td>{% for f in FASES %}<td class="m">{{ pct(R(TC ~ "fase_publico.P1." ~ f ~ ".taxa"), 0) }}</td>{% endfor %}</tr>
+        </table>
+      </div>
+      <div>
+        <h2 style="margin-top:.3mm">Prova: previsto × observado</h2>
+        {{ svg("s10/seg_previsto_observado", "f", 292) }}
+        <div class="source figsrc">Fonte: results.json (segmentos.lista). Um ponto por segmento e plano; correlação de postos: {{ num(R("segmentos.previsto_x_observado_spearman.todos"), 2) }}.</div>
+      </div>
+    </div>
+    <div class="kp3">
+      <div class="c"><div class="v">{{ num(R(TC ~ "razao_chegando_veterano.P1"), 1) }}×</div><div class="t">quem chega ÷ veterano, mensal (anual: {{ num(R(TC ~ "razao_chegando_veterano.P2"), 1) }}×)</div></div>
+      <div class="c"><div class="v">{{ pct(R(TC ~ "hoje_0930." ~ FASES[0] ~ ".pct_base"), 0) }} → {{ pct(R(TC ~ "hoje_0930." ~ FASES[0] ~ ".pct_valor_em_risco"), 0) }}</div><div class="t">da base e do valor em risco: quem chega</div></div>
+      <div class="c"><div class="v">{{ pct(R(AL ~ "eta2_score.P1.segmento_11")) }} → {{ pct(R(TC ~ "eta2_score.P1.segmento_x_fase")) }}</div><div class="t">do score: segmento → segmento × fase</div></div>
+    </div>
+  </div>
+  {{ foot("results.json (segmentos, segmentos.tempo_de_casa, backtest.shap_global); notebook 16. Saída em 60 dias, cortes de jan a mai/26. Só com a tabela segmento × fase, a AUC no teste de 31/07 é " ~ num(R(TC ~ "auc_oot.segmento_x_fase.auc"), 2) ~ ", contra " ~ num(R(TC ~ "auc_oot.lightgbm.auc"), 2) ~ " do LightGBM.") }}
+</section>
+
+<!-- S2 · Matriz de intervenção: onde o risco mora -->
+{% set TF = "plano_s10.segmentos.topo_fila." %}
+<section class="page">
+  {{ head("Segmentos de risco · 2/3 · matriz de intervenção: onde o risco mora",
+    "Os " ~ (R("segmentos.faixas.alto.segmentos") | length) ~ " segmentos de faixa alta são " ~ pct(R(TF ~ "base_p1_p2.por_faixa.alto"), 0) ~ " da fila e " ~ pct(R(TF ~ "300.por_faixa.alto"), 0) ~ " dos seus 300 primeiros: a oferta é a do estrato, muda só o gancho",
+    "Fila = mensal e anual ativo, por p̂. Cada segmento tem faixa de risco, valor em risco (R$ mil) e uma hipótese de driver.") }}
+  <div class="body">
+    <table class="tn mx" style="table-layout:fixed">
+      <colgroup><col style="width:31mm"><col style="width:15mm"><col style="width:13mm"><col style="width:21mm"><col style="width:14mm"><col style="width:15mm"><col></colgroup>
+      <tr><th>Segmento</th><th>Faixa</th><th class="r">Base</th><th class="r">p̂ mensal · anual</th><th class="r">Em risco</th><th class="r">Contata</th><th>Hipótese de driver de churn</th></tr>
+      {% for s in SEG %}
+      <tr><td><span class="dot" style="background:{{ s.cor }}"></span><b>{{ s.segmento }}</b></td><td>{{ selo(s.faixa) }}</td>
+        <td class="r">{{ n(s.n) }}</td><td class="r" style="white-space:nowrap">{{ pct(s.p_P1, 0) }} · {{ pct(s.p_P2, 0) }}</td>
+        <td class="r">{{ k(s.valor_em_risco_brl) }}</td><td class="r">{{ n(s.contatados) }}</td>
+        <td>{{ s.driver | replace("[H]", '<span class="hm">[H]</span>') }}</td></tr>
+      {% endfor %}
+      <tr class="tot"><td>Base de 30/09</td><td></td><td class="r">{{ n(R("segmentos.n_0930")) }}</td><td class="r" style="white-space:nowrap">{{ pct(R("segmentos.p_publico_0930.P1"), 0) }} · {{ pct(R("segmentos.p_publico_0930.P2"), 0) }}</td><td class="r">{{ k(R("segmentos.valor_em_risco_total_brl")) }}</td><td class="r">{{ n(R("plano_s10.segmentos.total_contatados")) }}</td><td></td></tr>
+    </table>
+    <p class="small" style="margin:1.5mm 0 0"><b>1 · O estrato decide se contatar e qual oferta, igual em todos os segmentos:</b> desafio por e-mail e push no mensal e no anual ativo (cupom só nos {{ n(R("experimentos.convencoes.n_por_experimento.E1-B")) }} do braço B do E1); anual parado quieto ({{ n(SID.pausa.nao_perturbe) }} de "Em pausa" e {{ n(SID.perdendo.nao_perturbe) }} de "Perdendo o ritmo"); renovação desligada só nos testes E2 e E3. <b>2 · O score ordena a fila dentro do segmento:</b> o terço de maior p̂ rende {{ num(R("plano_s10.segmentos.razao_terco_mediana"), 1) }} vezes o ganho por contato do terço de menor p̂ (mediana); no Corredor de 10 km do mensal, o p̂ vai de {{ pct(PS.corrida_10k.P1.p10, 0) }} a {{ pct(PS.corrida_10k.P1.p90, 0) }}. <b>3 · O segmento diz onde o risco mora e como falar:</b> a faixa e a hipótese acima; o gancho, o tom e o teste na página seguinte.</p>
+  </div>
+  {{ foot("results.json (segmentos.lista, plano_s10.segmentos); carteira de 30/09 × segmentos v3 (tools/resultados_s10.py). Em risco = soma de p̂ × valor de reter (LTV de 12 meses); p̂ médio de 30/09; a ponta da fila ordena P1 e P2 ativo por p̂. Contata = e-mail, WhatsApp ou ligação nesta onda, fora holdout e controles.") }}
+</section>
+
+<!-- S3 · Matriz de intervenção: como falar e como testar -->
+{% set CM = R("segmentos.campanha_modalidade.linhas") %}
+{% set E1ORD = SEG | sort(attribute="n_P1", reverse=true) | list %}
+{% set PR = CM | selectattr("grupo", "equalto", "Perdendo o ritmo") | selectattr("estrato", "equalto", "anual ligado ativo") | list %}
+<section class="page">
+  {{ head("Segmentos de risco · 3/3 · matriz de intervenção: como falar e como testar",
+    "Cada segmento tem um gancho e um teste; a fase de tempo de casa ajusta o tom e o contato",
+    "Gancho e tom vão para o briefing da GenAI; driver e fase viram leituras do E1 e do holdout.") }}
+  <div class="body">
+    <table class="tn mx mx2" style="table-layout:fixed;line-height:1.24">
+      <colgroup><col style="width:31mm"><col><col style="width:60mm"><col style="width:22mm"></colgroup>
+      <tr><th>Segmento</th><th>Gancho do desafio · tom</th><th>Como o experimento testa</th><th class="r">E1: A × B<br>MDE</th></tr>
+      {% for s in SEG %}
+      {% set e = PS[s.segmento_id].P1 %}
+      <tr><td><span class="dot" style="background:{{ s.cor }}"></span><b>{{ s.segmento }}</b></td>
+        <td>{{ s.gancho }} <span style="color:var(--ink-muted)">Tom: {{ s.tom.split(":")[0] | lower | trim(".") }}.</span></td>
+        <td>{{ s.teste }}</td>
+        <td class="r" style="white-space:nowrap">{{ n(e.e1_a) }} × {{ n(e.e1_b) }}<br>{% if e.e1_mde_pp %}{{ ppv(e.e1_mde_pp) }}{% else %}<span class="nsv">sem leitura</span>{% endif %}</td></tr>
+      {% endfor %}
+    </table>
+    <table class="tn mx mx2" style="table-layout:fixed;margin-top:0;line-height:1.22">
+      <colgroup><col style="width:40mm"><col style="width:20mm"><col><col style="width:41mm"></colgroup>
+      <tr><th>Fase (tempo de casa)</th><th class="r">Base · risco</th><th>O que muda no gancho e no contato <span class="hm">[H]</span></th><th class="r">E1: A × B · MDE</th></tr>
+      {% for f in FASES %}
+      <tr><td style="white-space:nowrap"><b>{{ PF[f].nome }}</b> <span style="color:var(--ink-muted)">{{ PF[f].faixa_meses }}</span></td>
+        <td class="r">{{ pct(PF[f].pct_base, 0) }} · {{ pct(R(TC ~ "hoje_0930." ~ f ~ ".pct_valor_em_risco"), 0) }}</td>
+        <td>{{ PF[f].gancho }}{% if loop.last %} {{ PF[f].frequencia }}{% endif %}</td>
+        <td class="r" style="white-space:nowrap">{{ n(PF[f].e1_a) }} × {{ n(PF[f].e1_b) }} · {{ ppv(PF[f].e1_mde_pp) }}</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+  {{ foot("results.json (segmentos.lista, plano_s10.segmentos, experimentos.e1). Base · risco = parte da base e do valor em risco de 30/09; A × B = desafio × cupom no mensal; MDE = menor diferença detectável numa onda [H]. A decisão sai do E1 inteiro (MDE de " ~ ppv(R("experimentos.e1.desenhos.0.mde_pp")) ~ "); por segmento e por fase a leitura é sinal, com Holm." ~ ((" Perdendo o ritmo no anual ativo: sinal contrário em agosto (" ~ pp(PR[0].dif_pp / 100) ~ ", n < 100, sem leitura); o holdout lê primeiro.") if PR else "")) }}
+</section>

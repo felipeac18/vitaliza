@@ -127,7 +127,8 @@ def _(C, R, brl_mil, mo, num, pct):
 
 @app.cell
 def _(ESTILO, mo):
-    aba = mo.ui.tabs({"Carteira": "", "Ficha do cliente": "", "ROI": "", "Torneio de motores": "", "Modelo de risco": ""},
+    aba = mo.ui.tabs({"Carteira": "", "Ficha do cliente": "", "Segmentos de risco": "", "ROI": "", "Torneio de motores": "",
+                      "Modelo de risco": ""},
                      value="Carteira")
     mo.vstack([ESTILO, aba])  # estilos das telas ficam sempre carregados
     return (aba,)
@@ -204,17 +205,33 @@ def _(C, mo, num):
 
 
 @app.cell
-def _(aba, mo):
+def _(R):
+    # Segmentação v3 (decisão 78): os mesmos 11 segmentos do Report da S5 e do Plano da S10
+    SEGS = (R.get("segmentos") or {}).get("lista") or []
+    SEG_ID = {x["segmento_id"]: x for x in SEGS}
+    SEG_NOMES = [x["segmento"] for x in SEGS]
+    FAIXA_COR = {"alto": ("#C43B15", "#FBE7E1"), "médio": ("#7A5600", "#FFF3D6"), "baixo": ("#00876A", "#DDF3EA")}
+
+    def selo_faixa(f):
+        _c, _b = FAIXA_COR.get(f, ("#4A5A68", "#F3F6F4"))
+        return (f'<span style="background:{_b};color:{_c};border-radius:9999px;padding:2px 10px;font-size:13px;'
+                f'font-weight:700;white-space:nowrap">risco {f}</span>')
+    return SEGS, SEG_ID, SEG_NOMES, selo_faixa
+
+
+@app.cell
+def _(SEG_NOMES, aba, mo):
     mo.stop(aba.value != "Carteira")
     fila = mo.ui.radio(["P1 · mensal", "P2 · anual ativo", "R · renovação desligada", "Deixar quieto"],
                        value="P1 · mensal", inline=True, label="Fila")
     ordem = mo.ui.switch(label="Ordenar só por risco", value=False)
-    mo.vstack([fila, ordem], gap=0.5)
-    return fila, ordem
+    c_seg = mo.ui.dropdown(["Todos os segmentos"] + SEG_NOMES, value="Todos os segmentos", label="Segmento")
+    mo.vstack([fila, mo.hstack([c_seg, ordem], justify="start", gap=1.5, wrap=True)], gap=0.5)
+    return c_seg, fila, ordem
 
 
 @app.cell
-def _(CANAL_ROT, CART, ESTILO, PREM, R, aba, brl, brl_mil, fila, medidor, mo, num, ordem, pct):
+def _(CANAL_ROT, CART, ESTILO, PREM, R, aba, brl, brl_mil, c_seg, fila, medidor, mo, num, ordem, pct):
     mo.stop(aba.value != "Carteira")
     _res = R["politica"]["carteira_30_09"]["resumo"]
     _fid = {"P1 · mensal": "P1", "P2 · anual ativo": "P2", "R · renovação desligada": "R", "Deixar quieto": "deixar quieto"}[fila.value]
@@ -232,6 +249,9 @@ def _(CANAL_ROT, CART, ESTILO, PREM, R, aba, brl, brl_mil, fila, medidor, mo, nu
             + medidor("Orçamento", _res["custo_reservado_brl"], _res["orcamento_brl"], "reserva de cupom com resgate de 100%", brl)
             + "</div>")
     _f = CART[CART.fila == _fid].copy()
+    _n_fila = len(_f)
+    if c_seg.value != "Todos os segmentos" and "segmento_nome" in _f:
+        _f = _f[_f.segmento_nome == c_seg.value]
     _txt = {"P1": "Mensal com renovação ligada. O desafio grátis é o padrão; um sorteio de 20% recebe cupom (teste E1).",
             "P2": "Anual com renovação ligada e treinando. O desafio grátis reduziu o desligamento em "
                   f"{num(-PREM['uplift_anual_ativo_desafio']['valor'] * 100, 1)} p.p. na campanha de agosto.",
@@ -257,29 +277,34 @@ def _(CANAL_ROT, CART, ESTILO, PREM, R, aba, brl, brl_mil, fila, medidor, mo, nu
     else:
         _valor = _f.ganho_esperado_brl.map(lambda v: brl(v, 2))
     _plano = _f["plano_contato"] if "plano_contato" in _f else _f.canal.map(lambda c: CANAL_ROT.get(c, c))
-    _tab = (_f.assign(Cliente=_f.user_id, Persona=_f.persona, Ação=_f.acao.str.replace("_", " "),
+    _segcol = _f["segmento_nome"] if "segmento_nome" in _f else _f.persona
+    _tab = (_f.assign(Cliente=_f.user_id, Segmento=_segcol, Ação=_f.acao.str.replace("_", " "),
                       Canal=_f.canal.map(lambda c: CANAL_ROT.get(c, c)), Plano=_plano,
                       Risco=_f.p_churn.map(lambda v: "fora do modelo" if v != v else pct(v)), Valor=_valor)
-            [["Cliente", "Persona", "Ação", "Canal", "Plano", "Risco", "Valor"]].rename(columns={"Valor": _valor_rot}))
+            [["Cliente", "Segmento", "Ação", "Canal", "Plano", "Risco", "Valor"]].rename(columns={"Valor": _valor_rot}))
+    _filtro = (f' Filtro: <b>{c_seg.value}</b>, {num(len(_f))} de {num(_n_fila)} da fila.'
+               if c_seg.value != "Todos os segmentos" else "")
     _acoes = " · ".join(f"{k.replace('_', ' ')} {num(v)}" for k, v in _f.acao.value_counts().items())
     mo.vstack([
         ESTILO,
         mo.Html('<div class="vz-h2">Cada contato tem um canal, e os canais escassos vão para os testes</div>'
                 '<p class="vz-lead">E-mail e push levam o padrão. WhatsApp e ligação do time ficam dentro do teto e servem para aprender.</p>'
                 + _med),
-        mo.Html(f'<div class="vz-h2">{fila.value}: {num(len(_f))} clientes</div><p class="vz-lead">{_txt} {_acoes}.</p>'
+        mo.Html(f'<div class="vz-h2">{fila.value}: {num(len(_f))} clientes</div><p class="vz-lead">{_txt} {_acoes}.{_filtro}</p>'
                 + (f'<p class="vz-lead" style="color:#C43B15">{_aviso}</p>' if _aviso else "")),
         mo.ui.table(_tab.head(400).reset_index(drop=True), selection=None, page_size=12, show_column_summaries=False,
                     show_data_types=False, wrapped_columns=["Plano"]),
         mo.Html('<div class="vz-src">Fonte: regra π (notebook 12) sobre o score de produção do LightGBM em 30/09 (notebook 11). '
-                '"Controle" = sem contato dentro do teste; "holdout" = 10% permanente para medir a política.</div>'),
+                '"Controle" = sem contato dentro do teste; "holdout" = 10% permanente para medir a política. '
+                'Segmento = persona, modalidade principal e tipo de corredor (aba "Segmentos de risco").</div>'),
     ])
     return
 
 
 @app.cell
-def _(CART, aba, mo):
+def _(CART, SEG_NOMES, aba, mo):
     mo.stop(aba.value != "Ficha do cliente")
+    f_seg = mo.ui.dropdown(["Todos"] + SEG_NOMES, value="Todos", label="Segmento")
     f_fila = mo.ui.dropdown({"P1 · mensal": "P1", "P2 · anual ativo": "P2", "R · renovação desligada": "R",
                              "Deixar quieto": "deixar quieto"}, value="P1 · mensal", label="Fila")
     f_persona = mo.ui.dropdown(["Todas"] + sorted(CART.persona.dropna().unique().tolist()), value="Todas", label="Persona")
@@ -288,39 +313,42 @@ def _(CART, aba, mo):
               '<b style="display:block">{t}</b>{d}</div>')
     _seta = '<div style="align-self:center;font-weight:800;color:#4A5A68">→</div>'
     _fluxo = ('<div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px">'
-              + _passo.format(bg="#D6F6E9", t="1 · Persona (negócio)", d="o segmento de uso escolhe o briefing: tom, o que valorizar e o que evitar")
+              + _passo.format(bg="#D6F6E9", t="1 · Segmento (negócio)", d="a persona dá o tom do briefing e o segmento dá o gancho do desafio")
               + _seta + _passo.format(bg="#E6ECFB", t="2 · Score (modelo)", d="o risco ordena a fila e vira faixa de risco e 3 fatores")
-              + _seta + _passo.format(bg="#F3F6F4", t="3 · Prompt", d="briefing + oferta e canal da π + faixa + fatores + números do treino")
-              + _seta + _passo.format(bg="#D6F6E9", t="4 · Mensagem", d="JSON com guardrails; faixa e fatores nunca aparecem no texto")
+              + _seta + _passo.format(bg="#F3F6F4", t="3 · Prompt", d="briefing + oferta e canal da π + segmento, gancho, faixa e fatores + números do treino")
+              + _seta + _passo.format(bg="#D6F6E9", t="4 · Mensagem", d="JSON com guardrails; segmento, faixa e fatores nunca aparecem no texto")
               + "</div>")
-    mo.vstack([mo.Html('<div class="vz-h2">Ficha do cliente</div><p class="vz-lead">Do risco à mensagem: a persona alimenta o '
+    mo.vstack([mo.Html('<div class="vz-h2">Ficha do cliente</div><p class="vz-lead">Do risco à mensagem: o segmento alimenta o '
                        'briefing da GenAI e o score ordena a fila; a regra π decide canal e oferta, e a IA escreve com guardrails.</p>'
                        + _fluxo),
-               mo.hstack([f_fila, f_persona, f_ctrl], justify="start", wrap=True, gap=1.2)], gap=0.3)
-    return f_ctrl, f_fila, f_persona
+               mo.hstack([f_fila, f_persona, f_seg, f_ctrl], justify="start", wrap=True, gap=1.2)], gap=0.3)
+    return f_ctrl, f_fila, f_persona, f_seg
 
 
 @app.cell
-def _(CANAL_ROT, CART, MSG, aba, f_ctrl, f_fila, f_persona, mo, pct):
+def _(CANAL_ROT, CART, MSG, aba, f_ctrl, f_fila, f_persona, f_seg, mo, pct):
     mo.stop(aba.value != "Ficha do cliente")
     _a = CART[CART.fila == f_fila.value]
     if f_persona.value != "Todas":
         _a = _a[_a.persona == f_persona.value]
+    if f_seg.value != "Todos" and "segmento_nome" in _a:
+        _a = _a[_a.segmento_nome == f_seg.value]
     if not f_ctrl.value and f_fila.value != "deixar quieto":
         _a = _a[_a.acao == "contatar"]
     _com_msg = set(MSG.user_id) if not MSG.empty else set()
     _a = _a.assign(_m=_a.user_id.isin(_com_msg)).sort_values(["_m", "p_churn"], ascending=[False, False]).head(500)
     _lista = _a.assign(
-        Cliente=_a.user_id, Persona=_a.persona, Canal=_a.canal.map(lambda c: CANAL_ROT.get(c, c)),
+        Cliente=_a.user_id, Segmento=_a["segmento_nome"] if "segmento_nome" in _a else _a.persona,
+        Canal=_a.canal.map(lambda c: CANAL_ROT.get(c, c)),
         Risco=_a.p_churn.map(lambda v: "fora do modelo" if v != v else pct(v, 0)),
-        Mensagem=_a._m.map({True: "✓ pronta", False: "template"}))[["Cliente", "Persona", "Canal", "Risco", "Mensagem"]]
+        Mensagem=_a._m.map({True: "✓ pronta", False: "template"}))[["Cliente", "Segmento", "Canal", "Risco", "Mensagem"]]
     cliente = mo.ui.table(_lista.reset_index(drop=True), selection="single", initial_selection=[0] if len(_lista) else None,
                           page_size=6, show_column_summaries=False, show_data_types=False, show_download=False,
                           label="")
     mo.vstack([
         mo.Html('<div class="vz-lbl" style="margin-top:6px">Escolha o cliente</div>'
                 f'<p class="vz-lead" style="margin:2px 0 6px">{len(_lista)} clientes no filtro, com mensagem pronta primeiro. '
-                'Use a busca para achar por id, persona ou canal e clique na linha.</p>'),
+                'Use a busca para achar por id, segmento ou canal e clique na linha.</p>'),
         cliente,
     ], gap=0.2)
     return (cliente,)
@@ -385,8 +413,8 @@ def _(mo):
 
 
 @app.cell
-def _(BASE, C, CANAL_ROT, CART, ESTILO, MSG, R, aba, brl, cliente_id, date, gerar, get_n, icone, json, math, mo, os, pct,
-      rescore, s_con, s_dias, s_posts, set_n):
+def _(BASE, C, CANAL_ROT, CART, ESTILO, MSG, R, SEG_ID, aba, brl, cliente_id, date, gerar, get_n, icone, json, math, mo, os,
+      pct, rescore, s_con, s_dias, s_posts, selo_faixa, set_n):
     mo.stop(aba.value != "Ficha do cliente" or cliente_id is None)
     _r = CART[CART.user_id == cliente_id].iloc[0]
     _tem_p = _r.p_churn == _r.p_churn
@@ -463,6 +491,47 @@ def _(BASE, C, CANAL_ROT, CART, ESTILO, MSG, R, aba, brl, cliente_id, date, gera
                      f'<div class="vz-txt"><b>Oferta:</b> {str(_r.oferta).replace("_", " ")}</div>'
                      f'<div class="vz-txt"><b>Plano de contato:</b> {_plano}</div>'
                      f'<div class="vz-txt" style="margin-top:6px">{_valor}</div>{_briefing}<div class="vz-lead" style="margin-top:8px">{_r.motivo}</div></div>')
+
+    # ---- segmento do cliente (v3): onde o risco mora e como falar
+    _sg = SEG_ID.get(str(_r.get("segmento"))) if "segmento" in _r.index else None
+    if _sg:
+        _pseg = {"P1": _sg.get("p_P1"), "P2": _sg.get("p_P2")}.get(_r.publico)
+        _comp = (f'Risco médio do segmento neste plano: <b>{pct(_pseg)}</b>; o deste cliente é <b>{pct(_r.p_churn)}</b>, '
+                 f'{"acima" if _r.p_churn > _pseg else "abaixo"} da média do segmento.' if _tem_p and _pseg else
+                 'Sem score: a renovação já está desligada.')
+        _nivel = " → ".join(x for x in [_sg.get("nivel1"), _sg.get("nivel2")] if x and x != "—")
+        _tc = (R.get("segmentos") or {}).get("tempo_de_casa") or {}
+        _fase = _r.get("fase") if "fase" in _r.index else None
+        _fase_html = ""
+        if isinstance(_fase, str) and _tc:
+            _meses = float(_r.get("tempo_casa_meses") or 0)
+            _tempo = (f"{_meses:.0f} meses" if _meses >= 1.5 else "menos de 2 meses") if _meses < 24 else f"{_meses / 12:.1f} anos".replace(".", ",")
+            _cel = ((_tc.get("por_segmento", {}).get(str(_r.get("segmento")), {}).get(_r.publico) or {}).get(_fase) or {})
+            _pub = ((_tc.get("fase_publico", {}).get(_r.publico) or {}).get(_fase) or {})
+            if _cel.get("taxa") is not None:
+                _hist = (f'Saída histórica de {_sg["segmento"]} nesta fase: <b>{pct(_cel["taxa"])}</b> em 60 dias '
+                         f'(todos nesta fase e plano: {pct(_pub["taxa"])}).')
+            elif _pub.get("taxa") is not None:
+                _hist = (f'Poucos casos deste segmento nesta fase (menos de 100): sem leitura. Todos nesta fase e plano: '
+                         f'<b>{pct(_pub["taxa"])}</b> em 60 dias.')
+            else:
+                _hist = "Sem leitura histórica: a renovação já está desligada."
+            _bf = ((R.get("plano_s10", {}).get("segmentos") or {}).get("fases", {}).get("por_fase", {}).get(_fase) or {})
+            _fase_html = (f'<div class="vz-txt" style="margin-top:8px;padding-top:8px;border-top:1px solid {C["line"]}">'
+                          f'<b>Tempo de casa:</b> {_tempo} · fase <b>{_fase.split(" (")[0]}</b> ({_fase.split("(")[1].rstrip(")")}). {_hist}</div>'
+                          + (f'<div class="vz-txt"><b>O que a fase muda [H]:</b> {_bf["gancho"]} {_bf["tom"]}</div>' if _bf else ""))
+        _seg_html = (f'<div class="vz-card" style="border-left:6px solid {_sg["cor"]}"><div class="vz-lbl">Segmento do cliente</div>'
+                     f'<div style="display:flex;align-items:center;gap:10px;margin:8px 0;flex-wrap:wrap"><div class="vz-big">{_sg["segmento"]}</div>'
+                     f'{selo_faixa(_sg["faixa"])}</div>'
+                     f'<div class="vz-lead" style="margin:0 0 6px">{_nivel} · {_sg["quem"]}</div>'
+                     f'<div class="vz-txt">{_comp}</div>'
+                     f'<div class="vz-txt" style="margin-top:6px"><b>Gancho do desafio:</b> {_sg["gancho"]}</div>'
+                     f'<div class="vz-txt"><b>Tom:</b> {_sg["tom"]}</div>'
+                     f'<div class="vz-txt"><b>Hipótese de por que sai [H]:</b> {_sg["driver"].replace(" [H]", "")}</div>{_fase_html}'
+                     f'<div class="vz-lead" style="margin-top:8px">O segmento escolhe o gancho e o tom; a oferta vem do estrato e a '
+                     f'posição na fila vem do score. O tempo de casa já está dentro do score. O nome do segmento e o da fase nunca aparecem na mensagem.</div></div>')
+    else:
+        _seg_html = ""
 
     # ---- mensagens: pré-geradas (principal, alternativa, roteiro CS) ou geradas agora
     _m = MSG[MSG.user_id == cliente_id] if not MSG.empty else MSG
@@ -547,6 +616,9 @@ def _(BASE, C, CANAL_ROT, CART, ESTILO, MSG, R, aba, brl, cliente_id, date, gera
                                               "guardrails", "jev_p_culpa", "jev_p_voz", "jev_confianca", "n_tentativas", "modelo", "custo_usd"]
                         if _d.get(k) is not None}
             _entrada = {k: _d.get(k) for k in ["persona", "plano", "fatos", "contexto_modelo"] if _d.get(k) is not None}
+            if _sg and isinstance(_entrada.get("contexto_modelo"), dict) and "segmento_v3" not in _entrada["contexto_modelo"]:
+                _entrada["na_geracao_ao_vivo_entram_tambem"] = {"segmento_v3": _sg["segmento"], "gancho_do_segmento": _sg["gancho"],
+                                                                 "fase_tempo_de_casa": _r.get("fase") if "fase" in _r.index else None}
             _abas[_rot] = mo.Html(
                 ESTILO.text  # o conteúdo das abas do marimo fica isolado: os estilos vão junto
                 + f'<div class="vz-lead">{_meta}</div><div class="vz-msgwrap">{_bolha(_d)}</div><div style="margin-top:10px">{_chips(_d)}</div>'
@@ -560,7 +632,7 @@ def _(BASE, C, CANAL_ROT, CART, ESTILO, MSG, R, aba, brl, cliente_id, date, gera
                            s_dias, s_posts, s_con], gap=0.4) if _tem_p else mo.Html(""))
     mo.vstack([
         ESTILO,
-        mo.Html(f'<div class="vz-grid">{_risco_html}{_decisao_html}</div>'),
+        mo.Html(f'<div class="vz-grid">{_risco_html}{_decisao_html}{_seg_html}</div>'),
         _sliders,
         mo.hstack([gerar, mo.Html(f'<span class="vz-lead">{_aviso}</span>')], justify="start", wrap=True)
         if _r.acao == "contatar" else mo.Html(""),
@@ -568,6 +640,128 @@ def _(BASE, C, CANAL_ROT, CART, ESTILO, MSG, R, aba, brl, cliente_id, date, gera
         mo.Html('<div class="vz-src">Mensagens pré-geradas em lote para os contatos de maior risco (visitar o app não custa nada); '
                 'ao vivo, até 5 por sessão e US$ 0,50 por dia. Guardrails determinísticos + Jev; reprovou duas vezes → template seguro. '
                 '"Ana" é só exemplo: o texto usa o placeholder {nome}.</div>'),
+    ], gap=0.8)
+    return
+
+
+@app.cell
+def _(C, ESTILO, R, SEGS, aba, alt, brl_mil, mo, num, pct, pd, selo_faixa):
+    mo.stop(aba.value != "Segmentos de risco")
+    mo.stop(not SEGS, mo.md("Segmentos indisponíveis neste pacote de dados. Rode `python tools/export_app_data.py`."))
+    _sg = R["segmentos"]
+    _ps = (R.get("plano_s10", {}).get("segmentos") or {}).get("por_id", {})
+    _al = _sg["alinhamento"]
+    _alto = _sg["faixas"]["alto"]
+
+    def _k(n, t, s):
+        return (f'<div class="vz-card"><div class="vz-lbl">{t}</div><div style="font:800 32px/1.1 Archivo;font-stretch:75%;margin:6px 0 4px">{n}</div>'
+                f'<div class="vz-lead" style="margin:0">{s}</div></div>')
+
+    _cards = ('<div class="vz-grid">'
+              + _k(num(_sg["n_segmentos"]), "Segmentos", "as 4 personas, a modalidade principal de quem tem rotina firme e o tipo de corredor")
+              + _k(pct(_alto["pct_base"], 0) + " → " + pct(_alto["pct_valor_em_risco"], 0), "Faixa de risco alta",
+                   f'{len(_alto["segmentos"])} segmentos somam {pct(_alto["pct_base"], 0)} da base e {pct(_alto["pct_valor_em_risco"], 0)} do valor em risco')
+              + _k(str(round(_sg["previsto_x_observado_spearman"]["todos"], 2)).replace(".", ","), "Previsto × observado",
+                   "quanto a ordem do risco previsto por segmento acompanha a saída observada (1 = igual)")
+              + "</div>")
+
+    def _linha(x):
+        _e = (_ps.get(x["segmento_id"]) or {}).get("P1", {})
+        _mde = (f'{num(_e.get("e1_a", 0))} × {num(_e.get("e1_b", 0))}'
+                + (f' · detecta {str(round(_e["e1_mde_pp"], 1)).replace(".", ",")} p.p. numa onda' if _e.get("e1_mde_pp") else " · sem leitura"))
+        return (f'<tr><td><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:{x["cor"]};margin-right:8px"></span>'
+                f'<b>{x["segmento"]}</b><div class="vz-sub">{x["quem"]}</div></td>'
+                f'<td>{selo_faixa(x["faixa"])}</td><td class="r">{num(x["n"])}</td>'
+                f'<td class="r">{pct(x["p_P1"], 0)} · {pct(x["p_P2"], 0)}</td><td class="r">{brl_mil(x["valor_em_risco_brl"])}</td>'
+                f'<td class="r">{num(x["contatados"])}</td><td class="r">{brl_mil(x["ganho_esperado_brl"])}</td>'
+                f'<td>{x["gancho"]}<div class="vz-sub">Tom: {x["tom"]}</div></td>'
+                f'<td>{x["driver"]}<div class="vz-sub">Teste: {x["teste"]} No mensal, desafio × cupom: {_mde}</div></td></tr>')
+
+    _tabela = ('<style>.vz-seg{width:100%;border-collapse:collapse;font-size:14px;background:#fff;border-radius:16px;overflow:hidden}'
+               f'.vz-seg th{{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:{C["muted"]};padding:10px 10px;border-bottom:2px solid {C["line"]};vertical-align:bottom}}'
+               f'.vz-seg td{{padding:10px 10px;border-bottom:1px solid {C["line"]};vertical-align:top}}'
+               '.vz-seg td.r,.vz-seg th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}'
+               f'.vz-sub{{color:{C["muted"]};font-size:13px;margin-top:3px}}.vz-scroll{{overflow-x:auto;border:1px solid {C["line"]};border-radius:16px}}</style>'
+               '<div class="vz-scroll"><table class="vz-seg"><tr><th>Segmento</th><th>Faixa</th><th class="r">Clientes</th>'
+               '<th class="r">Risco médio<br>mensal · anual</th><th class="r">Valor em risco</th><th class="r">Contatados<br>nesta onda</th>'
+               '<th class="r">Ganho esperado</th><th>Como falar: gancho e tom</th><th>Por que sai [H] e como testamos</th></tr>'
+               + "".join(_linha(x) for x in SEGS) + "</table></div>")
+
+    # ---- segundo eixo: fase de tempo de casa
+    _tc = _sg.get("tempo_de_casa") or {}
+    _fases_ui = mo.Html("")
+    if _tc:
+        _fs = _tc["fases"]
+        _hj = _tc["hoje_0930"]
+        _pf = (R.get("plano_s10", {}).get("segmentos") or {}).get("fases", {}).get("por_fase", {})
+
+        def _cel(sid, f):
+            c = _tc["por_segmento"][sid]["P1"][f]
+            if c.get("taxa") is None:
+                return '<td class="r" style="color:#8A939C">poucos casos</td>'
+            return f'<td class="r" style="background:rgba(196,59,21,{min(c["taxa"] * 1.7, .8):.2f})"><b>{pct(c["taxa"], 0)}</b></td>'
+
+        _mapa = ('<div class="vz-scroll"><table class="vz-seg"><tr><th>Segmento</th>'
+                 + "".join(f'<th class="r">{f.split(" (")[0]}<br>{f.split("(")[1].rstrip(")")}</th>' for f in _fs) + "</tr>"
+                 + "".join(f'<tr><td><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:{x["cor"]};margin-right:8px"></span>'
+                           f'<b>{x["segmento"]}</b></td>' + "".join(_cel(x["segmento_id"], f) for f in _fs) + "</tr>" for x in SEGS)
+                 + '<tr><td><b>Todos no plano mensal</b></td>'
+                 + "".join(f'<td class="r"><b>{pct(_tc["fase_publico"]["P1"][f]["taxa"], 0)}</b></td>' for f in _fs) + "</tr></table></div>")
+        _f0 = _fs[0]
+        _kf = ('<div class="vz-grid">'
+               + _k(str(round(_tc["razao_chegando_veterano"]["P1"], 1)).replace(".", ",") + "×", "Quem chega × veterano",
+                    "quem assina há até 6 meses sai mais que quem está há 2 anos ou mais (plano mensal)")
+               + _k(pct(_hj[_f0]["pct_base"], 0) + " → " + pct(_hj[_f0]["pct_valor_em_risco"], 0), "Quem está chegando",
+                    f'{pct(_hj[_f0]["pct_base"], 0)} da base e {pct(_hj[_f0]["pct_valor_em_risco"], 0)} do valor em risco')
+               + _k(pct(_al["eta2_score"]["P1"]["segmento_11"], 0) + " → " + pct(_tc["eta2_score"]["P1"]["segmento_x_fase"], 0), "Os dois eixos juntos",
+                    "quanto da variação do risco previsto o segmento explica sozinho e junto com a fase")
+               + "</div>")
+        _como = ("".join(f'<li><b>{v["nome"]}</b> ({v["faixa_meses"]}; {num(v["n"])} clientes, {num(v["contatados"])} contatados): '
+                         f'{v["gancho"]} {v["tom"]} Frequência: {v["frequencia"]}</li>' for v in _pf.values()))
+        _fases_ui = mo.Html(
+            '<div class="vz-h2" style="margin-top:8px">Segundo eixo: há quanto tempo a pessoa é assinante</div>'
+            '<p class="vz-lead">Ser ativo há duas semanas é diferente de ser ativo há dois anos. O segmento diz o que a pessoa faz; '
+            'a fase diz há quanto tempo ela está na casa. O tempo de casa já está dentro do score (é o fator de maior peso), então a '
+            'regra de quem contatar não muda: a fase muda a leitura, a prioridade dentro do segmento e o tom.</p>' + _kf
+            + '<p class="vz-lead" style="margin-top:12px"><b>Mapa segmento × fase:</b> de cada 100 assinantes do plano mensal, quantos saíram em 60 dias '
+            '(cortes de jan a mai/26). "Poucos casos" = menos de 100 pessoas na célula.</p>' + _mapa
+            + (f'<p class="vz-lead" style="margin-top:12px"><b>O que muda na conversa, por fase (hipóteses [H], lidas no teste E1):</b></p><ul class="vz-lead">{_como}</ul>' if _como else "")
+            + f'<p class="vz-lead"><b>Cuidado com o Corredor de prova:</b> {pct(_tc["corredor_de_prova"]["pct_por_fase"][_f0], 0)} dele está chegando, '
+            'então parte do seu risco é risco de recém-chegado. Mesmo assim ele sai mais que os demais corredores na mesma fase '
+            f'({pct(_tc["corredor_de_prova"]["comparacao_chegando"]["P1"]["prova_chegando"]["taxa"], 0)} contra '
+            f'{pct(_tc["corredor_de_prova"]["comparacao_chegando"]["P1"]["demais_corredores_chegando"]["taxa"], 0)}).</p>')
+
+    _df = pd.DataFrame([{"segmento": x["segmento"], "plano": nome, "previsto": x[f"p_{pb}"], "cor": x["cor"],
+                         "observado": (x.get(f"churn_hist_{pb}") or {}).get("taxa")}
+                        for x in SEGS for pb, nome in [("P1", "Mensal"), ("P2", "Anual")]]).dropna()
+    _ordem = [x["segmento"] for x in SEGS]
+    _base = alt.Chart(_df[_df.plano == "Mensal"], title=alt.Title(
+        "Onde o risco mora: o previsto pelo modelo e o que aconteceu, por segmento",
+        subtitle="Plano mensal. Barra = risco médio previsto em 30/09; traço = saída observada em 60 dias (cortes de jan a mai/26)"))
+    _bar = _base.mark_bar(cornerRadiusEnd=5, height=16).encode(
+        y=alt.Y("segmento:N", sort=_ordem, title=None), x=alt.X("previsto:Q", title="% que sai em 60 dias", axis=alt.Axis(format=".0%")),
+        color=alt.Color("cor:N", scale=None), tooltip=["segmento", alt.Tooltip("previsto:Q", format=".1%"), alt.Tooltip("observado:Q", format=".1%")])
+    _tick = _base.mark_tick(thickness=3, size=22, color=C["ink"]).encode(y=alt.Y("segmento:N", sort=_ordem), x="observado:Q")
+    _g = (_bar + _tick).properties(width="container", height=330)
+
+    mo.vstack([
+        ESTILO,
+        mo.Html('<div class="vz-h2">Uma só segmentação, da persona ao risco</div>'
+                '<p class="vz-lead">Os mesmos 11 segmentos descrevem o cliente (como falar) e mostram onde o risco mora. '
+                'Três camadas decidem cada contato: <b>o estrato</b> (plano e uso) decide se contatar e qual oferta; '
+                '<b>o score</b> ordena a fila dentro do segmento; <b>o segmento</b> escolhe o gancho do desafio e o tom. '
+                f'Antes, uma só persona tinha {pct(R["plano_s10"]["persona_fila"]["Rotina firme"]["pct_da_base"], 0)} da base; agora o maior '
+                f'segmento tem {pct(_sg["maior_segmento"]["pct_0930"], 0)}.</p>' + _cards),
+        mo.Html('<div class="vz-h2" style="margin-top:8px">Matriz de intervenção por segmento</div>'
+                '<p class="vz-lead">Faixa de risco = risco médio do segmento comparado ao do plano. A oferta é a mesma em todos: '
+                'desafio no mensal e no anual ativo; anual parado fica sem mensagem.</p>' + _tabela),
+        mo.as_html(_g),
+        _fases_ui,
+        mo.Html(f'<p class="vz-lead">Só com a tabela de segmentos, a ordem do risco acerta {str(round(_al["auc_oot"]["segmento_11"]["auc"], 2)).replace(".", ",")}; '
+                f'o modelo acerta {str(round(_al["auc_oot"]["lightgbm"]["auc"], 2)).replace(".", ",")} (0,50 = moeda). Por isso o segmento explica e '
+                'orienta a conversa, e o score continua ordenando a fila.</p>'
+                '<div class="vz-src">Fonte: notebook 16 e tools/resultados_s10.py (results: segmentos, plano_s10.segmentos). [H] = hipótese: '
+                'o cruzamento aponta suspeito, não causa; os testes E1, E2, E3 e o holdout confirmam.</div>'),
     ], gap=0.8)
     return
 
@@ -815,7 +1009,7 @@ def _(C, R, alt, aba, mo, pct, pd):
 @app.cell
 def _(mo):
     mo.Html('<div style="margin:28px 0 8px;text-align:center;font-size:12px;color:#8A939C">'
-            'Grupo 13 · MBA em IA e Dados · Inteli · Módulo 2</div>')
+            'Grupo 12 · Felipe Cordeiro · Luca Gatti · João Henrique Leão · Allan Serapião · MBA em IA e Dados · Inteli · Módulo 2</div>')
     return
 
 

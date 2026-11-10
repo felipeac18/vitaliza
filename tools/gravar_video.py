@@ -142,14 +142,14 @@ NOTA_IA = """(on) => { let d = document.getElementById('vz-ia'); if (!d) { d = d
   d.style.cssText = 'position:fixed;right:24px;top:20px;z-index:99999;background:#FFC83D;color:#0D1B2A;padding:8px 16px;' +
   'border-radius:9999px;font:700 16px Archivo,Arial,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25)';
   d.textContent = 'Narração gerada por IA (voz sintética)'; document.body.appendChild(d); } d.style.display = on ? 'block' : 'none'; }"""
-TITULOS = {"abertura": "Grupo 13 · Motor de retenção · carteira de 30/09",
+TITULOS = {"abertura": "Grupo 12 · Motor de retenção · carteira de 30/09",
            "carteira": "Carteira: um canal por cliente, dentro dos tetos",
            "ficha": "Ficha: persona → briefing → mensagem",
            "mensagem": "Mensagem no formato do canal, com guardrails (modo demo)",
            "modelo": "Modelo de risco: matriz de confusão e trade-off em R$",
            "roi": "ROI: KPIs com meta e gate contra o holdout",
            "torneio": "Motor escolhido por teste, não por marca",
-           "fecho": "Grupo 13 · Narração gerada por IA (voz sintética)"}
+           "fecho": "Grupo 12 · Narração gerada por IA (voz sintética)"}
 COM_NOTA_IA = {"abertura", "fecho"}
 
 try:
@@ -195,7 +195,7 @@ try:
                         pg.get_by_role("tab", name=__import__("re").compile("Canal da regra")).first.evaluate(
                             "e => e.scrollIntoView({block: 'start'})")
                     elif a == "rodape":
-                        pg.get_by_text("Grupo 13 · MBA em IA e Dados").first.evaluate("e => e.scrollIntoView({block: 'center'})")
+                        pg.get_by_text("Grupo 12 ·").first.evaluate("e => e.scrollIntoView({block: 'center'})")
                     elif a == "slider":
                         s = pg.get_by_role("slider").first
                         s.focus()

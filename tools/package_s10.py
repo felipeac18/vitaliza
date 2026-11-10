@@ -1,14 +1,13 @@
 """Monta a pasta de entrega da S10 só com o que o professor precisa.
 
 Entregaveis Semana 10/
-  00_LEIA-ME.md                                         (links: app no Space, GitHub, vídeo)
+  00_LEIA-ME.md                                         (links: app no Space e GitHub)
   Trilha de Negocios/Vitaliza_S10_Plano_Intervencao.pdf
                      Vitaliza_S10_Plano_Intervencao_HTML.zip
                      Vitaliza_S10_Modelo_ROI.xlsx
   Trilha de Tecnologia/Vitaliza_S10_Notebooks.pdf     (08 a 15 executados, legíveis no Drive)
                        Vitaliza_S10_Model_Card.md
                        Vitaliza_S10_Codigo.zip         (código reproduzível, sem dados brutos)
-                       Vitaliza_S10_Demo.mp4           (quando existir)
 
 Notas internas (NOTAS_REVISAO_FELIPE.md) ficam no repositório, não na entrega.
 Uso: python tools/package_s10.py   (com o commit feito; o zip de código sai do HEAD)
@@ -54,15 +53,14 @@ else:
 
 # 2. Tecnologia
 import notebooks_pdf  # noqa: E402
-nbs = sorted((REPO / "notebooks").glob("1[0-5]_*.ipynb")) + sorted((REPO / "notebooks").glob("0[89]_*.ipynb"))
+nbs = sorted((REPO / "notebooks").glob("1[0-6]_*.ipynb")) + sorted((REPO / "notebooks").glob("0[89]_*.ipynb"))
 nbs = sorted(nbs)
 notebooks_pdf.main(TEC / "Vitaliza_S10_Notebooks.pdf", nbs,
                    ("Vitaliza · modelo, decisão e GenAI em código",
-                    "Notebooks executados da Semana 10 (Grupo 13 · MBA em IA e Dados · Inteli · Módulo 2): backtest, torneio de motores, "
-                    "score de produção, regra π, GenAI, experimentos e ROI. Todo número do Plano de Intervenção, do Excel e do "
+                    "Notebooks executados da Semana 10 (Grupo 12 · MBA em IA e Dados · Inteli · Módulo 2): backtest, torneio de motores, "
+                    "score de produção, regra π, GenAI, experimentos, ROI e a segmentação unificada (persona e risco na mesma árvore). Todo número do Plano de Intervenção, do Excel e do "
                     "app vem de outputs/results.json, gravado por estes notebooks."))
 copia(REPO / "docs" / "model_card.md", TEC / "Vitaliza_S10_Model_Card.md")
-copia(REPO / "outputs" / "video" / "Vitaliza_S10_Demo.mp4", TEC / "Vitaliza_S10_Demo.mp4")
 # sem outputs/piloto: as 50 respostas de onboarding são texto bruto do data room (ficam só no repositório privado)
 CODIGO = ["README.md", "decisoes.md", "premissas.json", "requirements.txt", "pytest.ini", ".gitignore", ".github", "src",
           "notebooks", "tests", "tools", "docs", "app", "reports/s10/build.py", "reports/s10/graficos.py",
@@ -74,20 +72,21 @@ subprocess.run(["git", "-C", str(REPO), "archive", "--format=zip", "--prefix=vit
 # 3. Leia-me
 (OUT / "00_LEIA-ME.md").write_text(f"""# Vitaliza · Entrega da Semana 10
 
-**Grupo 13 · MBA em IA e Dados · Inteli · Módulo 2**
+**Grupo 12 · MBA em IA e Dados · Inteli · Módulo 2**
+
+Felipe Cordeiro · Luca Gatti · João Henrique Leão · Allan Serapião
 
 ## Onde está cada coisa
 - **App (Marimo no Hugging Face):** https://huggingface.co/spaces/FelipeCordeiro/vitaliza-mod2-mba (privado até a confirmação
-  do professor; o vídeo de demonstração mostra o app navegando)
+  do professor)
 - **Código (GitHub, privado):** https://github.com/felipeac18/vitaliza (o zip na Trilha de Tecnologia tem o mesmo código)
 - **Trilha de Negócios:** Plano de Intervenção (PDF; HTML no zip) e modelo de ROI em Excel (6 abas, fórmulas vivas).
-- **Trilha de Tecnologia:** notebooks 08–15 executados (PDF), model card, código reproduzível (zip, sem dados brutos)
-  e vídeo de demonstração (narração gerada por IA, voz sintética local).
+- **Trilha de Tecnologia:** notebooks 08–16 executados (PDF), model card, e código reproduzível (zip, sem dados brutos).
 
 ## Ideia central
 A mesma mensagem segura um assinante e acorda outro: o lucro da retenção está em saber a quem falar, com o quê,
-e a quem calar. O estrato decide se contatar e a oferta; o risco (LightGBM) ordena a fila; a persona decide como
-falar; o canal respeita os tetos (WhatsApp e ligação do time só nos testes); a GenAI escreve a mensagem com guardrails;
+e a quem calar. O estrato decide se contatar e a oferta; o risco (LightGBM) ordena a fila; o segmento (persona,
+esporte e tipo de corredor, os mesmos 11 grupos do Report da Semana 5) mostra onde o risco mora e decide como falar; o canal respeita os tetos (WhatsApp e ligação do time só nos testes); a GenAI escreve a mensagem com guardrails;
 cada motor foi escolhido por teste, não por marca.
 
 ## Como os números se amarram

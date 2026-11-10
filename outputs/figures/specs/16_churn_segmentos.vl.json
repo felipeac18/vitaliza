@@ -1,0 +1,509 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+  "config": {
+    "axis": {
+      "domainColor": "#DCE3DF",
+      "gridColor": "#DCE3DF",
+      "labelColor": "#4A5A68",
+      "labelFont": "Archivo",
+      "labelFontSize": 12,
+      "tickColor": "#DCE3DF",
+      "titleColor": "#4A5A68",
+      "titleFont": "Archivo",
+      "titleFontSize": 12,
+      "titleFontWeight": 600
+    },
+    "background": "#FFFFFF",
+    "font": "Archivo",
+    "header": {
+      "labelColor": "#0D1B2A",
+      "labelFont": "Archivo",
+      "labelFontSize": 13,
+      "titleFontSize": 13
+    },
+    "legend": {
+      "labelColor": "#0D1B2A",
+      "labelFont": "Archivo",
+      "labelFontSize": 12,
+      "titleColor": "#4A5A68",
+      "titleFont": "Archivo",
+      "titleFontSize": 12
+    },
+    "range": {
+      "category": [
+        "#00876A",
+        "#C43B15",
+        "#3A5BD9",
+        "#8A939C"
+      ]
+    },
+    "text": {
+      "color": "#0D1B2A",
+      "font": "Archivo",
+      "fontSize": 12
+    },
+    "title": {
+      "anchor": "start",
+      "color": "#0D1B2A",
+      "font": "Archivo",
+      "fontSize": 18,
+      "fontWeight": 700,
+      "subtitleColor": "#4A5A68",
+      "subtitleFontSize": 13
+    },
+    "view": {
+      "stroke": null
+    }
+  },
+  "data": {
+    "name": "data-951a29eb13f100109c863d81bcad9f3d"
+  },
+  "datasets": {
+    "data-951a29eb13f100109c863d81bcad9f3d": [
+      {
+        "ic_hi": 0.4032676320191695,
+        "ic_lo": 0.34259276171686326,
+        "lift": 2.0030549731419893,
+        "n": 972,
+        "publico": "P1",
+        "publico_nome": "Mensal (P1)",
+        "segmento": "Corredor de prova",
+        "segmento_id": "corrida_prova",
+        "taxa": 0.3724279835390947,
+        "taxa_publico": 0.1859299862124626
+      },
+      {
+        "ic_hi": 0.2736078773416167,
+        "ic_lo": 0.22215542414492861,
+        "lift": 1.3283621616619923,
+        "n": 1077,
+        "publico": "P1",
+        "publico_nome": "Mensal (P1)",
+        "segmento": "Corredor de longa distância",
+        "segmento_id": "corrida_longa",
+        "taxa": 0.24698235840297122,
+        "taxa_publico": 0.1859299862124626
+      },
+      {
+        "ic_hi": 0.2161579296994944,
+        "ic_lo": 0.19409028793956332,
+        "lift": 1.1020475068726938,
+        "n": 5139,
+        "publico": "P1",
+        "publico_nome": "Mensal (P1)",
+        "segmento": "Corredor de 10 km",
+        "segmento_id": "corrida_10k",
+        "taxa": 0.20490367775831875,
+        "taxa_publico": 0.1859299862124626
+      },
+      {
+        "ic_hi": 0.19419121765735395,
+        "ic_lo": 0.16429646910544118,
+        "lift": 0.9614126989554661,
+        "n": 2523,
+        "publico": "P1",
+        "publico_nome": "Mensal (P1)",
+        "segmento": "Corredor de 5 km",
+        "segmento_id": "corrida_5k",
+        "taxa": 0.17875544986127626,
+        "taxa_publico": 0.1859299862124626
+      },
+      {
+        "ic_hi": 0.20122977487743066,
+        "ic_lo": 0.1714457707805085,
+        "lift": 0.9997196599746789,
+        "n": 2620,
+        "publico": "P1",
+        "publico_nome": "Mensal (P1)",
+        "segmento": "Ciclista",
+        "segmento_id": "pedal",
+        "taxa": 0.18587786259541986,
+        "taxa_publico": 0.1859299862124626
+      },
+      {
+        "ic_hi": 0.17491099012563854,
+        "ic_lo": 0.15023268783432325,
+        "lift": 0.8723374978605435,
+        "n": 3428,
+        "publico": "P1",
+        "publico_nome": "Mensal (P1)",
+        "segmento": "Caminhante",
+        "segmento_id": "caminhada",
+        "taxa": 0.16219369894982497,
+        "taxa_publico": 0.1859299862124626
+      },
+      {
+        "ic_hi": 0.18064017540183153,
+        "ic_lo": 0.1448758354525867,
+        "lift": 0.8710977367522278,
+        "n": 1630,
+        "publico": "P1",
+        "publico_nome": "Mensal (P1)",
+        "segmento": "Força",
+        "segmento_id": "forca",
+        "taxa": 0.1619631901840491,
+        "taxa_publico": 0.1859299862124626
+      },
+      {
+        "ic_hi": 0.1675592339439858,
+        "ic_lo": 0.15253394444887058,
+        "lift": 0.8600213164172474,
+        "n": 9143,
+        "publico": "P1",
+        "publico_nome": "Mensal (P1)",
+        "segmento": "Estúdio",
+        "segmento_id": "estudio",
+        "taxa": 0.15990375150388275,
+        "taxa_publico": 0.1859299862124626
+      },
+      {
+        "ic_hi": 0.16355527553133234,
+        "ic_lo": 0.13123512815427404,
+        "lift": 0.788788442432175,
+        "n": 1841,
+        "publico": "P1",
+        "publico_nome": "Mensal (P1)",
+        "segmento": "Treina em companhia",
+        "segmento_id": "companhia",
+        "taxa": 0.14665942422596415,
+        "taxa_publico": 0.1859299862124626
+      },
+      {
+        "ic_hi": 0.4285835252862683,
+        "ic_lo": 0.34089530229573817,
+        "lift": 2.0641926403946473,
+        "n": 469,
+        "publico": "P1",
+        "publico_nome": "Mensal (P1)",
+        "segmento": "Perdendo o ritmo",
+        "segmento_id": "perdendo",
+        "taxa": 0.3837953091684435,
+        "taxa_publico": 0.1859299862124626
+      },
+      {
+        "ic_hi": 0.22629658051517973,
+        "ic_lo": 0.17404270062178587,
+        "lift": 1.0696643699902293,
+        "n": 895,
+        "publico": "P1",
+        "publico_nome": "Mensal (P1)",
+        "segmento": "Em pausa",
+        "segmento_id": "pausa",
+        "taxa": 0.19888268156424582,
+        "taxa_publico": 0.1859299862124626
+      },
+      {
+        "ic_hi": 0.2676963325102022,
+        "ic_lo": 0.21298501356374885,
+        "lift": 1.940361040692885,
+        "n": 932,
+        "publico": "P2",
+        "publico_nome": "Anual com renovação ligada (P2)",
+        "segmento": "Corredor de prova",
+        "segmento_id": "corrida_prova",
+        "taxa": 0.23927038626609443,
+        "taxa_publico": 0.12331230180783942
+      },
+      {
+        "ic_hi": 0.17483690851296949,
+        "ic_lo": 0.1341635424551573,
+        "lift": 1.243993227570173,
+        "n": 1206,
+        "publico": "P2",
+        "publico_nome": "Anual com renovação ligada (P2)",
+        "segmento": "Corredor de longa distância",
+        "segmento_id": "corrida_longa",
+        "taxa": 0.15339966832504145,
+        "taxa_publico": 0.12331230180783942
+      },
+      {
+        "ic_hi": 0.1530608631495207,
+        "ic_lo": 0.13428511848949623,
+        "lift": 1.1630418445214776,
+        "n": 5355,
+        "publico": "P2",
+        "publico_nome": "Anual com renovação ligada (P2)",
+        "segmento": "Corredor de 10 km",
+        "segmento_id": "corrida_10k",
+        "taxa": 0.1434173669467787,
+        "taxa_publico": 0.12331230180783942
+      },
+      {
+        "ic_hi": 0.14299165993149887,
+        "ic_lo": 0.11536343893914763,
+        "lift": 1.0424434335115784,
+        "n": 2256,
+        "publico": "P2",
+        "publico_nome": "Anual com renovação ligada (P2)",
+        "segmento": "Corredor de 5 km",
+        "segmento_id": "corrida_5k",
+        "taxa": 0.12854609929078015,
+        "taxa_publico": 0.12331230180783942
+      },
+      {
+        "ic_hi": 0.17027067744918084,
+        "ic_lo": 0.14138329774291108,
+        "lift": 1.259237730778604,
+        "n": 2415,
+        "publico": "P2",
+        "publico_nome": "Anual com renovação ligada (P2)",
+        "segmento": "Ciclista",
+        "segmento_id": "pedal",
+        "taxa": 0.15527950310559005,
+        "taxa_publico": 0.12331230180783942
+      },
+      {
+        "ic_hi": 0.1256666310363476,
+        "ic_lo": 0.10111378430107495,
+        "lift": 0.9148191946845643,
+        "n": 2553,
+        "publico": "P2",
+        "publico_nome": "Anual com renovação ligada (P2)",
+        "segmento": "Caminhante",
+        "segmento_id": "caminhada",
+        "taxa": 0.1128084606345476,
+        "taxa_publico": 0.12331230180783942
+      },
+      {
+        "ic_hi": 0.12332446458540705,
+        "ic_lo": 0.08913548199715227,
+        "lift": 0.8515620583262095,
+        "n": 1238,
+        "publico": "P2",
+        "publico_nome": "Anual com renovação ligada (P2)",
+        "segmento": "Força",
+        "segmento_id": "forca",
+        "taxa": 0.1050080775444265,
+        "taxa_publico": 0.12331230180783942
+      },
+      {
+        "ic_hi": 0.10583481514687676,
+        "ic_lo": 0.0927855272538965,
+        "lift": 0.8038063885355605,
+        "n": 8061,
+        "publico": "P2",
+        "publico_nome": "Anual com renovação ligada (P2)",
+        "segmento": "Estúdio",
+        "segmento_id": "estudio",
+        "taxa": 0.09911921597816648,
+        "taxa_publico": 0.12331230180783942
+      },
+      {
+        "ic_hi": 0.1001033639655152,
+        "ic_lo": 0.07227044813991432,
+        "lift": 0.6906147162453392,
+        "n": 1550,
+        "publico": "P2",
+        "publico_nome": "Anual com renovação ligada (P2)",
+        "segmento": "Treina em companhia",
+        "segmento_id": "companhia",
+        "taxa": 0.08516129032258064,
+        "taxa_publico": 0.12331230180783942
+      },
+      {
+        "ic_hi": 0.17004143605792307,
+        "ic_lo": 0.12471100922768938,
+        "lift": 1.1833591997050779,
+        "n": 932,
+        "publico": "P2",
+        "publico_nome": "Anual com renovação ligada (P2)",
+        "segmento": "Perdendo o ritmo",
+        "segmento_id": "perdendo",
+        "taxa": 0.1459227467811159,
+        "taxa_publico": 0.12331230180783942
+      },
+      {
+        "ic_hi": 0.11893970601610443,
+        "ic_lo": 0.09983349390449811,
+        "lift": 0.8840950818507791,
+        "n": 4091,
+        "publico": "P2",
+        "publico_nome": "Anual com renovação ligada (P2)",
+        "segmento": "Em pausa",
+        "segmento_id": "pausa",
+        "taxa": 0.10901979956000978,
+        "taxa_publico": 0.12331230180783942
+      }
+    ]
+  },
+  "facet": {
+    "column": {
+      "field": "publico_nome",
+      "sort": [
+        "Mensal (P1)",
+        "Anual com renovação ligada (P2)"
+      ],
+      "title": null,
+      "type": "nominal"
+    }
+  },
+  "spec": {
+    "height": 330,
+    "layer": [
+      {
+        "encoding": {
+          "color": {
+            "field": "segmento",
+            "legend": null,
+            "scale": {
+              "domain": [
+                "Corredor de prova",
+                "Corredor de longa distância",
+                "Corredor de 10 km",
+                "Corredor de 5 km",
+                "Ciclista",
+                "Caminhante",
+                "Força",
+                "Estúdio",
+                "Treina em companhia",
+                "Perdendo o ritmo",
+                "Em pausa"
+              ],
+              "range": [
+                "#C43B15",
+                "#D9682B",
+                "#E39A3B",
+                "#C08000",
+                "#3A5BD9",
+                "#00876A",
+                "#5B6B7A",
+                "#7A8F2A",
+                "#6A4BC9",
+                "#1C86B8",
+                "#C2417F"
+              ]
+            },
+            "type": "nominal"
+          },
+          "x": {
+            "field": "ic_lo",
+            "type": "quantitative"
+          },
+          "x2": {
+            "field": "ic_hi"
+          },
+          "y": {
+            "axis": {
+              "labelFontSize": 13,
+              "labelLimit": 260
+            },
+            "field": "segmento",
+            "sort": [
+              "Corredor de prova",
+              "Corredor de longa distância",
+              "Corredor de 10 km",
+              "Corredor de 5 km",
+              "Ciclista",
+              "Caminhante",
+              "Força",
+              "Estúdio",
+              "Treina em companhia",
+              "Perdendo o ritmo",
+              "Em pausa"
+            ],
+            "title": null,
+            "type": "nominal"
+          }
+        },
+        "mark": {
+          "strokeWidth": 2,
+          "type": "rule"
+        }
+      },
+      {
+        "encoding": {
+          "color": {
+            "field": "segmento",
+            "legend": null,
+            "scale": {
+              "domain": [
+                "Corredor de prova",
+                "Corredor de longa distância",
+                "Corredor de 10 km",
+                "Corredor de 5 km",
+                "Ciclista",
+                "Caminhante",
+                "Força",
+                "Estúdio",
+                "Treina em companhia",
+                "Perdendo o ritmo",
+                "Em pausa"
+              ],
+              "range": [
+                "#C43B15",
+                "#D9682B",
+                "#E39A3B",
+                "#C08000",
+                "#3A5BD9",
+                "#00876A",
+                "#5B6B7A",
+                "#7A8F2A",
+                "#6A4BC9",
+                "#1C86B8",
+                "#C2417F"
+              ]
+            },
+            "type": "nominal"
+          },
+          "x": {
+            "axis": {
+              "format": ".0%"
+            },
+            "field": "taxa",
+            "title": "Saída em 60 dias",
+            "type": "quantitative"
+          },
+          "y": {
+            "axis": {
+              "labelFontSize": 13,
+              "labelLimit": 260
+            },
+            "field": "segmento",
+            "sort": [
+              "Corredor de prova",
+              "Corredor de longa distância",
+              "Corredor de 10 km",
+              "Corredor de 5 km",
+              "Ciclista",
+              "Caminhante",
+              "Força",
+              "Estúdio",
+              "Treina em companhia",
+              "Perdendo o ritmo",
+              "Em pausa"
+            ],
+            "title": null,
+            "type": "nominal"
+          }
+        },
+        "mark": {
+          "filled": true,
+          "size": 110,
+          "type": "point"
+        }
+      },
+      {
+        "encoding": {
+          "x": {
+            "aggregate": "mean",
+            "field": "taxa_publico",
+            "type": "quantitative"
+          }
+        },
+        "mark": {
+          "color": "#4A5A68",
+          "strokeDash": [
+            4,
+            4
+          ],
+          "type": "rule"
+        }
+      }
+    ],
+    "width": 330
+  },
+  "title": {
+    "subtitle": "Churn observado por segmento, cortes de jan a mai/26 empilhados, IC95% · tracejado = média do público · n ≥ 100",
+    "text": "Cada nível da árvore separa o risco: o corredor de prova sai mais que o dobro do treino de força"
+  }
+}

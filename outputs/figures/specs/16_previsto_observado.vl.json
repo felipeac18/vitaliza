@@ -1,0 +1,386 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+  "config": {
+    "axis": {
+      "domainColor": "#DCE3DF",
+      "gridColor": "#DCE3DF",
+      "labelColor": "#4A5A68",
+      "labelFont": "Archivo",
+      "labelFontSize": 12,
+      "tickColor": "#DCE3DF",
+      "titleColor": "#4A5A68",
+      "titleFont": "Archivo",
+      "titleFontSize": 12,
+      "titleFontWeight": 600
+    },
+    "background": "#FFFFFF",
+    "font": "Archivo",
+    "header": {
+      "labelColor": "#0D1B2A",
+      "labelFont": "Archivo",
+      "labelFontSize": 13,
+      "titleFontSize": 13
+    },
+    "legend": {
+      "labelColor": "#0D1B2A",
+      "labelFont": "Archivo",
+      "labelFontSize": 12,
+      "titleColor": "#4A5A68",
+      "titleFont": "Archivo",
+      "titleFontSize": 12
+    },
+    "range": {
+      "category": [
+        "#00876A",
+        "#C43B15",
+        "#3A5BD9",
+        "#8A939C"
+      ]
+    },
+    "text": {
+      "color": "#0D1B2A",
+      "font": "Archivo",
+      "fontSize": 12
+    },
+    "title": {
+      "anchor": "start",
+      "color": "#0D1B2A",
+      "font": "Archivo",
+      "fontSize": 18,
+      "fontWeight": 700,
+      "subtitleColor": "#4A5A68",
+      "subtitleFontSize": 13
+    },
+    "view": {
+      "stroke": null
+    }
+  },
+  "datasets": {
+    "data-7d37a7170f8e60fcc6e28831208f8a46": [
+      {
+        "x": 0.0,
+        "y": 0.0
+      },
+      {
+        "x": 0.414498933901919,
+        "y": 0.414498933901919
+      }
+    ],
+    "data-fd02a61da6901c27846724e91ef7dd34": [
+      {
+        "n_hist": 972,
+        "observado": 0.3724279835390947,
+        "previsto": 0.2649390575951496,
+        "publico": "P1",
+        "publico_nome": "Mensal (P1)",
+        "segmento": "Corredor de prova",
+        "segmento_id": "corrida_prova"
+      },
+      {
+        "n_hist": 1077,
+        "observado": 0.24698235840297122,
+        "previsto": 0.15205040855524365,
+        "publico": "P1",
+        "publico_nome": "Mensal (P1)",
+        "segmento": "Corredor de longa distância",
+        "segmento_id": "corrida_longa"
+      },
+      {
+        "n_hist": 5139,
+        "observado": 0.20490367775831875,
+        "previsto": 0.14951752976159874,
+        "publico": "P1",
+        "publico_nome": "Mensal (P1)",
+        "segmento": "Corredor de 10 km",
+        "segmento_id": "corrida_10k"
+      },
+      {
+        "n_hist": 2523,
+        "observado": 0.17875544986127626,
+        "previsto": 0.14494402381775687,
+        "publico": "P1",
+        "publico_nome": "Mensal (P1)",
+        "segmento": "Corredor de 5 km",
+        "segmento_id": "corrida_5k"
+      },
+      {
+        "n_hist": 2620,
+        "observado": 0.18587786259541986,
+        "previsto": 0.15838002149604297,
+        "publico": "P1",
+        "publico_nome": "Mensal (P1)",
+        "segmento": "Ciclista",
+        "segmento_id": "pedal"
+      },
+      {
+        "n_hist": 3428,
+        "observado": 0.16219369894982497,
+        "previsto": 0.15276592090060623,
+        "publico": "P1",
+        "publico_nome": "Mensal (P1)",
+        "segmento": "Caminhante",
+        "segmento_id": "caminhada"
+      },
+      {
+        "n_hist": 1630,
+        "observado": 0.1619631901840491,
+        "previsto": 0.12298927858451672,
+        "publico": "P1",
+        "publico_nome": "Mensal (P1)",
+        "segmento": "Força",
+        "segmento_id": "forca"
+      },
+      {
+        "n_hist": 9143,
+        "observado": 0.15990375150388275,
+        "previsto": 0.11718868811065508,
+        "publico": "P1",
+        "publico_nome": "Mensal (P1)",
+        "segmento": "Estúdio",
+        "segmento_id": "estudio"
+      },
+      {
+        "n_hist": 1841,
+        "observado": 0.14665942422596415,
+        "previsto": 0.11393017584571402,
+        "publico": "P1",
+        "publico_nome": "Mensal (P1)",
+        "segmento": "Treina em companhia",
+        "segmento_id": "companhia"
+      },
+      {
+        "n_hist": 469,
+        "observado": 0.3837953091684435,
+        "previsto": 0.3069750378157479,
+        "publico": "P1",
+        "publico_nome": "Mensal (P1)",
+        "segmento": "Perdendo o ritmo",
+        "segmento_id": "perdendo"
+      },
+      {
+        "n_hist": 895,
+        "observado": 0.19888268156424582,
+        "previsto": 0.1835063527088024,
+        "publico": "P1",
+        "publico_nome": "Mensal (P1)",
+        "segmento": "Em pausa",
+        "segmento_id": "pausa"
+      },
+      {
+        "n_hist": 932,
+        "observado": 0.23927038626609443,
+        "previsto": 0.1712228339001058,
+        "publico": "P2",
+        "publico_nome": "Anual ligado (P2)",
+        "segmento": "Corredor de prova",
+        "segmento_id": "corrida_prova"
+      },
+      {
+        "n_hist": 1206,
+        "observado": 0.15339966832504145,
+        "previsto": 0.11780233091399665,
+        "publico": "P2",
+        "publico_nome": "Anual ligado (P2)",
+        "segmento": "Corredor de longa distância",
+        "segmento_id": "corrida_longa"
+      },
+      {
+        "n_hist": 5355,
+        "observado": 0.1434173669467787,
+        "previsto": 0.10403789252770489,
+        "publico": "P2",
+        "publico_nome": "Anual ligado (P2)",
+        "segmento": "Corredor de 10 km",
+        "segmento_id": "corrida_10k"
+      },
+      {
+        "n_hist": 2256,
+        "observado": 0.12854609929078015,
+        "previsto": 0.09540930959813326,
+        "publico": "P2",
+        "publico_nome": "Anual ligado (P2)",
+        "segmento": "Corredor de 5 km",
+        "segmento_id": "corrida_5k"
+      },
+      {
+        "n_hist": 2415,
+        "observado": 0.15527950310559005,
+        "previsto": 0.1127064768613926,
+        "publico": "P2",
+        "publico_nome": "Anual ligado (P2)",
+        "segmento": "Ciclista",
+        "segmento_id": "pedal"
+      },
+      {
+        "n_hist": 2553,
+        "observado": 0.1128084606345476,
+        "previsto": 0.09940289308431997,
+        "publico": "P2",
+        "publico_nome": "Anual ligado (P2)",
+        "segmento": "Caminhante",
+        "segmento_id": "caminhada"
+      },
+      {
+        "n_hist": 1238,
+        "observado": 0.1050080775444265,
+        "previsto": 0.0755289717725117,
+        "publico": "P2",
+        "publico_nome": "Anual ligado (P2)",
+        "segmento": "Força",
+        "segmento_id": "forca"
+      },
+      {
+        "n_hist": 8061,
+        "observado": 0.09911921597816648,
+        "previsto": 0.07312927465724123,
+        "publico": "P2",
+        "publico_nome": "Anual ligado (P2)",
+        "segmento": "Estúdio",
+        "segmento_id": "estudio"
+      },
+      {
+        "n_hist": 1550,
+        "observado": 0.08516129032258064,
+        "previsto": 0.07443222636822527,
+        "publico": "P2",
+        "publico_nome": "Anual ligado (P2)",
+        "segmento": "Treina em companhia",
+        "segmento_id": "companhia"
+      },
+      {
+        "n_hist": 932,
+        "observado": 0.1459227467811159,
+        "previsto": 0.12066342251643322,
+        "publico": "P2",
+        "publico_nome": "Anual ligado (P2)",
+        "segmento": "Perdendo o ritmo",
+        "segmento_id": "perdendo"
+      },
+      {
+        "n_hist": 4091,
+        "observado": 0.10901979956000978,
+        "previsto": 0.08884365266908656,
+        "publico": "P2",
+        "publico_nome": "Anual ligado (P2)",
+        "segmento": "Em pausa",
+        "segmento_id": "pausa"
+      }
+    ]
+  },
+  "height": 420,
+  "layer": [
+    {
+      "data": {
+        "name": "data-7d37a7170f8e60fcc6e28831208f8a46"
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "y",
+          "type": "quantitative"
+        }
+      },
+      "mark": {
+        "color": "#4A5A68",
+        "strokeDash": [
+          4,
+          4
+        ],
+        "type": "line"
+      }
+    },
+    {
+      "data": {
+        "name": "data-fd02a61da6901c27846724e91ef7dd34"
+      },
+      "encoding": {
+        "color": {
+          "field": "segmento",
+          "legend": {
+            "labelLimit": 240,
+            "symbolSize": 120,
+            "title": null
+          },
+          "scale": {
+            "domain": [
+              "Corredor de prova",
+              "Corredor de longa distância",
+              "Corredor de 10 km",
+              "Corredor de 5 km",
+              "Ciclista",
+              "Caminhante",
+              "Força",
+              "Estúdio",
+              "Treina em companhia",
+              "Perdendo o ritmo",
+              "Em pausa"
+            ],
+            "range": [
+              "#C43B15",
+              "#D9682B",
+              "#E39A3B",
+              "#C08000",
+              "#3A5BD9",
+              "#00876A",
+              "#5B6B7A",
+              "#7A8F2A",
+              "#6A4BC9",
+              "#1C86B8",
+              "#C2417F"
+            ]
+          },
+          "type": "nominal"
+        },
+        "shape": {
+          "field": "publico_nome",
+          "legend": {
+            "title": null
+          },
+          "type": "nominal"
+        },
+        "x": {
+          "axis": {
+            "format": ".0%"
+          },
+          "field": "previsto",
+          "scale": {
+            "domain": [
+              0,
+              0.414498933901919
+            ]
+          },
+          "title": "Risco previsto pelo modelo em 30/09 (p̂ médio)",
+          "type": "quantitative"
+        },
+        "y": {
+          "axis": {
+            "format": ".0%"
+          },
+          "field": "observado",
+          "scale": {
+            "domain": [
+              0,
+              0.414498933901919
+            ]
+          },
+          "title": "Churn observado em 60 dias (jan a mai/26)",
+          "type": "quantitative"
+        }
+      },
+      "mark": {
+        "filled": true,
+        "opacity": 0.9,
+        "size": 140,
+        "type": "point"
+      }
+    }
+  ],
+  "title": {
+    "subtitle": "Cada ponto é um segmento num público: o que o modelo prevê × o que de fato saiu",
+    "text": "Persona e risco contam a mesma história"
+  },
+  "width": 520
+}

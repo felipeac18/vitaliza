@@ -1,0 +1,219 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+  "config": {
+    "axis": {
+      "domainColor": "#DCE3DF",
+      "gridColor": "#DCE3DF",
+      "labelColor": "#4A5A68",
+      "labelFont": "Archivo",
+      "labelFontSize": 12,
+      "tickColor": "#DCE3DF",
+      "titleColor": "#4A5A68",
+      "titleFont": "Archivo",
+      "titleFontSize": 12,
+      "titleFontWeight": 600
+    },
+    "background": "#FFFFFF",
+    "font": "Archivo",
+    "header": {
+      "labelColor": "#0D1B2A",
+      "labelFont": "Archivo",
+      "labelFontSize": 13,
+      "titleFontSize": 13
+    },
+    "legend": {
+      "labelColor": "#0D1B2A",
+      "labelFont": "Archivo",
+      "labelFontSize": 12,
+      "titleColor": "#4A5A68",
+      "titleFont": "Archivo",
+      "titleFontSize": 12
+    },
+    "range": {
+      "category": [
+        "#00876A",
+        "#C43B15",
+        "#3A5BD9",
+        "#8A939C"
+      ]
+    },
+    "text": {
+      "color": "#0D1B2A",
+      "font": "Archivo",
+      "fontSize": 12
+    },
+    "title": {
+      "anchor": "start",
+      "color": "#0D1B2A",
+      "font": "Archivo",
+      "fontSize": 18,
+      "fontWeight": 700,
+      "subtitleColor": "#4A5A68",
+      "subtitleFontSize": 13
+    },
+    "view": {
+      "stroke": null
+    }
+  },
+  "data": {
+    "name": "data-47bb1471b9bb2740aee6b149f6880683"
+  },
+  "datasets": {
+    "data-47bb1471b9bb2740aee6b149f6880683": [
+      {
+        "auc": 0.541377134139425,
+        "hi": 0.5708120076309354,
+        "lo": 0.5130837413247836,
+        "modelo": "Só o público (plano)"
+      },
+      {
+        "auc": 0.54948466631319,
+        "hi": 0.5805815988946517,
+        "lo": 0.518124605947238,
+        "modelo": "4 personas (v2)"
+      },
+      {
+        "auc": 0.5656468176491543,
+        "hi": 0.6009009666047794,
+        "lo": 0.5347693536533571,
+        "modelo": "11 segmentos (v3)"
+      },
+      {
+        "auc": 0.6879216614601549,
+        "hi": 0.7195041083333793,
+        "lo": 0.6565104642868771,
+        "modelo": "LightGBM calibrado"
+      }
+    ]
+  },
+  "height": 190,
+  "layer": [
+    {
+      "encoding": {
+        "color": {
+          "field": "modelo",
+          "legend": null,
+          "scale": {
+            "domain": [
+              "Só o público (plano)",
+              "4 personas (v2)",
+              "11 segmentos (v3)",
+              "LightGBM calibrado"
+            ],
+            "range": [
+              "#8A939C",
+              "#C08000",
+              "#00876A",
+              "#3A5BD9"
+            ]
+          },
+          "type": "nominal"
+        },
+        "x": {
+          "field": "auc",
+          "scale": {
+            "domain": [
+              0.5,
+              0.75
+            ]
+          },
+          "title": "AUC no teste fora do tempo (controle de 31/07, IPW)",
+          "type": "quantitative"
+        },
+        "x2": {
+          "datum": 0.5
+        },
+        "y": {
+          "axis": {
+            "labelFontSize": 13,
+            "labelLimit": 220
+          },
+          "field": "modelo",
+          "sort": [
+            "Só o público (plano)",
+            "4 personas (v2)",
+            "11 segmentos (v3)",
+            "LightGBM calibrado"
+          ],
+          "title": null,
+          "type": "nominal"
+        }
+      },
+      "mark": {
+        "height": 26,
+        "type": "bar"
+      }
+    },
+    {
+      "encoding": {
+        "x": {
+          "field": "lo",
+          "type": "quantitative"
+        },
+        "x2": {
+          "field": "hi"
+        },
+        "y": {
+          "axis": {
+            "labelFontSize": 13,
+            "labelLimit": 220
+          },
+          "field": "modelo",
+          "sort": [
+            "Só o público (plano)",
+            "4 personas (v2)",
+            "11 segmentos (v3)",
+            "LightGBM calibrado"
+          ],
+          "title": null,
+          "type": "nominal"
+        }
+      },
+      "mark": {
+        "color": "#0D1B2A",
+        "strokeWidth": 2,
+        "type": "rule"
+      }
+    },
+    {
+      "encoding": {
+        "text": {
+          "field": "auc",
+          "format": ".3f",
+          "type": "quantitative"
+        },
+        "x": {
+          "field": "hi",
+          "type": "quantitative"
+        },
+        "y": {
+          "axis": {
+            "labelFontSize": 13,
+            "labelLimit": 220
+          },
+          "field": "modelo",
+          "sort": [
+            "Só o público (plano)",
+            "4 personas (v2)",
+            "11 segmentos (v3)",
+            "LightGBM calibrado"
+          ],
+          "title": null,
+          "type": "nominal"
+        }
+      },
+      "mark": {
+        "align": "left",
+        "dx": 6,
+        "fontSize": 13,
+        "fontWeight": 600,
+        "type": "text"
+      }
+    }
+  ],
+  "title": {
+    "subtitle": "A tabela de segmentos usada como modelo de risco, contra o LightGBM · IC95% por bootstrap",
+    "text": "A nova segmentação carrega mais do poder de ordenação do modelo"
+  },
+  "width": 520
+}

@@ -14,13 +14,13 @@
       "ident": [
         "Vídeo explicativo do entregável da Semana 5",
         "Trilha de Tecnologia · análise exploratória em código",
-        "Grupo 13 · MBA em IA e Dados · Inteli · Módulo 2"
+        "Grupo 12 · MBA em IA e Dados · Inteli · Módulo 2"
       ],
       "fonte": "",
-      "fala": "Vídeo explicativo do entregável da Semana 5, Trilha de Tecnologia, do Grupo 13: a análise exploratória em código. [[gancho]] Antes de qualquer modelo, uma investigação: os dados dizem a verdade? [[frase]] Só confiamos num número depois que a base fecha.",
+      "fala": "Vídeo explicativo do entregável da Semana 5, Trilha de Tecnologia, do Grupo 12: a análise exploratória em código. [[gancho]] Antes de qualquer modelo, uma investigação: os dados dizem a verdade? [[frase]] Só confiamos num número depois que a base fecha.",
       "titulo2": "Antes de qualquer modelo, uma investigação.",
-      "fala_audio": "Vídeo explicativo do entregável da Semana cinco, Trilha de Tecnologia, do Grupo treze: a análise exploratória em código. Antes de qualquer modelo, uma investigação: os dados dizem a verdade? Só confiamos num número depois que a base fecha.",
-      "fala_tela": "Vídeo explicativo do entregável da Semana 5, Trilha de Tecnologia, do Grupo 13: a análise exploratória em código. Antes de qualquer modelo, uma investigação: os dados dizem a verdade? Só confiamos num número depois que a base fecha.",
+      "fala_audio": "Vídeo explicativo do entregável da Semana cinco, Trilha de Tecnologia, do Grupo doze: a análise exploratória em código. Antes de qualquer modelo, uma investigação: os dados dizem a verdade? Só confiamos num número depois que a base fecha.",
+      "fala_tela": "Vídeo explicativo do entregável da Semana 5, Trilha de Tecnologia, do Grupo 12: a análise exploratória em código. Antes de qualquer modelo, uma investigação: os dados dizem a verdade? Só confiamos num número depois que a base fecha.",
       "duracao_s": 14.787,
       "marcas_s": {
         "gancho": 7.48,
@@ -159,9 +159,9 @@
       "titulo": "Um results.json, todos os números",
       "sub": "Do dado bruto ao vídeo, sem número digitado à mão",
       "fonte": "",
-      "fala": "Reprodutibilidade. [[nb]] Os notebooks gravam cada número num único results.json; [[docs]] o report, o deck e este vídeo leem dali. [[ci]] Os testes rodam a cada envio, no GitHub Actions. [[fim]] A Semana 5 é diagnóstico; a Semana 10 transforma isso em decisão. [[grupo]] Grupo 13, MBA em IA e Dados, Inteli.",
-      "fala_audio": "Reprodutibilidade. Os notebooks gravam cada número num único rizâlts ponto jêisson; o report, o deck e este vídeo leem dali. Os testes rodam a cada envio, no Guít-Râb Éctions. A Semana cinco é diagnóstico; a Semana dez transforma isso em decisão. Grupo treze, ême bê á em i á e Dados, Intéli.",
-      "fala_tela": "Reprodutibilidade. Os notebooks gravam cada número num único results.json; o report, o deck e este vídeo leem dali. Os testes rodam a cada envio, no GitHub Actions. A Semana 5 é diagnóstico; a Semana 10 transforma isso em decisão. Grupo 13, MBA em IA e Dados, Inteli.",
+      "fala": "Reprodutibilidade. [[nb]] Os notebooks gravam cada número num único results.json; [[docs]] o report, o deck e este vídeo leem dali. [[ci]] Os testes rodam a cada envio, no GitHub Actions. [[fim]] A Semana 5 é diagnóstico; a Semana 10 transforma isso em decisão. [[grupo]] Grupo 12, MBA em IA e Dados, Inteli.",
+      "fala_audio": "Reprodutibilidade. Os notebooks gravam cada número num único rizâlts ponto jêisson; o report, o deck e este vídeo leem dali. Os testes rodam a cada envio, no Guít-Râb Éctions. A Semana cinco é diagnóstico; a Semana dez transforma isso em decisão. Grupo doze, ême bê á em i á e Dados, Intéli.",
+      "fala_tela": "Reprodutibilidade. Os notebooks gravam cada número num único results.json; o report, o deck e este vídeo leem dali. Os testes rodam a cada envio, no GitHub Actions. A Semana 5 é diagnóstico; a Semana 10 transforma isso em decisão. Grupo 12, MBA em IA e Dados, Inteli.",
       "duracao_s": 17.645,
       "marcas_s": {
         "nb": 1.41,
@@ -170,7 +170,7 @@
         "fim": 10.57,
         "grupo": 14.72
       },
-      "autoria": "Grupo 13 · MBA em IA e Dados · Inteli · Módulo 2"
+      "autoria": "Grupo 12 · MBA em IA e Dados · Inteli · Módulo 2"
     }
   ],
   "duracao_total_s": 171.18

@@ -18,29 +18,71 @@ from vitaliza import viz  # noqa: E402
 from vitaliza.viz import DATA, MUTED  # noqa: E402
 
 R = json.loads(viz.merge_results().read_text(encoding="utf-8"))
-fc = R["roi"]["fluxo_caixa_mensal"]
-NOMES = {"pessimista": "Pessimista", "base": "Base", "otimista": "Otimista"}
-COR = {"Pessimista": DATA["risco"], "Base": DATA["valor"], "Otimista": DATA["retencao"]}
 
-linhas = [{"Cenário": NOMES[k], "mes": m, "acum_mil": a / 1000}
-          for k, v in fc.items() for m, a in zip(v["mes"], v["acumulado"])]
-df = pd.DataFrame(linhas)
-esc = alt.Scale(domain=list(COR), range=list(COR.values()))
-linha = alt.Chart(df).mark_line(strokeWidth=2.5).encode(
-    x=alt.X("mes:Q", title="Mês depois de 30/09 (1 = outubro de 2026)", axis=alt.Axis(values=[1, 3, 6, 9, 12, 15, 18, 21, 23])),
-    y=alt.Y("acum_mil:Q", title="Caixa acumulado da onda (R$ mil)"),
-    color=alt.Color("Cenário:N", scale=esc, legend=alt.Legend(orient="top", title=None)))
-fim = df[df.mes == 23]
-rot = alt.Chart(fim).mark_text(align="left", dx=6, fontSize=12, fontWeight=600).encode(
-    x="mes:Q", y="acum_mil:Q", color=alt.Color("Cenário:N", scale=esc, legend=None),
-    text=alt.Text("acum_mil:Q", format=",.0f"))
-zero = alt.Chart(pd.DataFrame({"y": [0]})).mark_rule(color=MUTED).encode(y="y:Q")
-h12 = alt.Chart(pd.DataFrame({"x": [12]})).mark_rule(color=MUTED, strokeDash=[4, 3]).encode(x="x:Q")
-h12t = alt.Chart(pd.DataFrame({"x": [12], "t": ["horizonte de 12 meses"]})).mark_text(
-    align="right", dx=-5, dy=-4, baseline="top", fontSize=12, color=MUTED).encode(x="x:Q", y=alt.value(4), text="t:N")
-ch = alt.layer(zero, h12, linha, rot, h12t).properties(width=560, height=215)
-viz.save_svg(ch, "16_caixa_acumulado")
-print("ok 16_caixa_acumulado")
+
+def _seg_previsto_observado():
+    """Segmentação v3 (decisão 78): risco previsto em 30/09 × churn observado nos cortes de jan a mai, por segmento
+    e público. Meia coluna do A4 (≈ 320 px), fontes ≥ 12 px nativas; a cor é a do segmento (legenda = a tabela ao lado)."""
+    import vl_convert as vlc
+    lista = R["segmentos"]["lista"]
+    pts = [{"segmento": s["segmento"], "cor": s["cor"], "publico": nome, "previsto": 100 * s[f"p_{pb}"],
+            "observado": 100 * s[f"churn_hist_{pb}"]["taxa"]}
+           for s in lista for pb, nome in [("P1", "Mensal"), ("P2", "Anual")] if s.get(f"churn_hist_{pb}")]
+    d = pd.DataFrame(pts)
+    mx = float(max(d.previsto.max(), d.observado.max())) * 1.08
+    esc = alt.Scale(domain=[0, mx], nice=False)
+    diag = alt.Chart(pd.DataFrame({"x": [0, mx], "y": [0, mx]})).mark_line(color=MUTED, strokeDash=[4, 3]).encode(
+        x=alt.X("x:Q", scale=esc), y=alt.Y("y:Q", scale=esc))
+    p = alt.Chart(d).mark_point(filled=True, size=95, opacity=.95).encode(
+        x=alt.X("previsto:Q", scale=esc, title="Risco previsto em 30/09 (p̂ médio, %)", axis=alt.Axis(tickCount=5)),
+        y=alt.Y("observado:Q", scale=esc, title="Churn observado em 60 dias (%)", axis=alt.Axis(tickCount=5)),
+        color=alt.Color("cor:N", scale=None, legend=None),
+        shape=alt.Shape("publico:N", scale=alt.Scale(domain=["Mensal", "Anual"], range=["circle", "square"]),
+                        legend=alt.Legend(orient="top", title=None, symbolFillColor=MUTED, symbolStrokeColor=MUTED,
+                                          labelFontSize=12)))
+    def _rot(nome, dy):
+        alvo = d[d.segmento.eq(nome) & d.publico.eq("Mensal")]
+        return alt.Chart(alvo).mark_text(align="right", dx=-9, dy=dy, fontSize=12, fontWeight=600).encode(
+            x=alt.X("previsto:Q", scale=esc), y=alt.Y("observado:Q", scale=esc), text="segmento:N",
+            color=alt.Color("cor:N", scale=None, legend=None))
+    ch = alt.layer(diag, p, _rot("Perdendo o ritmo", -9), _rot("Corredor de prova", 13)).properties(
+        width=226, height=205).configure_axis(labelFontSize=12, titleFontSize=12)
+    spec = ch.to_json()
+    out = REPO / "outputs" / "figures" / "s10"
+    (out / "specs").mkdir(parents=True, exist_ok=True)
+    (out / "seg_previsto_observado.svg").write_text(
+        vlc.vegalite_to_svg(spec, format_locale="pt-BR", time_format_locale="pt-BR"), encoding="utf-8")
+    (out / "specs" / "seg_previsto_observado.vl.json").write_text(spec, encoding="utf-8")
+    print("ok seg_previsto_observado")
+
+
+SO_NOVOS = "--so-segmentos" in sys.argv  # só os gráficos da revisão de 09/11 (segmentação v3), sem regerar os demais
+if "segmentos" in R:
+    _seg_previsto_observado()
+if not SO_NOVOS:
+    fc = R["roi"]["fluxo_caixa_mensal"]
+    NOMES = {"pessimista": "Pessimista", "base": "Base", "otimista": "Otimista"}
+    COR = {"Pessimista": DATA["risco"], "Base": DATA["valor"], "Otimista": DATA["retencao"]}
+
+    linhas = [{"Cenário": NOMES[k], "mes": m, "acum_mil": a / 1000}
+              for k, v in fc.items() for m, a in zip(v["mes"], v["acumulado"])]
+    df = pd.DataFrame(linhas)
+    esc = alt.Scale(domain=list(COR), range=list(COR.values()))
+    linha = alt.Chart(df).mark_line(strokeWidth=2.5).encode(
+        x=alt.X("mes:Q", title="Mês depois de 30/09 (1 = outubro de 2026)", axis=alt.Axis(values=[1, 3, 6, 9, 12, 15, 18, 21, 23])),
+        y=alt.Y("acum_mil:Q", title="Caixa acumulado da onda (R$ mil)"),
+        color=alt.Color("Cenário:N", scale=esc, legend=alt.Legend(orient="top", title=None)))
+    fim = df[df.mes == 23]
+    rot = alt.Chart(fim).mark_text(align="left", dx=6, fontSize=12, fontWeight=600).encode(
+        x="mes:Q", y="acum_mil:Q", color=alt.Color("Cenário:N", scale=esc, legend=None),
+        text=alt.Text("acum_mil:Q", format=",.0f"))
+    zero = alt.Chart(pd.DataFrame({"y": [0]})).mark_rule(color=MUTED).encode(y="y:Q")
+    h12 = alt.Chart(pd.DataFrame({"x": [12]})).mark_rule(color=MUTED, strokeDash=[4, 3]).encode(x="x:Q")
+    h12t = alt.Chart(pd.DataFrame({"x": [12], "t": ["horizonte de 12 meses"]})).mark_text(
+        align="right", dx=-5, dy=-4, baseline="top", fontSize=12, color=MUTED).encode(x="x:Q", y=alt.value(4), text="t:N")
+    ch = alt.layer(zero, h12, linha, rot, h12t).properties(width=560, height=215)
+    viz.save_svg(ch, "16_caixa_acumulado")
+    print("ok 16_caixa_acumulado")
 
 
 # ------------------------------------------------------------------------------------------------------------------
@@ -110,7 +152,7 @@ def _ajuste(nome, spec):
     return spec
 
 
-def regenerar(nome, extra=None, alvo=ALVO):
+def regenerar(nome, extra=None, alvo=ALVO, saida=None):
     base = json.loads((SPECS / f"{nome}.vl.json").read_text(encoding="utf-8"))
     titulo = base.pop("title", None)
     fonte = None
@@ -129,9 +171,9 @@ def regenerar(nome, extra=None, alvo=ALVO):
         w = float(re.search(r'<svg[^>]*\swidth="([\d.]+)"', svg).group(1))
         if w <= alvo:
             break
-    (OUT / f"{nome}.svg").write_text(svg, encoding="utf-8")
+    (OUT / f"{saida or nome}.svg").write_text(svg, encoding="utf-8")
     (OUT / "specs").mkdir(exist_ok=True)
-    (OUT / "specs" / f"{nome}.vl.json").write_text(json.dumps(spec), encoding="utf-8")
+    (OUT / "specs" / f"{saida or nome}.vl.json").write_text(json.dumps(spec), encoding="utf-8")
     return {"fonte": fonte.replace("Fonte: ", "") if fonte else None, "largura": w, "fator": f}
 
 
@@ -172,8 +214,31 @@ PLANO = {
     "14_poder_experimentos": (_alturas(topo=125), ALVO),
     "15_roi_bootstrap": (_alturas(todos=42), ALVO),
 }
-caps = {}
-for nm, (aj, al) in PLANO.items():
-    caps[nm] = regenerar(nm, aj, al)
+
+
+def _passo(px):
+    def f(sp):
+        sp["height"] = {"step": px}
+    return f
+
+
+# Variantes compactas para as páginas fundidas na revisão de 09/11 (o Plano fica em 20 páginas úteis): saída -> (origem, ajuste)
+COMPACTAS = {
+    "05_forest_resumo_compacto": ("05_forest_resumo", _passo(21)),
+    "15_roi_bootstrap_compacto": ("15_roi_bootstrap", _alturas(todos=30)),
+    "12_curva_lucro_politicas_compacto": ("12_curva_lucro_politicas", _alturas(v0=150, v1=52)),
+}
+_cp = OUT / "captions.json"
+caps = json.loads(_cp.read_text(encoding="utf-8")) if (SO_NOVOS and _cp.exists()) else {}
+if not SO_NOVOS:
+    for nm, (aj, al) in PLANO.items():
+        caps[nm] = regenerar(nm, aj, al)
+        print("regerado", nm, caps[nm])
+for nm, (orig, aj) in COMPACTAS.items():
+    def _aj(sp, _o=orig, _a=aj):
+        if PLANO[_o][0]:
+            PLANO[_o][0](sp)
+        _a(sp)
+    caps[nm] = regenerar(orig, _aj, PLANO[orig][1], saida=nm)
     print("regerado", nm, caps[nm])
-(OUT / "captions.json").write_text(json.dumps(caps, ensure_ascii=False, indent=1), encoding="utf-8")
+_cp.write_text(json.dumps(caps, ensure_ascii=False, indent=1), encoding="utf-8")

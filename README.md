@@ -1,6 +1,8 @@
 # Vitaliza · churn de um app de assinatura de treino
 
-**Grupo 13 · MBA em IA e Dados · Inteli · Módulo 2**
+**Grupo 12 · MBA em IA e Dados · Inteli · Módulo 2**
+
+Felipe Cordeiro · Luca Gatti · João Henrique Leão · Allan Serapião
 
 Case do MBA em IA e Dados (Inteli, Módulo 2). Este repositório guarda:
 - a EDA da Semana 5;
@@ -15,8 +17,11 @@ Case do MBA em IA e Dados (Inteli, Módulo 2). Este repositório guarda:
 | **Estrato** (campanha de 10/08) | **Se** contatar e **qual** oferta. O desafio é o padrão no mensal (P1) e no anual ativo (P2 ativo); o anual parado fica quieto ("não perturbe") | `notebooks/05`, decisões 28–30 |
 | **Risco** (LightGBM do backtest + Platt de produção) | **A ordem** da fila e o ganho esperado (p em nível, [H]); horizonte de 60 dias | `notebooks/08` e `11`, decisão 51, `docs/model_card.md` |
 | **Canal** (regra π) | P1 e P2: e-mail no dia 0 e push no dia 3. R: WhatsApp (E2) ou ligação do CS (E3), dentro dos tetos | `notebooks/12`, decisão 59 |
-| **Persona** (k-means + Ward) | **Como falar**: o tom do briefing da GenAI | `notebooks/04` |
+| **Segmento** (4 personas → modalidade → tipo de corredor; 11 segmentos, v3) | **Onde o risco mora e como falar**: faixa de risco do segmento, gancho do desafio, tom do briefing da GenAI e hipótese de driver [H]. Não muda a oferta nem entra no score | `notebooks/04` e `16`, `src/vitaliza/segmentos.py`, decisões 78–82 |
+| **Fase de tempo de casa** (Chegando até 6 meses, Firmando 6 a 24, Veterano 2 anos ou mais) | **Segundo eixo do risco**: há quanto tempo a pessoa é assinante. Muda a leitura, a prioridade dentro do segmento e o tom [H]; não muda a π, porque o tempo de casa já é o fator de maior peso do score | `notebooks/16` (seção 8), `mensagens.BRIEFING_FASE`, decisão 84 |
 | **GenAI** (GPT-6 Luna + Jev) | Texto em JSON com guardrails, com versão principal e alternativa; o Jev verifica culpa e voz e manda para revisão humana abaixo de 0,65 | `notebooks/13`, decisões 44–46 e 64–66 |
+
+**Uma só segmentação, da persona ao risco (decisão 78).** Resposta ao feedback do professor na aula de 09/11: persona e segmentação de risco deveriam ser parecidas. As 4 personas viram o nível 1; "Rotina firme" se abre por modalidade principal (corrida, pedal, caminhada, força, estúdio) e a corrida por tipo de corredor (de prova, longa distância, 10 km, 5 km). Os mesmos 11 segmentos aparecem no Report da S5, no Plano da S10, no model card, no Excel e no app (`results.json: segmentos`, `plano_s10.segmentos`).
 
 **Os três públicos em 30/09** (`results.json: base.publico_*`)
 - **P1:** mensal com renovação ligada, 6.107.
@@ -36,6 +41,9 @@ flowchart LR
   T -->|LightGBM vence o risco| E
   T -->|Jev fica com a verificação do texto| J
   F[Campanha 10/08<br/>uplift por estrato + IC] --> G
+  D --> SG[Segmentos v3<br/>persona → modalidade → corredor<br/>11 segmentos · faixa de risco]
+  SG -->|gancho e tom| H
+  SG -->|onde o risco mora| I
   E --> G[Regra π<br/>estrato escolhe oferta · risco ordena<br/>R$ 40 mil · fadiga]
   G --> CH{Canal por cliente}
   CH -->|P1 · P2| EM[E-mail dia 0 + push dia 3<br/>1 push/semana]
@@ -48,19 +56,21 @@ flowchart LR
   H --> J[Jev · Decisions API<br/>culpa · voz · revisão humana]
   J --> I[App Marimo · HF Space privado<br/>Carteira · Ficha com re-score ao vivo · ROI]
   G --> I
-  K[GitHub Actions<br/>CI: 90 testes] -.-> I
+  K[GitHub Actions<br/>CI: 149 testes] -.-> I
   H -.-> L[(custos_api.jsonl)]
   T -.-> L
   E -.-> M[(model card · results.json)]
 ```
 
 **O app** (`app/app.py`)
-- **Carteira:** filas P1, P2, R e "deixar quieto", com canal e braço de cada cliente.
+- **Carteira:** filas P1, P2, R e "deixar quieto", com canal e braço de cada cliente; coluna e filtro de segmento.
 - **Ficha:**
   - re-score ao vivo (dias de uso, posts e conexões mexem no p̂ e na posição da fila);
   - 3 fatores SHAP;
   - mensagem pré-gerada no canal da regra e uma **versão alternativa** em outro canal;
-  - roteiro de ligação para o E3.
+  - roteiro de ligação para o E3;
+  - segmento do cliente, com a faixa de risco do segmento, o gancho do desafio, o tom e a hipótese de driver [H].
+- **Segmentos de risco:** a matriz dos 11 segmentos (clientes, faixa, risco médio no mensal e no anual, valor em risco, contatados, ganho esperado, gancho, tom, driver e teste) e o previsto × observado por segmento.
 - **ROI:** KPIs de retenção (saídas evitadas, uplift, LTV de 12 meses, payback) com meta e gate, cenários e curva.
 - **Modelo de risco:** matriz de confusão com seletor do tamanho da fila (300, 1.500 ou 3.000) e do canal, com precisão, recall e R$ esperado.
 
@@ -85,9 +95,11 @@ python tools/build_nb.py notebooks/0*.py notebooks/1*.py   # executa os notebook
 python tools/gerar_premissas.py                            # premissas.json (Excel + app)
 python tools/gerar_excel.py                                # reports/s10/Vitaliza_ROI_S10.xlsx
 python tools/export_app_data.py                            # app/data/ só com agregados e a amostra da arena
-PYTHONPATH=src python -m pytest -q tests                   # 95 testes
+PYTHONPATH=src python -m pytest -q tests                   # 149 testes
 python reports/s5/build.py --pdf                           # report e deck da S5
-python reports/s10/build.py                                # Plano de Intervenção da S10
+python tools/resultados_s10.py                             # seção plano_s10 (inclui plano_s10.segmentos)
+python reports/s10/graficos.py                             # gráficos do Plano (--so-segmentos: só os da v3)
+python reports/s10/build.py --pdf                          # Plano de Intervenção da S10 (20 páginas + capa)
 marimo run app/app.py                                      # app local
 ```
 
@@ -110,6 +122,9 @@ marimo run app/app.py                                      # app local
 | 13 | `13_avaliacao_genai` | Gerador (GPT-6 Luna × Haiku), guardrails em 100%, 20 contrafactuais, juiz cego, pré-geração e custo | `genai` |
 | 14 | `14_experimentos` | E1 (cupom × desafio no P1), E2 (WhatsApp no R), E3 (ligação do CS) e holdout de 10%: MDE, poder, gates, critério | `experimentos` |
 | 15 | `15_roi_bootstrap` | ROI: valor de uma onda, fluxo de caixa, payback e bootstrap de P(lucro > 0) por cenário | `roi` |
+| 16 | `16_segmentos_risco` | Segmentação v3: persona → modalidade → tipo de corredor; faixa de risco, churn observado com IC, previsto × observado, segmentos como modelo ingênuo × LightGBM, teste das variáveis de esporte, ficha de intervenção por segmento | `segmentos` |
+
+`tools/resultados_s10.py` não é notebook, mas grava a seção `plano_s10` (filas, KPIs e `plano_s10.segmentos`: oferta, E1 e holdout por segmento, ponta da fila).
 
 ## Código
 
@@ -122,8 +137,9 @@ marimo run app/app.py                                      # app local
 | `src/vitaliza/treino_final.py`, `heatmaps.py` | Modelo do plano para robustez; features de pixels dos mapas de calor |
 | `src/vitaliza/politica.py` | Regra π: ganho, corte no pico, canal, braços dos experimentos por hash, orçamento |
 | `src/vitaliza/roi.py` | P&L em dois blocos (política − aprendizado), fluxo de caixa e bootstrap |
-| `src/vitaliza/mensagens.py` | Prompt, guardrails determinísticos, Jev verificador, fallback de template, pré-geração |
+| `src/vitaliza/mensagens.py` | Prompt (com o segmento e o gancho como contexto que nunca se cita), guardrails determinísticos (inclusive nomes de segmento), Jev verificador, fallback de template, pré-geração |
 | `src/vitaliza/campaign.py` | Efeito contra o controle com IC95%, teste z e correção de Holm |
+| `src/vitaliza/segmentos.py` | Segmentação v3: modalidade principal e perfil de corrida por corte (`esporte_em`), regra de atribuição (`atribuir`), ficha de intervenção por segmento (`FICHA`) |
 | `src/vitaliza/clusters.py` | k-means (log1p + padronização, sem plano e canal), estabilidade, Ward e árvore rasa |
 | `src/vitaliza/extracao.py` | Esquema de extração, regex, prompt, resolvedor de datas, avaliação e custo |
 | `src/vitaliza/llm.py` | Cliente único do OpenRouter (Jev pela Decisions API; GPT, Gemini e Haiku), com teto de gasto e log em JSONL |
@@ -135,7 +151,7 @@ marimo run app/app.py                                      # app local
 
 ## Testes e CI
 
-A rodada local de 02/11/2026 coletou e passou **90 testes**:
+A rodada local de 09/11/2026 coletou e passou **149 testes**:
 
 | Arquivo | Testes | O que garante |
 |---|---|---|
@@ -144,6 +160,8 @@ A rodada local de 02/11/2026 coletou e passou **90 testes**:
 | `tests/test_guardrails.py` | 36 | Guardrails determinísticos das mensagens: saúde, culpa, urgência, PII, números, tamanho, emojis |
 | `tests/test_roi.py` | 9 | ROI do Python = Excel = `results.json` |
 | `tests/test_pacote.py` | 3 | Importação, fuso e valor, Holm monotônico |
+| `tests/test_qualidade.py` | 5 | Qualidade dos dados de entrada |
+| `tests/test_segmentos.py` | 54 | Segmentação v3: regra de `segmentos.atribuir`, segmento e gancho no prompt, guardrail que bloqueia nome de segmento sem barrar fala comum, chave do cache das mensagens intacta, `esporte_em` sem dado posterior ao corte, cache de segmentos = regra; fase de tempo de casa: cortes iguais aos do notebook 16, fase no prompt como contexto, guardrail da fase como rótulo |
 
 - A CI (`.github/workflows/ci.yml`) instala e roda os testes a cada push e PR.
 - Os testes que dependem do data room são pulados quando ele não está presente.
@@ -176,14 +194,26 @@ python -c "import pandas as pd; d=pd.read_json('outputs/custos_api.jsonl', lines
 
 ## Documentação e links
 
-- **Model card:** [`docs/model_card.md`](docs/model_card.md). Uso, dados (com a deduplicação app × relógio), rótulo, backtest, métricas com IC, matriz de confusão e trade-off precisão × recall em R$, calibração, erros, torneio em AUC e em R$, GenAI, limitações, LGPD e monitoramento.
-- **Decisões de execução:** [`decisoes.md`](decisoes.md). Da 1 à 75, cada escolha com o motivo.
+- **Model card:** [`docs/model_card.md`](docs/model_card.md). Uso, dados (com a deduplicação app × relógio), rótulo, backtest, métricas com IC, matriz de confusão e trade-off precisão × recall em R$, calibração, erros, torneio em AUC e em R$, GenAI, segmentos e risco (seção 9b), limitações, LGPD e monitoramento.
+- **Decisões de execução:** [`decisoes.md`](decisoes.md). Da 1 à 84, cada escolha com o motivo. As mais recentes: 78 (segmentação v3, persona e risco na mesma árvore), 79 (modalidade principal; Estúdio), 80 (tipo de corredor), 81 (variáveis de esporte fora do score), 82 (mensagens pré-geradas mantidas; segmento no prompt ao vivo e na ficha do app) 83 (Plano da S10 reorganizado em 20 páginas com os 11 segmentos) e 84 (tempo de casa como segundo eixo dos segmentos de risco).
 - **Pendências do Felipe:** [`NOTAS_REVISAO_FELIPE.md`](NOTAS_REVISAO_FELIPE.md).
-- **Plano de Intervenção e Excel de ROI:** `reports/s10/` (`Plano_Intervencao_S10.pdf`/`.html`, `Vitaliza_ROI_S10.xlsx`).
+- **Plano de Intervenção e Excel de ROI:** `reports/s10/` (`Plano_Intervencao_S10.pdf`/`.html`, 20 páginas + capa; `Vitaliza_ROI_S10.xlsx`, com a aba "Segmentos").
 - **Plano elevado:** `docs/plano_elevado.md` (cópia versionada do plano).
 - **App:** Hugging Face Space **privado** "Vitaliza Mod 2 MBA" (`FelipeCordeiro/vitaliza-mod2-mba`, decisão 32). O acesso do professor está pendente com o Felipe.
 - **Código:** `github.com/felipeac18/vitaliza` (privado).
 - **Entregáveis da S5:** `reports/s5/` (report A4 e mini deck; `arquivo_v1/` guarda a v1).
+
+## Videoaulas do trabalho (para o grupo)
+
+Três vídeos animados, com narração em português gerada por IA (Kokoro local, voz sintética), em `../Video_Explicativo/`:
+
+| Vídeo | Duração | Cobre |
+|---|---|---|
+| `Vitaliza_Aula_1_Do_dado_a_segmentacao.mp4` | 29 min 30 s | Data room, limpeza da base problema a problema, base por data, churn, campanha, personas, segmentação v3 e tempo de casa |
+| `Vitaliza_Aula_2_Do_risco_ao_dinheiro.mp4` | 27 min 43 s | Sistema, torneio de motores, regra π, segmentos de risco, GenAI, experimentos, ROI, app |
+| `Vitaliza_Aula_3_Machine_learning_por_dentro.mp4` | 34 min 19 s | Aula do modelo de risco: rótulo, vazamento, variáveis, modelos, teste fora do tempo, métricas, calibração, SHAP, torneio contra LLMs, k-means |
+
+Roteiros, motor e instruções em `../Video_Explicativo/aulas/` (`GUIA_ROTEIRO.md`). Todo número falado ou mostrado vem de `outputs/results.json`.
 
 ## Regras de honestidade
 

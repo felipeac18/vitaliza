@@ -202,7 +202,7 @@ PRONUNCIA = [
 
 
 def _digitos(txt: str) -> str:
-    """Algarismos que sobraram no texto falado (Semana 5, Grupo 13, 2025) saem por extenso."""
+    """Algarismos que sobraram no texto falado (Semana 5, Grupo 12, 2025) saem por extenso."""
     return re.sub(r"\d+", lambda m: extenso(int(m.group())), txt)
 
 

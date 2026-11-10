@@ -1,0 +1,978 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+  "config": {
+    "axis": {
+      "domainColor": "#DCE3DF",
+      "gridColor": "#DCE3DF",
+      "labelColor": "#4A5A68",
+      "labelFont": "Archivo",
+      "labelFontSize": 12,
+      "tickColor": "#DCE3DF",
+      "titleColor": "#4A5A68",
+      "titleFont": "Archivo",
+      "titleFontSize": 12,
+      "titleFontWeight": 600
+    },
+    "background": "#FFFFFF",
+    "font": "Archivo",
+    "header": {
+      "labelColor": "#0D1B2A",
+      "labelFont": "Archivo",
+      "labelFontSize": 13,
+      "titleFontSize": 13
+    },
+    "legend": {
+      "labelColor": "#0D1B2A",
+      "labelFont": "Archivo",
+      "labelFontSize": 12,
+      "titleColor": "#4A5A68",
+      "titleFont": "Archivo",
+      "titleFontSize": 12
+    },
+    "range": {
+      "category": [
+        "#00876A",
+        "#C43B15",
+        "#3A5BD9",
+        "#8A939C"
+      ]
+    },
+    "text": {
+      "color": "#0D1B2A",
+      "font": "Archivo",
+      "fontSize": 12
+    },
+    "title": {
+      "anchor": "start",
+      "color": "#0D1B2A",
+      "font": "Archivo",
+      "fontSize": 18,
+      "fontWeight": 700,
+      "subtitleColor": "#4A5A68",
+      "subtitleFontSize": 13
+    },
+    "view": {
+      "stroke": null
+    }
+  },
+  "data": {
+    "name": "data-1a527af0851552465731347feca3d5c1"
+  },
+  "datasets": {
+    "data-1a527af0851552465731347feca3d5c1": [
+      {
+        "fase": "Chegando (até 6 meses)",
+        "fase_curta": "Chegando",
+        "ic_hi": 0.41209677026492714,
+        "ic_lo": 0.3500713055558902,
+        "leitura": "ok",
+        "n": 938,
+        "publico": "P1",
+        "publico_nome": "Mensal (P1)",
+        "segmento": "Corredor de prova",
+        "segmento_id": "corrida_prova",
+        "taxa": 0.3805970149253731
+      },
+      {
+        "fase": "Chegando (até 6 meses)",
+        "fase_curta": "Chegando",
+        "ic_hi": 0.30170379220629706,
+        "ic_lo": 0.22044868313319796,
+        "leitura": "ok",
+        "n": 444,
+        "publico": "P1",
+        "publico_nome": "Mensal (P1)",
+        "segmento": "Corredor de longa distância",
+        "segmento_id": "corrida_longa",
+        "taxa": 0.25900900900900903
+      },
+      {
+        "fase": "Firmando (6 a 24 meses)",
+        "fase_curta": "Firmando",
+        "ic_hi": 0.2886515812522464,
+        "ic_lo": 0.21496002039756817,
+        "leitura": "ok",
+        "n": 528,
+        "publico": "P1",
+        "publico_nome": "Mensal (P1)",
+        "segmento": "Corredor de longa distância",
+        "segmento_id": "corrida_longa",
+        "taxa": 0.25
+      },
+      {
+        "fase": "Veterano (2 anos ou mais)",
+        "fase_curta": "Veterano",
+        "ic_hi": 0.2654108084677248,
+        "ic_lo": 0.11901573432473685,
+        "leitura": "ok",
+        "n": 105,
+        "publico": "P1",
+        "publico_nome": "Mensal (P1)",
+        "segmento": "Corredor de longa distância",
+        "segmento_id": "corrida_longa",
+        "taxa": 0.18095238095238095
+      },
+      {
+        "fase": "Chegando (até 6 meses)",
+        "fase_curta": "Chegando",
+        "ic_hi": 0.2698054851273323,
+        "ic_lo": 0.234810546647576,
+        "leitura": "ok",
+        "n": 2362,
+        "publico": "P1",
+        "publico_nome": "Mensal (P1)",
+        "segmento": "Corredor de 10 km",
+        "segmento_id": "corrida_10k",
+        "taxa": 0.2519051651143099
+      },
+      {
+        "fase": "Firmando (6 a 24 meses)",
+        "fase_curta": "Firmando",
+        "ic_hi": 0.19888519969218138,
+        "ic_lo": 0.16696717642521514,
+        "leitura": "ok",
+        "n": 2248,
+        "publico": "P1",
+        "publico_nome": "Mensal (P1)",
+        "segmento": "Corredor de 10 km",
+        "segmento_id": "corrida_10k",
+        "taxa": 0.18238434163701067
+      },
+      {
+        "fase": "Veterano (2 anos ou mais)",
+        "fase_curta": "Veterano",
+        "ic_hi": 0.1182547475407601,
+        "ic_lo": 0.06912101291037587,
+        "leitura": "ok",
+        "n": 529,
+        "publico": "P1",
+        "publico_nome": "Mensal (P1)",
+        "segmento": "Corredor de 10 km",
+        "segmento_id": "corrida_10k",
+        "taxa": 0.09073724007561437
+      },
+      {
+        "fase": "Chegando (até 6 meses)",
+        "fase_curta": "Chegando",
+        "ic_hi": 0.22854441279360607,
+        "ic_lo": 0.184594635766526,
+        "leitura": "ok",
+        "n": 1298,
+        "publico": "P1",
+        "publico_nome": "Mensal (P1)",
+        "segmento": "Corredor de 5 km",
+        "segmento_id": "corrida_5k",
+        "taxa": 0.20570107858243453
+      },
+      {
+        "fase": "Firmando (6 a 24 meses)",
+        "fase_curta": "Firmando",
+        "ic_hi": 0.18933285574645115,
+        "ic_lo": 0.1435679634552844,
+        "leitura": "ok",
+        "n": 1011,
+        "publico": "P1",
+        "publico_nome": "Mensal (P1)",
+        "segmento": "Corredor de 5 km",
+        "segmento_id": "corrida_5k",
+        "taxa": 0.1651829871414441
+      },
+      {
+        "fase": "Veterano (2 anos ou mais)",
+        "fase_curta": "Veterano",
+        "ic_hi": 0.12352478083848095,
+        "ic_lo": 0.050186760024237616,
+        "leitura": "ok",
+        "n": 214,
+        "publico": "P1",
+        "publico_nome": "Mensal (P1)",
+        "segmento": "Corredor de 5 km",
+        "segmento_id": "corrida_5k",
+        "taxa": 0.0794392523364486
+      },
+      {
+        "fase": "Chegando (até 6 meses)",
+        "fase_curta": "Chegando",
+        "ic_hi": 0.24931976516444027,
+        "ic_lo": 0.20462200366062044,
+        "leitura": "ok",
+        "n": 1344,
+        "publico": "P1",
+        "publico_nome": "Mensal (P1)",
+        "segmento": "Ciclista",
+        "segmento_id": "pedal",
+        "taxa": 0.2261904761904762
+      },
+      {
+        "fase": "Firmando (6 a 24 meses)",
+        "fase_curta": "Firmando",
+        "ic_hi": 0.18132186897418975,
+        "ic_lo": 0.136621508812192,
+        "leitura": "ok",
+        "n": 1021,
+        "publico": "P1",
+        "publico_nome": "Mensal (P1)",
+        "segmento": "Ciclista",
+        "segmento_id": "pedal",
+        "taxa": 0.15768854064642507
+      },
+      {
+        "fase": "Veterano (2 anos ou mais)",
+        "fase_curta": "Veterano",
+        "ic_hi": 0.12716647768451914,
+        "ic_lo": 0.05766316330054664,
+        "leitura": "ok",
+        "n": 255,
+        "publico": "P1",
+        "publico_nome": "Mensal (P1)",
+        "segmento": "Ciclista",
+        "segmento_id": "pedal",
+        "taxa": 0.08627450980392157
+      },
+      {
+        "fase": "Chegando (até 6 meses)",
+        "fase_curta": "Chegando",
+        "ic_hi": 0.21495946315320016,
+        "ic_lo": 0.17835760945691118,
+        "leitura": "ok",
+        "n": 1806,
+        "publico": "P1",
+        "publico_nome": "Mensal (P1)",
+        "segmento": "Caminhante",
+        "segmento_id": "caminhada",
+        "taxa": 0.19601328903654486
+      },
+      {
+        "fase": "Firmando (6 a 24 meses)",
+        "fase_curta": "Firmando",
+        "ic_hi": 0.1468357204432216,
+        "ic_lo": 0.11156321846791457,
+        "leitura": "ok",
+        "n": 1381,
+        "publico": "P1",
+        "publico_nome": "Mensal (P1)",
+        "segmento": "Caminhante",
+        "segmento_id": "caminhada",
+        "taxa": 0.12816799420709632
+      },
+      {
+        "fase": "Veterano (2 anos ou mais)",
+        "fase_curta": "Veterano",
+        "ic_hi": 0.14864849432658248,
+        "ic_lo": 0.07125531286958028,
+        "leitura": "ok",
+        "n": 241,
+        "publico": "P1",
+        "publico_nome": "Mensal (P1)",
+        "segmento": "Caminhante",
+        "segmento_id": "caminhada",
+        "taxa": 0.1037344398340249
+      },
+      {
+        "fase": "Chegando (até 6 meses)",
+        "fase_curta": "Chegando",
+        "ic_hi": 0.2074174554934486,
+        "ic_lo": 0.15730712953321985,
+        "leitura": "ok",
+        "n": 906,
+        "publico": "P1",
+        "publico_nome": "Mensal (P1)",
+        "segmento": "Força",
+        "segmento_id": "forca",
+        "taxa": 0.18101545253863136
+      },
+      {
+        "fase": "Firmando (6 a 24 meses)",
+        "fase_curta": "Firmando",
+        "ic_hi": 0.17437313348916342,
+        "ic_lo": 0.11860407756984595,
+        "leitura": "ok",
+        "n": 610,
+        "publico": "P1",
+        "publico_nome": "Mensal (P1)",
+        "segmento": "Força",
+        "segmento_id": "forca",
+        "taxa": 0.14426229508196722
+      },
+      {
+        "fase": "Veterano (2 anos ou mais)",
+        "fase_curta": "Veterano",
+        "ic_hi": 0.1750166435339793,
+        "ic_lo": 0.06124627210871392,
+        "leitura": "ok",
+        "n": 114,
+        "publico": "P1",
+        "publico_nome": "Mensal (P1)",
+        "segmento": "Força",
+        "segmento_id": "forca",
+        "taxa": 0.10526315789473684
+      },
+      {
+        "fase": "Chegando (até 6 meses)",
+        "fase_curta": "Chegando",
+        "ic_hi": 0.1993364919506176,
+        "ic_lo": 0.1759328207913427,
+        "leitura": "ok",
+        "n": 4270,
+        "publico": "P1",
+        "publico_nome": "Mensal (P1)",
+        "segmento": "Estúdio",
+        "segmento_id": "estudio",
+        "taxa": 0.1873536299765808
+      },
+      {
+        "fase": "Firmando (6 a 24 meses)",
+        "fase_curta": "Firmando",
+        "ic_hi": 0.15456388604673554,
+        "ic_lo": 0.13295764147548766,
+        "leitura": "ok",
+        "n": 4044,
+        "publico": "P1",
+        "publico_nome": "Mensal (P1)",
+        "segmento": "Estúdio",
+        "segmento_id": "estudio",
+        "taxa": 0.1434223541048467
+      },
+      {
+        "fase": "Veterano (2 anos ou mais)",
+        "fase_curta": "Veterano",
+        "ic_hi": 0.12112489331986408,
+        "ic_lo": 0.08040394481694367,
+        "leitura": "ok",
+        "n": 829,
+        "publico": "P1",
+        "publico_nome": "Mensal (P1)",
+        "segmento": "Estúdio",
+        "segmento_id": "estudio",
+        "taxa": 0.09891435464414958
+      },
+      {
+        "fase": "Chegando (até 6 meses)",
+        "fase_curta": "Chegando",
+        "ic_hi": 0.20416282007258604,
+        "ic_lo": 0.15436126157156407,
+        "leitura": "ok",
+        "n": 905,
+        "publico": "P1",
+        "publico_nome": "Mensal (P1)",
+        "segmento": "Treina em companhia",
+        "segmento_id": "companhia",
+        "taxa": 0.17790055248618786
+      },
+      {
+        "fase": "Firmando (6 a 24 meses)",
+        "fase_curta": "Firmando",
+        "ic_hi": 0.18198478522282893,
+        "ic_lo": 0.1252810253020694,
+        "leitura": "ok",
+        "n": 614,
+        "publico": "P1",
+        "publico_nome": "Mensal (P1)",
+        "segmento": "Treina em companhia",
+        "segmento_id": "companhia",
+        "taxa": 0.15146579804560262
+      },
+      {
+        "fase": "Veterano (2 anos ou mais)",
+        "fase_curta": "Veterano",
+        "ic_hi": 0.07918329409606155,
+        "ic_lo": 0.030813710583512798,
+        "leitura": "ok",
+        "n": 322,
+        "publico": "P1",
+        "publico_nome": "Mensal (P1)",
+        "segmento": "Treina em companhia",
+        "segmento_id": "companhia",
+        "taxa": 0.049689440993788817
+      },
+      {
+        "fase": "Chegando (até 6 meses)",
+        "fase_curta": "Chegando",
+        "ic_hi": 0.4732452059415048,
+        "ic_lo": 0.3288375619140225,
+        "leitura": "ok",
+        "n": 173,
+        "publico": "P1",
+        "publico_nome": "Mensal (P1)",
+        "segmento": "Perdendo o ritmo",
+        "segmento_id": "perdendo",
+        "taxa": 0.3988439306358382
+      },
+      {
+        "fase": "Firmando (6 a 24 meses)",
+        "fase_curta": "Firmando",
+        "ic_hi": 0.46909578025581833,
+        "ic_lo": 0.3493259881152627,
+        "leitura": "ok",
+        "n": 255,
+        "publico": "P1",
+        "publico_nome": "Mensal (P1)",
+        "segmento": "Perdendo o ritmo",
+        "segmento_id": "perdendo",
+        "taxa": 0.40784313725490196
+      },
+      {
+        "fase": "Chegando (até 6 meses)",
+        "fase_curta": "Chegando",
+        "ic_hi": 0.28200753511697657,
+        "ic_lo": 0.21070611817352566,
+        "leitura": "ok",
+        "n": 556,
+        "publico": "P1",
+        "publico_nome": "Mensal (P1)",
+        "segmento": "Em pausa",
+        "segmento_id": "pausa",
+        "taxa": 0.2446043165467626
+      },
+      {
+        "fase": "Firmando (6 a 24 meses)",
+        "fase_curta": "Firmando",
+        "ic_hi": 0.17394128744956322,
+        "ic_lo": 0.09328521321104881,
+        "leitura": "ok",
+        "n": 265,
+        "publico": "P1",
+        "publico_nome": "Mensal (P1)",
+        "segmento": "Em pausa",
+        "segmento_id": "pausa",
+        "taxa": 0.12830188679245283
+      },
+      {
+        "fase": "Chegando (até 6 meses)",
+        "fase_curta": "Chegando",
+        "ic_hi": 0.2744353643049698,
+        "ic_lo": 0.21750031065051192,
+        "leitura": "ok",
+        "n": 874,
+        "publico": "P2",
+        "publico_nome": "Anual com renovação ligada (P2)",
+        "segmento": "Corredor de prova",
+        "segmento_id": "corrida_prova",
+        "taxa": 0.2448512585812357
+      },
+      {
+        "fase": "Chegando (até 6 meses)",
+        "fase_curta": "Chegando",
+        "ic_hi": 0.24133908177654925,
+        "ic_lo": 0.16246284303377886,
+        "leitura": "ok",
+        "n": 392,
+        "publico": "P2",
+        "publico_nome": "Anual com renovação ligada (P2)",
+        "segmento": "Corredor de longa distância",
+        "segmento_id": "corrida_longa",
+        "taxa": 0.1989795918367347
+      },
+      {
+        "fase": "Firmando (6 a 24 meses)",
+        "fase_curta": "Firmando",
+        "ic_hi": 0.18622591023333837,
+        "ic_lo": 0.12955863996058056,
+        "leitura": "ok",
+        "n": 629,
+        "publico": "P2",
+        "publico_nome": "Anual com renovação ligada (P2)",
+        "segmento": "Corredor de longa distância",
+        "segmento_id": "corrida_longa",
+        "taxa": 0.15580286168521462
+      },
+      {
+        "fase": "Veterano (2 anos ou mais)",
+        "fase_curta": "Veterano",
+        "ic_hi": 0.08985888277795262,
+        "ic_lo": 0.025802073282576415,
+        "leitura": "ok",
+        "n": 185,
+        "publico": "P2",
+        "publico_nome": "Anual com renovação ligada (P2)",
+        "segmento": "Corredor de longa distância",
+        "segmento_id": "corrida_longa",
+        "taxa": 0.04864864864864865
+      },
+      {
+        "fase": "Chegando (até 6 meses)",
+        "fase_curta": "Chegando",
+        "ic_hi": 0.18571611247025696,
+        "ic_lo": 0.152242874895109,
+        "leitura": "ok",
+        "n": 1919,
+        "publico": "P2",
+        "publico_nome": "Anual com renovação ligada (P2)",
+        "segmento": "Corredor de 10 km",
+        "segmento_id": "corrida_10k",
+        "taxa": 0.16831683168316833
+      },
+      {
+        "fase": "Firmando (6 a 24 meses)",
+        "fase_curta": "Firmando",
+        "ic_hi": 0.16816068083172675,
+        "ic_lo": 0.14043451359391507,
+        "leitura": "ok",
+        "n": 2601,
+        "publico": "P2",
+        "publico_nome": "Anual com renovação ligada (P2)",
+        "segmento": "Corredor de 10 km",
+        "segmento_id": "corrida_10k",
+        "taxa": 0.15378700499807765
+      },
+      {
+        "fase": "Veterano (2 anos ou mais)",
+        "fase_curta": "Veterano",
+        "ic_hi": 0.07135211763735105,
+        "ic_lo": 0.04051834753748053,
+        "leitura": "ok",
+        "n": 835,
+        "publico": "P2",
+        "publico_nome": "Anual com renovação ligada (P2)",
+        "segmento": "Corredor de 10 km",
+        "segmento_id": "corrida_10k",
+        "taxa": 0.05389221556886228
+      },
+      {
+        "fase": "Chegando (até 6 meses)",
+        "fase_curta": "Chegando",
+        "ic_hi": 0.17637653545515736,
+        "ic_lo": 0.12948826386215068,
+        "leitura": "ok",
+        "n": 898,
+        "publico": "P2",
+        "publico_nome": "Anual com renovação ligada (P2)",
+        "segmento": "Corredor de 5 km",
+        "segmento_id": "corrida_5k",
+        "taxa": 0.1514476614699332
+      },
+      {
+        "fase": "Firmando (6 a 24 meses)",
+        "fase_curta": "Firmando",
+        "ic_hi": 0.1533498472190186,
+        "ic_lo": 0.11204127482917178,
+        "leitura": "ok",
+        "n": 1028,
+        "publico": "P2",
+        "publico_nome": "Anual com renovação ligada (P2)",
+        "segmento": "Corredor de 5 km",
+        "segmento_id": "corrida_5k",
+        "taxa": 0.13132295719844359
+      },
+      {
+        "fase": "Veterano (2 anos ou mais)",
+        "fase_curta": "Veterano",
+        "ic_hi": 0.08816805836044539,
+        "ic_lo": 0.03716563282723165,
+        "leitura": "ok",
+        "n": 330,
+        "publico": "P2",
+        "publico_nome": "Anual com renovação ligada (P2)",
+        "segmento": "Corredor de 5 km",
+        "segmento_id": "corrida_5k",
+        "taxa": 0.05757575757575758
+      },
+      {
+        "fase": "Chegando (até 6 meses)",
+        "fase_curta": "Chegando",
+        "ic_hi": 0.2338543083344577,
+        "ic_lo": 0.18288861987891913,
+        "leitura": "ok",
+        "n": 970,
+        "publico": "P2",
+        "publico_nome": "Anual com renovação ligada (P2)",
+        "segmento": "Ciclista",
+        "segmento_id": "pedal",
+        "taxa": 0.20721649484536084
+      },
+      {
+        "fase": "Firmando (6 a 24 meses)",
+        "fase_curta": "Firmando",
+        "ic_hi": 0.1636961806499192,
+        "ic_lo": 0.12268426936197145,
+        "leitura": "ok",
+        "n": 1113,
+        "publico": "P2",
+        "publico_nome": "Anual com renovação ligada (P2)",
+        "segmento": "Ciclista",
+        "segmento_id": "pedal",
+        "taxa": 0.14195867026055706
+      },
+      {
+        "fase": "Veterano (2 anos ou mais)",
+        "fase_curta": "Veterano",
+        "ic_hi": 0.07684291029309105,
+        "ic_lo": 0.029878829955883476,
+        "leitura": "ok",
+        "n": 332,
+        "publico": "P2",
+        "publico_nome": "Anual com renovação ligada (P2)",
+        "segmento": "Ciclista",
+        "segmento_id": "pedal",
+        "taxa": 0.04819277108433735
+      },
+      {
+        "fase": "Chegando (até 6 meses)",
+        "fase_curta": "Chegando",
+        "ic_hi": 0.15193797980569107,
+        "ic_lo": 0.11004094908779355,
+        "leitura": "ok",
+        "n": 988,
+        "publico": "P2",
+        "publico_nome": "Anual com renovação ligada (P2)",
+        "segmento": "Caminhante",
+        "segmento_id": "caminhada",
+        "taxa": 0.12955465587044535
+      },
+      {
+        "fase": "Firmando (6 a 24 meses)",
+        "fase_curta": "Firmando",
+        "ic_hi": 0.13078458882627308,
+        "ic_lo": 0.09390514431710774,
+        "leitura": "ok",
+        "n": 1117,
+        "publico": "P2",
+        "publico_nome": "Anual com renovação ligada (P2)",
+        "segmento": "Caminhante",
+        "segmento_id": "caminhada",
+        "taxa": 0.11101163831692032
+      },
+      {
+        "fase": "Veterano (2 anos ou mais)",
+        "fase_curta": "Veterano",
+        "ic_hi": 0.10924361970229769,
+        "ic_lo": 0.05860635250035033,
+        "leitura": "ok",
+        "n": 448,
+        "publico": "P2",
+        "publico_nome": "Anual com renovação ligada (P2)",
+        "segmento": "Caminhante",
+        "segmento_id": "caminhada",
+        "taxa": 0.08035714285714286
+      },
+      {
+        "fase": "Chegando (até 6 meses)",
+        "fase_curta": "Chegando",
+        "ic_hi": 0.1622557941397854,
+        "ic_lo": 0.10565006870201556,
+        "leitura": "ok",
+        "n": 548,
+        "publico": "P2",
+        "publico_nome": "Anual com renovação ligada (P2)",
+        "segmento": "Força",
+        "segmento_id": "forca",
+        "taxa": 0.13138686131386862
+      },
+      {
+        "fase": "Firmando (6 a 24 meses)",
+        "fase_curta": "Firmando",
+        "ic_hi": 0.11959981120910135,
+        "ic_lo": 0.06912360176061205,
+        "leitura": "ok",
+        "n": 504,
+        "publico": "P2",
+        "publico_nome": "Anual com renovação ligada (P2)",
+        "segmento": "Força",
+        "segmento_id": "forca",
+        "taxa": 0.09126984126984126
+      },
+      {
+        "fase": "Veterano (2 anos ou mais)",
+        "fase_curta": "Veterano",
+        "ic_hi": 0.10936967709263358,
+        "ic_lo": 0.03728732537679359,
+        "leitura": "ok",
+        "n": 186,
+        "publico": "P2",
+        "publico_nome": "Anual com renovação ligada (P2)",
+        "segmento": "Força",
+        "segmento_id": "forca",
+        "taxa": 0.06451612903225806
+      },
+      {
+        "fase": "Chegando (até 6 meses)",
+        "fase_curta": "Chegando",
+        "ic_hi": 0.11650160511231578,
+        "ic_lo": 0.09412728040932897,
+        "leitura": "ok",
+        "n": 2882,
+        "publico": "P2",
+        "publico_nome": "Anual com renovação ligada (P2)",
+        "segmento": "Estúdio",
+        "segmento_id": "estudio",
+        "taxa": 0.10478834142956281
+      },
+      {
+        "fase": "Firmando (6 a 24 meses)",
+        "fase_curta": "Firmando",
+        "ic_hi": 0.11562724839619841,
+        "ic_lo": 0.09646244731284202,
+        "leitura": "ok",
+        "n": 3956,
+        "publico": "P2",
+        "publico_nome": "Anual com renovação ligada (P2)",
+        "segmento": "Estúdio",
+        "segmento_id": "estudio",
+        "taxa": 0.10566228513650151
+      },
+      {
+        "fase": "Veterano (2 anos ou mais)",
+        "fase_curta": "Veterano",
+        "ic_hi": 0.07978108229815783,
+        "ic_lo": 0.05213619210792686,
+        "leitura": "ok",
+        "n": 1223,
+        "publico": "P2",
+        "publico_nome": "Anual com renovação ligada (P2)",
+        "segmento": "Estúdio",
+        "segmento_id": "estudio",
+        "taxa": 0.06459525756336877
+      },
+      {
+        "fase": "Chegando (até 6 meses)",
+        "fase_curta": "Chegando",
+        "ic_hi": 0.15466465358875534,
+        "ic_lo": 0.1017205625596623,
+        "leitura": "ok",
+        "n": 604,
+        "publico": "P2",
+        "publico_nome": "Anual com renovação ligada (P2)",
+        "segmento": "Treina em companhia",
+        "segmento_id": "companhia",
+        "taxa": 0.12582781456953643
+      },
+      {
+        "fase": "Firmando (6 a 24 meses)",
+        "fase_curta": "Firmando",
+        "ic_hi": 0.11420405705277877,
+        "ic_lo": 0.06705984366229818,
+        "leitura": "ok",
+        "n": 558,
+        "publico": "P2",
+        "publico_nome": "Anual com renovação ligada (P2)",
+        "segmento": "Treina em companhia",
+        "segmento_id": "companhia",
+        "taxa": 0.08781362007168458
+      },
+      {
+        "fase": "Veterano (2 anos ou mais)",
+        "fase_curta": "Veterano",
+        "ic_hi": 0.036766740902227625,
+        "ic_lo": 0.008765943733604807,
+        "leitura": "ok",
+        "n": 388,
+        "publico": "P2",
+        "publico_nome": "Anual com renovação ligada (P2)",
+        "segmento": "Treina em companhia",
+        "segmento_id": "companhia",
+        "taxa": 0.01804123711340206
+      },
+      {
+        "fase": "Chegando (até 6 meses)",
+        "fase_curta": "Chegando",
+        "ic_hi": 0.18523963570418342,
+        "ic_lo": 0.10816059741120873,
+        "leitura": "ok",
+        "n": 316,
+        "publico": "P2",
+        "publico_nome": "Anual com renovação ligada (P2)",
+        "segmento": "Perdendo o ritmo",
+        "segmento_id": "perdendo",
+        "taxa": 0.14240506329113925
+      },
+      {
+        "fase": "Firmando (6 a 24 meses)",
+        "fase_curta": "Firmando",
+        "ic_hi": 0.21125968754944452,
+        "ic_lo": 0.14408957977165388,
+        "leitura": "ok",
+        "n": 491,
+        "publico": "P2",
+        "publico_nome": "Anual com renovação ligada (P2)",
+        "segmento": "Perdendo o ritmo",
+        "segmento_id": "perdendo",
+        "taxa": 0.17515274949083504
+      },
+      {
+        "fase": "Veterano (2 anos ou mais)",
+        "fase_curta": "Veterano",
+        "ic_hi": 0.09022678490873898,
+        "ic_lo": 0.01720435534409861,
+        "leitura": "ok",
+        "n": 125,
+        "publico": "P2",
+        "publico_nome": "Anual com renovação ligada (P2)",
+        "segmento": "Perdendo o ritmo",
+        "segmento_id": "perdendo",
+        "taxa": 0.04
+      },
+      {
+        "fase": "Chegando (até 6 meses)",
+        "fase_curta": "Chegando",
+        "ic_hi": 0.10950755280061275,
+        "ic_lo": 0.06387623885320315,
+        "leitura": "ok",
+        "n": 572,
+        "publico": "P2",
+        "publico_nome": "Anual com renovação ligada (P2)",
+        "segmento": "Em pausa",
+        "segmento_id": "pausa",
+        "taxa": 0.08391608391608392
+      },
+      {
+        "fase": "Firmando (6 a 24 meses)",
+        "fase_curta": "Firmando",
+        "ic_hi": 0.1298877661090811,
+        "ic_lo": 0.10549298288592665,
+        "leitura": "ok",
+        "n": 2672,
+        "publico": "P2",
+        "publico_nome": "Anual com renovação ligada (P2)",
+        "segmento": "Em pausa",
+        "segmento_id": "pausa",
+        "taxa": 0.11714071856287425
+      },
+      {
+        "fase": "Veterano (2 anos ou mais)",
+        "fase_curta": "Veterano",
+        "ic_hi": 0.1224290385449068,
+        "ic_lo": 0.0818881927705343,
+        "leitura": "ok",
+        "n": 847,
+        "publico": "P2",
+        "publico_nome": "Anual com renovação ligada (P2)",
+        "segmento": "Em pausa",
+        "segmento_id": "pausa",
+        "taxa": 0.10035419126328217
+      }
+    ]
+  },
+  "facet": {
+    "column": {
+      "field": "publico_nome",
+      "sort": [
+        "Mensal (P1)",
+        "Anual com renovação ligada (P2)"
+      ],
+      "title": null,
+      "type": "nominal"
+    }
+  },
+  "spec": {
+    "height": 340,
+    "layer": [
+      {
+        "encoding": {
+          "color": {
+            "field": "taxa",
+            "legend": null,
+            "scale": {
+              "domain": [
+                0.05,
+                0.42
+              ],
+              "scheme": "orangered"
+            },
+            "type": "quantitative"
+          },
+          "x": {
+            "axis": {
+              "labelAngle": 0,
+              "labelFontSize": 13
+            },
+            "field": "fase_curta",
+            "sort": [
+              "Chegando",
+              "Firmando",
+              "Veterano"
+            ],
+            "title": "Tempo de casa",
+            "type": "nominal"
+          },
+          "y": {
+            "axis": {
+              "labelFontSize": 13,
+              "labelLimit": 260
+            },
+            "field": "segmento",
+            "sort": [
+              "Corredor de prova",
+              "Corredor de longa distância",
+              "Corredor de 10 km",
+              "Corredor de 5 km",
+              "Ciclista",
+              "Caminhante",
+              "Força",
+              "Estúdio",
+              "Treina em companhia",
+              "Perdendo o ritmo",
+              "Em pausa"
+            ],
+            "title": null,
+            "type": "nominal"
+          }
+        },
+        "mark": {
+          "type": "rect"
+        }
+      },
+      {
+        "encoding": {
+          "color": {
+            "condition": {
+              "test": "datum.taxa > 0.27",
+              "value": "white"
+            },
+            "value": "#0D1B2A"
+          },
+          "text": {
+            "field": "taxa",
+            "format": ".0%",
+            "type": "quantitative"
+          },
+          "x": {
+            "axis": {
+              "labelAngle": 0,
+              "labelFontSize": 13
+            },
+            "field": "fase_curta",
+            "sort": [
+              "Chegando",
+              "Firmando",
+              "Veterano"
+            ],
+            "title": "Tempo de casa",
+            "type": "nominal"
+          },
+          "y": {
+            "axis": {
+              "labelFontSize": 13,
+              "labelLimit": 260
+            },
+            "field": "segmento",
+            "sort": [
+              "Corredor de prova",
+              "Corredor de longa distância",
+              "Corredor de 10 km",
+              "Corredor de 5 km",
+              "Ciclista",
+              "Caminhante",
+              "Força",
+              "Estúdio",
+              "Treina em companhia",
+              "Perdendo o ritmo",
+              "Em pausa"
+            ],
+            "title": null,
+            "type": "nominal"
+          }
+        },
+        "mark": {
+          "fontSize": 14,
+          "fontWeight": 600,
+          "type": "text"
+        }
+      }
+    ],
+    "width": 300
+  },
+  "title": {
+    "subtitle": "Saída em 60 dias por segmento e tempo de casa, cortes de jan a mai/26 · células com menos de 100 pessoas ficam em branco",
+    "text": "O tempo de casa corta o risco dentro de cada segmento"
+  }
+}

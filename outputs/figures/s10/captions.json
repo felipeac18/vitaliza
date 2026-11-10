@@ -48,5 +48,20 @@
   "fonte": "carteira_30_09.parquet; premissas.json; results.json (campanha, politica)",
   "largura": 609.0,
   "fator": 1.0
+ },
+ "05_forest_resumo_compacto": {
+  "fonte": null,
+  "largura": 640.0,
+  "fator": 0.9
+ },
+ "15_roi_bootstrap_compacto": {
+  "fonte": "carteira_30_09.parquet; premissas.json; results.json (campanha, politica)",
+  "largura": 609.0,
+  "fator": 1.0
+ },
+ "12_curva_lucro_politicas_compacto": {
+  "fonte": "outputs/cache/arena_teste.parquet; premissas.json; results.json (campanha, backtest)",
+  "largura": 634.0,
+  "fator": 0.9
  }
 }

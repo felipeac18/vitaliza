@@ -1,0 +1,350 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+  "config": {
+    "axis": {
+      "domainColor": "#DCE3DF",
+      "gridColor": "#DCE3DF",
+      "labelColor": "#4A5A68",
+      "labelFont": "Archivo",
+      "labelFontSize": 12,
+      "tickColor": "#DCE3DF",
+      "titleColor": "#4A5A68",
+      "titleFont": "Archivo",
+      "titleFontSize": 12,
+      "titleFontWeight": 600
+    },
+    "background": "#FFFFFF",
+    "font": "Archivo",
+    "header": {
+      "labelColor": "#0D1B2A",
+      "labelFont": "Archivo",
+      "labelFontSize": 13,
+      "titleFontSize": 13
+    },
+    "legend": {
+      "labelColor": "#0D1B2A",
+      "labelFont": "Archivo",
+      "labelFontSize": 12,
+      "titleColor": "#4A5A68",
+      "titleFont": "Archivo",
+      "titleFontSize": 12
+    },
+    "range": {
+      "category": [
+        "#00876A",
+        "#C43B15",
+        "#3A5BD9",
+        "#8A939C"
+      ]
+    },
+    "text": {
+      "color": "#0D1B2A",
+      "font": "Archivo",
+      "fontSize": 12
+    },
+    "title": {
+      "anchor": "start",
+      "color": "#0D1B2A",
+      "font": "Archivo",
+      "fontSize": 18,
+      "fontWeight": 700,
+      "subtitleColor": "#4A5A68",
+      "subtitleFontSize": 13
+    },
+    "view": {
+      "stroke": null
+    }
+  },
+  "data": {
+    "name": "data-95738b1b794bfb33b24286f103ce7af1"
+  },
+  "datasets": {
+    "data-95738b1b794bfb33b24286f103ce7af1": [
+      {
+        "faixa": "baixo",
+        "pct": 0.21428571428571427,
+        "segmento": "Corredor de prova"
+      },
+      {
+        "faixa": "baixo",
+        "pct": 0.18762475049900199,
+        "segmento": "Corredor de longa distância"
+      },
+      {
+        "faixa": "baixo",
+        "pct": 0.19665683382497542,
+        "segmento": "Corredor de 10 km"
+      },
+      {
+        "faixa": "baixo",
+        "pct": 0.22334455667789002,
+        "segmento": "Corredor de 5 km"
+      },
+      {
+        "faixa": "baixo",
+        "pct": 0.201171875,
+        "segmento": "Ciclista"
+      },
+      {
+        "faixa": "baixo",
+        "pct": 0.24225122349102773,
+        "segmento": "Caminhante"
+      },
+      {
+        "faixa": "baixo",
+        "pct": 0.4063926940639269,
+        "segmento": "Força"
+      },
+      {
+        "faixa": "baixo",
+        "pct": 0.43460964694181997,
+        "segmento": "Estúdio"
+      },
+      {
+        "faixa": "baixo",
+        "pct": 0.5261044176706827,
+        "segmento": "Treina em companhia"
+      },
+      {
+        "faixa": "baixo",
+        "pct": 0.2141057934508816,
+        "segmento": "Perdendo o ritmo"
+      },
+      {
+        "faixa": "baixo",
+        "pct": 0.5591882750845547,
+        "segmento": "Em pausa"
+      },
+      {
+        "faixa": "médio",
+        "pct": 0.19345238095238096,
+        "segmento": "Corredor de prova"
+      },
+      {
+        "faixa": "médio",
+        "pct": 0.3073852295409182,
+        "segmento": "Corredor de longa distância"
+      },
+      {
+        "faixa": "médio",
+        "pct": 0.3608652900688299,
+        "segmento": "Corredor de 10 km"
+      },
+      {
+        "faixa": "médio",
+        "pct": 0.3771043771043771,
+        "segmento": "Corredor de 5 km"
+      },
+      {
+        "faixa": "médio",
+        "pct": 0.3134765625,
+        "segmento": "Ciclista"
+      },
+      {
+        "faixa": "médio",
+        "pct": 0.3474714518760196,
+        "segmento": "Caminhante"
+      },
+      {
+        "faixa": "médio",
+        "pct": 0.4178082191780822,
+        "segmento": "Força"
+      },
+      {
+        "faixa": "médio",
+        "pct": 0.4062655395325709,
+        "segmento": "Estúdio"
+      },
+      {
+        "faixa": "médio",
+        "pct": 0.2543507362784471,
+        "segmento": "Treina em companhia"
+      },
+      {
+        "faixa": "médio",
+        "pct": 0.17884130982367757,
+        "segmento": "Perdendo o ritmo"
+      },
+      {
+        "faixa": "médio",
+        "pct": 0.05975197294250282,
+        "segmento": "Em pausa"
+      },
+      {
+        "faixa": "alto",
+        "pct": 0.5922619047619048,
+        "segmento": "Corredor de prova"
+      },
+      {
+        "faixa": "alto",
+        "pct": 0.5049900199600799,
+        "segmento": "Corredor de longa distância"
+      },
+      {
+        "faixa": "alto",
+        "pct": 0.4424778761061947,
+        "segmento": "Corredor de 10 km"
+      },
+      {
+        "faixa": "alto",
+        "pct": 0.3995510662177329,
+        "segmento": "Corredor de 5 km"
+      },
+      {
+        "faixa": "alto",
+        "pct": 0.4853515625,
+        "segmento": "Ciclista"
+      },
+      {
+        "faixa": "alto",
+        "pct": 0.4102773246329527,
+        "segmento": "Caminhante"
+      },
+      {
+        "faixa": "alto",
+        "pct": 0.17579908675799086,
+        "segmento": "Força"
+      },
+      {
+        "faixa": "alto",
+        "pct": 0.15912481352560914,
+        "segmento": "Estúdio"
+      },
+      {
+        "faixa": "alto",
+        "pct": 0.21954484605087016,
+        "segmento": "Treina em companhia"
+      },
+      {
+        "faixa": "alto",
+        "pct": 0.6070528967254408,
+        "segmento": "Perdendo o ritmo"
+      },
+      {
+        "faixa": "alto",
+        "pct": 0.3810597519729425,
+        "segmento": "Em pausa"
+      }
+    ]
+  },
+  "height": 360,
+  "layer": [
+    {
+      "encoding": {
+        "color": {
+          "field": "pct",
+          "legend": null,
+          "scale": {
+            "domain": [
+              0,
+              0.8
+            ],
+            "scheme": "orangered"
+          },
+          "type": "quantitative"
+        },
+        "x": {
+          "axis": {
+            "labelAngle": 0,
+            "labelFontSize": 13
+          },
+          "field": "faixa",
+          "sort": [
+            "baixo",
+            "médio",
+            "alto"
+          ],
+          "title": "Faixa de risco do cliente (tercil de p̂ no público)",
+          "type": "nominal"
+        },
+        "y": {
+          "axis": {
+            "labelFontSize": 13,
+            "labelLimit": 260
+          },
+          "field": "segmento",
+          "sort": [
+            "Corredor de prova",
+            "Corredor de longa distância",
+            "Corredor de 10 km",
+            "Corredor de 5 km",
+            "Ciclista",
+            "Caminhante",
+            "Força",
+            "Estúdio",
+            "Treina em companhia",
+            "Perdendo o ritmo",
+            "Em pausa"
+          ],
+          "title": null,
+          "type": "nominal"
+        }
+      },
+      "mark": {
+        "type": "rect"
+      }
+    },
+    {
+      "encoding": {
+        "color": {
+          "condition": {
+            "test": "datum.pct > 0.45",
+            "value": "white"
+          },
+          "value": "#0D1B2A"
+        },
+        "text": {
+          "field": "pct",
+          "format": ".0%",
+          "type": "quantitative"
+        },
+        "x": {
+          "axis": {
+            "labelAngle": 0,
+            "labelFontSize": 13
+          },
+          "field": "faixa",
+          "sort": [
+            "baixo",
+            "médio",
+            "alto"
+          ],
+          "title": "Faixa de risco do cliente (tercil de p̂ no público)",
+          "type": "nominal"
+        },
+        "y": {
+          "axis": {
+            "labelFontSize": 13,
+            "labelLimit": 260
+          },
+          "field": "segmento",
+          "sort": [
+            "Corredor de prova",
+            "Corredor de longa distância",
+            "Corredor de 10 km",
+            "Corredor de 5 km",
+            "Ciclista",
+            "Caminhante",
+            "Força",
+            "Estúdio",
+            "Treina em companhia",
+            "Perdendo o ritmo",
+            "Em pausa"
+          ],
+          "title": null,
+          "type": "nominal"
+        }
+      },
+      "mark": {
+        "fontSize": 14,
+        "fontWeight": 600,
+        "type": "text"
+      }
+    }
+  ],
+  "title": {
+    "subtitle": "% dos clientes de cada segmento em cada tercil de risco, P1 e P2 em 30/09",
+    "text": "Onde está o risco alto: mapa segmento × faixa de risco"
+  },
+  "width": 420
+}

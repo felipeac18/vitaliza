@@ -69,3 +69,32 @@ table.nw2 td.r { white-space: nowrap; }
 .flow4 .st.mod { background: #E6ECFB; border-color: transparent; }
 .flow4 .ar { align-self: center; font-weight: 800; color: var(--ink-muted); font-size: 16px; text-align: center; }
 .nota { font-size: 14px; line-height: 19px; color: var(--ink-muted); border-top: 1px solid var(--line); padding-top: 1.5mm; margin-top: 2mm; }
+/* Segmentação v3 (decisão 78): árvore, selo de faixa de risco, mapa segmento × faixa */
+.fx { display: inline-block; border-radius: var(--radius-full); padding: 0 8px; font: 700 12px/18px var(--font-sans); white-space: nowrap; }
+.fx.alto { background: #FBE7E1; color: var(--data-risco); }
+.fx.medio { background: #FFF3D6; color: #7A5600; }
+.fx.baixo { background: #DDF3EA; color: var(--data-retencao); }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: baseline; }
+.arv { display: grid; grid-template-columns: 27mm 1fr; gap: 1.2mm 2.5mm; margin: 1mm 0 2mm; align-items: stretch; }
+.arv .nv { font: 600 12px/16px var(--font-sans); color: var(--ink-muted); letter-spacing: .04em; text-transform: uppercase; align-self: center; }
+.arv .ln { display: grid; gap: 1.5mm; }
+.arv .no { border: 1px solid var(--line); border-left: 4px solid var(--line); border-radius: 6px; padding: 1.2mm 2mm; font-size: 14px; line-height: 18px; background: var(--surface-raised); }
+.arv .no b { display: block; }
+.arv .no.abre { background: var(--surface); border-left-color: var(--ink-muted); }
+.arv .no span.q { color: var(--ink-muted); }
+table.seg td, table.seg th { padding: 3px 6px; }
+table.seg td.m { text-align: center; font-variant-numeric: tabular-nums; }
+table.seg th.m { text-align: center; }
+table.seg tr.g td { background: var(--surface); font-weight: 700; color: var(--ink-muted); font-size: 14px; }
+table.mx td, table.mx th { padding: 3px 6px; line-height: 17px; }
+table.mx td { font-size: 14px; }
+.cam3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; margin: 0 0 2.5mm; }
+.cam3 .c { border-radius: var(--radius-md); padding: 2mm 3mm; background: var(--surface); font-size: 14px; line-height: 18px; }
+.cam3 .c b { display: block; font-size: 15px; }
+.cam3 .c.v { background: var(--vital-soft); }
+.kp3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; margin-top: 2mm; }
+.kp3 .c { background: var(--surface); border-radius: var(--radius-md); padding: 2mm 3mm; }
+.kp3 .c .v { font: 800 26px/1.05 var(--font-sans); font-stretch: 75%; font-variant-numeric: tabular-nums; }
+.kp3 .c .t { font-size: 14px; line-height: 18px; color: var(--ink-muted); margin-top: .8mm; }
+table.seg2 td, table.seg2 th { padding: 2px 6px; }
+table.mx2 td, table.mx2 th { padding: 2px 6px; }

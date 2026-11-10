@@ -1,0 +1,449 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+  "config": {
+    "axis": {
+      "domainColor": "#DCE3DF",
+      "gridColor": "#DCE3DF",
+      "labelColor": "#4A5A68",
+      "labelFont": "Archivo",
+      "labelFontSize": 12,
+      "tickColor": "#DCE3DF",
+      "titleColor": "#4A5A68",
+      "titleFont": "Archivo",
+      "titleFontSize": 12,
+      "titleFontWeight": 600
+    },
+    "background": "#FFFFFF",
+    "font": "Archivo",
+    "header": {
+      "labelColor": "#0D1B2A",
+      "labelFont": "Archivo",
+      "labelFontSize": 13,
+      "titleFontSize": 13
+    },
+    "legend": {
+      "labelColor": "#0D1B2A",
+      "labelFont": "Archivo",
+      "labelFontSize": 12,
+      "titleColor": "#4A5A68",
+      "titleFont": "Archivo",
+      "titleFontSize": 12
+    },
+    "range": {
+      "category": [
+        "#00876A",
+        "#C43B15",
+        "#3A5BD9",
+        "#8A939C"
+      ]
+    },
+    "text": {
+      "color": "#0D1B2A",
+      "font": "Archivo",
+      "fontSize": 12
+    },
+    "title": {
+      "anchor": "start",
+      "color": "#0D1B2A",
+      "font": "Archivo",
+      "fontSize": 18,
+      "fontWeight": 700,
+      "subtitleColor": "#4A5A68",
+      "subtitleFontSize": 13
+    },
+    "view": {
+      "stroke": null
+    }
+  },
+  "datasets": {
+    "data-231e7d954a763b30cff0342af5b7692d": [
+      {
+        "cor": "#C43B15",
+        "observado": 37.242798353909464,
+        "previsto": 26.49390575951496,
+        "publico": "Mensal",
+        "segmento": "Corredor de prova"
+      }
+    ],
+    "data-5c98a28b955bc7be380eb809847c615b": [
+      {
+        "cor": "#C43B15",
+        "observado": 37.242798353909464,
+        "previsto": 26.49390575951496,
+        "publico": "Mensal",
+        "segmento": "Corredor de prova"
+      },
+      {
+        "cor": "#C43B15",
+        "observado": 23.92703862660944,
+        "previsto": 17.12228339001058,
+        "publico": "Anual",
+        "segmento": "Corredor de prova"
+      },
+      {
+        "cor": "#D9682B",
+        "observado": 24.698235840297123,
+        "previsto": 15.205040855524366,
+        "publico": "Mensal",
+        "segmento": "Corredor de longa distância"
+      },
+      {
+        "cor": "#D9682B",
+        "observado": 15.339966832504146,
+        "previsto": 11.780233091399666,
+        "publico": "Anual",
+        "segmento": "Corredor de longa distância"
+      },
+      {
+        "cor": "#E39A3B",
+        "observado": 20.490367775831874,
+        "previsto": 14.951752976159874,
+        "publico": "Mensal",
+        "segmento": "Corredor de 10 km"
+      },
+      {
+        "cor": "#E39A3B",
+        "observado": 14.34173669467787,
+        "previsto": 10.403789252770489,
+        "publico": "Anual",
+        "segmento": "Corredor de 10 km"
+      },
+      {
+        "cor": "#C08000",
+        "observado": 17.875544986127625,
+        "previsto": 14.494402381775688,
+        "publico": "Mensal",
+        "segmento": "Corredor de 5 km"
+      },
+      {
+        "cor": "#C08000",
+        "observado": 12.854609929078014,
+        "previsto": 9.540930959813327,
+        "publico": "Anual",
+        "segmento": "Corredor de 5 km"
+      },
+      {
+        "cor": "#3A5BD9",
+        "observado": 18.587786259541986,
+        "previsto": 15.838002149604296,
+        "publico": "Mensal",
+        "segmento": "Ciclista"
+      },
+      {
+        "cor": "#3A5BD9",
+        "observado": 15.527950310559005,
+        "previsto": 11.27064768613926,
+        "publico": "Anual",
+        "segmento": "Ciclista"
+      },
+      {
+        "cor": "#00876A",
+        "observado": 16.219369894982496,
+        "previsto": 15.276592090060623,
+        "publico": "Mensal",
+        "segmento": "Caminhante"
+      },
+      {
+        "cor": "#00876A",
+        "observado": 11.28084606345476,
+        "previsto": 9.940289308431998,
+        "publico": "Anual",
+        "segmento": "Caminhante"
+      },
+      {
+        "cor": "#5B6B7A",
+        "observado": 16.19631901840491,
+        "previsto": 12.298927858451671,
+        "publico": "Mensal",
+        "segmento": "Força"
+      },
+      {
+        "cor": "#5B6B7A",
+        "observado": 10.500807754442649,
+        "previsto": 7.552897177251169,
+        "publico": "Anual",
+        "segmento": "Força"
+      },
+      {
+        "cor": "#7A8F2A",
+        "observado": 15.990375150388275,
+        "previsto": 11.718868811065509,
+        "publico": "Mensal",
+        "segmento": "Estúdio"
+      },
+      {
+        "cor": "#7A8F2A",
+        "observado": 9.911921597816647,
+        "previsto": 7.3129274657241226,
+        "publico": "Anual",
+        "segmento": "Estúdio"
+      },
+      {
+        "cor": "#6A4BC9",
+        "observado": 14.665942422596414,
+        "previsto": 11.393017584571401,
+        "publico": "Mensal",
+        "segmento": "Treina em companhia"
+      },
+      {
+        "cor": "#6A4BC9",
+        "observado": 8.516129032258064,
+        "previsto": 7.443222636822528,
+        "publico": "Anual",
+        "segmento": "Treina em companhia"
+      },
+      {
+        "cor": "#1C86B8",
+        "observado": 38.37953091684435,
+        "previsto": 30.69750378157479,
+        "publico": "Mensal",
+        "segmento": "Perdendo o ritmo"
+      },
+      {
+        "cor": "#1C86B8",
+        "observado": 14.592274678111588,
+        "previsto": 12.066342251643322,
+        "publico": "Anual",
+        "segmento": "Perdendo o ritmo"
+      },
+      {
+        "cor": "#C2417F",
+        "observado": 19.888268156424584,
+        "previsto": 18.35063527088024,
+        "publico": "Mensal",
+        "segmento": "Em pausa"
+      },
+      {
+        "cor": "#C2417F",
+        "observado": 10.901979956000977,
+        "previsto": 8.884365266908656,
+        "publico": "Anual",
+        "segmento": "Em pausa"
+      }
+    ],
+    "data-7c8b060aefead02f383533deb0056d38": [
+      {
+        "cor": "#1C86B8",
+        "observado": 38.37953091684435,
+        "previsto": 30.69750378157479,
+        "publico": "Mensal",
+        "segmento": "Perdendo o ritmo"
+      }
+    ],
+    "data-b298999689102e48fe9955ca296949d7": [
+      {
+        "x": 0.0,
+        "y": 0.0
+      },
+      {
+        "x": 41.4498933901919,
+        "y": 41.4498933901919
+      }
+    ]
+  },
+  "height": 205,
+  "layer": [
+    {
+      "data": {
+        "name": "data-b298999689102e48fe9955ca296949d7"
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "scale": {
+            "domain": [
+              0,
+              41.4498933901919
+            ],
+            "nice": false
+          },
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "y",
+          "scale": {
+            "domain": [
+              0,
+              41.4498933901919
+            ],
+            "nice": false
+          },
+          "type": "quantitative"
+        }
+      },
+      "mark": {
+        "color": "#4A5A68",
+        "strokeDash": [
+          4,
+          3
+        ],
+        "type": "line"
+      }
+    },
+    {
+      "data": {
+        "name": "data-5c98a28b955bc7be380eb809847c615b"
+      },
+      "encoding": {
+        "color": {
+          "field": "cor",
+          "legend": null,
+          "scale": null,
+          "type": "nominal"
+        },
+        "shape": {
+          "field": "publico",
+          "legend": {
+            "labelFontSize": 12,
+            "orient": "top",
+            "symbolFillColor": "#4A5A68",
+            "symbolStrokeColor": "#4A5A68",
+            "title": null
+          },
+          "scale": {
+            "domain": [
+              "Mensal",
+              "Anual"
+            ],
+            "range": [
+              "circle",
+              "square"
+            ]
+          },
+          "type": "nominal"
+        },
+        "x": {
+          "axis": {
+            "tickCount": 5
+          },
+          "field": "previsto",
+          "scale": {
+            "domain": [
+              0,
+              41.4498933901919
+            ],
+            "nice": false
+          },
+          "title": "Risco previsto em 30/09 (p̂ médio, %)",
+          "type": "quantitative"
+        },
+        "y": {
+          "axis": {
+            "tickCount": 5
+          },
+          "field": "observado",
+          "scale": {
+            "domain": [
+              0,
+              41.4498933901919
+            ],
+            "nice": false
+          },
+          "title": "Churn observado em 60 dias (%)",
+          "type": "quantitative"
+        }
+      },
+      "mark": {
+        "filled": true,
+        "opacity": 0.95,
+        "size": 95,
+        "type": "point"
+      }
+    },
+    {
+      "data": {
+        "name": "data-7c8b060aefead02f383533deb0056d38"
+      },
+      "encoding": {
+        "color": {
+          "field": "cor",
+          "legend": null,
+          "scale": null,
+          "type": "nominal"
+        },
+        "text": {
+          "field": "segmento",
+          "type": "nominal"
+        },
+        "x": {
+          "field": "previsto",
+          "scale": {
+            "domain": [
+              0,
+              41.4498933901919
+            ],
+            "nice": false
+          },
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "observado",
+          "scale": {
+            "domain": [
+              0,
+              41.4498933901919
+            ],
+            "nice": false
+          },
+          "type": "quantitative"
+        }
+      },
+      "mark": {
+        "align": "right",
+        "dx": -9,
+        "dy": -9,
+        "fontSize": 12,
+        "fontWeight": 600,
+        "type": "text"
+      }
+    },
+    {
+      "data": {
+        "name": "data-231e7d954a763b30cff0342af5b7692d"
+      },
+      "encoding": {
+        "color": {
+          "field": "cor",
+          "legend": null,
+          "scale": null,
+          "type": "nominal"
+        },
+        "text": {
+          "field": "segmento",
+          "type": "nominal"
+        },
+        "x": {
+          "field": "previsto",
+          "scale": {
+            "domain": [
+              0,
+              41.4498933901919
+            ],
+            "nice": false
+          },
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "observado",
+          "scale": {
+            "domain": [
+              0,
+              41.4498933901919
+            ],
+            "nice": false
+          },
+          "type": "quantitative"
+        }
+      },
+      "mark": {
+        "align": "right",
+        "dx": -9,
+        "dy": 13,
+        "fontSize": 12,
+        "fontWeight": 600,
+        "type": "text"
+      }
+    }
+  ],
+  "width": 226
+}

@@ -1,9 +1,9 @@
 # Model card · risco de churn da Vitaliza (S10)
 
-**Autoria:** Grupo 13 · MBA em IA e Dados · Inteli · Módulo 2.
-**Versão:** S10, 07/11/2026 (com a deduplicação app × relógio, decisão 69, e a revisão do Grupo 13).
-**Responsável:** trilha de tecnologia do Grupo 13 (Felipe Cordeiro).
-**Fonte única dos números:** `outputs/results.json`. Todo número traz a chave entre parênteses. Os prefixos de seção (`backtest.`, `treino_final.`, `politica.`, `genai.`, `campanha.`, `torneio_risco.`, `extracao_torneio.`, `experimentos.`, `roi.`, `base.`) são os blocos desse arquivo.
+**Autoria:** Grupo 12 (Felipe Cordeiro · Luca Gatti · João Henrique Leão · Allan Serapião) · MBA em IA e Dados · Inteli · Módulo 2.
+**Versão:** S10, 09/11/2026 (com a deduplicação app × relógio, decisão 69, a revisão do Grupo 12 e a seção 9b de segmentos e risco, decisões 78 a 82).
+**Responsável:** trilha de tecnologia do Grupo 12 (Felipe Cordeiro).
+**Fonte única dos números:** `outputs/results.json`. Todo número traz a chave entre parênteses. Os prefixos de seção (`backtest.`, `treino_final.`, `politica.`, `genai.`, `campanha.`, `torneio_risco.`, `extracao_torneio.`, `experimentos.`, `roi.`, `base.`, `segmentos.`, `plano_s10.`) são os blocos desse arquivo.
 
 > **Status:** notebooks 01–15 fechados e re-rodados com a dedup (09 e 13 não: decisão 71). A única pendência é do Felipe: conferir 10 rótulos (seção 10, item 1, em `NOTAS_REVISAO_FELIPE.md`).
 
@@ -276,6 +276,78 @@ Fontes: `backtest.vars_texto.taxa_rotulo_treino_val`, `backtest.vars_texto.preva
   - Fonte: `backtest.shap_global`. As 4 estão entre as 16 de maior peso, de 27.
 - **Canal de cobrança:** mesma regra; ganho de +0,004 [0,002; 0,006] (`backtest.canal.dif_auc`, `backtest.canal.dif_auc_ic`). Entra (decisão 39).
 - **Posts de "intenção de sair":** **não** entram. Vêm depois do desligamento: 93% em `texto.posts_intencao_depois_desligar_pct`. São eco, não sinal.
+
+## 9b. Segmentos e risco (segmentação v3 e tempo de casa, decisões 78 a 84)
+
+**Por que existe.** No feedback da aula de 09/11, o professor apontou que persona e segmentação de risco deveriam ser parecidas. A v3 mantém as 4 personas como nível 1 e abre "Rotina firme" por modalidade principal e a corrida por tipo de corredor: 11 segmentos, os mesmos no Report da S5, no Plano, no app e aqui. O segmento **não entra no score**: é camada de leitura (onde o risco mora) e de mensagem (gancho e tom).
+
+**Como o score se distribui por segmento** (carteira de 30/09; churn observado em 60 dias nos cortes de jan a mai/26)
+
+| Segmento | n | Faixa | p̂ médio P1 | p̂ médio P2 | p̂ ÷ público | No terço de maior p̂ | Churn observado P1 | Churn observado P2 |
+|---|---|---|---|---|---|---|---|---|
+| Corredor de prova | 354 | alto | 26,5% | 17,1% | 1,84 | 59% | 37,2% | 23,9% |
+| Corredor de longa distância | 532 | alto | 15,2% | 11,8% | 1,17 | 50% | 24,7% | 15,3% |
+| Corredor de 10 km | 2.106 | médio | 15,0% | 10,4% | 1,08 | 44% | 20,5% | 14,3% |
+| Corredor de 5 km | 911 | médio | 14,5% | 9,5% | 1,01 | 40% | 17,9% | 12,9% |
+| Ciclista | 1.048 | alto | 15,8% | 11,3% | 1,15 | 49% | 18,6% | 15,5% |
+| Caminhante | 1.252 | médio | 15,3% | 9,9% | 1,06 | 41% | 16,2% | 11,3% |
+| Força | 458 | baixo | 12,3% | 7,6% | 0,84 | 18% | 16,2% | 10,5% |
+| Estúdio | 4.144 | baixo | 11,7% | 7,3% | 0,80 | 16% | 16,0% | 9,9% |
+| Treina em companhia | 777 | baixo | 11,4% | 7,4% | 0,79 | 22% | 14,7% | 8,5% |
+| Perdendo o ritmo | 863 | alto | 30,7% | 12,1% | 1,67 | 61% | 38,4% | 14,6% |
+| Em pausa | 2.308 | médio | 18,4% | 8,9% | 0,99 | 38% | 19,9% | 10,9% |
+
+Fontes: `segmentos.lista[]` (`n`, `faixa`, `p_P1`, `p_P2`, `lift`, `mapa_faixa.alto`, `churn_hist_P1.taxa`, `churn_hist_P2.taxa`). Faixa: alto se p̂ do segmento ÷ p̂ do público ≥ 1,15, baixo se ≤ 0,90 (`segmentos.regras`).
+
+- **Variação do score explicada pelos grupos (η²):** no mensal, 9,7% com as 4 personas e 17,9% com os 11 segmentos; no anual, 1,0% e 8,5% (`segmentos.alinhamento.eta2_score`).
+- **Previsto × observado por segmento:** correlação de postos de 0,95 nos 22 pares segmento × público (0,84 no P1 e 0,95 no P2; `segmentos.previsto_x_observado_spearman`). O segmento não é independente do churn: χ² com p < 0,001 e V de Cramér de 0,12 no P1 e 0,09 no P2 (`segmentos.independencia`), associação fraca.
+- **Concentração:** os 4 segmentos de faixa alta são 18,1% de P1 + P2, 28,6% do terço de maior risco e 24,6% do valor em risco (`segmentos.alinhamento.concentracao`); na fila única por p̂, são 58% dos 300 primeiros e 37% dos 1.500 (`plano_s10.segmentos.topo_fila`).
+- **O score ordena dentro do segmento:** o terço de maior p̂ rende 4,8 vezes o ganho por contato do terço de menor p̂ (mediana entre segmentos e públicos; `plano_s10.segmentos.razao_terco_mediana`).
+
+**Segundo eixo: a fase de tempo de casa (decisão 84).** O segmento diz o que a pessoa faz; a fase diz há quanto tempo ela é assinante (tempo da assinatura vigente no corte: até 6 meses, de 6 a 24 meses, 24 meses ou mais). O tempo de casa **já é variável do score**, a de maior peso (SHAP médio de 0,283, `backtest.shap_global.x_tempo_casa_meses`); por isso a regra π não muda. A fase é camada de leitura, de prioridade dentro do segmento e de tom.
+
+| Fase | n em 30/09 | % da base | % do valor em risco | p̂ médio P1 | p̂ médio P2 | Churn observado P1 | Churn observado P2 | Dos 300 primeiros da fila |
+|---|---|---|---|---|---|---|---|---|
+| Chegando (até 6 meses) | 5.138 | 35% | 49% | 17,7% | 11,0% | 22,1% | 14,8% | 77% |
+| Firmando (6 a 24 meses) | 7.681 | 52% | 45% | 12,7% | 9,9% | 16,2% | 12,5% | 23% |
+| Veterano (2 anos ou mais) | 1.934 | 13% | 6% | 6,8% | 4,6% | 9,4% | 6,4% | 1% |
+
+Fontes: `segmentos.tempo_de_casa.hoje_0930`, `segmentos.tempo_de_casa.fase_publico` (cortes de jan a mai/26), `plano_s10.segmentos.fases.por_fase.*.pct_top_300`.
+
+- **Quem chega sai mais:** 2,4 vezes a taxa do veterano no mensal e 2,3 no anual (`segmentos.tempo_de_casa.razao_chegando_veterano`).
+- **Os dois eixos somam:** a variação do score explicada vai de 17,9% (segmento) para 31,3% (segmento × fase) no mensal, e de 8,5% para 20,1% no anual; a fase sozinha explica 13,7% e 10,4% (`segmentos.tempo_de_casa.eta2_score`).
+- **Como modelo ingênuo:** AUC de 0,582 [0,553; 0,615] só com a fase, 0,566 só com o segmento e 0,600 [0,569; 0,634] com a tabela segmento × fase, contra 0,688 do LightGBM (`segmentos.tempo_de_casa.auc_oot`). Os ICs dos ingênuos se sobrepõem.
+- **O segmento continua separando o risco dentro da fase** entre quem está chegando (correlação de postos de 0,99 com o ranking geral no P1, 11 segmentos com leitura), menos entre veteranos (0,33, 8 segmentos; `segmentos.tempo_de_casa.ranking_dentro_da_fase`).
+- **Cuidado com o Corredor de prova:** 95% dele está na fase Chegando. Comparado na mesma fase, ainda sai mais: 38,1% contra 23,8% dos demais corredores chegando no mensal (`segmentos.tempo_de_casa.corredor_de_prova`).
+- **Intervenção por fase [H]:** gancho de formação de hábito e primeira meta para quem chega; reconhecimento e novidade, com menos contatos, para o veterano (`mensagens.BRIEFING_FASE`). É hipótese: o E1 é lido por fase, com MDE de 4,7, 4,0 e 5,3 p.p. (`plano_s10.segmentos.fases.por_fase.*.e1_mde_pp`).
+- **No prompt:** `contexto_modelo` leva `fase_tempo_de_casa` e `orientacao_da_fase` na geração ao vivo, como contexto; o guardrail barra a fase usada como rótulo, e citar o tempo de casa ("14 meses de Vitaliza") segue permitido.
+- **Limitações da fase:** Tempo de casa é o da assinatura vigente: quem saiu e voltou recomeça a contagem. O corredor de prova é quase todo de assinantes chegando (o objetivo com data vem do cadastro): parte do seu risco é risco de recém-chegado. Células segmento × fase com menos de 100 pessoas ficam sem leitura.
+
+**A tabela de segmentos como modelo ingênuo** (mesmo teste fora do tempo: controle de 31/07, IPW)
+
+| Modelo | AUC [IC95%] | Parte do ganho do LightGBM sobre 0,5 |
+|---|---|---|
+| Só o público (plano) | 0,541 [0,513; 0,571] | 22% |
+| 4 personas (v2) | 0,549 [0,518; 0,581] | 26% |
+| 11 segmentos (v3) | 0,566 [0,535; 0,601] | 35% |
+| LightGBM calibrado | 0,688 [0,657; 0,720] | 100% |
+
+Fonte: `segmentos.alinhamento.auc_oot`. Leitura: a taxa histórica do segmento ordena melhor que a persona, mas fica longe do modelo; os ICs dos três modelos ingênuos se sobrepõem, então a diferença entre eles é sinal, não prova. O segmento explica e orienta a conversa; a fila continua sendo ordenada pelo score.
+
+**Variáveis de esporte testadas e deixadas fora do score (decisão 81).** Mesma regra pré-registrada da seção 9. Com modalidade principal, longão e km por semana (`segmentos.esporte_no_modelo.variaveis`), a AUC na validação vai de 0,674 para 0,673: diferença de −0,001 [−0,004; 0,002], n = 11.965 (`segmentos.esporte_no_modelo`). O IC inclui zero: **não entram**. O modelo já captura o esporte por "% de treinos ao ar livre" e pelo objetivo com data.
+
+**Uso na GenAI (decisão 82).** `mensagens.contexto_modelo` leva `segmento_v3` e `gancho_do_segmento` ao prompt da geração ao vivo, como contexto que nunca pode ser citado; o guardrail `jargao_dados` barra os nomes de segmento. As 6.056 mensagens pré-geradas não foram refeitas (zero chamadas de API nesta máquina): usam o tom da persona do nível 1, que não mudou, e a chave do cache é a mesma (`tests/test_segmentos.py`).
+
+**Limitações dos segmentos**
+
+- Modalidade principal não é modalidade única: ela concentra cerca de 60% dos treinos da pessoa.
+- O objetivo com data vem de regex sobre o onboarding; não distingue prova de corrida de outro compromisso.
+- Cortes de 8 e 16 km são escolha de leitura (5 km, 10 km, longa); a árvore de decisão sugere corte próximo de 11 km.
+- Churn por segmento é descritivo: aponta onde o risco mora, não a causa. Os drivers levam a marca [H].
+- A resposta à campanha por modalidade é exploratória e fica para o experimento E1 confirmar.
+- O ranking de churn por segmento varia entre cortes: correlação de postos de 0,65 no P1 (`segmentos.estabilidade_ranking_P1_spearman`).
+- A leitura do E1 por segmento não tem poder numa onda só: o menor efeito detectável vai de 4,3 a 19,4 p.p. (`plano_s10.segmentos.por_id.*.P1.e1_mde_pp`, taxa-base × lift [H]). A decisão sai do E1 inteiro.
+- "Perdendo o ritmo" no anual ativo teve sinal contrário ao desafio em agosto, com n < 100 por braço (`segmentos.campanha_modalidade`, sem leitura). A regra π segue o estrato e contata esse grupo; o holdout o lê primeiro.
 
 ## 10. Limitações
 

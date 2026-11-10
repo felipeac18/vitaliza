@@ -476,7 +476,7 @@ B.churn = (c, R, t0, D, bt) => {
   cards.forEach(([mk, big, txt], i) => { const cd = E('div', 'card', R, { left: '1250px', top: (350 + i * 192) + 'px', width: '574px', height: '172px' });
     E('div', 'num', cd, { fontSize: '64px', lineHeight: '1', color: i === 2 ? C.risco : C.ink }, big); E('div', 't28 mut', cd, { marginTop: '10px' }, txt);
     entra(cd, bt(mk, 0.3 + i * 0.2) - 0.2, { dx: 80, dy: 0 }); });
-  // contexto de mercado (revisão do Grupo 13): LTV do mensal ≈ 2,3× o CAC
+  // contexto de mercado (revisão do Grupo 12): LTV do mensal ≈ 2,3× o CAC
   const mk = RES.mercado;
   if (mk && c.marcas && c.marcas.ltv != null) {
     const lt = E('div', 'abs t28', R, { left: '1250px', top: '918px', padding: '4px 18px', borderRadius: '12px', background: C.vitalSoft, color: C.ink, whiteSpace: 'nowrap' },
@@ -570,7 +570,7 @@ B.personas = (c, R, t0, D, bt) => {
     E('div', 't36 b', l, null, `<span style="color:${PCOL[k]}">${GL[k]}</span> ${p.nome}`);
     E('div', 't28 mut', l, null, `${pct(p.pct_0930, 0)} · ${nf(p.n_0930)} · ${nf(p.medias_features_0731.dias_ativos_mes, 1)} dias ativos/mês`);
     entra(l, tps[k] - 0.3, { dx: -40, dy: 0 }); });
-  // quadro de segmento útil (revisão do Grupo 13): critérios atendidos por persona, de 5
+  // quadro de segmento útil (revisão do Grupo 12): critérios atendidos por persona, de 5
   const su = RES.clusters.segmento_util;
   if (su && c.marcas && c.marcas.util != null) {
     const tu = bt('util', 0.75);
@@ -763,7 +763,7 @@ B.fusos = (c, R, t0, D, bt) => {
   const ok = q.inventario.filter((f) => f.bate).length;
   const it = E('div', 'abs t30', R, { left: (96 + q.inventario.length * 56 + 20) + 'px', top: '298px' }, `<b>${ok} de ${q.inventario.length}</b> arquivos batem com o dicionário`);
   entra(it, t0 + 0.6, { dx: 30, dy: 0 });
-  // dedup app × relógio (revisão do Grupo 13): só possível depois de pôr o Garmin em horário de Brasília
+  // dedup app × relógio (revisão do Grupo 12): só possível depois de pôr o Garmin em horário de Brasília
   const dd = q.dedup_atividades;
   if (dd && c.marcas && c.marcas.dedup != null) {
     const tDd = bt('dedup', 0.78);
@@ -977,7 +977,7 @@ B.clusters = (c, R, t0, D, bt) => {
   const kc = E('div', 'abs t28 mut', R, { left: '96px', top: '300px' }, 'k-means: centróides (anéis) e pontos'); entra(kc, t0 + 1.6);
   const nomes = [[0, merged[0]], [1, cent5[0]], [2, cent5[2]], [3, cent5[4]]];
   nomes.forEach(([p, [x, y]]) => { const l = E('div', 'abs t28 b', R, { left: (x - 140) + 'px', top: (y + (p === 0 ? 120 : 60)) + 'px', width: '280px', textAlign: 'center', color: PCOL[p] }, `${GL[p]} ${PERS[p].nome}`); entra(l, tF + 1.2 + p * 0.15, { dy: 10 }); });
-  // cotovelo + silhueta por k (revisão do Grupo 13): barras = silhueta; linha = inércia (cotovelo)
+  // cotovelo + silhueta por k (revisão do Grupo 12): barras = silhueta; linha = inércia (cotovelo)
   const cv = cl5.cotovelo, est = cl5.v2.estabilidade.por_k, ks = cv ? cv.k : cl5.k_testados, BY = cv ? 620 : 600, SCs = (cv ? 180 : 230) / 0.35;
   const sil = (k) => (cv ? cv.silhueta[k] : cl5.silhuetas[k]), PX = cv ? 100 : 115, BW = cv ? 72 : 80;
   const hd = E('div', 'abs t28 mut', R, { left: '1110px', top: '290px' }, cv ? 'silhueta (barras) e inércia (linha) por k' : 'silhueta por k'); entra(hd, tK - 0.3);

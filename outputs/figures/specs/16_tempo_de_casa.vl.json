@@ -1,0 +1,312 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+  "config": {
+    "axis": {
+      "domainColor": "#DCE3DF",
+      "gridColor": "#DCE3DF",
+      "labelColor": "#4A5A68",
+      "labelFont": "Archivo",
+      "labelFontSize": 12,
+      "tickColor": "#DCE3DF",
+      "titleColor": "#4A5A68",
+      "titleFont": "Archivo",
+      "titleFontSize": 12,
+      "titleFontWeight": 600
+    },
+    "background": "#FFFFFF",
+    "font": "Archivo",
+    "header": {
+      "labelColor": "#0D1B2A",
+      "labelFont": "Archivo",
+      "labelFontSize": 13,
+      "titleFontSize": 13
+    },
+    "legend": {
+      "labelColor": "#0D1B2A",
+      "labelFont": "Archivo",
+      "labelFontSize": 12,
+      "titleColor": "#4A5A68",
+      "titleFont": "Archivo",
+      "titleFontSize": 12
+    },
+    "range": {
+      "category": [
+        "#00876A",
+        "#C43B15",
+        "#3A5BD9",
+        "#8A939C"
+      ]
+    },
+    "text": {
+      "color": "#0D1B2A",
+      "font": "Archivo",
+      "fontSize": 12
+    },
+    "title": {
+      "anchor": "start",
+      "color": "#0D1B2A",
+      "font": "Archivo",
+      "fontSize": 18,
+      "fontWeight": 700,
+      "subtitleColor": "#4A5A68",
+      "subtitleFontSize": 13
+    },
+    "view": {
+      "stroke": null
+    }
+  },
+  "data": {
+    "name": "data-c4fd2deaa257ff810a48e3afd66e8f62"
+  },
+  "datasets": {
+    "data-c4fd2deaa257ff810a48e3afd66e8f62": [
+      {
+        "faixa": "até 1 mês",
+        "ic_hi": 0.231769067280321,
+        "ic_lo": 0.2046916868840493,
+        "n": 3570,
+        "publico": "Mensal (P1)",
+        "taxa": 0.21792717086834734
+      },
+      {
+        "faixa": "1 a 3 meses",
+        "ic_hi": 0.2257566051481048,
+        "ic_lo": 0.2042736043188193,
+        "n": 5614,
+        "publico": "Mensal (P1)",
+        "taxa": 0.2148200926255789
+      },
+      {
+        "faixa": "3 a 6 meses",
+        "ic_hi": 0.24096542215734862,
+        "ic_lo": 0.2193428074585173,
+        "n": 5818,
+        "publico": "Mensal (P1)",
+        "taxa": 0.22997593674802339
+      },
+      {
+        "faixa": "6 a 12 meses",
+        "ic_hi": 0.182583883028885,
+        "ic_lo": 0.1639013594369894,
+        "n": 6299,
+        "publico": "Mensal (P1)",
+        "taxa": 0.17304334021273218
+      },
+      {
+        "faixa": "1 a 2 anos",
+        "ic_hi": 0.1602486673638903,
+        "ic_lo": 0.14169140039446046,
+        "n": 5712,
+        "publico": "Mensal (P1)",
+        "taxa": 0.15073529411764705
+      },
+      {
+        "faixa": "2 anos ou mais",
+        "ic_hi": 0.10551660603841785,
+        "ic_lo": 0.08358586970650807,
+        "n": 2724,
+        "publico": "Mensal (P1)",
+        "taxa": 0.09397944199706314
+      },
+      {
+        "faixa": "até 1 mês",
+        "ic_hi": 0.13275823989037547,
+        "ic_lo": 0.10573580884310266,
+        "n": 2201,
+        "publico": "Anual ligado (P2)",
+        "taxa": 0.1185824625170377
+      },
+      {
+        "faixa": "1 a 3 meses",
+        "ic_hi": 0.16266255453497416,
+        "ic_lo": 0.1404762181355795,
+        "n": 4007,
+        "publico": "Anual ligado (P2)",
+        "taxa": 0.1512353381582231
+      },
+      {
+        "faixa": "3 a 6 meses",
+        "ic_hi": 0.16965888961392617,
+        "ic_lo": 0.14887274632033143,
+        "n": 4755,
+        "publico": "Anual ligado (P2)",
+        "taxa": 0.1589905362776025
+      },
+      {
+        "faixa": "6 a 12 meses",
+        "ic_hi": 0.16189574263896192,
+        "ic_lo": 0.14510753787503797,
+        "n": 7077,
+        "publico": "Anual ligado (P2)",
+        "taxa": 0.1533135509396637
+      },
+      {
+        "faixa": "1 a 2 anos",
+        "ic_hi": 0.1050407111219471,
+        "ic_lo": 0.09170252955342825,
+        "n": 7650,
+        "publico": "Anual ligado (P2)",
+        "taxa": 0.09816993464052287
+      },
+      {
+        "faixa": "2 anos ou mais",
+        "ic_hi": 0.07108646222783094,
+        "ic_lo": 0.05737814083011816,
+        "n": 4899,
+        "publico": "Anual ligado (P2)",
+        "taxa": 0.06389058991630946
+      }
+    ]
+  },
+  "height": 300,
+  "layer": [
+    {
+      "encoding": {
+        "color": {
+          "field": "publico",
+          "legend": {
+            "orient": "top",
+            "title": null
+          },
+          "scale": {
+            "range": [
+              "#3A5BD9",
+              "#C43B15"
+            ]
+          },
+          "type": "nominal"
+        },
+        "x": {
+          "axis": {
+            "labelAngle": 0,
+            "labelFontSize": 12
+          },
+          "field": "faixa",
+          "sort": [
+            "até 1 mês",
+            "1 a 3 meses",
+            "3 a 6 meses",
+            "6 a 12 meses",
+            "1 a 2 anos",
+            "2 anos ou mais"
+          ],
+          "title": "Tempo de casa no corte",
+          "type": "nominal"
+        },
+        "y": {
+          "axis": {
+            "format": ".0%"
+          },
+          "field": "taxa",
+          "scale": {
+            "domain": [
+              0,
+              0.28
+            ]
+          },
+          "title": "Saída em 60 dias",
+          "type": "quantitative"
+        }
+      },
+      "mark": {
+        "strokeWidth": 3,
+        "type": "line"
+      }
+    },
+    {
+      "encoding": {
+        "color": {
+          "field": "publico",
+          "legend": {
+            "orient": "top",
+            "title": null
+          },
+          "scale": {
+            "range": [
+              "#3A5BD9",
+              "#C43B15"
+            ]
+          },
+          "type": "nominal"
+        },
+        "x": {
+          "axis": {
+            "labelAngle": 0,
+            "labelFontSize": 12
+          },
+          "field": "faixa",
+          "sort": [
+            "até 1 mês",
+            "1 a 3 meses",
+            "3 a 6 meses",
+            "6 a 12 meses",
+            "1 a 2 anos",
+            "2 anos ou mais"
+          ],
+          "title": "Tempo de casa no corte",
+          "type": "nominal"
+        },
+        "y": {
+          "field": "taxa",
+          "type": "quantitative"
+        }
+      },
+      "mark": {
+        "filled": true,
+        "size": 90,
+        "type": "point"
+      }
+    },
+    {
+      "encoding": {
+        "color": {
+          "field": "publico",
+          "legend": {
+            "orient": "top",
+            "title": null
+          },
+          "scale": {
+            "range": [
+              "#3A5BD9",
+              "#C43B15"
+            ]
+          },
+          "type": "nominal"
+        },
+        "x": {
+          "axis": {
+            "labelAngle": 0,
+            "labelFontSize": 12
+          },
+          "field": "faixa",
+          "sort": [
+            "até 1 mês",
+            "1 a 3 meses",
+            "3 a 6 meses",
+            "6 a 12 meses",
+            "1 a 2 anos",
+            "2 anos ou mais"
+          ],
+          "title": "Tempo de casa no corte",
+          "type": "nominal"
+        },
+        "y": {
+          "field": "ic_lo",
+          "type": "quantitative"
+        },
+        "y2": {
+          "field": "ic_hi"
+        }
+      },
+      "mark": {
+        "strokeWidth": 2,
+        "type": "rule"
+      }
+    }
+  ],
+  "title": {
+    "subtitle": "Saída em 60 dias por tempo de casa, cortes de jan a mai/26, IC95%",
+    "text": "Quem passa dos seis meses sai cada vez menos"
+  },
+  "width": 620
+}

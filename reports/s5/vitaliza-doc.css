@@ -39,3 +39,8 @@ tr.strong td { font-weight: 700; }
 figure { margin: 0; }
 figure svg { max-width: 100%; height: auto; display: block; }
 .route { position: absolute; pointer-events: none; }
+/* segmentação em três níveis (09/11): faixa de risco do segmento */
+.pill.alto { background: var(--data-risco); color: #fff; }
+.pill.medio { background: var(--sol); color: var(--ink); }
+.pill.baixo { background: var(--data-retencao); color: #fff; }
+.dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; flex: none; }

@@ -9,58 +9,31 @@
 {% set KP = "plano_s10.kpis_retencao.publicos." %}
 {% set KT = "plano_s10.kpis_retencao.total." %}
 <section class="page">
-  {{ head("Monitoramento · 1/2 · KPIs de retenção e ROI",
+  {{ head("Monitoramento · KPIs de retenção, guardrails e gates",
     "A onda tem meta de " ~ n(R(KT ~ "saidas_evitadas")) ~ " saídas evitadas, uplift de " ~ ppv(-R(KT ~ "uplift_pp")) ~ ", payback no mês " ~ R("roi.payback_meses.base") ~ " e LTV de 12 meses de " ~ brl(R(KP ~ "P2_ativo.ltv_12m_brl")) ~ " a " ~ brl(R(KP ~ "P1_desafio.ltv_12m_brl")) ~ " por retido",
-    "Cada KPI tem a meta do cenário base, o jeito de medir contra o holdout e o gate que pausa ou escala.") }}
+    "Cada KPI tem a meta do cenário base, o jeito de medir contra o holdout e o gate que pausa ou escala; a leitura por segmento alimenta a próxima onda.") }}
   <div class="body">
     <table class="tn">
       <tr><th>KPI</th><th class="r">Meta (base)</th><th>Como medir</th><th>Gate · ação</th></tr>
       <tr><td><b>Saídas evitadas</b> em 2 meses (P1 + P2 ativo)</td><td class="r">{{ n(R(KT ~ "saidas_evitadas")) }} de {{ n(R(KT ~ "saidas_sem_contato")) }}</td><td>(taxa do holdout − taxa do tratado) × contatados</td><td>Abaixo de zero em 2 ondas seguidas: pausa a π <span class="hm">[H]</span></td></tr>
       <tr><td><b>Uplift</b> · P1 com desafio</td><td class="r">{{ ppv(R(KP ~ "P1_desafio.uplift_pp")) }}</td><td>saída de {{ pct(R(KP ~ "P1_desafio.taxa_sem_contato")) }} para {{ pct(R(KP ~ "P1_desafio.taxa_com_contato")) }}, contra o holdout</td><td>Menor efeito detectável por onda: {{ ppv(-R("experimentos.holdout.desenhos.0.mde_pp")) }}; leitura em {{ n(R("experimentos.holdout.desenhos.0.ondas_para_80pct")) }} ondas</td></tr>
       <tr><td><b>Uplift</b> · P2 ativo com desafio</td><td class="r">{{ ppv(R(KP ~ "P2_ativo.uplift_pp")) }}</td><td>desligamento de {{ pct(R(KP ~ "P2_ativo.taxa_sem_contato")) }} para {{ pct(R(KP ~ "P2_ativo.taxa_com_contato")) }}</td><td>Menor efeito detectável: {{ ppv(-R("experimentos.holdout.desenhos.1.mde_pp")) }}; leitura em {{ n(R("experimentos.holdout.desenhos.1.ondas_para_80pct")) }} ondas</td></tr>
-      <tr><td><b>Uplift</b> · cupom no E1-B</td><td class="r">{{ ppv(R(KP ~ "P1_cupom_E1B.uplift_pp")) }}</td><td>braço B contra o A, no sorteio do E1</td><td>Vira regra só pelo gate de valor esperado (semana {{ num(R("experimentos.e1.duracao.semanas")) }})</td></tr>
-      <tr><td><b>Retenções que persistem</b> (× φ)</td><td class="r">{{ n(R(KT ~ "retidos_12m")) }}</td><td>retidos que seguem pagantes em 6 e 12 meses, contra o holdout</td><td>φ abaixo de {{ num(P("persistencia_phi.faixa.pessimista"), 2) }} (pessimista): revisar o valor de reter</td></tr>
+      <tr><td><b>Churn e uplift por segmento</b> ({{ n(R("segmentos.n_segmentos")) }})</td><td class="r">previsto × observado: {{ num(R("segmentos.previsto_x_observado_spearman.todos"), 2) }}</td><td>tratado − holdout em cada segmento; ordem prevista × observada</td><td>Sinal contrário em 2 ondas leva o segmento a "deixar quieto"; a ficha (gancho e driver) é revista a cada onda <span class="hm">[H]</span></td></tr>
       <tr><td><b>LTV de 12 meses</b> de um retido</td><td class="r">P1 {{ brl(R(KP ~ "P1_desafio.ltv_12m_brl")) }} · P2 {{ brl(R(KP ~ "P2_ativo.ltv_12m_brl")) }}</td><td>margem × meses que o retido paga (φ e k medidos no holdout)</td><td>Saída de quem foi retido acima de {{ pct(P("churn_pos_retencao_k.faixa.pessimista")) }} ao mês: rever o LTV</td></tr>
       <tr><td><b>Payback</b> de caixa</td><td class="r">mês {{ R("roi.payback_meses.base") }}</td><td>caixa acumulado da onda (mês 1 = outubro)</td><td>Passou de {{ n(P("horizonte_meses.valor")) }} meses: pausa e revisão <span class="hm">[H]</span></td></tr>
       <tr><td><b>Lucro da onda</b></td><td class="r">{{ mil(R("roi.lucro_cenarios_brl.base")) }}</td><td>lucro incremental por cliente, tratado − holdout</td><td>Em 6 meses, a faixa exclui perda maior que {{ brl(P("genai_mes.valor")) }}/mês de GenAI; senão, revisão</td></tr>
     </table>
-    <div class="grid3" style="margin-top:3mm">
-      {% for c in CEN %}
-      <div class="card {{ 'vital' if c == 'base' else '' }}"><div class="small"><b>{{ CENN[c] }}</b></div>
-        <div style="font:800 26px/1.1 var(--font-sans);font-stretch:80%" class="{{ cor(R('roi.lucro_cenarios_brl.' ~ c)) }}">{{ mil(R("roi.lucro_cenarios_brl." ~ c)) }}</div>
-        <div class="small">payback {{ ("no mês " ~ R("roi.payback_meses." ~ c)) if R("roi.payback_meses." ~ c) else "fora do horizonte" }} · chance de lucro {{ plucro(R("roi.p_lucro_positivo." ~ c)) }}</div></div>
-      {% endfor %}
-    </div>
-    <p class="small" style="margin-top:2mm">{{ R("plano_s10.kpis_retencao.nota") | limpa }}. O R (WhatsApp e ligação) não entra nas metas de uplift: o efeito só passa a contar se E2 ou E3 passarem no gate.</p>
-  </div>
-  {{ foot("results.json (plano_s10.kpis_retencao, roi.payback_meses, roi.lucro_cenarios_brl, roi.p_lucro_positivo, experimentos.holdout); premissas.json; reports/s10/Vitaliza_ROI_S10.xlsx (aba P&L e payback). Menor efeito detectável com 5% de erro e 80% de poder.") }}
-</section>
-
-<!-- 18 · KPIs e gates -->
-<section class="page">
-  {{ head("Monitoramento · 2/2 · guardrails e operação",
-    "Os guardrails medem o lucro com controle, não com modelo, e cada um tem um gate que pausa ou escala a política",
-    "Quem decide a escala é o holdout e os experimentos; o painel do CRM só avisa quando parar.") }}
-  <div class="body">
-    <table class="tn">
-      <tr><th>KPI</th><th class="r">Ponto de partida</th><th>Gate · ação</th></tr>
-      <tr><td><b>Lucro incremental por cliente</b> (tratado − holdout, IC95% agrupado)</td><td class="r">base {{ mil(R(CS ~ "lucro_cenarios_brl.base")) }} por onda (esperado)</td><td>Em 6 meses o IC exclui perda maior que {{ brl(P("genai_mes.valor")) }}/mês de GenAI; senão a π volta para revisão.</td></tr>
-            <tr><td><b>Caixa reservado ÷ teto de CRM</b></td><td class="r">{{ mil(R(CS ~ "resumo.custo_reservado_brl"), 2) }} ÷ {{ mil(R(CS ~ "resumo.orcamento_brl"), 0) }}; esperado {{ pct(R(CS ~ "uso_orcamento.fracao_orcamento_esperada_base"), 0) }}</td><td>Nunca acima do teto: o braço cupom é cortado por hash antes do sorteio.</td></tr>
-      <tr><td><b>WhatsApp · CS usados</b></td><td class="r">{{ n(R(CS ~ "resumo.whatsapp")) }}/{{ n(R(CS ~ "resumo.teto_whatsapp")) }} · {{ n(R(CS ~ "resumo.cs")) }}/{{ n(R(CS ~ "resumo.teto_cs")) }}</td><td>Teto mensal duro; CS só entra depois de um teste com efeito acima do custo.</td></tr>
-      <tr><td><b>P2 parado contatado</b></td><td class="r">0 de {{ n(R(CS ~ "resumo.por_fila_acao.deixar quieto | deixar quieto")) }}</td><td>Qualquer valor acima de zero interrompe o envio; é checagem do pipeline.</td></tr>
-      <tr><td><b>Resgate do cupom</b> (observado ÷ clique)</td><td class="r">clique {{ pct(R("campanha.taxa_clique_cupom")) }}; resgate não observado</td><td>{{ R(E1 ~ "guardrails.3") | limpa }}</td></tr>
-      <tr><td><b>Gate de valor esperado</b> (E1, E2, E3)</td><td class="r">taxa-base do E1 {{ pct(R(E1 ~ "taxa_base")) }}</td><td>{{ R("experimentos.gates.regra").split(";")[0].split(": ", 1)[1] | limpa }}; saída do braço cupom acima do desafio é guardrail.</td></tr>
-            <tr><td><b>Calibração e AUC do risco</b></td><td class="r">AUC {{ num(R("backtest.teste.lgbm.ipw.total.auc"), 3) }}; viés {{ num(R("backtest.calibracao_producao.oof_global.P1.vies_pp"), 1) }} · {{ num(R("backtest.calibracao_producao.oof_global.P2.vies_pp"), 1) }} p.p.</td><td>Platt refeito no controle a cada nova coorte rotulada (decisão 41); AUC abaixo do limite inferior do IC revisa o modelo.</td></tr>
-      <tr><td><b>GenAI</b>: reprovação nos guardrails · revisão humana</td><td class="r">{{ pct(1 - R("genai.pregeracao.aprovacao_1a"), 1) }} 1ª tent. · {{ pct(R("genai.pregeracao.revisar_humano"), 1) }} revisão · {{ pct(R("genai.pregeracao.taxa_template"), 1) }} template</td><td>{{ R(E2 ~ "guardrails.4").split(" A reprovação")[0] | limpa }} Alerta na 1ª tentativa, só para revisar o prompt.</td></tr>
+    <h2>Guardrails de operação</h2>
+    <table class="tn seg">
+      <tr><th>Guardrail</th><th class="r">Ponto de partida</th><th>Gate · ação</th></tr>
+      <tr><td><b>Caixa reservado ÷ teto de CRM</b></td><td class="r">{{ mil(R(CS ~ "resumo.custo_reservado_brl"), 2) }} ÷ {{ mil(R(CS ~ "resumo.orcamento_brl"), 0) }}</td><td>Nunca acima do teto: o braço cupom é cortado antes do sorteio.</td></tr>
+      <tr><td><b>WhatsApp · CS usados</b></td><td class="r">{{ n(R(CS ~ "resumo.whatsapp")) }}/{{ n(R(CS ~ "resumo.teto_whatsapp")) }} · {{ n(R(CS ~ "resumo.cs")) }}/{{ n(R(CS ~ "resumo.teto_cs")) }}</td><td>Teto mensal duro; só viram regra se E2 ou E3 passarem no gate.</td></tr>
+      <tr><td><b>Anual parado contatado</b></td><td class="r">0 de {{ n(R(CS ~ "resumo.por_fila_acao.deixar quieto | deixar quieto")) }}</td><td>Acima de zero interrompe o envio (checagem do pipeline).</td></tr>
+      <tr><td><b>Calibração e AUC do risco</b></td><td class="r">AUC {{ num(R("backtest.teste.lgbm.ipw.total.auc"), 3) }}</td><td>Platt refeito a cada coorte rotulada; AUC abaixo do IC revisa o modelo.</td></tr>
     </table>
-    <h2>Calendário de gates <span class="hm">[H]</span></h2>
-    <table>
-      <tr><td style="width:27mm"><b>Antes · dia 30</b></td><td>Sorteio e listas conferidos, teto de caixa; no dia 30, só guardrails (dano, opt-out, SRM), sem ler eficácia.</td></tr>
-      <tr><td><b>Semana {{ num(R(E1 ~ "duracao.semanas")) }}</b></td><td>Leitura de E1, E2 e E3 no gate de valor esperado; o que não passa fica como está (desafio no P1, R sem contato).</td></tr>
-            <tr><td><b>A cada 2 meses · 6 e 12</b></td><td>Holdout por onda, Platt refeito, r revisto; lucro por cliente com IC em 6 e 12 meses.</td></tr>
-    </table>
+    <p class="small" style="margin-top:1.5mm">Cenário base, carteira de 30/09; o R não entra nas metas de uplift. Calendário: guardrails no dia 30, sem ler eficácia; gate de valor esperado na semana {{ num(R(E1 ~ "duracao.semanas")) }}; holdout a cada onda e lucro com IC em 6 e 12 meses.</p>
   </div>
-  {{ foot("results.json (experimentos, politica.carteira_30_09, backtest, genai, campanha); decisões 41, 49, 53 e 54. Limites de guardrail citados do plano de experimentos (notebook 14); os marcados [H] são operacionais, sem base estatística no data room.") }}
+  {{ foot("results.json (plano_s10.kpis_retencao, plano_s10.segmentos, roi, experimentos.holdout, politica.carteira_30_09, backtest, genai); premissas.json; Vitaliza_ROI_S10.xlsx. Menor efeito detectável com 5% de erro e 80% de poder; gates marcados [H] são operacionais, sem base estatística no data room.") }}
 </section>
 
 <!-- 19 · Limitações e premissas -->
@@ -84,12 +57,12 @@
     <ul>
       <li><b>Estratos "achados", não pré-registrados.</b> O desafio no mensal é significativo sem ajuste (p = {{ num(R("campanha.mensal_desafio.p"), 3) }}) e <span class="nsv">n.s.</span> após Holm (p = {{ num(R("campanha.mensal_desafio.p_holm"), 2) }}); fica como padrão por custo marginal zero, e o E1 e o holdout confirmam.</li>
       <li><b>Cruzamento aponta suspeito, não causa.</b> O reajuste de 01/03 é o suspeito da alta de 2026 (diferença em diferenças), e "parado" é uma seleção: quem já decidiu sair pode ser o mais sensível à mensagem.</li>
-      <li><b>Siegel é implícito, e o teste fora do tempo é de um mês</b>, só com não tratados (peso IPW).</li>
-      <li><b>Rótulos de extração feitos por IA</b> às cegas (decisão 33), com {{ n(R("extracao_torneio.n")) }} casos; o Jev saiu descalibrado, e o limiar de revisão é operacional.</li>
-      <li><b>R fica fora do modelo</b> (a renovação já foi desligada): é ordenado por data de renovação; os {{ n(R("campanha.n_P2_parado_30_09")) }} parados da definição antiga viram {{ n(R("politica.dano_evitado.ponte_n.parados_todas_origens")) }} na definição por todas as origens.</li>
+      <li><b>Siegel é implícito; o teste fora do tempo é de um mês; rótulos de extração feitos por IA</b> às cegas (decisão 33), com {{ n(R("extracao_torneio.n")) }} casos; o Jev saiu descalibrado, e o limiar de revisão é operacional.</li>
+      <li><b>R fica fora do modelo</b> (a renovação já foi desligada): é ordenado por data de renovação.</li>
+      <li><b>Segmentos descrevem, não explicam.</b> {{ R("segmentos.limitacoes.0") }} O E1 por segmento não tem poder numa onda só.</li>
       <li><b>Saúde e LGPD:</b> lesão entra como variável do modelo e nunca no texto; o repositório não leva dados brutos e o app fica privado até o professor confirmar (decisão 32).</li>
     </ul>
-    <div class="callout"><b>O que não é afirmado:</b> que o desafio reduz churn por si (é a campanha de agosto, uma onda), que a persona tem efeito próprio, ou que a GenAI melhora a retenção. Cada um tem teste previsto.</div>
+    <div class="callout"><b>O que não é afirmado:</b> que o desafio reduz churn por si (é uma onda), que persona ou segmento têm efeito próprio, ou que a GenAI melhora a retenção. Cada um tem teste previsto.</div>
   </div>
-  {{ foot("premissas.json; results.json (campanha, backtest, politica, extracao_torneio); docs/model_card.md; decisoes.md (9, 14, 29, 32, 33, 34, 42 e 57). [H] = hipótese declarada, sem medida direta no data room.") }}
+  {{ foot("premissas.json; results.json (campanha, backtest, politica, extracao_torneio, segmentos.limitacoes); docs/model_card.md; decisoes.md (9, 14, 29, 32, 33, 34, 42 e 57). [H] = hipótese declarada, sem medida direta no data room.") }}
 </section>

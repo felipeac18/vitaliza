@@ -1,11 +1,11 @@
-"""Gera reports/s10/Vitaliza_ROI_S10.xlsx: modelo de ROI da regra π em 6 abas, com fórmulas vivas.
+"""Gera reports/s10/Vitaliza_ROI_S10.xlsx: modelo de ROI da regra π em 6 abas, com fórmulas vivas, e a aba Segmentos.
 
 Entradas (fonte única, nada digitado aqui):
 - premissas.json                       → aba Premissas (azul, com fonte), 3 cenários lado a lado + coluna Ativo
 - outputs/results.json: roi            → carteira de 30/09 agregada (bloco × plano × canal × mês da renovação: n e Σp)
 - outputs/results.json: politica, roi  → valores de referência da aba Checks e o bootstrap (notebook 15)
 
-Abas: Premissas · Economia unitária · Break-even · P&L e payback · Sensibilidade · Checks.
+Abas: Premissas · Economia unitária · Break-even · P&L e payback · Sensibilidade · Checks · Segmentos (matriz v3).
 A conta é a de src/vitaliza/roi.py (= politica.pnl): política − custo do aprendizado = valor de uma onda.
 A aba Checks exige Excel = results.json (tolerância de R$ 1) e consistência interna (soma das filas, fluxo de caixa).
 
@@ -1159,6 +1159,154 @@ def ligar_bootstrap(wb, res_rows, boot_rows):
         put(ws, f"F{rr}", f"=INDEX(C{rr}:E{rr},1,{ref(S_PREM, '$C$5')})", fmt=fmt)
 
 
+# ============================================================================================ aba Segmentos
+S_SEG = "Segmentos"
+
+
+def aba_segmentos(wb):
+    """Matriz por segmento (segmentação v3, decisão 78). Aba isolada: não alimenta o P&L nem a aba Checks.
+    Valores de outputs/results.json (segmentos.lista e plano_s10.segmentos); totais e participações são fórmulas."""
+    seg = RES.get("segmentos") or {}
+    lista = seg.get("lista") or []
+    if not lista:
+        return None
+    ps = ((RES.get("plano_s10") or {}).get("segmentos") or {}).get("por_id", {})
+    ws = wb.create_sheet(S_SEG)
+    titulo(ws, "Segmentos de risco · matriz de intervenção (carteira de 30/09)",
+           "Os mesmos 11 segmentos do Report da S5 e do Plano. O estrato decide a oferta, o score ordena a fila dentro do "
+           "segmento, o segmento diz onde o risco mora e como falar. Fonte: results.json (segmentos, plano_s10.segmentos).")
+    cab = ["Segmento", "Nível 1 (persona)", "Faixa de risco", "Clientes (n)", "% da base", "p̂ médio · mensal",
+           "p̂ médio · anual", "Risco ÷ público", "Valor em risco (R$)", "% do valor em risco", "Contatados (regra π)",
+           "Anual parado (quieto)", "Ganho esperado (R$)", "Ganho por contato (R$)", "E1 · desafio (A)", "E1 · cupom (B)",
+           "E1 · MDE (p.p.)", "Gancho do desafio", "Hipótese de driver [H]", "Como o experimento testa"]
+    r0 = 5
+    secao(ws, r0 - 1, "A. Matriz por segmento", len(cab))
+    cabecalho(ws, r0, 1, cab, altura=42)
+    cor_faixa = {"alto": "FBE7E1", "médio": "FFF3D6", "baixo": "DDF3EA"}
+    r = r0
+    for x in lista:
+        r += 1
+        e1 = (ps.get(x["segmento_id"]) or {}).get("P1", {})
+        put(ws, f"A{r}", x["segmento"], "label", bold=True)
+        put(ws, f"B{r}", x["nivel1"], "label")
+        c = put(ws, f"C{r}", x["faixa"], "label", align="center")
+        c.fill = PatternFill("solid", fgColor=cor_faixa.get(x["faixa"], SUAVE))
+        put(ws, f"D{r}", int(x["n"]), "input", F_INT)
+        put(ws, f"F{r}", x["p_P1"], "input", F_PCT)
+        put(ws, f"G{r}", x["p_P2"], "input", F_PCT)
+        put(ws, f"H{r}", x["lift"], "input", "0.00")
+        put(ws, f"I{r}", x["valor_em_risco_brl"], "input", F_BRL)
+        put(ws, f"K{r}", int(x["contatados"]), "input", F_INT)
+        put(ws, f"L{r}", int(x["nao_perturbe"]), "input", F_INT)
+        put(ws, f"M{r}", x["ganho_esperado_brl"], "input", F_BRL)
+        put(ws, f"O{r}", e1.get("e1_a"), "input", F_INT)
+        put(ws, f"P{r}", e1.get("e1_b"), "input", F_INT)
+        put(ws, f"Q{r}", e1.get("e1_mde_pp") if e1.get("e1_mde_pp") is not None else "sem leitura", "input", "0.0")
+        put(ws, f"R{r}", x["gancho"], "label", wrap=True)
+        put(ws, f"S{r}", x["driver"], "label", wrap=True)
+        put(ws, f"T{r}", x["teste"], "label", wrap=True)
+        ws.row_dimensions[r].height = 44
+    r1, rt = r0 + 1, r + 1
+    for rr in range(r1, rt):
+        put(ws, f"E{rr}", f"=D{rr}/{ab('D', rt)}", "calc", F_PCT)
+        put(ws, f"J{rr}", f"=I{rr}/{ab('I', rt)}", "calc", F_PCT)
+        put(ws, f"N{rr}", f"=IF(K{rr}>0,M{rr}/K{rr},0)", "calc", F_BRL2)
+    put(ws, f"A{rt}", "Total", "label", bold=True)
+    for col, fmt in [("D", F_INT), ("I", F_BRL), ("K", F_INT), ("L", F_INT), ("M", F_BRL), ("O", F_INT), ("P", F_INT)]:
+        put(ws, f"{col}{rt}", f"=SUM({col}{r1}:{col}{rt - 1})", "calc", fmt, bold=True)
+    put(ws, f"E{rt}", f"=SUM(E{r1}:E{rt - 1})", "calc", F_PCT, bold=True)
+    put(ws, f"J{rt}", f"=SUM(J{r1}:J{rt - 1})", "calc", F_PCT, bold=True)
+    put(ws, f"N{rt}", f"=IF(K{rt}>0,M{rt}/K{rt},0)", "calc", F_BRL2, bold=True)
+    borda_topo(ws, rt, 1, len(cab))
+
+    # B. por faixa de risco (SUMIF sobre a matriz)
+    rb = rt + 3
+    secao(ws, rb - 1, "B. Por faixa de risco do segmento", 8)
+    cabecalho(ws, rb, 1, ["Faixa", "Segmentos", "Clientes (n)", "% da base", "Valor em risco (R$)", "% do valor em risco",
+                          "Contatados", "Ganho esperado (R$)"])
+    fx_rng, tot = f"{ab('C', r1)}:{ab('C', rt - 1)}", {}
+    for i, fx in enumerate(["alto", "médio", "baixo"], start=1):
+        rr = rb + i
+        put(ws, f"A{rr}", fx, "label", bold=True).fill = PatternFill("solid", fgColor=cor_faixa[fx])
+        put(ws, f"B{rr}", f'=COUNTIF({fx_rng},A{rr})', "calc", F_INT)
+        for col, src, fmt in [("C", "D", F_INT), ("E", "I", F_BRL), ("G", "K", F_INT), ("H", "M", F_BRL)]:
+            put(ws, f"{col}{rr}", f"=SUMIF({fx_rng},A{rr},{ab(src, r1)}:{ab(src, rt - 1)})", "calc", fmt)
+        put(ws, f"D{rr}", f"=C{rr}/{ab('D', rt)}", "calc", F_PCT)
+        put(ws, f"F{rr}", f"=E{rr}/{ab('I', rt)}", "calc", F_PCT)
+
+    # C. conferência com results.json
+    rc = rb + 6
+    secao(ws, rc - 1, "C. Conferência", 8)
+    cabecalho(ws, rc, 1, ["Item", "Esta aba", "results.json", "Status"])
+    conf = [("Clientes na base de 30/09", f"=D{rt}", seg.get("n_0930")),
+            ("Valor em risco total (R$)", f"=I{rt}", seg.get("valor_em_risco_total_brl")),
+            ("Contatados pela regra π", f"=K{rt}", CART["resumo"]["contatados"]),
+            ("Segmentos", f"=COUNTA(A{r1}:A{rt - 1})", seg.get("n_segmentos"))]
+    for i, (rot, form, refv) in enumerate(conf, start=1):
+        rr = rc + i
+        put(ws, f"A{rr}", rot, "label")
+        put(ws, f"B{rr}", form, "calc", F_INT)
+        put(ws, f"C{rr}", refv, "input", F_INT)
+        put(ws, f"D{rr}", f'=IF(ABS(B{rr}-C{rr})<=1,"OK","ERRO")', "calc", align="center")
+    # D. segundo eixo: fase de tempo de casa (notebook 16, seção 8; plano_s10.segmentos.fases)
+    tc = seg.get("tempo_de_casa") or {}
+    pf = (((RES.get("plano_s10") or {}).get("segmentos") or {}).get("fases") or {}).get("por_fase", {})
+    rd = rc + len(conf) + 3
+    if tc and pf:
+        secao(ws, rd - 1, "D. Por fase de tempo de casa (segundo eixo do risco; a regra π não muda)", 12)
+        cabecalho(ws, rd, 1, ["Fase", "Clientes (n)", "% da base", "p̂ médio · mensal", "p̂ médio · anual", "Saída observada · mensal",
+                              "Saída observada · anual", "Valor em risco (R$)", "% do valor em risco", "Contatados (regra π)",
+                              "Ganho esperado (R$)", "Ganho por contato (R$)", "E1 · desafio (A)", "E1 · cupom (B)", "E1 · MDE (p.p.)"], altura=42)
+        fases = tc["fases"]
+        r1d, rtd = rd + 1, rd + 1 + len(fases)
+        for i, f in enumerate(fases):
+            rr = r1d + i
+            h, x = tc["hoje_0930"][f], pf[f]
+            put(ws, f"A{rr}", f, "label", bold=True)
+            put(ws, f"B{rr}", int(h["n"]), "input", F_INT)
+            put(ws, f"C{rr}", f"=B{rr}/{ab('B', rtd)}", "calc", F_PCT)
+            put(ws, f"D{rr}", h["p_P1"], "input", F_PCT)
+            put(ws, f"E{rr}", h["p_P2"], "input", F_PCT)
+            put(ws, f"F{rr}", tc["fase_publico"]["P1"][f]["taxa"], "input", F_PCT)
+            put(ws, f"G{rr}", tc["fase_publico"]["P2"][f]["taxa"], "input", F_PCT)
+            put(ws, f"H{rr}", h["valor_em_risco_brl"], "input", F_BRL)
+            put(ws, f"I{rr}", f"=H{rr}/{ab('H', rtd)}", "calc", F_PCT)
+            put(ws, f"J{rr}", int(x["contatados"]), "input", F_INT)
+            put(ws, f"K{rr}", x["ganho_total_brl"], "input", F_BRL)
+            put(ws, f"L{rr}", f"=IF(J{rr}>0,K{rr}/J{rr},0)", "calc", F_BRL2)
+            put(ws, f"M{rr}", int(x["e1_a"]), "input", F_INT)
+            put(ws, f"N{rr}", int(x["e1_b"]), "input", F_INT)
+            put(ws, f"O{rr}", x["e1_mde_pp"], "input", "0.0")
+            put(ws, f"R{rr}", x["gancho"] + " " + x["tom"], "label", wrap=True)
+            put(ws, f"S{rr}", "Frequência [H]: " + x["frequencia"], "label", wrap=True)
+            ws.row_dimensions[rr].height = 44
+        put(ws, f"A{rtd}", "Total", "label", bold=True)
+        for col, fmt in [("B", F_INT), ("H", F_BRL), ("J", F_INT), ("K", F_BRL), ("M", F_INT), ("N", F_INT)]:
+            put(ws, f"{col}{rtd}", f"=SUM({col}{r1d}:{col}{rtd - 1})", "calc", fmt, bold=True)
+        put(ws, f"P{rtd}", f'=IF(AND(B{rtd}={ab("D", rt)},ABS(H{rtd}-{ab("I", rt)})<=1,J{rtd}={ab("K", rt)}),"OK","ERRO")', "calc", align="center")
+        put(ws, f"Q{rtd}", "confere com o bloco A", "note")
+        borda_topo(ws, rtd, 1, 15)
+        put(ws, f"A{rtd + 1}", "Fase = tempo da assinatura vigente em 30/09. O tempo de casa já é a variável de maior peso do score; a fase muda a "
+            "leitura, a prioridade dentro do segmento e o tom [H], não a oferta nem a regra π. Saída observada: cortes de jan a mai/26.", "note")
+        rn = rtd + 3
+    else:
+        rn = rc + len(conf) + 2
+    for i, nota in enumerate([
+            "Faixa de risco: p̂ médio do segmento ÷ p̂ médio do público; alto a partir de "
+            f"{seg['regras']['faixa_alto_lift']}, baixo até {seg['regras']['faixa_baixo_lift']}.",
+            "Valor em risco = soma de p̂ × valor de reter (LTV de 12 meses), cenário base. Ganho esperado = ganho da regra π "
+            "para os contatados do segmento (os testes em R têm efeito zero no base, por isso o ganho pode ser negativo).",
+            "E1 por segmento: pessoas no desafio (A) e no cupom (B) no mensal; MDE com taxa-base do E1 × risco relativo do "
+            "segmento [H], 5% de erro e 80% de poder. A decisão sai do E1 inteiro; por segmento a leitura é sinal.",
+            "A oferta vem do estrato (plano e uso), não do segmento: esta aba não muda o P&L das outras abas.",
+            "Drivers são hipóteses [H]: o cruzamento aponta suspeito, não causa."]):
+        put(ws, f"A{rn + i}", nota, "note")
+    larguras(ws, {"A": 28, "B": 20, "C": 13, "D": 12, "E": 10, "F": 12, "G": 12, "H": 11, "I": 16, "J": 12, "K": 13,
+                  "L": 13, "M": 15, "N": 13, "O": 11, "P": 11, "Q": 11, "R": 44, "S": 52, "T": 44})
+    ws.freeze_panes = f"B{r0 + 1}"
+    return ws
+
+
 # ============================================================================================ recálculo
 def recalcular(path: Path) -> str:
     """Recalcula e grava os valores em cache: Excel (COM) no Windows; senão LibreOffice headless."""
@@ -1232,8 +1380,9 @@ def main(recalc: bool = True):
     mot_sens, pid_alvo = aba_sens(wb, cel, r_blk)
     boot_rows = aba_checks(wb, cel, r_c, motores, mensal, mot_sens, pid_alvo, be_rows)
     ligar_bootstrap(wb, res_rows, boot_rows)
+    aba_segmentos(wb)  # isolada, no fim: não mexe nas referências das outras abas
     for ws in wb.worksheets:
-        ws.sheet_properties.tabColor = {S_PREM: "3A5BD9", S_CHK: "00876A"}.get(ws.title, "8A939C")
+        ws.sheet_properties.tabColor = {S_PREM: "3A5BD9", S_CHK: "00876A", S_SEG: "C43B15"}.get(ws.title, "8A939C")
     OUT.parent.mkdir(parents=True, exist_ok=True)
     wb.save(OUT)
     print("ok", OUT.relative_to(REPO))

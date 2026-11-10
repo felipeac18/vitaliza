@@ -2,6 +2,14 @@
 {% set C = "campanha." %}
 {% macro efic(k) -%}{{ pp(R(C ~ k ~ ".efeito")) }} {{ ic(R(C ~ k ~ ".ic_lo"), R(C ~ k ~ ".ic_hi")) }}{%- endmacro %}
 {% set NOMES = ["Rotina firme", "Treina em companhia", "Perdendo o ritmo", "Em pausa"] %}
+{# Segmentação em três níveis (notebook 16, decisões 78 a 82) #}
+{% set SG = "segmentos.por_id." %}
+{% set SEGS = R("segmentos.lista") %}
+{% set FXS = "segmentos.faixas." %}
+{% set FCH = "segmentos.faixas_churn_hist." %}
+{% set PQUI = [R("segmentos.independencia.P1.p"), R("segmentos.independencia.P2.p")] | max %}
+{% macro fx(f) -%}<span class="pill {{ {"alto": "alto", "médio": "medio", "baixo": "baixo"}[f] }}">risco {{ f }}</span>{%- endmacro %}
+{% macro lista(nomes) -%}{% for x in nomes %}{{ x }}{% if not loop.last %}{{ " e " if loop.revindex == 2 else ", " }}{% endif %}{% endfor %}{%- endmacro %}
 <!doctype html>
 <html lang="pt-BR">
 <head>
@@ -20,8 +28,8 @@
   <div class="lockup">{{ logo("vitaliza-lockup-reverse") }}</div>
   {{ route() }}
   <div class="display">A mesma mensagem segura um assinante e acorda outro</div>
-  <div class="sub">EDA da base Vitaliza: qualidade, churn de 2026, personas de comportamento e a campanha de agosto lida por estrato.</div>
-  <div class="meta">Grupo 13 · MBA em IA e Dados · Inteli · Módulo 2 · Semana 5 · v3 · 07/11/2026</div>
+  <div class="sub">EDA da base Vitaliza: qualidade, churn de 2026, segmentação em três níveis (persona, esporte e tipo de corredor) e a campanha de agosto lida por estrato.</div>
+  <div class="meta">Grupo 12 · MBA em IA e Dados · Inteli · Módulo 2 · Semana 5 · v4 · 09/11/2026<br>Felipe Cordeiro · Luca Gatti · João Henrique Leão · Allan Serapião</div>
 </section>
 
 <!-- 2 · Base (duas colunas: blocos + lista) -->
@@ -93,8 +101,8 @@
 
 <!-- 5 · Personas (gráfico + conclusão) -->
 <section>
-  <div class="title">Quatro personas: mesmo ritmo de saída, reações opostas à mensagem</div>
-  <div class="subhead">Os grupos nascem só do comportamento, sem olhar quem saiu. Dias de treino, tendência e companhia reconhecem {{ pct(R("clusters.v2.arvore_validacao.acuracia_holdout_30"), 0) }} deles em dados novos.</div>
+  <div class="title">Nível 1: quatro personas, com reações opostas à mensagem</div>
+  <div class="subhead">Os grupos nascem só do comportamento, sem olhar quem saiu; três perguntas reconhecem {{ pct(R("clusters.v2.arvore_validacao.acuracia_holdout_30"), 0) }} deles em dados novos. São o nível 1 da segmentação: a maior abre por esporte dois slides adiante.</div>
   <div class="content">
     <div class="main">{{ dsvg("04_perfil_personas") }}</div>
     <div class="side" style="gap:10px">
@@ -127,14 +135,99 @@
       </tr>{% endfor %}
     </table>
     <div style="display:flex;gap:16px;flex:1">
-      <div class="callout" style="flex:1"><b>Rotina firme</b> ({{ pct(R("clusters.v2.cartoes.Rotina firme.pct_0930"), 0) }} da base) é onde a mensagem certa reduz a saída: cupom e desafio no mensal, só desafio no anual.</div>
+      <div class="callout" style="flex:1"><b>Rotina firme</b> ({{ pct(R("clusters.v2.cartoes.Rotina firme.pct_0930"), 0) }} da base) é onde a mensagem certa reduz a saída: cupom e desafio no mensal, só desafio no anual. Grande demais para uma fila só: abre por esporte no próximo slide.</div>
       <div class="callout risk" style="flex:1">No anual com renovação ligada, <b>Em pausa</b> vai de {{ pct(R("clusters.personas.3.campanha.anual ligado.qualquer.taxa_controle"), 0) }} para {{ pct(R("clusters.personas.3.campanha.anual ligado.qualquer.taxa_braco"), 0) }} de desligamento com qualquer mensagem.</div>
     </div>
   </div>
   {{ dfoot("campanha_ago26.csv × personas em 31/07; janela 10/08–30/09. Verde = IC abaixo de zero; vermelho = acima; cinza = n.s.; ✓ = significativo após o ajuste para as " ~ R("clusters.n_testes_holm_personas") ~ " comparações por persona (Holm). Já desligados = anuais com renovação desligada em 31/07. Notebook 04.") }}
 </section>
 
-<!-- 7 · A virada (gráfico + conclusão) -->
+<!-- 7 · Da persona ao segmento (árvore) -->
+{% set RFI = "segmentos.rotina_firme_interno." %}
+{% set PMAX = R("segmentos.maior_segmento.pct_0930") %}
+<section>
+  <div class="title">A persona de {{ pct(R("clusters.v2.cartoes.Rotina firme.pct_0930"), 0) }} da base abre em oito segmentos por esporte</div>
+  <div class="subhead">Resposta ao feedback de 09/11: persona e risco na mesma árvore. As quatro personas são o nível 1; Rotina firme abre pela modalidade principal e a corrida, pelo tipo de corredor. Cada segmento tem uma faixa de risco.</div>
+  <div class="content">
+    <div style="flex:2.5;min-width:0;background:var(--surface-raised);border-radius:var(--radius-lg);padding:8px 14px">
+    <table class="arvore">
+      <tr><th style="width:17%">Nível 1 · persona</th><th style="width:13%">Nível 2</th><th>Segmento (nível 3 na corrida)</th><th class="r" style="width:10%">Pessoas</th><th style="width:15%">% da base</th><th style="width:14%">Faixa</th></tr>
+      {% for g in SEGS %}{% set G = SG ~ g.segmento_id %}
+      <tr>
+        {% if loop.index0 == 0 %}<td class="n1" rowspan="8">Rotina firme<span class="sub">{{ n(R("clusters.v2.cartoes.Rotina firme.n_0930")) }} · {{ pct(R("clusters.v2.cartoes.Rotina firme.pct_0930"), 0) }}</span></td>
+        <td class="n2" rowspan="4">Corrida<span class="sub">{{ n(R("segmentos.corredores.n")) }} · {{ pct(R("segmentos.corredores.pct_da_base"), 0) }}</span></td>{% endif %}
+        {% if loop.index0 in [4, 5, 6, 7] %}<td class="n2">{{ g.nivel2 }}</td>{% endif %}
+        {% if loop.index0 >= 8 %}<td class="n1" colspan="2">{{ g.nivel1 }}</td>{% endif %}
+        <td><span class="dot" style="background:{{ R(G ~ '.cor') }}"></span>{{ R(G ~ ".segmento") }}</td>
+        <td class="r">{{ n(R(G ~ ".n_0930")) }}</td>
+        <td><span class="barra" style="width:{{ (R(G ~ '.pct_0930') / PMAX * 70) | round(1) }}px;background:{{ R(G ~ '.cor') }}"></span>{{ pct(R(G ~ ".pct_0930"), 0) }}</td>
+        <td>{{ fx(R(G ~ ".faixa")) }}</td>
+      </tr>{% endfor %}
+    </table>
+    </div>
+    <div class="side">
+      <div class="kpi vital"><div class="v">{{ pct(R(RFI ~ "P1.taxa_min"), 0) }} a {{ pct(R(RFI ~ "P1.taxa_max"), 0) }}</div><div class="t">saída do mensal em 60 dias dentro da Rotina firme: de {{ R(RFI ~ "P1.segmento_min") }} a {{ R(RFI ~ "P1.segmento_max") }}</div></div>
+      <div class="kpi"><div class="v">{{ pct(R("segmentos.maior_segmento.pct_0930"), 0) }}</div><div class="t">é o maior segmento agora ({{ R("segmentos.maior_segmento.nome") }}), com risco baixo nos dois planos</div></div>
+      <div style="font-size:16px;line-height:23px;color:var(--ink-muted)"><b style="color:var(--ink)">Faixa de risco:</b> risco previsto do segmento ÷ média do seu público. Alto a partir de {{ num(R("segmentos.regras.faixa_alto_lift"), 2) }}×; baixo até {{ num(R("segmentos.regras.faixa_baixo_lift"), 2) }}×.</div>
+    </div>
+  </div>
+  {{ dfoot("atividades.parquet, onboarding, personas do notebook 04; tamanhos em 30/09/2026. Modalidade principal = mais treinos em 3 meses; Estúdio = funcional, HIIT e yoga; corredor de prova = objetivo com data. Notebook 16; decisões 78 a 80.") }}
+</section>
+
+<!-- 8 · Churn por segmento -->
+<section>
+  <div class="title">Cada nível separa o risco: corredor de prova sai {{ num(R(SG ~ "corrida_prova.churn_hist_P1.lift"), 1) }}× a média do mensal</div>
+  <div class="subhead">Saída observada em 60 dias, sem campanha, cortes de jan a mai/26. A ordem dos segmentos se repete no anual. Leitura descritiva: aponta onde o risco mora, não a causa.</div>
+  <div class="content">
+    <div class="main">{{ dsvg("16_churn_segmentos") }}</div>
+    <div class="side" style="gap:12px">
+      <div class="kpi risk"><div class="v" style="color:var(--data-risco)">{{ pct(R(SG ~ "corrida_prova.churn_hist_P1.taxa"), 0) }}</div><div class="t"><b>Corredor de prova</b>, mensal; média do público: {{ pct(R("segmentos.churn_publico_hist.P1"), 0) }}. Passada a prova, some o motivo para pagar [H]</div></div>
+      <div class="kpi vital"><div class="v" style="color:var(--data-retencao)">{{ pct(R(SG ~ "estudio.churn_hist_P1.taxa"), 0) }}</div><div class="t"><b>Estúdio</b>, mensal: o maior segmento ({{ pct(R(SG ~ "estudio.pct_0930"), 0) }} da base) é dos mais estáveis</div></div>
+      <ul style="font-size:16px;line-height:23px">
+        <li style="margin-bottom:6px">Na corrida, o risco sobe com a meta: 5 km {{ pct(R(SG ~ "corrida_5k.churn_hist_P1.taxa"), 0) }}, 10 km {{ pct(R(SG ~ "corrida_10k.churn_hist_P1.taxa"), 0) }}, longa {{ pct(R(SG ~ "corrida_longa.churn_hist_P1.taxa"), 0) }}.</li>
+        <li style="margin-bottom:0">Perdendo o ritmo: {{ pct(R(SG ~ "perdendo.churn_hist_P1.taxa"), 0) }} no mensal.</li>
+      </ul>
+    </div>
+  </div>
+  {{ dfoot("eventos_assinatura.csv, atividades.parquet. Mensal = saiu; anual com renovação ligada = desligou ou saiu. IC95%; tracejado = média do público; segmentos com 100 pessoas ou mais. Qui-quadrado com p " ~ ("< 0,001" if PQUI < 0.001 else "até " ~ num(PQUI, 3)) ~ " nos dois públicos. Notebook 16.") }}
+</section>
+
+<!-- 9 · Persona e risco na mesma direção -->
+{% set AL = "segmentos.alinhamento." %}
+{% set DIF = R("segmentos.auc_dif_pareada.segmento_11_vs_persona_4") %}
+<section>
+  <div class="title">Persona e risco contam a mesma história, segmento a segmento</div>
+  <div class="subhead">O risco previsto pelo modelo em 30/09 e a saída observada de jan a mai ordenam os segmentos quase do mesmo jeito: correlação de postos de {{ num(R("segmentos.previsto_x_observado_spearman.P1"), 2) }} no mensal e {{ num(R("segmentos.previsto_x_observado_spearman.P2"), 2) }} no anual.</div>
+  <div class="content">
+    <div class="main">{{ dsvg("16_previsto_observado") }}</div>
+    <div class="side" style="gap:12px">
+      <div class="kpi vital"><div class="v" style="font-size:40px">{{ pct(R(AL ~ "eta2_score.P1.persona_4")) }} → {{ pct(R(AL ~ "eta2_score.P1.segmento_11")) }}</div><div class="t">do risco previsto no <b>mensal</b> explicado pelo grupo, de 4 personas para {{ R("segmentos.n_segmentos") }} segmentos</div></div>
+      <div class="kpi vital"><div class="v" style="font-size:40px">{{ pct(R(AL ~ "eta2_score.P2.persona_4")) }} → {{ pct(R(AL ~ "eta2_score.P2.segmento_11")) }}</div><div class="t">no <b>anual</b>: antes, a persona quase não falava de risco</div></div>
+      <div style="font-size:16px;line-height:23px;color:var(--ink-muted)"><b style="color:var(--ink)">O segmento não substitui o modelo.</b> Como nota de risco, a tabela de segmentos tem AUC de {{ num(R(AL ~ "auc_oot.segmento_11.auc"), 3) }} (personas: {{ num(R(AL ~ "auc_oot.persona_4.auc"), 3) }}; modelo: {{ num(R(AL ~ "auc_oot.lightgbm.auc"), 3) }}). Ganho de +{{ num(DIF.dif, 3) }} [{{ num(DIF.ic[0], 3) }}; {{ num(DIF.ic[1], 3) }}]{% if not DIF.ic_exclui_zero %}, n.s.{% endif %}</div>
+    </div>
+  </div>
+  {{ dfoot("Risco previsto: modelo de risco da S10 (LightGBM calibrado) em 30/09. Cada ponto é um segmento num público; compara-se a ordem, não o nível (jan a mai inclui o pico de março e abril). AUC no grupo controle de 31/07 (0,5 = sorteio), IC95% por reamostragem. Notebook 16.") }}
+</section>
+
+<!-- 10 · Tempo de casa: o segundo eixo -->
+{% set TC = "segmentos.tempo_de_casa." %}
+{% set FS = R(TC ~ "fases") %}
+{% set CP = TC ~ "corredor_de_prova.comparacao_chegando." %}
+<section>
+  <div class="title">Tempo de casa, o segundo eixo: quem chega sai {{ num(R(TC ~ "razao_chegando_veterano.P1"), 1) }}× mais</div>
+  <div class="subhead">O segmento diz o que a pessoa faz; a fase diz há quanto tempo. As duas leituras se somam: a saída cai de quem está chegando (até 6 meses) para o veterano (2 anos ou mais) em quase todo segmento.</div>
+  <div class="content">
+    <div class="main">{{ dsvg("16_segmento_fase") }}</div>
+    <div class="side" style="gap:12px">
+      <div class="kpi risk"><div class="v" style="font-size:40px">{{ pct(R(TC ~ "hoje_0930." ~ FS[0] ~ ".pct_base"), 0) }} → {{ pct(R(TC ~ "hoje_0930." ~ FS[0] ~ ".pct_valor_em_risco"), 0) }}</div><div class="t">quem tem até 6 meses de casa: {{ pct(R(TC ~ "hoje_0930." ~ FS[0] ~ ".pct_base"), 0) }} da base, {{ pct(R(TC ~ "hoje_0930." ~ FS[0] ~ ".pct_valor_em_risco"), 0) }} do valor em risco</div></div>
+      <div class="kpi vital"><div class="v" style="font-size:40px">{{ pct(R(TC ~ "eta2_score.P1.segmento_11")) }} → {{ pct(R(TC ~ "eta2_score.P1.segmento_x_fase")) }}</div><div class="t">do risco previsto no mensal explicado: segmento → segmento × fase</div></div>
+      <div style="font-size:16px;line-height:23px;color:var(--ink-muted)"><b style="color:var(--ink)">Corredor de prova:</b> {{ pct(R(TC ~ "corredor_de_prova.pct_por_fase." ~ FS[0]), 0) }} está chegando. Contra os demais corredores que chegam, ainda sai mais: {{ pct(R(CP ~ "P1.prova_chegando.taxa"), 0) }} × {{ pct(R(CP ~ "P1.demais_corredores_chegando.taxa"), 0) }} no mensal. Quem chega ainda não formou o hábito [H].</div>
+    </div>
+  </div>
+  {{ dfoot("Notebook 16, seção 8. Saída em 60 dias sem campanha, cortes de jan a mai/26, por segmento e tempo da assinatura vigente; células com menos de 100 pessoas em branco. Valor em risco em 30/09 (prelim.).") }}
+</section>
+
+<!-- 11 · A virada (gráfico + conclusão) -->
 <section>
   <div class="title">A mesma mensagem segura o mensal e acorda o anual parado</div>
   <div class="subhead">Pelo sorteio de 10/08, o efeito é da mensagem. Na média da base, o cupom dá {{ pp(R("campanha.base_toda_cupom.efeito")) }} {{ ic(R("campanha.base_toda_cupom.ic_lo"), R("campanha.base_toda_cupom.ic_hi")) }} e esconde os dois sinais.</div>
@@ -149,47 +242,47 @@
   {{ dfoot("campanha_ago26.csv (grupos balanceados, p = " ~ num(R("campanha.srm_p"), 2) ~ "). Mensal = saiu; anual = desligou ou saiu. Cheio = significativo após Holm (" ~ R("campanha.n_testes_holm") ~ " testes); oco = n.s.; * = p < 0,05 sem ajuste. Notebook 05.") }}
 </section>
 
-<!-- 8 · Imediato x monitorar (duas colunas) -->
+<!-- 12 · Imediato x monitorar, por segmento (duas colunas) -->
 <section>
-  <div class="title">Primeiro calar o anual parado, depois desafiar quem ainda responde</div>
-  <div class="subhead">Dos {{ n(R("politica.dano_evitado.ponte_n.parados_todas_origens")) }} anuais ligados e parados (todas as origens), os {{ n(R("politica.dano_evitado.ponte_n.fora_do_holdout_deixar_quieto")) }} fora do holdout ficam quietos, e isso evita cerca de {{ brl(R("politica.dano_evitado.dano_evitado_brl") / 1000, 1) }} mil (prelim.). O desafio não tem custo de oferta.</div>
+  <div class="title">Primeiro calar o anual parado; depois, risco alto na frente da fila</div>
+  <div class="subhead">Dos {{ n(R("politica.dano_evitado.ponte_n.parados_todas_origens")) }} anuais ligados e parados (todas as origens), os {{ n(R("politica.dano_evitado.ponte_n.fora_do_holdout_deixar_quieto")) }} fora do holdout ficam quietos, e isso evita cerca de {{ brl(R("politica.dano_evitado.dano_evitado_brl") / 1000, 1) }} mil (prelim.). A oferta vem do plano e do uso; a faixa de risco do segmento decide quem entra primeiro.</div>
   <div class="content">
     <div style="flex:1;display:flex;flex-direction:column;gap:10px">
       <div class="label">Imediato</div>
       <div class="cards">
-        <div class="card" style="border-left-color:var(--data-risco)"><h3>Deixar quieto o anual parado</h3>Renovação ligada e zero treino em 2 meses (todas as origens): fora de push e e-mail de retenção. Qualquer mensagem: {{ pp(R("campanha.anual_ligado_parado_qualquer.efeito")) }} {{ ic(R("campanha.anual_ligado_parado_qualquer.ic_lo"), R("campanha.anual_ligado_parado_qualquer.ic_hi")) }}.</div>
-        <div class="card" style="border-left-color:var(--data-retencao)"><h3>Desafio no anual ativo; testar no mensal</h3>Anual ativo {{ pp(R("campanha.anual_ligado_ativo_desafio.efeito")) }}. Mensal {{ pp(R("campanha.mensal_desafio.efeito")) }}, n.s. após ajuste: sorteio contínuo × cupom opt-in [H].</div>
-        <div class="card" style="border-left-color:var(--data-valor)"><h3>Cupom só como braço de teste</h3>Segura mais no mensal ({{ pp(R("campanha.mensal_cupom.efeito")) }}), mas o desconto vai também para quem ficaria de qualquer jeito.</div>
+        <div class="card" style="border-left-color:var(--data-risco)"><h3>Deixar quieto o anual parado</h3>Renovação ligada e zero treino em 2 meses: fora de push e e-mail de retenção. Qualquer mensagem: {{ pp(R("campanha.anual_ligado_parado_qualquer.efeito")) }} {{ ic(R("campanha.anual_ligado_parado_qualquer.ic_lo"), R("campanha.anual_ligado_parado_qualquer.ic_hi")) }}.</div>
+        <div class="card" style="border-left-color:var(--data-retencao)"><h3>Desafio como padrão; cupom só em teste</h3>Anual ativo {{ pp(R("campanha.anual_ligado_ativo_desafio.efeito")) }}; mensal {{ pp(R("campanha.mensal_desafio.efeito")) }}, n.s. após ajuste: sorteio contínuo × cupom opt-in [H].</div>
+        <div class="card" style="border-left-color:var(--data-risco)"><h3>Risco alto entra primeiro; quem está chegando, na frente</h3>{{ lista(R(FXS ~ "alto.segmentos")) }}: {{ pct(R(FXS ~ "alto.pct_base"), 0) }} da base, {{ pct(R(FXS ~ "alto.pct_valor_em_risco"), 0) }} do valor em risco; saem {{ pct(R(FCH ~ "alto.P1.taxa"), 0) }} no mensal [H].</div>
       </div>
     </div>
     <div style="flex:1;display:flex;flex-direction:column;gap:10px">
       <div class="label">Monitorar</div>
       <div class="cards">
-        <div class="card"><h3>Perdendo o ritmo</h3>No anual, mensagem {{ pp(R("clusters.personas.2.campanha.anual ligado.qualquer.dif_pp") / 100) }}{% if R("clusters.revisao.Perdendo o ritmo.holm.anual ligado|qualquer.sig_holm") %} ✓{% else %}, n.s. após ajuste{% endif %}: o estrato decide (parado quieto, ativo com desafio) [H]. A queda pode ser eco de quem já desligou ({{ pct(R("clusters.revisao.Perdendo o ritmo.pct_anual_ja_desligado_0731"), 0) }}).</div>
+        <div class="card"><h3>Risco médio e baixo: regra padrão do plano</h3>Médio: {{ lista(R(FXS ~ "médio.segmentos")) }}. Baixo: {{ lista(R(FXS ~ "baixo.segmentos")) }} (saem {{ pct(R(FCH ~ "baixo.P1.taxa"), 0) }} no mensal).</div>
         <div class="card"><h3>Posts de lesão ou pausa</h3>{{ pct(R("texto.posts_lesao_sai_90d"), 0) }} saem em 90 dias contra {{ pct(R("texto.posts_demais_sai_90d"), 0) }}; {{ pct(R("texto.posts_lesao_renovacao_ligada_pct"), 0) }} postam antes de desligar. Pausa da assinatura [H].</div>
         <div class="card"><h3>Intenção de sair: fora da prevenção</h3>{{ pct(R("texto.posts_intencao_depois_desligar_pct"), 0) }} desses posts vêm depois do desligamento: eco, não sinal.</div>
       </div>
     </div>
   </div>
-  {{ dfoot("Notebooks 04, 05 e 06. Valores em R$ preliminares: resgate do cupom não observado; premissas no notebook 05.") }}
+  {{ dfoot("Notebooks 04, 05, 06 e 16. Faixa de risco pelo modelo da S10 em 30/09; saída em 60 dias de jan a mai/26. Perdendo o ritmo: prioridade só no mensal; no anual, o estrato decide. Valores em R$ preliminares: resgate do cupom não observado.") }}
 </section>
 
-<!-- 9 · S10 (tabela) -->
+<!-- 13 · S10 (tabela) -->
 <section>
   <div class="title">A S10 transforma o diagnóstico em decisão de contato e ROI</div>
-  <div class="subhead">O mesmo código alimenta o modelo, a regra π e o app. Mudanças do plano em decisoes.md (28 a 76).</div>
+  <div class="subhead">O mesmo código alimenta o modelo, a regra π e o app. Mudanças do plano em decisoes.md (28 a 82).</div>
   <div class="content col">
     <table class="compact">
       <tr><th style="width:18%">Peça</th><th>O que a S10 entrega</th><th style="width:33%">Limitação que endereça</th></tr>
       <tr><td><b>Modelo</b></td><td>Torneio de 5 motores: vence o LightGBM (AUC {{ num(R("torneio_risco.placar.lgbm.auc_cru"), 3) }} na arena; {{ num(R("backtest.teste.lgbm.ipw.total.auc"), 3) }} no teste fora do tempo); score = backtest recalibrado</td><td>Leakage e campanha contaminando o rótulo</td></tr>
       <tr><td><b>Texto e imagem</b></td><td>Regex vence a extração (custo zero); texto entra no modelo; heatmaps fora</td><td>Sinais de lesão e prazo só por regex</td></tr>
-      <tr><td><b>Regra π</b></td><td>Estrato decide se e com qual oferta; risco ordena; persona dá o tom. P2 ativo recebe o desafio; P2 parado fica quieto; padrão = e-mail + push</td><td>Heterogeneidade achada, não pré-registrada</td></tr>
+      <tr><td><b>Regra π</b></td><td>Estrato decide se e com qual oferta; risco ordena; o segmento dá o gancho e o tom. P2 ativo recebe o desafio; P2 parado fica quieto; padrão = e-mail + push</td><td>Heterogeneidade achada, não pré-registrada</td></tr>
       <tr><td><b>ROI</b></td><td>Política {{ brl(R("politica.carteira_30_09.lucro_politica_cenarios_brl.base") / 1000, 1) }} mil − aprendizado {{ brl(R("politica.carteira_30_09.custo_aprendizado_brl.base.total") / 1000, 1) }} mil = {{ brl(R("politica.carteira_30_09.lucro_realizado_cenarios_brl.base") / 1000, 1) }} mil/onda; E1 80/20; E2 WhatsApp {{ n(R("politica.carteira_30_09.resumo.whatsapp")) }}/{{ n(R("politica.carteira_30_09.resumo.teto_whatsapp")) }}; E3 CS {{ n(R("politica.carteira_30_09.resumo.cs")) }}/{{ n(R("politica.carteira_30_09.resumo.teto_cs")) }}; holdout {{ pct(R("experimentos.convencoes.holdout"), 0) }}</td><td>Janela de 51 dias; resgate não observado</td></tr>
       <tr><td><b>App</b></td><td>Marimo no HF Space (privado): carteira, ficha (GPT-6 Luna + guardrails do Jev), ROI</td><td>Mensagem genérica que acorda o anual parado</td></tr>
     </table>
     <div class="callout" style="font-size:17px;line-height:24px"><b>Ao professor:</b> aceita "desligou ou saiu" como desfecho do anual? Aceita o score do backtest recalibrado no lugar do treino na coorte sorteada? Qual horizonte de LTV usar no ROI? E o material do case pode ser público?</div>
   </div>
-  {{ dfoot("decisoes.md (28 a 76); docs/s10_estrutura.md; outputs/results.json (backtest, politica, experimentos).") }}
+  {{ dfoot("decisoes.md (28 a 82); docs/s10_estrutura.md; outputs/results.json (backtest, politica, experimentos, segmentos).") }}
 </section>
 
 </div></div>

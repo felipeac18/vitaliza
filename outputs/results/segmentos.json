@@ -1,0 +1,2921 @@
+{
+  "versao": 3,
+  "motivo": "feedback do professor (aula de 09/11/2026): persona e segmentação de risco devem ser parecidas",
+  "regras": {
+    "nivel1": "4 personas v2 (k-means + Ward, notebook 04)",
+    "nivel2": "modalidade principal (mais treinos em 3 meses) dentro de Rotina firme; funcional + HIIT + yoga = estúdio",
+    "nivel3": "dentro de corrida: de prova (objetivo com data, por vir ou vencido há até 90 dias); longão p95 até 8 km, de 8 a 16 km, acima de 16 km",
+    "corte_km": [
+      8.0,
+      16.0
+    ],
+    "faixa_alto_lift": 1.15,
+    "faixa_baixo_lift": 0.9
+  },
+  "n_segmentos": 11,
+  "n_0731": 14032,
+  "n_0930": 14753,
+  "lista": [
+    {
+      "segmento_id": "corrida_prova",
+      "segmento": "Corredor de prova",
+      "nivel1": "Rotina firme",
+      "nivel2": "Corrida",
+      "cor": "#C43B15",
+      "n": 354,
+      "pct_base": 0.023995119636684065,
+      "n_P1": 181,
+      "p_P1": 0.2649390575951496,
+      "lift_P1": 1.8355647229747165,
+      "n_P2": 155,
+      "p_P2": 0.1712228339001058,
+      "lift_P2": 1.841154651383569,
+      "n_R": 18,
+      "lift": 1.8381434101871337,
+      "faixa": "alto",
+      "valor_em_risco_brl": 9021.76612543518,
+      "pct_valor_em_risco": 0.0510431524563671,
+      "contatados": 320,
+      "nao_perturbe": 0,
+      "ganho_esperado_brl": 2139.080670405839,
+      "quem": "Corre com uma prova ou meta com data: a assinatura serve ao treino para aquele dia.",
+      "driver": "Fim do objetivo: passada a prova, some o motivo para pagar [H].",
+      "gancho": "Próximo ciclo: plano de recuperação e a próxima meta logo depois da prova.",
+      "tom": "Parceria de treinador: reconhecer a preparação e já propor o ciclo seguinte.",
+      "teste": "E1 lido por segmento: desafio 'próxima meta' contra o desafio padrão.",
+      "n_0731": 300,
+      "pct_0731": 0.021379703534777653,
+      "n_0930": 354,
+      "pct_0930": 0.023995119636684065,
+      "churn_hist_P1": {
+        "taxa": 0.3724279835390947,
+        "ic_lo": 0.34259276171686326,
+        "ic_hi": 0.4032676320191695,
+        "n": 972,
+        "lift": 2.0030549731419893
+      },
+      "churn_oot_P1": {
+        "taxa": 0.2621316366499276,
+        "n": 40,
+        "lift": 1.9475730730678489
+      },
+      "churn_hist_P2": {
+        "taxa": 0.23927038626609443,
+        "ic_lo": 0.21298501356374885,
+        "ic_hi": 0.2676963325102022,
+        "n": 932,
+        "lift": 1.940361040692885
+      },
+      "churn_oot_P2": {
+        "taxa": 0.11578690519291628,
+        "n": 32,
+        "lift": 1.15317936348106
+      },
+      "mapa_faixa": {
+        "baixo": 0.21428571428571427,
+        "médio": 0.19345238095238096,
+        "alto": 0.5922619047619048
+      }
+    },
+    {
+      "segmento_id": "corrida_longa",
+      "segmento": "Corredor de longa distância",
+      "nivel1": "Rotina firme",
+      "nivel2": "Corrida",
+      "cor": "#D9682B",
+      "n": 532,
+      "pct_base": 0.036060462278858535,
+      "n_P1": 228,
+      "p_P1": 0.15205040855524365,
+      "lift_P1": 1.0534436431958076,
+      "n_P2": 273,
+      "p_P2": 0.11780233091399665,
+      "lift_P2": 1.2667253809890209,
+      "n_R": 31,
+      "lift": 1.169663033250792,
+      "faixa": "alto",
+      "valor_em_risco_brl": 7865.655360282632,
+      "pct_valor_em_risco": 0.044502134076855264,
+      "contatados": 465,
+      "nao_perturbe": 0,
+      "ganho_esperado_brl": 1805.8506189612972,
+      "quem": "Faz longões acima de 16 km; alto volume semanal e rotina de quem treina sério.",
+      "driver": "Evolução: quer planilha e métrica; compara com apps de corrida dedicados [H].",
+      "gancho": "Desafio de volume com progressão semanal e longão guiado.",
+      "tom": "Técnico e direto: números do próprio treino, sem motivacional genérico.",
+      "teste": "E1 lido por segmento; acompanhar a renovação nos 60 dias seguintes ao pico de volume.",
+      "n_0731": 454,
+      "pct_0731": 0.03235461801596351,
+      "n_0930": 532,
+      "pct_0930": 0.036060462278858535,
+      "churn_hist_P1": {
+        "taxa": 0.24698235840297122,
+        "ic_lo": 0.22215542414492861,
+        "ic_hi": 0.2736078773416167,
+        "n": 1077,
+        "lift": 1.3283621616619923
+      },
+      "churn_oot_P1": {
+        "taxa": 0.16746677272603291,
+        "n": 59,
+        "lift": 1.2442366032695544
+      },
+      "churn_hist_P2": {
+        "taxa": 0.15339966832504145,
+        "ic_lo": 0.1341635424551573,
+        "ic_hi": 0.17483690851296949,
+        "n": 1206,
+        "lift": 1.243993227570173
+      },
+      "churn_oot_P2": {
+        "taxa": 0.12900697958588575,
+        "n": 55,
+        "lift": 1.2848446579999562
+      },
+      "mapa_faixa": {
+        "baixo": 0.18762475049900199,
+        "médio": 0.3073852295409182,
+        "alto": 0.5049900199600799
+      }
+    },
+    {
+      "segmento_id": "corrida_10k",
+      "segmento": "Corredor de 10 km",
+      "nivel1": "Rotina firme",
+      "nivel2": "Corrida",
+      "cor": "#E39A3B",
+      "n": 2106,
+      "pct_base": 0.14275062699112046,
+      "n_P1": 949,
+      "p_P1": 0.14951752976159874,
+      "lift_P1": 1.0358952190284285,
+      "n_P2": 1085,
+      "p_P2": 0.10403789252770489,
+      "lift_P2": 1.1187167352882446,
+      "n_R": 72,
+      "lift": 1.0800748380755774,
+      "faixa": "médio",
+      "valor_em_risco_brl": 30222.565147604044,
+      "pct_valor_em_risco": 0.17099257274054278,
+      "contatados": 1866,
+      "nao_perturbe": 0,
+      "ganho_esperado_brl": 6491.536803856017,
+      "quem": "Corre de 8 a 16 km no treino mais longo; o maior grupo da base.",
+      "driver": "Platô: corre sempre o mesmo e perde a novidade; sensível a preço no mensal [H].",
+      "gancho": "Desafio de 4 semanas para baixar o tempo dos 10 km.",
+      "tom": "Parceria: reconhecer a constância e propor o próximo passo.",
+      "teste": "E1 (cupom opt-in × desafio) tem aqui o maior n; leitura principal do experimento.",
+      "n_0731": 1955,
+      "pct_0731": 0.13932440136830102,
+      "n_0930": 2106,
+      "pct_0930": 0.14275062699112046,
+      "churn_hist_P1": {
+        "taxa": 0.20490367775831875,
+        "ic_lo": 0.19409028793956332,
+        "ic_hi": 0.2161579296994944,
+        "n": 5139,
+        "lift": 1.1020475068726938
+      },
+      "churn_oot_P1": {
+        "taxa": 0.14443253616797608,
+        "n": 207,
+        "lift": 1.0730979362529611
+      },
+      "churn_hist_P2": {
+        "taxa": 0.1434173669467787,
+        "ic_lo": 0.13428511848949623,
+        "ic_hi": 0.1530608631495207,
+        "n": 5355,
+        "lift": 1.1630418445214776
+      },
+      "churn_oot_P2": {
+        "taxa": 0.119975875776275,
+        "n": 257,
+        "lift": 1.1948994044728287
+      },
+      "mapa_faixa": {
+        "baixo": 0.19665683382497542,
+        "médio": 0.3608652900688299,
+        "alto": 0.4424778761061947
+      }
+    },
+    {
+      "segmento_id": "corrida_5k",
+      "segmento": "Corredor de 5 km",
+      "nivel1": "Rotina firme",
+      "nivel2": "Corrida",
+      "cor": "#C08000",
+      "n": 911,
+      "pct_base": 0.06175015251135362,
+      "n_P1": 466,
+      "p_P1": 0.14494402381775687,
+      "lift_P1": 1.0042088144377563,
+      "n_P2": 425,
+      "p_P2": 0.09540930959813326,
+      "lift_P2": 1.0259338088889645,
+      "n_R": 20,
+      "lift": 1.014571466112014,
+      "faixa": "médio",
+      "valor_em_risco_brl": 13028.5277963783,
+      "pct_valor_em_risco": 0.07371252162230882,
+      "contatados": 797,
+      "nao_perturbe": 0,
+      "ganho_esperado_brl": 2650.3676879909467,
+      "quem": "Corridas curtas, até 8 km; hábito mais leve e menos dependente de meta.",
+      "driver": "Hábito frágil: poucas sessões por semana, fácil de trocar por outra rotina [H].",
+      "gancho": "Desafio de constância: três corridas por semana durante um mês.",
+      "tom": "Leve e encorajador: celebrar a regularidade, sem cobrar desempenho.",
+      "teste": "E1 lido por segmento.",
+      "n_0731": 866,
+      "pct_0731": 0.061716077537058156,
+      "n_0930": 911,
+      "pct_0930": 0.06175015251135362,
+      "churn_hist_P1": {
+        "taxa": 0.17875544986127626,
+        "ic_lo": 0.16429646910544118,
+        "ic_hi": 0.19419121765735395,
+        "n": 2523,
+        "lift": 0.9614126989554661
+      },
+      "churn_oot_P1": {
+        "taxa": 0.1271502655958362,
+        "n": 105,
+        "lift": 0.9446949504938524
+      },
+      "churn_hist_P2": {
+        "taxa": 0.12854609929078015,
+        "ic_lo": 0.11536343893914763,
+        "ic_hi": 0.14299165993149887,
+        "n": 2256,
+        "lift": 1.0424434335115784
+      },
+      "churn_oot_P2": {
+        "taxa": 0.1701885921530951,
+        "n": 110,
+        "lift": 1.6949928149806945
+      },
+      "mapa_faixa": {
+        "baixo": 0.22334455667789002,
+        "médio": 0.3771043771043771,
+        "alto": 0.3995510662177329
+      }
+    },
+    {
+      "segmento_id": "pedal",
+      "segmento": "Ciclista",
+      "nivel1": "Rotina firme",
+      "nivel2": "Pedal",
+      "cor": "#3A5BD9",
+      "n": 1048,
+      "pct_base": 0.07103639937639802,
+      "n_P1": 533,
+      "p_P1": 0.15838002149604297,
+      "lift_P1": 1.0972968007093722,
+      "n_P2": 491,
+      "p_P2": 0.1127064768613926,
+      "lift_P2": 1.2119297957389978,
+      "n_R": 24,
+      "lift": 1.1522624262558039,
+      "faixa": "alto",
+      "valor_em_risco_brl": 16803.141500413065,
+      "pct_valor_em_risco": 0.09506844906269625,
+      "contatados": 931,
+      "nao_perturbe": 0,
+      "ganho_esperado_brl": 3635.120851773624,
+      "quem": "Pedala ao ar livre como atividade principal.",
+      "driver": "Sazonalidade e clima: o uso cai fora da temporada e o app compete com o ciclocomputador [H].",
+      "gancho": "Desafio de quilometragem do mês e rotas do fim de semana.",
+      "tom": "Parceria: falar de rota e de quilômetros, sem tom de academia.",
+      "teste": "E1 lido por segmento; n menor, leitura como sinal.",
+      "n_0731": 958,
+      "pct_0731": 0.06827251995438996,
+      "n_0930": 1048,
+      "pct_0930": 0.07103639937639802,
+      "churn_hist_P1": {
+        "taxa": 0.18587786259541986,
+        "ic_lo": 0.1714457707805085,
+        "ic_hi": 0.20122977487743066,
+        "n": 2620,
+        "lift": 0.9997196599746789
+      },
+      "churn_oot_P1": {
+        "taxa": 0.1698961216762031,
+        "n": 114,
+        "lift": 1.2622860636891515
+      },
+      "churn_hist_P2": {
+        "taxa": 0.15527950310559005,
+        "ic_lo": 0.14138329774291108,
+        "ic_hi": 0.17027067744918084,
+        "n": 2415,
+        "lift": 1.259237730778604
+      },
+      "churn_oot_P2": {
+        "taxa": 0.0858513890325744,
+        "n": 125,
+        "lift": 0.8550366727014469
+      },
+      "mapa_faixa": {
+        "baixo": 0.201171875,
+        "médio": 0.3134765625,
+        "alto": 0.4853515625
+      }
+    },
+    {
+      "segmento_id": "caminhada",
+      "segmento": "Caminhante",
+      "nivel1": "Rotina firme",
+      "nivel2": "Caminhada",
+      "cor": "#00876A",
+      "n": 1252,
+      "pct_base": 0.08486409543821595,
+      "n_P1": 714,
+      "p_P1": 0.15276592090060623,
+      "lift_P1": 1.0584008934854474,
+      "n_P2": 512,
+      "p_P2": 0.09940289308431997,
+      "lift_P2": 1.06887670758886,
+      "n_R": 26,
+      "lift": 1.06277578485653,
+      "faixa": "médio",
+      "valor_em_risco_brl": 19506.517305372654,
+      "pct_valor_em_risco": 0.11036354998205757,
+      "contatados": 1112,
+      "nao_perturbe": 0,
+      "ganho_esperado_brl": 3784.190234461533,
+      "quem": "Caminha com regularidade; uso constante e de baixa intensidade.",
+      "driver": "Valor percebido: para caminhar, um app gratuito parece bastar [H].",
+      "gancho": "Desafio de passos e de dias seguidos, com metas pequenas.",
+      "tom": "Acolhedor e simples: celebrar a sequência de dias.",
+      "teste": "E1 lido por segmento.",
+      "n_0731": 1128,
+      "pct_0731": 0.08038768529076397,
+      "n_0930": 1252,
+      "pct_0930": 0.08486409543821595,
+      "churn_hist_P1": {
+        "taxa": 0.16219369894982497,
+        "ic_lo": 0.15023268783432325,
+        "ic_hi": 0.17491099012563854,
+        "n": 3428,
+        "lift": 0.8723374978605435
+      },
+      "churn_oot_P1": {
+        "taxa": 0.0842995439703518,
+        "n": 158,
+        "lift": 0.6263247122964226
+      },
+      "churn_hist_P2": {
+        "taxa": 0.1128084606345476,
+        "ic_lo": 0.10111378430107495,
+        "ic_hi": 0.1256666310363476,
+        "n": 2553,
+        "lift": 0.9148191946845643
+      },
+      "churn_oot_P2": {
+        "taxa": 0.08450731016621629,
+        "n": 120,
+        "lift": 0.8416503229325094
+      },
+      "mapa_faixa": {
+        "baixo": 0.24225122349102773,
+        "médio": 0.3474714518760196,
+        "alto": 0.4102773246329527
+      }
+    },
+    {
+      "segmento_id": "forca",
+      "segmento": "Força",
+      "nivel1": "Rotina firme",
+      "nivel2": "Força",
+      "cor": "#5B6B7A",
+      "n": 458,
+      "pct_base": 0.031044533315257913,
+      "n_P1": 252,
+      "p_P1": 0.12298927858451672,
+      "lift_P1": 0.8521007930013175,
+      "n_P2": 186,
+      "p_P2": 0.0755289717725117,
+      "lift_P2": 0.81216105659312,
+      "n_R": 20,
+      "lift": 0.8351400830197542,
+      "faixa": "baixo",
+      "valor_em_risco_brl": 5495.773749855997,
+      "pct_valor_em_risco": 0.031093869368739428,
+      "contatados": 411,
+      "nao_perturbe": 0,
+      "ganho_esperado_brl": 983.7784925790537,
+      "quem": "Treina força como base, quase sempre com o treino em vídeo do app.",
+      "driver": "Conteúdo: sai quando a biblioteca de treinos se repete [H]. É o menor risco entre os ativos.",
+      "gancho": "Novo ciclo de treinos de força de 6 semanas.",
+      "tom": "Objetivo: o que há de novo e quanto tempo leva.",
+      "teste": "Holdout: confirmar que o contato não acorda quem não ia sair.",
+      "n_0731": 471,
+      "pct_0731": 0.03356613454960091,
+      "n_0930": 458,
+      "pct_0930": 0.031044533315257913,
+      "churn_hist_P1": {
+        "taxa": 0.1619631901840491,
+        "ic_lo": 0.1448758354525867,
+        "ic_hi": 0.18064017540183153,
+        "n": 1630,
+        "lift": 0.8710977367522278
+      },
+      "churn_oot_P1": {
+        "taxa": 0.124717345153216,
+        "n": 57,
+        "lift": 0.9266189547707901
+      },
+      "churn_hist_P2": {
+        "taxa": 0.1050080775444265,
+        "ic_lo": 0.08913548199715227,
+        "ic_hi": 0.12332446458540705,
+        "n": 1238,
+        "lift": 0.8515620583262095
+      },
+      "churn_oot_P2": {
+        "taxa": 0.04565342441790605,
+        "n": 43,
+        "lift": 0.4546851547958331
+      },
+      "mapa_faixa": {
+        "baixo": 0.4063926940639269,
+        "médio": 0.4178082191780822,
+        "alto": 0.17579908675799086
+      }
+    },
+    {
+      "segmento_id": "estudio",
+      "segmento": "Estúdio",
+      "nivel1": "Rotina firme",
+      "nivel2": "Estúdio",
+      "cor": "#7A8F2A",
+      "n": 4144,
+      "pct_base": 0.28089202196163493,
+      "n_P1": 2110,
+      "p_P1": 0.11718868811065508,
+      "lift_P1": 0.8119128367864443,
+      "n_P2": 1912,
+      "p_P2": 0.07312927465724123,
+      "lift_P2": 0.7863571763216977,
+      "n_R": 122,
+      "lift": 0.7997640494148394,
+      "faixa": "baixo",
+      "valor_em_risco_brl": 46735.72064094581,
+      "pct_valor_em_risco": 0.2644203452701351,
+      "contatados": 3665,
+      "nao_perturbe": 0,
+      "ganho_esperado_brl": 8224.040293711407,
+      "quem": "Funcional, HIIT e yoga em vídeo; treina em casa, com aula guiada.",
+      "driver": "Conteúdo e novidade: a renomeação do funcional para HIIT em abr/26 coincide com a mudança de catálogo [H].",
+      "gancho": "Série nova de aulas e desafio de frequência semanal.",
+      "tom": "Leve e prático: aula curta, resultado da semana.",
+      "teste": "Holdout: confirmar que o contato não acorda quem não ia sair.",
+      "n_0731": 3734,
+      "pct_0731": 0.26610604332953247,
+      "n_0930": 4144,
+      "pct_0930": 0.28089202196163493,
+      "churn_hist_P1": {
+        "taxa": 0.15990375150388275,
+        "ic_lo": 0.15253394444887058,
+        "ic_hi": 0.1675592339439858,
+        "n": 9143,
+        "lift": 0.8600213164172474
+      },
+      "churn_oot_P1": {
+        "taxa": 0.12705182630864034,
+        "n": 480,
+        "lift": 0.9439635709948923
+      },
+      "churn_hist_P2": {
+        "taxa": 0.09911921597816648,
+        "ic_lo": 0.0927855272538965,
+        "ic_hi": 0.10583481514687676,
+        "n": 8061,
+        "lift": 0.8038063885355605
+      },
+      "churn_oot_P2": {
+        "taxa": 0.08227138791908457,
+        "n": 446,
+        "lift": 0.8193816614682055
+      },
+      "mapa_faixa": {
+        "baixo": 0.43460964694181997,
+        "médio": 0.4062655395325709,
+        "alto": 0.15912481352560914
+      }
+    },
+    {
+      "segmento_id": "companhia",
+      "segmento": "Treina em companhia",
+      "nivel1": "Treina em companhia",
+      "nivel2": "—",
+      "cor": "#6A4BC9",
+      "n": 777,
+      "pct_base": 0.052667254117806546,
+      "n_P1": 399,
+      "p_P1": 0.11393017584571402,
+      "lift_P1": 0.7893370406120422,
+      "n_P2": 348,
+      "p_P2": 0.07443222636822527,
+      "lift_P2": 0.800367781966772,
+      "n_R": 30,
+      "lift": 0.7944758598776996,
+      "faixa": "baixo",
+      "valor_em_risco_brl": 8601.668170037623,
+      "pct_valor_em_risco": 0.04866633136769902,
+      "contatados": 677,
+      "nao_perturbe": 0,
+      "ganho_esperado_brl": 1540.6482509086454,
+      "quem": "Treina com outras pessoas e usa a parte social do app.",
+      "driver": "Rede: fica enquanto o grupo fica; o risco é o grupo migrar junto [H].",
+      "gancho": "Desafio em dupla ou em grupo.",
+      "tom": "Social: convite para fazer junto.",
+      "teste": "Sem leitura na campanha (n < 100 por braço); E1 acumula n.",
+      "n_0731": 732,
+      "pct_0731": 0.05216647662485747,
+      "n_0930": 777,
+      "pct_0930": 0.052667254117806546,
+      "churn_hist_P1": {
+        "taxa": 0.14665942422596415,
+        "ic_lo": 0.13123512815427404,
+        "ic_hi": 0.16355527553133234,
+        "n": 1841,
+        "lift": 0.788788442432175
+      },
+      "churn_oot_P1": {
+        "taxa": 0.08133934585435977,
+        "n": 97,
+        "lift": 0.604331174182015
+      },
+      "churn_hist_P2": {
+        "taxa": 0.08516129032258064,
+        "ic_lo": 0.07227044813991432,
+        "ic_hi": 0.1001033639655152,
+        "n": 1550,
+        "lift": 0.6906147162453392
+      },
+      "churn_oot_P2": {
+        "taxa": 0.10373365372149855,
+        "n": 80,
+        "lift": 1.033135038636829
+      },
+      "mapa_faixa": {
+        "baixo": 0.5261044176706827,
+        "médio": 0.2543507362784471,
+        "alto": 0.21954484605087016
+      }
+    },
+    {
+      "segmento_id": "perdendo",
+      "segmento": "Perdendo o ritmo",
+      "nivel1": "Perdendo o ritmo",
+      "nivel2": "—",
+      "cor": "#1C86B8",
+      "n": 863,
+      "pct_base": 0.05849657696739646,
+      "n_P1": 176,
+      "p_P1": 0.3069750378157479,
+      "lift_P1": 2.126800613556392,
+      "n_P2": 221,
+      "p_P2": 0.12066342251643322,
+      "lift_P2": 1.2974906241045145,
+      "n_R": 466,
+      "lift": 1.6651444229547172,
+      "faixa": "alto",
+      "valor_em_risco_brl": 9757.798376656614,
+      "pct_valor_em_risco": 0.05520745974271747,
+      "contatados": 530,
+      "nao_perturbe": 25,
+      "ganho_esperado_brl": 1476.5813615724428,
+      "quem": "Treinava e caiu no último mês; ainda aparece, cada vez menos.",
+      "driver": "Quebra de rotina: lesão, viagem ou fim de um ciclo [H]. Maior risco previsto da base.",
+      "gancho": "Meta pequena de retorno: dois treinos nesta semana.",
+      "tom": "Leve e sem cobrança, sem citar ausência.",
+      "teste": "Mensal e anual ativo: desafio pela π, com holdout de perto. Anual parado: quieto.",
+      "n_0731": 1388,
+      "pct_0731": 0.09891676168757127,
+      "n_0930": 863,
+      "pct_0930": 0.05849657696739646,
+      "churn_hist_P1": {
+        "taxa": 0.3837953091684435,
+        "ic_lo": 0.34089530229573817,
+        "ic_hi": 0.4285835252862683,
+        "n": 469,
+        "lift": 2.0641926403946473
+      },
+      "churn_oot_P1": {
+        "taxa": 0.2910934552939289,
+        "n": 34,
+        "lift": 2.162752205426678
+      },
+      "churn_hist_P2": {
+        "taxa": 0.1459227467811159,
+        "ic_lo": 0.12471100922768938,
+        "ic_hi": 0.17004143605792307,
+        "n": 932,
+        "lift": 1.1833591997050779
+      },
+      "churn_oot_P2": {
+        "taxa": 0.10278166394583786,
+        "n": 94,
+        "lift": 1.0236536990871816
+      },
+      "mapa_faixa": {
+        "baixo": 0.2141057934508816,
+        "médio": 0.17884130982367757,
+        "alto": 0.6070528967254408
+      }
+    },
+    {
+      "segmento_id": "pausa",
+      "segmento": "Em pausa",
+      "nivel1": "Em pausa",
+      "nivel2": "—",
+      "cor": "#C2417F",
+      "n": 2308,
+      "pct_base": 0.1564427574052735,
+      "n_P1": 99,
+      "p_P1": 0.1835063527088024,
+      "lift_P1": 1.271378371054492,
+      "n_P2": 788,
+      "p_P2": 0.08884365266908656,
+      "lift_P2": 0.9553334717788121,
+      "n_R": 1421,
+      "lift": 0.9906079306607652,
+      "faixa": "médio",
+      "valor_em_risco_brl": 9708.689801001728,
+      "pct_valor_em_risco": 0.0549296143098814,
+      "contatados": 860,
+      "nao_perturbe": 584,
+      "ganho_esperado_brl": -883.7323905812048,
+      "quem": "Quase sem treino nos últimos meses; boa parte já desligou a renovação.",
+      "driver": "Esquecimento: paga sem usar; a mensagem lembra da cobrança.",
+      "gancho": "Nenhum no anual com renovação ligada: não perturbe. Em R: WhatsApp do teste E2.",
+      "tom": "Acolhedor, só quando a regra libera o contato.",
+      "teste": "E2 (WhatsApp em R) e E3 (ligação do CS).",
+      "n_0731": 2046,
+      "pct_0731": 0.1458095781071836,
+      "n_0930": 2308,
+      "pct_0930": 0.1564427574052735,
+      "churn_hist_P1": {
+        "taxa": 0.19888268156424582,
+        "ic_lo": 0.17404270062178587,
+        "ic_hi": 0.22629658051517973,
+        "n": 895,
+        "lift": 1.0696643699902293
+      },
+      "churn_oot_P1": {
+        "taxa": 0.09304267245795055,
+        "n": 20,
+        "lift": 0.6912839893773505
+      },
+      "churn_hist_P2": {
+        "taxa": 0.10901979956000978,
+        "ic_lo": 0.09983349390449811,
+        "ic_hi": 0.11893970601610443,
+        "n": 4091,
+        "lift": 0.8840950818507791
+      },
+      "churn_oot_P2": {
+        "taxa": 0.09580489080803008,
+        "n": 216,
+        "lift": 0.9541685462298345
+      },
+      "mapa_faixa": {
+        "baixo": 0.5591882750845547,
+        "médio": 0.05975197294250282,
+        "alto": 0.3810597519729425
+      }
+    }
+  ],
+  "por_id": {
+    "corrida_prova": {
+      "segmento_id": "corrida_prova",
+      "segmento": "Corredor de prova",
+      "nivel1": "Rotina firme",
+      "nivel2": "Corrida",
+      "cor": "#C43B15",
+      "n": 354,
+      "pct_base": 0.023995119636684065,
+      "n_P1": 181,
+      "p_P1": 0.2649390575951496,
+      "lift_P1": 1.8355647229747165,
+      "n_P2": 155,
+      "p_P2": 0.1712228339001058,
+      "lift_P2": 1.841154651383569,
+      "n_R": 18,
+      "lift": 1.8381434101871337,
+      "faixa": "alto",
+      "valor_em_risco_brl": 9021.76612543518,
+      "pct_valor_em_risco": 0.0510431524563671,
+      "contatados": 320,
+      "nao_perturbe": 0,
+      "ganho_esperado_brl": 2139.080670405839,
+      "quem": "Corre com uma prova ou meta com data: a assinatura serve ao treino para aquele dia.",
+      "driver": "Fim do objetivo: passada a prova, some o motivo para pagar [H].",
+      "gancho": "Próximo ciclo: plano de recuperação e a próxima meta logo depois da prova.",
+      "tom": "Parceria de treinador: reconhecer a preparação e já propor o ciclo seguinte.",
+      "teste": "E1 lido por segmento: desafio 'próxima meta' contra o desafio padrão.",
+      "n_0731": 300,
+      "pct_0731": 0.021379703534777653,
+      "n_0930": 354,
+      "pct_0930": 0.023995119636684065,
+      "churn_hist_P1": {
+        "taxa": 0.3724279835390947,
+        "ic_lo": 0.34259276171686326,
+        "ic_hi": 0.4032676320191695,
+        "n": 972,
+        "lift": 2.0030549731419893
+      },
+      "churn_oot_P1": {
+        "taxa": 0.2621316366499276,
+        "n": 40,
+        "lift": 1.9475730730678489
+      },
+      "churn_hist_P2": {
+        "taxa": 0.23927038626609443,
+        "ic_lo": 0.21298501356374885,
+        "ic_hi": 0.2676963325102022,
+        "n": 932,
+        "lift": 1.940361040692885
+      },
+      "churn_oot_P2": {
+        "taxa": 0.11578690519291628,
+        "n": 32,
+        "lift": 1.15317936348106
+      },
+      "mapa_faixa": {
+        "baixo": 0.21428571428571427,
+        "médio": 0.19345238095238096,
+        "alto": 0.5922619047619048
+      }
+    },
+    "corrida_longa": {
+      "segmento_id": "corrida_longa",
+      "segmento": "Corredor de longa distância",
+      "nivel1": "Rotina firme",
+      "nivel2": "Corrida",
+      "cor": "#D9682B",
+      "n": 532,
+      "pct_base": 0.036060462278858535,
+      "n_P1": 228,
+      "p_P1": 0.15205040855524365,
+      "lift_P1": 1.0534436431958076,
+      "n_P2": 273,
+      "p_P2": 0.11780233091399665,
+      "lift_P2": 1.2667253809890209,
+      "n_R": 31,
+      "lift": 1.169663033250792,
+      "faixa": "alto",
+      "valor_em_risco_brl": 7865.655360282632,
+      "pct_valor_em_risco": 0.044502134076855264,
+      "contatados": 465,
+      "nao_perturbe": 0,
+      "ganho_esperado_brl": 1805.8506189612972,
+      "quem": "Faz longões acima de 16 km; alto volume semanal e rotina de quem treina sério.",
+      "driver": "Evolução: quer planilha e métrica; compara com apps de corrida dedicados [H].",
+      "gancho": "Desafio de volume com progressão semanal e longão guiado.",
+      "tom": "Técnico e direto: números do próprio treino, sem motivacional genérico.",
+      "teste": "E1 lido por segmento; acompanhar a renovação nos 60 dias seguintes ao pico de volume.",
+      "n_0731": 454,
+      "pct_0731": 0.03235461801596351,
+      "n_0930": 532,
+      "pct_0930": 0.036060462278858535,
+      "churn_hist_P1": {
+        "taxa": 0.24698235840297122,
+        "ic_lo": 0.22215542414492861,
+        "ic_hi": 0.2736078773416167,
+        "n": 1077,
+        "lift": 1.3283621616619923
+      },
+      "churn_oot_P1": {
+        "taxa": 0.16746677272603291,
+        "n": 59,
+        "lift": 1.2442366032695544
+      },
+      "churn_hist_P2": {
+        "taxa": 0.15339966832504145,
+        "ic_lo": 0.1341635424551573,
+        "ic_hi": 0.17483690851296949,
+        "n": 1206,
+        "lift": 1.243993227570173
+      },
+      "churn_oot_P2": {
+        "taxa": 0.12900697958588575,
+        "n": 55,
+        "lift": 1.2848446579999562
+      },
+      "mapa_faixa": {
+        "baixo": 0.18762475049900199,
+        "médio": 0.3073852295409182,
+        "alto": 0.5049900199600799
+      }
+    },
+    "corrida_10k": {
+      "segmento_id": "corrida_10k",
+      "segmento": "Corredor de 10 km",
+      "nivel1": "Rotina firme",
+      "nivel2": "Corrida",
+      "cor": "#E39A3B",
+      "n": 2106,
+      "pct_base": 0.14275062699112046,
+      "n_P1": 949,
+      "p_P1": 0.14951752976159874,
+      "lift_P1": 1.0358952190284285,
+      "n_P2": 1085,
+      "p_P2": 0.10403789252770489,
+      "lift_P2": 1.1187167352882446,
+      "n_R": 72,
+      "lift": 1.0800748380755774,
+      "faixa": "médio",
+      "valor_em_risco_brl": 30222.565147604044,
+      "pct_valor_em_risco": 0.17099257274054278,
+      "contatados": 1866,
+      "nao_perturbe": 0,
+      "ganho_esperado_brl": 6491.536803856017,
+      "quem": "Corre de 8 a 16 km no treino mais longo; o maior grupo da base.",
+      "driver": "Platô: corre sempre o mesmo e perde a novidade; sensível a preço no mensal [H].",
+      "gancho": "Desafio de 4 semanas para baixar o tempo dos 10 km.",
+      "tom": "Parceria: reconhecer a constância e propor o próximo passo.",
+      "teste": "E1 (cupom opt-in × desafio) tem aqui o maior n; leitura principal do experimento.",
+      "n_0731": 1955,
+      "pct_0731": 0.13932440136830102,
+      "n_0930": 2106,
+      "pct_0930": 0.14275062699112046,
+      "churn_hist_P1": {
+        "taxa": 0.20490367775831875,
+        "ic_lo": 0.19409028793956332,
+        "ic_hi": 0.2161579296994944,
+        "n": 5139,
+        "lift": 1.1020475068726938
+      },
+      "churn_oot_P1": {
+        "taxa": 0.14443253616797608,
+        "n": 207,
+        "lift": 1.0730979362529611
+      },
+      "churn_hist_P2": {
+        "taxa": 0.1434173669467787,
+        "ic_lo": 0.13428511848949623,
+        "ic_hi": 0.1530608631495207,
+        "n": 5355,
+        "lift": 1.1630418445214776
+      },
+      "churn_oot_P2": {
+        "taxa": 0.119975875776275,
+        "n": 257,
+        "lift": 1.1948994044728287
+      },
+      "mapa_faixa": {
+        "baixo": 0.19665683382497542,
+        "médio": 0.3608652900688299,
+        "alto": 0.4424778761061947
+      }
+    },
+    "corrida_5k": {
+      "segmento_id": "corrida_5k",
+      "segmento": "Corredor de 5 km",
+      "nivel1": "Rotina firme",
+      "nivel2": "Corrida",
+      "cor": "#C08000",
+      "n": 911,
+      "pct_base": 0.06175015251135362,
+      "n_P1": 466,
+      "p_P1": 0.14494402381775687,
+      "lift_P1": 1.0042088144377563,
+      "n_P2": 425,
+      "p_P2": 0.09540930959813326,
+      "lift_P2": 1.0259338088889645,
+      "n_R": 20,
+      "lift": 1.014571466112014,
+      "faixa": "médio",
+      "valor_em_risco_brl": 13028.5277963783,
+      "pct_valor_em_risco": 0.07371252162230882,
+      "contatados": 797,
+      "nao_perturbe": 0,
+      "ganho_esperado_brl": 2650.3676879909467,
+      "quem": "Corridas curtas, até 8 km; hábito mais leve e menos dependente de meta.",
+      "driver": "Hábito frágil: poucas sessões por semana, fácil de trocar por outra rotina [H].",
+      "gancho": "Desafio de constância: três corridas por semana durante um mês.",
+      "tom": "Leve e encorajador: celebrar a regularidade, sem cobrar desempenho.",
+      "teste": "E1 lido por segmento.",
+      "n_0731": 866,
+      "pct_0731": 0.061716077537058156,
+      "n_0930": 911,
+      "pct_0930": 0.06175015251135362,
+      "churn_hist_P1": {
+        "taxa": 0.17875544986127626,
+        "ic_lo": 0.16429646910544118,
+        "ic_hi": 0.19419121765735395,
+        "n": 2523,
+        "lift": 0.9614126989554661
+      },
+      "churn_oot_P1": {
+        "taxa": 0.1271502655958362,
+        "n": 105,
+        "lift": 0.9446949504938524
+      },
+      "churn_hist_P2": {
+        "taxa": 0.12854609929078015,
+        "ic_lo": 0.11536343893914763,
+        "ic_hi": 0.14299165993149887,
+        "n": 2256,
+        "lift": 1.0424434335115784
+      },
+      "churn_oot_P2": {
+        "taxa": 0.1701885921530951,
+        "n": 110,
+        "lift": 1.6949928149806945
+      },
+      "mapa_faixa": {
+        "baixo": 0.22334455667789002,
+        "médio": 0.3771043771043771,
+        "alto": 0.3995510662177329
+      }
+    },
+    "pedal": {
+      "segmento_id": "pedal",
+      "segmento": "Ciclista",
+      "nivel1": "Rotina firme",
+      "nivel2": "Pedal",
+      "cor": "#3A5BD9",
+      "n": 1048,
+      "pct_base": 0.07103639937639802,
+      "n_P1": 533,
+      "p_P1": 0.15838002149604297,
+      "lift_P1": 1.0972968007093722,
+      "n_P2": 491,
+      "p_P2": 0.1127064768613926,
+      "lift_P2": 1.2119297957389978,
+      "n_R": 24,
+      "lift": 1.1522624262558039,
+      "faixa": "alto",
+      "valor_em_risco_brl": 16803.141500413065,
+      "pct_valor_em_risco": 0.09506844906269625,
+      "contatados": 931,
+      "nao_perturbe": 0,
+      "ganho_esperado_brl": 3635.120851773624,
+      "quem": "Pedala ao ar livre como atividade principal.",
+      "driver": "Sazonalidade e clima: o uso cai fora da temporada e o app compete com o ciclocomputador [H].",
+      "gancho": "Desafio de quilometragem do mês e rotas do fim de semana.",
+      "tom": "Parceria: falar de rota e de quilômetros, sem tom de academia.",
+      "teste": "E1 lido por segmento; n menor, leitura como sinal.",
+      "n_0731": 958,
+      "pct_0731": 0.06827251995438996,
+      "n_0930": 1048,
+      "pct_0930": 0.07103639937639802,
+      "churn_hist_P1": {
+        "taxa": 0.18587786259541986,
+        "ic_lo": 0.1714457707805085,
+        "ic_hi": 0.20122977487743066,
+        "n": 2620,
+        "lift": 0.9997196599746789
+      },
+      "churn_oot_P1": {
+        "taxa": 0.1698961216762031,
+        "n": 114,
+        "lift": 1.2622860636891515
+      },
+      "churn_hist_P2": {
+        "taxa": 0.15527950310559005,
+        "ic_lo": 0.14138329774291108,
+        "ic_hi": 0.17027067744918084,
+        "n": 2415,
+        "lift": 1.259237730778604
+      },
+      "churn_oot_P2": {
+        "taxa": 0.0858513890325744,
+        "n": 125,
+        "lift": 0.8550366727014469
+      },
+      "mapa_faixa": {
+        "baixo": 0.201171875,
+        "médio": 0.3134765625,
+        "alto": 0.4853515625
+      }
+    },
+    "caminhada": {
+      "segmento_id": "caminhada",
+      "segmento": "Caminhante",
+      "nivel1": "Rotina firme",
+      "nivel2": "Caminhada",
+      "cor": "#00876A",
+      "n": 1252,
+      "pct_base": 0.08486409543821595,
+      "n_P1": 714,
+      "p_P1": 0.15276592090060623,
+      "lift_P1": 1.0584008934854474,
+      "n_P2": 512,
+      "p_P2": 0.09940289308431997,
+      "lift_P2": 1.06887670758886,
+      "n_R": 26,
+      "lift": 1.06277578485653,
+      "faixa": "médio",
+      "valor_em_risco_brl": 19506.517305372654,
+      "pct_valor_em_risco": 0.11036354998205757,
+      "contatados": 1112,
+      "nao_perturbe": 0,
+      "ganho_esperado_brl": 3784.190234461533,
+      "quem": "Caminha com regularidade; uso constante e de baixa intensidade.",
+      "driver": "Valor percebido: para caminhar, um app gratuito parece bastar [H].",
+      "gancho": "Desafio de passos e de dias seguidos, com metas pequenas.",
+      "tom": "Acolhedor e simples: celebrar a sequência de dias.",
+      "teste": "E1 lido por segmento.",
+      "n_0731": 1128,
+      "pct_0731": 0.08038768529076397,
+      "n_0930": 1252,
+      "pct_0930": 0.08486409543821595,
+      "churn_hist_P1": {
+        "taxa": 0.16219369894982497,
+        "ic_lo": 0.15023268783432325,
+        "ic_hi": 0.17491099012563854,
+        "n": 3428,
+        "lift": 0.8723374978605435
+      },
+      "churn_oot_P1": {
+        "taxa": 0.0842995439703518,
+        "n": 158,
+        "lift": 0.6263247122964226
+      },
+      "churn_hist_P2": {
+        "taxa": 0.1128084606345476,
+        "ic_lo": 0.10111378430107495,
+        "ic_hi": 0.1256666310363476,
+        "n": 2553,
+        "lift": 0.9148191946845643
+      },
+      "churn_oot_P2": {
+        "taxa": 0.08450731016621629,
+        "n": 120,
+        "lift": 0.8416503229325094
+      },
+      "mapa_faixa": {
+        "baixo": 0.24225122349102773,
+        "médio": 0.3474714518760196,
+        "alto": 0.4102773246329527
+      }
+    },
+    "forca": {
+      "segmento_id": "forca",
+      "segmento": "Força",
+      "nivel1": "Rotina firme",
+      "nivel2": "Força",
+      "cor": "#5B6B7A",
+      "n": 458,
+      "pct_base": 0.031044533315257913,
+      "n_P1": 252,
+      "p_P1": 0.12298927858451672,
+      "lift_P1": 0.8521007930013175,
+      "n_P2": 186,
+      "p_P2": 0.0755289717725117,
+      "lift_P2": 0.81216105659312,
+      "n_R": 20,
+      "lift": 0.8351400830197542,
+      "faixa": "baixo",
+      "valor_em_risco_brl": 5495.773749855997,
+      "pct_valor_em_risco": 0.031093869368739428,
+      "contatados": 411,
+      "nao_perturbe": 0,
+      "ganho_esperado_brl": 983.7784925790537,
+      "quem": "Treina força como base, quase sempre com o treino em vídeo do app.",
+      "driver": "Conteúdo: sai quando a biblioteca de treinos se repete [H]. É o menor risco entre os ativos.",
+      "gancho": "Novo ciclo de treinos de força de 6 semanas.",
+      "tom": "Objetivo: o que há de novo e quanto tempo leva.",
+      "teste": "Holdout: confirmar que o contato não acorda quem não ia sair.",
+      "n_0731": 471,
+      "pct_0731": 0.03356613454960091,
+      "n_0930": 458,
+      "pct_0930": 0.031044533315257913,
+      "churn_hist_P1": {
+        "taxa": 0.1619631901840491,
+        "ic_lo": 0.1448758354525867,
+        "ic_hi": 0.18064017540183153,
+        "n": 1630,
+        "lift": 0.8710977367522278
+      },
+      "churn_oot_P1": {
+        "taxa": 0.124717345153216,
+        "n": 57,
+        "lift": 0.9266189547707901
+      },
+      "churn_hist_P2": {
+        "taxa": 0.1050080775444265,
+        "ic_lo": 0.08913548199715227,
+        "ic_hi": 0.12332446458540705,
+        "n": 1238,
+        "lift": 0.8515620583262095
+      },
+      "churn_oot_P2": {
+        "taxa": 0.04565342441790605,
+        "n": 43,
+        "lift": 0.4546851547958331
+      },
+      "mapa_faixa": {
+        "baixo": 0.4063926940639269,
+        "médio": 0.4178082191780822,
+        "alto": 0.17579908675799086
+      }
+    },
+    "estudio": {
+      "segmento_id": "estudio",
+      "segmento": "Estúdio",
+      "nivel1": "Rotina firme",
+      "nivel2": "Estúdio",
+      "cor": "#7A8F2A",
+      "n": 4144,
+      "pct_base": 0.28089202196163493,
+      "n_P1": 2110,
+      "p_P1": 0.11718868811065508,
+      "lift_P1": 0.8119128367864443,
+      "n_P2": 1912,
+      "p_P2": 0.07312927465724123,
+      "lift_P2": 0.7863571763216977,
+      "n_R": 122,
+      "lift": 0.7997640494148394,
+      "faixa": "baixo",
+      "valor_em_risco_brl": 46735.72064094581,
+      "pct_valor_em_risco": 0.2644203452701351,
+      "contatados": 3665,
+      "nao_perturbe": 0,
+      "ganho_esperado_brl": 8224.040293711407,
+      "quem": "Funcional, HIIT e yoga em vídeo; treina em casa, com aula guiada.",
+      "driver": "Conteúdo e novidade: a renomeação do funcional para HIIT em abr/26 coincide com a mudança de catálogo [H].",
+      "gancho": "Série nova de aulas e desafio de frequência semanal.",
+      "tom": "Leve e prático: aula curta, resultado da semana.",
+      "teste": "Holdout: confirmar que o contato não acorda quem não ia sair.",
+      "n_0731": 3734,
+      "pct_0731": 0.26610604332953247,
+      "n_0930": 4144,
+      "pct_0930": 0.28089202196163493,
+      "churn_hist_P1": {
+        "taxa": 0.15990375150388275,
+        "ic_lo": 0.15253394444887058,
+        "ic_hi": 0.1675592339439858,
+        "n": 9143,
+        "lift": 0.8600213164172474
+      },
+      "churn_oot_P1": {
+        "taxa": 0.12705182630864034,
+        "n": 480,
+        "lift": 0.9439635709948923
+      },
+      "churn_hist_P2": {
+        "taxa": 0.09911921597816648,
+        "ic_lo": 0.0927855272538965,
+        "ic_hi": 0.10583481514687676,
+        "n": 8061,
+        "lift": 0.8038063885355605
+      },
+      "churn_oot_P2": {
+        "taxa": 0.08227138791908457,
+        "n": 446,
+        "lift": 0.8193816614682055
+      },
+      "mapa_faixa": {
+        "baixo": 0.43460964694181997,
+        "médio": 0.4062655395325709,
+        "alto": 0.15912481352560914
+      }
+    },
+    "companhia": {
+      "segmento_id": "companhia",
+      "segmento": "Treina em companhia",
+      "nivel1": "Treina em companhia",
+      "nivel2": "—",
+      "cor": "#6A4BC9",
+      "n": 777,
+      "pct_base": 0.052667254117806546,
+      "n_P1": 399,
+      "p_P1": 0.11393017584571402,
+      "lift_P1": 0.7893370406120422,
+      "n_P2": 348,
+      "p_P2": 0.07443222636822527,
+      "lift_P2": 0.800367781966772,
+      "n_R": 30,
+      "lift": 0.7944758598776996,
+      "faixa": "baixo",
+      "valor_em_risco_brl": 8601.668170037623,
+      "pct_valor_em_risco": 0.04866633136769902,
+      "contatados": 677,
+      "nao_perturbe": 0,
+      "ganho_esperado_brl": 1540.6482509086454,
+      "quem": "Treina com outras pessoas e usa a parte social do app.",
+      "driver": "Rede: fica enquanto o grupo fica; o risco é o grupo migrar junto [H].",
+      "gancho": "Desafio em dupla ou em grupo.",
+      "tom": "Social: convite para fazer junto.",
+      "teste": "Sem leitura na campanha (n < 100 por braço); E1 acumula n.",
+      "n_0731": 732,
+      "pct_0731": 0.05216647662485747,
+      "n_0930": 777,
+      "pct_0930": 0.052667254117806546,
+      "churn_hist_P1": {
+        "taxa": 0.14665942422596415,
+        "ic_lo": 0.13123512815427404,
+        "ic_hi": 0.16355527553133234,
+        "n": 1841,
+        "lift": 0.788788442432175
+      },
+      "churn_oot_P1": {
+        "taxa": 0.08133934585435977,
+        "n": 97,
+        "lift": 0.604331174182015
+      },
+      "churn_hist_P2": {
+        "taxa": 0.08516129032258064,
+        "ic_lo": 0.07227044813991432,
+        "ic_hi": 0.1001033639655152,
+        "n": 1550,
+        "lift": 0.6906147162453392
+      },
+      "churn_oot_P2": {
+        "taxa": 0.10373365372149855,
+        "n": 80,
+        "lift": 1.033135038636829
+      },
+      "mapa_faixa": {
+        "baixo": 0.5261044176706827,
+        "médio": 0.2543507362784471,
+        "alto": 0.21954484605087016
+      }
+    },
+    "perdendo": {
+      "segmento_id": "perdendo",
+      "segmento": "Perdendo o ritmo",
+      "nivel1": "Perdendo o ritmo",
+      "nivel2": "—",
+      "cor": "#1C86B8",
+      "n": 863,
+      "pct_base": 0.05849657696739646,
+      "n_P1": 176,
+      "p_P1": 0.3069750378157479,
+      "lift_P1": 2.126800613556392,
+      "n_P2": 221,
+      "p_P2": 0.12066342251643322,
+      "lift_P2": 1.2974906241045145,
+      "n_R": 466,
+      "lift": 1.6651444229547172,
+      "faixa": "alto",
+      "valor_em_risco_brl": 9757.798376656614,
+      "pct_valor_em_risco": 0.05520745974271747,
+      "contatados": 530,
+      "nao_perturbe": 25,
+      "ganho_esperado_brl": 1476.5813615724428,
+      "quem": "Treinava e caiu no último mês; ainda aparece, cada vez menos.",
+      "driver": "Quebra de rotina: lesão, viagem ou fim de um ciclo [H]. Maior risco previsto da base.",
+      "gancho": "Meta pequena de retorno: dois treinos nesta semana.",
+      "tom": "Leve e sem cobrança, sem citar ausência.",
+      "teste": "Mensal e anual ativo: desafio pela π, com holdout de perto. Anual parado: quieto.",
+      "n_0731": 1388,
+      "pct_0731": 0.09891676168757127,
+      "n_0930": 863,
+      "pct_0930": 0.05849657696739646,
+      "churn_hist_P1": {
+        "taxa": 0.3837953091684435,
+        "ic_lo": 0.34089530229573817,
+        "ic_hi": 0.4285835252862683,
+        "n": 469,
+        "lift": 2.0641926403946473
+      },
+      "churn_oot_P1": {
+        "taxa": 0.2910934552939289,
+        "n": 34,
+        "lift": 2.162752205426678
+      },
+      "churn_hist_P2": {
+        "taxa": 0.1459227467811159,
+        "ic_lo": 0.12471100922768938,
+        "ic_hi": 0.17004143605792307,
+        "n": 932,
+        "lift": 1.1833591997050779
+      },
+      "churn_oot_P2": {
+        "taxa": 0.10278166394583786,
+        "n": 94,
+        "lift": 1.0236536990871816
+      },
+      "mapa_faixa": {
+        "baixo": 0.2141057934508816,
+        "médio": 0.17884130982367757,
+        "alto": 0.6070528967254408
+      }
+    },
+    "pausa": {
+      "segmento_id": "pausa",
+      "segmento": "Em pausa",
+      "nivel1": "Em pausa",
+      "nivel2": "—",
+      "cor": "#C2417F",
+      "n": 2308,
+      "pct_base": 0.1564427574052735,
+      "n_P1": 99,
+      "p_P1": 0.1835063527088024,
+      "lift_P1": 1.271378371054492,
+      "n_P2": 788,
+      "p_P2": 0.08884365266908656,
+      "lift_P2": 0.9553334717788121,
+      "n_R": 1421,
+      "lift": 0.9906079306607652,
+      "faixa": "médio",
+      "valor_em_risco_brl": 9708.689801001728,
+      "pct_valor_em_risco": 0.0549296143098814,
+      "contatados": 860,
+      "nao_perturbe": 584,
+      "ganho_esperado_brl": -883.7323905812048,
+      "quem": "Quase sem treino nos últimos meses; boa parte já desligou a renovação.",
+      "driver": "Esquecimento: paga sem usar; a mensagem lembra da cobrança.",
+      "gancho": "Nenhum no anual com renovação ligada: não perturbe. Em R: WhatsApp do teste E2.",
+      "tom": "Acolhedor, só quando a regra libera o contato.",
+      "teste": "E2 (WhatsApp em R) e E3 (ligação do CS).",
+      "n_0731": 2046,
+      "pct_0731": 0.1458095781071836,
+      "n_0930": 2308,
+      "pct_0930": 0.1564427574052735,
+      "churn_hist_P1": {
+        "taxa": 0.19888268156424582,
+        "ic_lo": 0.17404270062178587,
+        "ic_hi": 0.22629658051517973,
+        "n": 895,
+        "lift": 1.0696643699902293
+      },
+      "churn_oot_P1": {
+        "taxa": 0.09304267245795055,
+        "n": 20,
+        "lift": 0.6912839893773505
+      },
+      "churn_hist_P2": {
+        "taxa": 0.10901979956000978,
+        "ic_lo": 0.09983349390449811,
+        "ic_hi": 0.11893970601610443,
+        "n": 4091,
+        "lift": 0.8840950818507791
+      },
+      "churn_oot_P2": {
+        "taxa": 0.09580489080803008,
+        "n": 216,
+        "lift": 0.9541685462298345
+      },
+      "mapa_faixa": {
+        "baixo": 0.5591882750845547,
+        "médio": 0.05975197294250282,
+        "alto": 0.3810597519729425
+      }
+    }
+  },
+  "maior_segmento": {
+    "nome": "Estúdio",
+    "pct_0930": 0.28089202196163493
+  },
+  "nivel2": {
+    "corrida": {
+      "nome": "Corrida",
+      "n": 3903,
+      "pct_da_rotina_firme": 0.36122165664044426,
+      "pct_da_base": 0.2645563614180167,
+      "pct_treinos_mediana": 0.7258064516129032
+    },
+    "pedal": {
+      "nome": "Pedal",
+      "n": 1048,
+      "pct_da_rotina_firme": 0.0969921332716335,
+      "pct_da_base": 0.07103639937639802,
+      "pct_treinos_mediana": 0.7309760132340777
+    },
+    "caminhada": {
+      "nome": "Caminhada",
+      "n": 1252,
+      "pct_da_rotina_firme": 0.11587228135122628,
+      "pct_da_base": 0.08486409543821595,
+      "pct_treinos_mediana": 0.7142857142857143
+    },
+    "forca": {
+      "nome": "Força",
+      "n": 458,
+      "pct_da_rotina_firme": 0.04238778343359556,
+      "pct_da_base": 0.031044533315257913,
+      "pct_treinos_mediana": 0.47368421052631576
+    },
+    "estudio": {
+      "nome": "Estúdio",
+      "n": 4144,
+      "pct_da_rotina_firme": 0.3835261453031004,
+      "pct_da_base": 0.28089202196163493,
+      "pct_treinos_mediana": 0.5714285714285714
+    }
+  },
+  "nivel3": {
+    "corrida_prova": {
+      "nome": "Corredor de prova",
+      "n": 354,
+      "pct_dos_corredores": 0.09069946195234435,
+      "longao_km_mediana": 11.217500000000001,
+      "km_semana_mediana": 8.39576923076923
+    },
+    "corrida_longa": {
+      "nome": "Corredor de longa distância",
+      "n": 532,
+      "pct_dos_corredores": 0.13630540609787342,
+      "longao_km_mediana": 18.1045,
+      "km_semana_mediana": 22.224615384615383
+    },
+    "corrida_10k": {
+      "nome": "Corredor de 10 km",
+      "n": 2106,
+      "pct_dos_corredores": 0.5395849346656418,
+      "longao_km_mediana": 11.295499999999997,
+      "km_semana_mediana": 11.817307692307693
+    },
+    "corrida_5k": {
+      "nome": "Corredor de 5 km",
+      "n": 911,
+      "pct_dos_corredores": 0.2334101972841404,
+      "longao_km_mediana": 6.989999999999999,
+      "km_semana_mediana": 6.255384615384615
+    }
+  },
+  "corredores": {
+    "n": 3903,
+    "pct_da_rotina_firme": 0.36122165664044426,
+    "pct_da_base": 0.2645563614180167
+  },
+  "modalidades_por_pessoa_mediana": 3.0,
+  "churn_publico_hist": {
+    "P1": 0.1859299862124626,
+    "P2": 0.12331230180783942
+  },
+  "p_publico_0930": {
+    "P1": 0.14433653811225425,
+    "P2": 0.09299752944242749
+  },
+  "independencia": {
+    "P1": {
+      "chi2": 463.8855181473735,
+      "gl": 10,
+      "p": 2.2770550534080068e-93,
+      "n": 29737,
+      "v_cramer": 0.12489838734356859
+    },
+    "P2": {
+      "chi2": 252.5355851183561,
+      "gl": 10,
+      "p": 1.590083027566419e-48,
+      "n": 30589,
+      "v_cramer": 0.09086123847840624
+    }
+  },
+  "estabilidade_ranking_P1_spearman": 0.646060606060606,
+  "previsto_x_observado_spearman": {
+    "P1": 0.8363636363636365,
+    "P2": 0.9454545454545454,
+    "todos": 0.953698475437606
+  },
+  "alinhamento": {
+    "eta2_score": {
+      "P1": {
+        "persona_4": 0.0970541862135912,
+        "segmento_11": 0.1787474004200269
+      },
+      "P2": {
+        "persona_4": 0.010075216548472671,
+        "segmento_11": 0.08504845207077245
+      }
+    },
+    "auc_oot": {
+      "so_publico": {
+        "auc": 0.541377134139425,
+        "ic": [
+          0.5130837413247836,
+          0.5708120076309354
+        ]
+      },
+      "persona_4": {
+        "auc": 0.54948466631319,
+        "ic": [
+          0.518124605947238,
+          0.5805815988946517
+        ]
+      },
+      "segmento_11": {
+        "auc": 0.5656468176491543,
+        "ic": [
+          0.5347693536533571,
+          0.6009009666047794
+        ]
+      },
+      "lightgbm": {
+        "auc": 0.6879216614601549,
+        "ic": [
+          0.6565104642868771,
+          0.7195041083333793
+        ]
+      },
+      "fracao_do_ganho_do_modelo": {
+        "so_publico": 0.22018288800728927,
+        "persona_4": 0.2633260366510877,
+        "segmento_11": 0.34933076442107436
+      }
+    },
+    "concentracao": {
+      "segmentos_faixa_alta": [
+        "Corredor de prova",
+        "Corredor de longa distância",
+        "Ciclista",
+        "Perdendo o ritmo"
+      ],
+      "pct_da_base_P1P2": 0.18059665680236744,
+      "pct_do_tercil_alto": 0.28550863723608444,
+      "pct_do_valor_em_risco": 0.24582119533863606
+    }
+  },
+  "faixas": {
+    "alto": {
+      "n": 2797,
+      "pct_base": 0.1895885582593371,
+      "valor_em_risco_brl": 43448.36136278749,
+      "pct_valor_em_risco": 0.24582119533863606,
+      "contatados": 2246,
+      "segmentos": [
+        "Corredor de prova",
+        "Corredor de longa distância",
+        "Ciclista",
+        "Perdendo o ritmo"
+      ]
+    },
+    "baixo": {
+      "n": 5379,
+      "pct_base": 0.3646038093946994,
+      "valor_em_risco_brl": 60833.162560839424,
+      "pct_valor_em_risco": 0.3441805460065735,
+      "contatados": 4753,
+      "segmentos": [
+        "Força",
+        "Estúdio",
+        "Treina em companhia"
+      ]
+    },
+    "médio": {
+      "n": 6577,
+      "pct_base": 0.44580763234596354,
+      "valor_em_risco_brl": 72466.30005035673,
+      "pct_valor_em_risco": 0.4099982586547906,
+      "contatados": 4635,
+      "segmentos": [
+        "Corredor de 10 km",
+        "Corredor de 5 km",
+        "Caminhante",
+        "Em pausa"
+      ]
+    }
+  },
+  "valor_em_risco_total_brl": 176747.8239739836,
+  "esporte_no_modelo": {
+    "variaveis": [
+      "x_mod_corrida",
+      "x_mod_pedal",
+      "x_mod_caminhada",
+      "x_mod_forca",
+      "x_corrida_longao_km",
+      "x_corrida_km_semana"
+    ],
+    "auc_sem": 0.6743166665764003,
+    "auc_com": 0.6730395528571971,
+    "dif_auc": -0.001277113719203249,
+    "dif_auc_ic": [
+      -0.004052979101927539,
+      0.0015403245722682192
+    ],
+    "n_validacao": 11965,
+    "ic_exclui_zero": false,
+    "decisao": "IC inclui zero: o modelo já captura o esporte por '% de treinos ao ar livre' e pelo objetivo com data; as variáveis ficam fora do score e o segmento segue como camada de leitura e de mensagem"
+  },
+  "campanha_modalidade": {
+    "linhas": [
+      {
+        "estrato": "anual ligado ativo",
+        "grupo": "Caminhada",
+        "braco": "desafio",
+        "n_braco": 134,
+        "n_controle": 120,
+        "taxa_braco": 0.022388059701492536,
+        "taxa_controle": 0.08333333333333333,
+        "dif_pp": -6.0945273631840795,
+        "ic_lo_pp": -11.637928040928989,
+        "ic_hi_pp": -0.5511266854391704,
+        "z": -2.154863832917127,
+        "p": 0.03117249131024802,
+        "p_holm": 0.4987598609639683,
+        "sig_holm": false,
+        "leitura": "sinal (IC < 0), n.s. após Holm"
+      },
+      {
+        "estrato": "anual ligado ativo",
+        "grupo": "Corrida",
+        "braco": "desafio",
+        "n_braco": 421,
+        "n_controle": 445,
+        "taxa_braco": 0.0498812351543943,
+        "taxa_controle": 0.11235955056179775,
+        "dif_pp": -6.247831540740345,
+        "ic_lo_pp": -9.84429005732518,
+        "ic_hi_pp": -2.6513730241555096,
+        "z": -3.404946772882432,
+        "p": 0.0006617695118833478,
+        "p_holm": 0.013897159749550303,
+        "sig_holm": true,
+        "leitura": "significativo após Holm"
+      },
+      {
+        "estrato": "anual ligado ativo",
+        "grupo": "Em pausa",
+        "braco": "desafio",
+        "n_braco": 50,
+        "n_controle": 56,
+        "taxa_braco": 0.14,
+        "taxa_controle": 0.10714285714285714,
+        "dif_pp": 3.285714285714288,
+        "ic_lo_pp": -9.28928980971248,
+        "ic_hi_pp": 15.860718381141053,
+        "z": 0.5121270697909418,
+        "p": 0.6085620803632348,
+        "p_holm": 1.0,
+        "sig_holm": false,
+        "leitura": "sem leitura (n < 100)"
+      },
+      {
+        "estrato": "anual ligado ativo",
+        "grupo": "Estúdio",
+        "braco": "desafio",
+        "n_braco": 423,
+        "n_controle": 442,
+        "taxa_braco": 0.03546099290780142,
+        "taxa_controle": 0.0746606334841629,
+        "dif_pp": -3.919964057636147,
+        "ic_lo_pp": -6.938386259648401,
+        "ic_hi_pp": -0.9015418556238944,
+        "z": -2.545412483331469,
+        "p": 0.010914872021540178,
+        "p_holm": 0.1964676963877232,
+        "sig_holm": false,
+        "leitura": "sinal (IC < 0), n.s. após Holm"
+      },
+      {
+        "estrato": "anual ligado ativo",
+        "grupo": "Força",
+        "braco": "desafio",
+        "n_braco": 55,
+        "n_controle": 42,
+        "taxa_braco": 0.09090909090909091,
+        "taxa_controle": 0.023809523809523808,
+        "dif_pp": 6.70995670995671,
+        "ic_lo_pp": -2.1773532341225033,
+        "ic_hi_pp": 15.597266654035923,
+        "z": 1.4798083148069772,
+        "p": 0.13892440906723014,
+        "p_holm": 1.0,
+        "sig_holm": false,
+        "leitura": "sem leitura (n < 100)"
+      },
+      {
+        "estrato": "anual ligado ativo",
+        "grupo": "Pedal",
+        "braco": "desafio",
+        "n_braco": 101,
+        "n_controle": 122,
+        "taxa_braco": 0.039603960396039604,
+        "taxa_controle": 0.06557377049180328,
+        "dif_pp": -2.5969810095763677,
+        "ic_lo_pp": -8.407426244790356,
+        "ic_hi_pp": 3.21346422563762,
+        "z": -0.8760228472547033,
+        "p": 0.38101761336115403,
+        "p_holm": 1.0,
+        "sig_holm": false,
+        "leitura": "n.s."
+      },
+      {
+        "estrato": "anual ligado ativo",
+        "grupo": "Perdendo o ritmo",
+        "braco": "desafio",
+        "n_braco": 74,
+        "n_controle": 82,
+        "taxa_braco": 0.22972972972972974,
+        "taxa_controle": 0.08536585365853659,
+        "dif_pp": 14.436387607119316,
+        "ic_lo_pp": 3.103168052096264,
+        "ic_hi_pp": 25.76960716214237,
+        "z": 2.496670921495821,
+        "p": 0.012536523616565542,
+        "p_holm": 0.21312090148161422,
+        "sig_holm": false,
+        "leitura": "sem leitura (n < 100)"
+      },
+      {
+        "estrato": "anual ligado ativo",
+        "grupo": "Treina em companhia",
+        "braco": "desafio",
+        "n_braco": 89,
+        "n_controle": 78,
+        "taxa_braco": 0.056179775280898875,
+        "taxa_controle": 0.10256410256410256,
+        "dif_pp": -4.638432728320368,
+        "ic_lo_pp": -12.89799279611364,
+        "ic_hi_pp": 3.6211273394729,
+        "z": -1.1007036782694988,
+        "p": 0.27102564486115854,
+        "p_holm": 1.0,
+        "sig_holm": false,
+        "leitura": "sem leitura (n < 100)"
+      },
+      {
+        "estrato": "mensal",
+        "grupo": "Caminhada",
+        "braco": "desafio",
+        "n_braco": 173,
+        "n_controle": 159,
+        "taxa_braco": 0.09826589595375723,
+        "taxa_controle": 0.0880503144654088,
+        "dif_pp": 1.0215581488348433,
+        "ic_lo_pp": -5.229613823391804,
+        "ic_hi_pp": 7.272730121061491,
+        "z": 0.3203005741342765,
+        "p": 0.748740487969815,
+        "p_holm": 1.0,
+        "sig_holm": false,
+        "leitura": "n.s."
+      },
+      {
+        "estrato": "mensal",
+        "grupo": "Caminhada",
+        "braco": "cupom",
+        "n_braco": 150,
+        "n_controle": 159,
+        "taxa_braco": 0.07333333333333333,
+        "taxa_controle": 0.0880503144654088,
+        "dif_pp": -1.4716981132075466,
+        "ic_lo_pp": -7.538373013940588,
+        "ic_hi_pp": 4.5949767875254945,
+        "z": -0.4754710527736126,
+        "p": 0.6344512610403001,
+        "p_holm": 1.0,
+        "sig_holm": false,
+        "leitura": "n.s."
+      },
+      {
+        "estrato": "mensal",
+        "grupo": "Corrida",
+        "braco": "desafio",
+        "n_braco": 401,
+        "n_controle": 420,
+        "taxa_braco": 0.1396508728179551,
+        "taxa_controle": 0.17142857142857143,
+        "dif_pp": -3.1777698610616327,
+        "ic_lo_pp": -8.127748330801843,
+        "ic_hi_pp": 1.7722086086785764,
+        "z": -1.2582739431607444,
+        "p": 0.20829270127606359,
+        "p_holm": 1.0,
+        "sig_holm": false,
+        "leitura": "n.s."
+      },
+      {
+        "estrato": "mensal",
+        "grupo": "Corrida",
+        "braco": "cupom",
+        "n_braco": 422,
+        "n_controle": 420,
+        "taxa_braco": 0.10426540284360189,
+        "taxa_controle": 0.17142857142857143,
+        "dif_pp": -6.716316858496954,
+        "ic_lo_pp": -11.35247519134527,
+        "ic_hi_pp": -2.0801585256486383,
+        "z": -2.8394157614040063,
+        "p": 0.004519622665851264,
+        "p_holm": 0.08587283065117401,
+        "sig_holm": false,
+        "leitura": "sinal (IC < 0), n.s. após Holm"
+      },
+      {
+        "estrato": "mensal",
+        "grupo": "Estúdio",
+        "braco": "desafio",
+        "n_braco": 485,
+        "n_controle": 482,
+        "taxa_braco": 0.07216494845360824,
+        "taxa_controle": 0.13070539419087138,
+        "dif_pp": -5.854044573726314,
+        "ic_lo_pp": -9.643415827843736,
+        "ic_hi_pp": -2.064673319608891,
+        "z": -3.027923788685612,
+        "p": 0.0024624017901184736,
+        "p_holm": 0.04924803580236947,
+        "sig_holm": true,
+        "leitura": "significativo após Holm"
+      },
+      {
+        "estrato": "mensal",
+        "grupo": "Estúdio",
+        "braco": "cupom",
+        "n_braco": 443,
+        "n_controle": 482,
+        "taxa_braco": 0.05869074492099323,
+        "taxa_controle": 0.13070539419087138,
+        "dif_pp": -7.201464926987815,
+        "ic_lo_pp": -10.922566938326185,
+        "ic_hi_pp": -3.4803629156494464,
+        "z": -3.7931965352971937,
+        "p": 0.00014872035408242112,
+        "p_holm": 0.0032718477898132647,
+        "sig_holm": true,
+        "leitura": "significativo após Holm"
+      },
+      {
+        "estrato": "mensal",
+        "grupo": "Força",
+        "braco": "desafio",
+        "n_braco": 59,
+        "n_controle": 57,
+        "taxa_braco": 0.0847457627118644,
+        "taxa_controle": 0.12280701754385964,
+        "dif_pp": -3.8061254831995237,
+        "ic_lo_pp": -14.901461869827804,
+        "ic_hi_pp": 7.289210903428757,
+        "z": -0.6723550947100271,
+        "p": 0.5013576631270695,
+        "p_holm": 1.0,
+        "sig_holm": false,
+        "leitura": "sem leitura (n < 100)"
+      },
+      {
+        "estrato": "mensal",
+        "grupo": "Força",
+        "braco": "cupom",
+        "n_braco": 59,
+        "n_controle": 57,
+        "taxa_braco": 0.05084745762711865,
+        "taxa_controle": 0.12280701754385964,
+        "dif_pp": -7.1959559916741,
+        "ic_lo_pp": -17.395341268781827,
+        "ic_hi_pp": 3.003429285433627,
+        "z": -1.3828356671002013,
+        "p": 0.1667152598878956,
+        "p_holm": 1.0,
+        "sig_holm": false,
+        "leitura": "sem leitura (n < 100)"
+      },
+      {
+        "estrato": "mensal",
+        "grupo": "Pedal",
+        "braco": "desafio",
+        "n_braco": 116,
+        "n_controle": 114,
+        "taxa_braco": 0.10344827586206896,
+        "taxa_controle": 0.16666666666666666,
+        "dif_pp": -6.321839080459769,
+        "ic_lo_pp": -15.126285535601863,
+        "ic_hi_pp": 2.4826073746823245,
+        "z": -1.4073348802597918,
+        "p": 0.1593281110146958,
+        "p_holm": 1.0,
+        "sig_holm": false,
+        "leitura": "n.s."
+      },
+      {
+        "estrato": "mensal",
+        "grupo": "Pedal",
+        "braco": "cupom",
+        "n_braco": 122,
+        "n_controle": 114,
+        "taxa_braco": 0.08196721311475409,
+        "taxa_controle": 0.16666666666666666,
+        "dif_pp": -8.469945355191257,
+        "ic_lo_pp": -16.86624152596852,
+        "ic_hi_pp": -0.07364918441399304,
+        "z": -1.9771923903725352,
+        "p": 0.04801988744326424,
+        "p_holm": 0.7202983116489636,
+        "sig_holm": false,
+        "leitura": "sinal (IC < 0), n.s. após Holm"
+      },
+      {
+        "estrato": "mensal",
+        "grupo": "Perdendo o ritmo",
+        "braco": "desafio",
+        "n_braco": 58,
+        "n_controle": 40,
+        "taxa_braco": 0.3448275862068966,
+        "taxa_controle": 0.4,
+        "dif_pp": -5.517241379310345,
+        "ic_lo_pp": -25.014265550591674,
+        "ic_hi_pp": 13.979782791970981,
+        "z": -0.5546381339249067,
+        "p": 0.5791422000846187,
+        "p_holm": 1.0,
+        "sig_holm": false,
+        "leitura": "sem leitura (n < 100)"
+      },
+      {
+        "estrato": "mensal",
+        "grupo": "Perdendo o ritmo",
+        "braco": "cupom",
+        "n_braco": 52,
+        "n_controle": 40,
+        "taxa_braco": 0.3076923076923077,
+        "taxa_controle": 0.4,
+        "dif_pp": -9.230769230769232,
+        "ic_lo_pp": -28.925107513650083,
+        "ic_hi_pp": 10.463569052111618,
+        "z": -0.9186552720095345,
+        "p": 0.35827591188540575,
+        "p_holm": 1.0,
+        "sig_holm": false,
+        "leitura": "sem leitura (n < 100)"
+      },
+      {
+        "estrato": "mensal",
+        "grupo": "Treina em companhia",
+        "braco": "desafio",
+        "n_braco": 92,
+        "n_controle": 97,
+        "taxa_braco": 0.09782608695652174,
+        "taxa_controle": 0.08247422680412371,
+        "dif_pp": 1.5351860152398034,
+        "ic_lo_pp": -6.639287600402705,
+        "ic_hi_pp": 9.709659630882312,
+        "z": 0.3680927642988682,
+        "p": 0.7128040659750807,
+        "p_holm": 1.0,
+        "sig_holm": false,
+        "leitura": "sem leitura (n < 100)"
+      },
+      {
+        "estrato": "mensal",
+        "grupo": "Treina em companhia",
+        "braco": "cupom",
+        "n_braco": 93,
+        "n_controle": 97,
+        "taxa_braco": 0.12903225806451613,
+        "taxa_controle": 0.08247422680412371,
+        "dif_pp": 4.655803126039242,
+        "ic_lo_pp": -4.084444807052247,
+        "ic_hi_pp": 13.39605105913073,
+        "z": 1.0440635319379552,
+        "p": 0.2964559968179179,
+        "p_holm": 1.0,
+        "sig_holm": false,
+        "leitura": "sem leitura (n < 100)"
+      }
+    ],
+    "n_testes": 22,
+    "nota": "exploratório; Holm sobre os testes desta seção; n < 100 por braço = sem leitura"
+  },
+  "limitacoes": [
+    "Modalidade principal não é modalidade única: ela concentra cerca de 60% dos treinos da pessoa.",
+    "O objetivo com data vem de regex sobre o onboarding; não distingue prova de corrida de outro compromisso.",
+    "Cortes de 8 e 16 km são escolha de leitura (5 km, 10 km, longa); a árvore de decisão sugere corte próximo de 11 km.",
+    "Churn por segmento é descritivo: aponta onde o risco mora, não a causa. Os drivers levam a marca [H].",
+    "A resposta à campanha por modalidade é exploratória e fica para o experimento E1 confirmar."
+  ],
+  "nivel1_churn_hist": {
+    "Rotina firme": {
+      "P1": {
+        "n": 26532,
+        "taxa": 0.18472033770541232,
+        "ic_lo": 0.1800964736314485,
+        "ic_hi": 0.18943548800039964
+      },
+      "P2": {
+        "n": 24016,
+        "taxa": 0.1273317788141239,
+        "ic_lo": 0.12317531542714072,
+        "ic_hi": 0.1316074471702613
+      }
+    },
+    "Treina em companhia": {
+      "P1": {
+        "n": 1841,
+        "taxa": 0.14665942422596415,
+        "ic_lo": 0.13123512815427404,
+        "ic_hi": 0.16355527553133234
+      },
+      "P2": {
+        "n": 1550,
+        "taxa": 0.08516129032258064,
+        "ic_lo": 0.07227044813991432,
+        "ic_hi": 0.1001033639655152
+      }
+    },
+    "Perdendo o ritmo": {
+      "P1": {
+        "n": 469,
+        "taxa": 0.3837953091684435,
+        "ic_lo": 0.34089530229573817,
+        "ic_hi": 0.4285835252862683
+      },
+      "P2": {
+        "n": 932,
+        "taxa": 0.1459227467811159,
+        "ic_lo": 0.12471100922768938,
+        "ic_hi": 0.17004143605792307
+      }
+    },
+    "Em pausa": {
+      "P1": {
+        "n": 895,
+        "taxa": 0.19888268156424582,
+        "ic_lo": 0.17404270062178587,
+        "ic_hi": 0.22629658051517973
+      },
+      "P2": {
+        "n": 4091,
+        "taxa": 0.10901979956000978,
+        "ic_lo": 0.09983349390449811,
+        "ic_hi": 0.11893970601610443
+      }
+    }
+  },
+  "nivel2_churn_hist": {
+    "corrida": {
+      "P1": {
+        "n": 9711,
+        "taxa": 0.21954484605087016,
+        "ic_lo": 0.21142359916523804,
+        "ic_hi": 0.2278878971745479
+      },
+      "P2": {
+        "n": 9749,
+        "taxa": 0.15037439737408964,
+        "ic_lo": 0.14341677592315175,
+        "ic_hi": 0.15760745069814389
+      }
+    },
+    "pedal": {
+      "P1": {
+        "n": 2620,
+        "taxa": 0.18587786259541986,
+        "ic_lo": 0.1714457707805085,
+        "ic_hi": 0.20122977487743066
+      },
+      "P2": {
+        "n": 2415,
+        "taxa": 0.15527950310559005,
+        "ic_lo": 0.14138329774291108,
+        "ic_hi": 0.17027067744918084
+      }
+    },
+    "caminhada": {
+      "P1": {
+        "n": 3428,
+        "taxa": 0.16219369894982497,
+        "ic_lo": 0.15023268783432325,
+        "ic_hi": 0.17491099012563854
+      },
+      "P2": {
+        "n": 2553,
+        "taxa": 0.1128084606345476,
+        "ic_lo": 0.10111378430107495,
+        "ic_hi": 0.1256666310363476
+      }
+    },
+    "forca": {
+      "P1": {
+        "n": 1630,
+        "taxa": 0.1619631901840491,
+        "ic_lo": 0.1448758354525867,
+        "ic_hi": 0.18064017540183153
+      },
+      "P2": {
+        "n": 1238,
+        "taxa": 0.1050080775444265,
+        "ic_lo": 0.08913548199715227,
+        "ic_hi": 0.12332446458540705
+      }
+    },
+    "estudio": {
+      "P1": {
+        "n": 9143,
+        "taxa": 0.15990375150388275,
+        "ic_lo": 0.15253394444887058,
+        "ic_hi": 0.1675592339439858
+      },
+      "P2": {
+        "n": 8061,
+        "taxa": 0.09911921597816648,
+        "ic_lo": 0.0927855272538965,
+        "ic_hi": 0.10583481514687676
+      }
+    }
+  },
+  "faixas_churn_hist": {
+    "alto": {
+      "P1": {
+        "n": 5138,
+        "taxa": 0.25204359673024523,
+        "ic_lo": 0.2403595376031487,
+        "ic_hi": 0.2640981648667213
+      },
+      "P2": {
+        "n": 5485,
+        "taxa": 0.1675478577939836,
+        "ic_lo": 0.1578976204398867,
+        "ic_hi": 0.1776634567826733
+      }
+    },
+    "médio": {
+      "P1": {
+        "n": 11985,
+        "taxa": 0.1867334167709637,
+        "ic_lo": 0.17985726013479456,
+        "ic_hi": 0.19381033423896046
+      },
+      "P2": {
+        "n": 14255,
+        "taxa": 0.12571027709575588,
+        "ic_lo": 0.12036857832808912,
+        "ic_hi": 0.13125365723977078
+      }
+    },
+    "baixo": {
+      "P1": {
+        "n": 12614,
+        "taxa": 0.1582368796575234,
+        "ic_lo": 0.1519719459468482,
+        "ic_hi": 0.164709918247738
+      },
+      "P2": {
+        "n": 10849,
+        "taxa": 0.0977970319845147,
+        "ic_lo": 0.09234903529427019,
+        "ic_hi": 0.10352976570103781
+      }
+    }
+  },
+  "rotina_firme_interno": {
+    "P1": {
+      "chi2": 324.19877633384743,
+      "gl": 7,
+      "p": 4.080519832586825e-66,
+      "n": 26532,
+      "taxa_min": 0.15990375150388275,
+      "segmento_min": "Estúdio",
+      "taxa_max": 0.3724279835390947,
+      "segmento_max": "Corredor de prova"
+    },
+    "P2": {
+      "chi2": 210.08686586078176,
+      "gl": 7,
+      "p": 8.364164969307547e-42,
+      "n": 24016,
+      "taxa_min": 0.09911921597816648,
+      "segmento_min": "Estúdio",
+      "taxa_max": 0.23927038626609443,
+      "segmento_max": "Corredor de prova"
+    }
+  },
+  "alinhamento_nivel2": {
+    "n_grupos": 8,
+    "eta2_score": {
+      "P1": 0.13777367135746074,
+      "P2": 0.061087013248927485
+    },
+    "auc_oot": {
+      "auc": 0.5683418496405453,
+      "ic": [
+        0.5387531016770447,
+        0.6028337131850195
+      ]
+    }
+  },
+  "auc_dif_pareada": {
+    "segmento_11_vs_persona_4": {
+      "dif": 0.016162151335964214,
+      "ic": [
+        0.00022436658744116604,
+        0.03385232332833526
+      ],
+      "ic_exclui_zero": true
+    },
+    "segmento_11_vs_so_publico": {
+      "dif": 0.024269683509729245,
+      "ic": [
+        0.0067999378231656535,
+        0.04338908145267361
+      ],
+      "ic_exclui_zero": true
+    },
+    "nivel2_vs_persona_4": {
+      "dif": 0.01885718332735531,
+      "ic": [
+        0.002994894852644836,
+        0.035101017850828545
+      ],
+      "ic_exclui_zero": true
+    },
+    "lightgbm_vs_segmento_11": {
+      "dif": 0.12227484381100062,
+      "ic": [
+        0.09009966095718211,
+        0.15446397488725946
+      ],
+      "ic_exclui_zero": true
+    },
+    "n_teste": 2949
+  },
+  "nao_perturbe_total": 609,
+  "contatados_total": 11634,
+  "tempo_de_casa": {
+    "fases": [
+      "Chegando (até 6 meses)",
+      "Firmando (6 a 24 meses)",
+      "Veterano (2 anos ou mais)"
+    ],
+    "regra": "tempo da assinatura vigente no corte: até 6 meses, de 6 a 24 meses, 24 meses ou mais",
+    "curva": {
+      "P1": [
+        {
+          "faixa": "até 1 mês",
+          "n": 3570,
+          "taxa": 0.21792717086834734,
+          "ic_lo": 0.2046916868840493,
+          "ic_hi": 0.231769067280321
+        },
+        {
+          "faixa": "1 a 3 meses",
+          "n": 5614,
+          "taxa": 0.2148200926255789,
+          "ic_lo": 0.2042736043188193,
+          "ic_hi": 0.2257566051481048
+        },
+        {
+          "faixa": "3 a 6 meses",
+          "n": 5818,
+          "taxa": 0.22997593674802339,
+          "ic_lo": 0.2193428074585173,
+          "ic_hi": 0.24096542215734862
+        },
+        {
+          "faixa": "6 a 12 meses",
+          "n": 6299,
+          "taxa": 0.17304334021273218,
+          "ic_lo": 0.1639013594369894,
+          "ic_hi": 0.182583883028885
+        },
+        {
+          "faixa": "1 a 2 anos",
+          "n": 5712,
+          "taxa": 0.15073529411764705,
+          "ic_lo": 0.14169140039446046,
+          "ic_hi": 0.1602486673638903
+        },
+        {
+          "faixa": "2 anos ou mais",
+          "n": 2724,
+          "taxa": 0.09397944199706314,
+          "ic_lo": 0.08358586970650807,
+          "ic_hi": 0.10551660603841785
+        }
+      ],
+      "P2": [
+        {
+          "faixa": "até 1 mês",
+          "n": 2201,
+          "taxa": 0.1185824625170377,
+          "ic_lo": 0.10573580884310266,
+          "ic_hi": 0.13275823989037547
+        },
+        {
+          "faixa": "1 a 3 meses",
+          "n": 4007,
+          "taxa": 0.1512353381582231,
+          "ic_lo": 0.1404762181355795,
+          "ic_hi": 0.16266255453497416
+        },
+        {
+          "faixa": "3 a 6 meses",
+          "n": 4755,
+          "taxa": 0.1589905362776025,
+          "ic_lo": 0.14887274632033143,
+          "ic_hi": 0.16965888961392617
+        },
+        {
+          "faixa": "6 a 12 meses",
+          "n": 7077,
+          "taxa": 0.1533135509396637,
+          "ic_lo": 0.14510753787503797,
+          "ic_hi": 0.16189574263896192
+        },
+        {
+          "faixa": "1 a 2 anos",
+          "n": 7650,
+          "taxa": 0.09816993464052287,
+          "ic_lo": 0.09170252955342825,
+          "ic_hi": 0.1050407111219471
+        },
+        {
+          "faixa": "2 anos ou mais",
+          "n": 4899,
+          "taxa": 0.06389058991630946,
+          "ic_lo": 0.05737814083011816,
+          "ic_hi": 0.07108646222783094
+        }
+      ]
+    },
+    "fase_publico": {
+      "P1": {
+        "Chegando (até 6 meses)": {
+          "n": 15002,
+          "taxa": 0.22143714171443807,
+          "ic_lo": 0.2148645572848746,
+          "ic_hi": 0.22815235420911315
+        },
+        "Firmando (6 a 24 meses)": {
+          "n": 12011,
+          "taxa": 0.16243443510115727,
+          "ic_lo": 0.15594601823473747,
+          "ic_hi": 0.1691387169647678
+        },
+        "Veterano (2 anos ou mais)": {
+          "n": 2724,
+          "taxa": 0.09397944199706314,
+          "ic_lo": 0.08358586970650807,
+          "ic_hi": 0.10551660603841785
+        }
+      },
+      "P2": {
+        "Chegando (até 6 meses)": {
+          "n": 10963,
+          "taxa": 0.14804341877223387,
+          "ic_lo": 0.14151867196761578,
+          "ic_hi": 0.15481474092675848
+        },
+        "Firmando (6 a 24 meses)": {
+          "n": 14727,
+          "taxa": 0.1246689753513954,
+          "ic_lo": 0.11943128752505236,
+          "ic_hi": 0.13010242547068038
+        },
+        "Veterano (2 anos ou mais)": {
+          "n": 4899,
+          "taxa": 0.06389058991630946,
+          "ic_lo": 0.05737814083011816,
+          "ic_hi": 0.07108646222783094
+        }
+      }
+    },
+    "razao_chegando_veterano": {
+      "P1": 2.3562295860551927,
+      "P2": 2.317139643978191
+    },
+    "por_segmento": {
+      "corrida_prova": {
+        "P1": {
+          "Chegando (até 6 meses)": {
+            "taxa": 0.3805970149253731,
+            "n": 938
+          },
+          "Firmando (6 a 24 meses)": {
+            "taxa": null,
+            "n": 34
+          },
+          "Veterano (2 anos ou mais)": {
+            "taxa": null,
+            "n": 0
+          }
+        },
+        "P2": {
+          "Chegando (até 6 meses)": {
+            "taxa": 0.2448512585812357,
+            "n": 874
+          },
+          "Firmando (6 a 24 meses)": {
+            "taxa": null,
+            "n": 58
+          },
+          "Veterano (2 anos ou mais)": {
+            "taxa": null,
+            "n": 0
+          }
+        }
+      },
+      "corrida_longa": {
+        "P1": {
+          "Chegando (até 6 meses)": {
+            "taxa": 0.25900900900900903,
+            "n": 444
+          },
+          "Firmando (6 a 24 meses)": {
+            "taxa": 0.25,
+            "n": 528
+          },
+          "Veterano (2 anos ou mais)": {
+            "taxa": 0.18095238095238095,
+            "n": 105
+          }
+        },
+        "P2": {
+          "Chegando (até 6 meses)": {
+            "taxa": 0.1989795918367347,
+            "n": 392
+          },
+          "Firmando (6 a 24 meses)": {
+            "taxa": 0.15580286168521462,
+            "n": 629
+          },
+          "Veterano (2 anos ou mais)": {
+            "taxa": 0.04864864864864865,
+            "n": 185
+          }
+        }
+      },
+      "corrida_10k": {
+        "P1": {
+          "Chegando (até 6 meses)": {
+            "taxa": 0.2519051651143099,
+            "n": 2362
+          },
+          "Firmando (6 a 24 meses)": {
+            "taxa": 0.18238434163701067,
+            "n": 2248
+          },
+          "Veterano (2 anos ou mais)": {
+            "taxa": 0.09073724007561437,
+            "n": 529
+          }
+        },
+        "P2": {
+          "Chegando (até 6 meses)": {
+            "taxa": 0.16831683168316833,
+            "n": 1919
+          },
+          "Firmando (6 a 24 meses)": {
+            "taxa": 0.15378700499807765,
+            "n": 2601
+          },
+          "Veterano (2 anos ou mais)": {
+            "taxa": 0.05389221556886228,
+            "n": 835
+          }
+        }
+      },
+      "corrida_5k": {
+        "P1": {
+          "Chegando (até 6 meses)": {
+            "taxa": 0.20570107858243453,
+            "n": 1298
+          },
+          "Firmando (6 a 24 meses)": {
+            "taxa": 0.1651829871414441,
+            "n": 1011
+          },
+          "Veterano (2 anos ou mais)": {
+            "taxa": 0.0794392523364486,
+            "n": 214
+          }
+        },
+        "P2": {
+          "Chegando (até 6 meses)": {
+            "taxa": 0.1514476614699332,
+            "n": 898
+          },
+          "Firmando (6 a 24 meses)": {
+            "taxa": 0.13132295719844359,
+            "n": 1028
+          },
+          "Veterano (2 anos ou mais)": {
+            "taxa": 0.05757575757575758,
+            "n": 330
+          }
+        }
+      },
+      "pedal": {
+        "P1": {
+          "Chegando (até 6 meses)": {
+            "taxa": 0.2261904761904762,
+            "n": 1344
+          },
+          "Firmando (6 a 24 meses)": {
+            "taxa": 0.15768854064642507,
+            "n": 1021
+          },
+          "Veterano (2 anos ou mais)": {
+            "taxa": 0.08627450980392157,
+            "n": 255
+          }
+        },
+        "P2": {
+          "Chegando (até 6 meses)": {
+            "taxa": 0.20721649484536084,
+            "n": 970
+          },
+          "Firmando (6 a 24 meses)": {
+            "taxa": 0.14195867026055706,
+            "n": 1113
+          },
+          "Veterano (2 anos ou mais)": {
+            "taxa": 0.04819277108433735,
+            "n": 332
+          }
+        }
+      },
+      "caminhada": {
+        "P1": {
+          "Chegando (até 6 meses)": {
+            "taxa": 0.19601328903654486,
+            "n": 1806
+          },
+          "Firmando (6 a 24 meses)": {
+            "taxa": 0.12816799420709632,
+            "n": 1381
+          },
+          "Veterano (2 anos ou mais)": {
+            "taxa": 0.1037344398340249,
+            "n": 241
+          }
+        },
+        "P2": {
+          "Chegando (até 6 meses)": {
+            "taxa": 0.12955465587044535,
+            "n": 988
+          },
+          "Firmando (6 a 24 meses)": {
+            "taxa": 0.11101163831692032,
+            "n": 1117
+          },
+          "Veterano (2 anos ou mais)": {
+            "taxa": 0.08035714285714286,
+            "n": 448
+          }
+        }
+      },
+      "forca": {
+        "P1": {
+          "Chegando (até 6 meses)": {
+            "taxa": 0.18101545253863136,
+            "n": 906
+          },
+          "Firmando (6 a 24 meses)": {
+            "taxa": 0.14426229508196722,
+            "n": 610
+          },
+          "Veterano (2 anos ou mais)": {
+            "taxa": 0.10526315789473684,
+            "n": 114
+          }
+        },
+        "P2": {
+          "Chegando (até 6 meses)": {
+            "taxa": 0.13138686131386862,
+            "n": 548
+          },
+          "Firmando (6 a 24 meses)": {
+            "taxa": 0.09126984126984126,
+            "n": 504
+          },
+          "Veterano (2 anos ou mais)": {
+            "taxa": 0.06451612903225806,
+            "n": 186
+          }
+        }
+      },
+      "estudio": {
+        "P1": {
+          "Chegando (até 6 meses)": {
+            "taxa": 0.1873536299765808,
+            "n": 4270
+          },
+          "Firmando (6 a 24 meses)": {
+            "taxa": 0.1434223541048467,
+            "n": 4044
+          },
+          "Veterano (2 anos ou mais)": {
+            "taxa": 0.09891435464414958,
+            "n": 829
+          }
+        },
+        "P2": {
+          "Chegando (até 6 meses)": {
+            "taxa": 0.10478834142956281,
+            "n": 2882
+          },
+          "Firmando (6 a 24 meses)": {
+            "taxa": 0.10566228513650151,
+            "n": 3956
+          },
+          "Veterano (2 anos ou mais)": {
+            "taxa": 0.06459525756336877,
+            "n": 1223
+          }
+        }
+      },
+      "companhia": {
+        "P1": {
+          "Chegando (até 6 meses)": {
+            "taxa": 0.17790055248618786,
+            "n": 905
+          },
+          "Firmando (6 a 24 meses)": {
+            "taxa": 0.15146579804560262,
+            "n": 614
+          },
+          "Veterano (2 anos ou mais)": {
+            "taxa": 0.049689440993788817,
+            "n": 322
+          }
+        },
+        "P2": {
+          "Chegando (até 6 meses)": {
+            "taxa": 0.12582781456953643,
+            "n": 604
+          },
+          "Firmando (6 a 24 meses)": {
+            "taxa": 0.08781362007168458,
+            "n": 558
+          },
+          "Veterano (2 anos ou mais)": {
+            "taxa": 0.01804123711340206,
+            "n": 388
+          }
+        }
+      },
+      "perdendo": {
+        "P1": {
+          "Chegando (até 6 meses)": {
+            "taxa": 0.3988439306358382,
+            "n": 173
+          },
+          "Firmando (6 a 24 meses)": {
+            "taxa": 0.40784313725490196,
+            "n": 255
+          },
+          "Veterano (2 anos ou mais)": {
+            "taxa": null,
+            "n": 41
+          }
+        },
+        "P2": {
+          "Chegando (até 6 meses)": {
+            "taxa": 0.14240506329113925,
+            "n": 316
+          },
+          "Firmando (6 a 24 meses)": {
+            "taxa": 0.17515274949083504,
+            "n": 491
+          },
+          "Veterano (2 anos ou mais)": {
+            "taxa": 0.04,
+            "n": 125
+          }
+        }
+      },
+      "pausa": {
+        "P1": {
+          "Chegando (até 6 meses)": {
+            "taxa": 0.2446043165467626,
+            "n": 556
+          },
+          "Firmando (6 a 24 meses)": {
+            "taxa": 0.12830188679245283,
+            "n": 265
+          },
+          "Veterano (2 anos ou mais)": {
+            "taxa": null,
+            "n": 74
+          }
+        },
+        "P2": {
+          "Chegando (até 6 meses)": {
+            "taxa": 0.08391608391608392,
+            "n": 572
+          },
+          "Firmando (6 a 24 meses)": {
+            "taxa": 0.11714071856287425,
+            "n": 2672
+          },
+          "Veterano (2 anos ou mais)": {
+            "taxa": 0.10035419126328217,
+            "n": 847
+          }
+        }
+      }
+    },
+    "ranking_dentro_da_fase": {
+      "P1": {
+        "Chegando (até 6 meses)": {
+          "spearman_com_o_ranking_geral": 0.990909090909091,
+          "segmentos_com_leitura": 11,
+          "min": 0.17790055248618786,
+          "max": 0.3988439306358382
+        },
+        "Firmando (6 a 24 meses)": {
+          "spearman_com_o_ranking_geral": 0.6606060606060605,
+          "segmentos_com_leitura": 10,
+          "min": 0.12816799420709632,
+          "max": 0.40784313725490196
+        },
+        "Veterano (2 anos ou mais)": {
+          "spearman_com_o_ranking_geral": 0.3333333333333334,
+          "segmentos_com_leitura": 8,
+          "min": 0.049689440993788817,
+          "max": 0.18095238095238095
+        }
+      },
+      "P2": {
+        "Chegando (até 6 meses)": {
+          "spearman_com_o_ranking_geral": 0.8909090909090911,
+          "segmentos_com_leitura": 11,
+          "min": 0.08391608391608392,
+          "max": 0.2448512585812357
+        },
+        "Firmando (6 a 24 meses)": {
+          "spearman_com_o_ranking_geral": 0.8909090909090909,
+          "segmentos_com_leitura": 10,
+          "min": 0.08781362007168458,
+          "max": 0.17515274949083504
+        },
+        "Veterano (2 anos ou mais)": {
+          "spearman_com_o_ranking_geral": -0.32121212121212117,
+          "segmentos_com_leitura": 10,
+          "min": 0.01804123711340206,
+          "max": 0.10035419126328217
+        }
+      }
+    },
+    "corredor_de_prova": {
+      "pct_por_fase": {
+        "Chegando (até 6 meses)": 0.9516806722689075,
+        "Firmando (6 a 24 meses)": 0.04831932773109244,
+        "Veterano (2 anos ou mais)": 0.0
+      },
+      "comparacao_chegando": {
+        "P1": {
+          "prova_chegando": {
+            "n": 938,
+            "taxa": 0.3805970149253731,
+            "ic_lo": 0.3500713055558902,
+            "ic_hi": 0.41209677026492714
+          },
+          "demais_corredores_chegando": {
+            "n": 4104,
+            "taxa": 0.23806042884990253,
+            "ic_lo": 0.22527882668265967,
+            "ic_hi": 0.25133195597264035
+          },
+          "todos_chegando": {
+            "n": 15002,
+            "taxa": 0.22143714171443807,
+            "ic_lo": 0.2148645572848746,
+            "ic_hi": 0.22815235420911315
+          }
+        },
+        "P2": {
+          "prova_chegando": {
+            "n": 874,
+            "taxa": 0.2448512585812357,
+            "ic_lo": 0.21750031065051192,
+            "ic_hi": 0.2744353643049698
+          },
+          "demais_corredores_chegando": {
+            "n": 3209,
+            "taxa": 0.16734185104393892,
+            "ic_lo": 0.15482583712905335,
+            "ic_hi": 0.18065338475353182
+          },
+          "todos_chegando": {
+            "n": 10963,
+            "taxa": 0.14804341877223387,
+            "ic_lo": 0.14151867196761578,
+            "ic_hi": 0.15481474092675848
+          }
+        }
+      }
+    },
+    "hoje_0930": {
+      "Chegando (até 6 meses)": {
+        "n": 5138,
+        "pct_base": 0.34826814885108115,
+        "p_P1": 0.17705500178771155,
+        "p_P2": 0.11007794350639111,
+        "valor_em_risco_brl": 87071.3250369122,
+        "pct_valor_em_risco": 0.49263025184247045
+      },
+      "Firmando (6 a 24 meses)": {
+        "n": 7681,
+        "pct_base": 0.5206398698569782,
+        "p_P1": 0.12667780234699574,
+        "p_P2": 0.09919008697654821,
+        "valor_em_risco_brl": 78825.52285529516,
+        "pct_valor_em_risco": 0.4459773313356201
+      },
+      "Veterano (2 anos ou mais)": {
+        "n": 1934,
+        "pct_base": 0.13109198129194063,
+        "p_P1": 0.0684292608882359,
+        "p_P2": 0.0462367812945268,
+        "valor_em_risco_brl": 10850.976081776302,
+        "pct_valor_em_risco": 0.06139241682190955
+      }
+    },
+    "segmento_x_fase_n_0930": {
+      "corrida_prova": {
+        "Chegando (até 6 meses)": 321,
+        "Firmando (6 a 24 meses)": 33,
+        "Veterano (2 anos ou mais)": 0
+      },
+      "corrida_longa": {
+        "Chegando (até 6 meses)": 186,
+        "Firmando (6 a 24 meses)": 276,
+        "Veterano (2 anos ou mais)": 70
+      },
+      "corrida_10k": {
+        "Chegando (até 6 meses)": 747,
+        "Firmando (6 a 24 meses)": 1054,
+        "Veterano (2 anos ou mais)": 305
+      },
+      "corrida_5k": {
+        "Chegando (até 6 meses)": 366,
+        "Firmando (6 a 24 meses)": 414,
+        "Veterano (2 anos ou mais)": 131
+      },
+      "pedal": {
+        "Chegando (até 6 meses)": 412,
+        "Firmando (6 a 24 meses)": 504,
+        "Veterano (2 anos ou mais)": 132
+      },
+      "caminhada": {
+        "Chegando (até 6 meses)": 486,
+        "Firmando (6 a 24 meses)": 604,
+        "Veterano (2 anos ou mais)": 162
+      },
+      "forca": {
+        "Chegando (até 6 meses)": 237,
+        "Firmando (6 a 24 meses)": 163,
+        "Veterano (2 anos ou mais)": 58
+      },
+      "estudio": {
+        "Chegando (até 6 meses)": 1489,
+        "Firmando (6 a 24 meses)": 2128,
+        "Veterano (2 anos ou mais)": 527
+      },
+      "companhia": {
+        "Chegando (até 6 meses)": 316,
+        "Firmando (6 a 24 meses)": 306,
+        "Veterano (2 anos ou mais)": 155
+      },
+      "perdendo": {
+        "Chegando (até 6 meses)": 252,
+        "Firmando (6 a 24 meses)": 518,
+        "Veterano (2 anos ou mais)": 93
+      },
+      "pausa": {
+        "Chegando (até 6 meses)": 326,
+        "Firmando (6 a 24 meses)": 1681,
+        "Veterano (2 anos ou mais)": 301
+      }
+    },
+    "eta2_score": {
+      "P1": {
+        "segmento_11": 0.1787474004200269,
+        "fase_3": 0.13651235818518606,
+        "segmento_x_fase": 0.31314261884263006
+      },
+      "P2": {
+        "segmento_11": 0.08504845207077245,
+        "fase_3": 0.10374220559194303,
+        "segmento_x_fase": 0.2014363069221275
+      }
+    },
+    "auc_oot": {
+      "fase_3": {
+        "auc": 0.5823406936817809,
+        "ic": [
+          0.5528346451983207,
+          0.6150561850058058
+        ]
+      },
+      "segmento_11": {
+        "auc": 0.5656468176491543,
+        "ic": [
+          0.5347693536533571,
+          0.6009009666047794
+        ]
+      },
+      "segmento_x_fase": {
+        "auc": 0.6000683420707013,
+        "ic": [
+          0.5689107101658943,
+          0.6336181767872099
+        ]
+      },
+      "lightgbm": {
+        "auc": 0.6879216614601549,
+        "ic": [
+          0.6565104642868771,
+          0.7195041083333793
+        ]
+      }
+    },
+    "limitacoes": [
+      "Tempo de casa é o da assinatura vigente: quem saiu e voltou recomeça a contagem.",
+      "O corredor de prova é quase todo de assinantes chegando (o objetivo com data vem do cadastro): parte do seu risco é risco de recém-chegado.",
+      "Células segmento × fase com menos de 100 pessoas ficam sem leitura."
+    ]
+  }
+}
