@@ -210,7 +210,7 @@ Três vídeos animados, com narração em português gerada por IA (Kokoro local
 | Vídeo | Duração | Cobre |
 |---|---|---|
 | `Vitaliza_Aula_1_Do_dado_a_segmentacao.mp4` | 29 min 30 s | Data room, limpeza da base problema a problema, base por data, churn, campanha, personas, segmentação v3 e tempo de casa |
-| `Vitaliza_Aula_2_Do_risco_ao_dinheiro.mp4` | 27 min 43 s | Sistema, torneio de motores, regra π, segmentos de risco, GenAI, experimentos, ROI, app |
+| `Vitaliza_Aula_2_Do_risco_ao_dinheiro.mp4` | 27 min 54 s | Sistema, torneio de motores, regra π, segmentos de risco, GenAI, experimentos, ROI, app |
 | `Vitaliza_Aula_3_Machine_learning_por_dentro.mp4` | 34 min 19 s | Aula do modelo de risco: rótulo, vazamento, variáveis, modelos, teste fora do tempo, métricas, calibração, SHAP, torneio contra LLMs, k-means |
 
 Roteiros, motor e instruções em `../Video_Explicativo/aulas/` (`GUIA_ROTEIRO.md`). Todo número falado ou mostrado vem de `outputs/results.json`.
