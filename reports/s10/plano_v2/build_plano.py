@@ -13,6 +13,9 @@ Lições (25/11, para o próximo documento):
 - Rótulos de bolha: posicionar por busca de caixa livre, da borda mais apertada para fora (ver fig_quadrante);
   o QA de sobreposição só pega texto × texto, então olhar a figura recortada mesmo com o QA limpo.
 - `R$` sempre com espaço não separável; texto de chave (RT) sem sublinhado, só número tem.
+- Redesign Direção A (25/11): seguir palco/estilo/SISTEMA.md (régua em raiz 0–72%, cascata termina em Sol, azul só
+  para o LightGBM). Quadrante com muitos rótulos: posicionar à mão (ROT_FIG2) em escala log; guias em cotovelo na régua.
+  QA em 4 larguras (qa_plano.py); figuras rolam na horizontal abaixo de 900 px para manter o piso de fonte.
 """
 from __future__ import annotations
 
@@ -100,6 +103,8 @@ def _fmt(key, f):
 
 
 def brl_txt(v: float, mil: bool | None = None, d: int = 0) -> str:
+    if abs(v) < 0.005:
+        return "R$ 0"
     if mil is None:
         mil = abs(v) >= 10000
     if mil:
@@ -209,7 +214,8 @@ def SK(sid: str, campo: str) -> str:
 
 
 def fonte(*itens: str) -> str:
-    return '<footer class="src"><b>Fonte</b> · ' + " · ".join(itens) + "</footer>"
+    return ('<footer class="src"><span><b>Fonte:</b> ' + " · ".join(itens) + "</span>"
+            "<span>Vitaliza_Plano_de_Intervencao.html · seção {SEC}</span></footer>")
 
 
 # ----------------------------------------------------------------------------------------------------------------
@@ -221,8 +227,8 @@ COR = {"vital": "#00C389", "vs": "#007653", "ret": "#00876A", "risco": "#C43B15"
 
 
 def fig(num: int, titulo: str, proposito: str, svg: str, extra: str = "", cls: str = "") -> str:
-    return (f'<figure class="fig {cls}" id="fig{num}"><figcaption><span class="fn">Figura {num}</span> {titulo}'
-            f'<span class="why">O que o movimento mostra: {proposito}</span></figcaption>{svg}{extra}</figure>')
+    return (f'<figure class="fig {cls}" id="fig{num}"><figcaption><span class="fn">Figura {num}</span>{titulo}'
+            f'<span class="why">O que o movimento mostra: {proposito}</span></figcaption><div class="sv">{svg}</div>{extra}</figure>')
 
 
 def fig_waffle() -> str:
@@ -231,7 +237,7 @@ def fig_waffle() -> str:
         ("Desafio por e-mail + push (cobertura)", dv(lambda a, b, c: a + b - c, [f"{r}.cobertura.P1", f"{r}.cobertura.P2", f"{r}.cupons"]),
          der(lambda a, b, c: a + b - c, [f"{r}.cobertura.P1", f"{r}.cobertura.P2", f"{r}.cupons"], lambda v: fnum(v)), COR["vital"], "full"),
         ("Cupom de 30% × 3 meses (E1-B, acima de t*)", V(f"{r}.cupons"), RN(f"{r}.cupons"), COR["sol"], "full"),
-        ("E-mail de religamento (E4, R ativo)", V(f"{r}.e4.E4-e-mail"), RN(f"{r}.e4.E4-e-mail"), COR["valor"], "full"),
+        ("E-mail de religamento (E4, R ativo)", V(f"{r}.e4.E4-e-mail"), RN(f"{r}.e4.E4-e-mail"), COR["ink"], "full"),
         ("Holdout de 10% (mede tudo)", V(f"{r}.holdout"), RN(f"{r}.holdout"), COR["neutro"], "hold"),
         ("Silêncio: anual parado ('não perturbe')", V(f"{r}.deixar_quieto"), RN(f"{r}.deixar_quieto"), COR["pulso"], "ring"),
         ("Deixar ir: R parado e controle do E4", V(f"{r}.deixar_ir_R"), RN(f"{r}.deixar_ir_R"), "#B9C3CB", "full"),
@@ -281,99 +287,84 @@ def CQ(sid: str, campo: str) -> str:
     return f"segmentos.quadrante_canonico.por_id.{sid}.{campo}"
 
 
+# rótulos posicionados à mão (lição 5 do LEIA-ME de estilo): deslocamento do rótulo em relação ao centro da bolha
+ROT_FIG2 = {"corrida_prova": (-16, -30, "end"), "perdendo": (-27, -12, "end"), "pedal": (31, -21, "start"),
+            "corrida_longa": (28, 8, "start"), "corrida_10k": (30, 52, "start"), "caminhada": (-71, -43, "end"),
+            "corrida_5k": (-29, -14, "end"), "estudio": (-65, -59, "start"), "forca": (28, 2, "start"),
+            "companhia": (64, 48, "start"), "pausa": (31, 5, "start")}
+
+
 def fig_quadrante() -> str:
-    W, Hh, ml, mr, mt, mb = 940, 520, 78, 16, 14, 58
-    x0, x1, y0, y1 = 0.7, 2.0, 7, 30
-    sx = lambda v: ml + (v - x0) / (x1 - x0) * (W - ml - mr)
-    sy = lambda v: Hh - mb - (v - y0) / (y1 - y0) * (Hh - mt - mb)
+    W, Hh, ml, mr, mt, mb = 1000, 560, 70, 20, 20, 60
+    lx0, lx1, ly0, ly1 = math.log(0.7), math.log(2.0), math.log(9), math.log(30)
+    sx = lambda v: ml + (math.log(v) - lx0) / (lx1 - lx0) * (W - ml - mr)
+    sy = lambda v: Hh - mb - (math.log(v) - ly0) / (ly1 - ly0) * (Hh - mt - mb)
     pid = D["segmentos"]["quadrante_canonico"]["por_id"]
     ids = [x["segmento_id"] for x in D["segmentos"]["quadrante_canonico"]["lista"]]
     lim_v = V("segmentos.quadrante_canonico.criterio.valor_por_pessoa_carteira_brl") or 14
-    g = []
     xm, ym = sx(1.0), sy(lim_v)
-    g.append(f'<rect x="{xm}" y="{mt}" width="{W - mr - xm}" height="{ym - mt}" fill="#FDEEEA"/>')
-    g.append(f'<rect x="{ml}" y="{mt}" width="{xm - ml}" height="{ym - mt}" fill="#EAF6F1"/>')
-    g.append(f'<rect x="{xm}" y="{ym}" width="{W - mr - xm}" height="{Hh - mb - ym}" fill="#FFF6DB"/>')
-    g.append(f'<rect x="{ml}" y="{ym}" width="{xm - ml}" height="{Hh - mb - ym}" fill="#F3F5F4"/>')
-    ocup = []
-    for txt, x, y, a in [("PRIORIZAR · risco e R$ por pessoa altos", W - mr - 10, mt + 22, "end"),
-                         ("PROTEGER", ml + 10, mt + 22, "start"),
-                         ("MONITORAR", W - mr - 10, Hh - mb - 12, "end"),
-                         ("MANTER", ml + 10, Hh - mb - 12, "start")]:
-        w = len(txt) * 8.6
-        bx = x - w if a == "end" else x
-        ocup.append((bx, y - 14, bx + w, y + 3))
+    g = [f'<rect x="{xm}" y="{mt}" width="{W - mr - xm}" height="{ym - mt}" fill="#D6F6E9" opacity=".55"/>']
+    for txt, x, y, a in [("PROTEGER", ml + 14, mt + 44, "start"), ("PRIORIZAR", W - mr - 12, 205, "end"),
+                         ("MANTER", ml + 14, Hh - mb - 14, "start"), ("MONITORAR", W - mr - 12, Hh - mb - 14, "end")]:
         g.append(f'<text x="{x}" y="{y}" text-anchor="{a}" class="ql">{txt}</text>')
-    for t in [0.8, 1.0, 1.2, 1.4, 1.6, 1.8]:
-        g.append(f'<line x1="{sx(t)}" x2="{sx(t)}" y1="{Hh - mb}" y2="{Hh - mb + 6}" stroke="{COR["muted"]}"/>'
-                 f'<text x="{sx(t)}" y="{Hh - mb + 24}" text-anchor="middle" class="ax">{fnum(t, 1)}×</text>')
+    for t in [0.7, 0.8, 1.0, 1.2, 1.4, 1.6, 1.8, 2.0]:
+        g.append(f'<line x1="{sx(t)}" x2="{sx(t)}" y1="{Hh - mb}" y2="{Hh - mb + 6}" stroke="#4A5A68"/>'
+                 f'<text x="{sx(t)}" y="{Hh - mb + 26}" text-anchor="middle" class="ax">{fnum(t, 1)}×</text>')
     for v in [10, 15, 20, 25, 30]:
-        g.append(f'<line x1="{ml - 6}" x2="{W - mr}" y1="{sy(v)}" y2="{sy(v)}" stroke="#E4E9E6" stroke-width="1"/>'
-                 f'<text x="{ml - 10}" y="{sy(v) + 5}" text-anchor="end" class="ax">R$ {fnum(v)}</text>')
-    g.append(f'<text x="{(ml + W - mr) / 2}" y="{Hh - 12}" text-anchor="middle" class="axt">Risco previsto pelo modelo, relativo à média do público (lift)</text>')
-    g.append(f'<text transform="translate(16 {(mt + Hh - mb) / 2}) rotate(-90)" text-anchor="middle" class="axt">R$ em risco por pessoa</text>')
-    g.append(f'<line x1="{xm}" x2="{xm}" y1="{mt}" y2="{Hh - mb}" stroke="{COR["ink"]}" stroke-dasharray="5 4" stroke-width="1.4"/>')
-    g.append(f'<line x1="{ml}" x2="{W - mr}" y1="{ym}" y2="{ym}" stroke="{COR["ink"]}" stroke-dasharray="5 4" stroke-width="1.4"/>')
-    lab = f"carteira: {brl_txt(lim_v, False, 2)} por pessoa"
-    ocup.append((W - mr - 10 - len(lab) * 7.6, ym - 22, W - mr - 10, ym - 4))
-    g.append(f'<text x="{W - mr - 10}" y="{ym - 8}" text-anchor="end" class="axs">{lab}</text>')
-    ocup += [(xm - 3, mt, xm + 3, Hh - mb), (ml, ym - 3, W - mr, ym + 3)]
-    bol = {}
-    for sid in ids:
-        c = pid[sid]
-        cx, cy = sx(c["lift"]), sy(c["valor_em_risco_por_pessoa_brl"])
-        rr = 6 + math.sqrt(c["n_P1_P2"]) * 0.45 + (7 if c.get("zona") else 0)
-        bol[sid] = (cx, cy, rr)
-        ocup.append((cx - rr - 2, cy - rr - 2, cx + rr + 2, cy + rr + 2))
-
-    def livre(b):
-        if b[0] < ml + 2 or b[2] > W - 2 or b[1] < mt or b[3] > Hh - mb - 2:
-            return False
-        return all(b[2] <= o[0] or b[0] >= o[2] or b[3] <= o[1] or b[1] >= o[3] for o in ocup)
-
-    # bolhas numeradas (ordem de risco) + legenda abaixo: no aglomerado, rótulo solto colava em outro
+        g.append(f'<line x1="{ml - 6}" x2="{ml}" y1="{sy(v)}" y2="{sy(v)}" stroke="#4A5A68"/>'
+                 f'<text x="{ml - 10}" y="{sy(v) + 5}" text-anchor="end" class="ax">{fnum(v)}</text>')
+    g.append(f'<line x1="{ml}" x2="{ml}" y1="{mt}" y2="{Hh - mb}" stroke="#C5CEC9"/><line x1="{ml}" x2="{W - mr}" y1="{Hh - mb}" y2="{Hh - mb}" stroke="#C5CEC9"/>')
+    g.append(f'<text x="{W - mr}" y="{Hh - 6}" text-anchor="end" class="axt">lift de risco (segmento ÷ público), escala log →</text>')
+    g.append(f'<text x="{ml}" y="{mt - 4}" class="axt">↑ R$ em risco por pessoa (log)</text>')
+    g.append(f'<line x1="{xm}" x2="{xm}" y1="{mt}" y2="{Hh - mb}" stroke="#0D1B2A" stroke-width="1.4"/>')
+    g.append(f'<line x1="{ml}" x2="{W - mr}" y1="{ym}" y2="{ym}" stroke="#0D1B2A" stroke-width="1.4"/>')
+    g.append(f'<text x="{xm + 8}" y="{mt + 18}" class="axs">risco médio = 1,0×</text>')
+    g.append(f'<text x="{W - mr - 8}" y="{ym + 22}" text-anchor="end" class="axs">média da carteira · {brl_txt(lim_v, False, 2)}</text>')
     ordem = sorted(ids, key=lambda k: pid[k]["lift"])
-    num = {sid: k + 1 for k, sid in enumerate(ordem)}
-    escuro = {COR["neutro"], "#E3A400", COR["pulso"]}
-    leg = []
-    desenho = sorted(ids, key=lambda k: -pid[k]["n_P1_P2"])   # grandes embaixo, pequenas por cima
-    numeros = []
+    desenho = sorted(ids, key=lambda k: -pid[k]["n_P1_P2"])
+    bolhas, rot = [], []
     for sid in desenho:
         c = pid[sid]
-        cx, cy, rr = bol[sid]
-        if c.get("zona"):
-            rr -= 7
+        cx, cy = sx(c["lift"]), sy(c["valor_em_risco_por_pessoa_brl"])
+        rr = 4 + math.sqrt(c["n_P1_P2"]) * 0.5
         q = quadrante_de(sid)
-        cor = QUAD[q][1]
-        ring = (f'<circle cx="{cx}" cy="{cy}" r="{rr + 6}" fill="none" stroke="{COR["pulso"]}" stroke-width="2.4" stroke-dasharray="4 3"/>' if c.get("zona") else
-                f'<circle cx="{cx}" cy="{cy}" r="{rr + 5}" fill="none" stroke="{COR["valor"]}" stroke-width="2" stroke-dasharray="2 3"/>' if c.get("marcador") else "")
-        rank = num[sid] - 1
-        ny = cy + 5
-        if any(o != sid and math.hypot(bol[o][0] - cx, bol[o][1] - cy) < 24 and pid[o]["n_P1_P2"] < c["n_P1_P2"] for o in ids):
-            ny = cy - rr + 12          # a bolha menor cobre o centro: o número sobe para a borda
-        tc = COR["ink"] if cor in escuro else "#fff"
-        g.append(f'<g class="bub" style="--d:{200 + rank * 140}ms">{ring}<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{rr:.1f}" fill="{cor}" fill-opacity=".9" stroke="#fff" stroke-width="1.5"/></g>')
-        numeros.append((cx, ny, rank, tc, sid))
+        rank = ordem.index(sid)
+        d = f'style="--d:{200 + rank * 130}ms"'
+        if c.get("zona"):
+            bolhas.append(f'<g class="bub" {d}><circle cx="{cx:.1f}" cy="{cy:.1f}" r="{rr:.1f}" fill="none" stroke="#FF5A47" stroke-width="5"/></g>')
+        else:
+            fill, st = ("#00C389", "#007653") if q == "Priorizar" else ("#C5CEC9", "#4A5A68")
+            dash = ' stroke-dasharray="4 3"' if c.get("marcador") else ""
+            bolhas.append(f'<g class="bub" {d}><circle cx="{cx:.1f}" cy="{cy:.1f}" r="{rr:.1f}" fill="{fill}" fill-opacity=".38" stroke="{st}" stroke-width="1.8"{dash}/></g>')
+        dx, dy, anc = ROT_FIG2.get(sid, (rr + 8, 0, "start"))
+        tx, ty = cx + dx, cy + dy
+        nome = c["segmento"] + (" · não acordar" if c.get("zona") else "")
+        sub = f'{fnum(c["n_P1_P2"])} · {fnum(c["lift"], 2)}×' + (" · a validar" if c.get("marcador") else "") + \
+              (f' · {brl_txt(c["valor_em_risco_brl"], True)}' if sid == "estudio" else "")
+        w = max(len(nome) * 9.4, len(sub) * 8.6)
+        bx0 = tx if anc == "start" else tx - w if anc == "end" else tx - w / 2
+        px, py = min(max(cx, bx0), bx0 + w), min(max(cy, ty - 13), ty + 19)
+        dist = math.hypot(px - cx, py - cy) or 1
+        lead = (f'<line x1="{cx + rr * (px - cx) / dist:.1f}" y1="{cy + rr * (py - cy) / dist:.1f}" x2="{px + (4 if anc == "start" else -4 if anc == "end" else 0):.1f}" y2="{py:.1f}" stroke="#0D1B2A" stroke-width="1"/>'
+                if dist > rr + 10 else "")
+        marca = ""
+        if sid == "perdendo":
+            marca = f'<rect x="{tx - len(nome) * 9.6 - 6:.1f}" y="{ty - 17:.1f}" width="{len(nome) * 9.6 + 12:.1f}" height="23" rx="5" fill="#FFC83D"/>'
+        cls = ' style="fill:#C43B15"' if c.get("zona") else ""
+        rot.append(f'<g class="pin" {d}>{lead}{marca}<text x="{tx:.1f}" y="{ty:.1f}" text-anchor="{anc}" class="bl"{cls}>{esc(nome)}</text>'
+                   f'<text x="{tx:.1f}" y="{ty + 18:.1f}" text-anchor="{anc}" class="bs">{esc(sub)}</text></g>')
         USADAS.update({CQ(sid, k) for k in ("lift", "valor_em_risco_por_pessoa_brl", "n_P1_P2", "valor_em_risco_brl", "quadrante_canonico")})
-        leg.append((rank, f'<li><b class="nb" style="background:{cor};color:{tc}">{rank + 1}</b><span><b>{esc(c["segmento"])}</b> · {chip(q)}{marcador(sid)}<br>'
-                   f'<small>lift {RX(CQ(sid, "lift"), 2)} · {RB(CQ(sid, "valor_em_risco_por_pessoa_brl"), False, 2)}/pessoa · {RB(CQ(sid, "valor_em_risco_brl"), True)} no total · {RN(CQ(sid, "n_P1_P2"))} pagantes</small></span></li>'))
-    extra = '<ol class="leg3">' + "".join(h for _, h in sorted(leg)) + "</ol>"
-    postos = []
-    for cx, ny, rank, tc, sid in numeros:     # números por cima de todas as bolhas, sem encostar um no outro
-        while any(abs(cx - px) < 16 and abs(ny - py) < 16 for px, py in postos):
-            ny += 16
-        postos.append((cx, ny))
-        g.append(f'<text x="{cx:.1f}" y="{ny:.1f}" text-anchor="middle" class="bn bub" style="--d:{200 + rank * 140}ms" fill="{tc}">{rank + 1}</text>')
+    g += bolhas + rot
     svg = f'<svg viewBox="0 0 {W} {Hh}" role="img" aria-label="Quadrante valor por risco dos 11 segmentos">{"".join(g)}</svg>'
-    return fig(2, "Valor × Risco dos 11 segmentos (bolha = pagantes P1 + P2; anel coral = “Não acordar”; anel azul = “a validar”, menos de 400 pagantes)",
-               "as bolhas entram numeradas em ordem crescente de risco: quanto mais à direita, mais alto o R$ por pessoa; o total em risco segue o tamanho da bolha.",
-               svg, extra)
+    return fig(2, "Valor × Risco dos 11 segmentos: a área é o número de pagantes; o tracejado marca “a validar” (menos de 400); o anel coral é “não acordar”",
+               "as bolhas entram em ordem crescente de risco: quanto mais à direita, mais alto o R$ em risco por pessoa; o total segue o tamanho da bolha, por isso o Estúdio tem o maior total com risco baixo.",
+               svg)
 
 
 def fig_regua() -> str:
-    W, Hh, ml, mr = 940, 326, 40, 40
-    a, b = math.log10(0.005), math.log10(0.8)
-    sx = lambda v: ml + (math.log10(v) - a) / (b - a) * (W - ml - mr)
+    W, Hh, ml, mr = 1000, 360, 30, 30
+    TOPO = 0.72   # régua em raiz, 0 a 72% (SISTEMA.md, componente 5: a mesma no deck, no app e no Plano)
+    sx = lambda v: ml + math.sqrt(max(min(v, TOPO), 0) / TOPO) * (W - ml - mr)
     base_y = 170
     pc = V("threshold.cobertura.p_star_P1") or 0.0166
     wa = V("threshold.canais.whatsapp.score_min") or 0.167
@@ -382,10 +373,10 @@ def fig_regua() -> str:
     g = []
     # eixo
     g.append(f'<line x1="{ml}" x2="{W - mr}" y1="{base_y}" y2="{base_y}" stroke="{COR["ink"]}" stroke-width="2"/>')
-    for t in [0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.3, 0.5, 0.8]:
+    for t in [0, 0.02, 0.05, 0.1, 0.2, 0.5, 0.72]:
         g.append(f'<line x1="{sx(t)}" x2="{sx(t)}" y1="{base_y}" y2="{base_y + 7}" stroke="{COR["ink"]}"/>'
-                 f'<text x="{sx(t)}" y="{base_y + 26}" text-anchor="middle" class="ax">{fnum(t, 3 if t < 0.01 else 2)}</text>')
-    g.append(f'<text x="{(ml + W - mr) / 2}" y="{Hh - 6}" text-anchor="middle" class="axt">Score calibrado do cliente (probabilidade de sair em 60 dias, escala log)</text>')
+                 f'<text x="{sx(t)}" y="{base_y + 26}" text-anchor="{"start" if t == 0 else "end" if t == 0.72 else "middle"}" class="ax">{fnum(t * 100)}%</text>')
+    g.append(f'<text x="{W - mr}" y="{Hh - 6}" text-anchor="end" class="axt">score calibrado (chance de sair em 60 dias), escala raiz →</text>')
     # faixas (crescem da esquerda: cada corte é um plano de vidro que para no break-even do seu canal)
     def zona(x0, x1, y, h, cor, txt1, txt2, d, lado="dentro"):
         if lado == "dentro":
@@ -393,31 +384,32 @@ def fig_regua() -> str:
         else:
             tx, anc = sx(x0) - 10, "end"
         return (f'<g class="z" style="--d:{d}ms"><rect x="{sx(x0)}" y="{y}" width="{sx(x1) - sx(x0)}" height="{h}" rx="6" fill="{cor}"/>'
-                f'<line x1="{sx(x0)}" x2="{sx(x0)}" y1="{y - 6}" y2="{base_y}" stroke="{COR["ink"]}" stroke-width="1.6"/>'
+                f'<line x1="{sx(x0)}" x2="{sx(x0)}" y1="{y - 6}" y2="{y + h}" stroke="{COR["ink"]}" stroke-width="1.6"/>'
+                f'<line x1="{sx(x0)}" x2="{sx(x0)}" y1="{base_y - 8}" y2="{base_y + 8}" stroke="{COR["ink"]}" stroke-width="2.4"/>'
                 f'<text x="{tx}" y="{y + 19}" text-anchor="{anc}" class="zl">{txt1}</text><text x="{tx}" y="{y + 38}" text-anchor="{anc}" class="zs">{txt2}</text></g>')
-    g.append(zona(pc, 0.8, 112, 50, "#CFF3E5", f"Cobertura · p ≥ {fnum(pc, 3)} (break-even do mensal)",
+    g.append(zona(pc, 0.72, 112, 50, "#D6F6E9", f"Cobertura · p ≥ {fnum(pc, 3)} (break-even do mensal)",
                   f"{fnum(V('threshold.cobertura.clientes_ciclo') or 0)} clientes por ciclo · desafio · aqui pesa o recall", 100))
-    g.append(zona(wa, cs, 62, 46, "#DDE4FB", "E2 · WhatsApp × só e-mail",
+    g.append(zona(wa, cs, 62, 46, "#E6EAED", "E2 · WhatsApp × só e-mail",
                   f"{fnum(V('threshold.canais.whatsapp.n') or 0)} posições seguintes ao topo", 700, "fora"))
-    g.append(zona(ts, 0.8, 12, 44, "#FFE9A8", f"Cupom · t* = {fnum(ts, 2)} (só mensal)",
+    g.append(zona(ts, 0.72, 12, 44, "#FFF1C9", f"Cupom · t* = {fnum(ts, 2)} (só mensal)",
                   f"{fnum(V('threshold.cupom.clientes_ciclo') or 0)} clientes · aqui pesa a precisão", 1300, "fora"))
-    g.append(f'<g class="z" style="--d:1700ms"><rect x="{sx(cs)}" y="62" width="{sx(0.8) - sx(cs)}" height="46" rx="6" fill="#F7D3CB"/>'
+    g.append(f'<g class="z" style="--d:1700ms"><rect x="{sx(cs)}" y="62" width="{sx(0.72) - sx(cs)}" height="46" rx="6" fill="#EDE7DA"/>'
              f'<text x="{sx(cs) + 8}" y="81" class="zl">E3 · CS</text><text x="{sx(cs) + 8}" y="100" class="zs">topo {fnum(V("threshold.canais.cs.n") or 0)}</text></g>')
-    # clientes reais
+    # clientes reais: guias em cotovelo até uma coluna de rótulos à direita (nenhuma guia cruza outra ou um rótulo)
     cl = D.get("clientes", {}).get("lista", [])
     pos = [("C1", 0, "cupom (E1-B)", COR["sold"]), ("C2", 1, "só desafio", COR["vs"]), ("C3", 2, "silêncio: anual parado", COR["risco"])]
-    ys = {1: 224, 0: 252, 2: 280}
-    for nome, i, papel, cor in pos:
-        if i >= len(cl):
-            continue
+    pos = [p_ for p_ in pos if p_[1] < len(cl)]
+    pos.sort(key=lambda p_: cl[p_[1]]["score"])           # o mais à esquerda fica na linha de cima: nenhuma guia cruza outra
+    xl = sx(0.24)
+    for k, (nome, i, papel, cor) in enumerate(pos):
         sc = cl[i]["score"]
         x = sx(sc)
         USADAS.add(f"clientes.lista[{i}].score")
-        y = ys[i]
-        marca = (f'<circle cx="{x}" cy="{base_y}" r="8" fill="#fff" stroke="{cor}" stroke-width="3"/>' if i == 2 else
+        y = 236 + k * 32
+        marca = (f'<circle cx="{x}" cy="{base_y}" r="8" fill="#F5F8F6" stroke="{cor}" stroke-width="3"/>' if i == 2 else
                  f'<circle cx="{x}" cy="{base_y}" r="8" fill="{cor}"/>')
-        g.append(f'<g class="pin" style="--d:{2100 + i * 250}ms">{marca}<line x1="{x}" x2="{x}" y1="{base_y + 9}" y2="{y + 4}" stroke="{cor}" stroke-width="1.6"/>'
-                 f'<text x="{x - 10}" y="{y}" text-anchor="end" class="pl" fill="{cor}">{nome} · score {fnum(sc, 2)} → {papel}</text></g>')
+        g.append(f'<g class="pin" style="--d:{2100 + k * 250}ms">{marca}<path d="M{x} {base_y + 9} V{y - 5} H{xl + 8}" fill="none" stroke="{cor}" stroke-width="1.4"/>'
+                 f'<text x="{xl}" y="{y}" text-anchor="end" class="pl" fill="{cor}">{nome} · score {fnum(sc, 2)} → {papel}</text></g>')
     svg = f'<svg viewBox="0 0 {W} {Hh}" role="img" aria-label="Régua do score com os três cortes">{"".join(g)}</svg>'
     return fig(3, "Um score, três cortes: cada canal para no ponto em que o acerto paga o erro",
                "cada faixa nasce no corte do seu canal; C3 tem score maior que C2 e recebe silêncio: score sem contexto engana.",
@@ -425,46 +417,95 @@ def fig_regua() -> str:
 
 
 def fig_poder() -> str:
-    W, Hh, ml, mr, mt, mb = 940, 282, 70, 30, 16, 54
-    x0, x1 = 1, 8
+    W, Hh, ml, mr, mt, mb = 1000, 360, 64, 150, 34, 56
+    x0, x1 = 0.6, 8
     sx = lambda v: ml + (v - x0) / (x1 - x0) * (W - ml - mr)
-    sy = lambda v: Hh - mb - (v - 0.5) / 0.5 * (Hh - mt - mb)
-    g = []
+    sy = lambda v: Hh - mb - (v - 0.5) / 0.58 * (Hh - mt - mb)
+    g = [f'<text x="{ml}" y="{mt - 16}" class="axt">↑ chance de adotar um efeito real (efeito de interesse)</text>']
     for v in [0.5, 0.6, 0.7, 0.8, 0.9, 1.0]:
-        g.append(f'<line x1="{ml}" x2="{W - mr}" y1="{sy(v)}" y2="{sy(v)}" stroke="{"#9AA6AF" if v == 0.8 else "#E4E9E6"}" stroke-width="{1.6 if v == 0.8 else 1}" {"stroke-dasharray=" + chr(34) + "6 4" + chr(34) if v == 0.8 else ""}/>'
-                 f'<text x="{ml - 10}" y="{sy(v) + 5}" text-anchor="end" class="ax">{fnum(v * 100)}%</text>')
-    g.append(f'<text x="{sx(2.6)}" y="{sy(0.8) - 8}" class="axs">80%: mínimo para concluir</text>')
+        forte = v == 0.8
+        g.append(f'<line x1="{ml}" x2="{W - mr}" y1="{sy(v):.1f}" y2="{sy(v):.1f}" stroke="{"#0D1B2A" if forte else "#DCE3DF"}" stroke-width="{1.4 if forte else 1}"{" stroke-dasharray=\"6 4\"" if forte else ""}/>'
+                 f'<text x="{ml - 10}" y="{sy(v) + 5:.1f}" text-anchor="end" class="ax">{fnum(v * 100)}%</text>')
+    g.append(f'<text x="{sx(8):.1f}" y="{sy(0.8) - 8:.1f}" text-anchor="end" class="axs">80%: mínimo para concluir</text>')
     for c in range(1, 9):
-        g.append(f'<text x="{sx(c)}" y="{Hh - mb + 24}" text-anchor="middle" class="ax">{c}</text>')
-    g.append(f'<text x="{(ml + W - mr) / 2}" y="{Hh - 12}" text-anchor="middle" class="axt">Ciclos de 60 dias acumulados no teste</text>')
-    g.append(f'<text transform="translate(18 {(mt + Hh - mb) / 2}) rotate(-90)" text-anchor="middle" class="axt">P(adotar | efeito de interesse)</text>')
-    series = [("e1", "E1", "cupom × desafio (mensal acima de t*)", COR["sold"]), ("e2", "E2", "WhatsApp × só e-mail", COR["valor"]),
-              ("e3", "E3", "ligação do CS × só e-mail", COR["risco"]), ("e5", "E5", "conteúdo por segmento", COR["vs"]), ("holdout", "H", "holdout: política × nada", COR["ink"])]
-    leg = []
-    for j, (e, tag, nome, cor) in enumerate(series):
+        g.append(f'<text x="{sx(c):.1f}" y="{Hh - mb + 24}" text-anchor="middle" class="ax">{c}</text>')
+    g.append(f'<text x="{W - mr}" y="{Hh - 8}" text-anchor="end" class="axt">ciclos de 60 dias no teste →</text>')
+    cores = {"e1": COR["sold"], "e2": COR["muted"], "e3": COR["risco"], "e5": COR["vs"], "holdout": COR["ink"]}
+    nomes = {"e1": "E1 · cupom", "e2": "E2 · WhatsApp"}
+    for j, e in enumerate(["e1", "e2"]):
         pc = OPT(f"experimentos_v2.{e}.por_ciclo") or []
         cc = V(f"experimentos_v2.{e}.ciclos_para_concluir")
-        sem = V(f"experimentos_v2.{e}.semana_conclusao")
-        pad = V(f"experimentos_v2.{e}.p_adotar_na_conclusao")
-        if pc:
-            pts = [(p["ciclos"], p["p_adotar_se_interesse"]) for p in pc if p["ciclos"] <= x1]
-            d = "M" + " L".join(f"{sx(c):.1f} {sy(v):.1f}" for c, v in pts)
-            g.append(f'<path class="draw" style="--d:{j * 500}ms" d="{d}" fill="none" stroke="{cor}" stroke-width="3.2"/>')
-            vv = dict(pts).get(cc, pad or 0)
-        else:
-            vv = pad or 0
-        if cc:
-            dy = {"e1": 26, "e2": 26, "e3": 24, "e5": -14, "holdout": -12}[e]
-            dx = {"e5": 26}.get(e, 0)
-            g.append(f'<g class="pin" style="--d:{1300 + j * 300}ms"><circle cx="{sx(cc)}" cy="{sy(vv)}" r="8" fill="{cor}"/>'
-                     f'<text x="{sx(cc) + dx}" y="{sy(vv) + dy}" text-anchor="middle" class="pl" fill="{cor}">{tag}</text></g>')
-        ciclos = RN(f"experimentos_v2.{e}.ciclos_para_concluir")
-        leg.append(f'<li><i style="background:{cor}"></i><div><b>{tag}</b><br><span>{ciclos} ciclo(s) · semana {RW(f"experimentos_v2.{e}.semana_conclusao")} · P(adotar) {RP(f"experimentos_v2.{e}.p_adotar_na_conclusao", 0)}</span></div></li>')
+        sem = V(f"experimentos_v2.{e}.semana_conclusao") or 0
+        pts = [(p["ciclos"], p["p_adotar_se_interesse"]) for p in pc if p["ciclos"] <= x1]
+        if not pts:
+            continue
+        d = "M" + " L".join(f"{sx(c):.1f} {sy(v):.1f}" for c, v in pts)
+        g.append(f'<path class="draw" style="--d:{j * 500}ms" d="{d}" fill="none" stroke="{cores[e]}" stroke-width="3.2"/>')
+        cf, vf = pts[-1]
+        g.append(f'<text x="{sx(cf) + 10:.1f}" y="{sy(vf) + 5:.1f}" class="pl" fill="{cores[e]}">{nomes[e]}</text>')
+        vv = dict(pts).get(cc)
+        if cc and vv:
+            g.append(f'<g class="pin" style="--d:{1300 + j * 300}ms"><circle cx="{sx(cc):.1f}" cy="{sy(vv):.1f}" r="7.5" fill="#F5F8F6" stroke="{cores[e]}" stroke-width="3"/>'
+                     f'<text x="{sx(cc):.1f}" y="{sy(vv) + 27:.1f}" text-anchor="middle" class="bs">{cc} ciclos · sem. {fnum(round(sem))}</text></g>')
+    um = [e for e in ("holdout", "e5", "e3") if V(f"experimentos_v2.{e}.ciclos_para_concluir") == 1]
+    for k, e in enumerate(um):
+        v = V(f"experimentos_v2.{e}.p_adotar_na_conclusao") or 0
+        g.append(f'<g class="pin" style="--d:{900 + k * 200}ms"><rect x="{sx(1) - 6 + (k - 1) * 14:.1f}" y="{sy(v) - 6:.1f}" width="12" height="12" fill="{cores[e]}" transform="rotate(45 {sx(1) + (k - 1) * 14:.1f} {sy(v):.1f})"/></g>')
+    sem1 = V("experimentos_v2.holdout.semana_conclusao") or 0
+    rot = {"holdout": "holdout", "e5": "E5", "e3": "E3"}
+    g.append(f'<g class="pin" style="--d:1500ms"><path d="M{sx(1) + 26:.1f} {sy(1.0) - 6:.1f} V{sy(1.05):.1f} H{sx(1.45):.1f}" fill="none" stroke="#0D1B2A"/>'
+             f'<text x="{sx(1.5):.1f}" y="{sy(1.05) + 5:.1f}" class="pl">1 ciclo basta: {", ".join(rot[e] for e in um)} decidem na semana {fnum(round(sem1))}</text></g>')
     svg = f'<svg viewBox="0 0 {W} {Hh}" role="img" aria-label="Probabilidade de concluir cada teste por ciclo">{"".join(g)}</svg>'
-    legenda = ""
     return fig(4, "Quanto tempo cada teste leva para concluir com 80% de chance (gate pré-registrado: IC80% unilateral)",
-               "cada ciclo soma pessoas ao teste; o ponto marcado é onde a chance de adotar um efeito real passa de 80%.",
-               svg, legenda)
+               "cada ciclo soma pessoas ao teste e a curva sobe; o anel marca o ciclo em que a chance de adotar um efeito real passa de 80%, que vira a data de decisão.",
+               svg)
+
+
+def fig_cascata() -> str:
+    c = "roi_v2.ciclo"
+    itens = [("Benefício incremental", V(f"{c}.beneficio_incremental_brl"), "b"),
+             ("E-mail + push", -(V(f"{c}.custos_caixa_brl.email_push") or 0), "c"),
+             ("WhatsApp (E2)", -(V(f"{c}.custos_caixa_brl.whatsapp") or 0), "c"),
+             ("Ligação do CS (E3)", -(V(f"{c}.custos_caixa_brl.ligacao_cs") or 0), "c"),
+             ("Cupons resgatados", -(V(f"{c}.custos_caixa_brl.cupom") or 0), "s"),
+             ("IA: tokens, infra e reserva", -(V(f"{c}.custos_caixa_brl.ia") or 0), "c"),
+             ("Lucro de caixa", V(f"{c}.lucro_caixa_ciclo_brl"), "t"),
+             ("Fadiga [H]", -(V(f"{c}.custo_fadiga_brl") or 0), "f"),
+             ("Lucro econômico", V(f"{c}.lucro_ciclo_brl"), "z")]
+    W, Hh, ml, mr, mt, mb = 1000, 400, 70, 20, 40, 92
+    n = len(itens)
+    bw = (W - ml - mr) / n
+    ymax = 50000
+    sy = lambda v: Hh - mb - v / ymax * (Hh - mt - mb)
+    g = [f'<text x="{ml}" y="{mt - 20}" class="axt">↑ R$ por ciclo de 60 dias</text>']
+    for v in [0, 10000, 20000, 30000, 40000, 50000]:
+        g.append(f'<line x1="{ml}" x2="{W - mr}" y1="{sy(v):.1f}" y2="{sy(v):.1f}" stroke="#DCE3DF"/><text x="{ml - 8}" y="{sy(v) + 5:.1f}" text-anchor="end" class="ax">{fnum(v / 1000)} mil</text>')
+    cor = {"b": "#00C389", "c": "#8A939C", "s": "#FFE08A", "t": "#0D1B2A", "f": "#FF5A47", "z": "#FFC83D"}
+    nivel = 0.0
+    for i, (lab, v, tipo) in enumerate(itens):
+        v = v or 0
+        x = ml + i * bw + bw * 0.18
+        w = bw * 0.64
+        if tipo in ("b", "t", "z"):
+            top, bot, nivel = v, 0, v
+        else:
+            top, bot = nivel, nivel + v
+            nivel = bot
+        y1, y2 = sy(max(top, bot)), sy(min(top, bot))
+        h = max(y2 - y1, 3)
+        extra = ' fill-opacity=".35" stroke="#C43B15" stroke-dasharray="4 3"' if tipo == "f" else ""
+        g.append(f'<g class="bar" style="--d:{i * 200}ms"><rect x="{x:.1f}" y="{y1:.1f}" width="{w:.1f}" height="{h:.1f}" fill="{cor[tipo]}"{extra}/>'
+                 f'<text x="{x + w / 2:.1f}" y="{y1 - 10:.1f}" text-anchor="middle" class="bv">{brl_txt(v, abs(v) >= 1000)}</text></g>')
+        if i < n - 1 and tipo not in ("t", "z"):
+            g.append(f'<line x1="{x + w:.1f}" x2="{x + bw:.1f}" y1="{sy(nivel):.1f}" y2="{sy(nivel):.1f}" stroke="#4A5A68" stroke-dasharray="2 3"/>')
+        for li, t in enumerate(wrap(lab, 12)):
+            g.append(f'<text x="{x + w / 2:.1f}" y="{Hh - mb + 24 + li * 18}" text-anchor="middle" class="ax{" axb" if tipo in ("t", "z") else ""}">{esc(t)}</text>')
+    reg = V("roi_v2.regime.lucro_mes_brl") or 0
+    g.append(f'<g class="pin" style="--d:1900ms"><text x="{W - mr}" y="{mt - 20}" text-anchor="end" class="pl">÷ 2 = {brl_txt(reg, True)} por mês em regime</text></g>')
+    svg = f'<svg viewBox="0 0 {W} {Hh}" role="img" aria-label="Cascata do lucro de um ciclo">{"".join(g)}</svg>'
+    return fig(5, "A conta de um ciclo, do benefício ao lucro: canal e IA são degraus pequenos; o maior desconto é a fadiga, que fica fora do caixa",
+               "as barras caem na ordem em que o dinheiro sai: verde é o que a retenção devolve, cinza o custo de canal e IA, Sol o cupom, coral tracejado a fadiga [H].",
+               svg)
 
 
 # ----------------------------------------------------------------------------------------------------------------
@@ -474,40 +515,54 @@ SECOES: list[tuple[str, str, str]] = []   # (id, rótulo curto, html)
 
 
 def secao(sid: str, num: str, curto: str, eyebrow: str, titulo: str, edai: str, corpo: str, pag: int, fontes_: str) -> None:
-    h = (f'<section class="sheet" id="{sid}"><div class="pg">p. {pag}</div>'
-         f'<div class="eyebrow">{num} · {eyebrow}</div><h2>{titulo}</h2>'
-         f'<p class="edai"><b>E daí?</b> {edai}</p>{corpo}{fontes_}</section>')
+    h = (f'<section class="sec" id="{sid}"><div class="abre"><div class="num">{int(num):02d}<small>{esc(curto)}</small></div>'
+         f'<div><div class="olho"><i></i>{eyebrow.capitalize()}</div><h2>{titulo}</h2>'
+         f'<p class="edai"><b>E daí?</b> {edai}</p></div></div>{corpo}{fontes_.replace("{SEC}", num)}</section>')
     SECOES.append((sid, f"{num} · {curto}", h))
 
 
 def capa() -> str:
-    logo = LOGO.read_text(encoding="utf-8")
-    logo = re.sub(r"<metadata>.*?</metadata>", "", logo, flags=re.S)
-    logo = re.sub(r"<\?xml.*?\?>", "", logo)
     r = "roi_v2.sensibilidade_v2"
     c = "experimentos_v2.cronograma"
     fim = V(f"{c}[7].semana") or 40
-    marcos = [(0, "largada", "S0"), (V(f"{c}[4].semana"), "gate de segurança", None), (V(f"{c}[5].semana"), "holdout e CS", None),
-              (V(f"{c}[6].semana"), "WhatsApp", None), (fim, "cupom", None)]
+    # a rota da marca é o calendário: pino coral na largada, anel na decisão final; cada marco na sua semana real
+    W, Y = 1000, 84
+    x0, x1 = 40, W - 60
+    sx = lambda sem: x0 + sem / fim * (x1 - x0)
+    marcos = [(0, "largada", "ciclo 1 · metade A", True), (V(f"{c}[4].semana"), "só segurança", "nenhum teste decide aqui", False),
+              (V(f"{c}[5].semana"), "holdout, E3, E5", "1ª leitura de valor", True),
+              (V(f"{c}[6].semana"), "WhatsApp (E2)", "decisão", False), (fim, "cupom (E1)", "decisão", True)]
     mk = []
-    for j, (sem, lab, _) in enumerate(marcos):
+    for j, (sem, lab, sub, cima) in enumerate(marcos):
         if sem is None:
             continue
-        up = j % 2 == 1
-        mk.append(f'<g class="cvm" data-f="{sem / fim:.4f}" data-up="{1 if up else 0}"><circle r="7" fill="#0D1B2A" stroke="#FFC83D" stroke-width="3"/>'
-                  f'<text class="cvt" text-anchor="middle" y="{-20 if up else 34}">S{fnum(round(sem))} · {lab}</text></g>')
-    rota = ('<svg class="cv-rota" viewBox="0 0 900 140" aria-label="O plano como rota: da largada à decisão do cupom">'
-            '<path id="cvpath" class="draw" d="M70 80 C 200 80, 240 40, 360 50 S 560 100, 680 80 S 800 50, 830 60" fill="none" stroke="#00C389" stroke-width="10" stroke-linecap="round"/>'
+        x = sx(sem)
+        anc = "start" if j == 0 else "end" if j == len(marcos) - 1 else "middle"
+        yt, ys = (Y - 40, Y - 22) if cima else (Y + 44, Y + 62)
+        if j == 0:
+            mark = f'<circle cx="{x}" cy="{Y}" r="11" fill="#FF5A47"/>'
+        elif j == len(marcos) - 1:
+            mark = f'<circle cx="{x}" cy="{Y}" r="11" fill="#F5F8F6" stroke="#00C389" stroke-width="5"/>'
+        else:
+            mark = f'<circle cx="{x}" cy="{Y}" r="8" fill="#F5F8F6" stroke="#0D1B2A" stroke-width="3"/>'
+        mk.append(f'<g class="cvm" style="transition-delay:{300 + j * 300}ms">{mark}'
+                  f'<line x1="{x}" x2="{x}" y1="{Y + (-14 if cima else 14)}" y2="{Y + (-18 if cima else 24)}" stroke="#0D1B2A"/>'
+                  f'<text class="cvt" x="{x}" y="{yt}" text-anchor="{anc}">S{fnum(round(sem))} · {lab}</text>'
+                  f'<text class="cvs" x="{x}" y="{ys}" text-anchor="{anc}">{sub}</text></g>')
+    rota = (f'<svg class="cv-rota" viewBox="0 0 {W} 186" aria-label="O plano como rota: da largada à decisão do cupom, em semanas">'
+            f'<path class="draw" d="M{x0} {Y} L{x1} {Y}" fill="none" stroke="#00C389" stroke-width="10" stroke-linecap="round"/>'
+            f'<rect x="{x0}" y="{Y + 20}" width="{sx(10) - x0}" height="3" fill="#0D1B2A" opacity=".18"/>'
+            f'<text class="cvs" x="{x0}" y="{Y + 96}">↑ as 10 semanas do pedido</text>'
             + "".join(mk) + '</svg>')
     return f"""
-<header class="cover" id="capa">
-  <div class="cv-top"><div class="cv-logo">{logo}</div><div class="cv-meta"><b>Grupo 12</b> · Felipe Cordeiro, Luca Gatti, João Henrique Leão, Allan Serapião<br>MBA em IA e Dados · Inteli · dez/2026 · carteira de 30/09/2026, {RN("politica_v2.carteira.resumo.n")} pagantes</div></div>
-  <div class="cv-eyebrow">Plano de Intervenção de Risco (Churn) · Trilha de Negócios · Entrega final S10</div>
+<header class="capa" id="capa">
+  <div class="olho"><i></i>Plano de Intervenção de Risco (Churn) · Trilha de Negócios · S10</div>
   <h1>Quem recebe o quê, quando, e como medimos</h1>
-  <p class="cv-sub">Segmentos vindos do modelo, playbook com drivers testáveis, experimentos com poder declarado e o ROI da retenção.</p>
-  {rota}
-  <div class="cv-map"><div><b>Board Deck</b> decide<br><code>Vitaliza_Board_Deck.html</code></div><div class="on"><b>Este Plano</b> executa<br><code>Vitaliza_Plano_de_Intervencao.html</code></div><div><b>Excel</b> faz a conta<br><code>Vitaliza_Modelo_de_ROI.xlsx</code></div></div>
-  <p class="cv-ver">Versão dos números: enunciado + dados entregues (CAC de {RB(r + ".kpi_cac_base")}; CRM de {RB("roi_v2.orcamento.orcamento_mes_brl")} por mês). Com a régua do “case v2” da Aula 7 (LTV de {RB(r + ".ltv_v2_brl")}, CAC de {RB(r + ".kpi_cac_v2")}), o corte do cupom iria a {RD(r + ".t_star_v2")}, dentro da faixa: a decisão não muda. Passe o mouse num número para ver a chave no <code>results.json</code>.</p>
+  <p class="sub">Segmentos vindos do modelo, um playbook com drivers que podem ser derrubados, experimentos com poder declarado e o ROI da retenção: <b>o “como” da recomendação ao Conselho</b>.</p>
+  <div class="sv">{rota}</div>
+  <div class="cv-map"><div><b>Board Deck</b>decide · <code>Vitaliza_Board_Deck.html</code></div><div class="on"><b>Este Plano</b>executa · <code>Vitaliza_Plano_de_Intervencao.html</code></div><div><b>Modelo de ROI</b>faz a conta · <code>Vitaliza_Modelo_de_ROI.xlsx</code></div></div>
+  <div class="cv-meta"><b>Grupo 12</b> · Felipe Cordeiro · Luca Gatti · João Henrique Leão · Allan Serapião · MBA em IA e Dados, Inteli · dez/2026 · carteira de 30/09/2026, {RN("politica_v2.carteira.resumo.n")} pagantes</div>
+  <p class="cv-ver">Versão dos números: enunciado + dados entregues (CAC de {RB(r + ".kpi_cac_base")}; CRM de {RB("roi_v2.orcamento.orcamento_mes_brl")} por mês). Com a régua do “case v2” da Aula 7 (LTV de {RB(r + ".ltv_v2_brl")}, CAC de {RB(r + ".kpi_cac_v2")}), o corte do cupom iria a {RD(r + ".t_star_v2")}, dentro da faixa: a decisão não muda. Passe o mouse num número para ver a chave no results.json; <span class="h">H</span> marca hipótese do grupo.</p>
 </header>"""
 
 
@@ -520,7 +575,9 @@ def s1():
         (RB("roi_v2.regime.lucro_mes_brl", True), "de lucro econômico por mês em regime", f"ROI de {RX('roi_v2.regime.roi_lucro_sobre_custo_total')}"),
         (RB("roi_v2.ciclo.custo_por_retido_caixa_brl", False, 2), "de custo de caixa por retido", f"CAC: {RB('roi_v2.sensibilidade_v2.kpi_cac_base')}"),
     ]
-    th = "".join(f'<div class="tile"><div class="tn">{a}</div><div class="tl">{b}</div><div class="ts">{c}</div></div>' for a, b, c in tiles)
+    cls = ["v", "", "c", "s", ""]
+    th = "".join(f'<div class="tile {k}"><div class="te">{b}</div><div class="tn">{"<mark>" + a + "</mark>" if k == "s" else a}</div><div class="ts">{c}</div></div>'
+                 for (a, b, c), k in zip(tiles, cls))
     corpo = f"""
 <div class="tiles">{th}</div>
 <div class="grid2">
@@ -546,7 +603,7 @@ QUAD = {"Priorizar": ("Intervir já: desafio com o gancho do segmento; cupom só
         "Manter": ("Manter com o desafio barato (e-mail + push); sem desconto fora do topo; vigiar fadiga no holdout", COR["neutro"], "q-manter", "Desafio barato"),
         "Monitorar": ("Desafio leve; observar no holdout antes de gastar mais", "#E3A400", "q-monitorar", "Desafio leve"),
         "Não acordar": ("Silêncio para o anual parado; os ativos do segmento seguem a regra comum", COR["pulso"], "q-naoacordar", "Silêncio nos parados"),
-        "A validar": ("Menos de 400 pagantes: a leitura do segmento é sinal até acumular n; no R, teste E4", COR["valor"], "q-validar", "Ler como sinal")}
+        "A validar": ("Menos de 400 pagantes: a leitura do segmento é sinal até acumular n; no R, teste E4", COR["muted"], "q-validar", "Ler como sinal")}
 
 
 def quadrante_de(sid):
@@ -706,13 +763,13 @@ def card(sid: str) -> str:
     oferta = ("nenhuma (silêncio)" if sid == "pausa" else f"{gancho(sid)} Reforço: {canal}.")
     return f"""
 <article class="card c-{QUAD[q][2]}" id="seg-{sid}">
- <header><h3>{RT(SK(sid, 'segmento'))}</h3>{chip(q)}</header>
- <p class="nums">{RN(SK(sid, 'n'))} pagantes · risco {RP(SK(sid, 'p_P1'))} mensal, {RP(SK(sid, 'p_P2'))} anual · lift {RX(CQ(sid, 'lift'), 2)} · {RB(CQ(sid, 'valor_em_risco_brl'), True)} em risco ({RB(CQ(sid, 'valor_em_risco_por_pessoa_brl'), False, 2)} por pessoa){marcador(sid)}</p>
+ <header><h3>{RT(SK(sid, 'segmento'))}</h3><span>{chip(q)}{marcador(sid)}</span></header>
+ <div class="nums"><div><b>{RN(SK(sid, 'n'))}</b>pagantes</div><div class="dest"><b>{RX(CQ(sid, 'lift'), 2)}</b>lift de risco</div><div><b>{RP(SK(sid, 'p_P1'))}</b>risco no mensal</div><div><b>{RB(CQ(sid, 'valor_em_risco_por_pessoa_brl'), False, 2)}</b>em risco por pessoa</div></div>
  <dl>
   <dt>Driver</dt><dd>{H()} {af}</dd>
   <dt>Métrica</dt><dd>{met}</dd>
   <dt>Refuta se</dt><dd>{ref}</dd>{resultado_driver(sid)}
-  <dt>Conteúdo</dt><dd>{oferta} <i>Ex.: {ex}</i></dd>
+  <dt>Conteúdo</dt><dd>{oferta}{"" if sid == "pausa" else f" <i>{ex}</i>"}</dd>
   <dt>Fora · KPI</dt><dd>{fora} · KPI: {kpi}; saída 60 d tratado × holdout</dd>
  </dl>{extra}
 </article>"""
@@ -732,7 +789,7 @@ def s3():
 <div class="cards">{cards}
 <article class="card c-q-validar" id="seg-R">
  <header><h3>R · renovação desligada</h3>{chip('A validar')}</header>
- <p class="nums">{RN("politica_v2.carteira.resumo.e4.E4-e-mail")} no e-mail (E4) · {RN("politica_v2.carteira.resumo.e4.E4-controle")} no controle · {RN("politica_v2.quem_fica_de_fora.R_parado_deixar_ir")} parados: deixar ir</p>
+ <p class="note">{RN("politica_v2.carteira.resumo.e4.E4-e-mail")} no e-mail (E4) · {RN("politica_v2.carteira.resumo.e4.E4-controle")} no controle · {RN("politica_v2.quem_fica_de_fora.R_parado_deixar_ir")} parados: deixar ir</p>
  <dl>
   <dt>Driver</dt><dd>{H()} A decisão já foi tomada; contato barato não reverte.</dd>
   <dt>Métrica</dt><dd>religamento em 60 dias; descadastro (mede a fadiga)</dd>
@@ -806,6 +863,17 @@ def exemplo_real() -> str:
             f'O texto convida a chamar a turma, sem citar risco, segmento ou score.</p>')
 
 
+def prompt_cor(txt: str) -> str:
+    """Prompt em blocos: cada origem com uma cor (regra = Sol, segmentação = verde, modelo = azul, proibido = coral)."""
+    out = []
+    for ln in txt.split("\n"):
+        e = esc(ln)
+        cls = ("b1" if "regra" in ln or "dados reais" in ln else "b2" if "segmenta" in ln or "tempo de casa" in ln else
+               "b3" if "score" in ln and "NUNCA" not in ln and "Nunca" not in ln or "SHAP" in ln else "b4" if "unca" in ln or "cancelar" in ln else "")
+        out.append(f'<span class="{cls}">{e}</span>' if cls else e)
+    return "\n".join(out)
+
+
 def s5():
     g = "genai_v2"
     gf = V(g + ".guardrails_final") or {}
@@ -822,7 +890,7 @@ Nunca no texto: score, risco, segmento,
 saúde, lesão, "cancelar", culpa"""
     corpo = f"""
 <div class="grid2 prompt">
- <div><h4>Estrutura do prompt (segmento + score + variáveis)</h4><pre class="mono">{esc(prompt)}</pre></div>
+ <div><h4>Estrutura do prompt (segmento + score + variáveis)</h4><pre class="mono">{prompt_cor(prompt)}</pre></div>
  <div><h4>Exemplo real (prompt → mensagem)</h4>{exemplo}</div>
 </div>
 <p class="note"><b>Travas e custo:</b> {RN("canonicos.travas_genai.total_checagens")} checagens ({RN("canonicos.travas_genai.deterministicas")} determinísticas + {RN("canonicos.travas_genai.verificador_llm")} do verificador) passam em 100% no lote v2, inclusive a do <b>gancho do segmento</b>; {RP(g + '.taxa_template')} caíram no texto seguro (template); revisão humana planejada de {RP("roi_v2.payback_projeto.premissas.fracao_mensagens_revisadas")} das mensagens. Custo: {RB(g + ".custo_por_mil_brl", False, 2)} por mil mensagens; linha de IA no ROI de {RB("roi_v2.regime.custos_caixa_mes_brl.ia")} por mês (detalhe no Excel). O efeito do texto contra o template é medido no E5.</p>
@@ -896,8 +964,12 @@ def s7():
                 return _span(f"mês {fnum(v)}", b + "." + campo)
             return _span(fnum(v, 2), b + "." + campo)
         esp = fm('valor_esperado') if OPT(b + '.valor_esperado') is not None else "—"
-        kp.append(f"<tr><td><b>{RT(b + '.kpi')}</b></td><td class='r'>{esp}</td><td class='r'><b>{fm('meta')}</b></td><td class='r'>{fm('gatilho')}</td><td>{RT(b + '.gatilho_regra')}</td></tr>")
+        nome_k = str(V(b + ".kpi") or "")
+        fam = ("var(--vital)" if nome_k.startswith(("Uplift", "Retenção")) else
+               "var(--pulso)" if nome_k.startswith(("Descadastro", "Mensagens")) else "var(--sol)")
+        kp.append(f"<tr style='--kc:{fam}'><td><b>{RT(b + '.kpi')}</b></td><td class='r'>{esp}</td><td class='r'><b>{fm('meta')}</b></td><td class='r'>{fm('gatilho')}</td><td>{RT(b + '.gatilho_regra')}</td></tr>")
     corpo = f"""
+{fig_cascata()}
 <table class="t"><thead><tr><th>Um ciclo de 60 dias (o mês em regime é a metade)</th><th class='r'>Pessimista</th><th class='r'>Base</th><th class='r'>Otimista</th></tr></thead><tbody>
  <tr><td>Efeito do desafio no mensal (só a reversão muda)</td>{cl("uplifts.uplift_mensal_desafio", lambda k: RPP(k, 1, True))}</tr>
  <tr class="hl"><td><b>Lucro por mês em regime</b></td>{cl("lucro_mes_regime_brl", lambda k: RB(k, True))}</tr>
@@ -908,7 +980,8 @@ def s7():
 </tbody></table>
 <p class="note">Só entra receita de quem ficou por causa do contato, líquida de taxa e custo de servir; conversão nunca é 100% (efeito relativo ao risco; resgate do cupom de {RP("threshold.cupom.resgate_r")}). Custo por retido: {RB("roi_v2.ciclo.custo_por_retido_caixa_brl", False, 0)} só de caixa, {RB("roi_v2.ciclo.custo_por_retido_total_brl", False, 0)} com a fadiga {H()}; ambos abaixo do CAC. Sem implantação o projeto se paga no mês {RN("roi_v2.payback_projeto.sem_custos_extras.payback_meses")}; com implantação ({RB("roi_v2.payback_projeto.premissas.implantacao_brl", True)}), revisão humana e MLOps, no mês {RN("roi_v2.payback_projeto.com_implantacao_revisao_mlops.payback_meses")}. IA (tokens + infra + reserva): {RB("roi_v2.ciclo.custos_caixa_brl.ia")} por ciclo, já no custo. Com a incerteza das premissas {H()}, o lucro é positivo em {RP("roi_v2.bootstrap.integrado.p_lucro_positivo", 0)} das simulações; a premissa que mais pesa é a persistência φ. Devolve {RP("roi_v2.dimensionamento.pct_churn_devolvido_60d")} do churn da janela; repor quem sai custa {RB("canonicos.custo_reposicao.manchete_brl_mes")} por mês em CAC.</p>
 <h3 class="sub">KPIs com meta e gatilho</h3>
-<table class="t sm"><thead><tr><th>KPI</th><th class='r'>Esperado<br>(base)</th><th class='r'>Meta<br>(escalar)</th><th class='r'>Gatilho</th><th>Se disparar</th></tr></thead><tbody>{"".join(kp)}</tbody></table>
+<p class="note"><span class="kfam" style="--kc:var(--vital)">retenção</span> <span class="kfam" style="--kc:var(--sol)">dinheiro e cupom</span> <span class="kfam" style="--kc:var(--pulso)">fadiga e qualidade da mensagem</span></p>
+<table class="t sm kpi"><thead><tr><th>KPI</th><th class='r'>Esperado<br>(base)</th><th class='r'>Meta<br>(escalar)</th><th class='r'>Gatilho</th><th>Se disparar</th></tr></thead><tbody>{"".join(kp)}</tbody></table>
 <p class="note"><b>Como ler:</b> esperado = {RT("roi_v2.kpis_regra.esperado")}; meta = {RT("roi_v2.kpis_regra.meta")} (o uplift pode cair a {RP("roi_v2.kpis_regra.fracao_do_uplift_na_meta", 0)} do esperado e o ciclo ainda rende {RX("roi_v2.kpis_regra.roi_escala", 0)}; zera o lucro a {RP("roi_v2.kpis_regra.fracao_do_uplift_que_zera_o_lucro", 0)}); gatilho = {RT("roi_v2.kpis_regra.gatilho")}. Na precisão e no resgate do cupom, a meta é uma folga sobre o break-even, com o critério escrito no Excel (aba KPIs e gates).</p>
 <div class="box ptr"><b>A conta inteira está no Excel</b> <code>Vitaliza_Modelo_de_ROI.xlsx</code>: Capa (conta de 5 linhas), Premissas, Cortes, P&amp;L, Cenários, Payoff, KPIs e gates, Fluxo de caixa, Checks.</div>"""
     secao("s7", "7", "ROI resumido", "ROI RESUMIDO",
@@ -996,13 +1069,13 @@ def anexo():
           ("Fadiga", "custo de incomodar por contato [H]; fora do caixa."),
           ("[H]", "hipótese ou premissa do grupo, ainda não medida.")]
     g = "".join(f"<dt>{esc(a)}</dt><dd>{esc(b)}</dd>" for a, b in gl)
-    falt = ("<p>Nenhuma chave faltante.</p>" if not FALTANTES else
-            "<ul>" + "".join(f"<li><code>{esc(k)}</code></li>" for k in FALTANTES) + "</ul>")
+    falt = ("" if not FALTANTES else
+            "<h3>Chaves faltantes</h3><ul>" + "".join(f"<li><code>{esc(k)}</code></li>" for k in FALTANTES) + "</ul>")
     return f"""
-<section class="sheet" id="anexo"><div class="pg">anexo</div><div class="eyebrow">ANEXO</div><h2>Glossário curto e rastreabilidade</h2>
+<section class="sec" id="anexo"><div class="abre"><div class="num">A<small>Anexo</small></div><div><div class="olho"><i></i>Glossário e rastreabilidade</div><h2>Os termos do plano e de onde vem cada número</h2></div></div>
 <dl class="gloss g2">{g}</dl>
 <div class="grid2"><div><p>Todo número é inserido pelo <code>build_plano.py</code> a partir de chaves do <code>outputs/results.json</code> (contrato em <code>docs/contrato_numeros_s10.md</code>); passe o mouse sobre um número para ver a chave. Chaves lidas: <b>{{N_USADAS}}</b>.</p>
-</div><div><h3>Chaves faltantes</h3>{falt}
+</div><div>{falt}
 <h3>Arquivos da entrega</h3><p><code>Vitaliza_Board_Deck.html</code> · <code>Vitaliza_Plano_de_Intervencao.html</code> · <code>Vitaliza_Modelo_de_ROI.xlsx</code> · <code>Vitaliza_Apresentacao_Tecnologia.html</code> · <code>Vitaliza_Model_Card.html</code></p>
 </div></div>
 </section>"""
@@ -1012,147 +1085,156 @@ def anexo():
 # 4. Estilo e comportamento
 # ----------------------------------------------------------------------------------------------------------------
 CSS = r"""
-:root{--surface:#F5F8F6;--raised:#FFFFFF;--line:#DCE3DF;--ink:#0D1B2A;--muted:#4A5A68;--vital:#00C389;--vs:#007653;--vsoft:#D6F6E9;
---pulso:#FF5A47;--sol:#FFC83D;--solsoft:#FFF3CF;--ret:#00876A;--risco:#C43B15;--valor:#3A5BD9;--neutro:#8A939C;--asfalto:#0D1B2A;
---sans:"Archivo","Helvetica Neue",Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace;color-scheme:light}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}
-body{margin:0;background:var(--surface);color:var(--ink);font:400 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;font-kerning:normal}
-a{color:var(--vs)}code{font:400 max(14px,.92em) var(--mono);background:#EEF2F0;padding:1px 5px;border-radius:4px}
+/* Direção A · Papel e Rota (palco/estilo/LEIA-ME.md): papel Névoa, tinta Asfalto, fios, sem caixas */
+:root{--bg:#F5F8F6;--raised:#FFFFFF;--ink:#0D1B2A;--muted:#4A5A68;--line:#DCE3DF;--line2:#C5CEC9;--regra:#0D1B2A;
+--vital:#00C389;--vt:#007653;--vsoft:#D6F6E9;--pulso:#FF5A47;--pt:#C43B15;--psoft:#FFE3DE;--sol:#FFC83D;--solsoft:#FFF1C9;--neutro:#8A939C;
+--valor:#3A5BD9;--f:"Archivo","Helvetica Neue",Arial,sans-serif;--fc:"Archivo Cond","Archivo",sans-serif;--fm:"JetBrains Mono",ui-monospace,Consolas,monospace;
+--gut:clamp(16px,5.2vw,96px);color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17.5px/1.58 var(--f);-webkit-font-smoothing:antialiased;font-feature-settings:"kern","liga","lnum"}
+a{color:inherit}
+code{font:400 .9em var(--fm);background:none;padding:0;color:var(--ink);overflow-wrap:anywhere}
 small{font-size:14px;color:var(--muted)}
-/* sumário fixo */
-.toc{position:fixed;inset:0 auto 0 0;width:276px;background:var(--asfalto);color:#fff;padding:28px 20px 20px;overflow-y:auto;z-index:5}
-.toc .brand{display:flex;align-items:center;gap:10px;font:800 italic 20px/1 var(--sans);margin-bottom:6px}
-.toc .brand i{width:12px;height:12px;border-radius:50%;background:var(--pulso)}
-.toc .tsub{font-size:14px;color:#A9B8C4;margin:0 0 20px;line-height:1.4}
-.toc ol{list-style:none;margin:0;padding:0}
-.toc a{display:block;color:#DCE6EC;text-decoration:none;font:500 15px/1.35 var(--sans);padding:9px 12px;border-radius:10px;border-left:3px solid transparent}
-.toc a:hover{background:#1B2E44}.toc a.on{background:#13212F;color:#fff;border-left-color:var(--vital);font-weight:600}
-.toc .prog{height:4px;background:#24364A;border-radius:4px;margin:18px 4px 0;overflow:hidden}.toc .prog i{display:block;height:100%;width:0;background:var(--vital)}
-.toc .legenda{margin-top:18px;font-size:14px;color:#A9B8C4;line-height:1.5}
-main{margin-left:276px;padding:24px 28px 60px}
+.pagina{max-width:1600px;margin:0 auto;padding:0 var(--gut) 72px}
+/* cabeçalho-fólio fixo: é o sumário clicável */
+.topo{position:sticky;top:0;z-index:10;background:rgba(245,248,246,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--regra)}
+.topo .in{max-width:1600px;margin:0 auto;padding:0 var(--gut);height:64px;display:flex;align-items:center;gap:28px;font:400 13px/1 var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.topo .lock{display:flex;align-items:center;gap:12px;color:var(--ink);white-space:nowrap}.topo .lock svg{height:22px;width:auto;display:block}
+.topo nav{display:flex;gap:20px;margin:0 auto;overflow-x:auto;scrollbar-width:none;min-width:0;flex:0 1 auto}.topo nav::-webkit-scrollbar{display:none}
+.topo nav a{text-decoration:none;white-space:nowrap;padding:6px 0;border-bottom:2px solid transparent}.topo nav a:hover{color:var(--ink)}
+.topo nav a.on{color:var(--ink);border-bottom-color:var(--vital)}
+.topo .ctx{white-space:nowrap}
 /* capa */
-.cover{max-width:1060px;margin:0 auto 24px;background:var(--asfalto);color:#fff;border-radius:24px;padding:32px 44px 28px;position:relative;overflow:hidden}
-.cv-logo{width:160px;background:#fff;border-radius:12px;padding:10px 14px}.cv-logo svg{width:100%;height:auto;display:block}
-.cv-eyebrow{margin-top:18px;font:600 14px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#7FE8C4}
-.cover h1{font:italic 800 44px/1.05 var(--sans);letter-spacing:-.02em;margin:10px 0 10px;max-width:880px}
-.cv-sub{font-size:18px;line-height:1.45;color:#C9D6DE;max-width:820px;margin:0}
-.cv-rota{width:100%;height:auto;max-height:96px;margin:8px 0 2px;overflow:visible}.cvt{font:600 15px var(--sans);fill:#DCE6EC}
+.capa{padding:56px 0 40px;border-bottom:2px solid var(--regra)}
+.capa .olho{margin-bottom:26px}
+.capa h1{margin:0;font:italic 800 clamp(46px,7.4vw,120px)/.92 var(--f);letter-spacing:-.045em;max-width:1240px}
+.capa .sub{margin:24px 0 0;font:400 clamp(18px,1.7vw,24px)/1.45 var(--f);color:var(--muted);max-width:1020px}
+.capa .sub b{color:var(--ink);font-weight:600}
+.cv-rota{display:block;width:100%;height:auto;margin:30px 0 10px;overflow:visible}
+.cvt{font:400 15px var(--fm);letter-spacing:.06em;fill:var(--ink)}.cvs{font:400 14px var(--fm);fill:var(--muted)}
 .cvm{opacity:0;transition:opacity .5s ease}.cvm.on{opacity:1}
-.cv-top{display:flex;justify-content:space-between;align-items:center;gap:20px}.cv-meta{font-size:15px;color:#C9D6DE;line-height:1.5;text-align:right}.cv-meta b{color:#fff}
-.cv-map{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 12px}
-.cv-map code{background:transparent;color:inherit;font-size:14px;padding:0}.cv-map div{border:1px solid #2C4157;border-radius:12px;padding:7px 14px;font-size:15px;color:#A9B8C4}.cv-map b{font-size:16px;color:#fff}.cv-map .on b{color:var(--ink)}.cv-map span{font-size:15px;color:#A9B8C4}
-.cv-map .on{background:#00C389;border-color:#00C389;color:var(--ink)}.cv-map .on span{color:#0D1B2A}
-.cv-ver{font-size:15px;color:#A9B8C4;margin:0;line-height:1.5}.cv-ver code{background:#1B2E44;color:#DCE6EC}
-.cover .k{border-bottom-color:#4E6A84}
-/* folhas */
-.sheet{max-width:1060px;margin:0 auto 16px;background:var(--raised);border:1px solid var(--line);border-radius:22px;padding:30px 40px 18px;position:relative;box-shadow:0 1px 2px rgba(13,27,42,.04)}
-.pg{position:absolute;top:22px;right:28px;font:600 14px/1 var(--sans);color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
-.eyebrow{font:600 14px/1.3 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--vs)}
-h2{font:700 25px/1.2 var(--sans);letter-spacing:-.012em;margin:6px 0 8px;max-width:980px}
-.edai{font-size:16px;line-height:1.45;color:var(--muted);margin:0 0 12px;max-width:880px;padding-left:16px;border-left:4px solid var(--vital)}
-.edai b{color:var(--ink)}
-h3{font:700 18px/1.3 var(--sans);margin:16px 0 8px}h3.sub{font-size:19px;margin-top:22px}
-h4{font:700 16px/1.3 var(--sans);margin:0 0 8px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}h4 code{text-transform:none;letter-spacing:0}
-p{margin:0 0 14px}.prose{max-width:820px}
-.note{font-size:15px;line-height:1.48;color:var(--muted);max-width:920px}
-.k{border-bottom:1px dotted #9AB3A9;cursor:help;font-variant-numeric:tabular-nums}
-.k.d{border-bottom-style:dashed}.k.tx{border-bottom:none;cursor:auto}
-.miss{background:#FFE2DC;color:#8A1C08;font:600 14px var(--mono);padding:1px 6px;border-radius:4px}
-.h{display:inline-flex;align-items:center;justify-content:center;font:800 14px/1 var(--sans);color:#5A3E00;background:var(--sol);border-radius:999px;min-width:22px;height:21px;padding:0 6px;vertical-align:2px;letter-spacing:.02em}
-.h::before{content:"["}.h::after{content:"]"}
-/* tiles */
-.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:2px 0 12px}
-.tile{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px 10px}
-.tn{font:800 34px/1.05 var(--sans);font-family:"Archivo Cond",var(--sans);letter-spacing:-.01em;color:var(--ink)}
-.tile:first-child .tn{color:var(--vs)}.tile:nth-child(2) .tn{color:#8A5D00}.tile:nth-child(3) .tn{color:var(--risco)}.tile:nth-child(4) .tn{color:var(--valor)}
-.tl{font:600 15px/1.35 var(--sans);margin-top:8px}.ts{font-size:14px;line-height:1.4;color:var(--muted);margin-top:6px}
-.tile .k{border-bottom:none}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}.grid2>div:only-child{grid-column:1/-1}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.g-s2{grid-template-columns:.85fr 1.15fr;gap:22px}.g-s2 .t.sm{font-size:14px}.g-s2 .t td,.g-s2 .t th{padding:7px 5px}
+.cv-map{display:grid;grid-template-columns:repeat(3,1fr);column-gap:40px;margin-top:26px}
+.cv-map div{border-top:1px solid var(--line2);padding-top:12px;font-size:16px;color:var(--muted)}
+.cv-map b{display:block;color:var(--ink);font-weight:700;font-size:18px}.cv-map .on{border-top:3px solid var(--vital)}
+.cv-map code{font-size:13.5px;color:var(--muted)}
+.cv-meta{margin-top:22px;font:400 13px/1.7 var(--fm);letter-spacing:.06em;color:var(--muted)}.cv-meta b{color:var(--ink);font-weight:400}
+.cv-ver{margin:14px 0 0;font-size:15px;color:var(--muted);max-width:1100px}
+/* abertura de seção */
+.sec{padding-top:8px}
+.abre{display:grid;grid-template-columns:232px 1fr;column-gap:40px;padding:64px 0 36px;align-items:start}
+.abre .num{font:800 190px/.78 var(--fc);letter-spacing:-.02em;color:var(--ink)}
+.abre .num small{display:block;font:400 13px/1.5 var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:22px}
+.olho{font:400 14px/1.2 var(--fm);letter-spacing:.16em;text-transform:uppercase;color:var(--vt);display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.olho i{width:44px;height:2px;background:var(--vt);flex:none}
+h2{margin:0;font:800 clamp(30px,3.2vw,50px)/1.06 var(--f);letter-spacing:-.028em;max-width:1160px;text-wrap:balance}
+h2 mark,.edai mark{background:var(--sol);color:var(--ink);padding:0 .12em;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.edai{margin:24px 0 0;font:400 clamp(18px,1.6vw,23px)/1.45 var(--f);color:var(--muted);max-width:1000px}
+.edai b{color:var(--ink);font-weight:600}
+h3{margin:0 0 10px;font:700 22px/1.2 var(--f);letter-spacing:-.01em}
+h3.sub{font:800 30px/1.1 var(--f);letter-spacing:-.02em;margin:46px 0 14px;padding-top:18px;border-top:2px solid var(--regra)}
+h4{margin:0 0 10px;font:400 13px/1.4 var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+p{margin:0 0 14px}.prose{max-width:960px}
+.note{font-size:16px;line-height:1.55;color:var(--muted);max-width:1180px}.note b{color:var(--ink);font-weight:600}
+.k{border-bottom:1px dotted #A8BDB4;cursor:help;font-variant-numeric:tabular-nums;white-space:nowrap}
+.k.d{border-bottom-style:dashed}.k.tx{border-bottom:none;cursor:auto;white-space:normal}
+.miss{background:var(--psoft);color:var(--pt);font:400 14px var(--fm);padding:1px 6px;border-radius:4px}
+.h{display:inline-block;font:400 12.5px/1 var(--fm);border:1px solid var(--line2);color:var(--muted);border-radius:4px;padding:3px 5px;margin-right:6px;vertical-align:1px;background:var(--raised)}
+.rhat{position:relative;display:inline-block}.rhat::after{content:"^";position:absolute;left:.04em;top:-.42em;font-size:.78em;line-height:1}
+/* números anotados (sem caixas) */
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);column-gap:32px;border-top:2px solid var(--regra);margin:0 0 8px}
+.tile{padding:18px 0 4px;border-bottom:1px solid var(--line)}
+.tile .te{font:400 12.5px/1.4 var(--fm);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);min-height:36px}
+.tn{font:800 clamp(38px,3.6vw,56px)/.95 var(--fc);letter-spacing:-.005em;margin-top:10px;font-feature-settings:"tnum"}
+.tn .k{border-bottom:none}
+.tile.v .tn{color:var(--vt)}.tile.s .tn mark{background:var(--sol);padding:0 .1em;border-radius:6px}.tile.c .tn{color:var(--pt)}
+.tl{font:600 16px/1.35 var(--f);margin-top:10px}.ts{font-size:15px;line-height:1.4;color:var(--muted);margin-top:4px}
+/* blocos com fio (sem caixas) */
+.grid2{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);column-gap:40px}
 .grid2>*,.grid3>*,.cards>*,.waffle-wrap>*,.cm>*{min-width:0}
-.box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:10px 0}
-.box h3{margin-top:0}.box p:last-child{margin-bottom:0}
-.box.ask{background:#EAF8F2;border-color:#BDE9D6}.box.honest{background:#FFF8E3;border-color:#F3DE9C}
-.box.crit{border-left:5px solid var(--valor)}.box.rule{border-left:5px solid var(--vital)}.box.loop{border-left:5px solid var(--valor)}
-.box.limits{border-left:5px solid var(--sol)}.box.ptr{border-left:5px solid var(--ink);font-size:16px}
+.box{border-top:2px solid var(--regra);padding:18px 0 4px;margin:30px 0 10px}
+.box h3{display:flex;align-items:center;gap:10px}
+.box h3::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--vital);flex:none}
+.box.honest h3::before{background:none;border:3px solid var(--sol)}
+.box.crit h3::before{background:var(--ink)}.box.limits h3::before{background:none;border:3px solid var(--pulso)}
+.box.loop h3::before{background:var(--valor)}
+.box p,.box li{color:var(--muted)}.box p b,.box li b{color:var(--ink);font-weight:600}
 .box ul{margin:0;padding-left:20px}.box li{margin:6px 0}
-ul.cols2{columns:2;column-gap:28px}ul.cols2 li{break-inside:avoid}ul.tight li{margin:4px 0}
+.box.ptr{border-top:1px solid var(--line2);font-size:16px}.box.ptr::before{display:none}
+ul.cols2{columns:2;column-gap:40px}ul.cols2 li{break-inside:avoid}ul.tight li{margin:5px 0}
 /* tabelas */
-table.t{width:100%;border-collapse:collapse;margin:8px 0 10px;font-size:14px;line-height:1.33}
-.t th{font:600 14px/1.25 var(--sans);text-align:left;color:var(--muted);border-bottom:2px solid var(--ink);padding:6px 7px;vertical-align:bottom}
-.t td{padding:6px 7px;border-bottom:1px solid var(--line);vertical-align:top}
-.t .r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.t tr.hl td{background:#FFF6DA}.t.kpi .r{white-space:normal}.t.sm{font-size:14px}.t.sm td{padding:5px 7px}
-.t small{font-size:14px}
-.q{display:inline-block;font:700 14px/1 var(--sans);letter-spacing:.04em;text-transform:uppercase;padding:6px 9px;border-radius:999px;white-space:nowrap}
-.q-priorizar{background:#FBD6CC;color:#8A2A0E}.q-proteger{background:#CFF3E5;color:#00573E}.q-manter{background:#E6EAED;color:#3A4955}.q-monitorar{background:#FFE7A3;color:#6B4A00}.q-naoacordar{background:#FFE2DC;color:#9A1F0B;border:1.5px dashed #FF5A47}.q-validar{background:#DDE4FB;color:#23379A}
-/* cartões */
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
-.card{border:1px solid var(--line);border-radius:14px;padding:10px 12px 8px;background:#fff;border-top:5px solid var(--neutro)}
-.card.c-q-priorizar{border-top-color:var(--risco)}.card.c-q-proteger{border-top-color:var(--ret)}.card.c-q-manter{border-top-color:var(--neutro)}.card.c-q-monitorar{border-top-color:#E3A400}.card.c-q-naoacordar{border-top-color:var(--pulso)}.card.c-q-validar{border-top-color:var(--valor)}
-.mail.pend{background:#FFF8E3;border-style:dashed}.res-ref{font-weight:700;color:var(--risco)}.res-inc{font-weight:700;color:#6B4A00}
-.card header{display:flex;justify-content:space-between;align-items:center;gap:10px}.card h3{margin:0;font-size:17px}
-.card .who{font-size:15.5px;color:var(--muted);margin:8px 0 6px;line-height:1.45}
-.card .nums{font:600 14px/1.35 var(--sans);margin:4px 0 6px;color:var(--ink)}
-.card dl{display:grid;grid-template-columns:80px 1fr;gap:2px 8px;margin:0;font-size:14px;line-height:1.32}
-.card dt{font:700 14px/1.38 var(--sans);text-transform:uppercase;letter-spacing:.04em;color:var(--muted);padding-top:1px}
-.card dd{margin:0}
-.opt{margin-top:6px;font-size:14px;line-height:1.38;background:var(--solsoft);border-radius:10px;padding:6px 10px}
+table.t{width:100%;border-collapse:collapse;margin:10px 0 14px;font-size:16px;line-height:1.4}
+.t th{white-space:nowrap;font:400 12.5px/1.3 var(--fm);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;padding:12px 14px 10px 0;border-bottom:1px solid var(--regra);vertical-align:bottom}
+.t td{padding:11px 14px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.t .r{text-align:right;font-feature-settings:"tnum"}
+.t td.r{font:800 20px/1.15 var(--fc);letter-spacing:.01em;white-space:nowrap}.t td.r small{display:block;font:400 13px/1.3 var(--fm);letter-spacing:.04em;margin-top:3px}
+.t td.r i{font:400 15px/1.3 var(--f)}
+.t tr.hl td{background:var(--solsoft)}.t.sm{font-size:15px}.t.sm td.r{font-size:18px}
+.t.kpi td:first-child{border-left:4px solid var(--kc,var(--line2));padding-left:12px}
+.kfam{display:inline-flex;align-items:center;gap:8px;margin-right:18px;font:400 13px var(--fm);letter-spacing:.1em;text-transform:uppercase}.kfam::before{content:"";width:4px;height:16px;background:var(--kc)}
+.t tr.res td{border-top:2px solid var(--regra);border-bottom:2px solid var(--regra)}
+/* selos de decisão */
+.q{display:inline-block;font:400 12.5px/1 var(--fm);letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;border-radius:999px;border:1.5px solid var(--vt);color:var(--vt);white-space:nowrap;background:transparent}
+.q-priorizar{border-color:var(--vt);color:var(--vt)}.q-manter{border-color:var(--neutro);color:var(--muted)}
+.q-proteger{border-color:var(--ink);color:var(--ink)}.q-monitorar{border-color:#B98A00;color:#7A5A00}
+.q-naoacordar{border-color:var(--pulso);color:var(--pt)}.q-validar{border-style:dashed;border-color:var(--line2);color:var(--muted)}
+/* cartões de segmento */
+.cards{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;row-gap:12px;margin-top:20px}
+.card{border-top:2px solid var(--regra);padding:20px 0 14px}
+.card header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.card h3{margin:0;font:800 30px/1.05 var(--f);letter-spacing:-.022em}
+.card .nums{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;column-gap:14px;margin:16px 0 4px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font:400 12.5px/1.3 var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.card .nums b{display:block;font:800 30px/.95 var(--fc);letter-spacing:0;text-transform:none;color:var(--ink);margin-bottom:6px;font-feature-settings:"tnum"}
+.card .nums b .k{border-bottom:none}.card .nums .dest b{color:var(--vt)}
+.card dl{margin:0;display:grid;grid-template-columns:118px 1fr}
+.card dt{font:400 12.5px/1.5 var(--fm);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:12px 8px 12px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+.card dd{margin:0;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.5}
+.card dd i{display:block;margin-top:8px;padding:10px 14px;border-left:4px solid var(--vital);background:var(--raised);font:italic 400 17px/1.4 var(--f);border-radius:0 8px 8px 0;box-shadow:0 1px 2px #0D1B2A14,0 4px 12px #0D1B2A0F}
+.res-ref,.res-inc{display:inline-block;font:400 13.5px/1.4 var(--fm);padding:3px 8px;border-radius:5px}
+.res-ref{color:#A3290C;background:var(--psoft)}.res-inc{color:#7A5A00;background:var(--solsoft)}
+.opt{margin-top:10px;font-size:15px;line-height:1.45;border-left:4px solid var(--sol);padding:6px 12px;color:var(--muted)}
 /* figuras */
-.fig{margin:14px 0;padding:14px 18px 10px;border:1px solid var(--line);border-radius:18px;background:#FBFCFB}
-.fig figcaption{font:600 16.5px/1.4 var(--sans);margin-bottom:10px}
-.fig .fn{display:inline-block;font:700 14px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;background:var(--ink);color:#fff;border-radius:6px;padding:5px 8px;margin-right:6px;vertical-align:2px}
-.fig .why{display:block;font:400 14.5px/1.45 var(--sans);color:var(--muted);margin-top:6px}
+.fig{margin:34px 0 20px;padding:0;border-top:2px solid var(--regra)}
+.fig figcaption{font:700 21px/1.25 var(--f);letter-spacing:-.01em;padding-top:16px;margin-bottom:12px;max-width:1180px}
+.fig .fn{display:block;font:400 13px/1.3 var(--fm);letter-spacing:.16em;text-transform:uppercase;color:var(--vt);margin-bottom:8px}
+.fig .why{display:block;font:400 16px/1.45 var(--f);color:var(--muted);margin-top:6px}
+.fig .sv,.capa .sv{overflow-x:auto}
 .fig svg{width:100%;height:auto;display:block;overflow:visible}
 .fig .k{border-bottom:none}
-svg text{font-family:var(--sans)}
-.ax{font-size:15px;fill:#4A5A68}.axt{font-size:15.5px;fill:#0D1B2A;font-weight:600}.axs{font-size:15px;fill:#4A5A68}
-.ql{font-size:14.5px;font-weight:700;letter-spacing:.06em;fill:#4A5A68}
-.bl{font-size:15.5px;font-weight:700;fill:#0D1B2A}.bs{font-size:14.5px;fill:#4A5A68}
-.zl{font-size:15.5px;font-weight:700;fill:#0D1B2A}.zs{font-size:14.5px;fill:#0D1B2A}
-.pl{font-size:15.5px;font-weight:700;fill:#0D1B2A}.bv{font-size:15px;font-weight:700;fill:#0D1B2A}
-.nt{font-size:17px;font-weight:700;fill:#0D1B2A}.ns{font-size:15px;fill:#0D1B2A}.ns2{font-size:14.5px;fill:#4A5A68;font-style:italic}
-.gl{font-size:15px;fill:#0D1B2A}.axb{font-weight:700;fill:#0D1B2A}.bn{font-size:14px;font-weight:800}
-.leg3{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px 14px}.leg3 li{display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.3}
-.leg3 .nb{flex:0 0 24px;height:24px;border-radius:50%;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:14px}.leg3 .q{padding:3px 6px}
-.leg2{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:4px 14px;font-size:14px}
-.leg2 li{display:flex;gap:10px;align-items:flex-start}.leg2 i{flex:0 0 12px;width:12px;height:12px;border-radius:50%;margin-top:6px}
-.leg2 span{color:var(--muted);font-size:14px}
+svg text{font-family:var(--f)}
+.ax{font:400 14.5px var(--fm);fill:#4A5A68}.axt{font:400 14px var(--fm);letter-spacing:.12em;fill:#4A5A68;text-transform:uppercase}.axs{font:400 14.5px var(--fm);fill:#4A5A68}
+.ql{font:800 29px var(--f);letter-spacing:-.02em;fill:#0D1B2A;opacity:.13}
+.bl{font-size:17px;font-weight:600;fill:#0D1B2A}.bs{font:400 14px var(--fm);fill:#4A5A68}
+.zl{font-size:16px;font-weight:700;fill:#0D1B2A}.zs{font:400 14px var(--fm);fill:#4A5A68}
+.pl{font-size:16px;font-weight:700;fill:#0D1B2A}.bv{font:800 19px var(--fc);fill:#0D1B2A}.bvs{font:400 13.5px var(--fm);fill:#4A5A68}
+.gl{font-size:15px;fill:#0D1B2A}.axb{font-weight:700;fill:#0D1B2A}
 /* waffle */
-.waffle-wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:center}
-.legend{list-style:none;margin:0;padding:0;font-size:15px}
-.legend li{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
-.legend b{font-variant-numeric:tabular-nums}
-.sw{width:16px;height:16px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font:700 14px/1 var(--sans);font-style:normal}
-.sw.ring{background:transparent;border:3px solid}.sw.hold{box-shadow:0 0 0 2px var(--ink) inset}
-/* matriz de confusão */
-.cm{display:grid;grid-template-columns:170px 1fr 1fr;gap:10px}
-.cm-h{font:700 14.5px/1.3 var(--sans);color:var(--muted);text-align:center;align-self:end}
-.cm-r{font:700 15px/1.35 var(--sans);align-self:center;color:var(--ink)}
-.cm-c{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
-.cm-t{font:600 14.5px/1.3 var(--sans);color:var(--muted)}.cm-n{font:800 26px/1.2 "Archivo Cond",var(--sans);margin-top:4px}.cm-n small{font:400 14px var(--sans)}
-.cm-v{font:700 18px/1.3 var(--sans);margin-top:2px}.cm-v small{font:400 14px var(--sans);color:var(--muted)}
-.cm-bar{height:8px;background:#EEF2F0;border-radius:6px;margin-top:8px;overflow:hidden}.cm-bar i{display:block;height:100%;width:0;border-radius:6px;transition:width 1.1s cubic-bezier(.16,1,.3,1) .3s}
-.fig.in .cm-bar i{width:var(--w)}
-.cm-s{font-size:14px;color:var(--muted);margin-top:6px}.cm-sum{font-size:15px;color:var(--muted);margin:12px 0 0}
+.waffle-wrap{display:grid;grid-template-columns:1.15fr 1fr;column-gap:48px;align-items:center}
+.legend{list-style:none;margin:0;padding:0;font-size:16px}
+.legend li{display:grid;grid-template-columns:22px 1fr auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.legend b{font:800 22px var(--fc);font-feature-settings:"tnum"}
+.sw{width:16px;height:16px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font:700 14px/1 var(--f);font-style:normal}
+.sw.ring{background:transparent;border:3.5px solid}.sw.hold{box-shadow:0 0 0 2px var(--ink) inset}
 /* prompt e mensagem */
-.flow .col{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.flow .col.no{background:#FDEEEA;border-color:#F3C6BA}
-.flow ul{margin:0;padding-left:18px;font-size:15.5px}.flow li{margin:4px 0}
-.prompt{margin-top:18px}
-pre.mono{font:400 14px/1.4 var(--mono);background:#0D1B2A;color:#DCE6EC;border-radius:14px;padding:16px 18px;white-space:pre-wrap;word-break:break-word;margin:0 0 8px}
-pre.mono .k{border-bottom-color:#4E6A84;color:#7FE8C4}
-.mail{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
-.mail-h{padding:12px 16px;border-bottom:1px solid var(--line);font-weight:700;font-size:16px}.mail-h .lab{font:600 14px var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-right:8px}
-.mail-b{padding:14px 16px 4px;font-size:15.5px;line-height:1.55}
-.mail-cta{margin:6px 16px 16px;display:inline-block;background:var(--vital);color:var(--ink);font-weight:700;border-radius:999px;padding:9px 18px;font-size:15.5px}
-.quote{background:var(--ink);color:#EEF3F1;border-radius:16px;padding:14px 20px;font-size:16px;line-height:1.5;margin:12px 0}
-.quote .ql2{display:block;font:700 14px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#7FE8C4;margin-bottom:10px}
-.quote .k{border-bottom-color:#4E6A84}
-.warn{color:var(--risco);font-weight:600;font-size:14px}
-.gloss.g2{grid-template-columns:90px 1fr 90px 1fr}.gloss{display:grid;grid-template-columns:110px 1fr;gap:4px 12px;margin:0;font-size:14.5px;line-height:1.38}.gloss dt{font-weight:700}.gloss dd{margin:0;color:var(--muted)}
-.src{margin-top:10px;padding-top:8px;line-height:1.35;border-top:1px solid var(--line);font-size:14px;line-height:1.5;color:var(--muted)}.src b{color:var(--ink)}
-/* animação: só com propósito, sempre função do rolar */
+.prompt{margin-top:10px}
+pre.mono{font:400 14.5px/1.6 var(--fm);background:var(--ink);color:#DCE6EC;border-radius:10px;padding:18px 20px;white-space:pre;overflow-x:auto;margin:0 0 10px}
+pre.mono .b1{color:#FFC83D}pre.mono .b2{color:#7FE8C4}pre.mono .b3{color:#9DB2FF}pre.mono .b4{color:#FF9B8E}
+.mail{border-radius:10px;overflow:hidden;background:var(--raised);box-shadow:0 1px 2px #0D1B2A14,0 4px 12px #0D1B2A0F}
+.mail-h{padding:12px 16px;border-bottom:1px solid var(--line);font-weight:700;font-size:16.5px}.mail-h .lab{font:400 12.5px var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-right:10px}
+.mail-b{padding:14px 16px 4px;font-size:16.5px;line-height:1.55}
+.mail-cta{margin:6px 16px 16px;display:inline-block;background:var(--vital);color:var(--ink);font-weight:700;border-radius:999px;padding:9px 18px;font-size:16px}
+.quote{border-top:2px solid var(--regra);border-bottom:1px solid var(--line);padding:18px 0 18px;margin:26px 0;font:400 clamp(18px,1.5vw,21px)/1.5 var(--f);color:var(--ink);max-width:1240px}
+.quote .ql2{display:block;font:400 13px/1 var(--fm);letter-spacing:.16em;text-transform:uppercase;color:var(--vt);margin-bottom:12px}
+.leg3{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);column-gap:32px;border-top:1px solid var(--line)}
+.leg3 li{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.35;padding:10px 0;border-bottom:1px solid var(--line)}
+.leg3 .nb{flex:0 0 26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:700 14px/1 var(--f)}
+.gloss{display:grid;grid-template-columns:120px 1fr;margin:0;font-size:16px;line-height:1.45}
+.gloss.g2{grid-template-columns:120px 1fr 120px 1fr;column-gap:24px}
+.gloss dt{font:400 13px/1.5 var(--fm);letter-spacing:.08em;color:var(--ink);padding:10px 0;border-bottom:1px solid var(--line)}
+.gloss dd{margin:0;color:var(--muted);padding:9px 0;border-bottom:1px solid var(--line)}
+.src{overflow-wrap:anywhere;margin-top:26px;padding-top:10px;border-top:1px solid var(--line2);display:flex;justify-content:space-between;gap:40px;font:400 13px/1.6 var(--fm);color:var(--muted)}
+.src b{font-weight:400;color:var(--ink)}
+/* movimento: só com propósito e sempre função do rolar */
 .w{opacity:0;transform:scale(.3);transform-box:fill-box;transform-origin:center;transition:opacity .35s ease var(--d),transform .45s cubic-bezier(.16,1,.3,1) var(--d)}
 .fig.in .w{opacity:1;transform:none}
 .bub{opacity:0;transform:scale(.2);transform-box:fill-box;transform-origin:center;transition:opacity .5s ease var(--d),transform .8s cubic-bezier(.16,1,.3,1) var(--d)}
@@ -1163,36 +1245,35 @@ pre.mono .k{border-bottom-color:#4E6A84;color:#7FE8C4}
 .pin{opacity:0;transform:translateY(-14px);transition:opacity .5s ease var(--d),transform .7s cubic-bezier(.16,1,.3,1) var(--d)}
 .fig.in .pin{opacity:1;transform:none}
 .draw{stroke-dasharray:var(--len,3000);stroke-dashoffset:var(--len,3000);transition:stroke-dashoffset 1.8s cubic-bezier(.65,0,.35,1) var(--d,0ms)}
-.fig.in .draw,.cover .draw{stroke-dashoffset:0}
+.fig.in .draw,.capa .draw{stroke-dashoffset:0}
 .bar{opacity:0;transition:opacity .45s ease var(--d)}.bar rect{transform:scaleY(0);transform-box:fill-box;transform-origin:bottom;transition:transform .7s cubic-bezier(.16,1,.3,1) var(--d)}
 .fig.in .bar{opacity:1}.fig.in .bar rect{transform:none}
-.gbar rect{transform:scaleX(0);transform-box:fill-box;transform-origin:left;transition:transform .9s cubic-bezier(.65,0,.35,1) var(--d)}
-.fig.in .gbar rect{transform:none}
 .fade{opacity:0;transition:opacity .8s ease var(--d)}.fig.in .fade{opacity:1}
-.runner{opacity:0;transition:opacity .4s ease 1.6s}.fig.in .runner{opacity:1}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.w,.bub,.pin,.bar,.fade,.runner,.z text,.z line{opacity:1!important;transform:none!important}
-.z rect,.bar rect,.gbar rect{transform:none!important}.draw{stroke-dashoffset:0!important}.cm-bar i{width:var(--w)!important}.runner{display:none}}
-@media (max-width:1100px){.toc{display:none}main{margin-left:0;padding:16px}.sheet,.cover{padding:28px 20px}.tiles{grid-template-columns:repeat(2,1fr)}
-.grid2,.grid3,.cards,.waffle-wrap,.cm,.leg2,.leg3,.gloss,.gloss.g2{grid-template-columns:1fr}ul.cols2{columns:1}.cm-h:first-child{display:none}.cv-logo{width:150px}h2{font-size:24px}.cv-map{grid-template-columns:1fr}.cover h1{font-size:38px}table.t{display:block;overflow-x:auto}}
-@media print{.toc{display:none}main{margin:0;padding:0}.sheet,.cover{break-before:page;box-shadow:none;border:none}.w,.bub,.pin,.bar,.fade,.z text,.z line{opacity:1!important;transform:none!important}.z rect,.bar rect,.gbar rect{transform:none!important}.draw{stroke-dashoffset:0!important}.cm-bar i{width:var(--w)!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.w,.bub,.pin,.bar,.fade,.cvm,.z text,.z line{opacity:1!important;transform:none!important}
+.z rect,.bar rect{transform:none!important}.draw{stroke-dashoffset:0!important}}
+/* larguras: 1024 e 390 */
+@media (max-width:1180px){.tiles{grid-template-columns:repeat(3,1fr)}.abre{grid-template-columns:150px 1fr}.abre .num{font-size:130px}.topo .ctx{display:none}}
+@media (max-width:900px){.grid2,.grid3,.cards,.waffle-wrap,.leg3,.cv-map{grid-template-columns:1fr}.gloss.g2{grid-template-columns:120px 1fr}
+.abre{grid-template-columns:1fr;padding:40px 0 24px}.abre .num{font-size:92px;margin-bottom:18px}.abre .num small{display:none}
+.tiles{grid-template-columns:1fr 1fr}.fig .sv svg,.capa .sv svg{min-width:900px}.fig .sv svg.waffle{min-width:0}ul.cols2{columns:1}
+.tw{overflow-x:auto}.tw table.t{min-width:560px}.card .nums{grid-template-columns:1fr 1fr;row-gap:12px}.topo .lock span{display:none}}
+@media (max-width:480px){body{font-size:16.5px}.tiles{grid-template-columns:1fr}.card dl{grid-template-columns:1fr}.card dt{padding-bottom:0;border-bottom:none}
+.src{flex-direction:column;gap:6px}}
+@media print{.topo{position:static}.w,.bub,.pin,.bar,.fade,.cvm,.z text,.z line{opacity:1!important;transform:none!important}.z rect,.bar rect{transform:none!important}.draw{stroke-dashoffset:0!important}.sec{break-before:page}}
 """
 
 JS = r"""
 (function(){
   document.querySelectorAll('path.draw').forEach(function(p){try{var L=Math.ceil(p.getTotalLength());p.style.setProperty('--len',L);p.style.strokeDasharray=L;}catch(e){}});
-  var cp=document.getElementById('cvpath');
-  if(cp){var L=cp.getTotalLength();document.querySelectorAll('.cvm').forEach(function(m,i){var pt=cp.getPointAtLength(L*parseFloat(m.dataset.f));
-    m.setAttribute('transform','translate('+pt.x+' '+pt.y+')');setTimeout(function(){m.classList.add('on')},300+i*350);});}
+  document.querySelectorAll('.cvm').forEach(function(m){m.classList.add('on')});
   var figs=document.querySelectorAll('.fig');
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:0.28});
     figs.forEach(function(f){io.observe(f)});
   } else {figs.forEach(function(f){f.classList.add('in')});}
-  var links=[].slice.call(document.querySelectorAll('.toc a')), secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
-  var bar=document.querySelector('.toc .prog i');
-  function onScroll(){var y=window.scrollY+140, idx=0;secs.forEach(function(s,i){if(s&&s.offsetTop<=y)idx=i});
-    links.forEach(function(a,i){a.classList.toggle('on',i===idx)});
-    var h=document.documentElement.scrollHeight-window.innerHeight; if(bar)bar.style.width=(h>0?Math.min(100,window.scrollY/h*100):0)+'%';}
+  var links=[].slice.call(document.querySelectorAll('.topo nav a')), secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  function onScroll(){var y=window.scrollY+120, idx=-1;secs.forEach(function(s,i){if(s&&s.offsetTop<=y)idx=i});
+    links.forEach(function(a,i){a.classList.toggle('on',i===idx)});}
   window.addEventListener('scroll',onScroll,{passive:true});onScroll();
   if(location.hash==='#estatico'){figs.forEach(function(f){f.classList.add('in')});}
 })();
@@ -1245,12 +1326,16 @@ def main() -> None:
     toc = "".join(f'<li><a href="#{sid}">{esc(lab)}</a></li>' for sid, lab, _ in SECOES) + '<li><a href="#anexo">Anexo · Glossário</a></li>'
     corpo = cap + "".join(h for _, _, h in SECOES) + anx
     corpo = corpo.replace("{N_USADAS}", fnum(len(USADAS)))
-    nav = (f'<nav class="toc" aria-label="Sumário"><div class="brand"><i></i>Vitaliza</div>'
-           f'<p class="tsub">Plano de Intervenção de Risco (Churn) · Grupo 12 · S10</p><ol>{toc}</ol>'
-           f'<div class="prog"><i></i></div><p class="legenda"><span class="h">H</span> = hipótese do grupo. Números com sublinhado pontilhado: passe o mouse para ver a chave do results.json.</p></nav>')
+    curtos = {"s1": "Resumo", "s2": "Segmentos", "s3": "Playbook", "s4": "Cortes", "s5": "IA", "s6": "Testes", "s7": "ROI", "s8": "Governança", "s9": "Cronograma"}
+    links = "".join(f'<a href="#{sid}">{i + 1} {curtos.get(sid, sid)}</a>' for i, (sid, _, _) in enumerate(SECOES)) + '<a href="#anexo">A Anexo</a>'
+    logo = re.sub(r"<\?xml.*?\?>", "", re.sub(r"<metadata>.*?</metadata>", "", LOGO.read_text(encoding="utf-8"), flags=re.S))
+    nav = (f'<header class="topo"><div class="in"><span class="lock">{logo}<span>Plano de Intervenção</span></span>'
+           f'<nav aria-label="Sumário">{links}</nav><span class="ctx">Grupo 12 · S10</span></div></header>')
     pagina = (f'<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
               f'<title>Plano de Intervenção · Vitaliza</title><meta name="description" content="Plano de Intervenção de Risco (Churn) da Vitaliza: segmentos, playbook, testes, ROI e governança. Grupo 12, Inteli, S10.">'
-              f'<style>/*FONTES*/\n{CSS}</style></head><body>{nav}<main>{corpo}</main><script>{JS}</script></body></html>')
+              f'<style>/*FONTES*/\n{CSS}</style></head><body>{nav}<main class="pagina">{corpo}</main><script>{JS}</script></body></html>')
+    pagina = pagina.replace("r\u0302", '<span class="rhat">r</span>')
+    pagina = re.sub(r"<table class=(['\"])t", r'<div class="tw"><table class=\1t', pagina).replace("</table>", "</table></div>")
     pagina = pagina.replace("/*FONTES*/", fontes_css(pagina))
     SAIDA.write_text(pagina, encoding="utf-8")
     QA.mkdir(exist_ok=True)
