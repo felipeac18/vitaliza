@@ -22,7 +22,7 @@ r = json.loads(RES.read_text(encoding="utf-8"))
 ext = json.loads((AQUI / "externos.json").read_text(encoding="utf-8"))
 
 SECOES = ["base", "churn", "mercado", "campanha", "threshold", "politica_v2", "payoff", "roi_v2", "validacao",
-          "clientes", "genai", "qualidade", "extracao_torneio", "torneio_risco", "plano_s10", "experimentos_v2", "desafiante",
+          "clientes", "genai", "genai_v2", "qualidade", "extracao_torneio", "torneio_risco", "plano_s10", "experimentos_v2", "desafiante",
           "backtest", "segmentos"]
 PULAR = {"churn.serie_mensal", "churn.serie_por_plano", "churn.serie_por_canal", "validacao.roc", "validacao.trade_off",
          "roi_v2.carteira_agregada", "roi_v2.fluxo_caixa", "churn.did", "backtest.curva_calibracao", "backtest.arena"}
@@ -202,6 +202,47 @@ tb = (ar["p_lgbm_recal"].astype(np.float32).values.tobytes() + ar["peso_ipw"].as
       + g1.tobytes())
 (AQUI / "teste.bin").write_bytes(tb)
 num["deriv.teste.n"] = int(len(ar)); num["deriv.teste.saidas"] = int(ar["rotulo"].sum())
+
+# ---------- mensagem real do cliente-fio do cupom (mensagens v2) e o prompt dele (mesma função do app) ----------
+def mensagem_fio():
+    import sys
+    fio = (r.get("clientes", {}).get("lista") or [{}])[0].get("user_id")
+    arq = VTZ / (r.get("genai_v2", {}).get("arquivo") or "outputs/cache/mensagens_30_09_v2.parquet")
+    if not fio or not arq.exists():
+        return
+    m = pd.read_parquet(arq)
+    m = m[(m["user_id"] == fio) & (m["canal"] == "email")]
+    if m.empty:
+        return
+    x = m.iloc[0]
+    for k in ("user_id", "canal", "oferta", "tom", "assunto", "texto", "cta", "origem"):
+        num[f"msg_fio.{k}"] = str(x[k]); form[f"msg_fio.{k}"] = f"{arq.name}: cliente-fio do cupom (clientes.lista[0]), versão principal"
+    try:  # prompt montado com a mesma função do app (app/vitaliza/prompt.py)
+        sys.path.insert(0, str(VTZ / "app"))
+        from vitaliza import dados as AD, prompt as AP
+        D = AD.carregar(); linha = D.cliente(fio)
+        pr = AP.montar(linha, D, float(linha["p_churn"]), [], D.mensagens_do(fio))
+        bl = pr["blocos"]
+        num["msg_fio.prompt.segmento"] = str(bl["segmento"].get("segmento") or bl["segmento"]["persona"])
+        num["msg_fio.prompt.persona"] = str(bl["segmento"]["persona"])
+        num["msg_fio.prompt.fase"] = str(bl["segmento"].get("fase") or "")
+        num["msg_fio.prompt.faixa_risco"] = str(bl["score"]["faixa_risco"])
+        num["msg_fio.prompt.score"] = float(bl["score"]["score_60d"])
+        num["msg_fio.prompt.percentil"] = float(bl["score"]["percentil_no_publico"] or 0)
+        fc = bl["score"]["fatores_comportamento"] or []
+        num["msg_fio.prompt.fator"] = str(fc[0]["fator"]) if fc else "sem fator de comportamento no topo"
+        num["msg_fio.prompt.oferta"] = str(bl["oferta"]["oferta"]); num["msg_fio.prompt.canal"] = str(bl["oferta"]["canal"])
+        num["msg_fio.prompt.tom"] = str(pr["tom"])
+        fts = bl["variaveis"] or {}
+        for j, (k, v) in enumerate(list(fts.items())[:3]):
+            num[f"msg_fio.prompt.var{j}"] = f"{k}: {v}"
+        for k in [k for k in num if k.startswith("msg_fio.prompt")]:
+            form[k] = "app/vitaliza/prompt.montar (o mesmo prompt do app, sobre app/data)"
+    except Exception as e:  # sem app/data: só a mensagem
+        print("prompt do fio indisponível:", e)
+
+
+mensagem_fio()
 
 # ---------- séries ----------
 V = r.get("validacao", {})

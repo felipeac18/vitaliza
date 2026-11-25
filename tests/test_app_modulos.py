@@ -182,6 +182,7 @@ def test_ficha_renderiza_para_os_tres_clientes_fio(app):
 
 def test_slot_3d_usa_o_arquivo_do_palco_quando_existe(app, monkeypatch, tmp_path):
     D = app.D
+    monkeypatch.setattr(app.palco, "MJS", tmp_path / "nao_existe.mjs")  # sem o arquivo do palco: painel 2D
     assert type(app.widgets.pelotao(D)).__name__ == "Pelotao"
     mjs = tmp_path / "widget_carteira.mjs"
     mjs.write_text("export default { render() {} }", encoding="utf-8")

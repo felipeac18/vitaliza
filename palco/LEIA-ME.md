@@ -58,3 +58,8 @@ python qa\captura_ensaio.py       # ensaio de vídeo: 10 s da régua → qa\ensa
 - O núcleo renomeou chaves no meio do trabalho (onda → ciclo). Trocar por localizar/substituir nos parciais levou 2 minutos, porque nenhum número estava digitado. Repita isso: só chaves, nunca texto com número.
 - Rótulos DOM presos ao 3D colidem quando duas âncoras caem perto (pinos com scores próximos). Use `data-dx/data-dy` por rótulo e `data-esmaece` para os de passos anteriores; o QA lista as sobreposições.
 - `setViewOffset` com sinal errado jogou a cena para cima. A convenção ficou assim: `jx`/`jy` = posição na tela do alvo da câmera (0–1).
+
+## Lote 2 (25/11): mensagens v2 e widget do app
+- O Slide 5, o Anexo D e o T6 agora usam a mensagem real do cliente-fio do cupom (`clientes.lista[0]`), lida de `outputs/cache/mensagens_30_09_v2.parquet` pelo `montar_dados.py` (chaves `msg_fio.*`). O prompt dele é montado com a mesma função do app (`app/vitaliza/prompt.montar`). O Anexo B e o T6 leem `genai_v2.*`.
+- O widget 3D do app sai em `app_widget/widget3d.js`; `python montar.py --widget` gera `saida/widget_carteira.mjs` e o copia para `app/data/`. Ele traz o three e o núcleo (régua, cinco passos, mesmo contrato do 2D) e o painel 2D embutido como queda automática quando não há WebGL. Conferido com `tools/qa_app.py` (0 erros, capturas em `outputs/qa_app_3d/`) e com o Chromium sem WebGL (`01_fallback_2d_sem_webgl.png`). A cena `confusao` na aba O corte ficou para depois: o slider 2D dessa aba já explica o corte.
+- Lição: o QA de decks pegou a mensagem nova estourando o cartão do Slide 5 (o slot extra quebrou a linha). Rodar o QA depois de toda troca de texto vindo do pipeline.

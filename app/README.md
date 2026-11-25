@@ -52,6 +52,9 @@ atual, ou `--space` baixa a versão do Space `FelipeCordeiro/vitaliza-mod2-mba`.
 `palco.py` procura `app/data/widget_carteira.mjs` (saída de `palco/montar.py`). Se existir, ele substitui o painel 2D das abas 1 (e pode ser reusado na 3).
 Contrato: módulo ESM `export default { render({ model, el }) }` que lê os traitlets `dados` (`{n, score[], flags[], publico[]}`, bits em `dados.BIT`),
 `textos` (passos e rótulos) e `passo`. Sem o arquivo, o app usa o 2D animado (`js/pelotao.js`), que prova as mesmas frases.
+Gerar: `python palco/montar.py --widget` (grava `palco/saida/widget_carteira.mjs` e copia para `app/data/`; 0,74 MB, three r170 embutido, sem CDN). O módulo traz o
+2D embutido: sem WebGL (ou contexto perdido) ele cai sozinho no painel 2D. Renderiza sob demanda (laço parado em repouso, DPR ≤ 1,5). Como `app/data/` fica fora do git,
+suba o `.mjs` junto com os dados para o Space (`hf upload`).
 
 ## Testes
 `PYTHONPATH=src pytest -q tests` (o do app: `tests/test_app_modulos.py`, inclui conferência da grade contra o contrato, prompt dinâmico, geração ao vivo com mock e slot 3D).

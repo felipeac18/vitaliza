@@ -41,12 +41,12 @@
       <tr><td>Payback</td><td class="num">mês {{roi_v2.kpis.2.meta|int}}</td><td>&gt; mês {{roi_v2.kpis.2.gatilho|int}}</td></tr>
     </table>
     <div class="cartao app" data-passo="mensagem" style="margin-top:14px">
-      <div class="app-slots"><span class="slot">{{genai.exemplos_reais.E1B_cupom.persona}}</span><span class="slot">risco {{genai.exemplos_reais.E1B_cupom.contexto_modelo.faixa_risco}}</span><span class="slot">{{genai.exemplos_reais.E1B_cupom.contexto_modelo.fatores_comportamento.0.fator}}</span><span class="slot sol">{{genai.exemplos_reais.E1B_cupom.oferta}} · {{genai.exemplos_reais.E1B_cupom.canal}}</span></div>
-      <p class="app-assunto">"{{genai.exemplos_reais.E1B_cupom.assunto}}"</p>
-      <p class="app-texto">{{genai.exemplos_reais.E1B_cupom.texto}}</p>
+      <div class="app-slots"><span class="slot">{{msg_fio.prompt.segmento}}</span><span class="slot">risco {{msg_fio.prompt.faixa_risco}}</span><span class="slot sol">{{msg_fio.prompt.oferta}} · {{msg_fio.prompt.canal}}</span></div>
+      <p class="app-assunto">"{{msg_fio.assunto}}"</p>
+      <p class="app-texto">{{msg_fio.texto}}</p>
     </div>
     </div>
   </div>
-  <div class="rodape">Fonte: <code>roi_v2.ciclo</code>, <code>roi_v2.regime</code>, <code>roi_v2.cenarios</code>, <code>roi_v2.kpis</code>, <code>genai.exemplos_reais</code> (mensagem real do app) · nb 15, 17 · Excel Vitaliza_ROI_S10 · IA = tokens + infraestrutura + reserva</div>
+  <div class="rodape">Fonte: <code>roi_v2.ciclo</code>, <code>roi_v2.regime</code>, <code>roi_v2.cenarios</code>, <code>roi_v2.kpis</code>, <code>msg_fio</code> (mensagem real do cliente-fio, <code>mensagens_30_09_v2</code>) · nb 15, 17 · Excel Vitaliza_ROI_S10 · IA = tokens + infraestrutura + reserva</div>
   <aside class="notas">Qualquer conselheiro refaz esta conta: alcançados, evitados, retidos, receita, custo, líquido. Só a reversão muda entre os cenários. A IA custa {{roi_v2.regime.custos_caixa_mes_brl.ia|brl}} por mês de linha, {{deriv.pct_ia_no_custo|pct0}} do custo de caixa. Acompanhamos poucos números, cada um com o gatilho que nos faz parar. Ponto de reavaliação: semana 10 (gate) e mês 6 (persistência no holdout).</aside>
 </section>

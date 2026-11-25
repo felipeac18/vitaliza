@@ -48,7 +48,8 @@
     chao.rotation.x = -Math.PI / 2; chao.position.y = -0.6; chao.renderOrder = -10; cena.add(chao);
 
     // rota: tubo verde pelas paradas principais; trecho futuro tracejado a 40%
-    const curva = new T.CatmullRomCurve3(paradas.slice(0, n).map((p) => p.clone().add(new T.Vector3(0, 0.4, -150))), false, 'centripetal');
+    const ptsRota = paradas.slice(0, n).map((p) => p.clone().add(new T.Vector3(0, 0.4, -150))); if (ptsRota.length < 2) ptsRota.push(ptsRota[0].clone().add(new T.Vector3(1, 0, 0)));
+    const curva = new T.CatmullRomCurve3(ptsRota, false, 'centripetal');
     const uRota = { uProg: { value: 0 }, uCor: { value: new T.Color(VTZ.COR.vital) }, uAlfa: { value: 1 }, uTr: { value: (n - 1) * 30 } };
     const rota = new T.Mesh(new T.TubeGeometry(curva, 400, 1.6, 10, false), new T.ShaderMaterial({
       uniforms: uRota, transparent: true, depthWrite: false,

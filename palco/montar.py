@@ -254,9 +254,26 @@ def capturar_posters(out, ids):
     return res
 
 
+def montar_widget():
+    """widget_carteira.mjs (aba Carteira do app): three + núcleo + régua 3D, com o painel 2D do app embutido como queda automática.
+    Contrato em app/vitaliza/palco.py. Copia para app/data/."""
+    app = AQUI.parent / "app"
+    p2d = (app / "vitaliza" / "js" / "pelotao.js").read_text(encoding="utf-8").replace("export default { render };", "const __painel2d = { render };")
+    tres = three_classico().replace("window.THREE={", "window.THREE=window.THREE||{", 1)
+    nucleo = chr(10).join((AQUI / "nucleo" / n).read_text(encoding="utf-8") for n in ["ease.js", "mundo.js", "pelotao.js", "solidos.js"])
+    w = (AQUI / "app_widget" / "widget3d.js").read_text(encoding="utf-8")
+    mjs = chr(10).join(["// gerado por palco/montar.py (não editar)", tres, nucleo, p2d, w])
+    out = SAIDA / "widget_carteira.mjs"; out.write_text(mjs, encoding="utf-8")
+    if (app / "data").exists():
+        (app / "data" / "widget_carteira.mjs").write_text(mjs, encoding="utf-8")
+    print(f"widget_carteira.mjs: {out.stat().st_size / 1e6:.2f} MB")
+
+
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("--posters", action="store_true"); ap.add_argument("--deck", default="all")
+    ap = argparse.ArgumentParser(); ap.add_argument("--posters", action="store_true"); ap.add_argument("--deck", default="all"); ap.add_argument("--widget", action="store_true")
     a = ap.parse_args()
+    if a.widget:
+        montar_widget(); sys.exit(0)
     alvos = list(DECKS) if a.deck == "all" else [a.deck]
     rel = {}
     for k in alvos:
