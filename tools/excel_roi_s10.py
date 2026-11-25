@@ -355,6 +355,18 @@ pr("Câmbio", "cambio", P("cambio_brl_usd"), "R$/US$", "results.json torneio_ris
 pr("Infraestrutura: app e score no Hugging Face Space", "infra_usd_h", 0.03, "US$/hora", "[H] tabela de preços de hardware dos Spaces, CPU upgrade (conferir na publicação)", "[H]", "0.000")
 pr("Horas por mês", "horas_mes", 730.0, "horas", "Conta: 24 h × 365 ÷ 12", "Dado", N0)
 pr("Inferência do score (LightGBM, local)", "inferencia_brl", 0.0, "R$/mês", "Dado: results.json politica.torneio_lucro.placar.lgbm.custo_inferencia_mes_brl (R$ 0: roda no próprio Space)", "Dado", BRL)
+PJ = R["roi_v2"]["payback_projeto"]["premissas"]
+for nm_, rot, k_ in [("impl_h_dados", "Implantação · horas de dados e pipeline", "dados e pipeline"), ("impl_h_modelo", "Implantação · horas de modelo e validação", "modelo e validação"),
+                     ("impl_h_crm", "Implantação · horas de CRM e integração dos canais", "CRM e integração dos canais"), ("impl_h_app", "Implantação · horas de app e Space", "app e Space")]:
+    pr(rot, nm_, PJ["implantacao_horas"][k_], "horas", "[H] roi_v2.payback_projeto.premissas (horas de implantação)", "[H]", N0)
+pr("Custo da hora técnica", "hora_tecnica", PJ["hora_tecnica_brl"], "R$/hora", "[H] roi_v2.payback_projeto.premissas", "[H]", BRL)
+pr("Fração das mensagens revisada por humano", "frac_revisada", PJ["fracao_mensagens_revisadas"], "fração", "Dado: genai.pregeracao (revisar_humano)", "Dado", PCT1)
+pr("Minutos por revisão", "min_revisao", PJ["minutos_por_revisao"], "minutos", "[H] roi_v2.payback_projeto.premissas", "[H]", N0)
+pr("Custo da hora do revisor", "hora_revisor", PJ["hora_revisor_brl"], "R$/hora", "[H] roi_v2.payback_projeto.premissas", "[H]", BRL)
+pr("MLOps (monitoramento, retreino, suporte)", "mlops_mes", PJ["mlops_mes_brl"], "R$/mês", "[H] roi_v2.payback_projeto.premissas", "[H]", BRL)
+pr("Gatilho do payback do projeto", "pj_gatilho", 12, "meses", "[H] KPI: sem payback do projeto em 12 meses → rever escopo", "[H]", N0)
+pr("Descadastro por envio · meta", "desc_meta", [x for x in R["roi_v2"]["kpis"] if x["kpi"].startswith("Descadastro")][0]["meta"], "fração", "[H] alvo até haver linha de base (KPI de fadiga)", "[H]", PCT2)
+pr("Descadastro por envio · gatilho", "desc_gat", [x for x in R["roi_v2"]["kpis"] if x["kpi"].startswith("Descadastro")][0]["gatilho"], "fração", "[H] gatilho: acima disso em um dia, pausar o envio", "[H]", PCT2)
 pr("Linha de GenAI do orçamento (reserva conservadora)", "genai_linha", P("genai_mes"), "R$/mês", "Plano elevado S10, seção 4: 1,25% do orçamento; o P&L usa a linha cheia", "[H]", BRL)
 
 pr_sec("6 · Dimensionamento, experimentos e referência 'case v2' (Aula 7)")
@@ -653,7 +665,23 @@ for i, (nm_, rot, f, fmt) in enumerate(resumo):
     calc(ws[f"B{rr_}"], fmt, nm_ in ("ciclo_lucro", "ciclo_roi", "ciclo_caixa", "ciclo_custo", "reg_lucro")).value = f
     nome(nm_, ws, f"B{rr_}")
     ws.merge_cells(f"B{rr_}:C{rr_}")
-r = RES0 + len(resumo) + 1
+rS = RES0 + len(resumo)
+put(ws, f"A{rS}", "Silêncio ('não perturbe'): P2 parado fora do holdout, não recebe nada (contagem canônica)", f_bold, al=al_wrap)
+calc(ws[f"B{rS}"], N0, True).value = '=SUMIFS(b_n,b_bloco,"Q")'
+nome("silencio_canon", ws, f"B{rS}")
+ws.merge_cells(f"B{rS}:C{rS}")
+put(ws, f"A{rS + 1}", "Silêncio no holdout (P2 parado sorteado para o holdout)", f_base, al=al_wrap)
+ws[f"B{rS + 1}"].value = int(R["politica_v2"]["silencio"]["no_holdout"])
+inp(ws[f"B{rS + 1}"])
+ws[f"B{rS + 1}"].number_format = N0
+nome("silencio_hold", ws, f"B{rS + 1}")
+ws.merge_cells(f"B{rS + 1}:C{rS + 1}")
+put(ws, f"D{rS + 1}", "Dado: results.json politica_v2.silencio.no_holdout", f_note)
+put(ws, f"A{rS + 2}", "Silêncio com o holdout (só para reconciliar com a base)", f_base, al=al_wrap)
+calc(ws[f"B{rS + 2}"], N0).value = "=silencio_canon+silencio_hold"
+nome("silencio_com_hold", ws, f"B{rS + 2}")
+ws.merge_cells(f"B{rS + 2}:C{rS + 2}")
+r = RES0 + len(resumo) + 4
 secao(ws, r, "Tetos e orçamento (checagem visual; uso por mês em regime = ciclo ÷ 2)", 12)
 r += 1
 cab(ws, r, ["Restrição", "Usado", "Teto", "Folga", "Status"], h=22)
@@ -816,7 +844,7 @@ DADOS_R0 = CT_0 + n_corte + 2 + 2 + 8  # será recalculado abaixo; só reserva
 # posições do bloco de dados: depois da tabela, canais e matriz de confusão
 CAN_R = CT_0 + n_corte  # 2 linhas de canais
 CF_R0 = CAN_R + 4  # matriz de confusão
-DAT_R0 = CF_R0 + 19  # bloco de dados da carteira
+DAT_R0 = CF_R0 + 31  # bloco de dados da carteira
 # ---- bloco de dados (primeiro, para termos os endereços)
 rD = DAT_R0
 secao(ws, rD, "4 · Dados da carteira de 30/09 usados nos cortes (valores = dado; Σp = saída esperada pelo score de produção)", 17)
@@ -996,6 +1024,31 @@ nome("tese_inclui_zero", ws, f"C{rr_}")
 put(ws, f"B{rr_ + 1}", "Estabilidade nas 3 dobras temporais (validação v2)")
 put(ws, f"C{rr_ + 1}", R["validacao"]["tese_score"], f_note)
 put(ws, f"E{rr_ + 1}", "Dado: results.json validacao.tese_score", f_note)
+# ---- precisão canônica do cupom
+PCV2 = R["validacao"]["precisao_cupom"]
+r = CF_R0 + 21
+secao(ws, r, "5 · Precisão do cupom: os números nomeados (um número por conceito)", 17)
+PCR = [("pc_manchete", "MANCHETE · média das três dobras fora do tempo (01/05, 01/06, 01/08), ponderada pelas saídas", PCV2["manchete"], PCT1, True, "Dado: results.json validacao.precisao_cupom.manchete"),
+       ("pc_ic_lo", "IC95% da manchete · inferior", PCV2["manchete_ic"][0], PCT1, True, "idem"),
+       ("pc_ic_hi", "IC95% da manchete · superior", PCV2["manchete_ic"][1], PCT1, True, "idem"),
+       ("pc_0105", "Dobra 01/05", PCV2["dobra_01_05"], PCT1, True, "idem"),
+       ("pc_0106", "Dobra 01/06", PCV2["dobra_01_06"], PCT1, True, "idem"),
+       ("pc_0108", "Dobra 01/08 (controle) = teste do notebook 17", PCV2["dobra_01_08_controle"], PCT1, True, "idem"),
+       ("pc_esperada", "Esperada na carteira de 30/09 (score calibrado; meta do KPI)", "=kpi7_esp", PCT1, False, "Fórmula: Σp ÷ n do topo acima de t* na carteira"),
+       ("pc_be", "Break-even do cupom (fórmula)", "=prec_be", PCT1, False, "Cortes, seção 1"),
+       ("pc_margem", "Folga da manchete sobre o break-even (p.p./100)", "=pc_manchete-pc_be", PCT1, False, "positiva = o cupom se paga em todas as dobras")]
+for i, (nm_, rot, v, fmt, dado, fo) in enumerate(PCR):
+    rr_ = r + 1 + i
+    put(ws, f"B{rr_}", rot, f_bold if nm_ == "pc_manchete" else f_base)
+    c = ws[f"C{rr_}"]
+    c.value = float(v) if dado else v
+    if dado:
+        inp(c)
+    else:
+        calc(c, fmt, nm_ == "pc_manchete")
+    c.number_format = fmt
+    put(ws, f"E{rr_}", fo, f_note)
+    nome(nm_, ws, f"C{rr_}")
 ws.freeze_panes = f"C{CT_H + 1}"
 imprimir(ws)
 CT_LIN = {i: CT_0 + i for i in range(n_corte)}
@@ -1215,6 +1268,46 @@ bc.series[0].graphicalProperties.solidFill = VITAL
 bc.y_axis.number_format = '#,##0'
 bc.legend = None
 ws.add_chart(bc, f"H{FX_RES + 9}")
+# ---- payback do projeto (regime), com e sem implantação, revisão humana e MLOps
+rj = FX_RES + 30
+secao(ws, rj, "Payback do PROJETO em regime: todos os ciclos sobrepostos (metade da carteira lança a cada mês), com e sem implantação, revisão humana e MLOps [H]", 19)
+PJR = [("pj_impl", "Implantação (horas × hora técnica), pago uma vez no mês 0", "=(impl_h_dados+impl_h_modelo+impl_h_crm+impl_h_app)*hora_tecnica", BRL0),
+       ("pj_rev", "Revisão humana por mês = mensagens do mês × fração revisada × minutos ÷ 60 × hora do revisor", "=ia_n_msg/meses_ciclo*frac_revisada*min_revisao/60*hora_revisor", BRL0),
+       ("pj_extras", "Custos extras por mês = revisão humana + MLOps", "=pj_rev+mlops_mes", BRL0)]
+for i, (nm_, rot, f, fmt) in enumerate(PJR):
+    put(ws, f"A{rj + 1 + i}", rot, f_base)
+    calc(ws[f"H{rj + 1 + i}"], fmt, True).value = f
+    nome(nm_, ws, f"H{rj + 1 + i}")
+PH0 = rj + 12
+NP = 36
+cab(ws, PH0 - 1, ["Mês", "Acumulado de 1 ciclo (Base)", "Caixa do mês em regime (sem extras)", "Acumulado sem custos extras", "Acumulado com implantação, revisão e MLOps",
+                  "Acumulado de 1 ciclo (Pessimista)", "Caixa do mês, pess. com extras", "Acumulado pess. com implantação, revisão e MLOps", "Payback sem extras", "Payback com extras", "Payback pess."], h=62)
+for m in range(1, NP + 1):
+    r = PH0 + m - 1
+    put(ws, f"A{r}", m, f_base, fmt=N0, al=al_c)
+    calc(ws[f"B{r}"], BRL).value = f"=INDEX($L${FX0}:$L${FX1},MIN(A{r},{NM}))"
+    calc(ws[f"C{r}"], BRL).value = f"=B{r}/meses_ciclo"
+    calc(ws[f"D{r}"], BRL).value = f"=C{r}" + (f"+D{r - 1}" if m > 1 else "")
+    calc(ws[f"E{r}"], BRL).value = (f"=-pj_impl+C{r}-pj_extras" if m == 1 else f"=E{r - 1}+C{r}-pj_extras")
+    calc(ws[f"F{r}"], BRL).value = f"=INDEX($J${FX0}:$J${FX1},MIN(A{r},{NM}))"
+    calc(ws[f"G{r}"], BRL).value = f"=F{r}/meses_ciclo-pj_extras"
+    calc(ws[f"H{r}"], BRL).value = (f"=-pj_impl+G{r}" if m == 1 else f"=H{r - 1}+G{r}")
+    calc(ws[f"I{r}"], N0).value = f"=IF(D{r}>=-tol_payback,A{r},99)"
+    calc(ws[f"J{r}"], N0).value = f"=IF(E{r}>=-tol_payback,A{r},99)"
+    calc(ws[f"K{r}"], N0).value = f"=IF(H{r}>=-tol_payback,A{r},99)"
+PH1 = PH0 + NP - 1
+RR = rj + 5
+cab(ws, RR - 1, ["", "", "", "", "", "", "", "Sem custos extras", "Com implantação, revisão e MLOps", "Pessimista com custos"], h=34)
+for i, (rot, f_s, f_c, f_p, fmt) in enumerate([
+        ("Payback do projeto (meses; '> 36' = não se paga em 36)", f'=IF(MIN(I{PH0}:I{PH1})=99,"> 36",MIN(I{PH0}:I{PH1}))', f'=IF(MIN(J{PH0}:J{PH1})=99,"> 36",MIN(J{PH0}:J{PH1}))',
+         f'=IF(MIN(K{PH0}:K{PH1})=99,"> 36",MIN(K{PH0}:K{PH1}))', N0),
+        ("Caixa acumulado em 12 meses", f"=D{PH0 + 11}", f"=E{PH0 + 11}", f"=H{PH0 + 11}", BRL0),
+        ("Caixa mensal em regime (estado estacionário)", f"=C{PH1}", f"=C{PH1}-pj_extras", f"=G{PH1}", BRL0)]):
+    put(ws, f"A{RR + i}", rot, f_bold)
+    for col, f, sfx in (("H", f_s, "sem"), ("I", f_c, "com"), ("J", f_p, "pess")):
+        calc(ws[f"{col}{RR + i}"], fmt, True).value = f
+        nome(f"pj_{('pay', 'a12', 'cx')[i]}_{sfx}", ws, f"{col}{RR + i}")
+put(ws, f"A{RR + 3}", "Sem implantação o projeto se paga no 1º mês; com implantação, revisão humana e MLOps [H] o payback é o do KPI 'Payback do projeto'. No pessimista o caixa em regime mal cobre a revisão e o MLOps.", f_note)
 ws.freeze_panes = f"B{FX0}"
 imprimir(ws, "6:6")
 
@@ -1332,6 +1425,9 @@ vdisp = [("=INDEX(phi_3,1)", "=INDEX(phi_3,3)", N2), ("=INDEX(phi_a_3,1)", "=IND
          ("=INDEX(fadiga_3,1)", "=INDEX(fadiga_3,3)", BRL), ("=INDEX(ef_aa_3,1)", "=INDEX(ef_aa_3,3)", PCT2), ("=INDEX(fj_3,1)", "=INDEX(fj_3,3)", N2),
          ("=INDEX(k_3,1)", "=INDEX(k_3,3)", PCT2), ("=INDEX(ef_R_3,1)", "=INDEX(ef_R_3,3)", PCT2), ("=INDEX(ef_cd_3,1)", "=INDEX(ef_cd_3,3)", PCT2),
          ("=mult_ia*ia_linha", "=ia_calc", BRL), ("=INDEX(mult_3,1)*clique_cupom", "=INDEX(mult_3,3)*clique_cupom", PCT1)]
+KW = ["φ do mensal", "φ do anual", "desafio no mensal", "Fadiga", "desafio no anual", "Janela", "Churn", "Religamento", "Δu extra", "Custo de IA", "Resgate"]
+ORD = [next(i for i, k in enumerate(KW) if k in nm) for nm in tor]
+vdisp = [vdisp[i] for i in ORD]
 assert len(vdisp) == len(tor), (len(vdisp), tor)
 for i, nm_ in enumerate(tor):
     rr_ = TO0 + i
@@ -1367,6 +1463,7 @@ OVR = [
     {9: ("=mult_ia*ia_linha", "=ia_calc")},
     {7: ("=INDEX(mult_3,1)*clique_cupom", "=INDEX(mult_3,3)*clique_cupom")},
 ]
+OVR = [OVR[i] for i in ORD]
 assert len(OVR) == len(tor)
 
 
@@ -1447,15 +1544,18 @@ KP = [
      "=C{r}", "=ex_mde_hold", K[0]["gatilho_regra"], "p.p./100", K[0]["frequencia"], "KPI com poder: holdout 10% (experimentos_v2.holdout)", PCT2),
     ("Taxa de retenção em 60 dias dos contatados", K[1]["definicao"], "=1-(ciclo_sem_contato-ciclo_evit)/ciclo_n", "=C{r}", "=1-ciclo_sem_contato/ciclo_n",
      K[1]["gatilho_regra"], "fração", K[1]["frequencia"], "P&L do ciclo", PCT1),
-    ("Payback do ciclo (sem implantação/MLOps)", K[2]["definicao"] + " (não inclui implantação de dados/app/MLOps nem custo fixo do time)", "=payback_sel", "=payback_base", "=payback_pess",
+    ("Payback do ciclo (sem implantação/MLOps)", K[2]["definicao"], "=payback_sel", "=payback_base", "=payback_pess",
      K[2]["gatilho_regra"], "meses", K[2]["frequencia"], "Fluxo de caixa (caixa, sem fadiga)", N0),
-    ("Custo por retido incremental (< CAC), só caixa", K[3]["definicao"], "=ciclo_cpr_caixa", "=C{r}", "=cac_brl", K[3]["gatilho_regra"], "R$", K[3]["frequencia"], "P&L do ciclo; CAC do enunciado p.6", BRL),
-    ("Precisão do topo do mensal (acima de t*)", K[4]["definicao"],
-     "=SUMIFS(b_p,b_acima,\"sim\",b_ct,1,b_plano,\"mensal\")/SUMIFS(b_n,b_acima,\"sim\",b_ct,1,b_plano,\"mensal\")", "=prec_be", "=prec_be", K[4]["gatilho_regra"], "fração",
-     K[4]["frequencia"], "Cortes", PCT1),
-    ("Resgate do cupom (r̂)", K[5]["definicao"], "=resgate", "=C{r}", "=INDEX(mult_3,1)*clique_cupom", K[5]["gatilho_regra"], "fração", K[5]["frequencia"], "Premissas", PCT1),
-    ("Descadastro por contato (fadiga)", K[6]["definicao"], "n/d [H]", "n/d [H]", "n/d [H]", K[6]["gatilho_regra"], "fração", K[6]["frequencia"], K[6]["fonte"], "@"),
-    ("Uso do orçamento de CRM (mês em regime)", K[7]["definicao"], "=orc_frac", "=C{r}", "=1", K[7]["gatilho_regra"], "fração", K[7]["frequencia"], "P&L do ciclo (tetos)", PCT1),
+    ("Payback do projeto (com implantação, revisão humana e MLOps)", K[3]["definicao"], "=pj_pay_com", "=C{r}", "=pj_gatilho",
+     K[3]["gatilho_regra"], "meses", K[3]["frequencia"], "Fluxo de caixa (bloco do projeto); gatilho [H]", N0),
+    ("Custo por retido incremental, só caixa (< CAC)", K[4]["definicao"], "=ciclo_cpr_caixa", "=C{r}", "=cac_brl", K[4]["gatilho_regra"], "R$", K[4]["frequencia"], "P&L do ciclo; CAC do enunciado p.6", BRL),
+    ("Custo por retido incremental, com fadiga [H] (< CAC)", K[5]["definicao"], "=ciclo_cpr_total", "=C{r}", "=cac_brl", K[5]["gatilho_regra"], "R$", K[5]["frequencia"], "P&L do ciclo", BRL),
+    ("Precisão do cupom (topo do mensal acima de t*)", K[6]["definicao"],
+     "=SUMIFS(b_p,b_acima,\"sim\",b_ct,1,b_plano,\"mensal\")/SUMIFS(b_n,b_acima,\"sim\",b_ct,1,b_plano,\"mensal\")", "=C{r}", "=prec_be", K[6]["gatilho_regra"], "fração",
+     K[6]["frequencia"], "Cortes (precisão canônica: manchete e esperada na carteira)", PCT1),
+    ("Resgate do cupom (r̂)", K[7]["definicao"], "=resgate", "=C{r}", "=INDEX(mult_3,1)*clique_cupom", K[7]["gatilho_regra"], "fração", K[7]["frequencia"], "Premissas", PCT1),
+    ("Descadastro por envio (fadiga)", K[8]["definicao"], "n/d [H]", "=desc_meta", "=desc_gat", K[8]["gatilho_regra"], "fração", K[8]["frequencia"], K[8]["fonte"], PCT2),
+    ("Uso do orçamento de CRM (mês em regime)", K[9]["definicao"], "=orc_frac", "=C{r}", "=1", K[9]["gatilho_regra"], "fração", K[9]["frequencia"], "P&L do ciclo (tetos)", PCT1),
     ("% do churn devolvido (mesma janela de 60 dias)", "retidos persistentes de um ciclo ÷ saídas da base em 60 dias (2 × saídas por mês em 2026)", f"=ciclo_retidos/{S60}", "=C{r}",
      f"=INDEX(cn_ret,1)/{S60}", "abaixo do pessimista: a política não devolve nem o piso esperado → rever oferta e canal", "fração", "a cada ciclo", "Premissas 6 (saídas/mês); P&L", PCT1),
     ("% das saídas dos contatados evitadas", "saídas evitadas em 60 dias ÷ saídas esperadas sem contato (cobertura)", "=ciclo_evit/ciclo_sem_contato", "=C{r}", "=INDEX(cn_evit,1)/ciclo_sem_contato",
@@ -1471,9 +1571,8 @@ for i, (kpi, defn, v, m, g, regra, un, fq, fo, fmt) in enumerate(KP):
     calc(ws[f"C{rr_}"], fmt, True).value = v
     calc(ws[f"D{rr_}"], fmt).value = m.replace("{r}", str(rr_))
     calc(ws[f"E{rr_}"], fmt).value = g
-    if fmt == "@":
-        for cc in "CDE":
-            ws[f"{cc}{rr_}"].alignment = al_c
+    if v == "n/d [H]":
+        ws[f"C{rr_}"].alignment = al_c
     put(ws, f"F{rr_}", regra, f_base, al=al_wrap)
     put(ws, f"G{rr_}", un, f_note)
     put(ws, f"H{rr_}", fq, f_note, al=al_wrap)
@@ -1489,7 +1588,8 @@ r += 1
 cab(ws, r, ["Teste", "Decisão que o teste libera", "n tratado/ciclo", "n controle/ciclo", "p0 (controle)", "Δ esperado", "Break-even", "MDE 1 ciclo (Excel)", "MDE 1 ciclo (Python)"], h=34)
 EX0 = r + 1
 EXS = [("E1 · cupom × desafio acima de t*", "e1"), ("E2 · WhatsApp (1.500 seguintes)", "e2"), ("E3 · ligação do CS (topo 300)", "e3"),
-       ("E4 · e-mail de religamento no R ativo", "e4"), ("Holdout 10% · política inteira", "holdout")]
+       ("E4 · e-mail de religamento no R ativo", "e4"), ("E5 · conteúdo: IA com gancho × template", "e5"),
+       ("Holdout 10% · política inteira", "holdout")]
 ex_r = {}
 EXQ = r + 1 + len(EXS) + 3
 cab(ws, EXQ - 1, ["", "", "δ0", "δ1", "δ2", "δ3 (MDE)", "Ciclos p/ detectar Δ (poder 80%)", "Ciclos p/ concluir (gate, Python)", "Gate: adotar se"], h=34)
@@ -1535,12 +1635,12 @@ put(ws, f"A{EXQ + len(EXS)}", "Gate de decisão: adota se a redução estimada �
     "O E4 não tem poder para o break-even com fadiga: serve para descartar efeito grande e medir o descadastro.", f_note, al=al_wrap)
 ws.merge_cells(f"A{EXQ + len(EXS)}:I{EXQ + len(EXS)}")
 ws.row_dimensions[EXQ + len(EXS)].height = 42
-nome("ex_mde_hold", ws, f"H{EX0 + 4}")
+nome("ex_mde_hold", ws, f"H{EX0 + 5}")
 # ---- pausa por lesão [H]
 PZ = R["politica_v2"]["oferta_pausa_lesao"]
 rp = EXQ + len(EXS) + 2
-secao(ws, rp, "Opção [H] fora do score e do ROI até haver teste: pausa de até 60 dias para o caso lesão (por consentimento; dado de saúde, LGPD art. 11)", 9)
-PZR = [("pz_n", "P1 ativo com post de lesão/pausa nos 90 dias (clientes por ciclo)", PZ["n_ciclo"], N0, True),
+secao(ws, rp, "Opção [H] fora do score e do ROI até haver teste: pausa de até 60 dias por autoatendimento (motivo declarado pelo cliente; LGPD art. 11, I; o post de lesão não escolhe quem recebe)", 9)
+PZR = [("pz_n", "Referência: topo do mensal acima de t* (clientes por ciclo); pausa por autoatendimento, motivo declarado pelo cliente", PZ["n_ciclo_referencia"], N0, True),
        ("pz_p", "Risco médio de saída p̄", PZ["p_medio"], PCT1, True),
        ("pz_custo", "Custo por pausa de quem ficaria (R$)", PZ["custo_por_pausa_de_quem_ficaria_brl"], BRL, True),
        ("pz_v", "Valor de reter V (P1, mix)", "=v_p1", BRL, False),
@@ -1559,6 +1659,20 @@ for i, (nm_, rot, v, fmt, dado) in enumerate(PZR):
     nome(nm_, ws, f"C{rr_}")
 put(ws, f"D{rp + 1}", PZ["status"], f_note, al=al_wrap)
 ws.merge_cells(f"D{rp + 1}:I{rp + 5}")
+# ---- oferta anual excluída
+OA = R["threshold"]["oferta_anual"]
+ro = rp + 8
+secao(ws, ro, "Oferta do plano anual (1 mês grátis, R$ 25): " + OA["decisao"].upper() + ", sem break-even", 9)
+cab(ws, ro + 1, ["Oferta", "Decisão", "Efeito do cupom no anual ativo (p.p.)", "IC95% inferior (p.p.)", "IC95% superior (p.p.)", "Por quê"], h=34)
+put(ws, f"A{ro + 2}", OA["oferta"], f_base, al=al_wrap)
+put(ws, f"B{ro + 2}", OA["decisao"], f_bold, al=al_c)
+for col, v in zip("CDE", [OA["efeito_cupom_anual_ativo_pp"], OA["ic_pp"][0], OA["ic_pp"][1]]):
+    ws[f"{col}{ro + 2}"].value = float(v)
+    inp(ws[f"{col}{ro + 2}"])
+    ws[f"{col}{ro + 2}"].number_format = '0.0'
+put(ws, f"F{ro + 2}", OA["motivo"], f_note, al=al_wrap)
+ws.merge_cells(f"F{ro + 2}:I{ro + 2}")
+ws.row_dimensions[ro + 2].height = 78
 ws.freeze_panes = "B6"
 imprimir(ws)
 
@@ -1591,7 +1705,7 @@ REG = [
     ("Custo de caixa por mês", "=reg_caixa", BRL0, "=reg_fad", BRL0, '="E-mail, canais, cupom e IA do mês. Ao lado, a fadiga [H] por mês: custo econômico, NÃO é caixa."'),
     ("% do orçamento de R$ 40 mil por mês", "=orc_frac_esp", PCT1, "=orc_frac", PCT1, '="Gasto esperado de caixa ÷ orçamento; ao lado, a reserva (cupom a 100% de resgate). O orçamento é teto, não meta."'),
     ("Contatos por mês  |  retidos persistentes por mês", "=reg_n", N0, "=reg_retidos", N1, '="Contatados do mês (cobertura + E4) e retidos persistentes (saídas evitadas × φ do plano)."'),
-    ("% do churn devolvido (mesma janela de 60 dias)", "=kpi9_esp", PCT1, "", None, '="Retidos persistentes de um ciclo ÷ saídas da base em 60 dias (2 × saídas por mês em 2026)."'),
+    ("% do churn devolvido (mesma janela de 60 dias)", "=kpi11_esp", PCT1, "", None, '="Retidos persistentes de um ciclo ÷ saídas da base em 60 dias (2 × saídas por mês em 2026)."'),
 ]
 for i, (rot, f, fmt, f2, fmt2, nota) in enumerate(REG):
     rr_ = r + 2 + i
@@ -1652,8 +1766,8 @@ IND = [
     ("LTV em risco dos contatados (Σp × LTV, 12 meses)", "=ciclo_ltv_risco", BRL0, "", "Receita líquida esperada que sairia sem contato", None),
     ("Retenção em 60 dias dos contatados", "=kpi2_esp", PCT1, "=kpi2_gat", "gatilho: igual ao sem contato", PCT1),
     ("Uplift da política vs holdout", "=kpi1_esp", PCT2, "=kpi1_gat", "gatilho: MDE de um ciclo", PCT2),
-    ("Custo por retido incremental (só caixa)", "=kpi4_esp", BRL, "=kpi4_gat", "CAC R$ 118 é o teto", BRL),
-    ("Orçamento: reserva do mês ÷ R$ 40 mil", "=kpi8_esp", PCT1, "=kpi8_gat", "teto, não meta", PCT1),
+    ("Custo por retido incremental (só caixa)", "=kpi5_esp", BRL, "=kpi5_gat", "CAC R$ 118 é o teto", BRL),
+    ("Orçamento: reserva do mês ÷ R$ 40 mil", "=kpi10_esp", PCT1, "=kpi10_gat", "teto, não meta", PCT1),
     ("P(lucro > 0) · incerteza do uplift (Python)", "=p_lucro_uplift", PCT2, "", "simulação do notebook 17", None),
 ]
 for i, (rot, f, fmt, g, leit, gfmt) in enumerate(IND):
@@ -1852,16 +1966,33 @@ for nm_, key, fmt in [("reg_benef", "beneficio_mes_brl", BRL), ("reg_caixa", "cu
                       ("reg_lucro", "lucro_mes_brl", BRL), ("reg_n", "contatados_mes", N0), ("reg_evit", "saidas_evitadas_mes", N1), ("reg_retidos", "retidos_persistentes_mes", N1)]:
     ck("P&L", f"Regime mensal · {key}", f"={nm_}", RG[key], base=True, fmt=fmt)
 D_ = RV["dimensionamento"]
-ck("P&L", "% das saídas dos contatados evitadas", "=kpi10_esp", D_["pct_saidas_dos_contatados_evitadas"], base=True, fmt=PCT1)
-ck("P&L", "% do churn devolvido (mesma janela de 60 dias)", "=kpi9_esp", D_["pct_churn_devolvido_60d"], base=True, fmt=PCT2)
-ck("P&L", "% das saídas da base em 60 dias evitadas", "=kpi11_esp", D_["pct_saidas_evitadas_sobre_saidas_60d"], base=True, fmt=PCT2)
+ck("P&L", "% das saídas dos contatados evitadas", "=kpi12_esp", D_["pct_saidas_dos_contatados_evitadas"], base=True, fmt=PCT1)
+ck("P&L", "% do churn devolvido (mesma janela de 60 dias)", "=kpi11_esp", D_["pct_churn_devolvido_60d"], base=True, fmt=PCT2)
+ck("P&L", "% das saídas da base em 60 dias evitadas", "=kpi13_esp", D_["pct_saidas_evitadas_sobre_saidas_60d"], base=True, fmt=PCT2)
 ck("P&L", "Saídas da base em 60 dias", "=saidas_mes*meses_ciclo", D_["saidas_60d_base"], fmt=N1)
 # KPIs
 for i in range(len(K)):
-    if K[i]["valor_esperado"] is None:
-        continue
-    ck("KPIs e gates", f"KPI · {K[i]['kpi']} · valor esperado", f"=kpi{i + 1}_esp", float(K[i]["valor_esperado"]), base=True, ab=1e-9, fmt=PCT2)
+    if K[i]["valor_esperado"] is not None:
+        ck("KPIs e gates", f"KPI · {K[i]['kpi']} · valor esperado", f"=kpi{i + 1}_esp", float(K[i]["valor_esperado"]), base=True, ab=1e-9, fmt=PCT2)
+    ck("KPIs e gates", f"KPI · {K[i]['kpi']} · meta", f"=kpi{i + 1}_meta", float(K[i]["meta"]), base=True, ab=1e-9, fmt=PCT2)
     ck("KPIs e gates", f"KPI · {K[i]['kpi']} · gatilho", f"=kpi{i + 1}_gat", float(K[i]["gatilho"]), base=False, ab=1e-9, tol=(2e-3 if i == 0 else 1e-6), fmt=PCT2)
+PPJ = RV["payback_projeto"]
+for sfx, key in (("sem", "sem_custos_extras"), ("com", "com_implantacao_revisao_mlops"), ("pess", "pessimista_com_custos")):
+    x = PPJ[key]
+    ck("Fluxo de caixa", f"Payback do projeto · {key}", f"=pj_pay_{sfx}", x["payback_meses"] if x["payback_meses"] is not None else "> 36", ab=1e-9, fmt=N0)
+    ck("Fluxo de caixa", f"Projeto · {key} · acumulado em 12 meses", f"=pj_a12_{sfx}", x["acumulado_12m_brl"], fmt=BRL0)
+    ck("Fluxo de caixa", f"Projeto · {key} · caixa mensal em regime", f"=pj_cx_{sfx}", x["caixa_mensal_regime_brl"], fmt=BRL0)
+ck("Fluxo de caixa", "Projeto · implantação", "=pj_impl", PPJ["premissas"]["implantacao_brl"], fmt=BRL0)
+ck("Fluxo de caixa", "Projeto · revisão humana por mês", "=pj_rev", PPJ["premissas"]["revisao_humana_mes_brl"], fmt=BRL0)
+ck("Fluxo de caixa", "Projeto · mensagens por mês em regime", "=ia_n_msg/meses_ciclo", PPJ["premissas"]["mensagens_mes_regime"], fmt=N0)
+PRC = R["threshold"]["cupom"]["precisoes"]
+ck("Cortes", "Precisão do cupom · manchete (média das 3 dobras)", "=pc_manchete", R["validacao"]["precisao_cupom"]["manchete"], fmt=PCT1)
+ck("Cortes", "Precisão do cupom · teste 01/08 controle", "=pc_0108", PRC["teste_01_08_controle"], fmt=PCT1)
+ck("Cortes", "Precisão do cupom · esperada na carteira 30/09", "=pc_esperada", PRC["esperada_carteira_30_09"], fmt=PCT1)
+ck("Cortes", "Precisão do cupom · break-even", "=pc_be", R["validacao"]["precisao_cupom"]["break_even"], fmt=PCT1)
+ck("P&L", "Silêncio (não perturbe) · canônico, fora do holdout", "=silencio_canon", R["politica_v2"]["silencio"]["canonico"], ab=0, fmt=N0)
+ck("P&L", "Silêncio · com o holdout", "=silencio_com_hold", R["politica_v2"]["silencio"]["com_holdout"], ab=0, fmt=N0)
+ck("Cortes", "Clientes do cupom por ciclo no t*", f"=Cortes!D{CT_0 + 5}", CU["clientes_ciclo"], ab=0, fmt=N0)
 for k_, (rr_, rq) in ex_r.items():
     ck("KPIs e gates", f"MDE de 1 ciclo · {k_} (iteração vs Python exato)", f"=ex_mde_{k_}", EXP[k_]["mde_pp_1_ciclo"] / 100, tol=2e-3, ab=1e-6, fmt=PCT2)
 # fluxo
