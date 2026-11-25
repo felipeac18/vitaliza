@@ -1,0 +1,44 @@
+/* aula.css · grade fixa do quadro de vídeo: topo-esquerdo (capítulo), palco 3D à esquerda (~70%), coluna de texto à direita
+   (≤ 3 rótulos em slots de fluxo, nunca sobrepostos, + zona da cena), frase-chave no terço inferior nas falas LENTO. */
+body.aula #fundo { background: radial-gradient(ellipse 70% 65% at 36% 52%, #1A2B3C 0%, #0F1D2B 45%, #07111C 100%); }
+body.aula .hud, body.aula #dica { display: none; }
+.aula-ov { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
+.aula-topo { position: absolute; left: 72px; top: 52px; max-width: 1100px; }
+.aula-topo small { display: block; font: 600 24px/30px var(--f); letter-spacing: .08em; text-transform: uppercase; color: var(--vital); }
+.aula-topo b { display: block; font: 700 34px/40px var(--f); color: var(--texto); margin-top: 4px; }
+.aula-col { position: absolute; right: 0; top: 0; bottom: 0; width: 600px; padding: 150px 72px 120px 48px;
+  background: linear-gradient(90deg, rgba(7,17,28,0) 0%, rgba(7,17,28,.72) 16%, rgba(7,17,28,.86) 100%); display: flex; flex-direction: column; gap: 28px; }
+.aula-rot { display: flex; flex-direction: column; gap: 14px; align-items: stretch; }
+.aula-rot .placa { position: static; transform: none; font: 700 34px/42px var(--f); padding: 14px 22px; background: rgba(19,33,47,.92); border-left: 6px solid var(--vital); border-radius: 10px; }
+.aula-zona { margin-top: auto; }
+.aula-chave { position: absolute; left: 72px; right: 650px; bottom: 70px; text-align: center; font: 700 40px/50px var(--f); color: var(--texto);
+  text-shadow: 0 2px 14px rgba(7,17,28,.95); opacity: 0; }
+.aula-cartao { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding-left: 140px; background: radial-gradient(ellipse at 30% 50%, rgba(11,22,34,.97), rgba(7,17,28,.94)); }
+.aula-cartao small { font: 600 30px/36px var(--f); letter-spacing: .08em; text-transform: uppercase; color: var(--vital); }
+.aula-cartao b { font: 800 92px/96px var(--fi); font-style: italic; max-width: 1500px; margin-top: 14px; }
+.aula-edai { position: absolute; left: 160px; right: 760px; bottom: 60px; background: var(--painel); border: 3px solid var(--sol); border-radius: 18px; padding: 22px 32px; opacity: 0; }
+.aula-edai small { display: block; font: 600 24px/30px var(--f); letter-spacing: .08em; text-transform: uppercase; color: var(--sol); }
+.aula-edai b { display: block; font: 700 40px/50px var(--f); margin-top: 6px; }
+.formula-cin { position: absolute; left: 72px; top: 150px; white-space: nowrap; font: 800 48px/60px var(--fm); color: var(--sec); background: rgba(19,33,47,.9); border: 2px solid var(--borda); border-radius: 14px; padding: 10px 24px; }
+.formula-cin i { font-style: normal; padding: 0 6px; border-radius: 8px; transition: none; }
+.formula-cin i.on { color: var(--tinta); background: var(--sol); }
+body.aula .placa { font-size: 30px; line-height: 36px; }
+body.aula .placa small { font-size: 24px; }
+.aula-tab { width: 100%; border-collapse: separate; border-spacing: 6px; font: 600 26px/32px var(--f); }
+.aula-tab th { font: 600 22px/26px var(--f); color: var(--sec); text-align: center; padding: 4px; }
+.aula-tab th.lin { text-align: right; }
+.aula-tab td { background: var(--painel); border: 2px solid var(--borda); border-radius: 10px; padding: 10px; text-align: center; }
+.aula-tab td b { display: block; font: 800 34px/38px var(--fc); }
+.aula-tab td small { display: block; font: 400 22px/26px var(--f); color: var(--sec); }
+.aula-soma { margin-top: 10px; font: 700 30px/38px var(--f); color: var(--sol); text-align: right; }
+/* cenas 2D do vídeo */
+.a2d { position: absolute; left: 72px; top: 150px; width: 1228px; height: 830px; }
+.a2d-el { position: absolute; font: 600 30px/38px var(--f); color: var(--texto); }
+.a2d-svg { position: absolute; inset: 0; width: 1228px; height: 830px; overflow: visible; }
+.a2d-card { background: rgba(19,33,47,.94); border: 2px solid var(--borda); border-radius: 16px; padding: 18px 24px; }
+.a2d-card small { display: block; font: 600 24px/30px var(--f); color: var(--sec); }
+.a2d-big { font: 800 64px/70px var(--fc); }
+.a2d-grade { position: absolute; }
+.a2d-grade i { position: absolute; width: 14px; height: 22px; border-radius: 7px 7px 4px 4px; background: #7F93A3; transition: none; }
+.a2d-grade i.c { background: var(--pulso); } .a2d-grade i.v { background: var(--vital); } .a2d-grade i.s { background: var(--sol); }
+.a2d-grade i.o { background: transparent; box-shadow: inset 0 0 0 3px #7F93A3; } .a2d-grade i.x { opacity: .18; }

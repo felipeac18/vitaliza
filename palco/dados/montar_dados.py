@@ -21,7 +21,7 @@ CACHE = VTZ / "outputs" / "cache"
 r = json.loads(RES.read_text(encoding="utf-8"))
 ext = json.loads((AQUI / "externos.json").read_text(encoding="utf-8"))
 
-SECOES = ["base", "churn", "mercado", "campanha", "threshold", "politica_v2", "payoff", "roi_v2", "validacao",
+SECOES = ["clusters", "texto", "treino_final", "base", "churn", "mercado", "campanha", "threshold", "politica_v2", "payoff", "roi_v2", "validacao",
           "clientes", "genai", "genai_v2", "drivers", "canonicos", "qualidade", "extracao_torneio", "torneio_risco", "plano_s10", "experimentos_v2", "desafiante",
           "backtest", "segmentos"]
 PULAR = {"churn.serie_mensal", "churn.serie_por_plano", "churn.serie_por_canal", "validacao.roc", "validacao.trade_off",
@@ -324,6 +324,8 @@ series = {
     "erros_persona": r.get("backtest", {}).get("erros_persona", []),
     "cupom_dobras": V.get("cupom_dobras", {}).get("por_dobra", []),
 }
+import montar_dados_aulas  # vídeos-aula (ARQUITETURA §6)
+montar_dados_aulas.montar(r, num, form, series, AQUI, VTZ, CACHE, cart)
 (AQUI / "series.json").write_text(json.dumps(series, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 num["_formulas"] = form
 num["_versao"] = {"results_mtime": RES.stat().st_mtime, "carteira_n": N}

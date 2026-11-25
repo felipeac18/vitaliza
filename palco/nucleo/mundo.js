@@ -22,7 +22,7 @@
     const sol = new T.DirectionalLight(0xffffff, 1.1); sol.position.set(-0.4, 1, 0.6); cena.add(sol);
 
     // paradas sobre o V: braço esquerdo desce até o vértice, braço direito sobe
-    const n = opt.paradas || 9, k = opt.vertice == null ? Math.floor((n - 1) / 2) : opt.vertice, passo = 900, ang = 32 * D2R;
+    const n = opt.paradas || 9, k = opt.vertice == null ? Math.floor((n - 1) / 2) : opt.vertice, passo = opt.passo || 900, ang = 32 * D2R;
     const paradas = [];
     for (let i = 0; i < n; i++) {
       const d = i - k, s = d < 0 ? -1 : 1, m = Math.abs(d) * passo;

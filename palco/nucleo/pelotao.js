@@ -92,6 +92,7 @@
       par(qA, qB, mix, corMix, arco) {
         bind('aPosA', qA.pos); bind('aPosB', qB.pos); bind('aCorA', qA.cor); bind('aCorB', qB.cor); bind('aTFA', qA.tf); bind('aTFB', qB.tf);
         u.uMix.value = mix; u.uCorMix.value = corMix == null ? mix : corMix; u.uArco.value = arco || 0;
+        P._ult = { qA, qB, mix };
         pts.visible = true;
       },
       parado(q) { P.par(q, q, 1, 1, 0); },
@@ -105,6 +106,8 @@
       semCortes() { u.uCorte.value.y = 0; u.uCorte.value.w = 0; },
       alfa(v) { u.uAlfa.value = v; pts.visible = v > 0.001; },
       esconder() { pts.visible = false; },
+      /* quadro dominante do estado atual (para a viagem entre cenas da aula) */
+      estado() { const l = P._ult; return pts.visible && l ? (l.mix >= 0.5 ? l.qB : l.qA) : null; },
       atualizarPx() { u.uPx.value = mundo.pxPorUnidade(); },
     };
     const z = VTZ.Q(n); P.par(z, z, 0, 0); P.ordem(new Float32Array(n)); P.dados(new Float32Array(n), new Float32Array(n));

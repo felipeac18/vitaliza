@@ -1,0 +1,42 @@
+{
+ "_leia": "Rótulos da coluna de texto no vídeo que SUBSTITUEM os do roteiro (chave = id do trecho em tempos\\<cap>.json). Regra: a coluna acrescenta leitura; nunca repete o rótulo preso ao 3D.",
+ "3.3.04": [
+  "FP = contatar quem ficaria"
+ ],
+ "3.3.05": [
+  "FN = perder quem o desafio seguraria"
+ ],
+ "3.3.06": [
+  "{{threshold.cobertura.razao_fn_fp_P1|int}} para 1 → aqui pesa o recall"
+ ],
+ "3.3.07": [
+  "custo cheio, pago só se resgatado"
+ ],
+ "3.3.08": [
+  "custo esperado = resgate × cupom"
+ ],
+ "3.3.09": [
+  "FP do cupom: resgatado por quem ficaria"
+ ],
+ "3.3.10": [
+  "o desafio já garante o resto do ganho"
+ ],
+ "3.3.11": [
+  "abaixo de {{threshold.cupom.precisao_break_even|pct0}} de precisão, o cupom perde"
+ ],
+ "3.3.20": [
+  "N × churn = quem sai",
+  "× (1 − recall) = quem escapa"
+ ],
+ "1.1.20": [],
+ "1.6.17": [
+  "{{segmentos.lista.7.pct_base|pct0}} da base · funcional, HIIT e ioga",
+  "{{segmentos.lista.5.pct_base|pct0}} caminhada · {{segmentos.lista.4.pct_base|pct0}} pedal · {{segmentos.lista.6.pct_base|pct0}} força",
+  "regra: o que mais treina em 3 meses"
+ ],
+ "1.6.18": [
+  "prova: objetivo com data · {{segmentos.lista.0.pct_base|pct0}} da base",
+  "longa: acima de {{segmentos.regras.corte_km.1|int}} km · {{segmentos.lista.1.pct_base|pct0}}",
+  "10 km: {{segmentos.regras.corte_km.0|int}} a {{segmentos.regras.corte_km.1|int}} km · 5 km: até {{segmentos.regras.corte_km.0|int}}"
+ ]
+}

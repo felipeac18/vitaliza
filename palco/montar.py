@@ -49,7 +49,7 @@ def formatar(v, fmt):
         "pp": (v * 100, 1, "", " p.p.", 1), "pp2": (v * 100, 2, "", " p.p.", 1), "brl": (v, 0, "R$ ", "", 1), "brl2": (v, 2, "R$ ", "", 1),
         "mil": (v / 1000, 1, "", " mil", 1000), "brlmil": (v / 1000, 1, "R$ ", " mil", 1000), "brlmil0": (v / 1000, 0, "R$ ", " mil", 1000),
         "dec1": (v, 1, "", "", 1), "dec2": (v, 2, "", "", 1), "dec3": (v, 3, "", "", 1), "x": (v, 1, "", "×", 1), "x2": (v, 2, "", "×", 1),
-        "n1": (v, 1, "", "", 1), "n0": (v, 0, "", "", 1), "pctl": (v * 100, 0, "", "", 1), "auto": (v, 0 if float(v).is_integer() else 2, "", "", 1),
+        "n1": (v, 1, "", "", 1), "n0": (v, 0, "", "", 1), "pctl": (v * 100, 0, "", "", 1), "intf": (v, 0, "", "", 1), "brla": (abs(v), 0, "R$ ", "", 1), "brl2a": (abs(v), 2, "R$ ", "", 1), "usd2": (v, 2, "US$ ", "", 1), "auto": (v, 0 if float(v).is_integer() else 2, "", "", 1),
     }
     if f not in tab:
         f = "auto"
@@ -269,11 +269,99 @@ def montar_widget():
     print(f"widget_carteira.mjs: {out.stat().st_size / 1e6:.2f} MB")
 
 
+VIDEO = SUP / "Video_Explicativo" / "s10"
+
+
+def tempos_cap(cap):
+    """tempos reais da narração (tempos\\<cap>.json); sem eles, estima pelo roteiro (palavras ÷ ritmo + pausas) no mesmo formato."""
+    arq = VIDEO / "tempos" / f"{cap['id']}.json"
+    if arq.exists():
+        return json.loads(arq.read_text(encoding="utf-8")), "real"
+    t, out = 0.0, []
+    for i, tr in enumerate(cap["trechos"]):
+        txt = re.sub(r"\{\{[^}]+\}\}", "x x x", tr["fala"]); pal = len(txt.split())
+        d = pal / (130 if tr.get("direcao") == "LENTO" else 150) * 60
+        out.append({"id": f"{cap['id']}.{i + 1:02d}", "tipo": tr["tipo"], "ini": t, "fim": t + d, "pausa_s": tr.get("pausa_depois_s", 0.5), "fim_pausa": t + d + tr.get("pausa_depois_s", 0.5)})
+        t += d + tr.get("pausa_depois_s", 0.5)
+    return {"capitulo": cap["id"], "duracao_s": t, "trechos": out, "estimado": True}, "estimado"
+
+
+def montar_aula(n, so_caps=None):
+    """saida/aulaN.html: o mesmo empacotamento offline dos decks; linha do tempo do roteiro + tempos (nucleo/aula.js)."""
+    rot = json.loads((VIDEO / "roteiros" / f"aula{n}.json").read_text(encoding="utf-8"))
+    todos = rot["capitulos"]; caps = [c for c in todos if not so_caps or c["id"] in so_caps]
+    cenas, plano = [], {"aula": n, "titulo": rot.get("titulo", ""), "caps": []}
+    arq_ov = DADOS / "rotulos_aula.json"; ov = json.loads(arq_ov.read_text(encoding="utf-8")) if arq_ov.exists() else {}
+    for c in caps:
+        tp, origem = tempos_cap(c)
+        prox = next((x for i, x in enumerate(todos) if i > 0 and todos[i - 1]["id"] == c["id"]), None)
+        cc = {"id": c["id"], "titulo": c["titulo"], "cartao_e_dai": c.get("cartao_e_dai", ""), "proximo": (prox["id"] + " · " + prox["titulo"]) if prox else "",
+              "dur_s": tp["duracao_s"], "tempos": origem, "trechos": []}
+        for tr, tt in zip(c["trechos"], tp["trechos"]):
+            cena = (tr.get("cena") or {}).get("id") or (cenas[-1] if cenas else "largada")
+            if cena not in cenas:
+                cenas.append(cena)
+            cc["trechos"].append({"tipo": tr["tipo"], "cena": cena, "passo": (tr.get("cena") or {}).get("passo", ""), "ini": tt["ini"], "fim": tt["fim"],
+                                  "fim_pausa": tt.get("fim_pausa", tt["fim"]), "rotulos": [resolver(x) for x in ov.get(tt.get("id", ""), tr.get("rotulos", []))], "direcao": tr.get("direcao", "NORMAL"), "texto": tt.get("texto", ""), "entende": (tr.get("entende") or "")[:1].upper() + (tr.get("entende") or "")[1:]})
+        plano["caps"].append(cc)
+    secoes = [f'<section class="slide" id="v-{c}" data-cena="{c}" data-parada="{i}"></section>' for i, c in enumerate(cenas)]
+    js_cenas = [(AQUI / "scenes" / "_comum.js").read_text(encoding="utf-8")]
+    for c in cenas:
+        ps = [AQUI / "scenes" / f"{c}.js", AQUI / "scenes" / f"v_{c}.js"]
+        ps += [x for x in (AQUI / "scenes").glob("*.js") if f"VTZ.cenas.{c} =" in x.read_text(encoding="utf-8") or f"VTZ.cenasAula.{c} =" in x.read_text(encoding="utf-8")]
+        for p in ps:
+            if p.exists() and p.read_text(encoding="utf-8") not in js_cenas:
+                src = p.read_text(encoding="utf-8"); js_cenas.append(src)
+                for k in re.findall(r"""num\(['"]([^'"]+)['"]""", src):
+                    usadas.add(k)
+                    if k not in N:
+                        faltas.add(k)
+    for p in js_cenas:  # chave de número só por VTZ.num('literal'): apelidos (n('...')) não são embutidos
+        if re.search(r"""(?<![\w.])n\(['"][a-z_]+\.""", p):
+            print("AVISO: apelido de VTZ.num em cena (chave não embutida)")
+    nums = {k: N[k] for k in sorted(usadas) if k in N}
+    css = (AQUI / "css" / "tokens.css").read_text(encoding="utf-8") + (AQUI / "css" / "palco.css").read_text(encoding="utf-8") + (AQUI / "css" / "aula.css").read_text(encoding="utf-8")
+    nucleo = "\n".join((AQUI / "nucleo" / x).read_text(encoding="utf-8") for x in NUCLEO + ["aula2d.js", "aula.js"])
+    opts = json.dumps({"paradas": max(2, len(cenas)), "vertice": max(0, len(cenas) // 2), "grade": 0.14, "passo": 520})
+    html = f"""<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aula {n} · Vitaliza</title><style>{fontes_css()}
+{css}</style></head><body class="aula">
+<div id="fundo"></div><canvas id="cena3d" aria-hidden="true"></canvas>
+<main id="palco">{''.join(secoes)}</main>
+<script type="application/octet-stream" id="dados-carteira">{b64arq(DADOS / 'carteira.bin')}</script>
+<script type="application/octet-stream" id="dados-teste">{b64arq(DADOS / 'teste.bin')}</script>
+<script type="application/json" id="dados-app">{json.dumps({x.stem: "data:image/webp;base64," + b64arq(x) for x in sorted((DADOS / 'app_capturas').glob('*.webp'))} | {'_regioes': json.loads((DADOS / 'app_capturas' / 'regioes.json').read_text(encoding='utf-8'))} if 'app_ao_vivo' in cenas and (DADOS / 'app_capturas' / 'regioes.json').exists() else {})}</script>
+<script type="application/octet-stream" id="dados-campanha">{b64arq(DADOS / 'campanha.bin') if 'sorteio' in cenas else ''}</script>
+<script type="application/json" id="dados-series">{(DADOS / 'series.json').read_text(encoding='utf-8')}</script>
+<script type="application/json" id="dados-numeros">{json.dumps(nums, ensure_ascii=False)}</script>
+<script type="application/octet-stream" id="dados-clusters">{b64arq(DADOS / 'clusters.bin')}</script>
+<script type="application/octet-stream" id="dados-feat">{b64arq(DADOS / 'teste_feat.bin')}</script>
+<script type="application/json" id="dados-aula">{json.dumps(plano, ensure_ascii=False)}</script>
+<script>{three_classico()}</script>
+<script>{nucleo}
+{chr(10).join(js_cenas)}</script>
+<script>(function(){{
+  var deck=VTZ.Deck(document.getElementById('palco'), document.getElementById('cena3d'), {opts});
+  deck.relogioFixo=0; deck.layout();
+  var A=JSON.parse(document.getElementById('dados-aula').textContent), aula=VTZ.Aula(deck,A);
+  var T=0, tocando=false, ult=0;
+  window.addEventListener('resize', function(){{ deck.layout(); }});
+  window.addEventListener('keydown', function(e){{ if(e.key===' '){{ tocando=!tocando; }} if(e.key==='ArrowRight') T+=5000; if(e.key==='ArrowLeft') T=Math.max(0,T-5000); }});
+  function q(t){{ if(tocando) T=Math.min(aula.total-1, T+(t-ult)); ult=t; if(!window.__cap) VTZ.seek(T); requestAnimationFrame(q); }}
+  VTZ.seek(0); document.body.classList.add('pronto'); window.__pronto=performance.now(); requestAnimationFrame(q);
+}})();</script></body></html>"""
+    out = SAIDA / (f"aula{n}_{'_'.join(so_caps)}.html" if so_caps else f"aula{n}.html"); out.write_text(html, encoding="utf-8")
+    print(f"{out.name}: {out.stat().st_size / 1e6:.2f} MB · cenas {cenas} · faltantes: {sorted(faltas) or 'nenhuma'} · tempos: {[c['tempos'] for c in plano['caps']]}")
+    return out
+
+
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("--posters", action="store_true"); ap.add_argument("--deck", default="all"); ap.add_argument("--widget", action="store_true")
+    ap = argparse.ArgumentParser(); ap.add_argument("--posters", action="store_true"); ap.add_argument("--deck", default="all"); ap.add_argument("--widget", action="store_true"); ap.add_argument("--aula", type=int); ap.add_argument("--cap", action="append")
     a = ap.parse_args()
     if a.widget:
         montar_widget(); sys.exit(0)
+    if a.aula:
+        montar_aula(a.aula, a.cap); sys.exit(0)
     alvos = list(DECKS) if a.deck == "all" else [a.deck]
     rel = {}
     for k in alvos:

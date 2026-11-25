@@ -36,7 +36,7 @@
     const secoes = [...raiz.querySelectorAll('section.slide')];
     let mundo = null, P = {};
     try {
-      mundo = VTZ.Mundo(canvas, { paradas: opt.paradas, vertice: opt.vertice, extras: opt.extras, grade: opt.grade });
+      mundo = VTZ.Mundo(canvas, { paradas: opt.paradas, vertice: opt.vertice, extras: opt.extras, grade: opt.grade, passo: opt.passo });
       if (dados.carteira) P.carteira = VTZ.Pelotao(mundo, dados.carteira.n, { ordem: 2 });
       if (dados.teste) P.teste = VTZ.Pelotao(mundo, dados.teste.n, { ordem: 3 });
       P.icones = VTZ.Pelotao(mundo, 220, { ordem: 4 });
@@ -52,7 +52,7 @@
       const ctx = { mundo, P, dados, N: dados.N, el, parada: +(el.dataset.parada || i), i, grupo: mundo ? new T.Group() : null };
       if (mundo) { const o = mundo.paradas[ctx.parada] || mundo.paradas[0]; ctx.grupo.position.copy(o); ctx.origem = o; mundo.cena.add(ctx.grupo); }
       let cena;
-      const fab = VTZ.cenas[nomeCena] || VTZ.cenas.plano2d;
+      const fab = (document.body.classList.contains('aula') && VTZ.cenasAula && VTZ.cenasAula[nomeCena]) || VTZ.cenas[nomeCena] || VTZ.cenas.plano2d;
       try { cena = fab(ctx); } catch (e) { console.error('cena', nomeCena, e); cena = VTZ.cenas.plano2d(ctx); }
       // durações vindas do HTML (data-passos="a:900,b:1200") sobrescrevem
       if (el.dataset.passos) {

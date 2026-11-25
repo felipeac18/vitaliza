@@ -63,6 +63,7 @@
     };
     passos[0].cam = cams.zenital; passos[2].cam = cams.grades;
     return {
+      _c: { centros, grupos, raio, xr, zv }, // usado por v_valor_risco.js (vídeo)
       id: 'valor_risco', prova: 'Mesmo risco, reação oposta: o score sozinho não decide.', passos,
       cam: (t) => VTZ.camMix([cams.inicio], t, passos),
       entrada: () => ({ carteira: q0 }), saida: () => ({ carteira: q2, icones: qi2 }),

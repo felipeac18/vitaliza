@@ -46,16 +46,28 @@
 
     if (pth) pth.setAttribute('d', curva.map((c, j) => (j ? 'L' : 'M') + cx(c.t).toFixed(1) + ' ' + cy(c.lucro_brl).toFixed(1)).join(' '));
     function corteCupom(t) {
+      if (ctx.corteFix != null) return ctx.corteFix; // vídeo-aula: o vidro vai aonde a fala manda
       const k = u(t, 'cupom', 'linear');
       if (k <= 0) return 0.6;
       // 0,60 → 0,10 (60% do tempo) → volta a t* (40%)
       return k < 0.6 ? 0.6 - VTZ.ease.viagem(k / 0.6) * 0.5 : 0.1 + VTZ.ease.viagem((k - 0.6) / 0.4) * (tstar - 0.1);
     }
+    // vídeo-aula: caixa do que importa (régua inteira na cobertura; o mensal entre 0,08 e 0,62 no cupom)
+    const bxT = [1e9, 0, 1e9, -1e9, 0, -1e9], bxC = [VTZ.xScore(0.08), 0, zP1 - 14, VTZ.xScore(0.62), 0, zP1 + 14];
+    for (let i = 0; i < d.n; i++) { const o = ctx.origem, x = qF.pos[i * 3] - o.x, y = qF.pos[i * 3 + 1] - o.y, z = qF.pos[i * 3 + 2] - o.z; if (y < -5) continue;
+      bxT[0] = Math.min(bxT[0], x); bxT[2] = Math.min(bxT[2], z); bxT[3] = Math.max(bxT[3], x); bxT[4] = Math.max(bxT[4], y); bxT[5] = Math.max(bxT[5], z);
+      if (d.fila[i] === 0 && d.score[i] >= 0.08) bxC[4] = Math.max(bxC[4], y); }
+    bxT[4] = Math.max(bxT[4], 40) + 4; bxC[4] = Math.max(bxC[4], 36) + 4;
     const cena = {
       id: 'regua', prova: 'Um score, três respostas: abaixo do corte o cupom destrói dinheiro; acima, se paga.', passos,
       ordem: { carteira: P.ordemPadrao },
       cam: (t) => VTZ.camMix([cams.nuvem], t, passos),
       entrada: () => ({ carteira: qN }), saida: () => ({ carteira: qFim }),
+      caixa(t) {
+        if (t < passos[2].ini || t >= passos[4].ini) return null;
+        const k = VTZ.ease.viagem(VTZ.clamp(u(t, 'cupom', 'linear') / 0.4)), a = bxT.map((v, i) => VTZ.lerp(v, bxC[i], k));
+        return new T.Box3(new T.Vector3(a[0], a[1], a[2]), new T.Vector3(a[3], a[4], a[5]));
+      },
       seek(t) {
         const uo = u(t, 'ordenar'), uf = u(t, 'fora');
         P.ordem(P.ordemPadrao); P.u.uSpread.value = 0.44; P.dados(d.score, grupo); P.alfa(1);

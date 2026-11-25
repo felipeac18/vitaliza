@@ -83,3 +83,143 @@ python qa\captura_ensaio.py       # ensaio de vídeo: 10 s da régua → qa\ensa
 - Contadores: a contagem termina dentro do passo (`ctx.fim`), então o repouso mostra o valor exato (a capa parava em 529 em vez de 549).
 - Formatos novos: `pctl` (percentil sem %), `x2`; valor negativo em R$ sai como "−R$ 56,6 mil".
 - Lição: importar `src/vitaliza` no build trocou o pacote `vitaliza` do app no meio do script e zerou o prompt do cliente-fio. Isole imports de pacotes homônimos e limpe `sys.modules`.
+
+## Vídeos-aula (fase 4): motor e fatia 3.3
+- Dados (§6 da ARQUITETURA): `dados/montar_dados_aulas.py`, chamado no fim do `montar_dados.py`. Ele grava as derivadas (`deriv.u_rel_desafio_mensal`, `n_estados_payoff`, `n_features_producao`, `matriz_t_star_soma_brl`, `dias_campanha`, `c1/c2/c3.*`, `arvore.*`) e os binários `campanha.bin`, `teste_feat.bin` e `clusters.bin`, além de `series.didaticos` (sigmoide, árvore, floresta, boosting: ilustração, nunca "modelo de produção"). Seções novas em `SECOES`: clusters, texto e treino_final. Formatos novos na tela: `intf`, `brla`, `brl2a`, `usd2`.
+- Motor: `nucleo/aula.js`. Cada capítulo tem um cartão de 2,5 s; o áudio começa no fim do cartão. Os trechos seguem os tempos reais (`Video_Explicativo/s10/tempos/<cap>.json`; sem eles, o `montar.py` estima pelas palavras). Quando a cena muda, há uma viagem de 1,6 s. O passo da cena roda 1,25× mais lento e segura no fim, com respiro e deriva. O passo `p` na n-ésima vez em que aparece no capítulo usa `p.n`, se a cena o tiver (é assim que a `formula` encadeia "moeda cai", "pilha cai", "balança despenca"). No máximo 3 rótulos na tela; há cartão "e daí?" e cartão do próximo capítulo.
+- `python montar.py --aula 3 --cap 3.3` gera `saida/aula3.html`, com o mesmo empacotamento offline dos decks. Espaço toca e setas pulam 5 s, para conferir no navegador.
+- Captura: `Video_Explicativo/s10/tools/capturar_aula.py --aula 3 --cap 3.3` (30 qps, JPEG por pipe para H.264 CRF 16, cache por hash do HTML + tempos). `--amostras N` faz a prancha.
+- Cena nova `formula` (3.2/3.3): duas balanças (custo × ganho e falso positivo × falso negativo; o cupom com resgate e ganho extra); régua curta com C1 e C2 dos dois lados do vidro Sol; portão com fresta para a perda por FN. Mapeamento no cabeçalho do arquivo.
+- Lição: um passo que "segura no fim" cai no início do passo seguinte (t = fim = início do próximo) e troca a fase da cena; agora o tempo para em `fim − 1 ms`. Um DOM criado pela cena precisa de `visibility: inherit`, nunca `visible`, ou vaza para as outras cenas.
+
+### Iteração 2 da fatia 3.3 (diretrizes do coordenador) · valem para TODAS as cenas de vídeo
+- **Grade fixa do quadro** (`css/aula.css`, `nucleo/aula.js`): topo-esquerdo = "Aula N · cap" + título (persistente); palco 3D à esquerda
+  (centro jx 0,345 / jy 0,53); coluna de texto à direita (600 px) com ≤ 3 rótulos do roteiro em fluxo (nunca se sobrepõem; antigos a 45%)
+  e `VTZ.aulaZona` livre para a cena; frase-chave (`entende` do roteiro) no terço inferior só nas falas LENTO.
+- **Rótulos presos ao 3D**: no máximo 2 por passo; `semColisao()` empurra o de baixo e impede entrar na coluna/topo.
+  Projetar só depois de `cam.updateMatrixWorld()` (senão usa a câmera do quadro anterior: bug visto ao pular no tempo).
+- **Auto-fit**: a cena expõe `caixa(t)` (Box3 local do que importa no passo); `enquadrar()` projeta os 8 cantos numa câmera de teste e
+  itera distância + alvo até a caixa ocupar ~78% do palco. Transição entre fases da mesma cena = interpolar as caixas; entrando por
+  viagem (`VTZ.fala.viagem`) não interpola.
+- **Rota** a 6% durante o capítulo; sobe (seno) só nas viagens. **Acabamento**: fundo radial mais claro no centro do palco, 'piso' radial
+  que segue o alvo, luz chave + contraluz frio, emissivo baixo (volume), sombras de contato (`S.sombra`) sob balanças, pilares, moedas.
+- **Fórmula sincronizada**: `VTZ.fala = {texto, u}` (texto real do tempos\<cap>.json; u = fração da fala); o termo destacado é a última
+  menção já dita (posição ≈ u × caracteres). Aproximação boa sem timestamps por palavra.
+- **Matriz de confusão (aula)**: `matrizAula()` em confusao.js: grade 2×2 escrita no piso (canvas → textura; eixos "o modelo disse:
+  desafio/cupom" × "aconteceu: saiu/ficou"; cada célula com código, contagem reescalada ao P1 e R$); pilares de R$ dentro das células
+  (verde ganho, coral perda; 1 u = R$ 320), depois viajam e empilham: verdes somam, corais descontam do topo, sobra a soma (único rótulo 3D).
+- Lição: chaves de número SEMPRE literais em `VTZ.num('...')` (montar.py só embute o que acha por regex; chave montada por concatenação = 0).
+- Iteração 3: balança corrigida (o lado mais pesado DESCE: `rotation.z > 0` levanta o prato da direita, então `inclina()` é negativo
+  quando R > L); coluna não repete o rótulo preso ao 3D (substituições em `dados/rotulos_aula.json`, chave = id do trecho);
+  `formula.js` tinha `n('chave')` (apelido de VTZ.num) → montar.py não embutia e a cena usava o valor-padrão. Proibido apelidar VTZ.num.
+
+## Guia de cena para vídeo (para qualquer agente que escreva cena de vídeo-aula)
+Leia antes: este LEIA-ME (mapeamento por cena), `Video_Explicativo\s10\ARQUITETURA.md` §3–§5, o roteiro `roteiros\aulaN.json`
+(campos `cena.id`, `cena.passo`, `movimento`, `entende`, `rotulos`). Referências prontas: `scenes/formula.js` (balanças, fórmula
+sincronizada) e `matrizAula()` em `scenes/confusao.js` (grade no piso, pilares, empilhar).
+
+**1. Template mínimo** (`scenes/<id>.js`, ≤ 200 linhas, sem dependência fora do núcleo):
+```js
+/* <id>.js · Aula X (caps). O espectador entende: "...". Mapeamento: 1 ponto = ..., altura = ..., cor = ... (literal!) */
+(function () {
+  const VTZ = window.VTZ, T = window.THREE;
+  VTZ.cenas.<id> = function (ctx) {
+    const S = VTZ.sol, g = ctx.grupo, C = VTZ.COR;                // g = grupo da cena (já na parada); coordenadas LOCAIS
+    const passos = [{ id: 'passo.1', dur: 2400 }, { id: 'passo.2', dur: 2000 }]; // 'passo.n' = n-ésima vez que o roteiro usa o passo
+    let t0 = 0; passos.forEach((p) => { p.ini = t0; t0 += p.dur; p.fim = t0; }); const u = VTZ.passos(passos);
+    const v = VTZ.num('chave.literal.do.results', 0);             // SEMPRE literal (montar.py embute por regex); nunca apelidar
+    // ... sólidos (S.pilar, S.vidro, S.pino, S.sombra) e quadros do pelotão (VTZ.Q + VTZ.noMundo(ctx, q...))
+    const cam = { alvo: [0, 0, 0], elev: 40, azim: -4, dist: 300, fov: 30 };
+    passos.forEach((p) => (p.cam = cam));
+    return {
+      id: '<id>', prova: 'frase que a cena prova', passos, cam: () => cam,
+      seek(t) { /* FUNÇÃO PURA de t: nada de estado entre chamadas, nada de Date/Math.random; u(t,'passo.1','chegada') ∈ [0,1] */ },
+      caixa(t) { return new T.Box3(new T.Vector3(x0, 0, z0), new T.Vector3(x1, y1, z1)); }, // o que importa NESTE passo (local)
+      ancoras() { return { nome: new T.Vector3(...).add(ctx.origem) }; },                    // ≤ 2 rótulos presos ao 3D
+    };
+  };
+})();
+```
+**2. Grade do quadro (fixa, já no núcleo):** topo-esquerdo = capítulo + título; palco 3D à esquerda (centro jx 0,345 / jy 0,53,
+x ≤ 1.300 px); coluna direita (600 px) = rótulos do roteiro (≤ 3, em fluxo, antigos a 45%) + `VTZ.aulaZona` (livre p/ a cena);
+terço inferior = frase-chave (`entende`) só nas falas LENTO; cartões e-daí/ponte no rodapé. A cena não desenha nada nessas zonas.
+**3. Rótulos:** presos ao 3D só o NOME/valor do objeto (≤ 2 por passo; `semColisao` resolve choque e afasta da coluna). A coluna
+ACRESCENTA a leitura ("60 para 1 → aqui pesa o recall"); se o roteiro repetir o rótulo preso, substitua em `dados/rotulos_aula.json`.
+Mínimo 30 px. Eixos e legendas de grade vão ESCRITOS no piso (canvas → textura, ver `matrizAula`), não como caixas flutuando.
+**4. Auto-fit:** `caixa(t)` em coordenadas locais; o núcleo itera distância + alvo até ocupar ~78% do palco. Entre fases da mesma
+cena, interpole as caixas no 1º passo da fase nova (não se `VTZ.fala.viagem`). Câmera: azim pequeno (|azim| ≤ 6) para não entortar grades.
+**5. Chão/luz/cor:** o núcleo põe fundo radial, piso claro sob o alvo, luz chave + contraluz; a cena põe `S.sombra(r)` sob todo
+objeto apoiado ou pendurado, usa emissivo baixo (0,14) para dar volume e cores com função: verde = ganho/age, coral = perda/saiu,
+Sol = cupom/corte, azul-dinheiro = R$, cinza = neutro. Física coerente (o mais pesado desce; o maior é mais alto).
+**6. Fala:** `VTZ.fala = {texto, u, passo, viagem}` dá o texto real e a fração falada do trecho atual (destaque sincronizado).
+Números ditos têm instante exato em `tempos\<cap>_palavras.json` (alinhar_palavras.py), se precisar de precisão maior.
+**7. Movimento:** o passo roda 1,25× mais lento e segura no fim; nada parado > 4 s → dê "vida" no hold (oscilação, respiro, deriva).
+
+**Checklist de aceite (por capítulo)**
+1. `python montar.py --aula N --cap X` → "faltantes: nenhuma" e nenhum `n(`/apelido de VTZ.num (grep).
+2. Prancha: `python s10\tools\capturar_aula.py --aula N --cap X --amostras 24` → `video\prancha_X.png`, "erros: []". Olhar: grade
+   respeitada, nada fora do palco, ≤ 2 rótulos 3D sem sobrepor, coluna sem repetir, objetos ocupando 60–75% do palco, física certa.
+3. Captura: `capturar_aula.py --aula N --cap X` (cache por hash). `ffmpeg -i video\X.mp4 -vf freezedetect=n=0.001:d=4 -map 0:v -f null -`
+   → nenhum `freeze_start`.
+4. Final com áudio: `python s10\tools\montar_video.py --aula N --cap X` → `video\X_final.mp4`.
+5. Registrar neste LEIA-ME o mapeamento da cena (1 linha) e 1 lição.
+
+## Divisão das 16 cenas novas restantes (3 lotes; nenhum arquivo em dois lotes)
+Regra: cada lote só edita os SEUS `scenes/*.js`. Núcleo (`nucleo/*`, `css/*`, `montar.py`, `_comum.js`, `dados/*`) e todas as cenas
+já existentes são do lote A; quem precisar de mudança ali pede ao lote A (não edita). Capítulo fecha quando todas as suas cenas estão prontas.
+- **Lote A (Opus, este agente) · difícil + núcleo:** `sorteio`, `payoff`, `calibracao`, `app_ao_vivo` (+ capturas do app, §3.5);
+  núcleo: slides 2D no modo aula (`esteira`, `dobras`+`cortes`, `prompt`, `planta`, `neblina`), passos novos de `largada`, `duas_portas`,
+  `regua` (`publicos`), `formula` (3.2), `confusao` (2.4/2.6), demais cenas reaproveitadas.
+  Capítulos: 1.1, 1.4, 1.5, 2.1, 2.4, 2.5, 2.6, 2.7, 3.1, 3.2, 3.4, 3.5, 3.6, 4.2, 4.3, 4.6 (+ montagem das 4 aulas).
+- **Lote B (Sonnet) · didáticos do modelo:** `clusters`, `variaveis`, `sigmoide`, `arvore`, `floresta`, `boosting`.
+  Capítulos: 1.6, 2.2, 2.3.
+- **Lote C (Sonnet) · dados, decisão e defesa:** `faxina`, `texto_imagem`, `entregaveis`, `driver`, `poder`, `defesa`.
+  Capítulos: 1.2, 1.3, 1.7, 4.1, 4.4, 4.5.
+
+## Lote C (cenas de vídeo): faxina, texto_imagem, entregaveis, driver, poder, defesa
+Mapeamento (1 linha por cena; detalhe no cabeçalho de cada `scenes/*.js`):
+- `faxina` (1.3): bloco = arquivo (altura = √linhas, contador = linhas conferidas); nuvem cinza = 14.753 ativos + 60 pessoinhas Sol = contas internas que saem; barras = hora média do treino por fonte (Garmin desliza 14,6 → 12,3 h); 44 pontos pulam o muro do corte e voltam; fichas de grafia se fundem; pares de pontos = treino duplicado e curva de pares × janela; foto × fita de eventos; 4 marcos com o visto.
+- `texto_imagem` (1.7): frase com evento e data → linha do tempo coral; 5 raias (comprimento = acerto em 50 textos, etiqueta = custo/mil), selo "empate"; cartão de C1; mapa de calor (ilustração) → pixels em potes → dispersão (ρ) → IC do ganho de AUC inclui zero e a imagem é barrada.
+- `entregaveis` (1.2, 4.5): cartão = entrega; faixa = trilha; fio = "só cita" (aponta o dono); bloco results.json com pulsos descendo; 4.5: a Apresentação abre em T1–T8 com o capítulo que explica cada uma.
+- `driver` (4.1): cartão com afirmação/métrica/"refuta se" → DiD (cinza demais × Sol Estúdio, tracejado = onde estaria se a hipótese valesse; distância = efeito) → carimbo → fichas de playbook → envelope.
+- `poder` (4.4): curvas (erro-padrão = MDE do ciclo ÷ 2,8) que estreitam a cada ciclo; área verde = poder; régua do MDE × seta do efeito esperado; 283 pontos do E1; cartões E1–E5; holdout 3D (1 ponto = 1 assinante); portões adota/abandona/continua; KPIs com meta, gatilho e semáforo.
+- `defesa` (4.5): 6 cartões (azul negócio, verde tecnologia) viram, crescem em painel e o número da resposta se desenha; ao fim os seis ficam com o número em marca-texto Sol.
+Lições:
+- Cena de painel (canvas → textura deitada no piso, `VTZ.cartaz`, chave de redesenho = estado quantizado) deu o melhor custo/benefício; fonte no canvas precisa de ≥ 50 px por unidade de 5 px/u para chegar a ~30 px na tela. Cartões com texto demais ficam ilegíveis quando há 3+ na tela: use modo compacto (nome + 1 linha).
+- `passo.n` por trecho (um passo por trecho do roteiro, duração = 0,9 × (trecho ÷ 1,25)) mantém o movimento sincronizado; se a narração for regerada, atualizar os vetores de duração no topo de cada cena.
+- Dependências: `esteira` (1.2, trechos 0–6) é do lote A; sem ela o início do 1.2 fica vazio.
+
+## Lote A (vídeo): núcleo + cenas (25/11)
+- **Cenas de vídeo** ficam em `VTZ.cenasAula.<id>` (arquivos `scenes/v_<id>.js` ou cena nova só de vídeo); `deck.js` usa a de vídeo quando
+  `body.aula`; os decks não mudam. Cenas do deck reaproveitadas viram *wrappers* (`v_regua`, `v_conta`, `v_valor_risco`): os passos do deck
+  ficam no começo da linha do tempo e os de vídeo vêm depois (o `seek` delega ao deck com o tempo mapeado).
+- **Resolução de passo** (aula.js): `passo@cap.n` → `passo@cap` → `passo.n` → `passo`; passo único usado em m trechos é **fatiado** (cada
+  trecho toca a sua fatia, nunca repete do zero). Capítulos que dividem uma cena usam `@cap` para não brigar (ex.: `regua@2.4.1`).
+- **Auto-fit automático** para cenas do deck sem `caixa(t)`: mede pontos + sólidos visíveis no FIM de cada passo (cache) e interpola.
+- **2D** (`nucleo/aula2d.js`): `VTZ.d2(ctx)` dá o palco 2D (1228×830, só na área do palco) com `el/svg/mostra/pos/txt`; `VTZ.av` dá
+  `caixa`, `cam`, `sprite` (texto 3D que é parte do objeto), `placa` (≤ 2 presas ao 3D), `grade` de 100 pessoinhas.
+- **Dados novos**: `series.payoff_matriz` (4 × 27), `series.holm` (30 comparações), `campanha.bin` embutido quando há `sorteio`,
+  capturas reais do app (`s10/tools/capturar_app.py` → `dados/app_capturas/*.webp` + `regioes.json`, embutidas quando há `app_ao_vivo`).
+- **Captura**: um HTML por capítulo (`saida/aulaN_<cap>.html`); trava de GPU em `video/.captura_lock_1|2` (no máximo 2 capturas na
+  máquina, todos os lotes); `montar_video.py --aula N --cap X` faz o mix (lead 2,5 s, cartões do e-daí e da ponte) e o `X_final.mp4`.
+- Lições: (1) a coluna (`VTZ.aulaZona`) só existe depois das cenas: anexar no 1º `seek`; o núcleo esconde a zona a cada quadro e a cena
+  ativa reacende a sua. (2) Rótulo de cena que repete a coluna é ruído: pino numerado no palco, nome na coluna. (3) Nunca inventar
+  texto explicativo que não está nos resultados (ex.: "o teste que resolve cada limite"): se a chave não existe, a cena não diz.
+
+## Lote B (didáticos do modelo): clusters (1.6), variaveis (2.2), sigmoide, arvore, floresta, boosting (2.3)
+Todas rodam em escala K = 0,5 (um grupo interno `gs` + quadros do pelotão × K): com a câmera mais perto a névoa não escurece; `caixa(t)` devolve a caixa × K e interpola entre fases.
+Dados por `dados-clusters` (clusters.bin) e `dados-feat` (teste_feat.bin), embutidos pelo `montar_aula`. HUD: "ilustração com N variáveis" (nunca "modelo de produção").
+| Cena | Mapeamento (1 linha) |
+|---|---|
+| `clusters` | 1 ponto = 1 assinante, posição = PCA 2D das 8 medidas, cor = grupo do k-means; pino = centro (anda a cada iteração); barra = silhueta por k; disco = persona (área = pessoas); mosaico = 11 segmentos (área = pessoas) |
+| `variaveis` | cartão com 26 casinhas = a ficha de C1; bandeja = família (azul calendário, verde comportamento, sol texto, roxo pagamento); ficha caída = 1 variável; vidro = regra de entrada; ficha cinza = o que nunca entra |
+| `sigmoide` | 1 ponto = 1 cliente do teste; x = dias ativos; alto = saiu; curva S = probabilidade; barra = peso; marcador = a soma |
+| `arvore` | plataforma = nó (largura ∝ pessoas), vidro = pergunta, barra = mistura 2p(1−p), cor da folha = taxa de saída; esfera sol = cliente do futuro |
+| `floresta` | árvore pequena = 1 de 30; pilha ao pé = saco de pessoas sorteadas; leque = variáveis sorteadas; esfera = nota dada a C1; marcador sol = média |
+| `boosting` | ponto sol = alvo ilustrativo por faixa de dias; linha = previsão após k árvores; haste coral = erro que sobrou; vale = perda; botão = hiperparâmetro |
+- Lições: (1) a escala importa mais que o enquadramento: cena com 300+ unidades dá câmera longe e névoa; projetar em K = 0,5 resolveu o brilho. (2) Em `seek` "já começou" (`u > 0`) fica verdadeiro para sempre: para exclusividade use janela de tempo (`t >= ini && t < fim`). (3) Passo que anima só no início deixa o quadro parado: espalhe os eventos pela duração do trecho (`dur` ≈ trecho ÷ 1,25 × 0,93). (4) Sprite de texto vazio com borda vira retângulo fantasma. (5) Os dados reais do 1D (dias ativos) são quase planos: o alvo do boosting é ilustrativo e o HUD diz isso. (6) Coluna: `dados/rotulos_aula.json` do 1.6.17/1.6.18 acrescenta % da base e a regra de cada segmento (o nome fica no palco).
+- **Aulas completas**: `python s10/tools/montar_video.py --aula N --completa` → abertura 4 s (cartão com "Narração gerada por IA (voz
+  sintética)", zoom lento) + capítulos `_final` + fecho 4 s; loudnorm em 2 passadas na aula inteira (−14 LUFS, TP −2 → ≤ −1 após AAC);
+  H.264 CRF 20 + AAC 192k + faststart + capítulos embutidos + `_capitulos.txt`; QA (duração, LUFS/TP, freezedetect, blackdetect, A/V nas
+  emendas, prancha de 24 quadros). Trilha entre capítulos: cada mix já faz fade-out 3 s / fade-in 1,5 s; não há sobreposição para manter
+  o A/V exato. Lição: no CRF 20 a deriva sutil some; gráficos parados precisam de movimento próprio (órbita lenta) para o freezedetect.
