@@ -12,7 +12,7 @@ Somente leitura em src/, notebooks/, outputs/, app/.
 
 Lições (S10): (1) nomes de intervalo não podem parecer célula (v1, v2): usar prefixo; (2) manter o Excel centrado no Base e
 deixar só a reversão no seletor evita checks que quebram; (3) validar com `formulas` leva ~20 s e dispensa o Excel;
-(4) o custo dos falsos positivos do cupom no Excel usa 'clientes por onda' e difere até 3% do Python, que reescala a dobra.
+(4) o custo dos falsos positivos do cupom no Excel usa 'clientes por ciclo' e difere até 3% do Python, que reescala a dobra.
 """
 from __future__ import annotations
 
@@ -232,6 +232,9 @@ def pr(rotulo, nm, valor, unid, fonte, tipo, fmt, tri=None, tri_nome=None, tri_f
 P = lambda k, f="valor": PREM[k][f]  # noqa: E731
 PF = lambda k, n: PREM[k]["faixa"][n]  # noqa: E731
 CAMP = R["campanha"]
+RV = R["roi_v2"]
+RV_PR = {x["nome"]: x for x in R["roi_v2"]["premissas"]}
+RV_PHIA = R["roi_v2"]["phi_anual"]
 
 pr_sec("1 · Preços, taxas e custo de servir")
 pr("Preço do plano mensal", "preco_mensal", P("preco_mensal"), "R$/mês", "Enunciado p.6 (Preço e receita): R$ 39,90 desde 01/03/2026", "Enunciado", BRL)
@@ -287,6 +290,8 @@ pr_tri("Efeito do desafio no anual ativo", "ef_aa", (PF("uplift_anual_ativo_desa
 pr("Taxa de saída do controle · anual ativo", "ctl_a", PREM["uplift_anual_ativo_desafio"]["taxa_controle"], "fração em 60 dias", "Campanha 10/08: controle do estrato anual ativo", "Campanha", PCT2)
 pr_tri("Efeito extra do cupom sobre o desafio (mensal)", "ef_cd", (PF("uplift_cupom_menos_desafio_mensal", "pessimista"), PF("uplift_cupom_menos_desafio_mensal", "base"), PF("uplift_cupom_menos_desafio_mensal", "otimista")),
        "fração (p.p./100)", "Campanha 10/08: cupom − desafio (IC95% da diferença, não do cupom contra o controle)", PCT2)
+pr_tri("Efeito do e-mail de religamento no R ativo (absoluto, p.p./100)", "ef_R", (RV_PR["uplift_email_R"]["faixa"][0], RV_PR["uplift_email_R"]["valor"], RV_PR["uplift_email_R"]["faixa"][1]),
+       "fração (religamento)", "Campanha 10/08: religamento_desligados_desafio (efeito e IC95%; n.s.); o E4 mede com dado. Vale só para o bloco R4 (e-mail no R ativo)", PCT2)
 pr_tri("Uplift relativo do desafio · mensal (u_D)", "u_D", ("=-INDEX(ef_md_3,1)/ctl_m", "=-INDEX(ef_md_3,2)/ctl_m", "=-INDEX(ef_md_3,3)/ctl_m"), "fração do churn evitada",
        "Conta: −efeito ÷ taxa do controle (parte da saída esperada que o contato evita)", PCT1, tipo="Calculada")
 pr_tri("Uplift relativo EXTRA do cupom (Δu)", "du_extra", ("=-INDEX(ef_cd_3,1)/ctl_m", "=-INDEX(ef_cd_3,2)/ctl_m", "=-INDEX(ef_cd_3,3)/ctl_m"), "fração do churn evitada",
@@ -302,6 +307,23 @@ pr("Persistência φ", "phi", P("persistencia_phi"), "fração do efeito de 51 d
    tri=(PF("persistencia_phi", "pessimista"), "=B{r}", PF("persistencia_phi", "otimista")), tri_nome="phi_3")
 ws[f"G{LINHA_PR[0]}"].value = f"=B{LINHA_PR[0]}"
 calc(ws[f"G{LINHA_PR[0]}"], N2)
+pr("Persistência φ do anual", "phi_anual", RV_PHIA["base"], "fração do efeito de 51 dias", "[H] decisão 102: base = φ do mensal (sem dado para diferenciar); pessimista = φ × 60 ÷ dias até a renovação mediana; otimista 1", "[H]", N2,
+   tri=(None, None, RV_PHIA["otimista"]), tri_nome="phi_a_3")
+ws[f"F{LINHA_PR[0]}"].value = f"=B{LINHA_PR[0]}*cadencia_dias/mediana_dias_p2"
+calc(ws[f"F{LINHA_PR[0]}"], N2)
+ws[f"G{LINHA_PR[0]}"].value = f"=B{LINHA_PR[0]}"
+calc(ws[f"G{LINHA_PR[0]}"], N2)
+pr("Cadência do ciclo", "cadencia_dias", 60, "dias", "[H] decisão 100: cada cliente elegível recebe o ciclo a cada 60 dias, casando com a janela do rótulo e do uplift", "[H]", N0)
+pr("Meses por ciclo", "meses_ciclo", RV_PR["meses_por_ciclo"]["valor"], "meses", "Operação em duas metades mensais por hash; mês em regime = ciclo ÷ 2", "[H]", N0)
+pr("Janela medida do uplift", "janela_medida_dias", 51, "dias", "Campanha 10/08 a 30/09 (51 dias)", "Campanha", N0)
+pr("Mediana de dias até a renovação · P2", "mediana_dias_p2", RV_PHIA["mediana_dias_ate_renovacao_P2"], "dias", "Dado: results.json roi_v2.phi_anual", "Dado", N0)
+pr("Fator da janela do uplift (51 × 60 dias)", "fator_janela", 1.0, "×", "[H] 1 = o efeito medido em 51 dias vale para os 60; pessimista 51÷60, otimista 60÷51 (sensibilidade declarada, decisão 103)", "[H]", N3,
+   tri=(None, None, None), tri_nome="fj_3")
+ws[f"F{LINHA_PR[0]}"].value = "=janela_medida_dias/cadencia_dias"
+ws[f"G{LINHA_PR[0]}"].value = f"=B{LINHA_PR[0]}"
+ws[f"H{LINHA_PR[0]}"].value = "=cadencia_dias/janela_medida_dias"
+for cc in "FGH":
+    calc(ws[f"{cc}{LINHA_PR[0]}"], N3)
 pr("Churn mensal do retido k", "k_churn", P("churn_pos_retencao_k"), "fração por mês", "[H] ancorado em backtest.taxa_base.P1.taxa_controle_ipw (2 meses → mensal)", "[H]", PCT2,
    tri=(PF("churn_pos_retencao_k", "pessimista"), None, PF("churn_pos_retencao_k", "otimista")), tri_nome="k_3")
 ws[f"G{LINHA_PR[0]}"].value = f"=B{LINHA_PR[0]}"
@@ -322,6 +344,7 @@ pr("Reserva de resgate no orçamento", "resgate_reserva", P("resgate_reserva_orc
 pr("Tolerância do payback", "tol_payback", 0.005, "R$", "Convenção de roi.py (payback_v2): primeiro mês com acumulado ≥ −R$ 0,005", "[H]", "0.000")
 
 pr_sec("5 · Custos de IA: tokens e infraestrutura")
+pr("Ciclos máximos do experimento", "max_ciclos", 12, "ciclos", "results.json experimentos_v2.convencoes.max_ondas (limite de ciclos para concluir)", "Dado", N0)
 pr("Mensagens por contato (principal + alternativa)", "msgs_contato", 2, "mensagens", "results.json genai.pregeracao: versão principal + alternativa por contato", "Dado", N0)
 pr("Mensagens extras por WhatsApp ou ligação do CS", "msgs_extra", 1, "mensagens", "results.json genai.pregeracao: +1 mensagem/roteiro por canal extra", "Dado", N0)
 pr("Custo médio por mensagem (tokens de entrada + saída, com verificador)", "custo_msg_usd", R["genai"]["custo"]["por_mensagem_usd"], "US$/mensagem",
@@ -370,7 +393,7 @@ linhas_lt = [
     ("rec_a", "Receita líquida do anual por mês", "R$/mês", "preço anual ÷ 12 × (1 − taxa)", BRL, lambda c, i: f"=preco_anual/meses_ano*(1-{c}{{taxa}})", None),
     ("marg_a", "Margem mensal do anual", "R$/mês", "receita líquida − custo de servir", BRL, lambda c, i: f"={c}{{rec_a}}-custo_servir", None),
     ("ltv_a", "LTV de 12 meses · anual", "R$", "margem × 12 × (1 − religamento)  [um ciclo]", BRL, lambda c, i: f"={c}{{marg_a}}*MIN(horizonte,meses_ano)*(1-religamento)", None),
-    ("v_a", "Valor de reter (V) · anual", "R$", "V = φ × LTV", BRL, lambda c, i: f"=phi*{c}{{ltv_a}}", None),
+    ("v_a", "Valor de reter (V) · anual", "R$", "V = φ do anual × LTV", BRL, lambda c, i: f"=phi_anual*{c}{{ltv_a}}", None),
 ]
 # vetor do mix (horizontal) para SUMPRODUCT
 put(ws, f"A{rch + 1}", "Mix de canal (peso)", f_base)
@@ -430,12 +453,12 @@ imprimir(ws, "4:4")
 # ======================================================================================================================
 ws = ws_bs
 titulo(ws, "Base agregada da carteira de 30/09", "Dado: 241 grupos de bloco × canal extra × acima de t* × plano × canal × mês da renovação "
-       "(results.json roi_v2.carteira_agregada). Só n e Σp são valores; o resto de cada linha é fórmula.", 29)
+       "(results.json roi_v2.carteira_agregada). Só n e Σp são valores; o resto de cada linha é fórmula.", 32)
 AG = pd.DataFrame(R["roi_v2"]["carteira_agregada"])
 HB = 5
 cols = ["Bloco", "Canal extra", "Acima de t*", "Plano", "Canal", "Mês renov.", "n", "Σp (saída esperada)", "Contatado", "Receita líq./mês", "Margem/mês", "LTV", "V = φ×LTV",
         "Uplift u", "Saídas evitadas", "Benefício", "Benef. se cupom", "E-mail+push", "WhatsApp", "CS", "Cupom", "Fadiga", "Lucro", "Σp×LTV", "Σp×margem",
-        "φ×(1−rel)×Σp", "Entrada anual/u", "Servir anual/u", "Fim da janela"]
+        "φ×(1−rel)×Σp", "Entrada anual/u", "Servir anual/u", "Fim da janela", "Mês efetivo", "Retidos persistentes", "Σp sem contato (cobertura)"]
 cab(ws, HB, cols, h=42)
 r1, r2 = HB + 1, HB + len(AG)
 for i, row in enumerate(AG.itertuples(index=False)):
@@ -451,57 +474,61 @@ for i, row in enumerate(AG.itertuples(index=False)):
     for c in "ABCDEFGH":
         inp(ws[f"{c}{r}"])
     F = {
-        "I": f'=IF(OR(A{r}="D1",A{r}="C1",A{r}="D2"),1,0)',
+        "I": f'=IF(OR(A{r}="D1",A{r}="C1",A{r}="D2",A{r}="R4"),1,0)',
         "J": f'=IF(D{r}="anual",preco_anual/meses_ano,preco_mensal)*(1-INDEX(lt_taxa,MATCH(E{r},lt_chaves,0)))',
         "K": f"=J{r}-custo_servir",
         "L": f'=IF(D{r}="anual",(1-religamento)*K{r}*MIN(horizonte,meses_ano),K{r}*meses_mensal)',
-        "M": f"=phi*L{r}",
-        "N": f'=IF(OR(A{r}="D1",A{r}="H1"),INDEX(u_D_3,cen_idx),IF(A{r}="C1",INDEX(u_C_3,cen_idx),IF(OR(A{r}="D2",A{r}="H2"),INDEX(u_A_3,cen_idx),0)))',
-        "O": f"=N{r}*H{r}",
+        "M": f'=IF(D{r}="anual",phi_anual,phi)*L{r}',
+        "N": f'=fator_janela*IF(OR(A{r}="D1",A{r}="H1"),INDEX(u_D_3,cen_idx),IF(A{r}="C1",INDEX(u_C_3,cen_idx),IF(OR(A{r}="D2",A{r}="H2"),INDEX(u_A_3,cen_idx),0)))',
+        "O": f'=IF(A{r}="R4",INDEX(ef_R_3,cen_idx)*fator_janela*G{r},N{r}*H{r})',
         "P": f"=O{r}*M{r}",
-        "Q": f'=IF(AND(OR(A{r}="D1",A{r}="C1",A{r}="H1"),C{r}="sim"),INDEX(u_C_3,cen_idx)*H{r}*M{r},0)',
+        "Q": f'=IF(AND(OR(A{r}="D1",A{r}="C1",A{r}="H1"),C{r}="sim"),fator_janela*INDEX(u_C_3,cen_idx)*H{r}*M{r},0)',
         "R": f"=I{r}*G{r}*(custo_email+custo_push)",
         "S": f'=IF(B{r}="whatsapp",G{r}*custo_whatsapp,0)',
         "T": f'=IF(B{r}="ligacao_cs",G{r}*custo_cs,0)',
         "U": f'=IF(A{r}="C1",G{r}*resgate*custo_cupom,0)',
         "V": f'=G{r}*fadiga*(I{r}+IF(B{r}<>"nenhum",1,0))',
         "W": f"=IF(I{r}=1,P{r}-R{r}-S{r}-T{r}-U{r}-V{r},0)",
-        "X": f"=H{r}*L{r}",
-        "Y": f"=H{r}*K{r}",
-        "Z": f'=IF(AND(D{r}="anual",I{r}=1),H{r}*phi*(1-religamento),0)',
+        "X": f'=IF(A{r}="R4",G{r},H{r})*L{r}',
+        "Y": f'=IF(A{r}="R4",G{r},H{r})*K{r}',
+        "Z": f'=IF(AND(D{r}="anual",I{r}=1),IF(A{r}="R4",G{r},H{r})*phi_anual*(1-religamento),0)',
         "AA": f"=Z{r}*J{r}*meses_ano",
         "AB": f"=Z{r}*custo_servir",
-        "AC": f"=F{r}+meses_ano",
+        "AC": f"=AD{r}+meses_ano",
+        "AD": f'=IF(A{r}="R4",MAX(F{r},1),F{r})',
+        "AE": f'=I{r}*O{r}*IF(D{r}="anual",phi_anual,phi)',
+        "AF": f'=IF(AND(I{r}=1,A{r}<>"R4"),H{r},0)',
     }
     fm = {"I": N0, "J": BRL, "K": BRL, "L": BRL, "M": BRL, "N": PCT1, "O": N3, "P": BRL, "Q": BRL, "R": BRL, "S": BRL, "T": BRL, "U": BRL, "V": BRL,
-          "W": BRL, "X": BRL, "Y": BRL, "Z": N4, "AA": BRL, "AB": BRL, "AC": N0}
+          "W": BRL, "X": BRL, "Y": BRL, "Z": N4, "AA": BRL, "AB": BRL, "AC": N0, "AD": N0, "AE": N3, "AF": N3}
     for c, f in F.items():
         calc(ws[f"{c}{r}"], fm[c]).value = f
-for nm_, col in [("bloco", "A"), ("extra", "B"), ("acima", "C"), ("plano", "D"), ("canal", "E"), ("mr", "F"), ("n", "G"), ("p", "H"), ("ct", "I"), ("v", "M"),
+for nm_, col in [("bloco", "A"), ("extra", "B"), ("acima", "C"), ("plano", "D"), ("canal", "E"), ("mr", "AD"), ("n", "G"), ("p", "H"), ("ct", "I"), ("v", "M"),
                  ("evit", "O"), ("benef", "P"), ("benefc", "Q"), ("cemail", "R"), ("cwa", "S"), ("ccs", "T"), ("ccup", "U"), ("fad", "V"), ("lucro", "W"),
-                 ("spl", "X"), ("spm", "Y"), ("inflow", "AA"), ("servir", "AB"), ("mrend", "AC")]:
+                 ("spl", "X"), ("spm", "Y"), ("inflow", "AA"), ("servir", "AB"), ("mrend", "AC"), ("ret", "AE"), ("psc", "AF")]:
     nome(f"b_{nm_}", ws, f"{col}{r1}:{col}{r2}")
-larguras(ws, {c: 12 for c in [L(i) for i in range(1, 30)]})
+larguras(ws, {c: 12 for c in [L(i) for i in range(1, 33)]})
 larguras(ws, {"A": 8, "B": 12, "C": 9, "D": 9, "E": 12, "F": 8, "G": 8})
 ws.freeze_panes = f"G{HB + 1}"
 imprimir(ws, f"{HB}:{HB}")
 
 # ======================================================================================================================
-# P&L DA ONDA
+# P&L DO CICLO
 # ======================================================================================================================
 ws = ws_pl
-titulo(ws, "P&L da onda", "Uma onda = 1 mês de contato, desfecho em 60 dias, valor em 12 meses. Só entra a receita de quem fica por causa do "
-       "contato (u × p × V); nunca 100%. Segue o cenário escolhido na Capa.", 12)
+titulo(ws, "P&L do ciclo de 60 dias", "Unidade: o ciclo de 60 dias da carteira inteira (cada cliente elegível recebe o ciclo uma vez a cada 60 dias; desfecho em 60 dias, valor em 12 meses). "
+       "Só entra a receita de quem fica por causa do contato (u × p × V); nunca 100%. O mês em regime é o ciclo ÷ 2. Segue o cenário da Capa.", 12)
 larguras(ws, {"A": 46, "B": 14, "C": 11, "D": 15, "E": 13, "F": 13, "G": 13, "H": 13, "I": 13, "J": 13, "K": 15, "L": 13, "M": 3, "N": 8, "O": 14})
-cab(ws, 5, ["Público · oferta (cobertura)", "Canal extra (teste)", "Clientes", "Benefício incremental", "E-mail + push", "WhatsApp", "Ligação CS", "Cupom", "IA", "Fadiga [H]",
-            "Lucro da linha", "Lucro/cliente", "", "bloco", "extra"], h=34)
-put(ws, "A4", "Receita líquida preservada − custos de caixa − fadiga", f_note)
+cab(ws, 5, ["Público · oferta (cobertura)", "Canal extra (teste)", "Clientes", "Benefício incremental", "E-mail + push", "WhatsApp", "Ligação CS", "Cupom", "IA (2 meses)", "Fadiga [H], não é caixa",
+            "Lucro econômico da linha", "Lucro/cliente", "", "bloco", "extra"], h=34)
+put(ws, "A4", "Receita líquida preservada − custos de caixa − fadiga (econômica)", f_note)
 combos = [("D1", "nenhum", "P1 · desafio (cobertura)", "—"), ("D1", "whatsapp", "P1 · desafio (cobertura)", "WhatsApp (E2)"),
           ("D1", "ligacao_cs", "P1 · desafio (cobertura)", "Ligação do CS (E3)"),
           ("C1", "nenhum", "P1 · cupom (E1-B, acima de t*)", "—"), ("C1", "whatsapp", "P1 · cupom (E1-B, acima de t*)", "WhatsApp (E2)"),
           ("C1", "ligacao_cs", "P1 · cupom (E1-B, acima de t*)", "Ligação do CS (E3)"),
           ("D2", "nenhum", "P2 ativo · desafio (cobertura)", "—"), ("D2", "whatsapp", "P2 ativo · desafio (cobertura)", "WhatsApp (E2)"),
-          ("D2", "ligacao_cs", "P2 ativo · desafio (cobertura)", "Ligação do CS (E3)")]
+          ("D2", "ligacao_cs", "P2 ativo · desafio (cobertura)", "Ligação do CS (E3)"),
+          ("R4", "nenhum", "R ativo · e-mail de religamento (E4)", "—")]
 r = 6
 PL_L0 = r
 for b, e, t1, t2 in combos:
@@ -522,20 +549,18 @@ for b, e, t1, t2 in combos:
     calc(ws[f"L{r}"], BRL).value = f"=IF(C{r}>0,K{r}/C{r},0)"
     r += 1
 PL_L1 = r - 1
-# linhas de IA
 ia_rows = {}
-for key, rot in [("tokens", "IA · tokens (mensagens × custo por mensagem × câmbio)"), ("infra", "IA · infraestrutura (Space: US$/hora × horas × câmbio)"),
-                 ("infer", "IA · inferência do score (LightGBM local)"), ("reserva", "IA · reserva até a linha de GenAI do orçamento")]:
+for key, rot in [("tokens", "IA · tokens (mensagens × custo por mensagem × câmbio)"), ("infra", "IA · infraestrutura (Space: US$/hora × horas × 2 meses × câmbio)"),
+                 ("infer", "IA · inferência do score (LightGBM local, 2 meses)"), ("reserva", "IA · reserva até a linha de GenAI do orçamento (2 meses)")]:
     put(ws, f"A{r}", rot)
     put(ws, f"B{r}", "—", f_note)
     ia_rows[key] = r
     for c in "CDEFGHJ":
         calc(ws[f"{c}{r}"], BRL if c != "C" else N0).value = 0
     calc(ws[f"K{r}"], BRL, True).value = f"=-I{r}"
-    calc(ws[f"L{r}"], BRL).value = None
     r += 1
 PL_TOT = r
-put(ws, f"A{r}", "Total da onda", f_bold, fill=fill_total)
+put(ws, f"A{r}", "Total do ciclo", f_bold, fill=fill_total)
 put(ws, f"B{r}", "", fill=fill_total)
 for c in "CDEFGHIJKL":
     if c == "L":
@@ -544,20 +569,19 @@ for c in "CDEFGHIJKL":
         calc(ws[f"{c}{r}"], N0 if c == "C" else BRL, True).value = f"=SUM({c}{PL_L0}:{c}{r - 1})"
     ws[f"{c}{r}"].fill = fill_total
     ws[f"{c}{r}"].border = Border(top=Side(style="medium", color=ASFALTO), bottom=fio, left=fio, right=fio)
-# IA bloco (detalhe)
 r += 2
-secao(ws, r, "Custo de IA da onda (tokens + infraestrutura), dentro da linha de GenAI do orçamento", 12)
+secao(ws, r, "Custo de IA do ciclo (tokens + infraestrutura, 2 meses), dentro da linha de GenAI do orçamento", 12)
 r += 1
 IA0 = r
-iac = [("n_wa", "Mensagens de WhatsApp (canal extra)", f"=SUMIFS(b_n,b_extra,\"whatsapp\")", N0),
-       ("n_cs", "Atendimentos do CS (canal extra)", f"=SUMIFS(b_n,b_extra,\"ligacao_cs\")", N0),
-       ("n_ct", "Contatados (cobertura)", f"=SUMIFS(b_n,b_ct,1)", N0),
-       ("n_msg", "Mensagens geradas por IA no mês", "=msgs_contato*n_ct_v+(n_wa_v+n_cs_v)*msgs_extra", N0),
-       ("tokens", "Tokens (R$/mês)", "=n_msg_v*custo_msg_usd*mult_tokens*cambio", BRL),
-       ("infra", "Infraestrutura (R$/mês)", "=infra_usd_h*horas_mes*cambio", BRL),
-       ("infer", "Inferência do score (R$/mês)", "=inferencia_brl", BRL),
+iac = [("n_wa", "Mensagens de WhatsApp (canal extra)", "=SUMIFS(b_n,b_extra,\"whatsapp\")", N0),
+       ("n_cs", "Atendimentos do CS (canal extra)", "=SUMIFS(b_n,b_extra,\"ligacao_cs\")", N0),
+       ("n_ct", "Contatados no ciclo (cobertura + E4)", "=SUMIFS(b_n,b_ct,1)", N0),
+       ("n_msg", "Mensagens geradas por IA no ciclo", "=msgs_contato*n_ct_v+(n_wa_v+n_cs_v)*msgs_extra", N0),
+       ("tokens", "Tokens (R$ no ciclo)", "=n_msg_v*custo_msg_usd*mult_tokens*cambio", BRL),
+       ("infra", "Infraestrutura (R$ no ciclo: 2 meses)", "=infra_usd_h*horas_mes*meses_ciclo*cambio", BRL),
+       ("infer", "Inferência do score (R$ no ciclo: 2 meses)", "=inferencia_brl*meses_ciclo", BRL),
        ("calc", "Calculado (tokens + infra + inferência)", "=tokens_v+infra_v+infer_v", BRL),
-       ("linha", "Linha usada no P&L = o maior entre calculado e a linha de GenAI do orçamento", "=MAX(genai_linha,calc_v)", BRL),
+       ("linha", "Linha usada no P&L = o maior entre o calculado e a linha de GenAI do orçamento × 2 meses", "=MAX(genai_linha*meses_ciclo,calc_v)", BRL),
        ("reserva", "Reserva (linha − calculado)", "=linha_v-calc_v", BRL)]
 for i, (k, rot, f, fmt) in enumerate(iac):
     rr_ = IA0 + i
@@ -570,58 +594,75 @@ for i, (k, rot, f, fmt) in enumerate(iac):
             f = f.replace(f"{kk[2:]}_v", f"B{v}")
     calc(ws[f"B{rr_}"], fmt, True).value = f
     nome(f"ia_{k}", ws, f"B{rr_}")
-# amarra as linhas de IA da tabela principal
 ws[f"I{ia_rows['tokens']}"].value = "=ia_tokens"
 ws[f"I{ia_rows['infra']}"].value = "=ia_infra"
 ws[f"I{ia_rows['infer']}"].value = "=ia_infer"
 ws[f"I{ia_rows['reserva']}"].value = "=ia_reserva"
 r = IA0 + len(iac) + 1
-secao(ws, r, "Resumo da onda e KPIs de custo", 12)
+secao(ws, r, "Resumo do ciclo, KPIs de custo e visão mensal em regime", 12)
 r += 1
 RES0 = r
 resumo = [
-    ("onda_n", "Contatados na onda", f"=C{PL_TOT}", N0),
-    ("onda_benef", "Benefício incremental (receita líquida preservada, 12 meses)", f"=D{PL_TOT}", BRL),
-    ("onda_c_email", "Custo · e-mail + push", f"=E{PL_TOT}", BRL),
-    ("onda_c_wa", "Custo · WhatsApp (teste E2)", f"=F{PL_TOT}", BRL),
-    ("onda_c_cs", "Custo · ligação do CS (teste E3)", f"=G{PL_TOT}", BRL),
-    ("onda_c_cupom", "Custo · cupom (r × R$ 35,91 por cupom enviado)", f"=H{PL_TOT}", BRL),
-    ("onda_c_ia", "Custo · IA (tokens + infraestrutura + reserva)", f"=I{PL_TOT}", BRL),
-    ("onda_caixa", "Custo de caixa total", "=onda_c_email+onda_c_wa+onda_c_cs+onda_c_cupom+onda_c_ia", BRL),
-    ("onda_fad", "Fadiga [H] (custo econômico, não caixa)", f"=J{PL_TOT}", BRL),
-    ("onda_custo", "Custo total (caixa + fadiga)", "=onda_caixa+onda_fad", BRL),
-    ("onda_lucro", "Lucro da onda", "=onda_benef-onda_custo", BRL),
-    ("onda_roi", "ROI = lucro ÷ custo total", "=IF(onda_custo>0,onda_lucro/onda_custo,0)", X1),
-    ("onda_sem_contato", "Saídas esperadas dos contatados em 60 dias, sem contato (Σp)", "=SUMIFS(b_p,b_ct,1)", N1),
-    ("onda_evit", "Saídas evitadas em 60 dias (u × Σp)", "=SUMIFS(b_evit,b_ct,1)", N1),
-    ("onda_retidos", "Retidos persistentes (saídas evitadas × φ)", "=onda_evit*phi", N1),
-    ("onda_cpr_caixa", "Custo por retido incremental (caixa ÷ retidos)", "=IF(onda_retidos>0,onda_caixa/onda_retidos,0)", BRL),
-    ("onda_cpr_total", "Custo por retido incremental (caixa + fadiga)", "=IF(onda_retidos>0,onda_custo/onda_retidos,0)", BRL),
-    ("onda_e1", "Aprendizado E1 · ganho que o braço desafio deixa na mesa acima de t*",
+    ("ciclo_n", "Contatados no ciclo (cobertura + E4)", f"=C{PL_TOT}", N0),
+    ("ciclo_n_cob", "Contatados da cobertura (P1 + P2, sem o E4)", "=SUMIFS(b_n,b_ct,1)-SUMIFS(b_n,b_bloco,\"R4\")", N0),
+    ("ciclo_benef", "Benefício incremental (receita líquida preservada, 12 meses)", f"=D{PL_TOT}", BRL),
+    ("ciclo_c_email", "Custo · e-mail + push", f"=E{PL_TOT}", BRL),
+    ("ciclo_c_wa", "Custo · WhatsApp (teste E2)", f"=F{PL_TOT}", BRL),
+    ("ciclo_c_cs", "Custo · ligação do CS (teste E3)", f"=G{PL_TOT}", BRL),
+    ("ciclo_c_cupom", "Custo · cupom (r × R$ 35,91 por cupom enviado)", f"=H{PL_TOT}", BRL),
+    ("ciclo_c_ia", "Custo · IA (tokens + infraestrutura + reserva, 2 meses)", f"=I{PL_TOT}", BRL),
+    ("ciclo_caixa", "Custo de caixa total do ciclo", "=ciclo_c_email+ciclo_c_wa+ciclo_c_cs+ciclo_c_cupom+ciclo_c_ia", BRL),
+    ("ciclo_lucro_caixa", "Lucro de caixa do ciclo (benefício − custo de caixa; é o que o fluxo de caixa soma)", "=ciclo_benef-ciclo_caixa", BRL),
+    ("ciclo_fad", "Fadiga [H]: custo econômico, NÃO é caixa", f"=J{PL_TOT}", BRL),
+    ("ciclo_custo", "Custo total (caixa + fadiga): base do ROI", "=ciclo_caixa+ciclo_fad", BRL),
+    ("ciclo_lucro", "Lucro econômico do ciclo (com fadiga)", "=ciclo_lucro_caixa-ciclo_fad", BRL),
+    ("ciclo_roi", "ROI = lucro econômico ÷ custo total (caixa + fadiga)", "=IF(ciclo_custo>0,ciclo_lucro/ciclo_custo,0)", X1),
+    ("ciclo_sem_contato", "Saídas esperadas dos contatados da cobertura em 60 dias, sem contato (Σp)", "=SUM(b_psc)", N1),
+    ("ciclo_evit", "Saídas evitadas em 60 dias (u × Σp; E4: efeito × n)", "=SUMIFS(b_evit,b_ct,1)", N1),
+    ("ciclo_retidos", "Retidos persistentes (saídas evitadas × φ do plano)", "=SUM(b_ret)", N1),
+    ("ciclo_cpr_caixa", "Custo por retido incremental = custo de CAIXA ÷ retidos persistentes", "=IF(ciclo_retidos>0,ciclo_caixa/ciclo_retidos,0)", BRL),
+    ("ciclo_cpr_total", "Custo por retido (caixa + fadiga) ÷ retidos persistentes", "=IF(ciclo_retidos>0,ciclo_custo/ciclo_retidos,0)", BRL),
+    ("ciclo_e1", "Aprendizado E1 · ganho que o braço desafio deixa na mesa acima de t*",
      "=SUMIFS(b_benefc,b_bloco,\"D1\",b_acima,\"sim\")-SUMIFS(b_benef,b_bloco,\"D1\",b_acima,\"sim\")-SUMIFS(b_n,b_bloco,\"D1\",b_acima,\"sim\")*resgate*custo_cupom", BRL),
-    ("onda_e2", "Aprendizado E2 · custo do WhatsApp + fadiga", "=onda_c_wa+SUMIFS(b_n,b_extra,\"whatsapp\")*fadiga", BRL),
-    ("onda_e3", "Aprendizado E3 · custo da ligação do CS + fadiga", "=onda_c_cs+SUMIFS(b_n,b_extra,\"ligacao_cs\")*fadiga", BRL),
-    ("onda_aprend", "Custo total do aprendizado (E1 + E2 + E3)", "=onda_e1+onda_e2+onda_e3", BRL),
-    ("onda_alvo", "Lucro-alvo (regime pós-E1: cupom em todo P1 acima de t*, sem WhatsApp/CS em teste)", "=onda_lucro+onda_aprend", BRL),
-    ("onda_hold", "Oportunidade do holdout de 10% (benefício que deixa de capturar − custo evitado)",
+    ("ciclo_e2", "Aprendizado E2 · custo do WhatsApp + fadiga", "=ciclo_c_wa+SUMIFS(b_n,b_extra,\"whatsapp\")*fadiga", BRL),
+    ("ciclo_e3", "Aprendizado E3 · custo da ligação do CS + fadiga", "=ciclo_c_cs+SUMIFS(b_n,b_extra,\"ligacao_cs\")*fadiga", BRL),
+    ("ciclo_e4", "Aprendizado E4 · e-mail de religamento no R (custo + fadiga − benefício)", "=-SUMIFS(b_lucro,b_bloco,\"R4\")", BRL),
+    ("ciclo_aprend", "Custo total do aprendizado (E1 + E2 + E3 + E4)", "=ciclo_e1+ciclo_e2+ciclo_e3+ciclo_e4", BRL),
+    ("ciclo_alvo", "Lucro-alvo (regime pós-testes: cupom em todo P1 acima de t*, sem WhatsApp, CS nem E4)", "=ciclo_lucro+ciclo_aprend", BRL),
+    ("ciclo_hold", "Oportunidade do holdout de 10% (benefício que deixa de capturar − custo evitado)",
      "=SUMIFS(b_benef,b_bloco,\"H1\")+SUMIFS(b_benef,b_bloco,\"H2\")-(SUMIFS(b_n,b_bloco,\"H1\")+SUMIFS(b_n,b_bloco,\"H2\"))*(custo_email+custo_push+fadiga)", BRL),
+    ("ciclo_ltv_risco", "LTV em risco dos contatados da cobertura (Σp × LTV, 12 meses)", "=SUMIFS(b_spl,b_ct,1)-SUMIFS(b_spl,b_bloco,\"R4\")", BRL0),
+    ("reg_benef", "REGIME · benefício por mês (ciclo ÷ 2)", "=ciclo_benef/meses_ciclo", BRL),
+    ("reg_caixa", "REGIME · custo de caixa por mês", "=ciclo_caixa/meses_ciclo", BRL),
+    ("reg_fad", "REGIME · fadiga [H] por mês", "=ciclo_fad/meses_ciclo", BRL),
+    ("reg_lucro_caixa", "REGIME · lucro de caixa por mês", "=ciclo_lucro_caixa/meses_ciclo", BRL),
+    ("reg_lucro", "REGIME · lucro econômico por mês", "=ciclo_lucro/meses_ciclo", BRL),
+    ("reg_n", "REGIME · contatados por mês", "=ciclo_n/meses_ciclo", N0),
+    ("reg_evit", "REGIME · saídas evitadas por mês", "=ciclo_evit/meses_ciclo", N1),
+    ("reg_retidos", "REGIME · retidos persistentes por mês", "=ciclo_retidos/meses_ciclo", N1),
+    ("orc_reservado", "REGIME · reserva do mês no orçamento (cupom a 100% de resgate) = (e-mail + canais + IA + reserva do cupom) ÷ 2",
+     "=(ciclo_c_email+ciclo_c_wa+ciclo_c_cs+ciclo_c_ia+SUMIFS(b_n,b_bloco,\"C1\")*custo_cupom*resgate_reserva)/meses_ciclo", BRL),
+    ("orc_esperado", "REGIME · gasto esperado de caixa por mês", "=reg_caixa", BRL),
+    ("orc_folga", "REGIME · folga do orçamento (reserva)", "=orcamento-orc_reservado", BRL),
+    ("orc_frac", "REGIME · reserva ÷ orçamento de R$ 40 mil", "=orc_reservado/orcamento", PCT1),
+    ("orc_frac_esp", "REGIME · gasto esperado ÷ orçamento", "=orc_esperado/orcamento", PCT1),
 ]
 for i, (nm_, rot, f, fmt) in enumerate(resumo):
     rr_ = RES0 + i
-    put(ws, f"A{rr_}", rot, f_bold if nm_ in ("onda_lucro", "onda_roi") else f_base, al=al_wrap)
-    calc(ws[f"B{rr_}"], fmt, nm_ in ("onda_lucro", "onda_roi", "onda_caixa", "onda_custo")).value = f
+    put(ws, f"A{rr_}", rot, f_bold if nm_ in ("ciclo_lucro", "ciclo_roi", "reg_lucro") else f_base, al=al_wrap)
+    calc(ws[f"B{rr_}"], fmt, nm_ in ("ciclo_lucro", "ciclo_roi", "ciclo_caixa", "ciclo_custo", "reg_lucro")).value = f
     nome(nm_, ws, f"B{rr_}")
     ws.merge_cells(f"B{rr_}:C{rr_}")
 r = RES0 + len(resumo) + 1
-secao(ws, r, "Tetos e orçamento (checagem visual)", 12)
+secao(ws, r, "Tetos e orçamento (checagem visual; uso por mês em regime = ciclo ÷ 2)", 12)
 r += 1
 cab(ws, r, ["Restrição", "Usado", "Teto", "Folga", "Status"], h=22)
 TT0 = r + 1
-tetos = [("WhatsApp: mensagens por mês", "=ia_n_wa", "=teto_whatsapp", N0),
-         ("CS: atendimentos por mês", "=ia_n_cs", "=teto_cs", N0),
-         ("Push: por assinante por semana (1 push no dia 3 do mês)", "=push_contato", "=teto_push_sem", N0),
-         ("Orçamento de CRM: reserva da onda (cupom a 100% de resgate)", "=onda_c_email+onda_c_wa+onda_c_cs+onda_c_ia+SUMIFS(b_n,b_bloco,\"C1\")*custo_cupom*resgate_reserva", "=orcamento", BRL0),
-         ("Orçamento de CRM: gasto esperado de caixa", "=onda_caixa", "=orcamento", BRL0)]
+tetos = [("WhatsApp: mensagens por mês", "=ia_n_wa/meses_ciclo", "=teto_whatsapp", N0),
+         ("CS: atendimentos por mês", "=ia_n_cs/meses_ciclo", "=teto_cs", N0),
+         ("Push: por assinante por semana (1 push no dia 3 do ciclo)", "=push_contato", "=teto_push_sem", N0),
+         ("Orçamento de CRM: reserva do mês (cupom a 100% de resgate)", "=orc_reservado", "=orcamento", BRL0),
+         ("Orçamento de CRM: gasto esperado de caixa do mês", "=orc_esperado", "=orcamento", BRL0)]
 for i, (rot, u, t, fmt) in enumerate(tetos):
     rr_ = TT0 + i
     put(ws, f"A{rr_}", rot)
@@ -630,8 +671,6 @@ for i, (rot, u, t, fmt) in enumerate(tetos):
     calc(ws[f"D{rr_}"], fmt).value = f"=C{rr_}-B{rr_}"
     calc(ws[f"E{rr_}"]).value = f'=IF(B{rr_}<=C{rr_},"OK","ESTOURA")'
     ws[f"E{rr_}"].alignment = al_c
-nome("orc_reservado", ws, f"B{TT0 + 3}")
-nome("orc_folga", ws, f"D{TT0 + 3}")
 nome("tetos_status", ws, f"E{TT0}:E{TT0 + 4}")
 ws.conditional_formatting.add(f"E{TT0}:E{TT0 + 4}", CellIsRule(operator="equal", formula=['"OK"'], fill=PatternFill("solid", bgColor="C6EFCE"), font=Font(color="006100", bold=True)))
 ws.conditional_formatting.add(f"E{TT0}:E{TT0 + 4}", CellIsRule(operator="equal", formula=['"ESTOURA"'], fill=PatternFill("solid", bgColor="FFC7CE"), font=Font(color="9C0006", bold=True)))
@@ -761,14 +800,14 @@ LINHAS_CORTE = [
     ("cupom", "Cupom para todo o mensal (ingênua)", 0.0, p1_ativo, p1_op, TC[8]),
 ]
 for (cam, rot, t, sa, so, ref) in LINHAS_CORTE:
-    assert int(so.sum()) == ref["clientes_mes"], (rot, int(so.sum()), ref["clientes_mes"])
-    assert abs(sa.sum() / N_BASE - ref["pct_ativos"]) < 1e-9, (rot, sa.sum() / N_BASE, ref["pct_ativos"])
+    assert int(so.sum()) == ref["clientes_ciclo"], (rot, int(so.sum()), ref["clientes_ciclo"])
+    assert abs(so.sum() / N_BASE - ref["pct_ativos"]) < 1e-9, (rot, so.sum() / N_BASE, ref["pct_ativos"])
 
 secao(ws, r, "2 · Tabela única por corte (precisão e recall medidos na dobra de 31/07, IPW; Σp e LTV da carteira de 30/09)", 17)
 r += 1
-cab(ws, r, ["Camada", "Corte", "Score mín.", "Clientes por onda", "Clientes c/ holdout", "% dos ativos", "Precisão (dobra)", "Recall (dobra)",
+cab(ws, r, ["Camada", "Corte", "Score mín.", "Clientes por ciclo", "Clientes c/ holdout", "% dos ativos (mesma base: clientes do ciclo ÷ 14.753)", "Precisão (dobra)", "Recall (dobra)",
             "Saídas esperadas N×churn (Σp)", "LTV médio", "Uplift aplicável", "Perda por FN bruta N×churn×(1−recall)×LTV", "Perda por FN líquida (× uplift × φ)",
-            "Custo da onda", "Custo dos falsos positivos", "Lucro esperado da onda", "Reserva a 100% de resgate"], h=62)
+            "Custo do ciclo", "Custo dos falsos positivos", "Lucro esperado do ciclo", "Reserva a 100% de resgate"], h=62)
 CT_H = r
 CT_0 = r + 1
 # linhas auxiliares (dados por corte) ficam em bloco abaixo; guardamos as posições
@@ -777,7 +816,7 @@ DADOS_R0 = CT_0 + n_corte + 2 + 2 + 8  # será recalculado abaixo; só reserva
 # posições do bloco de dados: depois da tabela, canais e matriz de confusão
 CAN_R = CT_0 + n_corte  # 2 linhas de canais
 CF_R0 = CAN_R + 4  # matriz de confusão
-DAT_R0 = CF_R0 + 9  # bloco de dados da carteira
+DAT_R0 = CF_R0 + 19  # bloco de dados da carteira
 # ---- bloco de dados (primeiro, para termos os endereços)
 rD = DAT_R0
 secao(ws, rD, "4 · Dados da carteira de 30/09 usados nos cortes (valores = dado; Σp = saída esperada pelo score de produção)", 17)
@@ -817,6 +856,9 @@ nome("u_at", ws, f"C{rD + 5}")
 put(ws, f"B{rD + 6}", "Σp de todos os ativos (N × churn)")
 calc(ws[f"C{rD + 6}"], N1).value = "=sp_p1+sp_p2"
 nome("sp_at", ws, f"C{rD + 6}")
+put(ws, f"B{rD + 7}", "Percentil do P1 ativo acima de t* (regra de operação: o topo X% do mensal por score)")
+calc(ws[f"C{rD + 7}"], PCT2).value = f"=E{CT_0 + 5}/SUM(cnt_p1)"
+nome("pct_op_p1", ws, f"C{rD + 7}")
 rD += 8
 put(ws, f"B{rD}", "Σp por canal de cobrança, por corte (clientes operados, fora do holdout)", f_bold)
 cab(ws, rD, ["P1 App Store", "P1 Google Play", "P1 Web cartão", "P1 Web Pix", "P2 App Store", "P2 Google Play", "P2 Web cartão", "P2 Web Pix", "Σp×LTV · P1", "Σp×LTV · P2"], c0=3, h=34)
@@ -851,13 +893,13 @@ for i, (cam, rot, t, sa, so, ref) in enumerate(LINHAS_CORTE):
     for c, fmt in [("C", N3), ("D", N0), ("E", N0), ("G", PCT1), ("H", PCT1)]:
         inp(ws[f"{c}{rr_}"])
         ws[f"{c}{rr_}"].number_format = fmt
-    calc(ws[f"F{rr_}"], PCT1).value = f"=E{rr_}/n_ativos_base"
+    calc(ws[f"F{rr_}"], PCT1).value = f"=D{rr_}/n_ativos_base"
     if cam == "cobertura":
         calc(ws[f"I{rr_}"], N1).value = "=sp_at"
         calc(ws[f"J{rr_}"], BRL).value = "=ltv_at_medio"
         calc(ws[f"K{rr_}"], PCT1).value = "=u_at"
         unit = "fpcob"
-        calc(ws[f"P{rr_}"], BRL).value = f"=phi*(u_d_b*K{d}+u_a_b*L{d})-D{rr_}*fpcob"
+        calc(ws[f"P{rr_}"], BRL).value = f"=phi*u_d_b*K{d}+phi_anual*u_a_b*L{d}-D{rr_}*fpcob"
     else:
         calc(ws[f"I{rr_}"], N1).value = "=sp_p1"
         calc(ws[f"J{rr_}"], BRL).value = "=ltv_p1_medio"
@@ -886,34 +928,74 @@ for j in range(2):  # canais
     calc(ws[f"N{rr_}"], BRL).value = f"=D{rr_}*({('custo_cs', 'custo_whatsapp')[j]}+fadiga)"
     put(ws, f"P{rr_}", "teste 50/50; uplift zero no Base [H]", f_note)
 put(ws, f"B{CAN_R + 2}", "Perda por FN bruta = N × churn × (1 − recall) × LTV (Aula 7). Líquida = bruta × uplift × φ: só a parte que o contato teria evitado "
-    "(cobertura: u do desafio; cupom: Δu extra, porque quem fica abaixo do corte ainda recebe o desafio). Custo dos FP do cupom usa 'clientes por onda' (aprox. de 0,4% "
+    "(cobertura: u do desafio; cupom: Δu extra, porque quem fica abaixo do corte ainda recebe o desafio). Custo dos FP do cupom usa 'clientes por ciclo' (aprox. de 0,4% "
     "frente ao Python, que reescala a dobra).", f_note, al=al_wrap)
 ws.merge_cells(f"B{CAN_R + 2}:Q{CAN_R + 2}")
 ws.row_dimensions[CAN_R + 2].height = 28
 nome("ct_cortes", ws, f"C{CT_0 + 3}:C{CT_0 + 7}")
-# ---- matriz de confusão em R$
+# ---- matriz de confusão em R$ (base única: contrafactual "não fazer nada")
 r = CF_R0
-secao(ws, r, "3 · Matriz de confusão do cupom no t* (R$ por onda; dobra de 31/07 reescalada para os 5.409 P1 operados)", 17)
-r += 1
-cab(ws, r, ["", "Célula", "Clientes (dobra)", "R$ por cliente", "R$ total", "Leitura"], h=22)
 mc = R["threshold"]["matriz_confusao_t_star"]
-cel = [("vp", "Verdadeiro positivo", "=ganho_ac-fpcup", "sairia e recebeu cupom: Δu × V − r × R$ 35,91"),
-       ("fp", "Falso positivo", "=-fpcup", "ficaria e recebeu cupom: resgate queimado"),
-       ("fn", "Falso negativo", "=-(ganho_ac-fpcup)", "sairia e ficou só com o desafio: ganho extra que se perde"),
-       ("vn", "Verdadeiro negativo", "=fpcup", "ficaria e não recebeu cupom: resgate economizado")]
+secao(ws, r, "3 · Matriz de confusão do cupom no t* (R$ por ciclo; base única = contrafactual 'não fazer nada'; dobra de 31/07 reescalada para os 5.409 P1 operados)", 17)
+r += 1
+cab(ws, r, ["", "Célula", "Clientes (dobra)", "V médio da célula (R$)", "R$ por cliente", "R$ total", "Leitura"], h=34)
+UCb = -PREM["uplift_mensal_cupom"]["valor"] / PREM["uplift_mensal_cupom"]["taxa_controle"]
+UDb = -PREM["uplift_mensal_desafio"]["valor"] / PREM["uplift_mensal_desafio"]["taxa_controle"]
+FPC, FPK = 0.51, R["threshold"]["cupom"]["custo_falso_positivo_brl"]
+vbar = {"vp": (mc["vp"]["brl_por_cliente"] + FPC + FPK) / UCb, "fn": (mc["fn"]["brl_por_cliente"] + FPC) / UDb}
+cel = [("vp", "Verdadeiro positivo (sairia, recebeu cupom)", "=INDEX(u_C_3,2)*D{r}-fpcob-fpcup", "u do cupom × V − e-mail/fadiga − resgate"),
+       ("fp", "Falso positivo (ficaria, recebeu cupom)", "=-fpcob-fpcup", "e-mail/fadiga + resgate queimados"),
+       ("fn", "Falso negativo (sairia, recebeu só o desafio)", "=INDEX(u_D_3,2)*D{r}-fpcob", "u do desafio × V − e-mail/fadiga"),
+       ("vn", "Verdadeiro negativo (ficaria, recebeu o desafio)", "=-fpcob", "só o custo do e-mail/fadiga")]
 for i, (k, rot, f, leit) in enumerate(cel):
     rr_ = r + 1 + i
     put(ws, f"B{rr_}", rot)
     ws[f"C{rr_}"].value = float(mc[k]["n"])
     inp(ws[f"C{rr_}"])
     ws[f"C{rr_}"].number_format = N1
-    calc(ws[f"D{rr_}"], BRL).value = f
-    calc(ws[f"E{rr_}"], BRL).value = f"=C{rr_}*D{rr_}"
-    put(ws, f"F{rr_}", leit, f_note)
-    nome(f"mc_{k}_total", ws, f"E{rr_}")
-put(ws, f"B{r + 5}", "Lucro da decisão (VP + FP)", f_bold)
-calc(ws[f"E{r + 5}"], BRL, True).value = f"=E{r + 1}+E{r + 2}"
-nome("mc_lucro", ws, f"E{r + 5}")
+    if k in vbar:
+        ws[f"D{rr_}"].value = float(vbar[k])
+        inp(ws[f"D{rr_}"])
+        ws[f"D{rr_}"].number_format = BRL
+    calc(ws[f"E{rr_}"], BRL).value = f.replace("{r}", str(rr_))
+    calc(ws[f"F{rr_}"], BRL).value = f"=C{rr_}*E{rr_}"
+    put(ws, f"G{rr_}", leit, f_note)
+    nome(f"mc_{k}_total", ws, f"F{rr_}")
+put(ws, f"B{r + 5}", "Soma das 4 células = lucro do P1 na v2 na dobra, por ciclo", f_bold)
+calc(ws[f"F{r + 5}"], BRL, True).value = f"=SUM(F{r + 1}:F{r + 4})"
+nome("mc_soma", ws, f"F{r + 5}")
+put(ws, f"G{r + 5}", "V médio da célula: derivado de results.json threshold.matriz_confusao_t_star (dobra).", f_note)
+# ---- tese do score
+r = CF_R0 + 8
+secao(ws, r, "4 · Tese do score (R$ por ciclo): a regra econômica faz o grosso; o score escolhe quem", 17)
+PCV = R["politica_v2"]["comparacao"]["carteira"]
+OMP = R["politica_v2"]["onde_o_modelo_paga"]
+TS = [("tese_regra", "A regra econômica evita (cupom só acima do break-even × cupom para todo o mensal)", f"=-P{CT_0 + 8}", BRL0, False, "Cortes, linha da ingênua (lucro do cupom no lugar do desafio)"),
+      ("tese_score", "O score soma ao escolher QUEM recebe o cupom (lucro do cupom no t*)", f"=P{CT_0 + 5}", BRL0, False, "Cortes, linha do t*"),
+      ("tese_ic_lo", "IC90 do ganho do score · inferior", PCV["ic90"]["v2_menos_so_estrato"][0], BRL0, True, "Dado: results.json politica_v2.comparacao.carteira.ic90 (sorteio dos uplifts)"),
+      ("tese_ic_hi", "IC90 do ganho do score · superior", PCV["ic90"]["v2_menos_so_estrato"][1], BRL0, True, "idem"),
+      ("tese_canal", "O score vale até (topo de 10% em canal escasso, SE o E2 ou o E3 provarem efeito)", OMP["canal_escasso"]["delta_brl"], BRL0, True, "Dado: results.json politica_v2.onde_o_modelo_paga.canal_escasso [H: efeito relativo do desafio]"),
+      ("tese_canal_lo", "IC95 · inferior", OMP["canal_escasso"]["ic95"][0], BRL0, True, "idem"),
+      ("tese_canal_hi", "IC95 · superior", OMP["canal_escasso"]["ic95"][1], BRL0, True, "idem")]
+for i, (nm_, rot, v, fmt, dado, fo) in enumerate(TS):
+    rr_ = r + 1 + i
+    put(ws, f"B{rr_}", rot, f_bold if nm_ in ("tese_regra", "tese_score") else f_base)
+    c = ws[f"C{rr_}"]
+    c.value = float(v) if dado else v
+    if dado:
+        inp(c)
+    else:
+        calc(c, fmt, True)
+    c.number_format = fmt
+    put(ws, f"E{rr_}", fo, f_note)
+    nome(nm_, ws, f"C{rr_}")
+rr_ = r + 1 + len(TS)
+put(ws, f"B{rr_}", "O IC90 do ganho do score inclui zero?")
+calc(ws[f"C{rr_}"], None, True).value = '=IF(AND(tese_ic_lo<0,tese_ic_hi>0),"SIM","NÃO")'
+nome("tese_inclui_zero", ws, f"C{rr_}")
+put(ws, f"B{rr_ + 1}", "Estabilidade nas 3 dobras temporais (validação v2)")
+put(ws, f"C{rr_ + 1}", R["validacao"]["tese_score"], f_note)
+put(ws, f"E{rr_ + 1}", "Dado: results.json validacao.tese_score", f_note)
 ws.freeze_panes = f"C{CT_H + 1}"
 imprimir(ws)
 CT_LIN = {i: CT_0 + i for i in range(n_corte)}
@@ -939,7 +1021,7 @@ for i, t in enumerate(ACOES):
     calc(ws[f"D{rr_}"], BRL).value = f"=Cortes!K{DT0 + IDX_CORTE[t]}"
     PA[t] = rr_
 r = r + 2 + len(ACOES) + 1
-secao(ws, r, "2 · Matriz de payoff (R$ por onda) e arrependimento", 17)
+secao(ws, r, "2 · Matriz de payoff (R$ por ciclo) e arrependimento", 17)
 r += 1
 HDR = r
 cab(ws, r, ["Estado do mundo", "Resgate r", "φ", "Δu extra", "Corte 0,20", "Corte 0,25", "Corte 0,30", "Corte 0,40", "Sem cupom", "", "Arrep. 0,20", "Arrep. 0,25", "Arrep. 0,30", "Arrep. 0,40",
@@ -1050,22 +1132,25 @@ imprimir(ws)
 # FLUXO DE CAIXA
 # ======================================================================================================================
 ws = ws_fx
-titulo(ws, "Fluxo de caixa e payback", "Caixa, não competência. Mensal retido paga todo mês com decaimento (1 − k); anual retido paga a anuidade líquida no mês da renovação e o "
-       "custo de servir nos 12 meses seguintes; contato, canais, IA e fadiga no mês 1; cupom em 3 parcelas. Mês 1 = outubro de 2026.", 17)
-larguras(ws, {"A": 8, "B": 14, "C": 14, "D": 14, "E": 14, "F": 14, "G": 14, "H": 14, "I": 14, "J": 14, "K": 14, "L": 14, "M": 15, "N": 15, "O": 9, "P": 9, "Q": 9})
-put(ws, "A4", "Por unidade de uplift", f_note)
-put(ws, "B4", "SPM = Σ Σp × margem/mês dos blocos mensais:", f_note)
+titulo(ws, "Fluxo de caixa e payback do ciclo", "Caixa de UM ciclo de 60 dias, não competência. Mensal retido paga todo mês com decaimento (1 − k); anual retido paga a anuidade líquida no mês da renovação e o "
+       "custo de servir nos 12 meses seguintes; contato, canais e IA (2 meses) no mês 1; cupom em 3 parcelas. A FADIGA [H] NÃO é caixa e fica de fora. Mês 1 = outubro de 2026.", 19)
+larguras(ws, {"A": 8, "B": 14, "C": 14, "D": 14, "E": 14, "F": 14, "G": 14, "H": 14, "I": 14, "J": 14, "K": 14, "L": 14, "M": 14, "N": 14, "O": 15, "P": 15, "Q": 9, "R": 9, "S": 9})
+put(ws, "A4", "Soma Σp × margem/mês dos blocos mensais (SPM):", f_note)
 put(ws, "G4", "D1", f_note)
 calc(ws["H4"], BRL).value = '=SUMIFS(b_spm,b_bloco,"D1")'
 put(ws, "I4", "C1", f_note)
 calc(ws["J4"], BRL).value = '=SUMIFS(b_spm,b_bloco,"C1")'
 nome("spm_d1", ws, "H4")
 nome("spm_c1", ws, "J4")
+put(ws, "K4", "R4 mensal", f_note)
+calc(ws["L4"], BRL).value = '=SUMIFS(b_spm,b_bloco,"R4",b_plano,"mensal")'
+nome("spm_r4", ws, "L4")
 FX0 = 7
-cab(ws, 6, ["Mês", "Mensal D1 (por u)", "Mensal C1 (por u)", "Anual D2: entrada (por u)", "Anual D2: servir (por u)", "Custos do mês", "Pessimista · caixa", "Pessimista · acumulado",
-            "Base · caixa", "Base · acumulado", "Otimista · caixa", "Otimista · acumulado", "Cenário ativo · caixa", "Cenário ativo · acumulado", "Mês p/ payback (pess.)",
-            "Mês p/ payback (base)", "Mês p/ payback (otim.)"], h=48)
+cab(ws, 6, ["Mês", "Mensal D1 (por u)", "Mensal C1 (por u)", "Anual D2: entrada (por u)", "Anual D2: servir (por u)", "R4: entrada anual + mensal retido (por efeito)", "Anual R4: servir (por efeito)", "Custos de caixa do mês",
+            "Pessimista · caixa", "Pessimista · acumulado", "Base · caixa", "Base · acumulado", "Otimista · caixa", "Otimista · acumulado", "Cenário ativo · caixa", "Cenário ativo · acumulado",
+            "Mês p/ payback (pess.)", "Mês p/ payback (base)", "Mês p/ payback (otim.)"], h=48)
 NM = 23
+SC = [("I", "J", "Q"), ("K", "L", "R"), ("M", "N", "S")]
 for m in range(1, NM + 1):
     r = FX0 + m - 1
     put(ws, f"A{r}", m, f_base, fmt=N0, al=al_c)
@@ -1073,45 +1158,46 @@ for m in range(1, NM + 1):
     calc(ws[f"C{r}"], BRL).value = f"=IF(A{r}<=horizonte,phi*spm_c1*(1-k_churn)^(A{r}-1),0)"
     calc(ws[f"D{r}"], BRL).value = f'=SUMIFS(b_inflow,b_bloco,"D2",b_mr,A{r})'
     calc(ws[f"E{r}"], BRL).value = f'=SUMIFS(b_servir,b_bloco,"D2",b_mr,"<="&A{r},b_mrend,">"&A{r})'
-    calc(ws[f"F{r}"], BRL).value = f"=IF(A{r}=1,onda_c_email+onda_c_wa+onda_c_cs+onda_fad+onda_c_ia,0)+IF(A{r}<=meses_cupom,onda_c_cupom/meses_cupom,0)"
-    for s, (cc, ca) in enumerate([("G", "H"), ("I", "J"), ("K", "L")], start=1):
-        calc(ws[f"{cc}{r}"], BRL).value = f"=INDEX(u_D_3,{s})*B{r}+INDEX(u_C_3,{s})*C{r}+INDEX(u_A_3,{s})*(D{r}-E{r})-F{r}"
+    calc(ws[f"F{r}"], BRL).value = f'=SUMIFS(b_inflow,b_bloco,"R4",b_mr,A{r})+IF(A{r}<=horizonte,phi*spm_r4*(1-k_churn)^(A{r}-1),0)'
+    calc(ws[f"G{r}"], BRL).value = f'=SUMIFS(b_servir,b_bloco,"R4",b_mr,"<="&A{r},b_mrend,">"&A{r})'
+    calc(ws[f"H{r}"], BRL).value = f"=IF(A{r}=1,ciclo_c_email+ciclo_c_wa+ciclo_c_cs+ciclo_c_ia,0)+IF(A{r}<=meses_cupom,ciclo_c_cupom/meses_cupom,0)"
+    for s, (cc, ca, cp) in enumerate(SC, start=1):
+        calc(ws[f"{cc}{r}"], BRL).value = (f"=fator_janela*(INDEX(u_D_3,{s})*B{r}+INDEX(u_C_3,{s})*C{r}+INDEX(u_A_3,{s})*(D{r}-E{r})+INDEX(ef_R_3,{s})*(F{r}-G{r}))-H{r}")
         prev = f"+{ca}{r - 1}" if m > 1 else ""
         calc(ws[f"{ca}{r}"], BRL).value = f"={cc}{r}{prev}"
-    calc(ws[f"M{r}"], BRL, True).value = f"=CHOOSE(cen_idx,G{r},I{r},K{r})"
-    calc(ws[f"N{r}"], BRL, True).value = f"=CHOOSE(cen_idx,H{r},J{r},L{r})"
-    for s, (ca, cp) in enumerate([("H", "O"), ("J", "P"), ("L", "Q")]):
         calc(ws[f"{cp}{r}"], N0).value = f"=IF({ca}{r}>=-tol_payback,A{r},99)"
+    calc(ws[f"O{r}"], BRL, True).value = f"=CHOOSE(cen_idx,I{r},K{r},M{r})"
+    calc(ws[f"P{r}"], BRL, True).value = f"=CHOOSE(cen_idx,J{r},L{r},N{r})"
 FX1 = FX0 + NM - 1
 r = FX1 + 2
-secao(ws, r, "Resumo", 17)
-cab(ws, r + 1, ["", "", "", "", "", "", "Pessimista", "", "Base", "", "Otimista", "", "Cenário ativo"], h=20)
-put(ws, f"A{r + 2}", "Payback (primeiro mês com caixa acumulado ≥ 0)", f_bold)
+secao(ws, r, "Resumo", 19)
+cab(ws, r + 1, ["", "", "", "", "", "", "", "", "Pessimista", "", "Base", "", "Otimista", "", "Cenário ativo"], h=20)
+put(ws, f"A{r + 2}", "Payback do ciclo: 1º mês com o caixa acumulado de UM ciclo ≥ 0 (sem implantação de dados/app/MLOps nem custo fixo do time: NÃO é o payback do projeto)", f_bold)
 put(ws, f"A{r + 3}", "Caixa acumulado nos 12 primeiros meses", f_bold)
-put(ws, f"A{r + 4}", "Caixa acumulado no mês 23 (= lucro da onda)", f_bold)
-for s, (col, pc, ca) in enumerate([("G", "O", "H"), ("I", "P", "J"), ("K", "Q", "L")], start=1):
+put(ws, f"A{r + 4}", "Caixa acumulado no mês 23 (= lucro de caixa do ciclo, sem fadiga)", f_bold)
+FXS = [("I", "J", "Q"), ("K", "L", "R"), ("M", "N", "S")]
+for s, (col, ca, pc) in enumerate(FXS, start=1):
     calc(ws[f"{col}{r + 2}"], N0, True).value = f'=IF(MIN({pc}{FX0}:{pc}{FX1})=99,"> 23",MIN({pc}{FX0}:{pc}{FX1}))'
-    calc(ws[f"{col}{r + 3}"], BRL, True).value = f"=SUM({chr(ord(col))}{FX0}:{col}{FX0 + 11})"
+    calc(ws[f"{col}{r + 3}"], BRL, True).value = f"=SUM({col}{FX0}:{col}{FX0 + 11})"
     calc(ws[f"{col}{r + 4}"], BRL, True).value = f"={ca}{FX1}"
     nome(f"payback_{('pess', 'base', 'otim')[s - 1]}", ws, f"{col}{r + 2}")
     nome(f"caixa12_{('pess', 'base', 'otim')[s - 1]}", ws, f"{col}{r + 3}")
     nome(f"caixa23_{('pess', 'base', 'otim')[s - 1]}", ws, f"{col}{r + 4}")
-calc(ws[f"M{r + 2}"], N0, True).value = "=CHOOSE(cen_idx,payback_pess,payback_base,payback_otim)"
-calc(ws[f"M{r + 3}"], BRL, True).value = "=CHOOSE(cen_idx,caixa12_pess,caixa12_base,caixa12_otim)"
-calc(ws[f"M{r + 4}"], BRL, True).value = "=CHOOSE(cen_idx,caixa23_pess,caixa23_base,caixa23_otim)"
-nome("payback_sel", ws, f"M{r + 2}")
-nome("caixa12_sel", ws, f"M{r + 3}")
-nome("caixa23_sel", ws, f"M{r + 4}")
+calc(ws[f"O{r + 2}"], N0, True).value = "=CHOOSE(cen_idx,payback_pess,payback_base,payback_otim)"
+calc(ws[f"O{r + 3}"], BRL, True).value = "=CHOOSE(cen_idx,caixa12_pess,caixa12_base,caixa12_otim)"
+calc(ws[f"O{r + 4}"], BRL, True).value = "=CHOOSE(cen_idx,caixa23_pess,caixa23_base,caixa23_otim)"
+nome("payback_sel", ws, f"O{r + 2}")
+nome("caixa12_sel", ws, f"O{r + 3}")
+nome("caixa23_sel", ws, f"O{r + 4}")
 put(ws, f"A{r + 6}", "Meses 13 a 23: só o custo de servir dos anuais retidos (a anuidade entra na renovação). O payback usa o cenário de cada coluna, independente do seletor.", f_note)
 FX_RES = r
-# gráficos
 ch = LineChart()
-ch.title = "Caixa acumulado da onda por cenário (R$)"
+ch.title = "Caixa acumulado de um ciclo por cenário (R$)"
 ch.height, ch.width = 9, 20
 ch.y_axis.title = "R$"
 ch.x_axis.title = "Mês (1 = outubro/2026)"
 ch.y_axis.number_format = '#,##0'
-for col, nm_, cor in [(8, "Pessimista", RISCO), (10, "Base", VITAL_S), (12, "Otimista", AZUL)]:
+for col in (10, 12, 14):
     ch.add_data(Reference(ws, min_col=col, min_row=6, max_row=FX1), titles_from_data=True)
 ch.set_categories(Reference(ws, min_col=1, min_row=FX0, max_row=FX1))
 for s, cor in zip(ch.series, [RISCO, VITAL_S, AZUL]):
@@ -1121,9 +1207,9 @@ for s, cor in zip(ch.series, [RISCO, VITAL_S, AZUL]):
 ws.add_chart(ch, f"A{FX_RES + 9}")
 bc = BarChart()
 bc.type = "col"
-bc.title = "Caixa mensal da onda no cenário ativo (R$)"
+bc.title = "Caixa mensal de um ciclo no cenário ativo (R$)"
 bc.height, bc.width = 9, 20
-bc.add_data(Reference(ws, min_col=13, min_row=6, max_row=FX1), titles_from_data=True)
+bc.add_data(Reference(ws, min_col=15, min_row=6, max_row=FX1), titles_from_data=True)
 bc.set_categories(Reference(ws, min_col=1, min_row=FX0, max_row=FX1))
 bc.series[0].graphicalProperties.solidFill = VITAL
 bc.y_axis.number_format = '#,##0'
@@ -1137,69 +1223,83 @@ imprimir(ws, "6:6")
 # ======================================================================================================================
 ws = ws_cn
 titulo(ws, "Cenários e sensibilidade", "Três cenários mudam SÓ a reversão (uplifts no IC95% da campanha); custos e decisão ficam no Base. "
-       "Tornado e case v2 sempre centrados no Base (independem do seletor).", 12)
-larguras(ws, {"A": 50, "B": 15, "C": 15, "D": 15, "E": 15, "F": 15, "G": 15, "H": 15, "I": 15, "J": 15, "K": 16, "L": 14})
+       "Tornado e case v2 sempre centrados no Base (independem do seletor). Tudo por ciclo de 60 dias, salvo o mês em regime.", 12)
+larguras(ws, {"A": 56, "B": 15, "C": 15, "D": 15, "E": 15, "F": 15, "G": 15, "H": 15, "I": 15, "J": 15, "K": 16, "L": 14, "M": 14, "N": 14})
 r = 5
 secao(ws, r, "1 · Três cenários de reversão", 12)
 cab(ws, r + 1, ["", "Pessimista", "Base", "Otimista"], h=22)
 CN0 = r + 2
+SPLB = {b: f'SUMIFS(b_spl,b_bloco,"{b}")' for b in ("D1", "C1", "D2", "R4")}
+SPB = {b: f'SUMIFS(b_p,b_bloco,"{b}")' for b in ("D1", "C1", "D2")}
+NR4A = 'SUMIFS(b_n,b_bloco,"R4",b_plano,"anual")'
+NR4M = 'SUMIFS(b_n,b_bloco,"R4",b_plano,"mensal")'
+SPLR4A = 'SUMIFS(b_spl,b_bloco,"R4",b_plano,"anual")'
+SPLR4M = 'SUMIFS(b_spl,b_bloco,"R4",b_plano,"mensal")'
 cen_linhas = [
     ("ef_d", "Efeito do desafio no mensal (tratado − controle)", lambda s: f"=INDEX(ef_md_3,{s})", PCT2),
     ("ef_c", "Efeito do cupom no mensal (= desafio + extra)", lambda s: f"=INDEX(ef_md_3,{s})+INDEX(ef_cd_3,{s})", PCT2),
     ("ef_a", "Efeito do desafio no anual ativo", lambda s: f"=INDEX(ef_aa_3,{s})", PCT2),
+    ("ef_r", "Efeito do e-mail de religamento no R ativo (absoluto)", lambda s: f"=INDEX(ef_R_3,{s})", PCT2),
     ("u_d", "Uplift relativo · desafio mensal (u_D)", lambda s: f"=INDEX(u_D_3,{s})", PCT1),
     ("u_c", "Uplift relativo · cupom (u_C)", lambda s: f"=INDEX(u_C_3,{s})", PCT1),
     ("u_a", "Uplift relativo · desafio anual ativo (u_A)", lambda s: f"=INDEX(u_A_3,{s})", PCT1),
-    ("benef", "Benefício incremental = φ × (u_D × Σp×LTV D1 + u_C × C1 + u_A × D2)", None, BRL),
-    ("caixa", "Custo de caixa (e-mail, canais, cupom, IA)", lambda s: "=onda_caixa", BRL),
-    ("fad", "Fadiga [H]", lambda s: "=onda_fad", BRL),
-    ("custo", "Custo total", None, BRL),
-    ("lucro", "Lucro da onda", None, BRL),
-    ("roi", "ROI = lucro ÷ custo total", None, X1),
-    ("evit", "Saídas evitadas em 60 dias (u × Σp)", None, N1),
-    ("ret", "Retidos persistentes (× φ)", None, N1),
-    ("cpr", "Custo por retido incremental (caixa ÷ retidos)", None, BRL),
+    ("benef", "Benefício incremental = fator da janela × [φ × (u_D × Σp×LTV D1 + u_C × C1) + φ anual × (u_A × D2 + efeito R × n×LTV R4)]", None, BRL),
+    ("caixa", "Custo de caixa do ciclo (e-mail, canais, cupom, IA de 2 meses)", lambda s: "=ciclo_caixa", BRL),
+    ("lcx", "Lucro de caixa do ciclo (sem fadiga)", None, BRL),
+    ("fad", "Fadiga [H] (custo econômico, não é caixa)", lambda s: "=ciclo_fad", BRL),
+    ("custo", "Custo total (caixa + fadiga)", None, BRL),
+    ("lucro", "Lucro econômico do ciclo", None, BRL),
+    ("lmes", "Lucro econômico por mês em regime (ciclo ÷ 2)", None, BRL),
+    ("roi", "ROI = lucro econômico ÷ custo total (caixa + fadiga)", None, X1),
+    ("evit", "Saídas evitadas em 60 dias", None, N1),
+    ("ret", "Retidos persistentes (× φ do plano)", None, N1),
+    ("cpr", "Custo por retido incremental (só caixa ÷ retidos)", None, BRL),
     ("e1", "Aprendizado E1 (ganho extra do cupom que o braço desafio deixa)", None, BRL),
-    ("alvo", "Lucro-alvo (regime pós-E1)", None, BRL),
-    ("pay", "Payback (meses)", None, N0),
-    ("cx12", "Caixa acumulado em 12 meses", None, BRL),
+    ("e4", "Aprendizado E4 (custo + fadiga − benefício do e-mail no R)", None, BRL),
+    ("alvo", "Lucro-alvo (regime pós-testes)", None, BRL),
+    ("pay", "Payback do ciclo (meses; sem implantação/MLOps)", None, N0),
+    ("cx12", "Caixa acumulado do ciclo em 12 meses", None, BRL),
 ]
 CNR = {k: CN0 + i for i, (k, *_x) in enumerate(cen_linhas)}
-SPLB = {b: f'SUMIFS(b_spl,b_bloco,"{b}")' for b in ("D1", "C1", "D2")}
-SPB = {b: f'SUMIFS(b_p,b_bloco,"{b}")' for b in ("D1", "C1", "D2")}
 for k, rot, fn, fmt in cen_linhas:
     rr_ = CNR[k]
-    put(ws, f"A{rr_}", rot, f_bold if k in ("lucro", "roi") else f_base)
+    put(ws, f"A{rr_}", rot, f_bold if k in ("lucro", "roi") else f_base, al=al_wrap)
     for s, c in enumerate("BCD", start=1):
         if fn:
             f = fn(s)
         elif k == "benef":
-            f = f"=phi*({c}{CNR['u_d']}*{SPLB['D1']}+{c}{CNR['u_c']}*{SPLB['C1']}+{c}{CNR['u_a']}*{SPLB['D2']})"
+            f = (f"=fator_janela*(phi*({c}{CNR['u_d']}*{SPLB['D1']}+{c}{CNR['u_c']}*{SPLB['C1']})"
+                 f"+phi_anual*{c}{CNR['u_a']}*{SPLB['D2']}+{c}{CNR['ef_r']}*(phi_anual*{SPLR4A}+phi*{SPLR4M}))")
+        elif k == "lcx":
+            f = f"={c}{CNR['benef']}-{c}{CNR['caixa']}"
         elif k == "custo":
             f = f"={c}{CNR['caixa']}+{c}{CNR['fad']}"
         elif k == "lucro":
-            f = f"={c}{CNR['benef']}-{c}{CNR['custo']}"
+            f = f"={c}{CNR['lcx']}-{c}{CNR['fad']}"
+        elif k == "lmes":
+            f = f"={c}{CNR['lucro']}/meses_ciclo"
         elif k == "roi":
             f = f"=IF({c}{CNR['custo']}>0,{c}{CNR['lucro']}/{c}{CNR['custo']},0)"
         elif k == "evit":
-            f = f"={c}{CNR['u_d']}*{SPB['D1']}+{c}{CNR['u_c']}*{SPB['C1']}+{c}{CNR['u_a']}*{SPB['D2']}"
+            f = (f"=fator_janela*({c}{CNR['u_d']}*{SPB['D1']}+{c}{CNR['u_c']}*{SPB['C1']}+{c}{CNR['u_a']}*{SPB['D2']}+{c}{CNR['ef_r']}*({NR4A}+{NR4M}))")
         elif k == "ret":
-            f = f"={c}{CNR['evit']}*phi"
+            f = (f"=fator_janela*(phi*({c}{CNR['u_d']}*{SPB['D1']}+{c}{CNR['u_c']}*{SPB['C1']})+phi_anual*{c}{CNR['u_a']}*{SPB['D2']}+{c}{CNR['ef_r']}*(phi_anual*{NR4A}+phi*{NR4M}))")
         elif k == "cpr":
             f = f"=IF({c}{CNR['ret']}>0,{c}{CNR['caixa']}/{c}{CNR['ret']},0)"
         elif k == "e1":
-            f = (f"=({c}{CNR['u_c']}-{c}{CNR['u_d']})*phi*SUMIFS(b_spl,b_bloco,\"D1\",b_acima,\"sim\")"
+            f = (f"=fator_janela*({c}{CNR['u_c']}-{c}{CNR['u_d']})*phi*SUMIFS(b_spl,b_bloco,\"D1\",b_acima,\"sim\")"
                  f"-SUMIFS(b_n,b_bloco,\"D1\",b_acima,\"sim\")*resgate*custo_cupom")
+        elif k == "e4":
+            f = (f"=SUMIFS(b_cemail,b_bloco,\"R4\")+SUMIFS(b_fad,b_bloco,\"R4\")-fator_janela*{c}{CNR['ef_r']}*(phi_anual*{SPLR4A}+phi*{SPLR4M})")
         elif k == "alvo":
-            f = f"={c}{CNR['lucro']}+{c}{CNR['e1']}+onda_e2+onda_e3"
+            f = f"={c}{CNR['lucro']}+{c}{CNR['e1']}+ciclo_e2+ciclo_e3+{c}{CNR['e4']}"
         elif k == "pay":
             f = f"=payback_{('pess', 'base', 'otim')[s - 1]}"
         elif k == "cx12":
             f = f"=caixa12_{('pess', 'base', 'otim')[s - 1]}"
         calc(ws[f"{c}{rr_}"], fmt, k in ("lucro", "roi")).value = f
-    for key in ("lucro", "roi", "benef", "custo", "evit", "ret", "cpr", "alvo", "pay", "cx12"):
-        pass
-for key in ("benef", "custo", "lucro", "roi", "evit", "ret", "cpr", "alvo", "pay", "cx12"):
+    ws.row_dimensions[rr_].height = 28 if len(rot) > 60 else 15
+for key in ("benef", "lcx", "custo", "lucro", "lmes", "roi", "evit", "ret", "cpr", "alvo", "pay", "cx12"):
     nome(f"cn_{key}", ws, f"B{CNR[key]}:D{CNR[key]}")
 r = CNR["cx12"] + 2
 secao(ws, r, "Simulação do Python (não recalculada no Excel): quão provável é o lucro positivo", 12)
@@ -1210,7 +1310,7 @@ inp(ws[f"B{r + 1}"])
 put(ws, f"A{r + 2}", "P(lucro > 0) · integrado com φ, k, fadiga e resgate (2.000 sorteios)")
 calc(ws[f"B{r + 2}"], PCT1).value = float(bt["integrado"]["p_lucro_positivo"])
 inp(ws[f"B{r + 2}"])
-put(ws, f"A{r + 3}", "IC90 do lucro · integrado (inferior, superior)")
+put(ws, f"A{r + 3}", "IC90 do lucro econômico do ciclo · integrado (inferior, superior)")
 calc(ws[f"B{r + 3}"], BRL0).value = float(bt["integrado"]["ic90_brl"][0])
 calc(ws[f"C{r + 3}"], BRL0).value = float(bt["integrado"]["ic90_brl"][1])
 inp(ws[f"B{r + 3}"])
@@ -1220,60 +1320,65 @@ nome("p_lucro_uplift", ws, f"B{r + 1}")
 nome("p_lucro_integrado", ws, f"B{r + 2}")
 r += 5
 # ---- tornado
-secao(ws, r, "2 · Tornado: o que mexe no lucro da onda (centrado no Base; cada premissa vai ao limite desfavorável e ao favorável)", 12)
+secao(ws, r, "2 · Tornado: o que mexe no lucro econômico do ciclo (centrado no Base; cada premissa vai ao limite desfavorável e ao favorável)", 14)
 r += 1
 cab(ws, r, ["Premissa", "Valor desfavorável", "Valor favorável", "Lucro desfavorável", "Lucro favorável", "Δ desfavorável", "Δ favorável", "Amplitude", "Posição"], h=34)
 TO0 = r + 1
-tor = ["Persistência φ [H]", "Uplift do desafio no mensal (IC95%)", "Fadiga por contato [H]", "Uplift do desafio no anual ativo (IC95%)", "Churn do retido k",
-       "Δu extra do cupom (IC95%)", "Resgate do cupom r", "Custo de IA (linha × 2 / só o calculado)"]
+tor = [x["premissa"] for x in RV["sensibilidade"]]
 TO1 = TO0 + len(tor) - 1
-TCH = TO1 + 5  # cabeçalho do bloco de cálculo
-TCB = TCH + 1  # linha-base
-vdisp = [("=INDEX(phi_3,1)", "=INDEX(phi_3,3)", N2), ("=INDEX(ef_md_3,1)", "=INDEX(ef_md_3,3)", PCT2), ("=INDEX(fadiga_3,1)", "=INDEX(fadiga_3,3)", BRL),
-         ("=INDEX(ef_aa_3,1)", "=INDEX(ef_aa_3,3)", PCT2), ("=INDEX(k_3,1)", "=INDEX(k_3,3)", PCT2), ("=INDEX(ef_cd_3,1)", "=INDEX(ef_cd_3,3)", PCT2),
-         ("=INDEX(mult_3,1)*clique_cupom", "=INDEX(mult_3,3)*clique_cupom", PCT1), ("=mult_ia*ia_linha", "=ia_calc", BRL)]
+TCH = TO1 + 5
+TCB = TCH + 1
+vdisp = [("=INDEX(phi_3,1)", "=INDEX(phi_3,3)", N2), ("=INDEX(phi_a_3,1)", "=INDEX(phi_a_3,3)", N2), ("=INDEX(ef_md_3,1)", "=INDEX(ef_md_3,3)", PCT2),
+         ("=INDEX(fadiga_3,1)", "=INDEX(fadiga_3,3)", BRL), ("=INDEX(ef_aa_3,1)", "=INDEX(ef_aa_3,3)", PCT2), ("=INDEX(fj_3,1)", "=INDEX(fj_3,3)", N2),
+         ("=INDEX(k_3,1)", "=INDEX(k_3,3)", PCT2), ("=INDEX(ef_R_3,1)", "=INDEX(ef_R_3,3)", PCT2), ("=INDEX(ef_cd_3,1)", "=INDEX(ef_cd_3,3)", PCT2),
+         ("=mult_ia*ia_linha", "=ia_calc", BRL), ("=INDEX(mult_3,1)*clique_cupom", "=INDEX(mult_3,3)*clique_cupom", PCT1)]
+assert len(vdisp) == len(tor), (len(vdisp), tor)
 for i, nm_ in enumerate(tor):
     rr_ = TO0 + i
     lo_r, hi_r = TCH + 2 + 2 * i, TCH + 3 + 2 * i
     put(ws, f"A{rr_}", nm_)
     calc(ws[f"B{rr_}"], vdisp[i][2]).value = vdisp[i][0]
     calc(ws[f"C{rr_}"], vdisp[i][2]).value = vdisp[i][1]
-    calc(ws[f"D{rr_}"], BRL).value = f"=L{lo_r}"
-    calc(ws[f"E{rr_}"], BRL).value = f"=L{hi_r}"
-    calc(ws[f"F{rr_}"], BRL).value = f"=D{rr_}-$L${TCB}"
-    calc(ws[f"G{rr_}"], BRL).value = f"=E{rr_}-$L${TCB}"
+    calc(ws[f"D{rr_}"], BRL).value = f"=N{lo_r}"
+    calc(ws[f"E{rr_}"], BRL).value = f"=N{hi_r}"
+    calc(ws[f"F{rr_}"], BRL).value = f"=D{rr_}-$N${TCB}"
+    calc(ws[f"G{rr_}"], BRL).value = f"=E{rr_}-$N${TCB}"
     calc(ws[f"H{rr_}"], BRL, True).value = f"=ABS(E{rr_}-D{rr_})"
     calc(ws[f"I{rr_}"], N0).value = f"=RANK(H{rr_},$H${TO0}:$H${TO1})"
-put(ws, f"A{TO1 + 1}", "Lucro da onda no Base (referência)", f_bold)
-calc(ws[f"D{TO1 + 1}"], BRL, True).value = f"=L{TCB}"
+put(ws, f"A{TO1 + 1}", "Lucro econômico do ciclo no Base (referência)", f_bold)
+calc(ws[f"D{TO1 + 1}"], BRL, True).value = f"=N{TCB}"
 nome("tornado_base", ws, f"D{TO1 + 1}")
-put(ws, f"A{TCH - 1}", "Cálculo do tornado: cada linha refaz o lucro com um vetor de parâmetros (sobrescreve só a premissa testada). "
+put(ws, f"A{TCH - 1}", "Cálculo do tornado: cada linha refaz o lucro econômico com um vetor de parâmetros (sobrescreve só a premissa testada). "
     "Σp×LTV mensal escala com meses de margem(k); o anual não depende de k.", f_note)
-cab(ws, TCH, ["Linha", "φ", "u_D", "u_C", "u_A", "k", "r", "Fadiga", "IA (R$)", "Ajuste de k", "", "Lucro da onda"], h=34)
-BASEV = ["=phi", "=INDEX(u_D_3,2)", "=INDEX(u_C_3,2)", "=INDEX(u_A_3,2)", "=k_churn", "=resgate", "=fadiga", "=ia_linha"]
-FMTV = [N2, PCT1, PCT1, PCT1, PCT2, PCT1, BRL, BRL]
-OVR = [  # (coluna sobrescrita -> [(lo), (hi)])
+cab(ws, TCH, ["Linha", "φ mensal", "φ anual", "u_D", "u_C", "u_A", "efeito R", "k", "r", "Fadiga", "IA (R$)", "Fator janela", "Ajuste de k", "Lucro econômico"], h=34)
+BASEV = ["=phi", "=phi_anual", "=INDEX(u_D_3,2)", "=INDEX(u_C_3,2)", "=INDEX(u_A_3,2)", "=INDEX(ef_R_3,2)", "=k_churn", "=resgate", "=fadiga", "=ia_linha", "=fator_janela"]
+FMTV = [N2, N2, PCT1, PCT1, PCT1, PCT2, PCT2, PCT1, BRL, BRL, N3]
+# colunas do vetor: 0 φ, 1 φa, 2 uD, 3 uC, 4 uA, 5 efR, 6 k, 7 r, 8 fad, 9 IA, 10 fj
+OVR = [
     {0: ("=INDEX(phi_3,1)", "=INDEX(phi_3,3)")},
-    {1: ("=-INDEX(ef_md_3,1)/ctl_m", "=-INDEX(ef_md_3,3)/ctl_m"), 2: ("=-INDEX(ef_md_3,1)/ctl_m+INDEX(du_extra_3,2)", "=-INDEX(ef_md_3,3)/ctl_m+INDEX(du_extra_3,2)")},
-    {6: ("=INDEX(fadiga_3,1)", "=INDEX(fadiga_3,3)")},
-    {3: ("=-INDEX(ef_aa_3,1)/ctl_a", "=-INDEX(ef_aa_3,3)/ctl_a")},
-    {4: ("=INDEX(k_3,1)", "=INDEX(k_3,3)")},
-    {2: ("=INDEX(u_D_3,2)-INDEX(ef_cd_3,1)/ctl_m", "=INDEX(u_D_3,2)-INDEX(ef_cd_3,3)/ctl_m")},
-    {5: ("=INDEX(mult_3,1)*clique_cupom", "=INDEX(mult_3,3)*clique_cupom")},
-    {7: ("=mult_ia*ia_linha", "=ia_calc")},
+    {1: ("=INDEX(phi_a_3,1)", "=INDEX(phi_a_3,3)")},
+    {2: ("=-INDEX(ef_md_3,1)/ctl_m", "=-INDEX(ef_md_3,3)/ctl_m"), 3: ("=-INDEX(ef_md_3,1)/ctl_m+INDEX(du_extra_3,2)", "=-INDEX(ef_md_3,3)/ctl_m+INDEX(du_extra_3,2)")},
+    {8: ("=INDEX(fadiga_3,1)", "=INDEX(fadiga_3,3)")},
+    {4: ("=-INDEX(ef_aa_3,1)/ctl_a", "=-INDEX(ef_aa_3,3)/ctl_a")},
+    {10: ("=INDEX(fj_3,1)", "=INDEX(fj_3,3)")},
+    {6: ("=INDEX(k_3,1)", "=INDEX(k_3,3)")},
+    {5: ("=INDEX(ef_R_3,1)", "=INDEX(ef_R_3,3)")},
+    {3: ("=INDEX(u_D_3,2)-INDEX(ef_cd_3,1)/ctl_m", "=INDEX(u_D_3,2)-INDEX(ef_cd_3,3)/ctl_m")},
+    {9: ("=mult_ia*ia_linha", "=ia_calc")},
+    {7: ("=INDEX(mult_3,1)*clique_cupom", "=INDEX(mult_3,3)*clique_cupom")},
 ]
+assert len(OVR) == len(tor)
 
 
 def linha_torn(rr_, rot, ov):
     put(ws, f"A{rr_}", rot, f_note)
-    for j in range(8):
-        col = "BCDEFGHI"[j]
-        f = ov.get(j, BASEV[j])
-        calc(ws[f"{col}{rr_}"], FMTV[j]).value = f
-    calc(ws[f"J{rr_}"], N4).value = f"=((1-(1-F{rr_})^horizonte)/F{rr_})/meses_mensal"
-    calc(ws[f"L{rr_}"], BRL, True).value = (
-        f'=B{rr_}*(C{rr_}*SUMIFS(b_spl,b_bloco,"D1")*J{rr_}+D{rr_}*SUMIFS(b_spl,b_bloco,"C1")*J{rr_}+E{rr_}*SUMIFS(b_spl,b_bloco,"D2"))'
-        f'-(onda_c_email+onda_c_wa+onda_c_cs)-SUMIFS(b_n,b_bloco,"C1")*G{rr_}*custo_cupom-H{rr_}*(ia_n_ct+ia_n_wa+ia_n_cs)-I{rr_}')
+    for j in range(11):
+        col = "BCDEFGHIJKL"[j]
+        calc(ws[f"{col}{rr_}"], FMTV[j]).value = ov.get(j, BASEV[j])
+    calc(ws[f"M{rr_}"], N4).value = f"=((1-(1-H{rr_})^horizonte)/H{rr_})/meses_mensal"
+    calc(ws[f"N{rr_}"], BRL, True).value = (
+        f'=L{rr_}*(B{rr_}*(D{rr_}*SUMIFS(b_spl,b_bloco,"D1")+E{rr_}*SUMIFS(b_spl,b_bloco,"C1"))*M{rr_}+C{rr_}*F{rr_}*SUMIFS(b_spl,b_bloco,"D2")+G{rr_}*(C{rr_}*SUMIFS(b_spl,b_bloco,"R4",b_plano,"anual")+B{rr_}*M{rr_}*SUMIFS(b_spl,b_bloco,"R4",b_plano,"mensal")))'
+        f'-(ciclo_c_email+ciclo_c_wa+ciclo_c_cs)-SUMIFS(b_n,b_bloco,"C1")*I{rr_}*custo_cupom-J{rr_}*(ia_n_ct+ia_n_wa+ia_n_cs)-K{rr_}')
 
 
 linha_torn(TCB, "Base", {})
@@ -1282,13 +1387,12 @@ for i, nm_ in enumerate(tor):
         ov = {c: v[k_] for c, v in OVR[i].items()}
         linha_torn(TCH + 2 + 2 * i + k_, f"{nm_} · {lado}", ov)
 TCF = TCH + 2 + 2 * len(tor)
-# gráfico do tornado
 tc = BarChart()
 tc.type = "bar"
 tc.grouping = "clustered"
 tc.overlap = 100
-tc.title = "Tornado: variação do lucro da onda frente ao Base (R$)"
-tc.height, tc.width = 9.5, 22
+tc.title = "Tornado: variação do lucro econômico do ciclo frente ao Base (R$)"
+tc.height, tc.width = 10.5, 22
 tc.add_data(Reference(ws, min_col=6, max_col=7, min_row=TO0 - 1, max_row=TO1), titles_from_data=True)
 tc.set_categories(Reference(ws, min_col=1, min_row=TO0, max_row=TO1))
 tc.series[0].graphicalProperties.solidFill = RISCO
@@ -1297,7 +1401,7 @@ tc.y_axis.number_format = '#,##0'
 tc.x_axis.scaling.orientation = "maxMin"
 tc.legend.position = "b"
 ws.add_chart(tc, f"A{TCF + 1}")
-r = TCF + 21
+r = TCF + 23
 # ---- case v2
 secao(ws, r, "3 · Sensibilidade 'case v2' (Aula 7: LTV R$ 287, CAC R$ 142 só onde a fórmula usa) e o t* resultante", 12)
 r += 1
@@ -1309,9 +1413,9 @@ V2 = [
     ("v2_tb", "t* do Base", "=tstar", N3, ""),
     ("v2_faixa", "t* v2 dentro da faixa (lucro ≥ 90% do máximo)?", '=IF(AND(v2_t>=faixa_lo,v2_t<=faixa_hi),"SIM","NÃO")', None, "a decisão não muda se SIM"),
     ("v2_pcob", "p* da cobertura P1 no case v2", "=fpcob/(u_d_b*v2_v)", PCT2, ""),
-    ("v2_bm", "Benefício mensal do Base (D1 + C1)", f"=phi*(INDEX(u_D_3,2)*{SPLB['D1']}+INDEX(u_C_3,2)*{SPLB['C1']})", BRL, "só a parte que escala com o LTV mensal"),
-    ("v2_luc", "Lucro da onda no case v2 = lucro Base + (escala − 1) × benefício mensal", f"=C{CNR['lucro']}+(v2_esc-1)*v2_bm", BRL, ""),
-    ("v2_cpr", "Custo por retido (Base)", f"=C{CNR['cpr']}", BRL, ""),
+    ("v2_bm", "Benefício mensal do Base (D1 + C1)", f"=fator_janela*phi*(INDEX(u_D_3,2)*{SPLB['D1']}+INDEX(u_C_3,2)*{SPLB['C1']})", BRL, "só a parte que escala com o LTV mensal"),
+    ("v2_luc", "Lucro econômico do ciclo no case v2 = lucro Base + (escala − 1) × benefício mensal", f"=C{CNR['lucro']}+(v2_esc-1)*v2_bm", BRL, ""),
+    ("v2_cpr", "Custo por retido (Base, só caixa)", f"=C{CNR['cpr']}", BRL, ""),
     ("v2_cac1", "CAC do enunciado", "=cac_brl", BRL, "gatilho do KPI: reter ≥ CAC não vale"),
     ("v2_cac2", "CAC do case v2", "=cac_v2", BRL, ""),
     ("v2_kpi", "Custo por retido abaixo dos dois CAC?", '=IF(AND(v2_cpr<v2_cac1,v2_cpr<v2_cac2),"SIM","NÃO")', None, ""),
@@ -1333,26 +1437,31 @@ imprimir(ws)
 # ======================================================================================================================
 ws = ws_kp
 titulo(ws, "KPIs e gates", "Cada KPI com valor esperado (fórmula viva), meta, gatilho e a regra que dispara a revisão. Os valores seguem o cenário ativo; "
-       "meta e gatilho são do Base.", 9)
+       "meta e gatilho são do Base. Bases declaradas: ROI usa o lucro econômico (com fadiga); custo por retido usa só caixa.", 9)
 larguras(ws, {"A": 34, "B": 44, "C": 15, "D": 15, "E": 15, "F": 46, "G": 14, "H": 24, "I": 28})
 cab(ws, 5, ["KPI", "Definição", "Valor esperado", "Meta", "Gatilho", "Regra do gatilho (ação)", "Unidade", "Frequência", "Fonte"], h=30)
 K = R["roi_v2"]["kpis"]
+S60 = "(saidas_mes*meses_ciclo)"
 KP = [
-    ("Uplift da política (vs holdout)", K[0]["definicao"], "=(INDEX(u_D_3,cen_idx)*SUMIFS(b_p,b_ct,1,b_plano,\"mensal\")+INDEX(u_A_3,cen_idx)*SUMIFS(b_p,b_ct,1,b_plano,\"anual\"))/onda_n",
+    ("Uplift da política (vs holdout)", K[0]["definicao"], "=fator_janela*(INDEX(u_D_3,cen_idx)*SUMIFS(b_p,b_ct,1,b_plano,\"mensal\")+INDEX(u_A_3,cen_idx)*SUMIFS(b_p,b_ct,1,b_plano,\"anual\"))/ciclo_n_cob",
      "=C{r}", "=ex_mde_hold", K[0]["gatilho_regra"], "p.p./100", K[0]["frequencia"], "KPI com poder: holdout 10% (experimentos_v2.holdout)", PCT2),
-    ("Taxa de retenção em 60 dias dos contatados", K[1]["definicao"], "=1-(onda_sem_contato-onda_evit)/onda_n", "=C{r}", "=1-onda_sem_contato/onda_n",
-     K[1]["gatilho_regra"], "fração", K[1]["frequencia"], "P&L da onda", PCT1),
-    ("Payback", K[2]["definicao"], "=payback_sel", "=payback_base", "=payback_pess", K[2]["gatilho_regra"], "meses", K[2]["frequencia"], "Fluxo de caixa", N0),
-    ("Custo por retido incremental (< CAC)", K[3]["definicao"], "=onda_cpr_caixa", "=C{r}", "=cac_brl", K[3]["gatilho_regra"], "R$", K[3]["frequencia"], "P&L da onda; CAC do enunciado p.6", BRL),
+    ("Taxa de retenção em 60 dias dos contatados", K[1]["definicao"], "=1-(ciclo_sem_contato-ciclo_evit)/ciclo_n", "=C{r}", "=1-ciclo_sem_contato/ciclo_n",
+     K[1]["gatilho_regra"], "fração", K[1]["frequencia"], "P&L do ciclo", PCT1),
+    ("Payback do ciclo (sem implantação/MLOps)", K[2]["definicao"] + " (não inclui implantação de dados/app/MLOps nem custo fixo do time)", "=payback_sel", "=payback_base", "=payback_pess",
+     K[2]["gatilho_regra"], "meses", K[2]["frequencia"], "Fluxo de caixa (caixa, sem fadiga)", N0),
+    ("Custo por retido incremental (< CAC), só caixa", K[3]["definicao"], "=ciclo_cpr_caixa", "=C{r}", "=cac_brl", K[3]["gatilho_regra"], "R$", K[3]["frequencia"], "P&L do ciclo; CAC do enunciado p.6", BRL),
     ("Precisão do topo do mensal (acima de t*)", K[4]["definicao"],
      "=SUMIFS(b_p,b_acima,\"sim\",b_ct,1,b_plano,\"mensal\")/SUMIFS(b_n,b_acima,\"sim\",b_ct,1,b_plano,\"mensal\")", "=prec_be", "=prec_be", K[4]["gatilho_regra"], "fração",
      K[4]["frequencia"], "Cortes", PCT1),
     ("Resgate do cupom (r̂)", K[5]["definicao"], "=resgate", "=C{r}", "=INDEX(mult_3,1)*clique_cupom", K[5]["gatilho_regra"], "fração", K[5]["frequencia"], "Premissas", PCT1),
-    ("Uso do orçamento de CRM", K[6]["definicao"], "=orc_reservado/orcamento", "=C{r}", "=1", K[6]["gatilho_regra"], "fração", K[6]["frequencia"], "P&L da onda (tetos)", PCT1),
-    ("% do churn mensal devolvido", "retidos persistentes da onda ÷ saídas por mês em 2026", "=onda_retidos/saidas_mes", "=C{r}", "=INDEX(cn_ret,1)/saidas_mes",
-     "abaixo do pessimista: a política não devolve nem o piso esperado → rever oferta e canal", "fração", "a cada onda", "Premissas 6 (saídas/mês); P&L", PCT1),
-    ("% das saídas dos contatados evitadas", "saídas evitadas em 60 dias ÷ saídas esperadas sem contato", "=onda_evit/onda_sem_contato", "=C{r}", "=INDEX(cn_evit,1)/onda_sem_contato",
-     "abaixo do pessimista por 2 ondas → rever", "fração", "a cada onda (leitura aos 60 dias)", "P&L da onda", PCT1),
+    ("Descadastro por contato (fadiga)", K[6]["definicao"], "n/d [H]", "n/d [H]", "n/d [H]", K[6]["gatilho_regra"], "fração", K[6]["frequencia"], K[6]["fonte"], "@"),
+    ("Uso do orçamento de CRM (mês em regime)", K[7]["definicao"], "=orc_frac", "=C{r}", "=1", K[7]["gatilho_regra"], "fração", K[7]["frequencia"], "P&L do ciclo (tetos)", PCT1),
+    ("% do churn devolvido (mesma janela de 60 dias)", "retidos persistentes de um ciclo ÷ saídas da base em 60 dias (2 × saídas por mês em 2026)", f"=ciclo_retidos/{S60}", "=C{r}",
+     f"=INDEX(cn_ret,1)/{S60}", "abaixo do pessimista: a política não devolve nem o piso esperado → rever oferta e canal", "fração", "a cada ciclo", "Premissas 6 (saídas/mês); P&L", PCT1),
+    ("% das saídas dos contatados evitadas", "saídas evitadas em 60 dias ÷ saídas esperadas sem contato (cobertura)", "=ciclo_evit/ciclo_sem_contato", "=C{r}", "=INDEX(cn_evit,1)/ciclo_sem_contato",
+     "abaixo do pessimista por 2 ciclos → rever", "fração", "a cada ciclo (leitura aos 60 dias)", "P&L do ciclo", PCT1),
+    ("% das saídas da base em 60 dias evitadas", "saídas evitadas em 60 dias ÷ saídas da base em 60 dias", f"=ciclo_evit/{S60}", "=C{r}", f"=INDEX(cn_evit,1)/{S60}",
+     "abaixo do pessimista por 2 ciclos → rever", "fração", "a cada ciclo", "P&L do ciclo; Premissas 6", PCT1),
 ]
 KP_R = {}
 for i, (kpi, defn, v, m, g, regra, un, fq, fo, fmt) in enumerate(KP):
@@ -1362,25 +1471,29 @@ for i, (kpi, defn, v, m, g, regra, un, fq, fo, fmt) in enumerate(KP):
     calc(ws[f"C{rr_}"], fmt, True).value = v
     calc(ws[f"D{rr_}"], fmt).value = m.replace("{r}", str(rr_))
     calc(ws[f"E{rr_}"], fmt).value = g
+    if fmt == "@":
+        for cc in "CDE":
+            ws[f"{cc}{rr_}"].alignment = al_c
     put(ws, f"F{rr_}", regra, f_base, al=al_wrap)
     put(ws, f"G{rr_}", un, f_note)
     put(ws, f"H{rr_}", fq, f_note, al=al_wrap)
     put(ws, f"I{rr_}", fo, f_note, al=al_wrap)
-    ws.row_dimensions[rr_].height = 42
+    ws.row_dimensions[rr_].height = 44
     KP_R[i] = rr_
     nome(f"kpi{i + 1}_esp", ws, f"C{rr_}")
     nome(f"kpi{i + 1}_meta", ws, f"D{rr_}")
     nome(f"kpi{i + 1}_gat", ws, f"E{rr_}")
 r = 6 + len(KP) + 1
-secao(ws, r, "Experimentos com poder: ondas necessárias e MDE (teste z bicaudal; α e poder em Premissas 6)", 9)
+secao(ws, r, "Experimentos com poder: ciclos necessários e MDE (teste z bicaudal; α e poder em Premissas 6)", 9)
 r += 1
-cab(ws, r, ["Teste", "Decisão que o teste libera", "n tratado/onda", "n controle/onda", "p0 (controle)", "Δ esperado", "Break-even", "MDE 1 onda (Excel)", "MDE 1 onda (Python)"], h=34)
+cab(ws, r, ["Teste", "Decisão que o teste libera", "n tratado/ciclo", "n controle/ciclo", "p0 (controle)", "Δ esperado", "Break-even", "MDE 1 ciclo (Excel)", "MDE 1 ciclo (Python)"], h=34)
 EX0 = r + 1
-EXS = [("E1 · cupom × desafio acima de t*", "e1"), ("E2 · WhatsApp (1.500 seguintes)", "e2"), ("E3 · ligação do CS (topo 300)", "e3"), ("Holdout 10% · política inteira", "holdout")]
+EXS = [("E1 · cupom × desafio acima de t*", "e1"), ("E2 · WhatsApp (1.500 seguintes)", "e2"), ("E3 · ligação do CS (topo 300)", "e3"),
+       ("E4 · e-mail de religamento no R ativo", "e4"), ("Holdout 10% · política inteira", "holdout")]
 ex_r = {}
-cab(ws, r + 7, ["", "", "δ0", "δ1", "δ2", "δ3 (MDE)", "Ondas p/ detectar Δ (poder 80%)", "Ondas p/ concluir (gate, Python)", "Gate: adotar se"], h=34)
-EXQ = r + 8
-put(ws, f"A{r + 6}", "Cálculo do MDE: δ = z(α/2) × EP(H0) + z(poder) × EP(H1), iterado 3 vezes a partir de δ0 = (zα/2 + zβ) × √(p0 q0 (1/nt + 1/nc)).", f_note)
+EXQ = r + 1 + len(EXS) + 3
+cab(ws, EXQ - 1, ["", "", "δ0", "δ1", "δ2", "δ3 (MDE)", "Ciclos p/ detectar Δ (poder 80%)", "Ciclos p/ concluir (gate, Python)", "Gate: adotar se"], h=34)
+put(ws, f"A{EXQ - 2}", "Cálculo do MDE: δ = z(α/2) × EP(H0) + z(poder) × EP(H1), iterado 3 vezes a partir de δ0 = (zα/2 + zβ) × √(p0 q0 (1/nt + 1/nc)).", f_note)
 for i, (nm_, k) in enumerate(EXS):
     rr_ = EX0 + i
     rq = EXQ + i
@@ -1388,12 +1501,12 @@ for i, (nm_, k) in enumerate(EXS):
     gt = next(g for g in R["experimentos_v2"]["gates"] if g["teste"].startswith(nm_.split(" ·")[0]))
     put(ws, f"A{rr_}", nm_, f_bold, al=al_wrap)
     put(ws, f"B{rr_}", gt["decisao"], f_base, al=al_wrap)
-    for col, val, fmt in [("C", e["n_t_por_onda"], N0), ("D", e["n_c_por_onda"], N0), ("E", e["p0"], PCT1), ("F", e["delta_esperado"], PCT2), ("G", e["break_even_reducao"], PCT2)]:
+    for col, val, fmt in [("C", e["n_t_por_ciclo"], N0), ("D", e["n_c_por_ciclo"], N0), ("E", e["p0"], PCT1), ("F", e["delta_esperado"], PCT2), ("G", e["break_even_reducao"], PCT2)]:
         ws[f"{col}{rr_}"].value = float(val)
         inp(ws[f"{col}{rr_}"])
         ws[f"{col}{rr_}"].number_format = fmt
     calc(ws[f"H{rr_}"], PCT2, True).value = f"=F{rq}"
-    ws[f"I{rr_}"].value = float(e["mde_pp_1_onda"]) / 100
+    ws[f"I{rr_}"].value = float(e["mde_pp_1_ciclo"]) / 100
     inp(ws[f"I{rr_}"])
     ws[f"I{rr_}"].number_format = PCT2
     za, zb = "NORMSINV(1-alfa/2)", "NORMSINV(poder)"
@@ -1402,22 +1515,50 @@ for i, (nm_, k) in enumerate(EXS):
         p1 = f"(E{rr_}-{prv}{rq})"
         pb = f"((C{rr_}*{p1}+D{rr_}*E{rr_})/(C{rr_}+D{rr_}))"
         calc(ws[f"{col}{rq}"], PCT2).value = (f"={za}*SQRT({pb}*(1-{pb})*(1/C{rr_}+1/D{rr_}))+{zb}*SQRT({p1}*(1-{p1})/C{rr_}+E{rr_}*(1-E{rr_})/D{rr_})")
-    calc(ws[f"G{rq}"], N0).value = f"=ROUNDUP((F{rq}/F{rr_})^2,0)"
-    ws[f"H{rq}"].value = int(e["ondas_para_concluir"])
-    inp(ws[f"H{rq}"])
-    ws[f"H{rq}"].number_format = N0
+    calc(ws[f"G{rq}"], N0).value = f'=IF(ROUNDUP((F{rq}/F{rr_})^2,0)>max_ciclos,"> "&max_ciclos,ROUNDUP((F{rq}/F{rr_})^2,0))'
+    cc_ = e["ciclos_para_concluir"]
+    if cc_ is None:
+        put(ws, f"H{rq}", "n/d (sem poder)", f_note, al=al_c)
+    else:
+        ws[f"H{rq}"].value = int(cc_)
+        inp(ws[f"H{rq}"])
+        ws[f"H{rq}"].number_format = N0
     put(ws, f"I{rq}", gt["adotar_se"], f_note, al=al_wrap)
     put(ws, f"A{rq}", nm_, f_note)
     ws.row_dimensions[rr_].height = 30
     ws.row_dimensions[rq].height = 30
     ex_r[k] = (rr_, rq)
     nome(f"ex_mde_{k}", ws, f"H{rr_}")
-    nome(f"ex_ondas_{k}", ws, f"G{rq}")
-put(ws, f"A{EXQ + 5}", "Gate de decisão: adota se a redução estimada ≥ break-even E o IC80% unilateral exclui dano; abandona se o limite superior do IC80% < break-even; "
-    "senão continua (experimentos_v2.convencoes). Ondas necessárias por poder (coluna G) são a régua do Excel; as do gate (coluna H) vêm do notebook 17.", f_note, al=al_wrap)
-ws.merge_cells(f"A{EXQ + 5}:I{EXQ + 5}")
-ws.row_dimensions[EXQ + 5].height = 30
-nome("ex_mde_hold", ws, f"H{EX0 + 3}")
+    nome(f"ex_ciclos_{k}", ws, f"G{rq}")
+put(ws, f"A{EXQ + len(EXS)}", "Gate de decisão: adota se a redução estimada ≥ break-even E o IC80% unilateral exclui dano; abandona se o limite superior do IC80% < break-even; "
+    "senão continua (experimentos_v2.convencoes). Ciclos necessários por poder (coluna G) são a régua do Excel; os do gate (coluna H) vêm do notebook 17. "
+    "O E4 não tem poder para o break-even com fadiga: serve para descartar efeito grande e medir o descadastro.", f_note, al=al_wrap)
+ws.merge_cells(f"A{EXQ + len(EXS)}:I{EXQ + len(EXS)}")
+ws.row_dimensions[EXQ + len(EXS)].height = 42
+nome("ex_mde_hold", ws, f"H{EX0 + 4}")
+# ---- pausa por lesão [H]
+PZ = R["politica_v2"]["oferta_pausa_lesao"]
+rp = EXQ + len(EXS) + 2
+secao(ws, rp, "Opção [H] fora do score e do ROI até haver teste: pausa de até 60 dias para o caso lesão (por consentimento; dado de saúde, LGPD art. 11)", 9)
+PZR = [("pz_n", "P1 ativo com post de lesão/pausa nos 90 dias (clientes por ciclo)", PZ["n_ciclo"], N0, True),
+       ("pz_p", "Risco médio de saída p̄", PZ["p_medio"], PCT1, True),
+       ("pz_custo", "Custo por pausa de quem ficaria (R$)", PZ["custo_por_pausa_de_quem_ficaria_brl"], BRL, True),
+       ("pz_v", "Valor de reter V (P1, mix)", "=v_p1", BRL, False),
+       ("pz_q", "Retorno de break-even q = (1 − p̄) × custo ÷ (p̄ × V): fração de quem sairia e volta após a pausa", "=(1-pz_p)*pz_custo/(pz_p*pz_v)", PCT1, False)]
+for i, (nm_, rot, v, fmt, dado) in enumerate(PZR):
+    rr_ = rp + 1 + i
+    put(ws, f"A{rr_}", rot, f_bold if nm_ == "pz_q" else f_base, al=al_wrap)
+    ws.merge_cells(f"A{rr_}:B{rr_}")
+    c = ws[f"C{rr_}"]
+    c.value = float(v) if dado else v
+    if dado:
+        inp(c, hip=True)
+    else:
+        calc(c, fmt, True)
+    c.number_format = fmt
+    nome(nm_, ws, f"C{rr_}")
+put(ws, f"D{rp + 1}", PZ["status"], f_note, al=al_wrap)
+ws.merge_cells(f"D{rp + 1}:I{rp + 5}")
 ws.freeze_panes = "B6"
 imprimir(ws)
 
@@ -1426,9 +1567,9 @@ imprimir(ws)
 # ======================================================================================================================
 ws = ws_capa
 ws.sheet_view.showGridLines = False
-larguras(ws, {"A": 5, "B": 50, "C": 20, "D": 20, "E": 20, "F": 62})
+larguras(ws, {"A": 5, "B": 54, "C": 20, "D": 20, "E": 20, "F": 62})
 put(ws, "A1", "Modelo de ROI da Retenção", f_title)
-put(ws, "A2", "Vitaliza · Entrega final S10 · trilha de Negócios · Racional Financeiro · uma onda = 1 mês de contato, desfecho em 60 dias, valor em 12 meses", f_sub)
+put(ws, "A2", "Vitaliza · Entrega final S10 · trilha de Negócios · Racional Financeiro · unidade: o ciclo de 60 dias por cliente; manchete: o mês em regime (ciclo ÷ 2)", f_sub)
 ws.row_dimensions[1].height = 30
 for i in range(1, 7):
     ws.cell(3, i).border = Border(bottom=Side(style="thick", color=VITAL))
@@ -1442,86 +1583,117 @@ ws.add_data_validation(dv)
 dv.add("C5")
 put(ws, "D5", '="Posição "&cen_idx&" de 3"', f_note)
 put(ws, "F5", "Pessimista/Otimista usam os limites do IC95% da campanha de 10/08; custos e decisão ficam no Base.", f_note, al=al_wrap)
-secao(ws, 7, "A conta em 5 linhas", 6)
-cab(ws, 8, ["#", "Passo", "Valor", "", "", "Como se calcula"], h=22)
+r = 7
+secao(ws, r, "Em regime: o mês típico (ciclo de 60 dias ÷ 2, metade da carteira por mês)", 6)
+cab(ws, r + 1, ["", "Indicador", "Valor", "Complemento", "", "Como ler"], h=22)
+REG = [
+    ("Lucro econômico por mês", "=reg_lucro", BRL0, "=reg_lucro_caixa", BRL0, '="Lucro econômico (com fadiga [H]) ; ao lado, o lucro de caixa por mês. ROI "&FIXED(ciclo_roi,1)&"× = lucro ÷ custo total (caixa + fadiga)."'),
+    ("Custo de caixa por mês", "=reg_caixa", BRL0, "=reg_fad", BRL0, '="E-mail, canais, cupom e IA do mês. Ao lado, a fadiga [H] por mês: custo econômico, NÃO é caixa."'),
+    ("% do orçamento de R$ 40 mil por mês", "=orc_frac_esp", PCT1, "=orc_frac", PCT1, '="Gasto esperado de caixa ÷ orçamento; ao lado, a reserva (cupom a 100% de resgate). O orçamento é teto, não meta."'),
+    ("Contatos por mês  |  retidos persistentes por mês", "=reg_n", N0, "=reg_retidos", N1, '="Contatados do mês (cobertura + E4) e retidos persistentes (saídas evitadas × φ do plano)."'),
+    ("% do churn devolvido (mesma janela de 60 dias)", "=kpi9_esp", PCT1, "", None, '="Retidos persistentes de um ciclo ÷ saídas da base em 60 dias (2 × saídas por mês em 2026)."'),
+]
+for i, (rot, f, fmt, f2, fmt2, nota) in enumerate(REG):
+    rr_ = r + 2 + i
+    put(ws, f"B{rr_}", rot, f_bold, al=al_wrap)
+    calc(ws[f"C{rr_}"], fmt, True).value = f
+    ws[f"C{rr_}"].font = Font(name=FONTE, size=14, bold=True, color=VITAL_S)
+    ws[f"C{rr_}"].alignment = al_r
+    if f2:
+        calc(ws[f"D{rr_}"], fmt2).value = f2
+        ws[f"D{rr_}"].alignment = al_r
+    put(ws, f"F{rr_}", nota, f_note, al=al_wrap)
+    ws.row_dimensions[rr_].height = 32
+r = r + 2 + len(REG) + 1
+secao(ws, r, "O ciclo de 60 dias da carteira inteira, em 5 linhas", 6)
+cab(ws, r + 1, ["#", "Passo", "Valor", "", "", "Como se calcula"], h=22)
 LIN5 = [
-    ("1", "Contatos na onda", "=onda_n", N0, "Clientes ativos P1 e P2 acima do break-even de cobertura (p ≥ p*), fora do holdout de 10%."),
-    ("2", "Retidos incrementais (persistentes)", "=onda_retidos", N1,
-     '="Saídas evitadas em 60 dias ("&FIXED(onda_evit,0)&" = Σ uplift × p) × φ "&FIXED(phi,2)&" que vira retenção real. Sem contato sairiam "&FIXED(onda_sem_contato,0)&"."'),
-    ("3", "Receita líquida preservada (12 meses)", "=onda_benef", BRL0, "Retidos × valor de reter (φ × LTV: receita líquida de taxa da loja/cartão menos custo de servir R$ 4,20). Nunca 100%."),
-    ("4", "Custos: ofertas, canais, IA e fadiga", "=onda_custo", BRL0,
-     '="Cupom R$ "&FIXED(onda_c_cupom,0)&" · e-mail+push R$ "&FIXED(onda_c_email,0)&" · WhatsApp R$ "&FIXED(onda_c_wa,0)&" · CS R$ "&FIXED(onda_c_cs,0)&" · IA (tokens+infra) R$ "&FIXED(onda_c_ia,0)&" · fadiga [H] R$ "&FIXED(onda_fad,0)'),
-    ("5", "Lucro  |  ROI  |  payback", "=onda_lucro", BRL0, "Lucro = receita preservada − custos. ROI = lucro ÷ custo total. Payback = 1º mês com caixa acumulado ≥ 0."),
+    ("1", "Contatos no ciclo", "=ciclo_n", N0, "Clientes ativos P1 e P2 acima do break-even de cobertura (p ≥ p*), fora do holdout de 10%, mais o R ativo no teste E4."),
+    ("2", "Retidos incrementais (persistentes)", "=ciclo_retidos", N1,
+     '="Saídas evitadas em 60 dias ("&FIXED(ciclo_evit,0)&" = Σ uplift × p) × φ do plano ("&FIXED(phi,2)&" mensal, "&FIXED(phi_anual,2)&" anual). Sem contato sairiam "&FIXED(ciclo_sem_contato,0)&"."'),
+    ("3", "Receita líquida preservada (12 meses)", "=ciclo_benef", BRL0, "Retidos × valor de reter (φ × LTV: receita líquida de taxa da loja/cartão menos custo de servir R$ 4,20). Nunca 100%."),
+    ("4", "Custos: ofertas, canais, IA e fadiga", "=ciclo_custo", BRL0,
+     '="Cupom R$ "&FIXED(ciclo_c_cupom,0)&" · e-mail+push R$ "&FIXED(ciclo_c_email,0)&" · WhatsApp R$ "&FIXED(ciclo_c_wa,0)&" · CS R$ "&FIXED(ciclo_c_cs,0)&" · IA 2 meses (tokens+infra) R$ "&FIXED(ciclo_c_ia,0)&" · fadiga [H], não caixa, R$ "&FIXED(ciclo_fad,0)'),
+    ("5", "Lucro econômico  |  ROI  |  payback do ciclo", "=ciclo_lucro", BRL0, "Lucro = receita preservada − custos (caixa + fadiga). ROI = lucro econômico ÷ custo total. Payback do ciclo = 1º mês com o caixa acumulado de um ciclo ≥ 0, sem implantação/MLOps."),
 ]
 for i, (n_, rot, f, fmt, como) in enumerate(LIN5):
-    rr_ = 9 + i
+    rr_ = r + 2 + i
     put(ws, f"A{rr_}", n_, f_bold, al=al_c)
     put(ws, f"B{rr_}", rot, f_bold, al=al_wrap)
     calc(ws[f"C{rr_}"], fmt, True).value = f
     ws[f"C{rr_}"].font = Font(name=FONTE, size=14, bold=True, color=VITAL_S)
     ws[f"C{rr_}"].alignment = al_r
     put(ws, f"F{rr_}", como, f_note, al=al_wrap)
-    ws.row_dimensions[rr_].height = 34
-calc(ws["D13"], '"ROI "0.0"×"', True).value = "=onda_roi"
-calc(ws["E13"], '"payback "0" mês(es)"', True).value = "=payback_sel"
-for cc in ("D13", "E13"):
-    ws[cc].font = Font(name=FONTE, size=14, bold=True, color=VITAL_S)
+    ws.row_dimensions[rr_].height = 36
+r5 = r + 2 + 4
+calc(ws[f"D{r5}"], '"ROI "0.0"×"', True).value = "=ciclo_roi"
+calc(ws[f"E{r5}"], '"payback do ciclo "0" mês(es)"', True).value = "=payback_sel"
+for cc in (f"D{r5}", f"E{r5}"):
+    ws[cc].font = Font(name=FONTE, size=12, bold=True, color=VITAL_S)
     ws[cc].alignment = al_r
-secao(ws, 15, "E daí?", 6)
-put(ws, "B16", '="Cada R$ 1,00 gasto em contato, oferta e IA devolve R$ "&FIXED(onda_roi,2)&" de lucro (R$ "&FIXED(onda_lucro,0)&" por onda), com payback em "&payback_sel&" meses."', f_base, al=al_wrap)
-put(ws, "B17", '="Reter um assinante custa R$ "&FIXED(onda_cpr_caixa,0)&", contra R$ "&FIXED(cac_brl,0)&" para trazer um novo ("&FIXED(cac_brl/onda_cpr_caixa,1)&" vezes mais barato); o cupom só vai a quem passa de t* = "&FIXED(t_op,2)&", onde o resgate se paga."', f_base, al=al_wrap)
-for rr_ in (16, 17):
+r = r5 + 2
+secao(ws, r, "E daí?", 6)
+put(ws, f"B{r + 1}", '="Em regime, a política gera R$ "&FIXED(reg_lucro,0)&" de lucro por mês gastando R$ "&FIXED(reg_caixa,0)&" de caixa ("&FIXED(orc_frac_esp*100,1)&"% do orçamento): cada R$ 1,00 de custo (caixa + fadiga) devolve R$ "&FIXED(ciclo_roi,2)&" de lucro; o ciclo se paga em "&payback_sel&" mês(es) de caixa, sem implantação/MLOps."', f_base, al=al_wrap)
+put(ws, f"B{r + 2}", '="Reter um assinante custa R$ "&FIXED(ciclo_cpr_caixa,0)&" de caixa, contra R$ "&FIXED(cac_brl,0)&" para trazer um novo ("&FIXED(cac_brl/ciclo_cpr_caixa,1)&" vezes mais barato); o cupom só vai a quem passa de t* = "&FIXED(t_op,2)&", onde o resgate se paga."', f_base, al=al_wrap)
+for rr_ in (r + 1, r + 2):
     ws.merge_cells(f"B{rr_}:F{rr_}")
-    ws.row_dimensions[rr_].height = 32
+    ws.row_dimensions[rr_].height = 34
     ws[f"B{rr_}"].fill = fill_soft
-secao(ws, 19, "Indicadores-chave", 6)
-cab(ws, 20, ["", "Indicador", "Cenário ativo", "Meta/gatilho", "Leitura", ""], h=22)
+r += 4
+secao(ws, r, "Tese do score (por ciclo)", 6)
+put(ws, f"B{r + 1}", '="A regra econômica evita ~R$ "&FIXED(tese_regra/1000,1)&" mil (cupom só acima do break-even, em vez de todo o mensal); o score soma ~R$ "&FIXED(tese_score/1000,1)&" mil ao escolher quem recebe o cupom (IC90 de R$ "&FIXED(tese_ic_lo/1000,1)&" a "&FIXED(tese_ic_hi/1000,1)&" mil"&IF(tese_inclui_zero="SIM","; inclui 0","; exclui 0")&") e vale até ~R$ "&FIXED(tese_canal/1000,1)&" mil se o E2 ou o E3 provarem efeito."', f_base, al=al_wrap)
+ws.merge_cells(f"B{r + 1}:F{r + 1}")
+ws.row_dimensions[r + 1].height = 34
+ws[f"B{r + 1}"].fill = fill_soft
+r += 3
+secao(ws, r, "Indicadores-chave do ciclo", 6)
+cab(ws, r + 1, ["", "Indicador", "Cenário ativo", "Meta/gatilho", "Leitura", ""], h=22)
 IND = [
-    ("LTV em risco dos contatados (Σp × LTV, 12 meses)", "=SUMIFS(b_spl,b_ct,1)", BRL0, "", "Receita líquida esperada que sairia sem contato", None),
+    ("LTV em risco dos contatados (Σp × LTV, 12 meses)", "=ciclo_ltv_risco", BRL0, "", "Receita líquida esperada que sairia sem contato", None),
     ("Retenção em 60 dias dos contatados", "=kpi2_esp", PCT1, "=kpi2_gat", "gatilho: igual ao sem contato", PCT1),
-    ("Uplift da política vs holdout", "=kpi1_esp", PCT2, "=kpi1_gat", "gatilho: MDE de uma onda", PCT2),
-    ("Custo por retido incremental", "=kpi4_esp", BRL, "=kpi4_gat", "CAC R$ 118 é o teto", BRL),
-    ("% do churn mensal devolvido (persistente)", "=kpi8_esp", PCT1, "", "retidos ÷ saídas por mês", None),
-    ("Orçamento: reserva ÷ R$ 40 mil", "=kpi7_esp", PCT1, "=kpi7_gat", "teto, não meta", PCT1),
+    ("Uplift da política vs holdout", "=kpi1_esp", PCT2, "=kpi1_gat", "gatilho: MDE de um ciclo", PCT2),
+    ("Custo por retido incremental (só caixa)", "=kpi4_esp", BRL, "=kpi4_gat", "CAC R$ 118 é o teto", BRL),
+    ("Orçamento: reserva do mês ÷ R$ 40 mil", "=kpi8_esp", PCT1, "=kpi8_gat", "teto, não meta", PCT1),
     ("P(lucro > 0) · incerteza do uplift (Python)", "=p_lucro_uplift", PCT2, "", "simulação do notebook 17", None),
 ]
 for i, (rot, f, fmt, g, leit, gfmt) in enumerate(IND):
-    rr_ = 21 + i
+    rr_ = r + 2 + i
     put(ws, f"B{rr_}", rot)
     calc(ws[f"C{rr_}"], fmt, True).value = f
     if g:
         calc(ws[f"D{rr_}"], gfmt).value = g
     put(ws, f"E{rr_}", leit, f_note)
     ws.merge_cells(f"E{rr_}:F{rr_}")
-r = 21 + len(IND) + 1
+r = r + 2 + len(IND) + 1
 secao(ws, r, "Os três cenários lado a lado (independentes do seletor)", 6)
 cab(ws, r + 1, ["", "", "Pessimista", "Base", "Otimista", "Leitura"], h=22)
-for i, (rot, key, fmt) in enumerate([("Lucro da onda", "lucro", BRL0), ("ROI", "roi", X1), ("Payback (meses)", "pay", N0), ("Custo por retido (caixa)", "cpr", BRL)]):
+for i, (rot, key, fmt) in enumerate([("Lucro econômico do ciclo", "lucro", BRL0), ("Lucro econômico por mês em regime", "lmes", BRL0), ("ROI (lucro econômico ÷ custo com fadiga)", "roi", X1),
+                                     ("Payback do ciclo (meses, sem implantação)", "pay", N0), ("Custo por retido (só caixa)", "cpr", BRL)]):
     rr_ = r + 2 + i
     put(ws, f"B{rr_}", rot)
     for j, c_ in enumerate("CDE"):
         calc(ws[f"{c_}{rr_}"], fmt, True).value = f"=INDEX(cn_{key},{j + 1})"
 put(ws, f"F{r + 2}", "Mesma decisão, só a reversão muda: o lucro é positivo até no limite inferior do IC95%.", f_note, al=al_wrap)
-r = r + 7
+r = r + 8
 secao(ws, r, "Integridade do modelo", 6)
 put(ws, f"B{r + 1}", '="Checks contra o Python (results.json): "&ck_ok&" de "&ck_total&" OK"&IF(ck_skip>0," ("&ck_skip&" só valem no cenário Base)","")', f_bold)
 ws.merge_cells(f"B{r + 1}:E{r + 1}")
 put(ws, f"F{r + 1}", '=IF(ck_err=0,"TUDO OK","HÁ ERROS: veja a aba Checks")', f_bold, al=al_c)
 ws.conditional_formatting.add(f"F{r + 1}", FormulaRule(formula=['ck_err=0'], fill=PatternFill("solid", bgColor="C6EFCE"), font=Font(color="006100", bold=True)))
 ws.conditional_formatting.add(f"F{r + 1}", FormulaRule(formula=['ck_err>0'], fill=PatternFill("solid", bgColor="FFC7CE"), font=Font(color="9C0006", bold=True)))
-put(ws, f"B{r + 2}", '="Tetos do enunciado (WhatsApp 1.500, CS 300, push 1/sem, R$ 40 mil): "&IF(COUNTIF(tetos_status,"OK")=ROWS(tetos_status),"todos respeitados","ESTOURO: veja o P&L")', f_base)
+put(ws, f"B{r + 2}", '="Tetos do enunciado (WhatsApp 1.500, CS 300, push 1/sem, R$ 40 mil por mês): "&IF(COUNTIF(tetos_status,"OK")=ROWS(tetos_status),"todos respeitados","ESTOURO: veja o P&L")', f_base)
 ws.merge_cells(f"B{r + 2}:F{r + 2}")
 r += 4
 secao(ws, r, "Guia das abas", 6)
 GUIA = [("Premissas", "Cada premissa numa célula nomeada, com valor, unidade, fonte e tipo; LTV definido uma vez."),
-        ("Cortes", "Um score, três cortes: break-evens, tabela por corte, perda por falso negativo, t* em fórmula viva."),
-        ("P&L", "P&L da onda por público, oferta e canal; custo de IA (tokens + infraestrutura); tetos e orçamento."),
-        ("Cenários", "Três cenários só de reversão, tornado (φ, resgate, uplift, fadiga) e sensibilidade 'case v2'."),
+        ("Cortes", "Um score, três cortes: break-evens, tabela por corte, perda por falso negativo, t* em fórmula viva, matriz de confusão e tese do score."),
+        ("P&L", "P&L do ciclo por público, oferta e canal; custo de IA (tokens + infraestrutura); visão mensal em regime; tetos e orçamento."),
+        ("Cenários", "Três cenários só de reversão, tornado (φ, resgate, uplift, janela, fadiga) e sensibilidade 'case v2'."),
         ("Payoff", "Matriz cortes × 27 estados; Maximin, Laplace, Maximax e minimax regret."),
-        ("KPIs e gates", "KPIs com meta, gatilho e ação; experimentos com MDE e ondas necessárias."),
-        ("Fluxo de caixa", "Caixa mensal (23 meses), payback e gráficos por cenário."),
+        ("KPIs e gates", "KPIs com meta, gatilho e ação; experimentos (E1 a E4 e holdout) com MDE e ciclos necessários."),
+        ("Fluxo de caixa", "Caixa mensal de um ciclo (23 meses, sem fadiga), payback do ciclo e gráficos por cenário."),
         ("Checks", "Cada resultado-chave contra o valor do Python (results.json), com tolerância."),
-        ("Base", "Dado: 241 grupos da carteira de 30/09 (n e Σp); a conta de cada grupo é fórmula.")]
+        ("Base", "Dado: grupos da carteira de 30/09 (n e Σp); a conta de cada grupo é fórmula.")]
 for i, (a, d_) in enumerate(GUIA):
     rr_ = r + 1 + i
     cc = put(ws, f"B{rr_}", a, Font(name=FONTE, size=10, bold=True, color=VITAL_S, underline="single"))
@@ -1533,17 +1705,6 @@ put(ws, f"B{r}", "Legenda: ", f_bold)
 put(ws, f"C{r}", "dado/enunciado", f_in, fill=fill_in, al=al_c, border=b_box)
 put(ws, f"D{r}", "hipótese [H]", f_in, fill=fill_h, al=al_c, border=b_box)
 put(ws, f"E{r}", "fórmula", f_base, al=al_c, border=b_box)
-# gráfico de cenários
-bcc = BarChart()
-bcc.type = "col"
-bcc.title = "Lucro da onda por cenário (R$)"
-bcc.height, bcc.width = 7.5, 13
-rrow = r - len(GUIA) - 2 - 7 + 2
-bcc.add_data(Reference(ws_cn, min_col=2, max_col=4, min_row=CNR["lucro"], max_row=CNR["lucro"]), from_rows=True, titles_from_data=False)
-bcc.set_categories(Reference(ws_cn, min_col=2, max_col=4, min_row=CN0 - 1, max_row=CN0 - 1))
-bcc.series[0].graphicalProperties.solidFill = VITAL
-bcc.legend = None
-bcc.y_axis.number_format = '#,##0'
 ws.freeze_panes = "A4"
 imprimir(ws, paisagem=True)
 
@@ -1572,6 +1733,8 @@ ck("Premissas", "Valor de reter V · P1 mix (φ × LTV)", "=v_m_mix", TH["valor_
 ck("Premissas", "Valor de reter V · P2 mix", "=v_a_mix", TH["valor_reter"]["P2_mix_brl"])
 ck("Premissas", "Meses de margem esperados do mensal retido", "=meses_mensal", TH["ltv"]["meses_de_margem_mensal"], fmt=N3)
 ck("Premissas", "Σ do mix de canal = 100%", "=SUM(mix_vec)", 1.0, fmt=PCT2)
+ck("Premissas", "φ do anual · pessimista = φ × 60 ÷ dias até a renovação", "=INDEX(phi_a_3,1)", RV_PHIA["pessimista"], fmt=N3)
+ck("Premissas", "Fator da janela · pessimista (51 ÷ 60)", "=INDEX(fj_3,1)", 51 / 60, fmt=N3)
 # Cortes
 C_ = TH["cobertura"]
 CU = TH["cupom"]
@@ -1598,17 +1761,22 @@ for i, (cam, rot, t, sa, so, ref) in enumerate(LINHAS_CORTE):
     ck("Cortes", f"{lab} · % dos ativos", f"=Cortes!F{rr_}", ref["pct_ativos"], fmt=PCT2)
     ck("Cortes", f"{lab} · perda por FN bruta", f"=Cortes!L{rr_}", ref["perda_fn_bruta_brl"], fmt=BRL0)
     ck("Cortes", f"{lab} · perda por FN líquida", f"=Cortes!M{rr_}", ref["perda_fn_liquida_brl"], fmt=BRL0)
-    ck("Cortes", f"{lab} · custo da onda", f"=Cortes!N{rr_}", ref["custo_brl"], fmt=BRL0)
-    ck("Cortes", f"{lab} · custo dos falsos positivos (aprox.: usa clientes por onda; o Python reescala a dobra)", f"=Cortes!O{rr_}", ref["custo_fp_brl"], tol=0.04, fmt=BRL0)
+    ck("Cortes", f"{lab} · custo do ciclo", f"=Cortes!N{rr_}", ref["custo_brl"], fmt=BRL0)
+    ck("Cortes", f"{lab} · custo dos falsos positivos (aprox.: usa clientes por ciclo; o Python reescala a dobra)", f"=Cortes!O{rr_}", ref["custo_fp_brl"], tol=0.04, fmt=BRL0)
     ck("Cortes", f"{lab} · lucro esperado", f"=Cortes!P{rr_}", ref["lucro_esperado_brl"], fmt=BRL0)
     if ref.get("custo_reserva_100pct_brl") is not None:
         ck("Cortes", f"{lab} · reserva a 100% de resgate", f"=Cortes!Q{rr_}", ref["custo_reserva_100pct_brl"], fmt=BRL0)
 for j, k in enumerate(("cs", "whatsapp")):
-    ck("Cortes", f"Canal {k} · custo da onda", f"=Cortes!N{CAN_R + j}", TC[9 + j]["custo_brl"], fmt=BRL0)
+    ck("Cortes", f"Canal {k} · custo do ciclo", f"=Cortes!N{CAN_R + j}", TC[9 + j]["custo_brl"], fmt=BRL0)
 mc = TH["matriz_confusao_t_star"]
 for k_, lab in [("vp", "VP"), ("fp", "FP"), ("fn", "FN"), ("vn", "VN")]:
     ck("Cortes", f"Matriz de confusão no t* · {lab} (R$ total)", f"=mc_{k_}_total", mc[k_]["brl_total"], fmt=BRL0)
-ck("Cortes", "Matriz de confusão no t* · lucro da decisão", "=mc_lucro", mc["lucro_da_decisao_brl"], fmt=BRL0)
+ck("Cortes", "Matriz de confusão no t* · soma das 4 células (base única)", "=mc_soma", mc["soma_brl"], fmt=BRL0)
+ck("KPIs e gates", "Pausa por lesão · retorno de break-even q", "=pz_q", R["politica_v2"]["oferta_pausa_lesao"]["retorno_break_even"], fmt=PCT1)
+ck("Cortes", "Percentil do P1 acima de t* (regra de operação)", "=pct_op_p1", CU["percentil_operacao_P1"], fmt=PCT2)
+PCV_ = R["politica_v2"]["comparacao"]["carteira"]
+ck("Cortes", "Tese · a regra econômica evita (R$/ciclo)", "=tese_regra", -PCV_["ingenua_menos_so_estrato_brl"], fmt=BRL0)
+ck("Cortes", "Tese · o score soma (R$/ciclo)", "=tese_score", PCV_["v2_menos_so_estrato_brl"], fmt=BRL0)
 # Payoff
 M = pd.DataFrame(PO["matriz"])
 est_nomes = [e["estado"] for e in PO["estados"]]
@@ -1632,9 +1800,10 @@ for key, rowoff, nm_ in [("maximin", 0, "Maximin"), ("laplace", 1, "Laplace"), (
 for s, nm_ in enumerate(("pessimista", "base", "otimista")):
     cn_ = RV["cenarios"][nm_]
     cl = "BCD"[s]
-    for key, py_key, fmt in [("benef", "beneficio_incremental_brl", BRL0), ("custo", "custo_total_brl", BRL0), ("lucro", "lucro_onda_brl", BRL0), ("roi", "roi_lucro_sobre_custo_total", X1),
+    for key, py_key, fmt in [("benef", "beneficio_incremental_brl", BRL0), ("custo", "custo_total_brl", BRL0), ("lucro", "lucro_ciclo_brl", BRL0), ("roi", "roi_lucro_sobre_custo_total", X1),
+                             ("lcx", "lucro_caixa_ciclo_brl", BRL0), ("lmes", "lucro_mes_regime_brl", BRL0),
                              ("evit", "saidas_evitadas_60d", N1), ("ret", "retidos_persistentes", N1), ("cpr", "custo_por_retido_caixa_brl", BRL), ("alvo", "lucro_alvo_brl", BRL0),
-                             ("pay", "payback_meses", N0), ("cx12", "caixa_12m_brl", BRL0)]:
+                             ("pay", "payback_ciclo_meses", N0), ("cx12", "caixa_12m_brl", BRL0)]:
         ck("Cenários", f"{nm_.capitalize()} · {py_key}", f"='Cenários'!{cl}{CNR[key]}", cn_[py_key], ab=1e-9 if key == "pay" else 0.005, fmt=fmt)
 for i, row in enumerate(RV["sensibilidade"]):
     ck("Cenários", f"Tornado · {row['premissa']} · desfavorável", f"='Cenários'!D{TO0 + i}", row["lucro_baixo_brl"], fmt=BRL0)
@@ -1643,22 +1812,23 @@ for i, row in enumerate(RV["sensibilidade"]):
 sv = RV["sensibilidade_v2"]
 ck("Cenários", "Case v2 · t* resultante", "=v2_t", sv["t_star_v2"], fmt=N3)
 ck("Cenários", "Case v2 · p* da cobertura P1", "=v2_pcob", sv["p_star_cob_P1_v2"], fmt=PCT2)
-ck("Cenários", "Case v2 · lucro da onda", "=v2_luc", sv["lucro_onda_v2_brl"], fmt=BRL0)
+ck("Cenários", "Case v2 · lucro do ciclo", "=v2_luc", sv["lucro_ciclo_v2_brl"], fmt=BRL0)
 ck("Cenários", "Case v2 · perda por FN (Aula 7) no t*", "=v2_fn2", sv["perda_fn_aula7_v2"]["corte_no_t_star_brl"], fmt=BRL0)
 ck("Cenários", "Case v2 · perda por FN (Aula 7) na cobertura", "=v2_fn1", sv["perda_fn_aula7_v2"]["cobertura_brl"], fmt=BRL0)
 ck("Cenários", "Case v2 · a decisão muda? (0 = não)", '=IF(v2_muda="SIM",1,0)', 1.0 if sv["decisao_muda"] else 0.0, ab=0, fmt=N0)
 # P&L (só Base)
-O = RV["onda"]
-for nm_, py, fmt in [("onda_n", O["n_contatados"], N0), ("onda_benef", O["beneficio_incremental_brl"], BRL), ("onda_c_email", O["custos_caixa_brl"]["email_push"], BRL),
-                     ("onda_c_wa", O["custos_caixa_brl"]["whatsapp"], BRL), ("onda_c_cs", O["custos_caixa_brl"]["ligacao_cs"], BRL),
-                     ("onda_c_cupom", O["custos_caixa_brl"]["cupom"], BRL), ("onda_c_ia", O["custos_caixa_brl"]["ia"], BRL), ("onda_caixa", O["custo_caixa_total_brl"], BRL),
-                     ("onda_fad", O["custo_fadiga_brl"], BRL), ("onda_custo", O["custo_total_brl"], BRL), ("onda_lucro", O["lucro_onda_brl"], BRL),
-                     ("onda_roi", O["roi_lucro_sobre_custo_total"], X1), ("onda_sem_contato", O["saidas_sem_contato_60d"], N1), ("onda_evit", O["saidas_evitadas_60d"], N1),
-                     ("onda_retidos", O["retidos_persistentes"], N1), ("onda_cpr_caixa", O["custo_por_retido_caixa_brl"], BRL), ("onda_cpr_total", O["custo_por_retido_total_brl"], BRL),
-                     ("onda_e1", O["custo_aprendizado_brl"]["E1_braco_desafio_acima_t"], BRL), ("onda_e2", O["custo_aprendizado_brl"]["E2_whatsapp"], BRL),
-                     ("onda_e3", O["custo_aprendizado_brl"]["E3_ligacao_cs"], BRL), ("onda_aprend", O["custo_aprendizado_brl"]["total"], BRL), ("onda_alvo", O["lucro_alvo_brl"], BRL),
-                     ("onda_hold", O["holdout_oportunidade_brl"], BRL)]:
-    ck("P&L", f"Onda · {nm_}", f"={nm_}", py, base=True, fmt=fmt)
+O = RV["ciclo"]
+for nm_, py, fmt in [("ciclo_n", O["n_contatados"], N0), ("ciclo_benef", O["beneficio_incremental_brl"], BRL), ("ciclo_c_email", O["custos_caixa_brl"]["email_push"], BRL),
+                     ("ciclo_c_wa", O["custos_caixa_brl"]["whatsapp"], BRL), ("ciclo_c_cs", O["custos_caixa_brl"]["ligacao_cs"], BRL),
+                     ("ciclo_c_cupom", O["custos_caixa_brl"]["cupom"], BRL), ("ciclo_c_ia", O["custos_caixa_brl"]["ia"], BRL), ("ciclo_caixa", O["custo_caixa_total_brl"], BRL),
+                     ("ciclo_fad", O["custo_fadiga_brl"], BRL), ("ciclo_custo", O["custo_total_brl"], BRL), ("ciclo_lucro", O["lucro_ciclo_brl"], BRL),
+                     ("ciclo_roi", O["roi_lucro_sobre_custo_total"], X1), ("ciclo_sem_contato", O["saidas_sem_contato_60d"], N1), ("ciclo_evit", O["saidas_evitadas_60d"], N1),
+                     ("ciclo_retidos", O["retidos_persistentes"], N1), ("ciclo_cpr_caixa", O["custo_por_retido_caixa_brl"], BRL), ("ciclo_cpr_total", O["custo_por_retido_total_brl"], BRL),
+                     ("ciclo_e1", O["custo_aprendizado_brl"]["E1_braco_desafio_acima_t"], BRL), ("ciclo_e2", O["custo_aprendizado_brl"]["E2_whatsapp"], BRL),
+                     ("ciclo_e3", O["custo_aprendizado_brl"]["E3_ligacao_cs"], BRL), ("ciclo_e4", O["custo_aprendizado_brl"]["E4_religamento_R"], BRL),
+                     ("ciclo_lucro_caixa", O["lucro_caixa_ciclo_brl"], BRL), ("ciclo_aprend", O["custo_aprendizado_brl"]["total"], BRL), ("ciclo_alvo", O["lucro_alvo_brl"], BRL),
+                     ("ciclo_hold", O["holdout_oportunidade_brl"], BRL)]:
+    ck("P&L", f"Ciclo · {nm_}", f"={nm_}", py, base=True, fmt=fmt)
 ia = RV["ia"]
 for nm_, key in [("ia_n_msg", "n_mensagens"), ("ia_tokens", "tokens_brl"), ("ia_infra", "infraestrutura_brl"), ("ia_calc", "calculado_brl"), ("ia_reserva", "reserva_brl"), ("ia_linha", "total_brl")]:
     ck("P&L", f"IA · {key}", f"={nm_}", ia[key], fmt=N1 if nm_ == "ia_n_msg" else BRL)
@@ -1671,35 +1841,45 @@ for i, (b, e, t1, t2) in enumerate(combos):
     ck("P&L", f"{nome_py} · clientes", f"='P&L'!C{rr_}", x["n"], base=True, fmt=N0)
     ck("P&L", f"{nome_py} · benefício", f"='P&L'!D{rr_}", x["beneficio"], base=True)
     ck("P&L", f"{nome_py} · lucro", f"='P&L'!K{rr_}", x["lucro"], base=True)
-ck("P&L", "Orçamento · reservado", "=orc_reservado", RV["orcamento"]["reservado_brl"], base=False)
-ck("P&L", "Orçamento · folga", "=orc_folga", RV["orcamento"]["folga_brl"], base=False)
-ck("P&L", "Orçamento · fração reservada", "=kpi7_esp", RV["orcamento"]["fracao_reservada"], base=False, fmt=PCT1)
-# dimensionamento
+OR_ = RV["orcamento"]
+ck("P&L", "Orçamento (mês em regime) · reservado", "=orc_reservado", OR_["reservado_mes_brl"], base=True)
+ck("P&L", "Orçamento (mês em regime) · gasto esperado", "=orc_esperado", OR_["esperado_mes_brl"], base=True)
+ck("P&L", "Orçamento (mês em regime) · folga", "=orc_folga", OR_["folga_mes_brl"], base=True)
+ck("P&L", "Orçamento (mês em regime) · fração reservada", "=orc_frac", OR_["fracao_reservada_mes"], base=True, fmt=PCT1)
+ck("P&L", "Orçamento (mês em regime) · fração esperada", "=orc_frac_esp", OR_["fracao_esperada_mes"], base=True, fmt=PCT1)
+RG = RV["regime"]
+for nm_, key, fmt in [("reg_benef", "beneficio_mes_brl", BRL), ("reg_caixa", "custo_caixa_mes_brl", BRL), ("reg_fad", "custo_fadiga_mes_brl", BRL), ("reg_lucro_caixa", "lucro_caixa_mes_brl", BRL),
+                      ("reg_lucro", "lucro_mes_brl", BRL), ("reg_n", "contatados_mes", N0), ("reg_evit", "saidas_evitadas_mes", N1), ("reg_retidos", "retidos_persistentes_mes", N1)]:
+    ck("P&L", f"Regime mensal · {key}", f"={nm_}", RG[key], base=True, fmt=fmt)
 D_ = RV["dimensionamento"]
-ck("P&L", "% das saídas dos contatados evitadas", "=kpi9_esp", D_["pct_saidas_dos_contatados_evitadas"], base=True, fmt=PCT1)
-ck("P&L", "% de um mês de churn devolvido (persistente)", "=kpi8_esp", D_["pct_um_mes_de_churn_devolvido_persistente"], base=True, fmt=PCT1)
+ck("P&L", "% das saídas dos contatados evitadas", "=kpi10_esp", D_["pct_saidas_dos_contatados_evitadas"], base=True, fmt=PCT1)
+ck("P&L", "% do churn devolvido (mesma janela de 60 dias)", "=kpi9_esp", D_["pct_churn_devolvido_60d"], base=True, fmt=PCT2)
+ck("P&L", "% das saídas da base em 60 dias evitadas", "=kpi11_esp", D_["pct_saidas_evitadas_sobre_saidas_60d"], base=True, fmt=PCT2)
+ck("P&L", "Saídas da base em 60 dias", "=saidas_mes*meses_ciclo", D_["saidas_60d_base"], fmt=N1)
 # KPIs
 for i in range(len(K)):
+    if K[i]["valor_esperado"] is None:
+        continue
     ck("KPIs e gates", f"KPI · {K[i]['kpi']} · valor esperado", f"=kpi{i + 1}_esp", float(K[i]["valor_esperado"]), base=True, ab=1e-9, fmt=PCT2)
     ck("KPIs e gates", f"KPI · {K[i]['kpi']} · gatilho", f"=kpi{i + 1}_gat", float(K[i]["gatilho"]), base=False, ab=1e-9, tol=(2e-3 if i == 0 else 1e-6), fmt=PCT2)
 for k_, (rr_, rq) in ex_r.items():
-    ck("KPIs e gates", f"MDE de 1 onda · {k_} (iteração vs Python exato)", f"=ex_mde_{k_}", EXP[k_]["mde_pp_1_onda"] / 100, tol=2e-3, ab=1e-6, fmt=PCT2)
+    ck("KPIs e gates", f"MDE de 1 ciclo · {k_} (iteração vs Python exato)", f"=ex_mde_{k_}", EXP[k_]["mde_pp_1_ciclo"] / 100, tol=2e-3, ab=1e-6, fmt=PCT2)
 # fluxo
 FL = RV["fluxo_caixa"]
 for s, nm_ in enumerate(("pessimista", "base", "otimista")):
-    cc, ca = [("G", "H"), ("I", "J"), ("K", "L")][s]
+    cc, ca = [("I", "J"), ("K", "L"), ("M", "N")][s]
     for m in (1, 2, 3, 7, 12, 13, 23):
         ck("Fluxo de caixa", f"{nm_.capitalize()} · caixa do mês {m}", f"='Fluxo de caixa'!{cc}{FX0 + m - 1}", FL[nm_]["caixa"][m - 1], fmt=BRL)
     ck("Fluxo de caixa", f"{nm_.capitalize()} · caixa acumulado no mês 23", f"='Fluxo de caixa'!{ca}{FX1}", FL[nm_]["acumulado"][-1], fmt=BRL)
-ck("Fluxo de caixa", "Payback do Base (meses)", "=payback_base", RV["payback_meses"], ab=1e-9, fmt=N0)
+ck("Fluxo de caixa", "Payback do ciclo no Base (meses)", "=payback_base", RV["payback_ciclo_meses"], ab=1e-9, fmt=N0)
 # consistência interna (valem em qualquer cenário)
-ck("Interno", "Lucro do P&L = lucro do cenário ativo (Cenários)", "=onda_lucro-INDEX(cn_lucro,cen_idx)", 0.0, ab=0.005)
-ck("Interno", "Caixa acumulado em 23 meses = lucro da onda (Fluxo)", "=caixa23_sel-onda_lucro", 0.0, ab=0.005)
-ck("Interno", "Soma das linhas do P&L = lucro da onda", f"='P&L'!K{PL_TOT}-onda_lucro", 0.0, ab=0.005)
+ck("Interno", "Lucro do P&L = lucro do cenário ativo (Cenários)", "=ciclo_lucro-INDEX(cn_lucro,cen_idx)", 0.0, ab=0.005)
+ck("Interno", "Caixa acumulado em 23 meses = lucro de caixa do ciclo (Fluxo; sem fadiga)", "=caixa23_sel-ciclo_lucro_caixa", 0.0, ab=0.005)
+ck("Interno", "Soma das linhas do P&L = lucro do ciclo", f"='P&L'!K{PL_TOT}-ciclo_lucro", 0.0, ab=0.005)
 ck("Interno", "Tornado: lucro-base recalculado = lucro do Base (Cenários)", f"=tornado_base-'Cenários'!C{CNR['lucro']}", 0.0, ab=0.005)
 ck("Interno", "Mix de canal soma 100%", "=SUM(mix_vec)-1", 0.0, ab=1e-9, fmt=N4)
 ck("Interno", "Tetos do enunciado respeitados (nº de restrições estouradas)", '=COUNTIF(tetos_status,"ESTOURA")', 0.0, ab=0, fmt=N0)
-ck("Interno", "Dados da carteira: Σ n dos grupos = contatados + holdout + quietos", "=SUM(b_n)-onda_n-SUMIFS(b_n,b_bloco,\"H1\")-SUMIFS(b_n,b_bloco,\"H2\")-SUMIFS(b_n,b_bloco,\"Q\")", 0.0, ab=0, fmt=N0)
+ck("Interno", "Dados da carteira: Σ n dos grupos = contatados + holdout + quietos", "=SUM(b_n)-ciclo_n-SUMIFS(b_n,b_bloco,\"H1\")-SUMIFS(b_n,b_bloco,\"H2\")-SUMIFS(b_n,b_bloco,\"Q\")", 0.0, ab=0, fmt=N0)
 
 CK0 = 7
 for i, (aba, desc, f, py, tol, ab, base, fmt) in enumerate(CK):
@@ -1852,10 +2032,10 @@ def validar():
         wb.save(tmp)
         v = _calcular(tmp)
         py = RV["cenarios"][chave]
-        lp = v[("P&L", NOMES["onda_lucro"].split("!")[1])]
-        print(f"Cenário {cen}: lucro P&L {lp:,.2f} vs Python {py['lucro_onda_brl']:,.2f}; "
+        lp = v[("P&L", NOMES["ciclo_lucro"].split("!")[1])]
+        print(f"Cenário {cen}: lucro P&L {lp:,.2f} vs Python {py['lucro_ciclo_brl']:,.2f}; "
               f"checks {v[('CHECKS', 'H4')]:.0f} OK / {v[('CHECKS', 'H5')]:.0f} ERRO / {v[('CHECKS', 'J4')]:.0f} ignorados")
-        assert abs(lp - py["lucro_onda_brl"]) < 0.01
+        assert abs(lp - py["lucro_ciclo_brl"]) < 0.01
     ws_capa["C5"].value = "Base"
     n = _injetar_valores(SAIDA, base)
     print(f"valores calculados gravados no arquivo (cache): {n} células")
