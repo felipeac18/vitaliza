@@ -36,6 +36,13 @@ NOTEBOOKS = [
     ("19_desafiante", "Desafiante: tickets de suporte",
      "Vale trocar o modelo? LightGBM com tickets e ajuste temporal de árvores contra a régua pré-registrada de lucro e AUC. "
      "Veredito: o modelo de produção se mantém.", VIGENTE, "Entrega final · núcleo de decisão"),
+    ("20_drivers", "Drivers por segmento: o que dá para testar hoje",
+     "Três hipóteses de driver [H] (Estúdio, Ciclista, Corredor de prova) confrontadas com o dado, com a regra do veredito declarada "
+     "antes de rodar. Sustenta o §3 do Plano de Intervenção.", VIGENTE, "Entrega final · núcleo de decisão"),
+    ("21_canonicos", "Números canônicos: uma fonte para todos os entregáveis",
+     "LTV, quadrante de cada segmento, viés de calibração, travas da GenAI, custo de reposição e a sensibilidade de φ: cada número "
+     "disputado vira uma chave, com a definição e a frase que Board Deck, Plano, Excel e app copiam.", VIGENTE,
+     "Entrega final · núcleo de decisão"),
     ("08_backtest", "Backtest do risco",
      "Escada logística → árvore → random forest → LightGBM, IPW e os 254, calibração, SHAP e variáveis de texto. "
      "A validação em 3 dobras (18) amplia este teste de ponto único.", VIGENTE, "Modelo de risco"),
@@ -61,8 +68,8 @@ NOTEBOOKS = [
     ("14_experimentos", "Experimentos E1 a E3 da v1",
      "Desenho dos testes e do holdout com MDE e poder. Substituído pelos testes com poder da v2 (E1 a E4).",
      SUBST + " por 17", "Versões anteriores"),
-    ("15_roi_bootstrap", "ROI da v1 por onda",
-     "Fluxo de caixa e bootstrap da v1. Substituído pelo P&L por ciclo de 60 dias da v2.", SUBST + " por 17", "Versões anteriores"),
+    ("15_roi_bootstrap", "ROI da v1: fluxo de caixa por ciclo",
+     "Fluxo de caixa e bootstrap da v1. Substituído pelo P&L por ciclo de 60 dias da v2 (17).", SUBST + " por 17", "Versões anteriores"),
     ("01_qualidade", "Qualidade dos dados",
      "Inventário, fusos, formatos e contas internas.", VIGENTE, "Base de dados (EDA da S5)"),
     ("02_status_por_data", "Status por data e os três públicos",
@@ -75,7 +82,7 @@ NOTEBOOKS = [
      "Efeito por estrato, com IC e correção de Holm: de onde vêm os uplifts da política.", VIGENTE, "Base de dados (EDA da S5)"),
 ]
 
-SANS = """<style>body,.jp-Notebook,.jp-RenderedHTMLCommon,.jp-RenderedText,.jp-OutputArea,.jp-InputPrompt,.jp-OutputPrompt,.jp-RenderedHTMLCommon *:not(code):not(pre):not(.highlight *){font-family:Archivo,"Helvetica Neue",Helvetica,Arial,"Segoe UI",system-ui,sans-serif!important}
+SANS = """<style>{FONTES}body,.jp-Notebook,.jp-RenderedHTMLCommon,.jp-RenderedText,.jp-OutputArea,.jp-InputPrompt,.jp-OutputPrompt,.jp-RenderedHTMLCommon *:not(code):not(pre):not(.highlight *){font-family:Archivo,"Helvetica Neue",Helvetica,Arial,"Segoe UI",system-ui,sans-serif!important}
 svg text{font-family:Archivo,"Helvetica Neue",Arial,sans-serif!important}.jp-RenderedHTMLCommon table{font-variant-numeric:tabular-nums}.jp-OutputArea-output{overflow-x:auto}</style>"""
 BARRA = """<div style="position:sticky;top:0;z-index:9;display:flex;gap:16px;align-items:center;padding:10px 20px;background:#0D1B2A;color:#fff;font:600 14px Archivo,Arial,sans-serif">
 <a href="index.html" style="color:#00C389;text-decoration:none">&larr; Índice dos notebooks</a><span style="opacity:.8">{titulo}</span></div>"""
@@ -94,7 +101,7 @@ def gráficos_estaticos(nb) -> int:
             ini = h.rindex("})(") + 3
             fim = h.rindex(', {"mode"')
             spec = json.loads(h[ini:fim])
-            o["data"] = {"text/html": '<div style="overflow-x:auto">' + vlc.vegalite_to_svg(spec) + "</div>"}
+            o["data"] = {"text/html": '<div style="overflow-x:auto">' + vlc.vegalite_to_svg(spec, format_locale="pt-BR", time_format_locale="pt-BR") + "</div>"}
             n += 1
     return n
 
@@ -105,7 +112,8 @@ def exportar(nome: str, titulo: str) -> int:
     corpo, _ = HTMLExporter(template_name="lab").from_notebook_node(nb, resources={"metadata": {"name": f"{nome}"}})
     corpo = re.sub(r"<script[^>]*src=\"https?://[^\"]*\"[^>]*>\s*</script>", "", corpo, flags=re.S)
     corpo = re.sub(r"<title>.*?</title>", f"<title>{html.escape(nome)} · Vitaliza</title>", corpo, count=1, flags=re.S)
-    corpo = corpo.replace("</head>", SANS + "</head>", 1)
+    from doc_editorial import fontes_css
+    corpo = corpo.replace("</head>", SANS.replace("{FONTES}", fontes_css(("Regular", "SemiBold", "Bold"))) + "</head>", 1)
     corpo = re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + BARRA.format(titulo=html.escape(f"{nome} · {titulo}")), corpo, count=1)
     if re.search(r"(?:src|href)=\"https?://", corpo):
         raise SystemExit(f"{nome}: sobrou referência externa (não abriria offline)")
@@ -128,6 +136,7 @@ CSS_INDICE = """
 .nb .abrir{grid-column:2 / 4;margin-top:8px;font:600 14px/1.3 var(--sans)}
 .tag{font:400 11.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--verde-txt);color:var(--verde-txt);border-radius:999px;padding:6px 12px;white-space:nowrap}
 .tag.s{border-color:var(--coral-txt);color:var(--coral-txt);border-style:dashed}
+.sem-toc .wrap,.folio .in{max-width:960px}
 @media (max-width:640px){.nb{grid-template-columns:2.6rem minmax(0,1fr)}.nb .num{font-size:28px}.tag{grid-column:2;justify-self:start;margin-top:6px}.nb .abrir{grid-column:2}}
 """
 
@@ -152,7 +161,7 @@ def indice() -> str:
 <div class="olho">Entrega final · Tecnologia</div>
 <h1>Os notebooks, executados</h1>
 <p class="lead">Cada página é um notebook com o <strong>código visível e todas as saídas</strong>. Os números vêm de <code>outputs/results.json</code>; abre sem internet.</p>
-<p><strong>Por onde começar:</strong> o 18 (o modelo vale fora do tempo?), o 17 (o que fazer com o score e quanto rende) e o 19 (vale trocar o modelo?). Os marcados como substituídos ficam por rastreabilidade: os números vigentes estão nos 17 a 19. A documentação do modelo é o <code>docs/MODEL_CARD.md</code>.</p>
+<p><strong>Por onde começar:</strong> o 18 (o modelo vale fora do tempo?), o 17 (o que fazer com o score e quanto rende) e o 19 (vale trocar o modelo?). Os marcados como substituídos ficam por rastreabilidade: os números vigentes estão nos 17 a 21. A documentação do modelo é o <a href="../Vitaliza_Model_Card.html">Model card</a>.</p>
 {''.join(blocos)}
 <footer>Grupo 12 · MBA em IA e Dados · Inteli · S10</footer></main></div></body></html>"""
 

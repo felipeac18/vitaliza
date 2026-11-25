@@ -4,9 +4,9 @@
 
 ## O problema
 
-A Vitaliza é um app de assinatura de treino com 14.753 assinantes pagantes em 30/09/2026. A saída mensal média subiu de 5,6% em 2025 para 6,6% em 2026 (jan a set), cerca de 924 cancelamentos por mês e R$ 29.246 de receita mensal perdida.
+A Vitaliza é um app de assinatura de treino com 14.753 assinantes pagantes em 30/09/2026. A saída mensal média subiu de 5,6% em 2025 para 6,6% em 2026 (jan a set), cerca de 924 cancelamentos por mês e R$ 29.246 de receita mensal perdida.
 Falar com todo mundo não resolve: a campanha de 10/08 mostrou que a mesma mensagem segura um assinante e **acelera a saída** de outro (o anual parado, por exemplo).
-O trabalho responde a três perguntas: **quem** está em risco, **o que** dizer (e quando calar) e **quanto** isso rende contra o CAC de R$ 118 (LTV de 12 meses do mensal de R$ 259, LTV/CAC de 2,2).
+O trabalho responde a três perguntas: **quem** está em risco, **o que** dizer (e quando calar) e **quanto** isso rende contra o CAC de R$ 118 (LTV de 12 meses do mensal de R$ 259, LTV/CAC de 2,2).
 
 ## A solução
 
@@ -35,18 +35,20 @@ flowchart LR
 
 ## Entregáveis da S10
 
+Os arquivos `.html` abrem renderizados nos links abaixo (o GitHub mostraria o código-fonte da página). A pasta de entrega com todos os arquivos acompanha o `00_LEIA-ME.html`.
+
 | Entregável | Onde | O que é |
 |---|---|---|
-| App de retenção (Marimo + GenAI) | [`app/`](app/) · Hugging Face Space privado `FelipeCordeiro/vitaliza-mod2-mba` | Carteira, ficha do cliente, decisão da política e geração de mensagem com guardrails |
-| Board Deck | [`palco/saida/Vitaliza_Board_Deck.html`](palco/saida/Vitaliza_Board_Deck.html) | Apresentação executiva (trilha de Negócios) |
-| Apresentação de Tecnologia | [`palco/saida/Vitaliza_Apresentacao_Tecnologia.html`](palco/saida/Vitaliza_Apresentacao_Tecnologia.html) | Modelo, validação e GenAI (trilha de Tecnologia) |
-| Plano de Intervenção | [`reports/s10/plano_v2/Plano_de_Intervencao_Vitaliza.html`](reports/s10/plano_v2/Plano_de_Intervencao_Vitaliza.html) | Quem recebe o quê, quando e quanto custa |
+| App de retenção (Marimo + GenAI) | [Abrir o app](https://felipecordeiro-vitaliza-mod2-mba.hf.space) (Hugging Face Space `FelipeCordeiro/vitaliza-mod2-mba`; código em [`app/`](app/)) | Carteira, ficha do cliente, decisão da política e geração de mensagem com guardrails |
+| Board Deck | [Abrir](https://felipecordeiro-vitaliza-s10-entregaveis.static.hf.space/Trilha%20de%20Negocios/Vitaliza_Board_Deck.html) · fonte `palco/saida/Vitaliza_Board_Deck.html` | Apresentação executiva (trilha de Negócios) |
+| Apresentação de Tecnologia | [Abrir](https://felipecordeiro-vitaliza-s10-entregaveis.static.hf.space/Trilha%20de%20Tecnologia/Vitaliza_Apresentacao_Tecnologia.html) · fonte `palco/saida/Vitaliza_Apresentacao_Tecnologia.html` | Modelo, validação e GenAI (trilha de Tecnologia) |
+| Plano de Intervenção | [Abrir](https://felipecordeiro-vitaliza-s10-entregaveis.static.hf.space/Trilha%20de%20Negocios/Vitaliza_Plano_de_Intervencao.html) · fonte `reports/s10/plano_v2/Plano_de_Intervencao_Vitaliza.html` | Quem recebe o quê, quando e quanto custa |
 | Modelo de ROI (Excel) | [`reports/s10/Vitaliza_S10_Modelo_ROI.xlsx`](reports/s10/Vitaliza_S10_Modelo_ROI.xlsx) | P&L do ciclo, cenários, fluxo de caixa |
-| Model card | [`docs/MODEL_CARD.md`](docs/MODEL_CARD.md) | Evidência técnica do modelo (Mitchell et al.) |
-| Notebooks executados | [`reports/s10/notebooks_html/index.html`](reports/s10/notebooks_html/index.html) | HTML offline com código e saídas |
+| Model card | [Abrir](https://felipecordeiro-vitaliza-s10-entregaveis.static.hf.space/Trilha%20de%20Tecnologia/Vitaliza_Model_Card.html) · texto em [`docs/MODEL_CARD.md`](docs/MODEL_CARD.md) | Evidência técnica do modelo (Mitchell et al.) |
+| Notebooks executados (01 a 21) | [Índice](https://felipecordeiro-vitaliza-s10-entregaveis.static.hf.space/Trilha%20de%20Tecnologia/Notebooks/index.html) · fonte `reports/s10/notebooks_html/index.html` | HTML offline com código e saídas |
 | Contrato de números | [`docs/contrato_numeros_s10.md`](docs/contrato_numeros_s10.md) | Cada número, sua chave e quem o consome |
 
-## Seis números-chave
+## Números-chave
 
 Todos de `outputs/results.json`, a fonte única de cada número dos entregáveis.
 
@@ -55,9 +57,11 @@ Todos de `outputs/results.json`, a fonte única de cada número dos entregáveis
 | Qualidade do score (AUC, 3 dobras fora do tempo) | **0,663** [0,653; 0,671] | `validacao.agregado.lgbm.auc` |
 | Precisão do cupom no topo do mensal | **48,8%** [44,6%; 52,4%], break-even 30,3% | `validacao.precisao_cupom.manchete` |
 | Quem recebe contato por ciclo de 60 dias | **10.603** em cobertura (71,9% dos ativos); **283** com cupom | `threshold.cobertura`, `threshold.cupom` |
-| Lucro esperado | **R$ 34.076** por ciclo, R$ 17.038 por mês em regime | `roi_v2.ciclo`, `roi_v2.regime` |
-| Custo por cliente retido (caixa) | **R$ 25**, contra CAC de R$ 118 | `roi_v2.ciclo` |
-| Chance de lucro positivo (só incerteza do uplift) | **100,0%**; com as hipóteses [H] integradas, 90,8% | `roi_v2.bootstrap` |
+| Lucro esperado | **R$ 13,0 mil por mês em regime, depois da equipe**: R$ 17,0 mil antes da equipe − R$ 4,1 mil por mês de equipe (revisão humana e MLOps) = R$ 13,0 mil. Por ciclo de 60 dias: R$ 34.076 | `roi_v2.lucro_mes_liquido_revisao_mlops_brl`, `roi_v2.regime`, `roi_v2.ciclo` |
+| Payback do projeto | **mês 8**, já com a implantação (R$ 26,4 mil) e a equipe. Pessimista: não se paga em 12 meses (−R$ 56,6 mil) nem em 36 | `roi_v2.payback_projeto` |
+| Custo por cliente retido (caixa) | **R$ 25**, contra CAC de R$ 118 | `roi_v2.ciclo` |
+| Chance de lucro positivo | **91%** com a incerteza das hipóteses [H] integrada. Só a incerteza do uplift (segunda leitura): 99,99% | `roi_v2.bootstrap` |
+| Custo de IA | **R$ 2,42 por mil mensagens** | `genai_v2.custo_por_mil_brl` |
 
 ## Como reproduzir
 
@@ -70,10 +74,10 @@ python tools/build_nb.py notebooks/0*.py notebooks/1*.py notebooks/2*.py   # exe
 python tools/gerar_premissas.py && python tools/gerar_excel.py             # premissas.json e o Excel de ROI
 python tools/export_app_data.py            # app/data com agregados (sem dados brutos)
 python tools/gerar_model_card.py           # docs/MODEL_CARD.md
-python tools/exportar_notebooks_html.py    # reports/s10/notebooks_html/
+python tools/exportar_notebooks_html.py    # reports/s10/notebooks_html/ (notebooks 01 a 21)
 python tools/gerar_readme.py               # este arquivo
 marimo run app/app.py                      # app local (sem chave de API, entra em modo demo)
-PYTHONPATH=src python -m pytest -q tests   # 347 testes
+PYTHONPATH=src python -m pytest -q tests   # 349 testes
 ```
 
 Sem o data room, os testes que leem dados brutos são pulados e o restante roda (a CI do GitHub faz exatamente isso). As chamadas de LLM usam a chave do OpenRouter lida por `src/vitaliza/llm.py`; sem chave, os notebooks leem as respostas em cache e não gastam.
@@ -83,8 +87,8 @@ Sem o data room, os testes que leem dados brutos são pulados e o restante roda 
 | Pasta | Conteúdo |
 |---|---|
 | `src/vitaliza/` | Pacote: leitura e limpeza, status as-of, features, modelo, validação, política v2, ROI, mensagens e guardrails |
-| `notebooks/` | Notebooks de análise (`.py` com células `# %%` e `.ipynb` executado); 17 a 19 são o núcleo de decisão da entrega final |
-| `tests/` | 347 testes: vazamento, política, ROI, validação, guardrails, app e model card |
+| `notebooks/` | Notebooks de análise (`.py` com células `# %%` e `.ipynb` executado); 17 a 19 são o núcleo de decisão da entrega final; 20 e 21 trazem os drivers testados e os números canônicos |
+| `tests/` | 349 testes: vazamento, política, ROI, validação, guardrails, app e model card |
 | `tools/` | Geradores (model card, README, Excel, premissas, export do app) e utilitários |
 | `app/` | App Marimo (Docker, Hugging Face Space) com `app/data/` só de agregados |
 | `palco/` | Board Deck e apresentação de Tecnologia (HTML autocontido, números lidos do `results.json`) |

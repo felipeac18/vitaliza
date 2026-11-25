@@ -37,7 +37,21 @@ def pct(x, d=1):
 
 
 def brl(x, d=0):
-    return "R$ " + n(x, d)
+    return "R$ " + n(x, d)
+
+
+def mil(x, d=1):
+    """R$ 13,0 mil (valor em reais → milhares); sinal de menos tipográfico."""
+    return ("−" if x < 0 else "") + "R$ " + n(abs(x) / 1000, d) + " mil"
+
+
+# Space estático dos entregáveis: serve os .html renderizados (o GitHub mostraria o código-fonte)
+SPACE_HTML = "https://felipecordeiro-vitaliza-s10-entregaveis.static.hf.space"
+APP_URL = "https://felipecordeiro-vitaliza-mod2-mba.hf.space"
+
+
+def space(rel: str) -> str:
+    return SPACE_HTML + "/" + rel.replace(" ", "%20")
 
 
 def n_testes() -> int:
@@ -70,7 +84,13 @@ def montar() -> str:
     auc_ic = g("validacao.agregado.lgbm.auc_ic")
     prec, prec_ic = g("validacao.precisao_cupom.manchete"), g("validacao.precisao_cupom.manchete_ic")
     be = g("validacao.precisao_cupom.break_even")
-    mes = g("roi_v2.regime.lucro_mes_brl")
+    mes_antes = g("roi_v2.regime.lucro_mes_brl")
+    mes = g("roi_v2.lucro_mes_liquido_revisao_mlops_brl")
+    pj = g("roi_v2.payback_projeto")
+    equipe = pj["premissas"]["revisao_humana_mes_brl"] + pj["premissas"]["mlops_mes_brl"]
+    pess = pj["pessimista_com_custos"]
+    pess36 = pess["acumulado_12m_brl"] + 24 * pess["caixa_mensal_regime_brl"]   # 24 meses a mais no caixa mensal em regime
+    nb_idx = space("Trilha de Tecnologia/Notebooks/index.html")
     ciclo = g("roi_v2.ciclo.lucro_ciclo_brl")
     cac = g("mercado.cac")
     x = excel()
@@ -112,18 +132,20 @@ flowchart LR
 
 ## Entregáveis da S10
 
+Os arquivos `.html` abrem renderizados nos links abaixo (o GitHub mostraria o código-fonte da página). A pasta de entrega com todos os arquivos acompanha o `00_LEIA-ME.html`.
+
 | Entregável | Onde | O que é |
 |---|---|---|
-| App de retenção (Marimo + GenAI) | [`app/`](app/) · Hugging Face Space privado `FelipeCordeiro/vitaliza-mod2-mba` | Carteira, ficha do cliente, decisão da política e geração de mensagem com guardrails |
-| Board Deck | [`palco/saida/Vitaliza_Board_Deck.html`](palco/saida/Vitaliza_Board_Deck.html) | Apresentação executiva (trilha de Negócios) |
-| Apresentação de Tecnologia | [`palco/saida/Vitaliza_Apresentacao_Tecnologia.html`](palco/saida/Vitaliza_Apresentacao_Tecnologia.html) | Modelo, validação e GenAI (trilha de Tecnologia) |
-| Plano de Intervenção | [`reports/s10/plano_v2/Plano_de_Intervencao_Vitaliza.html`](reports/s10/plano_v2/Plano_de_Intervencao_Vitaliza.html) | Quem recebe o quê, quando e quanto custa |
+| App de retenção (Marimo + GenAI) | [Abrir o app]({APP_URL}) (Hugging Face Space `FelipeCordeiro/vitaliza-mod2-mba`; código em [`app/`](app/)) | Carteira, ficha do cliente, decisão da política e geração de mensagem com guardrails |
+| Board Deck | [Abrir]({space("Trilha de Negocios/Vitaliza_Board_Deck.html")}) · fonte `palco/saida/Vitaliza_Board_Deck.html` | Apresentação executiva (trilha de Negócios) |
+| Apresentação de Tecnologia | [Abrir]({space("Trilha de Tecnologia/Vitaliza_Apresentacao_Tecnologia.html")}) · fonte `palco/saida/Vitaliza_Apresentacao_Tecnologia.html` | Modelo, validação e GenAI (trilha de Tecnologia) |
+| Plano de Intervenção | [Abrir]({space("Trilha de Negocios/Vitaliza_Plano_de_Intervencao.html")}) · fonte `reports/s10/plano_v2/Plano_de_Intervencao_Vitaliza.html` | Quem recebe o quê, quando e quanto custa |
 | Modelo de ROI (Excel) | [`{x}`]({x}) | P&L do ciclo, cenários, fluxo de caixa |
-| Model card | [`docs/MODEL_CARD.md`](docs/MODEL_CARD.md) | Evidência técnica do modelo (Mitchell et al.) |
-| Notebooks executados | [`reports/s10/notebooks_html/index.html`](reports/s10/notebooks_html/index.html) | HTML offline com código e saídas |
+| Model card | [Abrir]({space("Trilha de Tecnologia/Vitaliza_Model_Card.html")}) · texto em [`docs/MODEL_CARD.md`](docs/MODEL_CARD.md) | Evidência técnica do modelo (Mitchell et al.) |
+| Notebooks executados (01 a 21) | [Índice]({nb_idx}) · fonte `reports/s10/notebooks_html/index.html` | HTML offline com código e saídas |
 | Contrato de números | [`docs/contrato_numeros_s10.md`](docs/contrato_numeros_s10.md) | Cada número, sua chave e quem o consome |
 
-## Seis números-chave
+## Números-chave
 
 Todos de `outputs/results.json`, a fonte única de cada número dos entregáveis.
 
@@ -132,9 +154,11 @@ Todos de `outputs/results.json`, a fonte única de cada número dos entregáveis
 | Qualidade do score (AUC, 3 dobras fora do tempo) | **{n(auc, 3)}** [{n(auc_ic[0], 3)}; {n(auc_ic[1], 3)}] | `validacao.agregado.lgbm.auc` |
 | Precisão do cupom no topo do mensal | **{pct(prec)}** [{pct(prec_ic[0])}; {pct(prec_ic[1])}], break-even {pct(be)} | `validacao.precisao_cupom.manchete` |
 | Quem recebe contato por ciclo de 60 dias | **{n(cob)}** em cobertura ({pct(g("threshold.cobertura.pct_ativos"))} dos ativos); **{n(cup)}** com cupom | `threshold.cobertura`, `threshold.cupom` |
-| Lucro esperado | **{brl(ciclo)}** por ciclo, {brl(mes)} por mês em regime | `roi_v2.ciclo`, `roi_v2.regime` |
+| Lucro esperado | **{mil(mes)} por mês em regime, depois da equipe**: {mil(mes_antes)} antes da equipe − {mil(equipe)} por mês de equipe (revisão humana e MLOps) = {mil(mes)}. Por ciclo de 60 dias: {brl(ciclo)} | `roi_v2.lucro_mes_liquido_revisao_mlops_brl`, `roi_v2.regime`, `roi_v2.ciclo` |
+| Payback do projeto | **mês {pj["com_implantacao_revisao_mlops"]["payback_meses"]}**, já com a implantação ({mil(pj["premissas"]["implantacao_brl"])}) e a equipe. Pessimista: não se paga em 12 meses ({mil(pess["acumulado_12m_brl"])}){" nem em 36" if pess36 < 0 else ""} | `roi_v2.payback_projeto` |
 | Custo por cliente retido (caixa) | **{brl(g("roi_v2.ciclo.custo_por_retido_caixa_brl"))}**, contra CAC de {brl(cac)} | `roi_v2.ciclo` |
-| Chance de lucro positivo (só incerteza do uplift) | **{pct(g("roi_v2.bootstrap.so_uplift.p_lucro_positivo"))}**; com as hipóteses [H] integradas, {pct(g("roi_v2.bootstrap.integrado.p_lucro_positivo"))} | `roi_v2.bootstrap` |
+| Chance de lucro positivo | **{pct(g("roi_v2.bootstrap.integrado.p_lucro_positivo"), 0)}** com a incerteza das hipóteses [H] integrada. Só a incerteza do uplift (segunda leitura): {pct(g("roi_v2.bootstrap.so_uplift.p_lucro_positivo"), 2)} | `roi_v2.bootstrap` |
+| Custo de IA | **{brl(g("genai_v2.custo_por_mil_brl"), 2)} por mil mensagens** | `genai_v2.custo_por_mil_brl` |
 
 ## Como reproduzir
 
@@ -147,7 +171,7 @@ python tools/build_nb.py notebooks/0*.py notebooks/1*.py notebooks/2*.py   # exe
 python tools/gerar_premissas.py && python tools/gerar_excel.py             # premissas.json e o Excel de ROI
 python tools/export_app_data.py            # app/data com agregados (sem dados brutos)
 python tools/gerar_model_card.py           # docs/MODEL_CARD.md
-python tools/exportar_notebooks_html.py    # reports/s10/notebooks_html/
+python tools/exportar_notebooks_html.py    # reports/s10/notebooks_html/ (notebooks 01 a 21)
 python tools/gerar_readme.py               # este arquivo
 marimo run app/app.py                      # app local (sem chave de API, entra em modo demo)
 PYTHONPATH=src python -m pytest -q tests   # {testes} testes
@@ -160,7 +184,7 @@ Sem o data room, os testes que leem dados brutos são pulados e o restante roda 
 | Pasta | Conteúdo |
 |---|---|
 | `src/vitaliza/` | Pacote: leitura e limpeza, status as-of, features, modelo, validação, política v2, ROI, mensagens e guardrails |
-| `notebooks/` | Notebooks de análise (`.py` com células `# %%` e `.ipynb` executado); 17 a 19 são o núcleo de decisão da entrega final |
+| `notebooks/` | Notebooks de análise (`.py` com células `# %%` e `.ipynb` executado); 17 a 19 são o núcleo de decisão da entrega final; 20 e 21 trazem os drivers testados e os números canônicos |
 | `tests/` | {testes} testes: vazamento, política, ROI, validação, guardrails, app e model card |
 | `tools/` | Geradores (model card, README, Excel, premissas, export do app) e utilitários |
 | `app/` | App Marimo (Docker, Hugging Face Space) com `app/data/` só de agregados |
