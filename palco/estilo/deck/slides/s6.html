@@ -1,0 +1,23 @@
+<section class="slide papel" id="s6" data-passos="4800,4400,3400,2600" data-rotulo="6 · Riscos e plano B" data-tecla="6">
+  <div class="miolo">
+    [[FOLIO 6 · Riscos e plano B | O que pode dar errado]]
+    <h1 class="tit"><span class="linha" data-t="450" data-d="1000" data-e="expo"><span>O que mais pesa é a <span class="sol">persistência do efeito</span>:</span></span><span class="linha" data-t="590" data-d="1000" data-e="expo"><span>medimos no holdout antes de escalar</span></span></h1>
+    <p class="edai sobe" data-t="1050">Quatro riscos mudam a decisão, e cada um dá sinal antes do prejuízo. Se a premissa mais frágil falhar, a recomendação <b>encolhe para o desafio</b>, mas não se inverte.</p>
+    <div class="bloco" style="left:96px;top:372px;width:860px"><div class="cab sobe" data-p="1" data-t="200"><b>Lucro do ciclo, de uma ponta à outra de cada premissa</b><span id="leg6"></span></div></div>
+    <svg class="graf" id="g6" viewBox="0 0 1920 1080"></svg>
+    <div class="bloco sobe" id="phi6" style="left:96px;top:846px;width:900px;font:400 21px/1.3 var(--f);white-space:nowrap" data-p="2" data-t="200">φ = <b class="num" style="font-size:30px" data-phi>1,00</b> · de cada 100 saídas evitadas, <b class="num" style="font-size:30px" data-n6>100</b> ficam 12 meses · lucro do ciclo <b class="num sol" style="font-size:30px" data-l6>—</b></div>
+
+    <div class="bloco" style="left:1010px;top:372px;width:814px">
+      <table class="t riscos">
+        <tr data-p="3" data-t="0"><th style="width:270px">Risco</th><th>Sinal precoce</th><th style="width:236px">Plano B</th></tr>
+        <tr data-p="3" data-t="150"><td><b>1. O efeito não persiste</b><small>φ = 0,25: {{canonicos.sensibilidade_phi.mensal_025_brl|brlmil}}</small></td><td>o tratado volta ao nível do holdout (mês 4 a 6)</td><td>só o desafio; não escalar o cupom</td></tr>
+        <tr data-p="3" data-t="300"><td><b>2. O desafio não se repete</b><small>pessimista: {{roi_v2.cenarios.pessimista.lucro_ciclo_brl|brlmil}}</small></td><td>semana {{experimentos_v2.cronograma.5.semana|n0}}: holdout sem efeito</td><td>parar no estrato sem efeito</td></tr>
+        <tr data-p="3" data-t="450"><td><b>3. Acordar quem ia ficar</b><small>parados: {{deriv.parado_com_contato_100|n1}} de 100 saem</small></td><td>desligamento acima do holdout em 2 semanas</td><td>ampliar a regra de silêncio</td></tr>
+        <tr data-p="3" data-t="600"><td><b>4. O modelo é foto, não filme</b><small>viés: +{{canonicos.vies_calibracao.manchete_pp|n1}} p.p.</small></td><td>viés &gt; {{validacao.calibracao.gatilho.limiar_vies_pp|n1}} p.p. no rótulo novo</td><td>operar por percentil; recalibrar</td></tr>
+      </table>
+      <p class="sobe" data-p="4" data-t="200" style="margin:18px 0 0;font:400 20px/1.4 var(--f);color:var(--muted)"><b style="color:var(--ink)">Fora, com motivo:</b> oferta do anual (no anual ativo, {{threshold.oferta_anual.efeito_cupom_anual_ativo_pp|n1}} p.p. [{{threshold.oferta_anual.ic_pp.0|n1}}; {{threshold.oferta_anual.ic_pp.1|n1}}] contra o controle, pior que o desafio); LGPD (idade, gênero e lesão fora do modelo); tom da IA ({{canonicos.travas_genai.total_checagens|int}} checagens); Strava (estratégico, fora das 10 semanas).</p>
+    </div>
+    <footer class="pe" data-t="1400">Fonte: <code>roi_v2.sensibilidade</code> (veredito: segue ≥ 50% do base, encolhe &gt; 0, para ≤ 0), <code>roi_v2.cenarios</code>, <code>validacao.calibracao.gatilho</code> · nb 15, 17, 18 · 1 figura = 1% das saídas evitadas</footer>
+    <aside class="notas">O modelo é uma foto de julho; o cliente muda. O maior risco não é o modelo errar, é o efeito não durar: por isso o holdout é permanente e a decisão de escalar só vem com ele. {{canonicos.sensibilidade_phi.frase}} Se tudo der errado, voltamos ao desafio, que custa centavos.</aside>
+  </div>
+</section>

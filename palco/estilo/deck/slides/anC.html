@@ -1,0 +1,13 @@
+<section class="slide" id="anC" data-passos="4400,2600,2600" data-rotulo="C · Três clientes reais">
+  <div class="janela" style="left:96px;top:290px;width:1040px;height:640px" data-fundo="#04080D"><div id="rotC"></div></div>
+  <div class="miolo" data-fundo="#F5F8F6">
+    [[FOLIO Anexo C · Três clientes reais | O score ordena, a regra decide]]
+    <h1 class="tit um"><span class="linha" data-t="450" data-d="1000" data-e="expo"><span>Três clientes, três decisões: o score ordena, a regra decide</span></span></h1>
+    <div class="bloco" style="left:1180px;top:290px;width:644px">
+      <div class="ficha sobe" data-p="1" data-t="900"><h3>C1 <code>{{clientes.lista.0.user_id}}</code></h3><p>{{clientes.lista.0.segmento}} · {{clientes.lista.0.plano}} · score <b>{{clientes.lista.0.score|dec2}}</b> (percentil {{clientes.lista.0.percentil_publico|pctl}})</p><p class="s">Fatores: {{clientes.lista.0.top3_shap.0.fator}}; {{clientes.lista.0.top3_shap.1.fator}}</p><p class="dec verde">→ {{clientes.lista.0.decisao.acao}} · {{clientes.lista.0.decisao.oferta}} · {{clientes.lista.0.decisao.canal}}</p></div>
+      <div class="ficha sobe" data-p="2" data-t="300"><h3>C2 <code>{{clientes.lista.1.user_id}}</code></h3><p>{{clientes.lista.1.segmento}} · {{clientes.lista.1.plano}} · score <b>{{clientes.lista.1.score|dec2}}</b> (percentil {{clientes.lista.1.percentil_publico|pctl}})</p><p class="s">Fatores: {{clientes.lista.1.top3_shap.0.fator}}; {{clientes.lista.1.top3_shap.1.fator}}</p><p class="dec verde">→ {{clientes.lista.1.decisao.acao}} · {{clientes.lista.1.decisao.oferta}} · {{clientes.lista.1.decisao.canal}}</p></div>
+      <div class="ficha sobe" data-p="3" data-t="300"><h3>C3 <code>{{clientes.lista.2.user_id}}</code></h3><p>{{clientes.lista.2.segmento}} · {{clientes.lista.2.plano}} · score <b>{{clientes.lista.2.score|dec2}}</b> (percentil {{clientes.lista.2.percentil_publico|pctl}})</p><p class="s">Fatores: {{clientes.lista.2.top3_shap.0.fator}}; {{clientes.lista.2.top3_shap.1.fator}}</p><p class="dec coral">→ {{clientes.lista.2.decisao.acao}}: o contato faz o parado sair</p></div>
+    </div>
+    <footer class="pe" data-t="1400">Fonte: <code>clientes.lista</code> (critério: <code>clientes.criterio</code>), carteira de 30/09 · nb 18_validacao_v2 · IDs só destes três clientes</footer>
+  </div>
+</section>

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Vitaliza · App · Ficha do cliente · frame de estilo {{DIR}}</title>
+<style>{{FONTES}}</style>
+<style>
+/* Só HTML + CSS (cabe em mo.Html / anywidget do Marimo; sem JS, sem WebGL nesta aba). */
+.dir-A{--bg:#F5F8F6;--raised:#FFFFFF;--ink:#0D1B2A;--muted:#4A5A68;--line:#DCE3DF;--line2:#C5CEC9;--regra:#0D1B2A;--trilho:#E4EAE6;
+  --vital:#00C389;--vital-t:#007653;--vital-soft:#D6F6E9;--pulso:#FF5A47;--pulso-t:#C43B15;--pulso-soft:#FFE3DE;--sol:#FFC83D;--sol-soft:#FFF1C9;--on-sol:#0D1B2A;--azul:#3A5BD9;--azul-soft:#E3E9FB;--neutro:#8A939C;
+  --cartao:none;--raio:0px;--sombra:none}
+.dir-B{--bg:#070D15;--raised:#101C29;--ink:#EEF3F1;--muted:#A9B8C4;--line:#1D2C3D;--line2:#2B3D52;--regra:rgba(238,243,241,.45);--trilho:#1A2838;
+  --vital:#1FD69B;--vital-t:#3BE0A8;--vital-soft:#0F3A2E;--pulso:#FF7563;--pulso-t:#FF8E7E;--pulso-soft:#3A1A17;--sol:#FFD25E;--sol-soft:#3B3212;--on-sol:#0D1B2A;--azul:#7B97FF;--azul-soft:#16224A;--neutro:#6F8191;
+  --cartao:linear-gradient(180deg,rgba(19,33,47,.82),rgba(11,22,34,.6));--raio:20px;--sombra:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06)}
+:root{--f:'Archivo','Helvetica Neue',Arial,sans-serif;--fc:'Archivo Cond','Archivo',sans-serif;--fm:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--f);-webkit-font-smoothing:antialiased;font-feature-settings:"kern","liga","lnum"}
+body.dir-B{background:radial-gradient(1100px 460px at 82% -120px,rgba(31,214,155,.12),transparent 60%),radial-gradient(800px 420px at 4% -60px,rgba(58,91,217,.12),transparent 62%),var(--bg)}
+.app{width:1600px;margin:0 auto;padding:0 64px 56px}
+/* barra do app */
+.barra{display:flex;align-items:center;gap:28px;height:84px;border-bottom:1px solid var(--regra)}
+.barra .lock svg{height:28px;width:auto;display:block}
+.barra h1{margin:0;font:italic 800 24px/1 var(--f);letter-spacing:-.02em}
+.barra h1 small{display:block;font:400 13px/1 var(--fm);font-style:normal;letter-spacing:.08em;color:var(--muted);margin-top:7px}
+.fichas{margin-left:auto;display:flex;gap:10px;font:400 12.5px/1 var(--fm);letter-spacing:.06em;color:var(--muted)}
+.fichas span{padding:8px 12px;border:1px solid var(--line2);border-radius:999px} .fichas b{font-weight:400;color:var(--vital-t)}
+.abas{display:flex;gap:34px;height:58px;align-items:stretch;border-bottom:1px solid var(--line);font:600 16px/58px var(--f);color:var(--muted)}
+.abas span b{font:400 12px var(--fm);margin-right:8px;color:var(--neutro)}
+.abas .on{color:var(--ink);box-shadow:inset 0 -3px 0 var(--vital)} .abas .on b{color:var(--vital-t)}
+.dir-B .abas{border:0;gap:8px;height:auto;padding:16px 0 0;line-height:1} .dir-B .abas span{padding:13px 18px;border-radius:999px;border:1px solid transparent}
+.dir-B .abas .on{box-shadow:0 0 0 1px rgba(31,214,155,.5),0 0 26px rgba(31,214,155,.22);background:rgba(31,214,155,.1)}
+/* pergunta + seletor */
+.pergunta{display:grid;grid-template-columns:1fr auto;align-items:end;gap:40px;padding:38px 0 26px}
+.olho{font:400 13px/1 var(--fm);letter-spacing:.16em;text-transform:uppercase;color:var(--vital-t);margin-bottom:14px}
+.pergunta h2{margin:0;font:800 46px/1.04 var(--f);letter-spacing:-.03em}
+.pergunta p{margin:10px 0 0;color:var(--muted);font-size:18px;max-width:760px}
+.seletor{display:flex;border:1.5px solid var(--regra);border-radius:10px;overflow:hidden;font:600 15px/1.2 var(--f)}
+.seletor div{padding:12px 18px;border-right:1px solid var(--line2);color:var(--muted);min-width:150px} .seletor div:last-child{border:0}
+.seletor small{display:block;font:400 12px/1.3 var(--fm);letter-spacing:.04em;margin-top:4px}
+.seletor .on{background:var(--ink);color:var(--bg)} .seletor .on small{color:var(--sol)}
+.dir-B .seletor{border:1px solid var(--line2);border-radius:14px;background:rgba(11,22,34,.6)} .dir-B .seletor .on{background:var(--vital);color:#06231a} .dir-B .seletor .on small{color:#06231a}
+/* cartões */
+.grade{display:grid;grid-template-columns:1.05fr 1fr 1.05fr;gap:32px}
+.grade2{display:grid;grid-template-columns:1.32fr 1fr;gap:32px;margin-top:32px}
+.c{border-top:2px solid var(--regra);padding-top:16px;background:var(--cartao);border-radius:var(--raio);box-shadow:var(--sombra)}
+.dir-B .c{border:1px solid rgba(238,243,241,.1);padding:22px 24px}
+.c>.k{font:400 12.5px/1 var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;margin-bottom:18px}
+.c>.k b{font-weight:400;color:var(--ink)}
+/* score */
+.score{display:flex;align-items:flex-end;gap:18px}
+.score .n{font:800 150px/.76 var(--fc);letter-spacing:-.02em;font-feature-settings:"tnum"}
+.score .n sup{font-size:.42em;vertical-align:top;position:relative;top:.1em;margin-left:.04em}
+.score .t{padding-bottom:6px;font:600 20px/1.25 var(--f);letter-spacing:-.01em} .score .t small{display:block;font:400 15px/1.4 var(--f);color:var(--muted);margin-top:6px}
+.dir-A .score .n span{background:var(--sol);padding:.02em .08em 0;border-radius:10px;display:inline-block}
+.dir-B .score .n{color:var(--sol);text-shadow:0 0 50px rgba(255,210,94,.35)}
+.regua{position:relative;height:74px;margin-top:26px}
+.regua .tr{position:absolute;left:0;right:0;top:30px;height:10px;border-radius:5px;background:var(--trilho);overflow:hidden}
+.regua .tr i{position:absolute;top:0;bottom:0}
+.regua .m{position:absolute;top:18px;bottom:22px;width:1.5px;background:var(--ink)}
+.regua .m span{position:absolute;top:44px;left:-2px;white-space:nowrap;font:400 12px/1 var(--fm);letter-spacing:.04em;color:var(--muted)}
+.regua .p{position:absolute;top:22px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:var(--pulso);border:4px solid var(--bg);box-shadow:0 0 0 1.5px var(--ink)}
+.regua .p span{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);font:800 17px/1 var(--fc);white-space:nowrap}
+.dir-B .regua .p{box-shadow:0 0 22px rgba(255,117,99,.8)}
+/* fatores */
+.fator{padding:12px 0 14px;border-bottom:1px solid var(--line)} .fator:last-of-type{border:0}
+.fator .l{display:flex;justify-content:space-between;align-items:baseline;font:600 18px/1.2 var(--f)}
+.fator .l small{font:400 12px/1 var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--pulso-t)}
+.fator p{margin:3px 0 9px;color:var(--muted);font-size:14.5px}
+.fator .b{height:8px;border-radius:4px;background:var(--trilho)} .fator .b i{display:block;height:100%;border-radius:4px;background:var(--pulso)}
+.dir-B .fator .b i{background:linear-gradient(90deg,#b8463a,var(--pulso));box-shadow:0 0 16px rgba(255,117,99,.45)}
+.nota{margin:12px 0 0;font-size:13.5px;line-height:1.5;color:var(--muted)}
+/* decisão */
+.decisao{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.decisao .canal{font:800 34px/1 var(--f);letter-spacing:-.02em}
+.pil{font:400 12.5px/1 var(--fm);letter-spacing:.1em;text-transform:uppercase;padding:7px 11px;border-radius:999px;background:var(--vital);color:#06231a}
+.pil.s{background:var(--sol);color:var(--on-sol)}
+.linhas{display:grid;grid-template-columns:1fr auto;font-size:15.5px}
+.linhas>*{padding:8px 0;border-bottom:1px solid var(--line)} .linhas span{color:var(--muted)}
+.linhas b{font:800 20px/1.2 var(--fc);text-align:right;font-feature-settings:"tnum"} .linhas b.neg{color:var(--pulso-t)} .linhas b.pos{color:var(--vital-t)}
+.linhas .tot{border-bottom:0;border-top:1.5px solid var(--regra);font-weight:700;color:var(--ink)}
+.limite{margin-top:12px;padding:10px 14px;background:var(--sol-soft);border-left:4px solid var(--sol);font-size:14px;line-height:1.45;border-radius:0 8px 8px 0}
+/* prompt em blocos */
+.bloco{display:grid;grid-template-columns:214px 1fr;border-top:1px solid var(--line);padding:12px 0}
+.bloco:first-of-type{border-top:0}
+.bloco h4{margin:0;font:700 15.5px/1.25 var(--f);display:flex;gap:10px;align-items:flex-start}
+.bloco h4 i{flex:none;width:12px;height:12px;border-radius:3px;background:var(--cb);margin-top:3px}
+.bloco h4 small{display:block;padding-right:14px;font:400 11.5px/1.35 var(--fm);color:var(--muted);letter-spacing:.02em;margin-top:4px}
+.bloco pre{margin:0;font:400 13px/1.62 var(--fm);white-space:pre-wrap;color:var(--muted);border-left:3px solid var(--cb);padding-left:14px}
+.bloco pre b{font-weight:400;color:var(--ink)}
+.dir-B .bloco pre{background:rgba(0,0,0,.22);padding:10px 14px;border-radius:0 10px 10px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips span{font:400 12px/1 var(--fm);padding:6px 9px;border:1px solid var(--line2);border-radius:999px;color:var(--muted)}
+.chips.ok span{border-color:transparent;background:var(--vital-soft);color:var(--vital-t)}
+/* mensagem */
+.gera{display:flex;align-items:center;gap:14px;margin-bottom:16px;font:400 13px/1.3 var(--fm);color:var(--muted)}
+.bt{font:700 15px/1 var(--f);padding:13px 18px;border-radius:10px;background:var(--vital);color:#06231a;white-space:nowrap}
+.dir-B .bt{box-shadow:0 0 30px rgba(31,214,155,.35)}
+.email{background:var(--raised);border:1px solid var(--line);border-radius:14px;padding:22px 24px;box-shadow:0 1px 2px #0D1B2A14,0 4px 12px #0D1B2A0F}
+.dir-B .email{background:#F5F8F6;color:#0D1B2A;border:0;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.email .de{font:400 12.5px/1 var(--fm);color:#4A5A68} .email h5{margin:10px 0 12px;font:800 23px/1.15 var(--f);letter-spacing:-.015em}
+.email p{margin:0 0 12px;font-size:16px;line-height:1.55}
+.email u{text-decoration:none;background:var(--cu);box-shadow:inset 0 -2px 0 var(--cs);padding:1px 2px;border-radius:3px 3px 0 0}
+.email .cta{display:inline-block;margin-top:4px;font:700 15px/1 var(--f);padding:13px 20px;border-radius:999px;background:#00C389;color:#0D1B2A}
+.leg{display:flex;gap:16px;margin-top:14px;font:400 12px/1 var(--fm);color:var(--muted);flex-wrap:wrap} .leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+</style>
+</head>
+<body class="dir-{{DIR}}">
+<div class="app">
+  <header class="barra"><span class="lock">{{LOCKUP_DIR}}</span><h1>Motor de retenção<small>quem recebe o quê, por quê e quanto rende · carteira de 30/09/2026</small></h1>
+    <div class="fichas"><span>Risco <b>LightGBM · AUC 0,663</b></span><span>Texto <b>GPT-6 Luna + guardrails</b></span><span>Dados <b>results.json</b></span></div></header>
+  <nav class="abas"><span><b>1</b>Carteira</span><span class="on"><b>2</b>Ficha do cliente</span><span><b>3</b>O corte</span><span><b>4</b>O modelo</span><span><b>5</b>ROI</span></nav>
+
+  <section class="pergunta">
+    <div><div class="olho">Pergunta 2 de 5</div><h2>Por que este cliente e o que dizer?</h2><p>O modelo roda aqui, ao vivo, sobre o cliente escolhido: o risco, o motivo, a decisão da regra e o prompt que vai para a IA.</p></div>
+    <div class="seletor"><div class="on">C1 · recebe o cupom<small>Treina em companhia</small></div><div>C2 · só o desafio<small>Rotina firme</small></div><div>C3 · fica em silêncio<small>Em pausa</small></div><div>Outro cliente<small>buscar por id</small></div></div>
+  </section>
+
+  <section class="grade">
+    <div class="c"><div class="k"><span>Score do modelo · calibrado</span><b>u_17156220</b></div>
+      <div class="score"><div class="n"><span>44<sup>%</sup></span></div><div class="t">chance de sair<br>em 60 dias<small>mais arriscado que <b>98%</b> dos mensais ativos</small></div></div>
+      <div class="regua">
+        <div class="tr"><i style="left:15.4%;right:0;background:var(--vital);opacity:.55"></i><i style="left:64.5%;right:0;background:var(--sol)"></i></div>
+        <div class="m" style="left:15.4%"><span>desafio · 1,7%</span></div><div class="m" style="left:64.5%"><span>cupom · t* 30%</span></div>
+        <div class="p" style="left:78.2%"><span>44%</span></div>
+      </div>
+      <p class="nota">Régua em raiz, a mesma do deck: à direita do primeiro corte recebe o desafio; à direita do segundo, entra no teste do cupom.</p>
+    </div>
+    <div class="c"><div class="k"><span>Por que este score</span><b>3 fatores que mais pesam</b></div>
+      <div class="fator"><div class="l">Evento-alvo marcado<small>↑ risco</small></div><p>tem um evento-alvo com data</p><div class="b"><i style="width:100%"></i></div></div>
+      <div class="fator"><div class="l">Tempo de casa<small>↑ risco</small></div><p>1,7 meses de assinatura</p><div class="b"><i style="width:69%"></i></div></div>
+      <div class="fator"><div class="l">Dias até o evento-alvo<small>↑ risco</small></div><p>faltam 14 dias para a prova ou meta marcada</p><div class="b"><i style="width:60%"></i></div></div>
+      <p class="nota">Peso de cada fator no modelo de produção, recalculado agora. O prompt só usa fatores de comportamento.</p>
+    </div>
+    <div class="c"><div class="k"><span>Decisão da regra</span><b>cliente-fio 1</b></div>
+      <div class="decisao"><span class="canal">E-mail</span><span class="pil">contatar</span><span class="pil s">cupom · teste E1-B</span></div>
+      <div class="linhas">
+        <span>Desafio (e-mail + push)</span><b class="pos">R$ 14,69</b>
+        <span>Cupom além do desafio</span><b class="pos">R$ 3,69</b>
+        <span>Canais dos testes (ligação do CS)</span><b class="neg">−R$ 18,50</b>
+        <span class="tot">Ganho esperado deste cliente, por ciclo</span><b class="tot neg">−R$ 0,12</b>
+      </div>
+      <div class="limite"><b>Limite:</b> não sabemos se o cupom muda a decisão desta pessoa (só o E1 mede); o score diz quando, não por quê.</div>
+    </div>
+  </section>
+
+  <section class="grade2">
+    <div class="c"><div class="k"><span>O prompt montado para este cliente</span><b>segmento + score + variáveis</b></div>
+      <div class="bloco" style="--cb:var(--vital)"><h4><i></i><span>Briefing do segmento<small>tom, o que valorizar, o que evitar</small></span></h4><pre>persona: <b>Treina em companhia</b> · fase: <b>Chegando (até 6 meses)</b>
+tom: <b>de turma, caloroso, convite coletivo</b>
+valorizar: <b>os treinos em companhia e as conexões no app</b>
+gancho_do_segmento: <b>Desafio em dupla ou em grupo.</b></pre></div>
+      <div class="bloco" style="--cb:var(--pulso)"><h4><i></i><span>Score do modelo<small>decide a oferta; nunca aparece no texto</small></span></h4><pre>score_60d: <b>0,437</b> · percentil_no_publico: <b>0,980</b> · faixa_risco: <b>alta</b></pre></div>
+      <div class="bloco" style="--cb:var(--azul)"><h4><i></i><span>Variáveis do cliente<small>números reais que a mensagem pode citar</small></span></h4><pre>treinos nos últimos 3 meses: <b>27</b> · dias ativos por mês: <b>14</b> · minutos por mês: <b>644</b>
+treinos em companhia (3 meses): <b>2</b> · amigos conectados: <b>1</b> · onde mais treina: <b>em parques, ao ar livre</b></pre></div>
+      <div class="bloco" style="--cb:var(--sol)"><h4><i></i><span>Oferta permitida<small>uma só, definida pela regra</small></span></h4><pre>oferta: <b>cupom de 30% por 3 meses na assinatura mensal</b> · canal: <b>e-mail</b>
+regra_do_canal: <b>assunto com até 50 caracteres, sem emoji; texto de 350 a 800 caracteres</b></pre></div>
+      <div class="bloco" style="--cb:var(--ink)"><h4><i></i><span>Guardrails<small>o que nunca pode aparecer</small></span></h4><div><div class="chips"><span>nunca citar score, risco, faixa ou fator</span><span>uma oferta só (a da regra)</span><span>sem culpa, urgência falsa ou promessa</span><span>sem saúde ou lesão</span><span>só números do treino</span></div></div></div>
+    </div>
+    <div class="c"><div class="k"><span>Mensagem para este cliente</span><b>liberada</b></div>
+      <div class="gera"><span class="bt">Gerar ao vivo com este prompt</span><span>gerada agora por openai/gpt-6-luna<br>custo US$ 0,00009 · tom: turma</span></div>
+      <div class="email">
+        <div class="de">Vitaliza &lt;oi@vitaliza.app&gt;</div>
+        <h5>Sua próxima rota pode ser em turma</h5>
+        <p>Ana, que começo animado na Vitaliza: foram <u style="--cu:#E3E9FB;--cs:#3A5BD9">27 treinos nos últimos 3 meses</u> e uma média de <u style="--cu:#E3E9FB;--cs:#3A5BD9">14 dias ativos por mês</u>. E tem espaço para fazer cada rota render boas conexões também.</p>
+        <p><u style="--cu:#D6F6E9;--cs:#00C389">Chama alguém da turma para um treino curto no parque</u> e registrem esse momento juntos no app. Para seguir com a assinatura mensal, você tem um <u style="--cu:#FFF1C9;--cs:#FFC83D">cupom de 30% de desconto por 3 meses</u>. Toda rota conta e, em companhia, fica ainda melhor.</p>
+        <span class="cta">Chamar para treinar</span>
+      </div>
+      <div class="leg"><span><i style="background:var(--azul)"></i>veio das variáveis</span><span><i style="background:var(--vital)"></i>veio do briefing</span><span><i style="background:var(--sol)"></i>veio da oferta</span></div>
+      <div class="chips ok" style="margin-top:14px"><span>✓ tamanho do canal</span><span>✓ assunto</span><span>✓ uma oferta só</span><span>✓ sem jargão de dados</span><span>✓ sem culpa</span><span>✓ sem urgência falsa</span><span>✓ números conferem</span><span>✓ botão (CTA)</span></div>
+    </div>
+  </section>
+</div>
+</body>
+</html>

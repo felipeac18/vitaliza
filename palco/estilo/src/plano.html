@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Vitaliza · Plano de Intervenção · frame de estilo {{DIR}}</title>
+<style>{{FONTES}}</style>
+<style>
+/* ---------- tokens: A = Papel e Rota (claro) · B = Palco (escuro) ---------- */
+.dir-A{--bg:#F5F8F6;--raised:#FFFFFF;--ink:#0D1B2A;--muted:#4A5A68;--line:#DCE3DF;--line2:#C5CEC9;--regra:#0D1B2A;
+  --vital:#00C389;--vital-t:#007653;--vital-soft:#D6F6E9;--pulso:#FF5A47;--pulso-t:#C43B15;--pulso-soft:#FFE3DE;--sol:#FFC83D;--on-sol:#0D1B2A;--neutro:#8A939C;--barra:#0D1B2A}
+.dir-B{--bg:#070D15;--raised:#101C29;--ink:#EEF3F1;--muted:#A9B8C4;--line:#1D2C3D;--line2:#2B3D52;--regra:rgba(238,243,241,.5);
+  --vital:#1FD69B;--vital-t:#3BE0A8;--vital-soft:#0F3A2E;--pulso:#FF7563;--pulso-t:#FF8E7E;--pulso-soft:#3A1A17;--sol:#FFD25E;--on-sol:#0D1B2A;--neutro:#6F8191;--barra:#EEF3F1}
+:root{--f:'Archivo','Helvetica Neue',Arial,sans-serif;--fc:'Archivo Cond','Archivo',sans-serif;--fm:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 17.5px/1.58 var(--f);-webkit-font-smoothing:antialiased;font-feature-settings:"kern","liga","lnum"}
+.dir-B body,body.dir-B{background:radial-gradient(1200px 520px at 78% -80px,rgba(31,214,155,.13),transparent 60%),radial-gradient(900px 480px at 8% 40px,rgba(58,91,217,.12),transparent 62%),var(--bg)}
+.pagina{width:1600px;margin:0 auto;padding:0 96px 84px}
+.topo{display:flex;justify-content:space-between;align-items:center;height:76px;border-bottom:1px solid var(--regra);font:400 13px/1 var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.topo .lock{display:flex;align-items:center;gap:14px;color:var(--ink)} .topo svg{height:24px;width:auto;display:block}
+.topo nav{display:flex;gap:26px} .topo nav b{font-weight:400;color:var(--ink);border-bottom:2px solid var(--vital);padding-bottom:5px}
+
+/* abertura da seção */
+.abre{display:grid;grid-template-columns:232px 1fr;column-gap:40px;padding:64px 0 44px;align-items:start}
+.abre .num{font:800 190px/.78 var(--fc);letter-spacing:-.02em;color:var(--ink)}
+.abre .num small{display:block;font:400 13px/1.5 var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:22px}
+.olho{font:400 14px/1 var(--fm);letter-spacing:.16em;text-transform:uppercase;color:var(--vital-t);display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.olho i{width:44px;height:2px;background:var(--vital-t)}
+h2{margin:0;font:800 50px/1.06 var(--f);letter-spacing:-.028em;max-width:1120px;text-wrap:balance}
+h2 mark{background:var(--sol);color:var(--on-sol);padding:0 .12em;border-radius:6px}
+.edai{margin:26px 0 0;font:400 23px/1.45 var(--f);color:var(--muted);max-width:980px}
+.edai b{color:var(--ink);font-weight:600}
+.dir-B .abre .num{background:linear-gradient(180deg,#EEF3F1 20%,rgba(238,243,241,.25));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* a regra, em duas colunas */
+.regra{display:grid;grid-template-columns:232px 1fr 1fr;column-gap:40px;padding:30px 0 34px;border-top:2px solid var(--regra)}
+.regra .k{font:400 13px/1.5 var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.regra h3{margin:0 0 8px;font:700 22px/1.2 var(--f);letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.regra h3 i{width:12px;height:12px;border-radius:50%;background:var(--vital);flex:none}
+.regra h3 i.c{background:none;border:3px solid var(--sol)}
+.regra p{margin:0;color:var(--muted);font-size:17px;line-height:1.55} .regra p b{color:var(--ink);font-weight:600}
+.dir-B .regra{border-top:0;background:linear-gradient(180deg,rgba(19,33,47,.8),rgba(11,22,34,.6));border:1px solid rgba(238,243,241,.1);border-radius:20px;padding:28px 32px;box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06);grid-template-columns:200px 1fr 1fr}
+
+/* cartões de segmento */
+.segs{display:grid;grid-template-columns:1fr 1fr;column-gap:40px;margin-top:44px}
+.seg{border-top:2px solid var(--regra);padding-top:22px}
+.seg .cab{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+.seg h3{margin:0;font:800 34px/1.05 var(--f);letter-spacing:-.022em}
+.selo{font:400 12.5px/1 var(--fm);letter-spacing:.14em;text-transform:uppercase;padding:7px 11px;border-radius:999px;border:1.5px solid var(--vital-t);color:var(--vital-t);white-space:nowrap}
+.selo.m{border-color:var(--neutro);color:var(--muted)} .selo.h{border-style:dashed;border-color:var(--line2);color:var(--muted);margin-left:8px}
+.fatos{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;margin:22px 0 6px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fato b{display:block;font:800 40px/.9 var(--fc);font-feature-settings:"tnum";letter-spacing:-.005em}
+.fato span{display:block;margin-top:8px;font:400 12.5px/1.3 var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.fato.dest b{color:var(--vital-t)}
+dl{margin:0;display:grid;grid-template-columns:118px 1fr}
+dt{font:400 12.5px/1.5 var(--fm);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:13px 0;border-bottom:1px solid var(--line)}
+dd{margin:0;padding:11px 0;border-bottom:1px solid var(--line);font-size:16.5px;line-height:1.5}
+dd b{font-weight:600}
+.h{font:400 11.5px/1 var(--fm);border:1px solid var(--line2);color:var(--muted);border-radius:4px;padding:2px 5px;margin-right:7px;vertical-align:1px}
+.teste{display:inline-block;margin-top:6px;font:400 13.5px/1.4 var(--fm);color:var(--pulso-t);background:var(--pulso-soft);padding:4px 8px;border-radius:5px}
+.teste.ok{color:var(--vital-t);background:var(--vital-soft)}
+blockquote{margin:10px 0 2px;padding:12px 16px;border-left:4px solid var(--vital);background:var(--raised);font:italic 400 18px/1.4 var(--f);border-radius:0 8px 8px 0}
+.dir-A blockquote{box-shadow:0 1px 2px #0D1B2A14,0 4px 12px #0D1B2A0F}
+.dir-B .seg{border:1px solid rgba(238,243,241,.1);border-radius:20px;padding:26px 28px 14px;background:linear-gradient(180deg,rgba(19,33,47,.78),rgba(11,22,34,.55));box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06);position:relative;overflow:hidden}
+.dir-B .seg::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--vital),transparent 70%)}
+.dir-B .seg.m::before{background:linear-gradient(90deg,var(--neutro),transparent 70%)}
+.dir-B blockquote{background:rgba(31,214,155,.08)}
+.dir-B dl dt:last-of-type,.dir-B dl dd:last-of-type{border-bottom:0}
+
+/* tabela-mestra */
+.mestra{margin-top:54px}
+.mestra .cab{display:flex;justify-content:space-between;align-items:flex-end;border-top:2px solid var(--regra);padding-top:18px;margin-bottom:8px}
+.mestra h3{margin:0;font:800 30px/1.1 var(--f);letter-spacing:-.02em}
+.mestra .cab span{font:400 13px/1.5 var(--fm);letter-spacing:.06em;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:16.5px}
+th{font:400 12.5px/1.3 var(--fm);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;padding:12px 14px 10px 0;border-bottom:1px solid var(--regra);vertical-align:bottom}
+td{padding:11px 14px 11px 0;border-bottom:1px solid var(--line);vertical-align:middle}
+td.n,th.n{text-align:right;font-feature-settings:"tnum"} td.n{font:800 21px/1 var(--fc);letter-spacing:.01em}
+td.nome{font-weight:600;white-space:nowrap} td.nome small{font:400 12px/1 var(--fm);color:var(--muted);margin-left:8px;letter-spacing:.06em}
+td.dec{color:var(--muted);font-size:15.5px}
+tr.grupo td{padding:20px 0 8px;border-bottom:1px solid var(--line2);font:400 12.5px/1 var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--vital-t)}
+tr.grupo.m td{color:var(--muted)} tr.grupo.q td{color:var(--pulso-t)}
+tr.grupo td b{font-weight:400;color:var(--muted);margin-left:14px}
+tr.grupo td em{float:right;font:400 15.5px/1 var(--f);font-style:normal;letter-spacing:0;text-transform:none;color:var(--ink)}
+.lift{position:relative;width:440px;height:22px}
+.lift::before{content:"";position:absolute;left:0;right:0;top:10.5px;height:1px;background:var(--line2)}
+.lift::after{content:"";position:absolute;left:var(--um);top:2px;bottom:2px;width:1.5px;background:var(--barra);opacity:.55}
+.lift i{position:absolute;top:8px;height:6px;border-radius:3px;background:var(--c,var(--vital))}
+.lift b{position:absolute;top:4px;width:14px;height:14px;border-radius:50%;background:var(--c,var(--vital));margin-left:-7px;border:2.5px solid var(--bg)}
+.vr{display:flex;align-items:center;gap:10px;justify-content:flex-end}
+.vr i{height:8px;border-radius:2px;background:var(--barra);opacity:.82;display:block}
+.dir-B .vr i{background:linear-gradient(90deg,rgba(238,243,241,.35),#EEF3F1);opacity:1}
+tr.dest td.nome span{background:var(--sol);color:var(--on-sol);padding:1px 7px;border-radius:5px}
+.anel{display:inline-block;width:13px;height:13px;border-radius:50%;border:3.5px solid var(--pulso);vertical-align:-1px;margin-right:8px}
+.dir-B .mestra{border:1px solid rgba(238,243,241,.1);border-radius:20px;padding:10px 30px 16px;background:rgba(11,22,34,.55)}
+.dir-B .mestra .cab{border-top:0}
+.dir-B .lift b{box-shadow:0 0 14px var(--c,var(--vital))}
+.rodape{margin-top:26px;display:flex;justify-content:space-between;font:400 13px/1.6 var(--fm);color:var(--muted);gap:40px}
+</style>
+</head>
+<body class="dir-{{DIR}}">
+<div class="pagina">
+  <div class="topo"><span class="lock">{{LOCKUP_DIR}}<span>Plano de Intervenção</span></span><nav><span>1 Resumo</span><span>2 Segmentos</span><b>3 Playbook</b><span>4 Cortes</span><span>5 IA</span><span>6 Testes</span><span>7 ROI</span></nav><span>Grupo 12 · S10</span></div>
+
+  <section class="abre">
+    <div class="num">03<small>Playbook<br>por segmento</small></div>
+    <div>
+      <div class="olho"><i></i>Quem recebe o quê</div>
+      <h2>O incentivo segue o público e o score; o segmento muda o <mark>conteúdo</mark> do desafio, e cada driver vem com o critério que o derruba</h2>
+      <p class="edai"><b>E daí?</b> O playbook não cria onze promoções, cria onze conversas sobre o mesmo incentivo. Dar cupom por segmento exigiria um efeito medido por segmento, que não temos; personalizar o conteúdo custa centavos e é testado antes de virar regra.</p>
+    </div>
+  </section>
+
+  <section class="regra">
+    <div class="k">A regra<br>em duas linhas</div>
+    <div><h3><i></i>Incentivo: igual para todo segmento</h3><p>P1 e P2 ativos acima do break-even <b>(1,7% no mensal, 1,3% no anual)</b> recebem o desafio do mês, uma vez a cada 60 dias. No mensal acima de <b>t* = 0,30</b>, o E1 sorteia cupom × desafio.</p></div>
+    <div><h3><i class="c"></i>Conteúdo: muda por segmento</h3><p>O gancho do desafio, o tom e o reforço de canal, dentro de 1 push por semana. É uma hipótese <span class="h">H</span>testada no <b>E5</b> (texto da IA × template), que decide na <b>semana 14</b>.</p></div>
+  </section>
+
+  <section class="segs">
+    <article class="seg">
+      <div class="cab"><h3>Perdendo o ritmo</h3><span><span class="selo">Priorizar</span><span class="selo h">a validar</span></span></div>
+      <div class="fatos">
+        <div class="fato"><b>863</b><span>pagantes</span></div>
+        <div class="fato dest"><b>1,62×</b><span>lift de risco</span></div>
+        <div class="fato"><b>29,8%</b><span>risco no mensal</span></div>
+        <div class="fato"><b>R$ 23,80</b><span>em risco por pessoa</span></div>
+      </div>
+      <dl>
+        <dt>Driver</dt><dd><span class="h">H</span>Uma quebra de rotina (lesão, viagem, fim de ciclo) sem retomada em 2 a 3 semanas leva à saída.</dd>
+        <dt>Métrica</dt><dd>Tendência de treino; retomada de <b>2 treinos em 14 dias</b> após o contato.</dd>
+        <dt>Refuta se</dt><dd>Quem retoma 2 treinos sai tanto quanto quem não retoma.</dd>
+        <dt>Conteúdo</dt><dd>Meta pequena de retorno: dois treinos nesta semana. Reforço: push curto no dia 3 com um treino de 15 min.<blockquote>“Bora fechar a semana com dois treinos curtos, no seu ritmo?”</blockquote></dd>
+        <dt>Fora · KPI</dt><dd>Holdout 108 · silêncio 24 (dos 549 do ciclo). KPI: % que retoma 2 treinos em 14 dias; saída em 60 dias, tratado × holdout.</dd>
+      </dl>
+    </article>
+    <article class="seg m">
+      <div class="cab"><h3>Estúdio</h3><span class="selo m">Manter</span></div>
+      <div class="fatos">
+        <div class="fato"><b>4.144</b><span>pagantes</span></div>
+        <div class="fato"><b>0,79×</b><span>lift de risco</span></div>
+        <div class="fato"><b>11,6%</b><span>risco no mensal</span></div>
+        <div class="fato dest"><b>R$ 46,0 mil</b><span>em risco: o maior total</span></div>
+      </div>
+      <dl>
+        <dt>Driver</dt><dd><span class="h">H</span>A mudança de catálogo de abr/26 (funcional → HIIT) tirou novidade de quem treina em casa.</dd>
+        <dt>Métrica</dt><dd>Saída antes × depois de abr/26 contra os outros segmentos (diferença em diferenças).</dd>
+        <dt>Refuta se</dt><dd>A diferença em diferenças é zero, com IC.<br><span class="teste">testado: refuta · DiD −4,5 p.p. [−6,2; −2,9] · correlacional</span></dd>
+        <dt>Conteúdo</dt><dd>Série nova de treinos em casa e desafio de frequência semanal. O gancho de novidade segue só como teste no E5.<blockquote>“Série nova no app: aulas curtas para fechar a semana em casa.”</blockquote></dd>
+        <dt>Fora · KPI</dt><dd>Holdout 429. KPI: aulas da série nova concluídas; saída em 60 dias, tratado × holdout.</dd>
+      </dl>
+    </article>
+  </section>
+
+  <section class="mestra">
+    <div class="cab"><h3>Tabela-mestra: os 11 segmentos, do maior ao menor risco</h3><span>pagantes P1 + P2 · lift = risco do segmento ÷ risco do público · R$ em risco = risco × receita líquida de 12 meses</span></div>
+    <table id="tm"><thead><tr><th style="width:290px">Segmento</th><th class="n" style="width:110px">Pagantes</th><th style="padding-left:40px">Lift de risco · o traço é o público (1,0×)</th><th class="n" style="width:70px">Lift</th><th class="n" style="width:330px">R$ em risco</th><th class="n" style="width:130px">por pessoa</th></tr></thead><tbody></tbody></table>
+    <div class="rodape"><span>Fonte: segmentos.quadrante_canonico (carteira_v2_30_09) · nb 16, 17 · * a validar: menos de 400 pagantes P1 + P2</span><span>Vitaliza_Plano_de_Intervencao.html · seção 3</span></div>
+  </section>
+</div>
+<script type="application/json" id="dados">{{DADOS}}</script>
+<script>
+const D = JSON.parse(document.getElementById('dados').textContent), f = (v, d = 0) => v.toLocaleString('pt-BR', {minimumFractionDigits: d, maximumFractionDigits: d});
+const DEC = {'Priorizar': 'Intervir já: desafio com o gancho do segmento; cupom só acima de t*', 'Manter': 'Desafio barato (e-mail + push); sem desconto fora do topo', 'Não acordar': 'Silêncio para o anual parado; os ativos seguem a regra comum'};
+const tb = document.querySelector('#tm tbody'), grupos = [['Priorizar', ''], ['Manter', 'm'], ['Não acordar', 'q']];
+const L0 = .7, L1 = 2.0, px = l => (Math.log(l) - Math.log(L0)) / (Math.log(L1) - Math.log(L0)) * 100, vmax = Math.max(...D.segs.map(s => s.vr));
+for (const [g, cl] of grupos) {
+  const ss = D.segs.filter(s => s.quad === g).sort((a, b) => b.lift - a.lift), tot = ss.reduce((a, s) => a + s.vr, 0), np = ss.reduce((a, s) => a + s.n, 0);
+  tb.insertAdjacentHTML('beforeend', `<tr class="grupo ${cl}"><td colspan="6">${g === 'Não acordar' ? '<i class="anel"></i>' : ''}${g}<b>${ss.length} segmento${ss.length > 1 ? 's' : ''} · ${f(np)} pagantes · R$ ${f(tot / 1000, 1)} mil em risco</b><em>${DEC[g]}</em></td></tr>`);
+  for (const s of ss) {
+    const cor = g === 'Priorizar' ? 'var(--vital)' : g === 'Manter' ? 'var(--neutro)' : 'var(--pulso)', a = px(1), b = px(s.lift);
+    tb.insertAdjacentHTML('beforeend', `<tr class="${s.id === 'perdendo' ? 'dest' : ''}"><td class="nome"><span>${s.nome}</span>${s.validar ? '<small>* a validar</small>' : ''}</td><td class="n">${f(s.n)}</td>
+      <td style="padding-left:40px"><div class="lift" style="--um:${a}%;--c:${cor}"><i style="left:${Math.min(a, b)}%;width:${Math.abs(b - a)}%"></i><b style="left:${b}%"></b></div></td><td class="n">${f(s.lift, 2)}×</td>
+      <td class="n"><div class="vr"><i style="width:${s.vr / vmax * 190}px"></i>R$ ${f(s.vr / 1000, 1)} mil</div></td><td class="n">R$ ${f(s.vpp, 2)}</td></tr>`);
+  }
+}
+</script>
+</body>
+</html>

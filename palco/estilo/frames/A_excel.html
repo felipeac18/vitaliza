@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Vitaliza · Excel · aba Capa · frame de estilo A</title>
+<style>
+/* Mock da aba Capa. Só usa o que o Excel faz: fontes do Windows/Office (Bahnschrift + Segoe UI), preenchimento, bordas, mesclagem,
+   formato de número, barra de dados (formatação condicional), validação de lista, gráfico nativo de colunas e cor de guia. */
+.dir-A{--folha:#F5F8F6;--cel:#FFFFFF;--ink:#0D1B2A;--muted:#4A5A68;--fio:#DCE3DF;--fio2:#0D1B2A;--vital:#00C389;--vital-t:#007653;--vital-soft:#D6F6E9;--pulso:#FF5A47;--pulso-t:#C43B15;--sol:#FFC83D;--sol-soft:#FFF1C9;--neutro:#8A939C;--cab:#0D1B2A;--cab-t:#FFFFFF;--barra:#00C389}
+.dir-B{--folha:#0B1622;--cel:#13212F;--ink:#EEF3F1;--muted:#A9B8C4;--fio:#24364A;--fio2:#EEF3F1;--vital:#1FD69B;--vital-t:#3BE0A8;--vital-soft:#0F3A2E;--pulso:#FF7563;--pulso-t:#FF7563;--sol:#FFD25E;--sol-soft:#3B3212;--neutro:#6F8191;--cab:#1B2E44;--cab-t:#FFFFFF;--barra:#1FD69B}
+:root{--ui:'Segoe UI',Calibri,Arial,sans-serif;--num:'Bahnschrift','Segoe UI',sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:#D9DEDB}
+body{font:400 13.3px/1.3 var(--ui);color:#1f1f1f}
+.janela{width:1600px;margin:0 auto;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.titulo-j{height:40px;background:#0F6B3F;color:#fff;display:flex;align-items:center;gap:14px;padding:0 16px;font:400 13px var(--ui)}
+.titulo-j b{font-weight:600} .titulo-j span:last-child{margin-left:auto;opacity:.8}
+.faixa{height:34px;background:#F3F3F3;border-bottom:1px solid #D4D4D4;display:flex;align-items:center;gap:22px;padding:0 16px;color:#444;font-size:12.5px}
+.faixa b{font-weight:600;color:#0F6B3F;border-bottom:2px solid #0F6B3F;padding:7px 0}
+.formula{height:30px;border-bottom:1px solid #D4D4D4;display:flex;align-items:center;font-size:12.5px;color:#333}
+.formula span{width:86px;padding-left:12px;border-right:1px solid #D4D4D4;height:100%;display:flex;align-items:center}
+.formula i{font-style:italic;color:#888;padding:0 12px;font-family:Georgia,serif}
+.cols{display:grid;grid-template-columns:38px 28px repeat(12,127.8px);height:22px;background:#F3F3F3;border-bottom:1px solid #C8C8C8;font-size:11.5px;color:#555;text-align:center;line-height:22px}
+.cols div{border-right:1px solid #DADADA}
+.corpo{display:grid;grid-template-columns:38px 1fr}
+.lin{background:#F3F3F3;border-right:1px solid #C8C8C8;font-size:11.5px;color:#555;text-align:center}
+.lin div{border-bottom:1px solid #DADADA;display:flex;align-items:center;justify-content:center}
+/* a folha: 13 colunas (A estreita + B..M iguais) */
+.folha{background:var(--folha);color:var(--ink);display:grid;grid-template-columns:28px repeat(12,127.8px);font-family:var(--ui)}
+.folha>*{grid-column:var(--c);grid-row:var(--r);min-width:0;display:flex;align-items:center;padding:0 8px}
+.t1{font:600 34.6px/1 var(--num);letter-spacing:-.2px}
+.t2{font:400 13.3px var(--ui);color:var(--muted)}
+.marca{justify-content:flex-end} .marca svg{height:30px;width:auto}
+.regua{border-bottom:3px solid var(--fio2);padding:0!important}
+.sec{font:700 12px var(--ui);color:var(--vital-t);text-transform:uppercase;align-items:flex-end!important;padding-bottom:5px!important}
+.rot{font:600 13.3px var(--ui)} .dir-rot{justify-content:flex-end}
+.lista{background:var(--sol);color:#0D1B2A;font:700 16px var(--ui);justify-content:space-between;border:1px solid #0D1B2A}
+.lista::after{content:"▾";font-size:12px}
+.obs{font:400 12px var(--ui);color:var(--muted)}
+/* blocos de KPI: 3 linhas mescladas na largura de 3 colunas */
+.kl{background:var(--cel);font:600 12px var(--ui);color:var(--muted);text-transform:uppercase;border-top:3px solid var(--kc,var(--fio2));align-items:flex-end!important;padding:0 14px 2px!important;margin-right:12px}
+.kn{background:var(--cel);font:600 45px/1 var(--num);font-stretch:condensed;padding:0 14px!important;margin-right:12px;color:var(--kt,var(--ink))}
+.kn small{font:400 13.3px var(--ui);color:var(--muted);margin-left:10px;align-self:flex-end;padding-bottom:7px}
+.kd{background:var(--cel);font:400 12px var(--ui);color:var(--muted);padding:0 14px!important;margin-right:12px;border-bottom:1px solid var(--fio);align-items:flex-start!important}
+.kd.db{background:linear-gradient(90deg,var(--barra) 0,var(--barra) var(--w),transparent var(--w)) 14px 20px/calc(100% - 40px) 7px no-repeat,var(--cel)}
+/* tabelas */
+.th{background:var(--cab);color:var(--cab-t);font:600 12px var(--ui);text-transform:uppercase}
+.th.n,.td.n{justify-content:flex-end}
+.td{border-bottom:1px solid var(--fio);font:400 13.3px var(--ui)}
+.td.n{font:600 17.3px var(--num)} .td.i{font:600 17.3px var(--num);color:var(--muted);justify-content:center}
+.td.p{font-weight:600} .td.d{color:var(--muted);font-size:12px;line-height:1.25}
+.td.fim{border-bottom:2px solid var(--fio2);border-top:2px solid var(--fio2);font-weight:700}
+.td.fim.n{background:var(--sol);color:#0D1B2A;font:700 20px var(--num)}
+.td.base{background:var(--vital-soft)} .th.base{background:var(--vital);color:#0D1B2A}
+.td.neg{color:var(--pulso-t)}
+.graf{padding:0!important;align-items:stretch!important;border:1px solid var(--fio);background:var(--cel);margin-left:16px}
+.edai{background:var(--cel);border-left:5px solid var(--sol);font:400 14.6px/1.45 var(--ui);padding:8px 16px!important;align-items:center}
+.edai b{font-weight:700}
+.ok{background:var(--vital);color:#0D1B2A;font:700 13.3px var(--ui);justify-content:center}
+.guia{font:400 12px var(--ui);color:var(--muted);border-bottom:1px solid var(--fio)} .guia b{color:var(--vital-t);text-decoration:underline;font-weight:600;margin-right:8px}
+.abas{height:30px;background:#F3F3F3;border-top:1px solid #C8C8C8;display:flex;align-items:stretch;padding-left:58px;font-size:12.5px;color:#444}
+.abas span{padding:0 16px;display:flex;align-items:center;border-right:1px solid #DADADA;box-shadow:inset 0 -3px 0 var(--tc,transparent)}
+.abas .on{background:#fff;font-weight:700;color:#0F6B3F}
+.status{height:24px;background:#F3F3F3;border-top:1px solid #DADADA;font-size:11.5px;color:#666;display:flex;align-items:center;padding:0 14px;justify-content:space-between}
+</style>
+</head>
+<body class="dir-A">
+<div class="janela">
+  <div class="titulo-j"><b>Excel</b><span>Vitaliza_Modelo_de_ROI.xlsx</span><span>mock de estilo · direção A</span></div>
+  <div class="faixa"><span>Arquivo</span><b>Página Inicial</b><span>Inserir</span><span>Layout da Página</span><span>Fórmulas</span><span>Dados</span><span>Revisão</span><span>Exibir</span></div>
+  <div class="formula"><span>B2</span><i>fx</i>Modelo de ROI da Retenção</div>
+  <div class="cols"><div></div><div>A</div><div>B</div><div>C</div><div>D</div><div>E</div><div>F</div><div>G</div><div>H</div><div>I</div><div>J</div><div>K</div><div>L</div><div>M</div></div>
+  <div class="corpo">
+    <div class="lin" id="lin"></div>
+    <div class="folha" id="folha">
+      <!-- linhas: alturas em pt no array ALT (script) -->
+      <div class="t1" style="--c:2/10;--r:2">Modelo de ROI da Retenção</div>
+      <div class="marca" style="--c:11/14;--r:2"><svg xmlns="http://www.w3.org/2000/svg" viewBox="1 0 209.8 47" role="img" aria-label="Vitaliza"><g transform="skewX(-9) translate(5 0)"><path d="M9.0 13.0 L19.6 33.6 Q22.6 39.2 25.8 33.7 L36.2 13.6" fill="none" stroke="#00B87F" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.0" cy="13.0" r="5.2" fill="#FF5A47"/><circle cx="39.42" cy="7.38" r="3.6" fill="none" stroke="#0D1B2A" stroke-width="3.0"/></g><path d="M63.8345078125 37.5 58.88176479196549 17.462370260715485H65.75947535514831L67.47049586296082 25.779030270576477Q67.61106212568284 26.42076909780502 67.76522694945336 27.348172360420225Q67.91939177322388 28.27557562303543 68.08267622590066 29.27767516064644Q68.24596067857742 30.279774698257448 68.35837543058395 31.216232793331145H68.64439593839646Q69.06748463392258 30.277166586875914 69.54916027164458 29.29073040819168Q70.0308359093666 28.304294229507448 70.5067285592556 27.37774971008301Q70.9826212091446 26.45120519065857 71.35353581762314 25.759205764770506L75.91013559865951 17.462370260715485H82.90502070760726L70.83229960203171 37.5Z M85.51107809686661 14.73511121273041 86.35437818861008 9.976370260715484H92.96157186317444L92.12729339933396 14.73511121273041ZM81.58461744642258 37.5 85.1087051935196 17.462370260715485H91.71589886808395L88.18189886808396 37.5Z M101.34634736919404 37.956Q99.4005324573517 37.956 98.08406522989274 37.516370792627335Q96.76759800243379 37.076741585254666 96.10021372509004 36.12168981337547Q95.43282944774629 35.16663804149628 95.43282944774629 33.60855741739273Q95.43282944774629 33.183487420082095 95.50063468122482 32.617884405374525Q95.56843991470338 32.05228139066696 95.69744086313248 31.241166325092316L97.3029007368088 22.102930664062498H94.05802967119217L94.86682849931718 17.462370260715485H98.3555226635933L100.7227053961754 11.549613452911377H105.77476223659517L104.72722024440766 17.462370260715485H109.43015406894685L108.62135524082186 22.102930664062498H103.91009441137315L102.43164881181718 30.435616841316225Q102.38290969753267 30.73829202032089 102.33502932643891 31.073009305477143Q102.28714895534516 31.40772659063339 102.28714895534516 31.631857421875Q102.28714895534516 32.43939858102799 102.75579887175562 32.87741908884048Q103.22444878816606 33.315439596652986 104.42014186048509 33.315439596652986H106.64458404350282L105.93243658256532 37.2884580078125Q105.39439349842073 37.46943637990952 104.54926746416092 37.627251249551776Q103.70414142990113 37.78506611919403 102.8458302652836 37.870533059597015Q101.98751910066606 37.956 101.34634736919404 37.956Z M117.71065392541887 37.956Q115.27824101114274 37.956 113.45962389540674 37.073574994087224Q111.64100677967072 36.19114998817444 110.64473779439928 34.44488890123367Q109.64846880912782 32.698627814292905 109.64846880912782 30.09689188861847Q109.64846880912782 28.83059079217911 109.84870661616327 27.671408778667452Q110.0489444231987 26.512226765155795 110.40633200311662 25.436205683231353Q111.20980733013154 22.55098653078079 112.68575327444077 20.687299748420713Q114.16169921875002 18.82361296606064 116.17574593615532 17.91499161338806Q118.18979265356064 17.006370260715485 120.55342974662781 17.006370260715485Q121.90137514638901 17.006370260715485 123.10588776993752 17.303828886270523Q124.31040039348603 17.60128751182556 125.29964845442774 18.240051514387133Q126.28889651536943 18.878815516948702 126.93770062875748 19.93164625644684H127.23185213947298L128.69187190151214 17.462370260715485H134.14539349842073L133.30119402074814 22.142997962474823Q133.063771627903 23.4790757188797 132.81092049598695 24.86334427499771Q132.5580693640709 26.247612831115724 132.32969017076493 27.523237658023834Q132.10131097745895 28.798862484931945 131.90893310546875 29.84983459377289Q131.71655523347854 30.90080670261383 131.61422123503684 31.56802873969078Q131.51188723659516 32.23525077676773 131.51188723659516 32.392833382129666Q131.51188723659516 32.89668187141419 131.78195273804664 33.154386748313904Q132.05201823949815 33.41209162521362 132.54119402074815 33.41209162521362H134.12019321584702L133.43854561138153 37.257067526340485Q132.83963910245896 37.501521484375 131.81346890759468 37.728760742187504Q130.7872987127304 37.956 129.651041015625 37.956Q128.3242337446213 37.956 127.40222989606859 37.58760021305085Q126.48022604751588 37.219200426101686 125.95814235019685 36.492244630336764Q125.7143830151558 36.14274448680878 125.56362297654152 35.701167553663254Q125.41286293792726 35.25959062051773 125.35008197498323 34.756436754226684H125.0575157122612Q123.59895499372483 36.39456097745895 121.67655948591232 37.17528048872948Q119.75416397809983 37.956 117.71065392541887 37.956ZM120.23508631181718 32.917835247993466Q121.3775274310112 32.917835247993466 122.31531759953499 32.54034535837174Q123.25310776805878 32.16285546875 123.95113628959656 31.48597236919403Q124.64916481113434 30.80908926963806 125.10822430968285 29.859973819971085Q125.56728380823137 28.91085837030411 125.77132970666887 27.766022002220154Q125.86791731023789 27.213825741291046 125.91621111202241 26.854802662611007Q125.96450491380692 26.495779583930968 125.98350491380691 26.231658834934233Q126.00250491380692 25.9675380859375 126.00250491380692 25.760385455131534Q126.00250491380692 24.615157083034518 125.59027104115486 23.77685832667351Q125.17803716850281 22.9385595703125 124.3326368637085 22.491547291517257Q123.48723655891419 22.044535012722015 122.1696641497612 22.044535012722015Q120.58889585399629 22.044535012722015 119.47174477386476 22.63601493549347Q118.35459369373322 23.227494858264926 117.6779111623764 24.334708394765855Q117.0012286310196 25.441921931266783 116.71146648168565 26.985436464309693Q116.5834883966446 27.72858777523041 116.51003241372109 28.185534394979477Q116.43657643079759 28.642481014728546 116.41802174329759 28.921785572767256Q116.39946705579759 29.20109013080597 116.39946705579759 29.425591394424437Q116.39946705579759 31.06412919330597 117.3312930700779 31.99098222064972Q118.26311908435822 32.917835247993466 120.23508631181718 32.917835247993466Z M135.50787833213806 37.5 140.3347051935196 9.976370260715484H146.94189886808397L142.10515975379946 37.5Z M150.58307809686661 14.73511121273041 151.42637818861007 9.976370260715484H158.03357186317444L157.19929339933395 14.73511121273041ZM146.6566174464226 37.5 150.1807051935196 17.462370260715485H156.78789886808397L153.25389886808395 37.5Z M156.3323097138405 37.5 156.7634609375 35.098439481258396 169.0326663899422 22.102930664062498H159.65510406160357L160.47222989463808 17.462370260715485H180.11435535335542L179.7029648718834 19.778713149547578L167.31136865091327 32.85943959665298H177.8080488562584L176.9819013953209 37.5Z M188.63465392541886 37.956Q186.20224101114275 37.956 184.38362389540674 37.073574994087224Q182.56500677967074 36.19114998817444 181.56873779439928 34.44488890123367Q180.57246880912783 32.698627814292905 180.57246880912783 30.09689188861847Q180.57246880912783 28.83059079217911 180.77270661616328 27.671408778667452Q180.97294442319873 26.512226765155795 181.3303320031166 25.436205683231353Q182.13380733013156 22.55098653078079 183.60975327444078 20.687299748420713Q185.08569921875002 18.82361296606064 187.09974593615533 17.91499161338806Q189.11379265356067 17.006370260715485 191.47742974662782 17.006370260715485Q192.82537514638904 17.006370260715485 194.02988776993755 17.303828886270523Q195.23440039348603 17.60128751182556 196.22364845442775 18.240051514387133Q197.21289651536944 18.878815516948702 197.8617006287575 19.93164625644684H198.15585213947298L199.61587190151215 17.462370260715485H205.06939349842074L204.22519402074815 22.142997962474823Q203.987771627903 23.4790757188797 203.73492049598696 24.86334427499771Q203.48206936407092 26.247612831115724 203.25369017076494 27.523237658023834Q203.02531097745896 28.798862484931945 202.83293310546875 29.84983459377289Q202.64055523347855 30.90080670261383 202.53822123503687 31.56802873969078Q202.43588723659516 32.23525077676773 202.43588723659516 32.392833382129666Q202.43588723659516 32.89668187141419 202.70595273804668 33.154386748313904Q202.97601823949816 33.41209162521362 203.46519402074816 33.41209162521362H205.04419321584703L204.36254561138153 37.257067526340485Q203.76363910245897 37.501521484375 202.7374689075947 37.728760742187504Q201.7112987127304 37.956 200.575041015625 37.956Q199.2482337446213 37.956 198.32622989606858 37.58760021305085Q197.4042260475159 37.219200426101686 196.88214235019686 36.492244630336764Q196.6383830151558 36.14274448680878 196.48762297654153 35.701167553663254Q196.33686293792726 35.25959062051773 196.27408197498323 34.756436754226684H195.98151571226123Q194.52295499372485 36.39456097745895 192.60055948591236 37.17528048872948Q190.67816397809983 37.956 188.63465392541886 37.956ZM191.1590863118172 32.917835247993466Q192.3015274310112 32.917835247993466 193.239317599535 32.54034535837174Q194.1771077680588 32.16285546875 194.87513628959658 31.48597236919403Q195.57316481113435 30.80908926963806 196.03222430968287 29.859973819971085Q196.49128380823137 28.91085837030411 196.69532970666887 27.766022002220154Q196.7919173102379 27.213825741291046 196.84021111202242 26.854802662611007Q196.88850491380694 26.495779583930968 196.90750491380692 26.231658834934233Q196.92650491380692 25.9675380859375 196.92650491380692 25.760385455131534Q196.92650491380692 24.615157083034518 196.51427104115487 23.77685832667351Q196.10203716850282 22.9385595703125 195.2566368637085 22.491547291517257Q194.4112365589142 22.044535012722015 193.09366414976122 22.044535012722015Q191.5128958539963 22.044535012722015 190.39574477386475 22.63601493549347Q189.27859369373323 23.227494858264926 188.60191116237644 24.334708394765855Q187.92522863101962 25.441921931266783 187.63546648168565 26.985436464309693Q187.50748839664462 27.72858777523041 187.43403241372113 28.185534394979477Q187.3605764307976 28.642481014728546 187.3420217432976 28.921785572767256Q187.3234670557976 29.20109013080597 187.3234670557976 29.425591394424437Q187.3234670557976 31.06412919330597 188.25529307007793 31.99098222064972Q189.18711908435824 32.917835247993466 191.1590863118172 32.917835247993466Z" fill="#0D1B2A"/></svg></div>
+      <div class="t2" style="--c:2/14;--r:3">Entrega final S10 · trilha de Negócios · Racional Financeiro · unidade: o ciclo de 60 dias por cliente · manchete: o mês em regime (ciclo ÷ 2)</div>
+      <div class="regua" style="--c:2/14;--r:4"></div>
+      <div class="rot" style="--c:2/4;--r:6">Cenário (muda só a reversão)</div>
+      <div class="lista" style="--c:4/6;--r:6">Base</div>
+      <div class="obs" style="--c:6/14;--r:6">Posição 2 de 3 · Pessimista e Otimista usam os limites do IC95% da campanha de 10/08; custos e decisão ficam no Base.</div>
+
+      <div class="sec" style="--c:2/14;--r:8">Em regime: o mês típico (ciclo de 60 dias ÷ 2)</div>
+      <div class="kl" style="--c:2/5;--r:9;--kc:var(--vital)">Lucro econômico por mês</div><div class="kn" style="--c:2/5;--r:10;--kt:var(--vital-t)">R$ 17.038</div><div class="kd" style="--c:2/5;--r:11">lucro de caixa R$ 20.109 · ROI 3,1×</div>
+      <div class="kl" style="--c:5/8;--r:9;--kc:var(--sol)">Custo de caixa por mês</div><div class="kn" style="--c:5/8;--r:10">R$ 2.420</div><div class="kd db" style="--c:5/8;--r:11;--w:6.1%">6,1% do orçamento de R$ 40 mil (teto, não meta)</div>
+      <div class="kl" style="--c:8/11;--r:9">Retidos persistentes por mês</div><div class="kn" style="--c:8/11;--r:10">96<small>de 5.693 contatos</small></div><div class="kd" style="--c:8/11;--r:11">custo por retido R$ 25 · CAC R$ 118</div>
+      <div class="kl" style="--c:11/14;--r:9;--kc:var(--pulso);margin-right:0">Churn devolvido</div><div class="kn" style="--c:11/14;--r:10;margin-right:0">10,4%</div><div class="kd db" style="--c:11/14;--r:11;--w:10.4%;margin-right:0">das saídas da mesma janela de 60 dias</div>
+
+      <div class="sec" style="--c:2/14;--r:13">O ciclo de 60 dias da carteira inteira, em 5 linhas</div>
+      <div class="th" style="--c:2;--r:14;justify-content:center">#</div><div class="th" style="--c:3/7;--r:14">Passo</div><div class="th n" style="--c:7/9;--r:14">Valor</div><div class="th" style="--c:9/14;--r:14">Como se calcula</div>
+      <div class="td i" style="--c:2;--r:15">1</div><div class="td p" style="--c:3/7;--r:15">Contatos no ciclo</div><div class="td n" style="--c:7/9;--r:15">11.385</div><div class="td d" style="--c:9/14;--r:15">P1 e P2 ativos acima do break-even de cobertura, fora do holdout de 10%, mais o R ativo no teste E4.</div>
+      <div class="td i" style="--c:2;--r:16">2</div><div class="td p" style="--c:3/7;--r:16">Retidos incrementais (persistentes)</div><div class="td n" style="--c:7/9;--r:16">192</div><div class="td d" style="--c:9/14;--r:16">Saídas evitadas em 60 dias (384 = Σ uplift × p) × φ do plano. Nunca 100%.</div>
+      <div class="td i" style="--c:2;--r:17">3</div><div class="td p" style="--c:3/7;--r:17">Receita líquida preservada (12 meses)</div><div class="td n" style="--c:7/9;--r:17">R$ 45.057</div><div class="td d" style="--c:9/14;--r:17">Retidos × valor de reter (φ × LTV, líquido de taxa da loja e do custo de servir).</div>
+      <div class="td i" style="--c:2;--r:18">4</div><div class="td p" style="--c:3/7;--r:18">Custos: ofertas, canais, IA e fadiga</div><div class="td n neg" style="--c:7/9;--r:18">−R$ 10.982</div><div class="td d" style="--c:9/14;--r:18">Cupom, e-mail + push, WhatsApp, CS, IA e a fadiga [H] (custo econômico, não é caixa).</div>
+      <div class="td i fim" style="--c:2;--r:19">5</div><div class="td p fim" style="--c:3/7;--r:19">Lucro econômico · ROI 3,1× · payback do ciclo 1 mês</div><div class="td n fim" style="--c:7/9;--r:19">R$ 34.076</div><div class="td d fim" style="--c:9/14;--r:19;font-weight:400">Lucro = receita preservada − custos. ROI = lucro ÷ custo total (caixa + fadiga).</div>
+
+      <div class="sec" style="--c:2/8;--r:21">Os três cenários, lado a lado</div><div class="sec" style="--c:8/14;--r:21;padding-left:24px!important">Lucro econômico por mês em regime (R$)</div>
+      <div class="th" style="--c:2/5;--r:22">Indicador</div><div class="th n" style="--c:5;--r:22">Pessimista</div><div class="th n base" style="--c:6;--r:22">Base</div><div class="th n" style="--c:7;--r:22">Otimista</div>
+      <div class="td p" style="--c:2/5;--r:23">Lucro econômico do ciclo</div><div class="td n" style="--c:5;--r:23">R$ 2.696</div><div class="td n base" style="--c:6;--r:23">R$ 34.076</div><div class="td n" style="--c:7;--r:23">R$ 65.455</div>
+      <div class="td p" style="--c:2/5;--r:24">Lucro econômico por mês</div><div class="td n" style="--c:5;--r:24">R$ 1.348</div><div class="td n base" style="--c:6;--r:24">R$ 17.038</div><div class="td n" style="--c:7;--r:24">R$ 32.727</div>
+      <div class="td p" style="--c:2/5;--r:25">ROI (lucro ÷ custo com fadiga)</div><div class="td n" style="--c:5;--r:25">0,2×</div><div class="td n base" style="--c:6;--r:25">3,1×</div><div class="td n" style="--c:7;--r:25">6,0×</div>
+      <div class="td p" style="--c:2/5;--r:26">Payback do ciclo (meses)</div><div class="td n" style="--c:5;--r:26">4</div><div class="td n base" style="--c:6;--r:26">1</div><div class="td n" style="--c:7;--r:26">1</div>
+      <div class="td p" style="--c:2/5;--r:27">Custo por retido (só caixa)</div><div class="td n" style="--c:5;--r:27">R$ 82</div><div class="td n base" style="--c:6;--r:27">R$ 25</div><div class="td n" style="--c:7;--r:27">R$ 15</div>
+      <div class="graf" style="--c:8/14;--r:22/28" id="graf"></div>
+
+      <div class="sec" style="--c:2/14;--r:29">E daí?</div>
+      <div class="edai" style="--c:2/14;--r:30/32"><span>Em regime, a política gera <b>R$ 17.038 de lucro por mês</b> gastando <b>R$ 2.420 de caixa</b> (6,1% do orçamento): cada R$ 1,00 de custo devolve R$ 3,10. Reter um assinante custa <b>R$ 25</b>, contra <b>R$ 118</b> para trazer um novo (4,7 vezes mais barato); o cupom só vai a quem passa de t* = 0,30.</span></div>
+
+      <div class="sec" style="--c:2/14;--r:33">Integridade do modelo</div>
+      <div class="td" style="--c:2/8;--r:34">Checks contra o Python (results.json): <b style="margin-left:6px">380 de 380 OK</b></div><div class="ok" style="--c:8;--r:34">TUDO OK</div><div class="td d" style="--c:9/14;--r:34;padding-left:16px">Tetos do enunciado (WhatsApp 1.500, CS 300, push 1/sem, R$ 40 mil por mês): todos respeitados.</div>
+      <div class="guia" style="--c:2/5;--r:36"><b>Premissas</b>cada premissa, uma célula nomeada</div><div class="guia" style="--c:5/8;--r:36"><b>Cortes</b>um score, três cortes; t* em fórmula viva</div><div class="guia" style="--c:8/11;--r:36"><b>P&amp;L</b>ciclo por público, oferta e canal</div><div class="guia" style="--c:11/14;--r:36"><b>Cenários</b>reversão, tornado, "case v2"</div>
+    </div>
+  </div>
+  <div class="abas"><span class="on" style="--tc:#00C389">Capa</span><span style="--tc:#3A5BD9">Premissas</span><span style="--tc:#007653">Cortes</span><span style="--tc:#007653">P&amp;L</span><span style="--tc:#007653">Cenários</span><span style="--tc:#007653">Payoff</span><span style="--tc:#007653">KPIs e gates</span><span style="--tc:#007653">Fluxo de caixa</span><span style="--tc:#FF5A47">Checks</span><span style="--tc:#8A939C">Base</span></div>
+  <div class="status"><span>Pronto</span><span>Linhas de grade: desligadas · Zoom 100%</span></div>
+</div>
+<script>
+// alturas das linhas em pontos (1 pt = 1,333 px a 100%) — as mesmas da especificação do LEIA-ME
+const ALT = [9, 39, 18, 6, 9, 25.5, 9, 21, 19.5, 42, 21, 9, 21, 19.5, 25.5, 25.5, 25.5, 25.5, 28.5, 9, 21, 19.5, 22.5, 22.5, 22.5, 22.5, 22.5, 9, 21, 22.5, 22.5, 9, 21, 22.5, 9, 22.5, 9];
+const folha = document.getElementById('folha'), lin = document.getElementById('lin');
+folha.style.gridTemplateRows = ALT.map(a => (a * 1.3333).toFixed(1) + 'px').join(' ');
+lin.innerHTML = ALT.map((a, i) => `<div style="height:${(a * 1.3333).toFixed(1)}px">${i + 1}</div>`).join('');
+// gráfico nativo de colunas (como o Excel desenha: sem linhas de grade, rótulo de dados, cor por ponto)
+const B = document.body.classList.contains('dir-B'), cs = getComputedStyle(document.body), v = k => cs.getPropertyValue(k).trim();
+const dados = [['Pessimista', 1348, v('--neutro')], ['Base', 17038, v('--vital')], ['Otimista', 32727, B ? '#EEF3F1' : '#0D1B2A']], W = 750, H = 170, base = 134, max = 34000;
+let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" height="100%" style="font-family:'Segoe UI',sans-serif"><line x1="40" x2="${W - 30}" y1="${base}" y2="${base}" stroke="${v('--muted')}" stroke-width="1"/>`;
+dados.forEach((d, i) => { const x = 110 + i * 205, h = d[1] / max * 104; s += `<rect x="${x}" y="${base - h}" width="120" height="${h}" fill="${d[2]}"/><text x="${x + 60}" y="${base - h - 8}" text-anchor="middle" font-family="Bahnschrift" font-weight="600" font-size="19" fill="${v('--ink')}">${d[1].toLocaleString('pt-BR')}</text><text x="${x + 60}" y="${base + 20}" text-anchor="middle" font-size="13" fill="${v('--muted')}">${d[0]}</text>`; });
+document.getElementById('graf').innerHTML = s + '</svg>';
+</script>
+</body>
+</html>

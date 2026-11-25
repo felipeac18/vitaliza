@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Vitaliza · Excel · aba Capa · frame de estilo {{DIR}}</title>
+<style>
+/* Mock da aba Capa. Só usa o que o Excel faz: fontes do Windows/Office (Bahnschrift + Segoe UI), preenchimento, bordas, mesclagem,
+   formato de número, barra de dados (formatação condicional), validação de lista, gráfico nativo de colunas e cor de guia. */
+.dir-A{--folha:#F5F8F6;--cel:#FFFFFF;--ink:#0D1B2A;--muted:#4A5A68;--fio:#DCE3DF;--fio2:#0D1B2A;--vital:#00C389;--vital-t:#007653;--vital-soft:#D6F6E9;--pulso:#FF5A47;--pulso-t:#C43B15;--sol:#FFC83D;--sol-soft:#FFF1C9;--neutro:#8A939C;--cab:#0D1B2A;--cab-t:#FFFFFF;--barra:#00C389}
+.dir-B{--folha:#0B1622;--cel:#13212F;--ink:#EEF3F1;--muted:#A9B8C4;--fio:#24364A;--fio2:#EEF3F1;--vital:#1FD69B;--vital-t:#3BE0A8;--vital-soft:#0F3A2E;--pulso:#FF7563;--pulso-t:#FF7563;--sol:#FFD25E;--sol-soft:#3B3212;--neutro:#6F8191;--cab:#1B2E44;--cab-t:#FFFFFF;--barra:#1FD69B}
+:root{--ui:'Segoe UI',Calibri,Arial,sans-serif;--num:'Bahnschrift','Segoe UI',sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:#D9DEDB}
+body{font:400 13.3px/1.3 var(--ui);color:#1f1f1f}
+.janela{width:1600px;margin:0 auto;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.titulo-j{height:40px;background:#0F6B3F;color:#fff;display:flex;align-items:center;gap:14px;padding:0 16px;font:400 13px var(--ui)}
+.titulo-j b{font-weight:600} .titulo-j span:last-child{margin-left:auto;opacity:.8}
+.faixa{height:34px;background:#F3F3F3;border-bottom:1px solid #D4D4D4;display:flex;align-items:center;gap:22px;padding:0 16px;color:#444;font-size:12.5px}
+.faixa b{font-weight:600;color:#0F6B3F;border-bottom:2px solid #0F6B3F;padding:7px 0}
+.formula{height:30px;border-bottom:1px solid #D4D4D4;display:flex;align-items:center;font-size:12.5px;color:#333}
+.formula span{width:86px;padding-left:12px;border-right:1px solid #D4D4D4;height:100%;display:flex;align-items:center}
+.formula i{font-style:italic;color:#888;padding:0 12px;font-family:Georgia,serif}
+.cols{display:grid;grid-template-columns:38px 28px repeat(12,127.8px);height:22px;background:#F3F3F3;border-bottom:1px solid #C8C8C8;font-size:11.5px;color:#555;text-align:center;line-height:22px}
+.cols div{border-right:1px solid #DADADA}
+.corpo{display:grid;grid-template-columns:38px 1fr}
+.lin{background:#F3F3F3;border-right:1px solid #C8C8C8;font-size:11.5px;color:#555;text-align:center}
+.lin div{border-bottom:1px solid #DADADA;display:flex;align-items:center;justify-content:center}
+/* a folha: 13 colunas (A estreita + B..M iguais) */
+.folha{background:var(--folha);color:var(--ink);display:grid;grid-template-columns:28px repeat(12,127.8px);font-family:var(--ui)}
+.folha>*{grid-column:var(--c);grid-row:var(--r);min-width:0;display:flex;align-items:center;padding:0 8px}
+.t1{font:600 34.6px/1 var(--num);letter-spacing:-.2px}
+.t2{font:400 13.3px var(--ui);color:var(--muted)}
+.marca{justify-content:flex-end} .marca svg{height:30px;width:auto}
+.regua{border-bottom:3px solid var(--fio2);padding:0!important}
+.sec{font:700 12px var(--ui);color:var(--vital-t);text-transform:uppercase;align-items:flex-end!important;padding-bottom:5px!important}
+.rot{font:600 13.3px var(--ui)} .dir-rot{justify-content:flex-end}
+.lista{background:var(--sol);color:#0D1B2A;font:700 16px var(--ui);justify-content:space-between;border:1px solid #0D1B2A}
+.lista::after{content:"▾";font-size:12px}
+.obs{font:400 12px var(--ui);color:var(--muted)}
+/* blocos de KPI: 3 linhas mescladas na largura de 3 colunas */
+.kl{background:var(--cel);font:600 12px var(--ui);color:var(--muted);text-transform:uppercase;border-top:3px solid var(--kc,var(--fio2));align-items:flex-end!important;padding:0 14px 2px!important;margin-right:12px}
+.kn{background:var(--cel);font:600 45px/1 var(--num);font-stretch:condensed;padding:0 14px!important;margin-right:12px;color:var(--kt,var(--ink))}
+.kn small{font:400 13.3px var(--ui);color:var(--muted);margin-left:10px;align-self:flex-end;padding-bottom:7px}
+.kd{background:var(--cel);font:400 12px var(--ui);color:var(--muted);padding:0 14px!important;margin-right:12px;border-bottom:1px solid var(--fio);align-items:flex-start!important}
+.kd.db{background:linear-gradient(90deg,var(--barra) 0,var(--barra) var(--w),transparent var(--w)) 14px 20px/calc(100% - 40px) 7px no-repeat,var(--cel)}
+/* tabelas */
+.th{background:var(--cab);color:var(--cab-t);font:600 12px var(--ui);text-transform:uppercase}
+.th.n,.td.n{justify-content:flex-end}
+.td{border-bottom:1px solid var(--fio);font:400 13.3px var(--ui)}
+.td.n{font:600 17.3px var(--num)} .td.i{font:600 17.3px var(--num);color:var(--muted);justify-content:center}
+.td.p{font-weight:600} .td.d{color:var(--muted);font-size:12px;line-height:1.25}
+.td.fim{border-bottom:2px solid var(--fio2);border-top:2px solid var(--fio2);font-weight:700}
+.td.fim.n{background:var(--sol);color:#0D1B2A;font:700 20px var(--num)}
+.td.base{background:var(--vital-soft)} .th.base{background:var(--vital);color:#0D1B2A}
+.td.neg{color:var(--pulso-t)}
+.graf{padding:0!important;align-items:stretch!important;border:1px solid var(--fio);background:var(--cel);margin-left:16px}
+.edai{background:var(--cel);border-left:5px solid var(--sol);font:400 14.6px/1.45 var(--ui);padding:8px 16px!important;align-items:center}
+.edai b{font-weight:700}
+.ok{background:var(--vital);color:#0D1B2A;font:700 13.3px var(--ui);justify-content:center}
+.guia{font:400 12px var(--ui);color:var(--muted);border-bottom:1px solid var(--fio)} .guia b{color:var(--vital-t);text-decoration:underline;font-weight:600;margin-right:8px}
+.abas{height:30px;background:#F3F3F3;border-top:1px solid #C8C8C8;display:flex;align-items:stretch;padding-left:58px;font-size:12.5px;color:#444}
+.abas span{padding:0 16px;display:flex;align-items:center;border-right:1px solid #DADADA;box-shadow:inset 0 -3px 0 var(--tc,transparent)}
+.abas .on{background:#fff;font-weight:700;color:#0F6B3F}
+.status{height:24px;background:#F3F3F3;border-top:1px solid #DADADA;font-size:11.5px;color:#666;display:flex;align-items:center;padding:0 14px;justify-content:space-between}
+</style>
+</head>
+<body class="dir-{{DIR}}">
+<div class="janela">
+  <div class="titulo-j"><b>Excel</b><span>Vitaliza_Modelo_de_ROI.xlsx</span><span>mock de estilo · direção {{DIR}}</span></div>
+  <div class="faixa"><span>Arquivo</span><b>Página Inicial</b><span>Inserir</span><span>Layout da Página</span><span>Fórmulas</span><span>Dados</span><span>Revisão</span><span>Exibir</span></div>
+  <div class="formula"><span>B2</span><i>fx</i>Modelo de ROI da Retenção</div>
+  <div class="cols"><div></div><div>A</div><div>B</div><div>C</div><div>D</div><div>E</div><div>F</div><div>G</div><div>H</div><div>I</div><div>J</div><div>K</div><div>L</div><div>M</div></div>
+  <div class="corpo">
+    <div class="lin" id="lin"></div>
+    <div class="folha" id="folha">
+      <!-- linhas: alturas em pt no array ALT (script) -->
+      <div class="t1" style="--c:2/10;--r:2">Modelo de ROI da Retenção</div>
+      <div class="marca" style="--c:11/14;--r:2">{{LOCKUP_DIR}}</div>
+      <div class="t2" style="--c:2/14;--r:3">Entrega final S10 · trilha de Negócios · Racional Financeiro · unidade: o ciclo de 60 dias por cliente · manchete: o mês em regime (ciclo ÷ 2)</div>
+      <div class="regua" style="--c:2/14;--r:4"></div>
+      <div class="rot" style="--c:2/4;--r:6">Cenário (muda só a reversão)</div>
+      <div class="lista" style="--c:4/6;--r:6">Base</div>
+      <div class="obs" style="--c:6/14;--r:6">Posição 2 de 3 · Pessimista e Otimista usam os limites do IC95% da campanha de 10/08; custos e decisão ficam no Base.</div>
+
+      <div class="sec" style="--c:2/14;--r:8">Em regime: o mês típico (ciclo de 60 dias ÷ 2)</div>
+      <div class="kl" style="--c:2/5;--r:9;--kc:var(--vital)">Lucro econômico por mês</div><div class="kn" style="--c:2/5;--r:10;--kt:var(--vital-t)">R$ 17.038</div><div class="kd" style="--c:2/5;--r:11">lucro de caixa R$ 20.109 · ROI 3,1×</div>
+      <div class="kl" style="--c:5/8;--r:9;--kc:var(--sol)">Custo de caixa por mês</div><div class="kn" style="--c:5/8;--r:10">R$ 2.420</div><div class="kd db" style="--c:5/8;--r:11;--w:6.1%">6,1% do orçamento de R$ 40 mil (teto, não meta)</div>
+      <div class="kl" style="--c:8/11;--r:9">Retidos persistentes por mês</div><div class="kn" style="--c:8/11;--r:10">96<small>de 5.693 contatos</small></div><div class="kd" style="--c:8/11;--r:11">custo por retido R$ 25 · CAC R$ 118</div>
+      <div class="kl" style="--c:11/14;--r:9;--kc:var(--pulso);margin-right:0">Churn devolvido</div><div class="kn" style="--c:11/14;--r:10;margin-right:0">10,4%</div><div class="kd db" style="--c:11/14;--r:11;--w:10.4%;margin-right:0">das saídas da mesma janela de 60 dias</div>
+
+      <div class="sec" style="--c:2/14;--r:13">O ciclo de 60 dias da carteira inteira, em 5 linhas</div>
+      <div class="th" style="--c:2;--r:14;justify-content:center">#</div><div class="th" style="--c:3/7;--r:14">Passo</div><div class="th n" style="--c:7/9;--r:14">Valor</div><div class="th" style="--c:9/14;--r:14">Como se calcula</div>
+      <div class="td i" style="--c:2;--r:15">1</div><div class="td p" style="--c:3/7;--r:15">Contatos no ciclo</div><div class="td n" style="--c:7/9;--r:15">11.385</div><div class="td d" style="--c:9/14;--r:15">P1 e P2 ativos acima do break-even de cobertura, fora do holdout de 10%, mais o R ativo no teste E4.</div>
+      <div class="td i" style="--c:2;--r:16">2</div><div class="td p" style="--c:3/7;--r:16">Retidos incrementais (persistentes)</div><div class="td n" style="--c:7/9;--r:16">192</div><div class="td d" style="--c:9/14;--r:16">Saídas evitadas em 60 dias (384 = Σ uplift × p) × φ do plano. Nunca 100%.</div>
+      <div class="td i" style="--c:2;--r:17">3</div><div class="td p" style="--c:3/7;--r:17">Receita líquida preservada (12 meses)</div><div class="td n" style="--c:7/9;--r:17">R$ 45.057</div><div class="td d" style="--c:9/14;--r:17">Retidos × valor de reter (φ × LTV, líquido de taxa da loja e do custo de servir).</div>
+      <div class="td i" style="--c:2;--r:18">4</div><div class="td p" style="--c:3/7;--r:18">Custos: ofertas, canais, IA e fadiga</div><div class="td n neg" style="--c:7/9;--r:18">−R$ 10.982</div><div class="td d" style="--c:9/14;--r:18">Cupom, e-mail + push, WhatsApp, CS, IA e a fadiga [H] (custo econômico, não é caixa).</div>
+      <div class="td i fim" style="--c:2;--r:19">5</div><div class="td p fim" style="--c:3/7;--r:19">Lucro econômico · ROI 3,1× · payback do ciclo 1 mês</div><div class="td n fim" style="--c:7/9;--r:19">R$ 34.076</div><div class="td d fim" style="--c:9/14;--r:19;font-weight:400">Lucro = receita preservada − custos. ROI = lucro ÷ custo total (caixa + fadiga).</div>
+
+      <div class="sec" style="--c:2/8;--r:21">Os três cenários, lado a lado</div><div class="sec" style="--c:8/14;--r:21;padding-left:24px!important">Lucro econômico por mês em regime (R$)</div>
+      <div class="th" style="--c:2/5;--r:22">Indicador</div><div class="th n" style="--c:5;--r:22">Pessimista</div><div class="th n base" style="--c:6;--r:22">Base</div><div class="th n" style="--c:7;--r:22">Otimista</div>
+      <div class="td p" style="--c:2/5;--r:23">Lucro econômico do ciclo</div><div class="td n" style="--c:5;--r:23">R$ 2.696</div><div class="td n base" style="--c:6;--r:23">R$ 34.076</div><div class="td n" style="--c:7;--r:23">R$ 65.455</div>
+      <div class="td p" style="--c:2/5;--r:24">Lucro econômico por mês</div><div class="td n" style="--c:5;--r:24">R$ 1.348</div><div class="td n base" style="--c:6;--r:24">R$ 17.038</div><div class="td n" style="--c:7;--r:24">R$ 32.727</div>
+      <div class="td p" style="--c:2/5;--r:25">ROI (lucro ÷ custo com fadiga)</div><div class="td n" style="--c:5;--r:25">0,2×</div><div class="td n base" style="--c:6;--r:25">3,1×</div><div class="td n" style="--c:7;--r:25">6,0×</div>
+      <div class="td p" style="--c:2/5;--r:26">Payback do ciclo (meses)</div><div class="td n" style="--c:5;--r:26">4</div><div class="td n base" style="--c:6;--r:26">1</div><div class="td n" style="--c:7;--r:26">1</div>
+      <div class="td p" style="--c:2/5;--r:27">Custo por retido (só caixa)</div><div class="td n" style="--c:5;--r:27">R$ 82</div><div class="td n base" style="--c:6;--r:27">R$ 25</div><div class="td n" style="--c:7;--r:27">R$ 15</div>
+      <div class="graf" style="--c:8/14;--r:22/28" id="graf"></div>
+
+      <div class="sec" style="--c:2/14;--r:29">E daí?</div>
+      <div class="edai" style="--c:2/14;--r:30/32"><span>Em regime, a política gera <b>R$ 17.038 de lucro por mês</b> gastando <b>R$ 2.420 de caixa</b> (6,1% do orçamento): cada R$ 1,00 de custo devolve R$ 3,10. Reter um assinante custa <b>R$ 25</b>, contra <b>R$ 118</b> para trazer um novo (4,7 vezes mais barato); o cupom só vai a quem passa de t* = 0,30.</span></div>
+
+      <div class="sec" style="--c:2/14;--r:33">Integridade do modelo</div>
+      <div class="td" style="--c:2/8;--r:34">Checks contra o Python (results.json): <b style="margin-left:6px">380 de 380 OK</b></div><div class="ok" style="--c:8;--r:34">TUDO OK</div><div class="td d" style="--c:9/14;--r:34;padding-left:16px">Tetos do enunciado (WhatsApp 1.500, CS 300, push 1/sem, R$ 40 mil por mês): todos respeitados.</div>
+      <div class="guia" style="--c:2/5;--r:36"><b>Premissas</b>cada premissa, uma célula nomeada</div><div class="guia" style="--c:5/8;--r:36"><b>Cortes</b>um score, três cortes; t* em fórmula viva</div><div class="guia" style="--c:8/11;--r:36"><b>P&amp;L</b>ciclo por público, oferta e canal</div><div class="guia" style="--c:11/14;--r:36"><b>Cenários</b>reversão, tornado, "case v2"</div>
+    </div>
+  </div>
+  <div class="abas"><span class="on" style="--tc:#00C389">Capa</span><span style="--tc:#3A5BD9">Premissas</span><span style="--tc:#007653">Cortes</span><span style="--tc:#007653">P&amp;L</span><span style="--tc:#007653">Cenários</span><span style="--tc:#007653">Payoff</span><span style="--tc:#007653">KPIs e gates</span><span style="--tc:#007653">Fluxo de caixa</span><span style="--tc:#FF5A47">Checks</span><span style="--tc:#8A939C">Base</span></div>
+  <div class="status"><span>Pronto</span><span>Linhas de grade: desligadas · Zoom 100%</span></div>
+</div>
+<script>
+// alturas das linhas em pontos (1 pt = 1,333 px a 100%) — as mesmas da especificação do LEIA-ME
+const ALT = [9, 39, 18, 6, 9, 25.5, 9, 21, 19.5, 42, 21, 9, 21, 19.5, 25.5, 25.5, 25.5, 25.5, 28.5, 9, 21, 19.5, 22.5, 22.5, 22.5, 22.5, 22.5, 9, 21, 22.5, 22.5, 9, 21, 22.5, 9, 22.5, 9];
+const folha = document.getElementById('folha'), lin = document.getElementById('lin');
+folha.style.gridTemplateRows = ALT.map(a => (a * 1.3333).toFixed(1) + 'px').join(' ');
+lin.innerHTML = ALT.map((a, i) => `<div style="height:${(a * 1.3333).toFixed(1)}px">${i + 1}</div>`).join('');
+// gráfico nativo de colunas (como o Excel desenha: sem linhas de grade, rótulo de dados, cor por ponto)
+const B = document.body.classList.contains('dir-B'), cs = getComputedStyle(document.body), v = k => cs.getPropertyValue(k).trim();
+const dados = [['Pessimista', 1348, v('--neutro')], ['Base', 17038, v('--vital')], ['Otimista', 32727, B ? '#EEF3F1' : '#0D1B2A']], W = 750, H = 170, base = 134, max = 34000;
+let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" height="100%" style="font-family:'Segoe UI',sans-serif"><line x1="40" x2="${W - 30}" y1="${base}" y2="${base}" stroke="${v('--muted')}" stroke-width="1"/>`;
+dados.forEach((d, i) => { const x = 110 + i * 205, h = d[1] / max * 104; s += `<rect x="${x}" y="${base - h}" width="120" height="${h}" fill="${d[2]}"/><text x="${x + 60}" y="${base - h - 8}" text-anchor="middle" font-family="Bahnschrift" font-weight="600" font-size="19" fill="${v('--ink')}">${d[1].toLocaleString('pt-BR')}</text><text x="${x + 60}" y="${base + 20}" text-anchor="middle" font-size="13" fill="${v('--muted')}">${d[0]}</text>`; });
+document.getElementById('graf').innerHTML = s + '</svg>';
+</script>
+</body>
+</html>

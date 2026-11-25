@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Vitaliza · Direção B · Palco</title>
+<style>{{FONTES}}</style>
+<style>
+:root{
+  --fundo:#04080D; --surface:#0B1622; --raised:#13212F; --line:#24364A; --ink:#EEF3F1; --muted:#A9B8C4; --dim:#6F8191;
+  --vital:#1FD69B; --vital-s:#3BE0A8; --pulso:#FF7563; --sol:#FFD25E; --on-sol:#0D1B2A;
+  --f:'Archivo','Helvetica Neue',Arial,sans-serif; --fc:'Archivo Cond','Archivo',sans-serif; --fm:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#palco{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:var(--fundo);overflow:hidden;
+  font-family:var(--f);color:var(--ink);-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;font-feature-settings:"kern","liga","lnum"}
+#c3d{position:absolute;left:0;top:0;width:1920px;height:1080px;display:block}
+/* profundidade de campo barata (tilt-shift): desfoque por faixa da tela, só sobre o canvas */
+.foco{position:absolute;left:0;right:0;pointer-events:none}
+.foco.longe{top:0;height:var(--foco-longe,520px);backdrop-filter:blur(var(--foco-px,5px));mask-image:linear-gradient(#000 0,#000 55%,transparent 100%)}
+.foco.longe2{top:0;height:calc(var(--foco-longe,520px)*.72);backdrop-filter:blur(var(--foco-px,5px));mask-image:linear-gradient(#000 0,#000 50%,transparent 100%)}
+.foco.perto{bottom:0;height:var(--foco-perto,150px);backdrop-filter:blur(4px);mask-image:linear-gradient(transparent 0,#000 100%)}
+.vinheta{position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(120% 90% at 50% 46%,transparent 52%,rgba(2,5,9,.62) 100%),
+  linear-gradient(180deg,rgba(4,8,13,.55) 0,rgba(4,8,13,0) 16%,rgba(4,8,13,0) 78%,rgba(4,8,13,.78) 100%)}
+.blackout{position:absolute;inset:0;background:#02050A;opacity:0;pointer-events:none}
+.grao{position:absolute;inset:0;pointer-events:none;z-index:50;opacity:.55;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23n)'/%3E%3C/svg%3E")}
+.slide{position:absolute;inset:0;visibility:hidden;opacity:calc(clamp(0,var(--entl,1)*2 - 1,1)*(1 - clamp(0,var(--sail,0)*2,1)))}
+
+[data-t]{opacity:var(--p,0)}
+.sobe{transform:translateY(calc((1 - var(--p,0))*26px))}
+.linha[data-t]{display:block;overflow:hidden;opacity:1;padding-bottom:.12em;margin-bottom:-.12em}
+.linha>span{display:block;transform:translateY(calc((1 - var(--p,0))*108%))}
+.marca[data-t]{opacity:1;background:linear-gradient(var(--c),var(--c)) no-repeat 0 96%/calc(var(--p,0)*100%) .12em;padding-bottom:.08em}
+.traco[data-t]{opacity:1;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--p,0))}
+
+.folio{position:absolute;left:96px;right:96px;top:52px;height:32px;display:flex;align-items:center;justify-content:space-between;
+  font:400 15px/1 var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.folio::after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:1px;background:linear-gradient(90deg,rgba(238,243,241,.5),rgba(238,243,241,.08))}
+.folio .lock{display:flex;align-items:center;gap:18px;color:var(--ink)}
+.folio .lock svg{height:26px;width:auto;display:block}
+.folio b{font-weight:400;color:var(--ink)}
+.pe{position:absolute;left:96px;right:96px;bottom:28px;display:flex;justify-content:space-between;align-items:flex-end;font:400 14px/1.5 var(--fm);letter-spacing:.02em;color:var(--dim)}
+.pe .pag{display:flex;align-items:center;gap:16px;letter-spacing:.14em;color:var(--muted)}
+.rota-mini{width:180px;height:22px;overflow:visible}
+.olho{font:400 16px/1 var(--fm);letter-spacing:.18em;text-transform:uppercase;color:var(--vital)}
+h1.tit{position:absolute;left:96px;top:132px;margin:0;font:800 60px/1.05 var(--f);letter-spacing:-.028em;max-width:1560px;text-shadow:0 2px 30px rgba(2,5,9,.9)}
+p.edai{position:absolute;left:96px;margin:0;font:400 26px/1.38 var(--f);color:var(--muted);max-width:1100px;text-shadow:0 1px 18px rgba(2,5,9,.95)}
+p.edai b{color:var(--ink);font-weight:600}
+.num{font-family:var(--fc);font-weight:800;font-feature-settings:"tnum","lnum"}
+.sol{background:var(--sol);color:var(--on-sol);padding:0 .14em;border-radius:6px;text-shadow:none}
+.anc{position:absolute;left:0;top:0;white-space:nowrap;will-change:transform;text-shadow:0 1px 14px rgba(2,5,9,.95),0 0 3px rgba(2,5,9,.8)}
+
+/* capa */
+.display{position:absolute;left:92px;top:134px;margin:0;font:italic 800 122px/.9 var(--f);letter-spacing:-.045em;text-shadow:0 4px 60px rgba(2,5,9,.8)}
+.display .linha{padding-right:.12em;padding-left:.04em;margin-left:-.04em}
+.capa-sub{position:absolute;left:100px;top:474px;margin:0;font:600 38px/1.25 var(--f);letter-spacing:-.015em;text-shadow:0 2px 24px rgba(2,5,9,.95)}
+.capa-sub .marca{--c:var(--vital)} .capa-sub .marca.s{--c:var(--sol)} .capa-sub .marca.c{--c:var(--pulso)}
+.stats{position:absolute;right:96px;top:140px;width:540px;display:flex;flex-direction:column;gap:20px}
+.stat{display:grid;grid-template-columns:262px 1fr;column-gap:22px;align-items:end;padding-bottom:20px;border-bottom:1px solid rgba(238,243,241,.16)}
+.stat:last-child{border:0}
+.stat .n{font:800 92px/.8 var(--fc);letter-spacing:-.01em;font-feature-settings:"tnum";text-align:right}
+.stat .r{font:400 20px/1.3 var(--f);color:var(--muted);padding-bottom:4px}
+.stat .r b{display:block;font:400 13px/1 var(--fm);letter-spacing:.16em;text-transform:uppercase;margin-bottom:9px}
+.stat.v .n,.stat.v .r b{color:var(--vital)} .stat.s .n,.stat.s .r b{color:var(--sol)} .stat.c .n,.stat.c .r b{color:var(--pulso)}
+.capa-base{position:absolute;left:100px;bottom:74px;width:900px;font:400 19px/1.5 var(--f);color:var(--muted);text-shadow:0 1px 14px rgba(2,5,9,1)}
+.capa-base b{color:var(--ink);font-weight:600}
+
+/* s2 */
+.q-nome{font:800 30px/1 var(--f);letter-spacing:.02em;text-transform:uppercase;color:rgba(238,243,241,.2)}
+.seg-r{font:600 20px/1.15 var(--f)}
+.seg-r small{display:block;font:400 13.5px/1.3 var(--fm);color:var(--muted);letter-spacing:.02em;margin-top:3px}
+.seg-r.dest{font:800 24px/1.1 var(--f)}
+.seg-r.dest span{background:var(--sol);color:var(--on-sol);padding:1px 8px;border-radius:6px;text-shadow:none}
+.seg-r.pausa{color:var(--pulso)}
+.eixo-r{font:400 14px/1 var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.exp{position:absolute;width:520px}
+.exp .k{font:400 14px/1 var(--fm);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.exp h3{margin:0 0 14px;font:800 34px/1 var(--f);letter-spacing:-.02em}
+.exp .res{display:flex;align-items:flex-end;gap:16px}
+.exp .de,.exp .para{font:800 76px/.84 var(--fc);font-feature-settings:"tnum"}
+.exp .de{color:var(--dim)} .exp .seta{font:400 40px/1.3 var(--f);color:var(--muted)}
+.exp p{margin:0 0 2px 8px;font:400 20px/1.3 var(--f);color:var(--muted);max-width:210px} .exp p b{color:var(--ink);font-weight:600}
+.veredito{position:absolute;left:96px;top:520px;max-width:380px;align-items:flex-start;display:flex;gap:18px;align-items:center;font:600 30px/1.2 var(--f);letter-spacing:-.012em;text-shadow:0 2px 20px rgba(2,5,9,1)}
+.veredito i{flex:none;width:30px;height:30px;border-radius:50%;border:7px solid var(--pulso);box-shadow:0 0 24px rgba(255,117,99,.7)}
+
+/* s4 */
+.vidro{background:linear-gradient(180deg,rgba(19,33,47,.72),rgba(11,22,34,.62));backdrop-filter:blur(18px) saturate(1.2);border:1px solid rgba(238,243,241,.12);border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.07)}
+.pedido{position:absolute;left:1340px;top:322px;width:484px;padding:26px 30px 22px}
+.pedido .cab{font:400 14px/1 var(--fm);letter-spacing:.16em;text-transform:uppercase;display:flex;justify-content:space-between;color:var(--vital);padding-bottom:6px}
+.pedido .cab span{color:var(--dim)}
+.pedido .it{display:grid;grid-template-columns:56px 1fr;padding:17px 0;border-bottom:1px solid rgba(238,243,241,.11);align-items:start}
+.pedido .it .n{font:800 58px/.84 var(--fc);color:var(--ink)}
+.pedido .it h3{margin:0 0 5px;font:700 23px/1.15 var(--f);letter-spacing:-.012em}
+.pedido .it p{margin:0;font:400 18.5px/1.38 var(--f);color:var(--muted)}
+.pedido .it p b{color:var(--ink);font-weight:600}
+.pedido .it p b.sol{color:var(--on-sol)}
+.marcos{position:relative;height:128px;margin-top:22px}
+.marcos svg{position:absolute;left:0;top:0;width:424px;height:128px;overflow:visible}
+.marcos .m{position:absolute;top:36px;width:104px;margin-left:-6px;font:400 14.5px/1.3 var(--f);color:var(--muted)}
+.marcos .m b{display:block;font:800 28px/1 var(--fc);color:var(--ink);margin-bottom:4px}
+.marcos .m.fim b{color:var(--vital)}
+.rot4 .k{font:400 13.5px/1 var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:8px}
+.rot4 .n{font:800 60px/.86 var(--fc);font-feature-settings:"tnum";display:inline-block}
+.rot4 .d{font:600 19px/1.25 var(--f);display:block;margin-top:6px}
+.rot4 small{font:400 15.5px/1.3 var(--f);color:var(--muted);display:block;margin-top:3px}
+.raia4{font:700 19px/1.1 var(--f)}
+.raia4 small{font:400 13px/1.4 var(--fm);letter-spacing:.06em;color:var(--muted);margin-left:6px}
+.tick4{font:400 14px/1 var(--fm);color:var(--muted)}
+.pino4{font:400 13.5px/1.3 var(--fm);letter-spacing:.04em;text-align:center}
+.pino4 b{display:block;font:800 19px/1 var(--fc)}
+.leit{font:800 24px/1 var(--fc);font-feature-settings:"tnum";color:var(--sol)}
+.fora{position:absolute;left:96px;bottom:64px;max-width:1200px;font:400 17px/1.4 var(--f);color:var(--muted);text-shadow:0 1px 14px rgba(2,5,9,1)}
+.fora b{color:var(--ink);font-weight:700}
+.hud-dica{position:absolute;right:96px;bottom:12px;font:400 12px/1 var(--fm);letter-spacing:.12em;color:#3d4d5c;text-transform:uppercase;z-index:60}
+</style>
+</head>
+<body>
+<div id="palco">
+<canvas id="c3d"></canvas>
+<div class="foco longe"></div><div class="foco longe2"></div><div class="foco perto"></div>
+<div class="vinheta"></div>
+<div class="blackout" id="blackout"></div>
+
+<!-- ================= CAPA ================= -->
+<section class="slide" id="capa">
+  <header class="folio"><span class="lock">{{LOCKUP_REV}}</span><span>Recomendação ao Conselho</span><span><b>Grupo 12</b> · MBA Inteli · dez/2026</span></header>
+  <h1 class="display">
+    <span class="linha" data-t="300" data-d="1200" data-e="expo"><span>Plano de</span></span>
+    <span class="linha" data-t="450" data-d="1200" data-e="expo"><span>Inteligência</span></span>
+    <span class="linha" data-t="600" data-d="1200" data-e="expo"><span>de Retenção</span></span>
+  </h1>
+  <p class="capa-sub sobe" data-t="1600" data-d="800">
+    <span class="marca" data-t="2700" data-d="700">Agir antes</span>,
+    <span class="marca s" data-t="4300" data-d="700">gastar onde se paga</span>,
+    <span class="marca c" data-t="5900" data-d="700">calar quem acorda</span>.
+  </p>
+  <div class="stats">
+    <div class="stat v sobe" data-t="3000"><span class="n" data-t="3000" data-d="900" data-conta="10603">0</span><span class="r"><b>Desafio grátis</b>recebem o desafio antes de pensar em sair</span></div>
+    <div class="stat s sobe" data-t="4600"><span class="n" data-t="4600" data-d="700" data-conta="283">0</span><span class="r"><b>Cupom em teste</b>no topo do mensal, onde o cupom se paga</span></div>
+    <div class="stat c sobe" data-t="6200"><span class="n" data-t="6200" data-d="700" data-conta="549">0</span><span class="r"><b>Silêncio</b>anuais parados: a mensagem acorda</span></div>
+  </div>
+  <p class="capa-base sobe" data-t="7300" data-d="800">Cada figura é um dos <b>14.753 pagantes</b> de 30/09/2026; à frente, quem tem mais risco de sair. Apagados, os que não recebem contato.</p>
+  <footer class="pe"><span data-t="7600">Fonte: carteira_v2_30_09 · threshold.* · plano_s10.fila · nb 17_politica_v2 — 1 figura = 1 assinante</span><span class="pag">CAPA<svg class="rota-mini" viewBox="0 0 180 22"><path d="M6 11H174" stroke="#24364A" stroke-width="3" stroke-linecap="round"/><circle cx="6" cy="11" r="6" fill="#FF7563"/><circle cx="174" cy="11" r="5" fill="none" stroke="#EEF3F1" stroke-width="2.5"/></svg>00 / 08</span></footer>
+</section>
+
+<!-- ================= SLIDE 2 ================= -->
+<section class="slide" id="s2">
+  <header class="folio"><span class="lock">{{MARK}}<span>2 · Quem cancela</span></span><span>Plano de Inteligência de Retenção</span><span>Segmentos · Valor × Risco</span></header>
+  <h1 class="tit"><span class="linha" data-t="600" data-d="1000" data-e="expo"><span>Quem perdeu o ritmo tem <span class="sol num" style="font-size:1.08em">1,62×</span> o risco médio;</span></span><span class="linha" data-t="740" data-d="1000" data-e="expo"><span>o anual parado precisa ficar quieto</span></span></h1>
+  <p class="edai sobe" style="top:278px" data-t="1200" data-ate="5200">Por pessoa, o R$ em risco acompanha o risco <b>(Spearman 0,86)</b>; no total, segue o tamanho: <b>a altura é o R$ em risco do segmento</b>.</p>
+  <p class="edai sobe" style="top:278px" data-t="5900">Mesmo risco, reação oposta. De cada 100 anuais, quantos saem em 60 dias <b>sem contato</b> e <b>com mensagem</b>.</p>
+  <div id="rot2"></div>
+  <div class="exp" id="expA"><div class="k sobe" data-t="6300">de cada 100 · anual ativo</div><div class="res"><span class="de sobe" data-t="6600">8,7</span><span class="seta" data-t="8500">→</span><span class="para sobe" data-t="8500" style="color:var(--vital)">5,3</span><p class="sobe" data-t="8700">com o desafio, <b>menos gente sai</b></p></div></div>
+  <div class="exp" id="expB"><div class="k sobe" data-t="6500">de cada 100 · anual parado</div><div class="res"><span class="de sobe" data-t="6800">8,4</span><span class="seta" data-t="8700">→</span><span class="para sobe" data-t="8700" style="color:var(--pulso)">30,4</span><p class="sobe" data-t="8900">qualquer mensagem <b>acorda quem dormia</b></p></div></div>
+  <div class="veredito sobe" data-t="11200"><i></i><span><b style="font-weight:800">549 anuais parados</b> ficam em silêncio.</span></div>
+  <footer class="pe"><span data-t="1600">Fonte: carteira_v2_30_09 · campanha.anual_ligado_* (ago/26) · nb 16, 17 — base do cilindro = pagantes P1 + P2 · altura = R$ em risco total</span><span class="pag">02<svg class="rota-mini" viewBox="0 0 180 22"><path d="M6 11H174" stroke="#24364A" stroke-width="3" stroke-linecap="round"/><path d="M6 11H48" stroke="#1FD69B" stroke-width="3" stroke-linecap="round"/><circle cx="6" cy="11" r="6" fill="#FF7563"/><circle cx="174" cy="11" r="5" fill="none" stroke="#EEF3F1" stroke-width="2.5"/></svg>02 / 08</span></footer>
+</section>
+
+<!-- ================= SLIDE 4 ================= -->
+<section class="slide" id="s4">
+  <header class="folio"><span class="lock">{{MARK}}<span>4 · Recomendação e pedido</span></span><span>Plano de Inteligência de Retenção</span><span>Um score, três cortes</span></header>
+  <h1 class="tit"><span class="linha" data-t="600" data-d="1000" data-e="expo"><span>Aprovem B por 10 semanas: o CRM em regime e</span></span><span class="linha" data-t="740" data-d="1000" data-e="expo"><span><span class="sol num" style="font-size:1.08em">R$ 26,4 mil</span> de implantação, decisão na semana 14</span></span></h1>
+  <p class="edai sobe" style="top:274px;font-size:24px;max-width:1200px" data-t="1200">No pessimista, o projeto não se paga em 12 meses <b>(−R$ 56,6 mil)</b>: daí os gates nas semanas 10 e 14.</p>
+  <div id="rot4"></div>
+  <div class="pedido vidro">
+    <div class="cab sobe" data-t="1500"><b style="font-weight:400">O Conselho aprova</b><span>3 itens</span></div>
+    <div class="it sobe" data-t="1750"><span class="n">1</span><div><h3>CRM em regime</h3><p>até <b class="sol">R$ 4,5 mil/mês</b> de R$ 40 mil (esperado R$ 2,4 mil, IA incluída)</p></div></div>
+    <div class="it sobe" data-t="1950"><span class="n">2</span><div><h3>Projeto</h3><p><b>R$ 26,4 mil</b> de implantação + <b>R$ 4,1 mil/mês</b> de revisão humana e MLOps</p></div></div>
+    <div class="it sobe" data-t="2150" style="border:0"><span class="n">3</span><div><h3>10 semanas com gates</h3><p>silêncio para os parados e <b>holdout de 10%</b>; a decisão vem do holdout</p></div></div>
+    <div class="marcos">
+      <svg viewBox="0 0 424 128"><path class="traco" pathLength="1" data-t="14300" data-d="1500" data-e="io" d="M10 14H414" stroke="#1FD69B" stroke-width="8" stroke-linecap="round" fill="none" style="filter:drop-shadow(0 0 8px rgba(31,214,155,.7))"/>
+        <circle data-t="14300" data-d="300" cx="10" cy="14" r="10" fill="#FF7563"/>
+        <circle data-t="14700" data-d="300" cx="126" cy="14" r="6" fill="#0B1622" stroke="#EEF3F1" stroke-width="2.5"/>
+        <circle data-t="15200" data-d="300" cx="300" cy="14" r="6" fill="#0B1622" stroke="#EEF3F1" stroke-width="2.5"/>
+        <circle data-t="15700" data-d="400" cx="414" cy="14" r="10" fill="#0B1622" stroke="#EEF3F1" stroke-width="5"/></svg>
+      <div class="m sobe" style="left:6px" data-t="14400"><b>S0</b>metade A:<br>ciclo 1</div>
+      <div class="m sobe" style="left:120px" data-t="14800"><b>S4</b>metade B:<br>ciclo 1</div>
+      <div class="m sobe" style="left:248px" data-t="15300"><b>S10</b>gate de<br>segurança</div>
+      <div class="m fim sobe" style="left:350px;width:90px" data-t="15800"><b>S14</b>decisão<br>de valor</div>
+    </div>
+  </div>
+  <div class="fora sobe" data-t="13000"><b>Fora do contato: 3.368</b> — renovação desligada 1.237 · holdout 1.504 · anuais parados 549 · abaixo do corte 78. <b>C3 tem score maior que C2 e fica quieto:</b> score sem contexto engana.</div>
+  <footer class="pe"><span data-t="1600">Fonte: threshold.* · payoff.criterios · politica_v2.quem_fica_de_fora · clientes.lista · nb 17, 18 — 1 cubo = 1 assinante · eixo em raiz</span><span class="pag">04<svg class="rota-mini" viewBox="0 0 180 22"><path d="M6 11H174" stroke="#24364A" stroke-width="3" stroke-linecap="round"/><path d="M6 11H90" stroke="#1FD69B" stroke-width="3" stroke-linecap="round"/><circle cx="6" cy="11" r="6" fill="#FF7563"/><circle cx="174" cy="11" r="5" fill="none" stroke="#EEF3F1" stroke-width="2.5"/></svg>04 / 08</span></footer>
+</section>
+
+<div class="grao"></div>
+<div class="hud-dica">→ avança · ← volta · F tela cheia</div>
+</div>
+
+<script type="application/json" id="dados">{{DADOS}}</script>
+<script>{{THREE}}</script>
+<script>{{ADDONS}}</script>
+<script>{{COMUM}}</script>
+<script>
+const D = VZ.dados();
+const {clamp, lerp, E, seg, hash, fmt} = VZ;
+const $ = s => document.querySelector(s);
+{{B_BASE}}
+{{B_CAPA}}
+{{B_S2}}
+{{B_S4}}
+window.DECK = VZ.Deck([
+  {id: 'capa', el: $('#capa'), paradas: [8600], quadro: capa.quadro},
+  {id: 's2', el: $('#s2'), paradas: [5200, 5800, 2400], quadro: s2.quadro},
+  {id: 's4', el: $('#s4'), paradas: [4300, 3000, 4400, 2400, 2800], quadro: s4.quadro},
+], {transicao: 1100, aoPintar: B.aoPintar});
+</script>
+</body>
+</html>

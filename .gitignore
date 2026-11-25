@@ -17,3 +17,8 @@ palco/qa/prancha*.png
 reports/s10/plano_v2/_qa/
 outputs/qa_app_3d/
 outputs/regeracao_gancho.log
+palco/estilo/**/_qa/
+palco/estilo/*.mp4
+palco/estilo/*.png
+palco/estilo/**/*.png
+palco/saida/aula*.html

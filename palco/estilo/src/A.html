@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Vitaliza · Direção A · Papel e Rota</title>
+<style>{{FONTES}}</style>
+<style>
+:root{
+  --paper:#F5F8F6; --raised:#FFFFFF; --ink:#0D1B2A; --muted:#4A5A68; --line:#DCE3DF; --line-2:#C5CEC9;
+  --vital:#00C389; --vital-s:#007653; --vital-soft:#D6F6E9; --pulso:#FF5A47; --pulso-s:#C43B15; --pulso-soft:#FFE3DE;
+  --sol:#FFC83D; --sol-soft:#FFF1C9; --neutro:#8A939C; --clay:#CBD3CF;
+  --f:'Archivo','Helvetica Neue',Arial,sans-serif; --fc:'Archivo Cond','Archivo',sans-serif; --fm:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#E7ECE9;overflow:hidden}
+#palco{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:var(--paper);overflow:hidden;
+  font-family:var(--f);color:var(--ink);-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;font-feature-settings:"kern","liga","lnum"}
+.slide{position:absolute;inset:0;background:var(--paper);visibility:hidden;clip-path:inset(0 0 0 calc((1 - var(--ent,1))*100%))}
+.slide .miolo{position:absolute;inset:0;transform:translateX(calc(var(--sai,0)*-80px + (1 - var(--ent,1))*120px))}
+.grao{position:absolute;inset:0;pointer-events:none;z-index:50;opacity:.5;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .05  0 0 0 0 .1  0 0 0 0 .16  0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---------- movimento por atributo (--p vem do motor) ---------- */
+[data-t]{opacity:var(--p,0)}
+.sobe{transform:translateY(calc((1 - var(--p,0))*26px))}
+.desliza{transform:translateX(calc((1 - var(--p,0))*-28px))}
+.linha[data-t]{display:block;overflow:hidden;opacity:1;padding-bottom:.12em;margin-bottom:-.12em}
+.linha>span{display:block;transform:translateY(calc((1 - var(--p,0))*108%))}
+.marca[data-t]{opacity:1;background:linear-gradient(var(--c),var(--c)) no-repeat 0 92%/calc(var(--p,0)*100%) .30em;padding:0 .08em;margin:0 -.08em}
+.fio[data-t]{opacity:1;transform-origin:0 50%;transform:scaleX(var(--p,0))}
+.traco[data-t]{opacity:1;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--p,0))}
+
+/* ---------- peças editoriais ---------- */
+.folio{position:absolute;left:96px;right:96px;top:52px;height:32px;display:flex;align-items:center;justify-content:space-between;
+  font:400 15px/1 var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.folio::after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:1px;background:var(--ink);opacity:.9;transform-origin:0 50%;transform:scaleX(var(--ent,1))}
+.folio .lock{display:flex;align-items:center;gap:18px;color:var(--ink)}
+.folio .lock svg{height:26px;width:auto;display:block}
+.folio b{font-weight:400;color:var(--ink)}
+.pe{position:absolute;left:96px;right:96px;bottom:36px;display:flex;justify-content:space-between;align-items:flex-end;
+  font:400 14px/1.5 var(--fm);letter-spacing:.02em;color:var(--muted)}
+.pe .fonte{max-width:1180px}
+.pe .pag{display:flex;align-items:center;gap:16px;letter-spacing:.14em;color:var(--ink)}
+.rota-mini{width:180px;height:22px;overflow:visible}
+.olho{font:400 16px/1 var(--fm);letter-spacing:.16em;text-transform:uppercase;color:var(--vital-s);display:flex;align-items:center;gap:14px}
+.olho i{width:44px;height:2px;background:var(--vital-s);display:block}
+h1.tit{position:absolute;left:96px;top:150px;margin:0;font:800 62px/1.04 var(--f);letter-spacing:-.028em;max-width:1500px;text-wrap:balance}
+p.edai{position:absolute;left:96px;margin:0;font:400 27px/1.38 var(--f);color:var(--muted);max-width:1180px;letter-spacing:-.005em}
+p.edai b{color:var(--ink);font-weight:600}
+.num{font-family:var(--fc);font-weight:800;font-feature-settings:"tnum","lnum";letter-spacing:-.01em}
+.sol{background:var(--sol);color:var(--ink);padding:0 .14em;border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+/* ---------- capa ---------- */
+#c3d{position:absolute;left:0;top:0;width:1920px;height:1080px;display:block}
+.tilt{position:absolute;left:0;right:0;top:0;height:400px;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  mask-image:linear-gradient(#000 0,#000 30%,transparent 100%);-webkit-mask-image:linear-gradient(#000 0,#000 30%,transparent 100%);pointer-events:none}
+.tilt.b{height:250px;backdrop-filter:blur(3px)}
+.tilt.pe2{top:auto;bottom:0;height:150px;backdrop-filter:blur(3px);mask-image:linear-gradient(transparent 0,#000 100%);-webkit-mask-image:linear-gradient(transparent 0,#000 100%)}
+.veu-capa{position:absolute;inset:0;background:linear-gradient(100deg,var(--paper) 0,var(--paper) 30%,rgba(245,248,246,.82) 44%,rgba(245,248,246,0) 62%);pointer-events:none}
+svg.fios{position:absolute;inset:0;width:1920px;height:1080px;pointer-events:none;overflow:visible}
+svg.fios path{fill:none;stroke:var(--ink);stroke-width:1.5}
+svg.fios circle{fill:var(--paper);stroke:var(--ink);stroke-width:1.5}
+.display{position:absolute;left:92px;top:176px;margin:0;font:italic 800 158px/.9 var(--f);letter-spacing:-.045em;color:var(--ink)}
+.display .linha{padding-right:.12em;padding-left:.04em;margin-left:-.04em}
+.capa-sub{position:absolute;left:100px;top:668px;margin:0;font:600 40px/1.25 var(--f);letter-spacing:-.018em;color:var(--ink)}
+.capa-sub .marca{--c:var(--vital)} .capa-sub .marca.s{--c:var(--sol)} .capa-sub .marca.c{--c:var(--pulso)}
+.capa-base{position:absolute;left:100px;top:770px;width:640px;font:400 21px/1.5 var(--f);color:var(--muted)}
+.capa-base b{color:var(--ink);font-weight:600}
+.anot{position:absolute;width:300px}
+.anot .n{display:block;font:800 92px/.86 var(--fc);letter-spacing:-.015em;font-feature-settings:"tnum"}
+.anot .r{display:block;margin-top:10px;font:600 22px/1.25 var(--f);letter-spacing:-.01em}
+.anot .k{display:flex;align-items:center;gap:10px;margin-bottom:12px;font:400 14px/1 var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.anot .k i{width:14px;height:14px;border-radius:50%;display:block}
+.anot.v .n{color:var(--vital-s)} .anot.v .k i{background:var(--vital)}
+.anot.s .k i{background:var(--sol)} .anot.s .n span{background:var(--sol);padding:0 .08em;border-radius:8px}
+.anot.c .n{color:var(--pulso-s)} .anot.c .k i{border:3.5px solid var(--pulso);background:transparent}
+
+/* ---------- slide 2 ---------- */
+#s2 svg.graf,#s4 svg.graf{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible}
+.eixo-t{font:400 14px var(--fm);letter-spacing:.1em;text-transform:uppercase;fill:var(--muted)}
+.tick{font:400 15px var(--fm);fill:var(--muted)}
+.quad-t{font:800 40px var(--f);letter-spacing:-.02em;fill:var(--ink);opacity:.09;text-transform:uppercase}
+.rot{font:600 19px var(--f);fill:var(--ink);letter-spacing:-.005em}
+.rot-s{font:400 15px var(--fm);fill:var(--muted)}
+.painel{position:absolute;left:1180px;width:644px}
+.painel .cab{display:flex;align-items:baseline;justify-content:space-between;border-top:2px solid var(--ink);padding-top:12px}
+.painel .cab b{font:700 24px/1 var(--f);letter-spacing:-.01em}
+.painel .cab span{font:400 14px/1 var(--fm);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.painel .res{position:absolute;left:0;right:0;display:flex;align-items:flex-end;gap:18px}
+.painel .res .de,.painel .res .para{font:800 60px/.9 var(--fc);font-feature-settings:"tnum"}
+.painel .res .de{color:var(--neutro)}
+.painel .res .seta{font:400 34px/1.2 var(--f);color:var(--muted)}
+.painel .res small{font:400 19px/1.3 var(--f);color:var(--muted);padding-bottom:4px}
+.painel .res small b{color:var(--ink);font-weight:600}
+.onda-r{position:absolute;font:400 14px/1 var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
+.veredito{position:absolute;left:1180px;top:926px;width:644px;display:flex;gap:18px;align-items:center;font:600 25px/1.25 var(--f);letter-spacing:-.012em}
+.veredito i{flex:none;width:30px;height:30px;border-radius:50%;border:7px solid var(--pulso)}
+.veredito b{font-weight:800}
+
+/* ---------- slide 4 ---------- */
+#pts{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.pedido{position:absolute;left:1316px;top:352px;width:508px}
+.pedido .cab{font:400 15px/1 var(--fm);letter-spacing:.16em;text-transform:uppercase;border-top:2px solid var(--ink);padding-top:14px;display:flex;justify-content:space-between}
+.pedido .cab span{color:var(--muted)}
+.pedido .it{display:grid;grid-template-columns:64px 1fr;padding:20px 0 20px;border-bottom:1px solid var(--line-2);align-items:start}
+.pedido .it:first-of-type{margin-top:8px}
+.pedido .it .n{font:800 68px/.82 var(--fc);color:var(--ink)}
+.pedido .it h3{margin:0 0 6px;font:700 25px/1.15 var(--f);letter-spacing:-.012em}
+.pedido .it p{margin:0;font:400 19.5px/1.38 var(--f);color:var(--muted)}
+.pedido .it p b{color:var(--ink);font-weight:600}
+.marcos{position:absolute;left:1316px;top:806px;width:508px;height:170px}
+.marcos svg{position:absolute;left:0;top:0;width:508px;height:170px;overflow:visible}
+.marcos .m{position:absolute;top:64px;width:150px;margin-left:-8px;font:400 17px/1.3 var(--f);color:var(--muted)}
+.marcos .m b{display:block;font:800 30px/1 var(--fc);color:var(--ink);margin-bottom:5px}
+.marcos .m.fim b{color:var(--vital-s)}
+.rotulo{position:absolute;white-space:nowrap;text-shadow:0 0 5px var(--paper),0 0 5px var(--paper),0 0 9px var(--paper),0 0 9px var(--paper)}
+.rotulo .sol{text-shadow:none}
+.rotulo .k{font:400 14px/1 var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:8px}
+.rotulo .n{font:800 54px/.9 var(--fc);font-feature-settings:"tnum";display:inline-block}
+.rotulo .d{font:600 19px/1.25 var(--f);display:block;margin-top:6px;letter-spacing:-.005em}
+.rotulo small{font:400 16px/1.3 var(--f);color:var(--muted);display:block;margin-top:3px}
+.raia-n{position:absolute;left:96px;font:700 20px/1.1 var(--f);letter-spacing:-.005em}
+.raia-n small{display:block;font:400 14px/1.4 var(--fm);letter-spacing:.06em;color:var(--muted);margin-top:4px}
+.pino{position:absolute;font:400 14px/1.35 var(--fm);letter-spacing:.04em;white-space:nowrap;text-align:center;transform:translate(-50%,-100%);padding-bottom:26px;color:var(--ink)}
+.pino::after{content:"";position:absolute;left:50%;bottom:0;width:1.5px;height:22px;background:currentColor}
+.pino b{display:block;font:800 19px/1 var(--fc);letter-spacing:.01em}
+.pino.baixo{transform:translate(-50%,0);padding:28px 0 0}
+.pino.baixo::after{bottom:auto;top:2px}
+.fora{position:absolute;left:96px;top:982px;font:400 17px/1.4 var(--f);color:var(--muted)}
+.fora b{color:var(--ink);font-weight:700}
+
+.hud-dica{position:absolute;right:96px;bottom:14px;font:400 12px/1 var(--fm);letter-spacing:.12em;color:var(--neutro);text-transform:uppercase;z-index:60}
+</style>
+</head>
+<body>
+<div id="palco">
+
+<!-- ================= CAPA ================= -->
+<section class="slide" id="capa">
+  <canvas id="c3d"></canvas>
+  <div class="tilt"></div><div class="tilt b"></div><div class="tilt pe2"></div>
+    <svg class="fios" id="fios-capa"></svg>
+  <div class="miolo">
+    <header class="folio"><span class="lock">{{LOCKUP}}</span><span>Recomendação ao Conselho</span><span><b>Grupo 12</b> · MBA Inteli · dez/2026</span></header>
+    <h1 class="display">
+      <span class="linha" data-t="250" data-d="1100" data-e="expo"><span>Plano de</span></span>
+      <span class="linha" data-t="400" data-d="1100" data-e="expo"><span>Inteligência</span></span>
+      <span class="linha" data-t="550" data-d="1100" data-e="expo"><span>de Retenção</span></span>
+    </h1>
+    <p class="capa-sub sobe" data-t="1500" data-d="800">
+      <span class="marca" data-t="2700" data-d="700">Agir antes</span>,
+      <span class="marca s" data-t="4300" data-d="700">gastar onde se paga</span>,
+      <span class="marca c" data-t="5900" data-d="700">calar quem acorda</span>.
+    </p>
+    <p class="capa-base sobe" data-t="7300" data-d="800">Cada figura é um dos <b>14.753 pagantes</b> de 30/09/2026, em fila pelo risco de sair. Em cinza, quem não recebe contato: holdout, renovação já desligada e abaixo do corte.</p>
+
+    <div class="anot v sobe" id="an1" data-t="3000" data-d="700" style="left:1010px;top:176px"><span class="k"><i></i>Desafio grátis</span><span class="n" data-t="3000" data-d="900" data-conta="10603">0</span><span class="r">recebem o desafio<br>antes de pensar em sair</span></div>
+    <div class="anot s sobe" id="an2" data-t="4600" data-d="700" style="left:826px;top:826px"><span class="k"><i></i>Cupom em teste</span><span class="n"><span data-t="4600" data-d="700" data-conta="283">0</span></span><span class="r">no topo do mensal,<br>onde o cupom se paga</span></div>
+    <div class="anot c sobe" id="an3" data-t="6200" data-d="700" style="left:1560px;top:476px"><span class="k"><i></i>Silêncio</span><span class="n" data-t="6200" data-d="700" data-conta="549">0</span><span class="r">anuais parados: a mensagem<br>acorda, então ninguém escreve</span></div>
+
+    <footer class="pe"><span class="fonte" data-t="7600">Fonte: carteira_v2_30_09 · threshold.* · plano_s10.fila · nb 17_politica_v2 — 1 figura = 1 assinante</span><span class="pag">CAPA<svg class="rota-mini" viewBox="0 0 180 22"><path d="M6 11H174" stroke="#C5CEC9" stroke-width="3" stroke-linecap="round"/><circle cx="6" cy="11" r="6" fill="#FF5A47"/><circle cx="174" cy="11" r="5" fill="#F5F8F6" stroke="#0D1B2A" stroke-width="2.5"/></svg>00 / 08</span></footer>
+  </div>
+</section>
+
+<!-- ================= SLIDE 2 ================= -->
+<section class="slide" id="s2">
+  <div class="miolo">
+    <header class="folio"><span class="lock">{{MARK}}<span>2 · Quem cancela</span></span><span>Plano de Inteligência de Retenção</span><span>Segmentos · Valor × Risco</span></header>
+    <h1 class="tit"><span class="linha" data-t="500" data-d="1000" data-e="expo"><span>Quem perdeu o ritmo tem <span class="sol num" style="font-size:1.08em">1,62×</span> o risco médio;</span></span><span class="linha" data-t="640" data-d="1000" data-e="expo"><span>o anual parado precisa ficar quieto</span></span></h1>
+    <p class="edai sobe" style="top:300px" data-t="1100">Por pessoa, o R$ em risco acompanha o risco <b>(Spearman 0,86)</b>; no total, segue o tamanho. O que separa as decisões é a <b>reação ao contato</b>.</p>
+    <svg class="graf" id="g2" viewBox="0 0 1920 1080"></svg>
+
+    <div class="painel" id="pA" style="top:424px"><div class="cab sobe" data-t="5500"><b>Anual ativo</b><span>de cada 100 · saem em 60 dias</span></div>
+      <div class="res" style="top:174px"><span class="de sobe" data-t="5900">8,7</span><span class="seta" data-t="8300">→</span><span class="para sobe" data-t="8300" style="color:var(--vital-s)">5,3</span><small class="sobe" data-t="8500">com o desafio: <b>menos gente sai</b></small></div></div>
+    <div class="painel" id="pB" style="top:678px"><div class="cab sobe" data-t="5700"><b>Anual parado</b><span>mesmo risco · reação oposta</span></div>
+      <div class="res" style="top:174px"><span class="de sobe" data-t="6100">8,4</span><span class="seta" data-t="8500">→</span><span class="para sobe" data-t="8500" style="color:var(--pulso-s)">30,4</span><small class="sobe" data-t="8700">qualquer mensagem <b>acorda</b></small></div></div>
+    <div class="onda-r" id="ondaR">mensagem →</div>
+    <div class="veredito sobe" data-t="11200" style="top:936px"><i></i><span><b>549 anuais parados</b> ficam em silêncio.</span></div>
+
+    <footer class="pe"><span class="fonte" data-t="1600">Fonte: carteira_v2_30_09 · campanha.anual_ligado_* (ago/26) · nb 16, 17 — área = pagantes P1 + P2 · tracejado = a validar</span><span class="pag">02<svg class="rota-mini" viewBox="0 0 180 22"><path d="M6 11H174" stroke="#C5CEC9" stroke-width="3" stroke-linecap="round"/><path d="M6 11H48" stroke="#00C389" stroke-width="3" stroke-linecap="round"/><circle cx="6" cy="11" r="6" fill="#FF5A47"/><circle cx="174" cy="11" r="5" fill="#F5F8F6" stroke="#0D1B2A" stroke-width="2.5"/></svg>02 / 08</span></footer>
+  </div>
+</section>
+
+<!-- ================= SLIDE 4 ================= -->
+<section class="slide" id="s4">
+  <div class="miolo">
+    <header class="folio"><span class="lock">{{MARK}}<span>4 · Recomendação e pedido</span></span><span>Plano de Inteligência de Retenção</span><span>Um score, três cortes</span></header>
+    <h1 class="tit"><span class="linha" data-t="500" data-d="1000" data-e="expo"><span>Aprovem B por 10 semanas: o CRM em regime e</span></span><span class="linha" data-t="640" data-d="1000" data-e="expo"><span><span class="sol num" style="font-size:1.08em">R$ 26,4 mil</span> de implantação, decisão na semana 14</span></span></h1>
+    <p class="edai sobe" style="top:300px;font-size:25px" data-t="1100">No pessimista, o projeto não se paga em 12 meses <b>(−R$ 56,6 mil)</b>: daí os gates nas semanas 10 e 14.</p>
+
+    <canvas id="pts"></canvas>
+    <svg class="graf" id="g4" viewBox="0 0 1920 1080"></svg>
+    <div class="raia-n sobe" id="rn0" data-t="2400">Mensal<small>6.107 pagantes</small></div>
+    <div class="raia-n sobe" id="rn1" data-t="2600">Anual ativo<small>5.787</small></div>
+    <div class="raia-n sobe" id="rn2" data-t="2800">Anual parado<small>609</small></div>
+    <div class="raia-n sobe" id="rn3" data-t="3000" style="top:936px;font:400 13px/1.35 var(--fm);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)">score = risco de<br>sair em 60 dias →</div>
+
+    <div class="rotulo sobe" id="r1" data-t="4700"><span class="k">Corte 1 · score ≥ 1,7%</span><span class="n" style="color:var(--vital-s)" data-t="4700" data-d="900" data-conta="10603">0</span><span class="d">recebem o desafio grátis</span><small>errar aqui custa R$ 0,51</small></div>
+    <div class="rotulo sobe" id="r2" data-t="7700"><span class="k">Corte 2 · t* = 0,30 · só no mensal</span><span class="n"><span class="sol" id="r2n">283</span></span><span class="d">entram no teste do cupom</span><small id="r2l">errar aqui queima R$ 5,91 · platô de 0,26 a 0,38</small></div>
+    <div class="rotulo sobe" id="r3" data-t="11900"><span class="k">Corte 3 · contexto</span><span class="n" style="color:var(--pulso-s)" data-t="11900" data-d="700" data-conta="549">0</span><span class="d">ficam em silêncio</span></div>
+    <div class="pino baixo sobe" id="pc1" data-t="12300"><b>C1 · 0,44</b>cupom</div>
+    <div class="pino baixo sobe" id="pc2" data-t="12500"><b>C2 · 0,27</b>só desafio</div>
+    <div class="pino sobe" id="pc3" data-t="12700" style="color:var(--pulso-s)"><b>C3 · 0,32</b>quieto</div>
+    <div class="fora sobe" data-t="13000"><b>Fora do contato: 3.368</b> — renovação desligada 1.237 · holdout 1.504 · anuais parados 549 · abaixo do corte 78. <b>C3 tem score maior que C2 e fica quieto:</b> score sem contexto engana.</div>
+
+    <div class="pedido">
+      <div class="cab sobe" data-t="1500"><b style="font-weight:400">O Conselho aprova</b><span>3 itens</span></div>
+      <div class="it sobe" data-t="1750"><span class="n">1</span><div><h3>CRM em regime</h3><p>até <b class="sol">R$ 4,5 mil/mês</b> de R$ 40 mil (esperado R$ 2,4 mil, IA incluída)</p></div></div>
+      <div class="it sobe" data-t="1950"><span class="n">2</span><div><h3>Projeto</h3><p><b>R$ 26,4 mil</b> de implantação + <b>R$ 4,1 mil/mês</b> de revisão humana e MLOps</p></div></div>
+      <div class="it sobe" data-t="2150"><span class="n">3</span><div><h3>10 semanas com gates</h3><p>silêncio para os parados e <b>holdout de 10%</b>; a decisão vem do holdout</p></div></div>
+    </div>
+    <div class="marcos">
+      <svg viewBox="0 0 508 170"><path class="traco" pathLength="1" data-t="14300" data-d="1500" data-e="io" d="M10 34 C120 34 150 34 196 34 S330 34 362 34 S440 34 494 34" stroke="#00C389" stroke-width="10" stroke-linecap="round" fill="none"/>
+        <circle data-t="14300" data-d="300" cx="10" cy="34" r="12" fill="#FF5A47"/>
+        <circle data-t="14700" data-d="300" cx="148" cy="34" r="7" fill="#F5F8F6" stroke="#0D1B2A" stroke-width="3"/>
+        <circle data-t="15200" data-d="300" cx="356" cy="34" r="7" fill="#F5F8F6" stroke="#0D1B2A" stroke-width="3"/>
+        <circle data-t="15700" data-d="400" cx="494" cy="34" r="11" fill="#F5F8F6" stroke="#0D1B2A" stroke-width="6"/></svg>
+      <div class="m sobe" style="left:10px" data-t="14400"><b>S0</b>metade A:<br>ciclo 1</div>
+      <div class="m sobe" style="left:140px" data-t="14800"><b>S4</b>metade B:<br>ciclo 1</div>
+      <div class="m sobe" style="left:296px" data-t="15300"><b>S10</b>gate de<br>segurança</div>
+      <div class="m fim sobe" style="left:416px;width:110px" data-t="15800"><b>S14</b>decisão<br>de valor</div>
+    </div>
+
+    <footer class="pe"><span class="fonte" data-t="1600">Fonte: threshold.* · payoff.criterios · politica_v2.quem_fica_de_fora · clientes.lista · nb 17, 18 — 1 ponto = 1 assinante · eixo em raiz</span><span class="pag">04<svg class="rota-mini" viewBox="0 0 180 22"><path d="M6 11H174" stroke="#C5CEC9" stroke-width="3" stroke-linecap="round"/><path d="M6 11H90" stroke="#00C389" stroke-width="3" stroke-linecap="round"/><circle cx="6" cy="11" r="6" fill="#FF5A47"/><circle cx="174" cy="11" r="5" fill="#F5F8F6" stroke="#0D1B2A" stroke-width="2.5"/></svg>04 / 08</span></footer>
+  </div>
+</section>
+
+<div class="grao"></div>
+<div class="hud-dica">→ avança · ← volta · F tela cheia</div>
+</div>
+
+<script type="application/json" id="dados">{{DADOS}}</script>
+<script>{{THREE}}</script>
+<script>{{ADDONS}}</script>
+<script>{{COMUM}}</script>
+<script>
+const D = VZ.dados();
+const {clamp, lerp, E, seg, hash, fmt} = VZ;
+const $ = s => document.querySelector(s);
+const NS = 'http://www.w3.org/2000/svg';
+const svg = (pai, tag, at = {}, txt) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (txt != null) e.textContent = txt; pai.appendChild(e); return e; };
+{{A_CAPA}}
+{{A_S2}}
+{{A_S4}}
+window.DECK = VZ.Deck([
+  {id: 'capa', el: $('#capa'), paradas: [8600], quadro: capa.quadro},
+  {id: 's2', el: $('#s2'), paradas: [5200, 5800, 2400], quadro: s2.quadro},
+  {id: 's4', el: $('#s4'), paradas: [4300, 3000, 4400, 2400, 2800], quadro: s4.quadro},
+]);
+</script>
+</body>
+</html>

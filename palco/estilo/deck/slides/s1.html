@@ -1,0 +1,24 @@
+<section class="slide papel" id="s1" data-passos="4800,4400,2600,2200" data-rotulo="1 · Diagnóstico" data-tecla="1">
+  <div class="miolo">
+    [[FOLIO 1 · Diagnóstico | Onde a saída acontece]]
+    <h1 class="tit"><span class="linha" data-t="450" data-d="1000" data-e="expo"><span>O churn subiu para <span class="sol num" style="font-size:1.08em">{{base.churn_medio_2026|pct}}</span> ao mês,</span></span><span class="linha" data-t="590" data-d="1000" data-e="expo"><span>e 2 em cada 3 saídas acontecem na loja</span></span></h1>
+    <p class="edai sobe" data-t="1050">Repor quem sai custa <b>{{canonicos.custo_reposicao.manchete_brl_mes|brlmil0}} por mês</b> em CAC, e a tela de cancelar só vê 1 em cada 3 saídas: para reter, é preciso <b>agir antes</b>.</p>
+    <svg class="graf" id="g1" viewBox="0 0 1920 1080"></svg>
+    <div class="bloco k sobe" style="left:96px;top:372px" data-p="1" data-t="1300" data-ate-p="2">De cada 100 pagantes, por mês · 1 figura = 1 assinante</div>
+    <div class="bloco k sobe" style="left:96px;top:372px" data-p="2" data-t="300">As saídas de jun–set · agora 1 figura = 1% das {{churn.pesquisa.encerradas_jun_set_total|int}} saídas</div>
+    <div class="bloco sobe" id="s1-site" style="left:580px;top:424px;width:470px" data-p="2" data-t="1500"><span class="num verde" style="font-size:84px;line-height:.9">{{deriv.saidas_site_pct|pct0}}</span><div style="font:700 24px/1.2 var(--f);margin-top:8px">Site</div><div style="font:400 20px/1.3 var(--f);color:var(--muted)">a tela de cancelar vê</div></div>
+    <div class="bloco sobe" id="s1-loja" style="left:580px;top:664px;width:470px" data-p="2" data-t="1900"><span class="num coral" style="font-size:84px;line-height:.9">{{deriv.saidas_loja_pct|pct0}}</span><div style="font:700 24px/1.2 var(--f);margin-top:8px">Loja (App Store, Google Play)</div><div style="font:400 20px/1.3 var(--f);color:var(--muted)">só avisa depois que a pessoa saiu</div></div>
+
+    <div class="bloco" style="left:1180px;top:372px;width:644px">
+      <div class="sobe" data-p="1" data-t="1500"><span class="num coral" style="font-size:132px;line-height:.82">{{base.churn_medio_2026|pct|conta}}</span>
+        <div style="font:400 24px/1.3 var(--f);margin-top:12px">saem por mês, de cada 100 <span class="cinza">(eram {{base.churn_medio_2025|pct}} em 2025)</span></div></div>
+      <div style="position:absolute;top:426px;left:0;right:0;display:grid;grid-template-columns:1fr 1fr;column-gap:28px">
+        <div class="sobe" data-p="3" data-t="200" style="border-top:2px solid var(--ink);padding-top:12px"><span class="num" style="font-size:54px;line-height:.9">{{canonicos.custo_reposicao.manchete_brl_mes|brlmil0|conta}}</span><div style="font:400 20px/1.3 var(--f);color:var(--muted);margin-top:8px">por mês para repor quem sai (CAC {{mercado.cac|brl}})</div></div>
+        <div class="sobe" data-p="3" data-t="500" style="border-top:2px solid var(--ink);padding-top:12px"><span class="num" style="font-size:54px;line-height:.9">{{canonicos.ltv.ltv_cac|dec1|conta}}</span><div style="font:400 20px/1.3 var(--f);color:var(--muted);margin-top:8px">LTV/CAC; a referência é {{ext.ltv_cac_ref.v|dec1}} <span class="ext">[ext]</span></div></div>
+      </div>
+    </div>
+    <div class="bloco sobe" style="left:96px;top:936px;width:1728px;border-left:6px solid var(--sol);padding:4px 0 4px 20px;font:700 30px/1.2 var(--f);letter-spacing:-.015em" data-p="4" data-t="200">Onde gastar os {{ext.crm_mes_brl.v|brlmil0}}/mês do CRM: reagir no cancelamento (A) ou agir antes (B)?</div>
+    <footer class="pe" data-t="1400">Repor = {{canonicos.custo_reposicao.saidas_mes|int}} saídas/mês × CAC {{canonicos.custo_reposicao.cac_brl|brl}}; LTV de 12 meses {{canonicos.ltv.manchete_brl|brl}}. Fonte: <code>base.*</code>, <code>canonicos.*</code>, <code>churn.pesquisa.*</code> · nb 03_churn · números do enunciado + dados; com o "case v2" da Aula 7 a decisão muda? {{roi_v2.sensibilidade_v2.decisao_muda}} (Anexo E)</footer>
+    <aside class="notas">O churn subiu um ponto em 2026, puxado pelo mensal ({{churn.media_por_plano.mensal_2026|pct}}). Repor cada saída custa {{mercado.cac|brl}}; reter custa centavos. O problema é onde a saída acontece: 2 em cada 3 pela loja, onde a Vitaliza só recebe o aviso depois. Por que agora: o Strava lançou personalização ({{ext.strava.athlete_intelligence}}) e comprou o Runna ({{ext.strava.runna}}). Esta é a pergunta do deck.</aside>
+  </div>
+</section>

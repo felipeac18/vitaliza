@@ -1,0 +1,17 @@
+<section class="slide papel" id="anE" data-passos="3600" data-rotulo="E · Versão dos números">
+  <div class="miolo">
+    [[FOLIO Anexo E · Versão dos números | Enunciado × "case v2"]]
+    <h1 class="tit"><span class="linha" data-t="450" data-d="1000" data-e="expo"><span>Com os números do "case v2", o corte vai a {{roi_v2.sensibilidade_v2.t_star_v2|dec2}}</span></span><span class="linha" data-t="590" data-d="1000" data-e="expo"><span>e a decisão muda? <span class="sol">{{roi_v2.sensibilidade_v2.decisao_muda}}</span></span></span></h1>
+    <div class="bloco" style="left:96px;top:320px;width:1400px">
+      <table class="t anexo">
+        <tr data-t="900"><th style="width:360px"></th><th style="width:460px">Enunciado + dados (usamos)</th><th>"Case v2" (Aula 7)</th></tr>
+        <tr data-t="1050"><td>Pagantes · churn</td><td>{{base.ativos_30_09|int}} · {{base.churn_medio_2026|pct}}</td><td>{{ext.case_v2.pagantes|int}} · {{ext.case_v2.churn|pct}} (não se reproduz)</td></tr>
+        <tr data-t="1150"><td>LTV · CAC</td><td>{{threshold.ltv.mensal_mix_brl|brl}} · {{mercado.cac|brl}}</td><td>{{roi_v2.sensibilidade_v2.ltv_v2_brl|brl}} · {{roi_v2.sensibilidade_v2.cac_v2_brl|brl}}</td></tr>
+        <tr data-t="1250" class="forte"><td>Corte do cupom t*</td><td>{{roi_v2.sensibilidade_v2.t_star_base|dec2}}</td><td>{{roi_v2.sensibilidade_v2.t_star_v2|dec2}} (dentro da faixa: {{roi_v2.sensibilidade_v2.t_star_v2_dentro_da_faixa}})</td></tr>
+        <tr data-t="1350"><td>Lucro do ciclo</td><td>{{roi_v2.ciclo.lucro_ciclo_brl|brlmil}}</td><td>{{roi_v2.sensibilidade_v2.lucro_ciclo_v2_brl|brlmil}}</td></tr>
+        <tr data-t="1450"><td>Custo por retido × CAC</td><td>{{roi_v2.sensibilidade_v2.custo_por_retido_caixa_brl|brl}} × {{roi_v2.sensibilidade_v2.kpi_cac_base|brl}}</td><td>{{roi_v2.sensibilidade_v2.custo_por_retido_caixa_brl|brl}} × {{roi_v2.sensibilidade_v2.kpi_cac_v2|brl}}</td></tr>
+      </table>
+    </div>
+    <footer class="pe" data-t="1400">Fonte: <code>roi_v2.sensibilidade_v2</code> (LTV e CAC do v2 só onde a fórmula usa) · Aula 7, slides 4 e 17 · pergunta à tutoria pendente</footer>
+  </div>
+</section>
