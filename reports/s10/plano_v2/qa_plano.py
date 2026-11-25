@@ -1,4 +1,4 @@
-"""QA do Plano (Direção A): Playwright em 1440, 1280, 1024 e 390 px. Confere overflow horizontal, piso de fonte
+"""QA do Plano (Direção A): Playwright em 1920, 1366, 1024 e 390 px. Navegação inteira visível; rolagem horizontal só com dica. Confere overflow horizontal, piso de fonte
 (texto 14 px; SVG renderizado 12,5 px), contraste, elementos que vazam da seção, rótulos de SVG sobrepostos ou fora do
 viewBox e marcadores de chave faltante. Screenshots por seção a 1440 e amostras a 1024 e 390 em _qa/."""
 from pathlib import Path
@@ -41,6 +41,12 @@ JS_CHECK = r"""
       const ox=Math.min(a.right,b.right)-Math.max(a.left,b.left),oy=Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top);
       if(ox>2&&oy>3)out.overlaps.push(id+' · "'+ts[i].t+'" × "'+ts[j].t+'"');}
   });
+  const nav=document.querySelector('.topo nav');const NR=nav.getBoundingClientRect();
+  out.nav={sobra:nav.scrollWidth-nav.clientWidth,compacta:nav.classList.contains('compacta'),fora:[...nav.querySelectorAll('a')].filter(a=>{const r=a.getBoundingClientRect();return r.right>NR.right+1||r.left<NR.left-1||r.right>W}).map(a=>a.textContent)};
+  const tp=[...document.querySelectorAll('.topo .in > *')].filter(e=>getComputedStyle(e).display!=='none').map(e=>e.getBoundingClientRect());
+  out.nav.colide=tp.some((a,i)=>tp.some((b,j)=>j>i&&Math.min(a.right,b.right)-Math.max(a.left,b.left)>0));
+  out.semDica=[...document.querySelectorAll('.fig .sv, .capa .sv, .tw, pre.mono')].filter(e=>getComputedStyle(e).display!=='none'&&e.scrollWidth>e.clientWidth+2&&!(e.classList.contains('tem-mais')&&e.nextElementSibling&&getComputedStyle(e.nextElementSibling).display!=='none')).map(e=>(e.closest('[id]')||{}).id);
+  out.comDica=[...document.querySelectorAll('.tem-mais')].map(e=>(e.closest('[id]')||{}).id);
   return out;
 }
 """
@@ -48,7 +54,7 @@ JS_CHECK = r"""
 relatorio = []
 with sync_playwright() as p:
     b = p.chromium.launch()
-    for w, h in [(1440, 900), (1280, 800), (1024, 768), (390, 844)]:
+    for w, h in [(1920, 1080), (1366, 768), (1024, 768), (390, 844)]:
         pg = b.new_page(viewport={"width": w, "height": h}, device_scale_factor=1)
         pg.goto(HTML.as_uri() + "#estatico")
         pg.wait_for_timeout(3500)
@@ -60,9 +66,12 @@ with sync_playwright() as p:
                       f"textos abaixo do piso: {len(res['small'])}", *res["small"][:25],
                       f"contraste < 4,5: {len(res['contrast'])}", *res["contrast"][:15],
                       f"vazam da página: {len(res['overflow'])}", *res["overflow"][:15],
-                      f"rótulos SVG sobrepostos/fora: {len(res['overlaps'])}", *res["overlaps"][:40]]
+                      f"rótulos SVG sobrepostos/fora: {len(res['overlaps'])}", *res["overlaps"][:40],
+                      f"navegação: sobra {res['nav']['sobra']} px · só números: {res['nav']['compacta']} · links fora: {res['nav']['fora']} · colide: {res['nav']['colide']}",
+                      f"rolagem horizontal sem dica: {res['semDica']} · com dica: {res['comDica']}"]
+        pg.screenshot(path=str(QA / f"topo_{w}.png"), clip={"x": 0, "y": 0, "width": w, "height": 70})
         pg.add_style_tag(content=".topo{position:static!important}")
-        if w == 1440:
+        if w == 1920:
             ids = pg.evaluate("() => [...document.querySelectorAll('.capa,.sec')].map(e=>e.id)")
             for i, sid in enumerate(ids):   # recorte com a página inteira na largura: as margens aparecem na captura
                 bb = pg.locator(f"#{sid}").bounding_box()
