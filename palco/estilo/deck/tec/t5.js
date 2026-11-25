@@ -18,7 +18,7 @@ CENAS.t5 = (() => {
   const ge = svg(g, 'g');
   svg(ge, 'path', {d: `M${X0} ${yE}H${X1}`, stroke: COR.tinta, 'stroke-width': 1.5});
   [0, .25, .5, .75, 1, 1.25].forEach(v => { svg(ge, 'path', {d: `M${sx(v)} ${yE}v8`, stroke: COR.tinta, 'stroke-width': 1.5}); svg(ge, 'text', {class: 'tick', x: sx(v), y: yE + 30, 'text-anchor': 'middle'}, fmt(v, 2)); });
-  svg(ge, 'text', {class: 'eixo-t', x: X1, y: yE + 58, 'text-anchor': 'end'}, 'quanto o fator nº 1 empurra o risco →');
+  svg(ge, 'text', {class: 'eixo-t', x: X1, y: yE + 58, 'text-anchor': 'end'}, 'SHAP do fator nº 1 (log-odds) →');
   const BX = 1240, BW = 330, PMAX = Math.max(...Object.values(T.participacao)), gb = svg(g, 'g');
   const barras = ORD.map((nm, r) => { const v = T.participacao[nm], w = v / PMAX * BW, h = Math.min(30, alt[r] - 14);
     const rc = svg(gb, 'rect', {x: BX, y: Y[r] - h / 2, width: 0, height: h, fill: COL[r]});

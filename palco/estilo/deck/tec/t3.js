@@ -30,7 +30,7 @@ CENAS.t3 = (() => {
   const A = (el, x, y, z, al) => { const v = new THREE.Vector3(x, y, z); P3.ancora(el, v, cam, 0, 0, al, OX, OY); };
   const fixo = (id, x, y) => { const e = $(id); e.style.transform = `translate(${x}px,${y}px)`; return e; };
   fixo('#l3-topo', 30, 24); fixo('#l3-saiu', 30, 64);
-  const camEm = k => { const a = lerp(-.36, 0, k), d = lerp(300, 340, k), p = lerp(.78, 1.0, k), lx = lerp(14, 12, k), lz = lerp(4, 12, k); cam.position.set(Math.sin(a) * d * Math.cos(p) + lx, Math.sin(p) * d, Math.cos(a) * d * Math.cos(p) + lz); cam.lookAt(lx, 0, lz); cam.updateMatrixWorld(); };
+  const camEm = k => { const a = lerp(-.36, 0, k), d = lerp(300, 385, k), p = lerp(.78, 1.0, k), lx = lerp(14, 4, k), lz = lerp(4, 12, k); cam.position.set(Math.sin(a) * d * Math.cos(p) + lx, Math.sin(p) * d, Math.cos(a) * d * Math.cos(p) + lz); cam.lookAt(lx, 0, lz); cam.updateMatrixWorld(); };
   let ancorado = false;
   function quadro(t, c) {
     if (!c.ativo) return;
@@ -55,7 +55,7 @@ CENAS.t3 = (() => {
       A($('#h-nao'), cx2, 0, zF - 2.5, '-50%,-100%'); A($('#h-sim'), cx1, 0, zF - 2.5, '-50%,-100%');
       A($('#r-ficou'), x2 - 2.5, 0, zF + R2 / 2, '-100%,-50%'); A($('#r-saiu'), x2 - 2.5, 0, zS + R1 / 2, '-100%,-50%');
       A($('#c-vp'), x1 + W1 + 2.5, 0, zS + R1 / 2, '0,-50%'); A($('#c-fp'), x1 + W1 + 2.5, 0, zF + R1 + 10, '0,-50%');
-      A($('#c-fn'), cx2, 0, zS + R1 + 2.5, '-50%,0'); A($('#c-vn'), cx2, 1.2, zF + R2 * .42, '-50%,-50%');
+      A($('#c-fn'), cx2, 0, zS + R1 + 2.5, '-50%,0'); A($('#c-vn'), x2 - 2.5, 0, zF + R2 / 2 + 5, '-100%,0');   // fora do bloco: a placa não cobre a prova
     }
     P3.render(S, cam, {bloom: .3, raio: .55, limiar: .9});
   }
@@ -64,8 +64,8 @@ CENAS.t3 = (() => {
   const gr = svg(g, 'g');
   svg(gr, 'path', {d: `M${RX} ${RY}V${RY + RS}H${RX + RS}`, stroke: COR.tinta, 'stroke-width': 1.5, fill: 'none'});
   [0, .5, 1].forEach(v => { svg(gr, 'text', {class: 'tick', x: rx(v), y: RY + RS + 28, 'text-anchor': 'middle'}, fmt(v, v % 1 ? 1 : 0)); if (v) svg(gr, 'text', {class: 'tick', x: RX - 10, y: ry(v) + 6, 'text-anchor': 'end'}, fmt(v, v % 1 ? 1 : 0)); });
-  svg(gr, 'text', {class: 'eixo-t', x: RX + RS, y: RY + RS + 58, 'text-anchor': 'end'}, 'alarme falso →');
-  svg(gr, 'text', {class: 'eixo-t', x: RX - 44, y: RY - 14}, '↑ acerto');
+  svg(gr, 'text', {class: 'eixo-t', x: RX + RS, y: RY + RS + 58, 'text-anchor': 'end'}, 'alarme falso (FPR) →');
+  svg(gr, 'text', {class: 'eixo-t', x: RX - 44, y: RY - 14}, '↑ acerto (TPR)');
   const acaso = svg(gr, 'path', {d: `M${rx(0)} ${ry(0)}L${rx(1)} ${ry(1)}`, stroke: '#8A939C', 'stroke-width': 2, 'stroke-dasharray': '6 7', fill: 'none'});
   const OP = {A: .35, B: .6, C: 1}, curvas = T.roc.map(r => svg(gr, 'path', {d: 'M' + r.fpr.map((f, i) => `${rx(f).toFixed(1)} ${ry(r.tpr[i]).toFixed(1)}`).join('L'), stroke: COR.azul, 'stroke-opacity': OP[r.d], 'stroke-width': r.d === 'C' ? 4 : 3, fill: 'none', pathLength: 1, 'stroke-dasharray': 1, 'stroke-linejoin': 'round'}));
   const leg = svg(g, 'g');

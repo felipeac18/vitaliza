@@ -22,7 +22,7 @@ function reguaPalco(idRot, OX, OY, JW, JH, o = {}) {
   const caixa = (w, h, d, x, y, z, cor, op = 1, ad = false) => { const me = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshBasicMaterial({color: cor, transparent: true, opacity: op, depthWrite: !ad && op === 1, blending: ad ? THREE.AdditiveBlending : THREE.NormalBlending})); me.position.set(x, y, z); me.renderOrder = 5; S.add(me); return me; };
   caixa(142, .1, .16, 0, .06, 17.6, 0x9fb3c6);
   const R = (h, cls) => P3.rotulo(rot, h, cls);
-  const marcas = [0, .02, .05, .1, .2, .3, .4, .6].map(s => { caixa(.14, .1, 1.1, xw(s), .06, 18.1, 0x9fb3c6); return {el: R(s === 0 ? '0' : fmt(s * 100) + '%', 'tick4'), p: new THREE.Vector3(xw(s), 0, 19.6)}; });
+  const marcas = [0, .02, .05, .1, .2, .3, .4, .6].map(s => { caixa(.14, .1, 1.1, xw(s), .06, 18.1, 0x9fb3c6); return {el: R(s === 0 ? '0' : fmt(s, 2), 'tick4'), p: new THREE.Vector3(xw(s), 0, 19.6)}; });
   const eixoT = {el: R('score = risco de sair em 60 dias →', 'eixo-r')}; eixoT.el.style.cssText = 'left:auto;top:auto;right:36px;bottom:22px;transform:none';
   const raias = [['Mensal', 0, -30], ['Anual ativo', 1, -60], ['Anual parado', 2, -26]].map(a => ({el: R(`${a[0]}<small>${fmt(idx[a[1]].length)}</small>`, 'raia4'), p: new THREE.Vector3(-73.5, 0, ZL[a[1]]), dy: a[2]}));
   const xP = xw(k.p_star_P1), HV = 40, HS = 46;
@@ -38,7 +38,7 @@ function reguaPalco(idRot, OX, OY, JW, JH, o = {}) {
   const lucroEm = s => { const c = D.curva, i = Math.min(c.length - 2, Math.max(0, Math.floor((s - c[0][0]) / .005))), w = clamp((s - c[i][0]) / .005); return lerp(c[i][1], c[i + 1][1], w); };
   const brl = v => `${v < 0 ? '−' : '+'}R$ ${Math.abs(v) >= 1000 ? fmt(Math.abs(v) / 1000, 1) + ' mil' : fmt(Math.abs(v))}`;
   // rótulos: os dois cortes fixos no canto livre da janela; o do cupom acompanha o vidro
-  const R1 = R(`<span class="kk">Corte 1 · score ≥ ${fmt(k.p_star_P1 * 100, 1)}%</span><span class="nn" style="color:var(--p-vital)">${fmt(k.desafio)}</span><span class="d">recebem o desafio grátis</span><small>errar aqui custa R$ ${fmt(k.fp_cob, 2)}</small>`, 'rot4');
+  const R1 = R(`<span class="kk">Corte 1 · score ≥ ${fmt(k.p_star_P1, 3)}</span><span class="nn" style="color:var(--p-vital)">${fmt(k.desafio)}</span><span class="d">recebem o desafio grátis</span><small>errar aqui custa R$ ${fmt(k.fp_cob, 2)}</small>`, 'rot4');
   const R3 = R(`<span class="kk">Corte 3 · contexto</span><span class="nn" style="color:var(--p-pulso)">${fmt(k.quietos)}</span><span class="d">anuais parados em silêncio</span><small>da raia de ${fmt(k.quietos + k.parado_hold)}, ${fmt(k.parado_hold)} estão no holdout</small>`, 'rot4');
   R1.style.transform = 'translate(36px,26px)'; R3.style.transform = 'translate(36px,184px)';
   const R2 = {el: R(`<span class="kk">Corte 2 · t* = ${fmt(k.t_star, 2)}</span><span class="nn"><span class="sol" data-cup>${fmt(k.cupom)}</span></span><span class="d">do mensal entram<br>no teste do cupom</span><small>errar aqui queima R$ ${fmt(k.fp_cupom, 2)}</small>`, 'rot4'), p: new THREE.Vector3(xw(k.t_star) + 3.5, 33, 6)};

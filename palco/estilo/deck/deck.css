@@ -75,9 +75,9 @@ table.t tr[data-p],table.t tr[data-t]{transform:translateY(calc((1 - var(--p,0))
 .foco.longe{top:0;height:640px;backdrop-filter:blur(3px);-webkit-mask-image:linear-gradient(#000 0,#000 55%,transparent 100%);mask-image:linear-gradient(#000 0,#000 55%,transparent 100%)}
 .foco.perto{bottom:0;height:90px;backdrop-filter:blur(4px);-webkit-mask-image:linear-gradient(transparent 0,#000 100%);mask-image:linear-gradient(transparent 0,#000 100%)}
 .vinheta{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 46%,transparent 52%,rgba(2,5,9,.6) 100%),linear-gradient(180deg,rgba(4,8,13,.55) 0,rgba(4,8,13,0) 16%,rgba(4,8,13,0) 76%,rgba(4,8,13,.82) 100%)}
-.display{position:absolute;left:92px;top:134px;margin:0;font:italic 800 122px/.9 var(--f);letter-spacing:-.045em;text-shadow:0 4px 60px rgba(2,5,9,.8)}
+.display{position:absolute;left:92px;top:114px;margin:0;font:italic 800 122px/.9 var(--f);letter-spacing:-.045em;text-shadow:0 4px 60px rgba(2,5,9,.8)}
 .display .linha{padding-right:.12em;padding-left:.04em;margin-left:-.04em}
-.capa-sub{position:absolute;left:100px;top:522px;margin:0;font:600 38px/1.25 var(--f);letter-spacing:-.015em;text-shadow:0 2px 24px rgba(2,5,9,.95)}
+.capa-sub{position:absolute;left:100px;top:496px;margin:0;font:600 38px/1.25 var(--f);letter-spacing:-.015em;text-shadow:0 2px 24px rgba(2,5,9,.95)}
 .capa-sub .marca{--c:var(--p-vital);background-position:0 96%;background-size:calc(var(--p,0)*100%) .12em;padding-bottom:.08em} .capa-sub .marca.s{--c:var(--p-sol)} .capa-sub .marca.c{--c:var(--p-pulso)}
 .stats{position:absolute;right:96px;top:136px;width:560px;display:flex;flex-direction:column;gap:18px}
 .stat{display:grid;grid-template-columns:262px 1fr;column-gap:22px;align-items:end;padding-bottom:18px;border-bottom:1px solid rgba(238,243,241,.16)}

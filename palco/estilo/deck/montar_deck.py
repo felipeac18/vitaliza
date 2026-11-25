@@ -88,14 +88,35 @@ def derivadas_tec():
     N["deriv.tec.conf.total"] = sum(N[f"deriv.tec.conf.{c}"] for c in ("vp", "fp", "fn", "vn"))
     N["deriv.tec.conf.fp_queima_brl"] = -N["validacao.confusao.cupom.C.fp.brl_por_cliente"]
     N["deriv.board.canal_fio"] = {"email": "e-mail"}.get(N["msg_fio.prompt.canal"], N["msg_fio.prompt.canal"])
+    v = N["desafiante.veredito"]; cab, _, det = v.partition(":")   # "MANTÉM o modelo…: detalhes" -> manchete + detalhe, com menos tipográfico
+    N["deriv.tec.desafiante_veredito"] = cab.strip().capitalize() + "."
+    N["deriv.tec.desafiante_detalhe"] = re.sub(r"(?<![\w])-(?=\d)", "−", det.strip().replace("-0,000", "0,000"))
+
+
+ROTULO_VAR = {"tempo_casa_meses": "tempo de casa", "dias_ate_renovacao": "dias até a renovação", "posts_3m": "posts em 3 meses",
+              "pct_ar_livre": "% ao ar livre", "canal_app_store": "canal App Store", "dias_ult_mes_taxa": "dias ativos no último mês",
+              "dias_ate_evento": "dias até a prova", "evento_futuro": "prova marcada", "publico_P2": "plano anual", "tendencia": "tendência de treino"}
+ROTULO_CHK = {"tamanho": "tamanho", "assunto": "assunto", "emoji_quantidade": "quantidade de emojis", "emoji_permitidos": "emojis permitidos",
+              "canal": "canal", "oferta_unica": "oferta única", "proibido_jargao_dados": "sem jargão de dados", "proibido_culpa": "sem culpa",
+              "proibido_urgencia_falsa": "sem urgência falsa", "proibido_promessa_resultado": "sem promessa de resultado",
+              "proibido_saude_lesao": "sem saúde ou lesão", "pii": "sem dado pessoal", "numeros_conferem": "números conferem",
+              "cta": "chamada para ação", "json_valido": "formato válido", "gancho_segmento": "gancho do segmento",
+              "verif_sem_culpa": "verificador: sem culpa", "verif_voz": "verificador: voz", "roteiro_estrutura": "estrutura do roteiro"}
+
+
+def top_variaveis():
+    """As 5 variáveis de maior |SHAP| médio na carteira de 30/09 (nome legível; valor pela chave)."""
+    ks = [k for k in N if k.startswith("validacao.shap_agrupado.top10_variaveis_30_09.")]
+    ks = sorted(ks, key=lambda k: -N[k])[:5]
+    itens = [f'<b>{ROTULO_VAR.get(k.rsplit(".", 1)[1], k.rsplit(".", 1)[1].replace("_", " "))}</b> {P.formatar(N[k], "dec2")[0]}' for k in ks]
+    return "As 5 variáveis que mais pesam (|SHAP| médio, log-odds): " + " · ".join(itens) + "."
 
 
 def guardrails():
     """Pílulas das checagens automáticas da mensagem, uma por chave genai_v2.guardrails_final.* (nome legível da própria chave)."""
     nomes = []
     for k in [k for k in N if k.startswith("genai_v2.guardrails_final.")]:
-        nm = k.rsplit(".", 1)[1].replace("proibido_", "sem ").replace("verif_", "verificador: ").replace("_", " ")
-        nm = {"pii": "sem dado pessoal", "json valido": "formato válido", "cta": "chamada para ação", "numeros conferem": "números conferem"}.get(nm, nm)
+        bruto = k.rsplit(".", 1)[1]; nm = ROTULO_CHK.get(bruto, bruto.replace("_", " "))
         nomes.append(f'<span class="chk6"><i>✓</i>{nm}</span>')
     cab = f'<div class="k sobe" data-p="3" data-t="0" style="margin-bottom:10px">{N["deriv.tec.n_guardrails"]} checagens automáticas · na versão final, todas em {round(N["deriv.tec.guardrails_min"] * 100)}% das mensagens</div>'
     return cab + '<div class="lista6">' + "".join(nomes) + "</div>"
@@ -210,6 +231,11 @@ def montar(chave):
         h = (cfg["pasta"] / "slides" / f"{nome}.html").read_text(encoding="utf-8")
         h = re.sub(r"\[\[FOLIO (.+?)\]\]", folio, h)
         h = h.replace("[[LOCKUP_REV]]", S.svg_limpo("vitaliza-lockup-reverse.svg")).replace("[[LOCKUP]]", S.svg_limpo("vitaliza-lockup-color.svg"))
+        if "[[TOP_VARIAVEIS]]" in h:
+            h = h.replace("[[TOP_VARIAVEIS]]", top_variaveis())
+        for i in range(1, 6):   # telas reais do app (Space), recortadas e otimizadas em deck/tec/app
+            if f"[[APP{i}]]" in h:
+                h = h.replace(f"[[APP{i}]]", f'<img alt="aba {i} do app" src="data:image/jpeg;base64,{base64.b64encode((AQUI / "tec" / "app" / f"aba{i}.jpg").read_bytes()).decode()}">')
         if "[[GUARDRAILS]]" in h:
             h = h.replace("[[GUARDRAILS]]", guardrails())
         if "[[MSG_GRIFADA]]" in h:

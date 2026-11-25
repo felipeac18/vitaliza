@@ -1,7 +1,7 @@
 /* Slide 1 — a rota da marca vira a esteira do sistema: cinco paradas, e um cliente real (ponto verde) viaja de uma à outra.
    O traço só cresce quando o cliente anda: cada passo do deck é uma peça. */
 CENAS.t1 = (() => {
-  const g = $('#g1t'), Y = 438, X = [104, 449, 795, 1141, 1486], XF = 1812;
+  const g = $('#g1t'), Y = 400, X = [104, 449, 795, 1141, 1486], XF = 1812;
   svg(g, 'path', {d: `M${X[0]} ${Y}H${XF}`, stroke: '#DCE3DF', 'stroke-width': 14, 'stroke-linecap': 'round'});
   const rota = svg(g, 'path', {d: `M${X[0]} ${Y}H${XF}`, stroke: COR.verde, 'stroke-width': 14, 'stroke-linecap': 'round', pathLength: 1, 'stroke-dasharray': 1, fill: 'none'});
   const pino = svg(g, 'circle', {cx: X[0], cy: Y, r: 0, fill: COR.coral});

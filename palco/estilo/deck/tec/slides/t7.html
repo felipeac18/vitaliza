@@ -6,20 +6,19 @@
     <svg class="graf" id="g7t" viewBox="0 0 1920 1080"></svg>
     <div class="no7 sobe" style="left:96px" data-p="1" data-t="300"><span class="k">01 · Dados</span><h3>Base reprodutível</h3><p>parquets gerados por script a partir de {{deriv.n_arquivos|int}} arquivos de origem</p></div>
     <div class="no7 sobe" style="left:540px" data-p="1" data-t="700"><span class="k">02 · Lote noturno</span><h3>Score e regra, em CPU</h3><p>a base inteira por noite; inferência a {{roi_v2.ia.inferencia_score_brl|brl}}</p></div>
-    <div class="no7 sobe" style="left:984px" data-p="1" data-t="1100"><span class="k">03 · Cache</span><h3>Mensagens prontas</h3><p>{{genai_v2.n_mensagens|int}} geradas, p50 de {{genai_v2.lat_p50_s|dec1}} s por texto</p></div>
+    <div class="no7 sobe" style="left:984px" data-p="1" data-t="1100"><span class="k">03 · Cache</span><h3>Mensagens prontas</h3><p>{{genai_v2.n_mensagens|int}} geradas e guardadas; o app só lê</p></div>
     <div class="no7 sobe" style="left:1428px" data-p="1" data-t="1500"><span class="k">04 · App</span><h3>Marimo no Space</h3><p>Docker no Hugging Face; IA ao vivo com teto de custo</p></div>
-    <div class="bloco k sobe" style="left:96px;top:676px" data-p="2" data-t="1400" id="escala7">Se a base crescer: o lote engrossa, a planta não muda</div>
-    <div class="kpi7 sobe" style="left:96px" data-p="2" data-t="300"><span class="num">{{genai_v2.custo_por_mil_brl|brl2}}</span><p>por mil mensagens: o custo medido da IA</p></div>
+        <div class="kpi7 sobe" style="left:96px" data-p="2" data-t="300"><span class="num">{{genai_v2.lat_p50_s|dec1}} s</span><p>por texto gerado (p50), fora do caminho do app</p></div>
     <div class="kpi7 sobe" style="left:680px" data-p="2" data-t="500"><span class="num">{{roi_v2.regime.custos_caixa_mes_brl.ia|brl}}</span><p>por mês de IA na conta do regime (tokens, infraestrutura e reserva)</p></div>
     <div class="kpi7 sobe" style="left:1264px" data-p="2" data-t="700"><span class="num">{{base.ativos_30_09|int}}</span><p>pagantes no lote de hoje</p></div>
-    <div class="bloco abas7" style="left:96px;top:900px;width:1728px">
-      <div class="sobe" data-p="3" data-t="200"><b>Carteira</b>a régua em 3D</div>
-      <div class="sobe" data-p="3" data-t="350"><b>Ficha do cliente</b>prompt e mensagem</div>
-      <div class="sobe" data-p="3" data-t="500"><b>O corte</b>slider do cupom</div>
-      <div class="sobe" data-p="3" data-t="650"><b>O modelo</b>matriz e curvas</div>
-      <div class="sobe" data-p="3" data-t="800"><b>ROI</b>cenários e KPIs</div>
+    <div class="bloco abas7" style="left:96px;top:716px;width:1728px">
+      <div class="sobe" data-p="3" data-t="200">[[APP1]]<b>1 · Carteira</b>quem recebe o quê</div>
+      <div class="sobe" data-p="3" data-t="350">[[APP2]]<b>2 · Ficha do cliente</b>score, motivo e mensagem</div>
+      <div class="sobe" data-p="3" data-t="500">[[APP3]]<b>3 · O corte</b>slider do cupom</div>
+      <div class="sobe" data-p="3" data-t="650">[[APP4]]<b>4 · O modelo</b>validação e curvas</div>
+      <div class="sobe" data-p="3" data-t="800">[[APP5]]<b>5 · ROI</b>a conta do mês</div>
     </div>
-    <footer class="pe" data-t="1400">Fonte: <code>genai_v2</code>, <code>roi_v2.ia</code>, <code>roi_v2.regime</code> · <code>app/*</code>, Dockerfile, README · Space e repositório privados até a liberação</footer>
+    <footer class="pe" data-t="1400">Fonte: <code>genai_v2</code>, <code>roi_v2.ia</code>, <code>roi_v2.regime</code> · <code>app/*</code>, Dockerfile · telas do app no Space: huggingface.co/spaces/FelipeCordeiro/vitaliza-mod2-mba</footer>
     <aside class="notas">Em produção, o score roda à noite para a base inteira; a IA só escreve para quem entra na fila, e o app lê do cache. O custo da IA é medido em reais por mil mensagens, a mesma unidade do Board Deck e do app. Se a base crescer, muda o tamanho do lote, não a arquitetura.</aside>
   </div>
 </section>

@@ -9,14 +9,14 @@ CENAS.t4 = (() => {
   const sc = []; for (let i = 0; i < D.n; i++) if (D.fila[i] === 0 && D.score[i] >= 0) sc.push(D.score[i]);
   const NB = 64, cont = new Array(NB).fill(0); sc.forEach(s => cont[Math.min(NB - 1, Math.floor(Math.sqrt(clamp(s / RAIZ)) * NB))]++);
   const mxc = Math.max(...cont), bw = (PX1 - PX0) / NB, gh = svg(g, 'g');
-  const barras = cont.map((c, b) => ({r: svg(gh, 'rect', {x: PX0 + b * bw + 1, y: HY1, width: bw - 2, height: 0, fill: '#C5CEC9'}), h: c / mxc * (HY1 - HY0), b}));
+  const barras = cont.map((c, b) => ({r: svg(gh, 'rect', {x: PX0 + b * bw + 1, y: HY1, width: bw - 2, height: 0, fill: '#C5CEC9'}), h: c / mxc * (HY1 - HY0), b, s: RAIZ * Math.pow((b + .5) / NB, 2)}));   // s = score do centro da faixa
   // eixos
   const ge = svg(g, 'g');
   [0, .25, .5, .75, 1].forEach(v => { svg(ge, 'path', {d: `M${PX0} ${y(v)}H${PX1}`, stroke: v ? '#DCE3DF' : COR.tinta, 'stroke-width': v ? 1 : 1.5}); svg(ge, 'text', {class: 'tick', x: PX0 - 12, y: y(v) + 6, 'text-anchor': 'end'}, fmt(v * 100) + '%'); });
   svg(ge, 'path', {d: `M${PX0} ${HY1}H${PX1}`, stroke: COR.tinta, 'stroke-width': 1.5});
-  [0, .02, .05, .1, .2, .3, .4, .6].forEach(s => { svg(ge, 'path', {d: `M${x(s)} ${HY1}v8`, stroke: COR.tinta, 'stroke-width': 1.5}); svg(ge, 'text', {class: 'tick', x: x(s), y: HY1 + 32, 'text-anchor': 'middle'}, s ? fmt(s * 100) + '%' : '0'); });
+  [0, .02, .05, .1, .2, .3, .4, .6].forEach(s => { svg(ge, 'path', {d: `M${x(s)} ${HY1}v8`, stroke: COR.tinta, 'stroke-width': 1.5}); svg(ge, 'text', {class: 'tick', x: x(s), y: HY1 + 32, 'text-anchor': 'middle'}, s ? fmt(s, 2) : '0'); });
   svg(ge, 'text', {class: 'eixo-t', x: PX1, y: HY1 + 64, 'text-anchor': 'end'}, 'score = risco de sair em 60 dias →');
-  svg(ge, 'text', {class: 'eixo-t', x: PX0, y: HY1 + 64}, 'pessoas por faixa');
+  svg(ge, 'text', {class: 'eixo-t', x: PX1, y: HY0 - 4, 'text-anchor': 'end'}, '↑ pessoas por faixa');
   // curvas (precisão e recall esperados)
   const pr = T.pr.filter(p => p[1] != null), linha = k => 'M' + pr.map(p => `${x(p[0]).toFixed(1)} ${y(p[k]).toFixed(1)}`).join('L');
   const cP = svg(g, 'path', {d: linha(1), stroke: COR.tinta, 'stroke-width': 4, fill: 'none', pathLength: 1, 'stroke-dasharray': 1, 'stroke-linejoin': 'round'});
@@ -28,11 +28,10 @@ CENAS.t4 = (() => {
   const beC = be(K.be_cupom, COR.sol, `equilíbrio do cupom ${pct(K.be_cupom)}`), beS = be(K.be_cs, COR.coral, `equilíbrio do CS ${pct(K.be_cs)}`);
   const vert = (s, cor, w) => svg(g, 'path', {d: `M${x(s)} ${PY0 - 14}V${HY1}`, stroke: cor, 'stroke-width': w});
   const vD = vert(K.desafio, COR.verde, 3), vS = vert(K.cs, COR.coral, 2);
-  const tD = svg(g, 'text', {class: 'rot-s', x: x(K.desafio) + 8, y: 426, style: 'fill:#007653'}, `desafio ≥ ${pct(K.desafio, 1)}`);
-  const tS = svg(g, 'text', {class: 'rot-s', x: x(K.cs) + 8, y: 482, style: 'fill:#C43B15'}, `ligação do CS ≥ ${pct(K.cs)}`);
+  const tD = svg(g, 'text', {class: 'rot-s', x: x(K.desafio) + 8, y: 426, style: 'fill:#007653'}, `desafio ≥ ${fmt(K.desafio, 3)}`);
+  const tS = svg(g, 'text', {class: 'rot-s', x: x(K.cs) + 8, y: 482, style: 'fill:#C43B15'}, `ligação do CS ≥ ${fmt(K.cs, 2)}`);
   const gC = svg(g, 'g'); svg(gC, 'rect', {x: -2, y: 0, width: 4, height: HY1 - PY0 + 14, fill: '#E0A400'});
-  const faixa = svg(g, 'rect', {x: 0, y: HY0 - 6, width: 0, height: HY1 - HY0 + 6, fill: COR.sol, opacity: .28});
-  const tC = svg(g, 'text', {class: 'rot-s', x: 0, y: 454, style: 'fill:#0D1B2A;font-weight:700'}, '');
+    const tC = svg(g, 'text', {class: 'rot-s', x: 0, y: 454, style: 'fill:#0D1B2A;font-weight:700'}, '');
   // precisão medida fora do tempo (dobra 01/08), com IC95%
   const gM = svg(g, 'g');
   T.medidos.forEach(m => { svg(gM, 'path', {d: `M${x(m.t)} ${y(m.lo)}V${y(m.hi)}`, stroke: COR.tinta, 'stroke-width': 2}); svg(gM, 'rect', {x: x(m.t) - 7, y: y(m.p) - 7, width: 14, height: 14, fill: COR.papel, stroke: COR.tinta, 'stroke-width': 3, transform: `rotate(45 ${x(m.t)} ${y(m.p)})`}); });
@@ -48,8 +47,8 @@ CENAS.t4 = (() => {
   inp.addEventListener('pointerdown', () => { arrastou = true; });
   addEventListener('click', e => { if (arrastou) { arrastou = false; e.stopPropagation(); } }, true);   // soltar fora do slider não vira "avançar"
   function leitura(s) {
-    const c = naCurva(s), p = noPR(s), t = `${fmt(s * 100)}%|${c[2]}|${c[1]}|${p[1]}|${p[2]}`; if (t === txt) return; txt = t;
-    el('#ctl4-v').textContent = `score ≥ ${fmt(s * 100)}%`; el('#l4-n').textContent = fmt(c[2]); el('#l4-luc').textContent = brlS(c[1]);
+    const c = naCurva(s), p = noPR(s), t = `${fmt(s, 3)}|${c[2]}|${c[1]}|${p[1]}|${p[2]}`; if (t === txt) return; txt = t;
+    el('#ctl4-v').textContent = `score ≥ ${fmt(s, 2)}`; el('#l4-n').textContent = fmt(c[2]); el('#l4-luc').textContent = brlS(c[1]);
     el('#l4-luc').style.color = c[1] < 0 ? COR.coralT : COR.tinta; el('#l4-p').textContent = pct(p[1]); el('#l4-r').textContent = pct(p[2]);
   }
   function quadro(t, c) {
@@ -66,9 +65,9 @@ CENAS.t4 = (() => {
     if (livre && manual != null) s = manual; if (!livre) manual = null;
     if (!livre || manual == null) inp.value = s;
     inp.tabIndex = livre ? 0 : -1; inp.disabled = !livre;
-    const oc = seg(p2, 1300, 400); gC.style.opacity = tC.style.opacity = faixa.style.opacity = oc;
-    gC.setAttribute('transform', `translate(${x(s).toFixed(1)} ${PY0 - 14})`); faixa.setAttribute('x', x(s)); faixa.setAttribute('width', Math.max(0, PX1 - x(s)));
-    tC.setAttribute('x', (x(s) + 8).toFixed(1)); tC.textContent = `cupom ≥ ${fmt(s * 100)}%`;
+    const oc = seg(p2, 1300, 400); gC.style.opacity = tC.style.opacity = oc; barras.forEach(b => b.r.setAttribute('fill', oc > .5 && b.s >= s ? COR.sol : '#C5CEC9'));   // acima do corte, as próprias barras ficam Sol
+    gC.setAttribute('transform', `translate(${x(s).toFixed(1)} ${PY0 - 14})`); 
+    tC.setAttribute('x', (x(s) + 8).toFixed(1)); tC.textContent = `cupom ≥ ${fmt(s, 2)}`;
     if (p2 > 0) leitura(s);
     gM.style.opacity = seg(t - t3, 300, 600);
     el('#ctl4-k').textContent = livre ? 'Arraste o corte do cupom' : 'O corte do cupom anda sozinho';

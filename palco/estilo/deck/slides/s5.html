@@ -24,7 +24,7 @@
     <div class="bloco msg sobe" style="left:1150px;top:660px;width:674px" data-p="4" data-t="200">
       <div class="slots"><span class="pil v">{{msg_fio.prompt.segmento}}</span><span class="pil c">faixa de risco {{msg_fio.prompt.faixa_risco}}</span><span class="pil s">{{msg_fio.prompt.oferta}} · {{deriv.board.canal_fio}}</span></div>
       <h4>"{{msg_fio.assunto}}"</h4>
-      <p>{{msg_fio.texto}}</p>
+      <p>A mensagem inteira está no Anexo D e na aba Ficha do app.</p>
     </div>
     <footer class="pe" data-t="1400">Mensagem com o gancho do segmento; o E5 testa se o conteúdo por segmento reduz a saída. Fonte: <code>roi_v2.regime</code>, <code>roi_v2.payback_projeto</code>, <code>roi_v2.fluxo_caixa</code>, <code>roi_v2.kpis</code>, <code>msg_fio</code> · nb 15, 17 · Vitaliza_Modelo_de_ROI.xlsx</footer>
     <aside class="notas">Nos cenários só a reversão muda (pontas do IC95% de ago/26), antes da equipe; a implantação fica à parte. Qualquer conselheiro refaz esta conta: alcançados, evitados, retidos, receita, custo, líquido. A IA custa {{roi_v2.regime.custos_caixa_mes_brl.ia|brl}} por mês de linha, {{deriv.pct_ia_no_custo|pct0}} do custo de caixa. Acompanhamos poucos números, cada um com o gatilho que nos faz parar. Payback do projeto: {{roi_v2.payback_projeto.sem_custos_extras.payback_meses|int}} mês sem implantação; {{roi_v2.payback_projeto.com_implantacao_revisao_mlops.payback_meses|int}} meses com implantação, revisão humana e MLOps. O incentivo segue público e score; o conteúdo muda por segmento e o E5 testa se isso reduz a saída.</aside>

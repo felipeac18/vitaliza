@@ -7,7 +7,7 @@ CENAS.capa = (() => {
   const frente = new THREE.DirectionalLight(0xfff1dd, .55); frente.position.set(-80, 120, 200); S.add(frente);
   const I = P3.instancias(S, P3.figura(), P3.matEmissor({roughness: .3}, .42), N, {rev: true});
   // cunha: cada fileira tem largura proporcional à distância; na tela, um V que enche o quadro do primeiro plano ao horizonte
-  const H = 30, PITCH = 5.7 * Math.PI / 180, D0 = 92, ESP = 1.5, TANH = Math.tan(15 * Math.PI / 180) * 16 / 9;
+  const H = 30, PITCH = 4.3 * Math.PI / 180, D0 = 92, ESP = 1.5, TANH = Math.tan(15 * Math.PI / 180) * 16 / 9;
   const ordem = [...Array(N).keys()].sort((a, b) => D.score[b] - D.score[a]);
   const foco = new Float32Array(N), bx = new Float32Array(N), bz = new Float32Array(N), u = new Float32Array(N), rnd = new Float32Array(N), pos = new Int32Array(N);
   let k = 0, fila = 0;
