@@ -1,0 +1,1988 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+  "config": {
+    "axis": {
+      "domainColor": "#DCE3DF",
+      "gridColor": "#DCE3DF",
+      "labelColor": "#4A5A68",
+      "labelFont": "Archivo",
+      "labelFontSize": 12,
+      "tickColor": "#DCE3DF",
+      "titleColor": "#4A5A68",
+      "titleFont": "Archivo",
+      "titleFontSize": 12,
+      "titleFontWeight": 600
+    },
+    "background": "#FFFFFF",
+    "font": "Archivo",
+    "header": {
+      "labelColor": "#0D1B2A",
+      "labelFont": "Archivo",
+      "labelFontSize": 13,
+      "titleFontSize": 13
+    },
+    "legend": {
+      "labelColor": "#0D1B2A",
+      "labelFont": "Archivo",
+      "labelFontSize": 12,
+      "titleColor": "#4A5A68",
+      "titleFont": "Archivo",
+      "titleFontSize": 12
+    },
+    "range": {
+      "category": [
+        "#00876A",
+        "#C43B15",
+        "#3A5BD9",
+        "#8A939C"
+      ]
+    },
+    "text": {
+      "color": "#0D1B2A",
+      "font": "Archivo",
+      "fontSize": 12
+    },
+    "title": {
+      "anchor": "start",
+      "color": "#0D1B2A",
+      "font": "Archivo",
+      "fontSize": 18,
+      "fontWeight": 700,
+      "subtitleColor": "#4A5A68",
+      "subtitleFontSize": 13
+    },
+    "view": {
+      "stroke": null
+    }
+  },
+  "datasets": {
+    "data-42f50405073b2dbe8396db6b7dd2f6be": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 1,
+        "y": 1
+      }
+    ],
+    "data-ae72a0bbb09b81e365879488edb56c63": [
+      {
+        "Dobra": "01/05",
+        "Modelo": "Só calendário",
+        "fpr": 0.0,
+        "tpr": 0.0
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "Só calendário",
+        "fpr": 0.02,
+        "tpr": 0.030453607413102414
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "Só calendário",
+        "fpr": 0.04,
+        "tpr": 0.06851896131222801
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "Só calendário",
+        "fpr": 0.06,
+        "tpr": 0.10018875514435127
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "Só calendário",
+        "fpr": 0.08,
+        "tpr": 0.12953506251770322
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "Só calendário",
+        "fpr": 0.1,
+        "tpr": 0.15804547314279035
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "Só calendário",
+        "fpr": 0.12,
+        "tpr": 0.18353498158863754
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "Só calendário",
+        "fpr": 0.14,
+        "tpr": 0.20919816637859773
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "Só calendário",
+        "fpr": 0.16,
+        "tpr": 0.2347950839271197
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "Só calendário",
+        "fpr": 0.18,
+        "tpr": 0.2548583452318329
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "Só calendário",
+        "fpr": 0.2,
+        "tpr": 0.281299316149395
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "Só calendário",
+        "fpr": 0.22,
+        "tpr": 0.30668069437138346
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "Só calendário",
+        "fpr": 0.24,
+        "tpr": 0.3356128353498159
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "Só calendário",
+        "fpr": 0.26,
+        "tpr": 0.36023145712782745
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "Só calendário",
+        "fpr": 0.28,
+        "tpr": 0.3876906891109942
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "Só calendário",
+        "fpr": 0.3,
+        "tpr": 0.4139926354550236
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "Só calendário",
+        "fpr": 0.32,
+        "tpr": 0.4344630645524912
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "Só calendário",
+        "fpr": 0.34,
+        "tpr": 0.4602975491981279
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "Só calendário",
+        "fpr": 0.36,
+        "tpr": 0.48237769594950025
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "Só calendário",
+        "fpr": 0.38,
+        "tpr": 0.5031036296685955
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "Só calendário",
+        "fpr": 0.4,
+        "tpr": 0.5255128879537085
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "Só calendário",
+        "fpr": 0.42,
+        "tpr": 0.5433982114676486
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "Só calendário",
+        "fpr": 0.44,
+        "tpr": 0.5573277222514467
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "Só calendário",
+        "fpr": 0.46,
+        "tpr": 0.5739084692267228
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "Só calendário",
+        "fpr": 0.48,
+        "tpr": 0.5938847974750132
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "Só calendário",
+        "fpr": 0.5,
+        "tpr": 0.6147816938453445
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "Só calendário",
+        "fpr": 0.52,
+        "tpr": 0.639741097362944
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "Só calendário",
+        "fpr": 0.54,
+        "tpr": 0.667949199669347
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "Só calendário",
+        "fpr": 0.56,
+        "tpr": 0.6853761178327197
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "Só calendário",
+        "fpr": 0.58,
+        "tpr": 0.7052218130808345
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "Só calendário",
+        "fpr": 0.6,
+        "tpr": 0.7219007539891285
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "Só calendário",
+        "fpr": 0.62,
+        "tpr": 0.7449196779023186
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "Só calendário",
+        "fpr": 0.64,
+        "tpr": 0.7602164274442024
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "Só calendário",
+        "fpr": 0.66,
+        "tpr": 0.7800499736980537
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "Só calendário",
+        "fpr": 0.68,
+        "tpr": 0.8016833245660179
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "Só calendário",
+        "fpr": 0.7000000000000001,
+        "tpr": 0.8209444421964148
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "Só calendário",
+        "fpr": 0.72,
+        "tpr": 0.8358758548132562
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "Só calendário",
+        "fpr": 0.74,
+        "tpr": 0.8560848981085469
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "Só calendário",
+        "fpr": 0.76,
+        "tpr": 0.8732947571453621
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "Só calendário",
+        "fpr": 0.78,
+        "tpr": 0.8845147290899527
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "Só calendário",
+        "fpr": 0.8,
+        "tpr": 0.8975351318854738
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "Só calendário",
+        "fpr": 0.8200000000000001,
+        "tpr": 0.9075749605470804
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "Só calendário",
+        "fpr": 0.84,
+        "tpr": 0.9184639663335087
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "Só calendário",
+        "fpr": 0.86,
+        "tpr": 0.9284587059442398
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "Só calendário",
+        "fpr": 0.88,
+        "tpr": 0.9425565491846397
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "Só calendário",
+        "fpr": 0.9,
+        "tpr": 0.9558127301420305
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "Só calendário",
+        "fpr": 0.92,
+        "tpr": 0.9679116254602841
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "Só calendário",
+        "fpr": 0.9400000000000001,
+        "tpr": 0.9763808521830618
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "Só calendário",
+        "fpr": 0.96,
+        "tpr": 0.988427143608627
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "Só calendário",
+        "fpr": 0.98,
+        "tpr": 0.9936875328774329
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "Só calendário",
+        "fpr": 1.0,
+        "tpr": 1.0
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.0,
+        "tpr": 0.0005260389268805891
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.02,
+        "tpr": 0.09521304576538664
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.04,
+        "tpr": 0.13308784850078906
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.06,
+        "tpr": 0.17096265123619148
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.08,
+        "tpr": 0.20147290899526565
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.1,
+        "tpr": 0.23934771173066807
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.12,
+        "tpr": 0.26880589163598106
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.14,
+        "tpr": 0.291951604418727
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.16,
+        "tpr": 0.32140978432404
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.18,
+        "tpr": 0.3445554971067859
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.2,
+        "tpr": 0.37769594950026303
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.22,
+        "tpr": 0.40084166228300894
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.24,
+        "tpr": 0.4266175697001578
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.26,
+        "tpr": 0.4460810099947396
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.28,
+        "tpr": 0.47711730668069435
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.3,
+        "tpr": 0.49710678590215673
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.32,
+        "tpr": 0.5181483429773803
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.34,
+        "tpr": 0.545502367175171
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.36,
+        "tpr": 0.5670699631772751
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.38,
+        "tpr": 0.578642819568648
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.4,
+        "tpr": 0.6007364544976328
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.42,
+        "tpr": 0.6207259337190952
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.44,
+        "tpr": 0.6422935297211994
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.46,
+        "tpr": 0.66070489216202
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.48,
+        "tpr": 0.6764860599684377
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.5,
+        "tpr": 0.6948974224092583
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.52,
+        "tpr": 0.7112046291425566
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.54,
+        "tpr": 0.7290899526564966
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.56,
+        "tpr": 0.7485533929510784
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.58,
+        "tpr": 0.7674907943187795
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.6,
+        "tpr": 0.7806417674907943
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.62,
+        "tpr": 0.7990531299316149
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.64,
+        "tpr": 0.8179905312993162
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.66,
+        "tpr": 0.8337716991057338
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.68,
+        "tpr": 0.8500789058390321
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.7000000000000001,
+        "tpr": 0.8648079957916885
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.72,
+        "tpr": 0.8790110468174644
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.74,
+        "tpr": 0.8921620199894792
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.76,
+        "tpr": 0.9058390320883746
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.78,
+        "tpr": 0.9221462388216728
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.8,
+        "tpr": 0.929510783798001
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.8200000000000001,
+        "tpr": 0.9405576012624934
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.84,
+        "tpr": 0.9505523408732246
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.86,
+        "tpr": 0.9610731194108364
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.88,
+        "tpr": 0.9694897422409259
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.9,
+        "tpr": 0.979484481851657
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.92,
+        "tpr": 0.9873750657548659
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.9400000000000001,
+        "tpr": 0.9936875328774329
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.96,
+        "tpr": 0.9947396107311941
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.98,
+        "tpr": 0.9989479221462388
+      },
+      {
+        "Dobra": "01/05",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 1.0,
+        "tpr": 1.0
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "Só calendário",
+        "fpr": 0.0,
+        "tpr": 0.0
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "Só calendário",
+        "fpr": 0.02,
+        "tpr": 0.04650887573964497
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "Só calendário",
+        "fpr": 0.04,
+        "tpr": 0.08332417582417583
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "Só calendário",
+        "fpr": 0.06,
+        "tpr": 0.11551282051282051
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "Só calendário",
+        "fpr": 0.08,
+        "tpr": 0.1491941391941392
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "Só calendário",
+        "fpr": 0.1,
+        "tpr": 0.17688873626373627
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "Só calendário",
+        "fpr": 0.12,
+        "tpr": 0.20756043956043957
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "Só calendário",
+        "fpr": 0.14,
+        "tpr": 0.22445344129554656
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "Só calendário",
+        "fpr": 0.16,
+        "tpr": 0.2506593406593407
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "Só calendário",
+        "fpr": 0.18,
+        "tpr": 0.2676978021978022
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "Só calendário",
+        "fpr": 0.2,
+        "tpr": 0.2945054945054945
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "Só calendário",
+        "fpr": 0.22,
+        "tpr": 0.3197527472527472
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "Só calendário",
+        "fpr": 0.24,
+        "tpr": 0.3523076923076923
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "Só calendário",
+        "fpr": 0.26,
+        "tpr": 0.38763392857142864
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "Só calendário",
+        "fpr": 0.28,
+        "tpr": 0.408778021978022
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "Só calendário",
+        "fpr": 0.3,
+        "tpr": 0.42967032967032964
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "Só calendário",
+        "fpr": 0.32,
+        "tpr": 0.447425431711146
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "Só calendário",
+        "fpr": 0.34,
+        "tpr": 0.463989010989011
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "Só calendário",
+        "fpr": 0.36,
+        "tpr": 0.4804164256795836
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "Só calendário",
+        "fpr": 0.38,
+        "tpr": 0.5093406593406593
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "Só calendário",
+        "fpr": 0.4,
+        "tpr": 0.5224489795918368
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "Só calendário",
+        "fpr": 0.42,
+        "tpr": 0.5418571428571428
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "Só calendário",
+        "fpr": 0.44,
+        "tpr": 0.5683956043956044
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "Só calendário",
+        "fpr": 0.46,
+        "tpr": 0.5897527472527473
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "Só calendário",
+        "fpr": 0.48,
+        "tpr": 0.610989010989011
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "Só calendário",
+        "fpr": 0.5,
+        "tpr": 0.6335164835164835
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "Só calendário",
+        "fpr": 0.52,
+        "tpr": 0.6546153846153848
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "Só calendário",
+        "fpr": 0.54,
+        "tpr": 0.6779218995290425
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "Só calendário",
+        "fpr": 0.56,
+        "tpr": 0.7043956043956044
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "Só calendário",
+        "fpr": 0.58,
+        "tpr": 0.7248194662480376
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "Só calendário",
+        "fpr": 0.6,
+        "tpr": 0.7463369963369962
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "Só calendário",
+        "fpr": 0.62,
+        "tpr": 0.762888953152111
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "Só calendário",
+        "fpr": 0.64,
+        "tpr": 0.7758241758241758
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "Só calendário",
+        "fpr": 0.66,
+        "tpr": 0.7936613386613387
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "Só calendário",
+        "fpr": 0.68,
+        "tpr": 0.8126373626373626
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "Só calendário",
+        "fpr": 0.7000000000000001,
+        "tpr": 0.8298626373626374
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "Só calendário",
+        "fpr": 0.72,
+        "tpr": 0.8442673992673992
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "Só calendário",
+        "fpr": 0.74,
+        "tpr": 0.8611185243328101
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "Só calendário",
+        "fpr": 0.76,
+        "tpr": 0.8763736263736264
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "Só calendário",
+        "fpr": 0.78,
+        "tpr": 0.8906593406593407
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "Só calendário",
+        "fpr": 0.8,
+        "tpr": 0.9016483516483517
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "Só calendário",
+        "fpr": 0.8200000000000001,
+        "tpr": 0.9204395604395604
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "Só calendário",
+        "fpr": 0.84,
+        "tpr": 0.9285414585414585
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "Só calendário",
+        "fpr": 0.86,
+        "tpr": 0.9434065934065934
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "Só calendário",
+        "fpr": 0.88,
+        "tpr": 0.9543956043956044
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "Só calendário",
+        "fpr": 0.9,
+        "tpr": 0.9647664835164838
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "Só calendário",
+        "fpr": 0.92,
+        "tpr": 0.9746703296703297
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "Só calendário",
+        "fpr": 0.9400000000000001,
+        "tpr": 0.9851648351648352
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "Só calendário",
+        "fpr": 0.96,
+        "tpr": 0.9895604395604396
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "Só calendário",
+        "fpr": 0.98,
+        "tpr": 0.9934065934065934
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "Só calendário",
+        "fpr": 1.0,
+        "tpr": 1.0
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.0,
+        "tpr": 0.0038461538461538464
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.02,
+        "tpr": 0.1076923076923077
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.04,
+        "tpr": 0.16593406593406593
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.06,
+        "tpr": 0.2153846153846154
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.08,
+        "tpr": 0.25384615384615383
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.1,
+        "tpr": 0.29120879120879123
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.12,
+        "tpr": 0.31978021978021975
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.14,
+        "tpr": 0.3510989010989011
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.16,
+        "tpr": 0.3840659340659341
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.18,
+        "tpr": 0.4126373626373626
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.2,
+        "tpr": 0.42637362637362636
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.22,
+        "tpr": 0.4478021978021978
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.24,
+        "tpr": 0.46923076923076923
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.26,
+        "tpr": 0.48626373626373626
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.28,
+        "tpr": 0.5076923076923077
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.3,
+        "tpr": 0.532967032967033
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.32,
+        "tpr": 0.5494505494505495
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.34,
+        "tpr": 0.5708791208791208
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.36,
+        "tpr": 0.5879120879120879
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.38,
+        "tpr": 0.6087912087912087
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.4,
+        "tpr": 0.6236263736263736
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.42,
+        "tpr": 0.6428571428571429
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.44,
+        "tpr": 0.6587912087912088
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.46,
+        "tpr": 0.676923076923077
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.48,
+        "tpr": 0.6934065934065934
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.5,
+        "tpr": 0.7115384615384616
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.52,
+        "tpr": 0.7285714285714285
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.54,
+        "tpr": 0.7489010989010989
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.56,
+        "tpr": 0.771978021978022
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.58,
+        "tpr": 0.7879120879120879
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.6,
+        "tpr": 0.8010989010989011
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.62,
+        "tpr": 0.8181318681318681
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.64,
+        "tpr": 0.8362637362637363
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.66,
+        "tpr": 0.85
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.68,
+        "tpr": 0.8598901098901099
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.7000000000000001,
+        "tpr": 0.8774725274725275
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.72,
+        "tpr": 0.889010989010989
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.74,
+        "tpr": 0.9027472527472528
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.76,
+        "tpr": 0.9159340659340659
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.78,
+        "tpr": 0.9307692307692308
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.8,
+        "tpr": 0.9461538461538461
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.8200000000000001,
+        "tpr": 0.9615384615384616
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.84,
+        "tpr": 0.9686813186813187
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.86,
+        "tpr": 0.9774725274725274
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.88,
+        "tpr": 0.9824175824175824
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.9,
+        "tpr": 0.9851648351648352
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.92,
+        "tpr": 0.987912087912088
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.9400000000000001,
+        "tpr": 0.993956043956044
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.96,
+        "tpr": 0.9972527472527473
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.98,
+        "tpr": 0.9989010989010989
+      },
+      {
+        "Dobra": "01/06",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 1.0,
+        "tpr": 1.0
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "Só calendário",
+        "fpr": 0.0,
+        "tpr": 0.0
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "Só calendário",
+        "fpr": 0.02,
+        "tpr": 0.03598595958423385
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "Só calendário",
+        "fpr": 0.04,
+        "tpr": 0.06764736745346141
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "Só calendário",
+        "fpr": 0.06,
+        "tpr": 0.12859109333507024
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "Só calendário",
+        "fpr": 0.08,
+        "tpr": 0.16085763801924402
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "Só calendário",
+        "fpr": 0.1,
+        "tpr": 0.19532557750454396
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "Só calendário",
+        "fpr": 0.12,
+        "tpr": 0.22432643375269595
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "Só calendário",
+        "fpr": 0.14,
+        "tpr": 0.2500518663099112
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "Só calendário",
+        "fpr": 0.16,
+        "tpr": 0.28629063765584123
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "Só calendário",
+        "fpr": 0.18,
+        "tpr": 0.29918875361430464
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "Só calendário",
+        "fpr": 0.2,
+        "tpr": 0.336371923032946
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "Só calendário",
+        "fpr": 0.22,
+        "tpr": 0.37442645270759245
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "Só calendário",
+        "fpr": 0.24,
+        "tpr": 0.40041683845086534
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "Só calendário",
+        "fpr": 0.26,
+        "tpr": 0.41113968944170665
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "Só calendário",
+        "fpr": 0.28,
+        "tpr": 0.4476474323891918
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "Só calendário",
+        "fpr": 0.3,
+        "tpr": 0.4788775693019367
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "Só calendário",
+        "fpr": 0.32,
+        "tpr": 0.49301079637184714
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "Só calendário",
+        "fpr": 0.34,
+        "tpr": 0.5169204475606717
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "Só calendário",
+        "fpr": 0.36,
+        "tpr": 0.5446559969644844
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "Só calendário",
+        "fpr": 0.38,
+        "tpr": 0.5730183289889227
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "Só calendário",
+        "fpr": 0.4,
+        "tpr": 0.5879286942550507
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "Só calendário",
+        "fpr": 0.42,
+        "tpr": 0.6172966242905179
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "Só calendário",
+        "fpr": 0.44,
+        "tpr": 0.6318274083256232
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "Só calendário",
+        "fpr": 0.46,
+        "tpr": 0.6492196354117851
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "Só calendário",
+        "fpr": 0.48,
+        "tpr": 0.664191051912226
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "Só calendário",
+        "fpr": 0.5,
+        "tpr": 0.6731462457833014
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "Só calendário",
+        "fpr": 0.52,
+        "tpr": 0.6965267437369292
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "Só calendário",
+        "fpr": 0.54,
+        "tpr": 0.7115961274218737
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "Só calendário",
+        "fpr": 0.56,
+        "tpr": 0.7297397265664375
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "Só calendário",
+        "fpr": 0.58,
+        "tpr": 0.7518955226259658
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "Só calendário",
+        "fpr": 0.6,
+        "tpr": 0.7612878939162289
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "Só calendário",
+        "fpr": 0.62,
+        "tpr": 0.7751701821466903
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "Só calendário",
+        "fpr": 0.64,
+        "tpr": 0.7901327130724214
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "Só calendário",
+        "fpr": 0.66,
+        "tpr": 0.8049601012338979
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "Só calendário",
+        "fpr": 0.68,
+        "tpr": 0.8363668252984073
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "Só calendário",
+        "fpr": 0.7000000000000001,
+        "tpr": 0.8392015487359499
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "Só calendário",
+        "fpr": 0.72,
+        "tpr": 0.851030344510188
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "Só calendário",
+        "fpr": 0.74,
+        "tpr": 0.8657264292976771
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "Só calendário",
+        "fpr": 0.76,
+        "tpr": 0.87160879940612
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "Só calendário",
+        "fpr": 0.78,
+        "tpr": 0.8889448571569691
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "Só calendário",
+        "fpr": 0.8,
+        "tpr": 0.9066039997579355
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "Só calendário",
+        "fpr": 0.8200000000000001,
+        "tpr": 0.9146195762451105
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "Só calendário",
+        "fpr": 0.84,
+        "tpr": 0.9258622913643735
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "Só calendário",
+        "fpr": 0.86,
+        "tpr": 0.9344257737153524
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "Só calendário",
+        "fpr": 0.88,
+        "tpr": 0.9454910297935194
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "Só calendário",
+        "fpr": 0.9,
+        "tpr": 0.9543986535981093
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "Só calendário",
+        "fpr": 0.92,
+        "tpr": 0.9630330786133183
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "Só calendário",
+        "fpr": 0.9400000000000001,
+        "tpr": 0.9686984929131207
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "Só calendário",
+        "fpr": 0.96,
+        "tpr": 0.9828267308588139
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "Só calendário",
+        "fpr": 0.98,
+        "tpr": 0.9914526224297345
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "Só calendário",
+        "fpr": 1.0,
+        "tpr": 1.0
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.0,
+        "tpr": 0.0
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.02,
+        "tpr": 0.13825022640341972
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.04,
+        "tpr": 0.22224550313093
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.06,
+        "tpr": 0.27208415737953784
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.08,
+        "tpr": 0.3129608959668832
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.1,
+        "tpr": 0.3304940259803384
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.12,
+        "tpr": 0.3478047940588369
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.14,
+        "tpr": 0.37185923515406727
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.16,
+        "tpr": 0.3947131160509295
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.18,
+        "tpr": 0.4183934755496037
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.2,
+        "tpr": 0.4391538516003778
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.22,
+        "tpr": 0.46543171106849174
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.24,
+        "tpr": 0.4859639048705483
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.26,
+        "tpr": 0.5058380350685378
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.28,
+        "tpr": 0.5355146386295875
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.3,
+        "tpr": 0.5557509914007872
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.32,
+        "tpr": 0.5881408718097882
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.34,
+        "tpr": 0.6087097638711695
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.36,
+        "tpr": 0.6208660904343225
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.38,
+        "tpr": 0.6473063871104551
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.4,
+        "tpr": 0.6625830086690747
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.42,
+        "tpr": 0.6714396507478311
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.44,
+        "tpr": 0.6953444288585321
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.46,
+        "tpr": 0.7070190920742913
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.48,
+        "tpr": 0.7100796127853481
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.5,
+        "tpr": 0.7274125869721976
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.52,
+        "tpr": 0.7415926870527058
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.54,
+        "tpr": 0.7625964104480258
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.56,
+        "tpr": 0.7803956716486892
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.58,
+        "tpr": 0.7978532880498553
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.6,
+        "tpr": 0.818040219457823
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.62,
+        "tpr": 0.8266345875521446
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.64,
+        "tpr": 0.8381353500522167
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.66,
+        "tpr": 0.8464619651567624
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.68,
+        "tpr": 0.8552086304495197
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.7000000000000001,
+        "tpr": 0.8609569611520156
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.72,
+        "tpr": 0.8790699500845836
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.74,
+        "tpr": 0.9049584862044229
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.76,
+        "tpr": 0.9195050720826184
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.78,
+        "tpr": 0.9281800393042448
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.8,
+        "tpr": 0.9368828306499083
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.8200000000000001,
+        "tpr": 0.9397117818681688
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.84,
+        "tpr": 0.9513981048112912
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.86,
+        "tpr": 0.9662859067744762
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.88,
+        "tpr": 0.9806773113809887
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.9,
+        "tpr": 0.9806773113809887
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.92,
+        "tpr": 0.9943870130283918
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.9400000000000001,
+        "tpr": 0.9970741883983991
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.96,
+        "tpr": 0.9970741883983991
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 0.98,
+        "tpr": 1.0
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "Modelo": "LightGBM (produção)",
+        "fpr": 1.0,
+        "tpr": 1.0
+      }
+    ]
+  },
+  "height": 320,
+  "layer": [
+    {
+      "data": {
+        "name": "data-42f50405073b2dbe8396db6b7dd2f6be"
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "y",
+          "type": "quantitative"
+        }
+      },
+      "mark": {
+        "color": "#4A5A68",
+        "strokeDash": [
+          4,
+          3
+        ],
+        "type": "line"
+      }
+    },
+    {
+      "data": {
+        "name": "data-ae72a0bbb09b81e365879488edb56c63"
+      },
+      "encoding": {
+        "color": {
+          "field": "Modelo",
+          "legend": {
+            "orient": "top",
+            "title": null
+          },
+          "scale": {
+            "domain": [
+              "Só calendário",
+              "LightGBM (produção)"
+            ],
+            "range": [
+              "#8A939C",
+              "#00876A"
+            ]
+          },
+          "type": "nominal"
+        },
+        "strokeDash": {
+          "field": "Dobra",
+          "legend": {
+            "orient": "top",
+            "title": "Dobra"
+          },
+          "type": "nominal"
+        },
+        "x": {
+          "field": "fpr",
+          "title": "Falsos positivos (fração de quem fica)",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "tpr",
+          "title": "Recall (fração de quem sai)",
+          "type": "quantitative"
+        }
+      },
+      "mark": {
+        "strokeWidth": 2,
+        "type": "line"
+      }
+    }
+  ],
+  "title": {
+    "subtitle": [
+      "AUC agregado 0,664 contra 0,598 só calendário"
+    ],
+    "text": "ROC nas três dobras: o LightGBM sempre acima do calendário"
+  },
+  "width": 360
+}

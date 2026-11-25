@@ -1,6 +1,6 @@
 {
   "fonte": "notebooks/17_politica_v2.py; politica_v2.decidir_v2",
-  "base": "outputs/cache/carteira_30_09.parquet (score de produção, notebook 12) + asof.status_em e modelo.extras_em em 01/10 (data room)",
+  "base": "outputs/cache/score_30_09.parquet (notebook 11; regerável sem retreino por tools/regerar_score_30_09.py)",
   "regra": {
     "cobertura": "P1 e P2 ativos com p ≥ p*_cob: desafio por e-mail no dia 0 + 1 push no dia 3",
     "cupom": "P1 com score ≥ t* (topo do P1 por percentil): E1 50/50 cupom × desafio; cupom vira padrão se o E1 passar",

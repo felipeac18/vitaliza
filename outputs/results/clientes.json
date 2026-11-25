@@ -1,0 +1,164 @@
+{
+  "fonte": "notebooks/18_validacao_v2.py (carteira_v2_30_09, score_30_09, segmentos_0930)",
+  "criterio": "um cliente por decisão da política v2 (cupom acima de t*, só desafio logo abaixo de t*, silêncio do 'não perturbe' com risco alto), escolhidos no rascunho do Board Deck e conferidos na carteira v2; dados só do arquivo",
+  "lista": [
+    {
+      "user_id": "u_0ef1b183",
+      "papel": "cupom",
+      "publico": "P1",
+      "plano": "mensal",
+      "canal_cobranca": "app_store",
+      "segmento": "Perdendo o ritmo",
+      "persona": "Perdendo o ritmo",
+      "fase": "Firmando",
+      "tempo_casa_meses": 7.227332457293035,
+      "dias_ate_renovacao": 22.0,
+      "dias_ativos_mes": 3.0,
+      "score": 0.5886241735301501,
+      "percentil_publico": 0.9924676600622236,
+      "acima_t_cupom": true,
+      "top3_shap": [
+        {
+          "fator": "Posts sobre lesão ou pausa (90 dias)",
+          "variavel": "lesao_posts_90d",
+          "valor": 1.0,
+          "direcao": "aumenta risco",
+          "shap": 1.0864418539070495
+        },
+        {
+          "fator": "Dias até a próxima cobrança",
+          "variavel": "dias_ate_renovacao",
+          "valor": 22.0,
+          "direcao": "aumenta risco",
+          "shap": 0.4159178526207003
+        },
+        {
+          "fator": "Tendência de treino (último mês × média)",
+          "variavel": "tendencia",
+          "valor": -0.6931471805599453,
+          "direcao": "aumenta risco",
+          "shap": 0.3628235717820139
+        }
+      ],
+      "decisao": {
+        "acao": "contatar",
+        "oferta": "cupom",
+        "canal": "e-mail",
+        "canal_extra": "ligacao_cs",
+        "experimentos": [
+          "E1-B",
+          "E3-ligação"
+        ],
+        "camada": "cobertura"
+      },
+      "motivo": "acima de t* no P1: cupom de 30% por 3 meses no lugar do desafio (E1, braço B, 50/50 por hash)",
+      "ganho_esperado_brl": 3.2130717445520247,
+      "valor_reter_brl": 123.570774246112,
+      "limite": "não sabemos se o cupom muda a decisão desta pessoa (só o E1 mede); o score diz quando, não por quê"
+    },
+    {
+      "user_id": "u_003a5b4f",
+      "papel": "só desafio",
+      "publico": "P1",
+      "plano": "mensal",
+      "canal_cobranca": "google_play",
+      "segmento": "Estúdio",
+      "persona": "Rotina firme",
+      "fase": "Chegando",
+      "tempo_casa_meses": 2.8252299605781865,
+      "dias_ate_renovacao": 6.0,
+      "dias_ativos_mes": 8.195402298850574,
+      "score": 0.24471537393873244,
+      "percentil_publico": 0.9097756672670706,
+      "acima_t_cupom": false,
+      "top3_shap": [
+        {
+          "fator": "Posts no feed (3 meses)",
+          "variavel": "posts_3m",
+          "valor": 5.0,
+          "direcao": "aumenta risco",
+          "shap": 0.3931668813544176
+        },
+        {
+          "fator": "Tendência de treino (último mês × média)",
+          "variavel": "tendencia",
+          "valor": -0.6092656965792431,
+          "direcao": "aumenta risco",
+          "shap": 0.3607694316637152
+        },
+        {
+          "fator": "Tempo de casa (meses)",
+          "variavel": "tempo_casa_meses",
+          "valor": 2.8252299605781865,
+          "direcao": "aumenta risco",
+          "shap": 0.188170229238635
+        }
+      ],
+      "decisao": {
+        "acao": "contatar",
+        "oferta": "desafio",
+        "canal": "e-mail",
+        "canal_extra": "nenhum",
+        "experimentos": [
+          "E2-controle"
+        ],
+        "camada": "cobertura"
+      },
+      "motivo": "cobertura: desafio por e-mail no dia 0 + 1 push no dia 3 (p ≥ p*_cob; pesa o recall)",
+      "ganho_esperado_brl": 6.658273002131767,
+      "valor_reter_brl": 123.570774246112,
+      "limite": "abaixo do corte do cupom por pouco: num mês com outra calibração poderia cruzar t*; o percentil decide"
+    },
+    {
+      "user_id": "u_0055bddd",
+      "papel": "silêncio",
+      "publico": "P2",
+      "plano": "anual",
+      "canal_cobranca": "web_pix",
+      "segmento": "Em pausa",
+      "persona": "Em pausa",
+      "fase": "Firmando",
+      "tempo_casa_meses": 10.315374507227332,
+      "dias_ate_renovacao": 51.0,
+      "dias_ativos_mes": 0.3333333333333333,
+      "score": 0.44015591172157387,
+      "percentil_publico": 0.9968730456535334,
+      "acima_t_cupom": true,
+      "top3_shap": [
+        {
+          "fator": "Dias até a próxima cobrança",
+          "variavel": "dias_ate_renovacao",
+          "valor": 51.0,
+          "direcao": "aumenta risco",
+          "shap": 0.7775249068067693
+        },
+        {
+          "fator": "Posts sobre lesão ou pausa (90 dias)",
+          "variavel": "lesao_posts_90d",
+          "valor": 1.0,
+          "direcao": "aumenta risco",
+          "shap": 0.7602063198178006
+        },
+        {
+          "fator": "Dias com treino no último mês",
+          "variavel": "dias_ult_mes_taxa",
+          "valor": 0.0,
+          "direcao": "aumenta risco",
+          "shap": 0.19948074241128452
+        }
+      ],
+      "decisao": {
+        "acao": "deixar quieto",
+        "oferta": "nenhuma",
+        "canal": "nenhum",
+        "canal_extra": "nenhum",
+        "experimentos": [],
+        "camada": "nenhuma"
+      },
+      "motivo": "P2 parado: qualquer mensagem eleva o desligamento ('não perturbe')",
+      "ganho_esperado_brl": 0.0,
+      "valor_reter_brl": 118.60664164566927,
+      "limite": "risco alto, mas o contato faz o anual parado sair mais (campanha); não sabemos se ele ainda usaria o app"
+    }
+  ]
+}

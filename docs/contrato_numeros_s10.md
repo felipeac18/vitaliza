@@ -1,6 +1,6 @@
 # Contrato de números da S10 · núcleo de decisão v2 (tarefa 1.1a)
 
-> Versão 1 · 24/11/2026 · dono: cientista de dados (1.1a). Gravado por `notebooks/17_politica_v2.py` em
+> Versão 2 · 25/11/2026 (v1 em 24/11: 1.1a; v2 acrescenta 1.1b/1.1c) · dono: cientista de dados (1.1a). Gravado por `notebooks/17_politica_v2.py` em
 > `outputs/results.json` (via `outputs/results/<seção>.json` + `viz.merge_results`). Conta em `src/vitaliza/politica_v2.py`
 > e `src/vitaliza/roi.py` (bloco "v2"). Teste: `tests/test_politica_v2.py::test_contrato_chaves` confere que toda chave
 > do bloco `chaves-obrigatorias` abaixo existe no `results.json`.
@@ -213,9 +213,83 @@ roi_v2.carteira_agregada
   (p = 0,021 sem correção). O E1 é que confirma.
 - **WhatsApp e CS** nunca foram testados: uplift zero no base, custo integral como aprendizado.
 
-## Gancho para a 1.1b (chaves previstas, ainda não gravadas)
-- `threshold.cupom.validacao_dobras` (lista por dobra 01/05, 01/06, 01/08-controle): mesma estrutura de
-  `validacao_arena`, com o Platt ajustado na dobra k e testado na k+1. Funções prontas para qualquer dobra
+## 1.1b e 1.1c · validação, clientes e desafiante (versão 2 · 25/11/2026)
+Gravado por `notebooks/18_validacao_v2.py` (seções `validacao` e `clientes`) e `notebooks/19_desafiante.py` (seção
+`desafiante`). Conta em `src/vitaliza/validacao.py`.
+
+### Pré-registro (escrito antes de rodar as dobras)
+- **Dobras:** A = 01/05 (treino 01/02–01/03), B = 01/06 (treino 01/02–01/04), C = 01/08 só controle com IPW (treino
+  01/02–01/06 = modelo de produção). 01/07 fica fora (janela atravessa a campanha). Hiperparâmetros congelados do
+  backtest (470 árvores; o número de árvores saiu de uma validação em 01/06, então a dobra B é levemente otimista).
+- **Manchete:** o AUC (e PR-AUC, Brier, lift) **agregado** = média das três dobras ponderada pelo número de positivos,
+  IC95% por bootstrap dentro de cada dobra. Não se escolhe a "melhor dobra".
+- **Baselines explícitos:** "só calendário" (tempo de casa, dias até a renovação e plano; LightGBM com os mesmos
+  hiperparâmetros) e logística com todas as variáveis. "Quanto o comportamento acrescenta" = AUC do LightGBM − AUC só
+  calendário, pareado.
+- **Calibração honesta:** Platt ajustado na dobra k (escores do modelo da dobra k) e testado na k+1 com o MESMO modelo
+  (A → B e B → C), contra o Platt in-sample. **Gatilho de recalibração:** refazer o Platt na última onda rotulada
+  (controle/holdout) quando |viés| > 2 p.p. no total ou a taxa-base mudar > 3 p.p. entre ondas; e subir o percentil do
+  cupom quando a precisão observada do topo ficar abaixo do break-even por 2 ondas.
+- **Desafiante (1.1c):** um só (LightGBM + tickets de suporte dos 90 dias antes do corte + ajuste temporal de árvores).
+  Adota só se o ganho de **lucro da política v2** agregado nas três dobras tiver IC95% > 0 **e** o AUC agregado não
+  piorar; caso contrário o modelo atual se mantém e o resultado fica registrado como evidência.
+
+### Chaves novas
+| Chave | Definição | Unidade | Consumidores |
+|---|---|---|---|
+| `validacao.pre_registro` | regras acima, gravadas junto com o resultado | texto | model card |
+| `validacao.dobras.<A/B/C>` | corte, cortes de treino, n, positivos, taxa-base | n; fração | model card, apresentação Tec |
+| `validacao.metricas.<lgbm/logistica/calendario>.<A/B/C>` | AUC (IC), PR-AUC, Brier (IC), lift e captura no top 10% | — | model card |
+| `validacao.agregado.<modelo>` | manchete pré-registrada por modelo, com IC | — | model card, Deck (1 frase) |
+| `validacao.comportamento_acrescenta` | ΔAUC LightGBM − só calendário (por dobra e agregado, IC) | AUC | model card, vídeos |
+| `validacao.lgbm_menos_logistica` | ΔAUC LightGBM − logística (agregado, IC) | AUC | model card |
+| `validacao.calibracao.transferencias` | viés (p.p.) e ECE do Platt k → k+1 contra o in-sample | p.p. | model card, Deck s6 |
+| `validacao.calibracao.gatilho` | regra, limiares e valores observados | p.p. | Plano, Deck s6, app |
+| `validacao.cupom_dobras` | precisão do topo do P1 (percentil de t*) por dobra e agregada, IC, contra o break-even | fração | model card, Deck s4 |
+| `validacao.confusao.<cupom/cobertura>.<dobra>` | matriz de confusão (pessoas e R$, reescalada para a carteira operada) | n; R$ | model card, app |
+| `validacao.roc`, `validacao.trade_off` | curvas ROC e precisão × recall por dobra (pontos) | — | apresentação Tec, app |
+| `validacao.frase_precisao_recall` | a frase do rubric com os números das dobras | texto | model card, Deck s4 |
+| `validacao.shap_agrupado` | participação calendário × comportamento × texto × pagamento (dobra C e carteira 30/09) + leitura | fração | model card, vídeos |
+| `validacao.erros` | perfis de FN e FP (estrato, persona, canal, fase) no cupom e no contato escasso + o que a política faz | — | model card, Plano |
+| `validacao.lucro_dobras` | lucro realizado da política v2 por dobra (modelo atual) | R$ | model card, 1.1c |
+| `clientes.lista[0..2]` | os 3 clientes reais: papel, público, plano, canal, segmento, persona, fase, score, percentil, top-3 SHAP, decisão, motivo, ganho, limite | — | Deck anexo C, Plano, vídeos, app |
+| `desafiante.*` | modelo, features, ajuste, métricas por dobra, Δ lucro da política com IC, veredito | — | model card, Diário |
+
+```chaves-obrigatorias-1-1b
+validacao.pre_registro
+validacao.dobras.A
+validacao.dobras.B
+validacao.dobras.C
+validacao.metricas.lgbm
+validacao.metricas.logistica
+validacao.metricas.calendario
+validacao.agregado.lgbm
+validacao.agregado.logistica
+validacao.agregado.calendario
+validacao.comportamento_acrescenta
+validacao.lgbm_menos_logistica
+validacao.calibracao.transferencias
+validacao.calibracao.gatilho
+validacao.cupom_dobras
+validacao.confusao.cupom
+validacao.confusao.cobertura
+validacao.roc
+validacao.trade_off
+validacao.frase_precisao_recall
+validacao.shap_agrupado
+validacao.erros
+validacao.lucro_dobras
+clientes.lista
+clientes.criterio
+desafiante.modelo
+desafiante.metricas
+desafiante.lucro
+desafiante.veredito
+```
+
+## Gancho da 1.1a para a 1.1b (atendido em 25/11)
+- A validação por dobra do cupom saiu em `validacao.cupom_dobras` (não em `threshold`, para cada notebook gravar só
+  a sua seção); a calibração k → k+1 em `validacao.calibracao`. Funções prontas para qualquer dobra
   (y, score, peso): `politica_v2.topo`, `metricas`, `bootstrap_topo`, `ganho_cupom_extra`, `matriz_payoff`.
 - `threshold.cupom.gatilho_recalibracao`: precisão do topo do P1 < `precisao_break_even` por 2 ondas (já em `roi_v2.kpis`).
 - Se a 1.1b mudar o score (desafiante da 1.1c), basta regravar `base_v2_30_09.parquet`/`score_30_09.parquet` e rodar o

@@ -1,0 +1,390 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+  "config": {
+    "axis": {
+      "domainColor": "#DCE3DF",
+      "gridColor": "#DCE3DF",
+      "labelColor": "#4A5A68",
+      "labelFont": "Archivo",
+      "labelFontSize": 12,
+      "tickColor": "#DCE3DF",
+      "titleColor": "#4A5A68",
+      "titleFont": "Archivo",
+      "titleFontSize": 12,
+      "titleFontWeight": 600
+    },
+    "background": "#FFFFFF",
+    "font": "Archivo",
+    "header": {
+      "labelColor": "#0D1B2A",
+      "labelFont": "Archivo",
+      "labelFontSize": 13,
+      "titleFontSize": 13
+    },
+    "legend": {
+      "labelColor": "#0D1B2A",
+      "labelFont": "Archivo",
+      "labelFontSize": 12,
+      "titleColor": "#4A5A68",
+      "titleFont": "Archivo",
+      "titleFontSize": 12
+    },
+    "range": {
+      "category": [
+        "#00876A",
+        "#C43B15",
+        "#3A5BD9",
+        "#8A939C"
+      ]
+    },
+    "text": {
+      "color": "#0D1B2A",
+      "font": "Archivo",
+      "fontSize": 12
+    },
+    "title": {
+      "anchor": "start",
+      "color": "#0D1B2A",
+      "font": "Archivo",
+      "fontSize": 18,
+      "fontWeight": 700,
+      "subtitleColor": "#4A5A68",
+      "subtitleFontSize": 13
+    },
+    "view": {
+      "stroke": null
+    }
+  },
+  "datasets": {
+    "data-912b402da26e4d3dff5d7a2257669a72": [
+      {
+        "y": 0.30252729322370897
+      }
+    ],
+    "data-b7cc989307f955d8b1a49f72a6ef0fd4": [
+      {
+        "Dobra": "01/05",
+        "dobra": "A",
+        "frac_P1": 0.01,
+        "precisao": 0.7368421052631579,
+        "recall": 0.04233870967741935
+      },
+      {
+        "Dobra": "01/05",
+        "dobra": "A",
+        "frac_P1": 0.02,
+        "precisao": 0.6403508771929824,
+        "recall": 0.07358870967741936
+      },
+      {
+        "Dobra": "01/05",
+        "dobra": "A",
+        "frac_P1": 0.03,
+        "precisao": 0.5964912280701754,
+        "recall": 0.1028225806451613
+      },
+      {
+        "Dobra": "01/05",
+        "dobra": "A",
+        "frac_P1": 0.05,
+        "precisao": 0.512280701754386,
+        "recall": 0.14717741935483872
+      },
+      {
+        "Dobra": "01/05",
+        "dobra": "A",
+        "frac_P1": 0.05475599669148056,
+        "precisao": 0.5,
+        "recall": 0.15725806451612903
+      },
+      {
+        "Dobra": "01/05",
+        "dobra": "A",
+        "frac_P1": 0.08,
+        "precisao": 0.4298245614035088,
+        "recall": 0.1975806451612903
+      },
+      {
+        "Dobra": "01/05",
+        "dobra": "A",
+        "frac_P1": 0.1,
+        "precisao": 0.37894736842105264,
+        "recall": 0.21774193548387097
+      },
+      {
+        "Dobra": "01/05",
+        "dobra": "A",
+        "frac_P1": 0.15,
+        "precisao": 0.3247663551401869,
+        "recall": 0.28024193548387094
+      },
+      {
+        "Dobra": "01/05",
+        "dobra": "A",
+        "frac_P1": 0.2,
+        "precisao": 0.3058720420683611,
+        "recall": 0.35181451612903225
+      },
+      {
+        "Dobra": "01/05",
+        "dobra": "A",
+        "frac_P1": 0.3,
+        "precisao": 0.2605140186915888,
+        "recall": 0.4495967741935484
+      },
+      {
+        "Dobra": "01/05",
+        "dobra": "A",
+        "frac_P1": 0.5,
+        "precisao": 0.22712933753943218,
+        "recall": 0.6532258064516129
+      },
+      {
+        "Dobra": "01/05",
+        "dobra": "A",
+        "frac_P1": 1.0,
+        "precisao": 0.17382162256877517,
+        "recall": 1.0
+      },
+      {
+        "Dobra": "01/06",
+        "dobra": "B",
+        "frac_P1": 0.01,
+        "precisao": 0.7142857142857143,
+        "recall": 0.041666666666666664
+      },
+      {
+        "Dobra": "01/06",
+        "dobra": "B",
+        "frac_P1": 0.02,
+        "precisao": 0.6071428571428571,
+        "recall": 0.07083333333333333
+      },
+      {
+        "Dobra": "01/06",
+        "dobra": "B",
+        "frac_P1": 0.03,
+        "precisao": 0.5833333333333334,
+        "recall": 0.10208333333333333
+      },
+      {
+        "Dobra": "01/06",
+        "dobra": "B",
+        "frac_P1": 0.05,
+        "precisao": 0.505338078291815,
+        "recall": 0.14791666666666667
+      },
+      {
+        "Dobra": "01/06",
+        "dobra": "B",
+        "frac_P1": 0.05475599669148056,
+        "precisao": 0.5032467532467533,
+        "recall": 0.16145833333333334
+      },
+      {
+        "Dobra": "01/06",
+        "dobra": "B",
+        "frac_P1": 0.08,
+        "precisao": 0.4533333333333333,
+        "recall": 0.2125
+      },
+      {
+        "Dobra": "01/06",
+        "dobra": "B",
+        "frac_P1": 0.1,
+        "precisao": 0.41637010676156583,
+        "recall": 0.24375
+      },
+      {
+        "Dobra": "01/06",
+        "dobra": "B",
+        "frac_P1": 0.15,
+        "precisao": 0.3499406880189798,
+        "recall": 0.3072916666666667
+      },
+      {
+        "Dobra": "01/06",
+        "dobra": "B",
+        "frac_P1": 0.2,
+        "precisao": 0.3164444444444444,
+        "recall": 0.37083333333333335
+      },
+      {
+        "Dobra": "01/06",
+        "dobra": "B",
+        "frac_P1": 0.3,
+        "precisao": 0.27919383521043273,
+        "recall": 0.490625
+      },
+      {
+        "Dobra": "01/06",
+        "dobra": "B",
+        "frac_P1": 0.5,
+        "precisao": 0.2292925702097405,
+        "recall": 0.671875
+      },
+      {
+        "Dobra": "01/06",
+        "dobra": "B",
+        "frac_P1": 1.0,
+        "precisao": 0.17063633131887665,
+        "recall": 1.0
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "dobra": "C",
+        "frac_P1": 0.01,
+        "precisao": 0.5427897189937493,
+        "recall": 0.03873867051092063
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "dobra": "C",
+        "frac_P1": 0.02,
+        "precisao": 0.36821280801701206,
+        "recall": 0.05469287315748949
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "dobra": "C",
+        "frac_P1": 0.03,
+        "precisao": 0.4300986481711104,
+        "recall": 0.09531520319461141
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "dobra": "C",
+        "frac_P1": 0.05,
+        "precisao": 0.4465237785538144,
+        "recall": 0.16540956550990216
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "dobra": "C",
+        "frac_P1": 0.05475599669148056,
+        "precisao": 0.4358549707499995,
+        "recall": 0.17638834915032023
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "dobra": "C",
+        "frac_P1": 0.08,
+        "precisao": 0.4351687792608836,
+        "recall": 0.25927408060838136
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "dobra": "C",
+        "frac_P1": 0.1,
+        "precisao": 0.40263844534197174,
+        "recall": 0.29836556927721264
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "dobra": "C",
+        "frac_P1": 0.15,
+        "precisao": 0.3456545324382917,
+        "recall": 0.38482968911110166
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "dobra": "C",
+        "frac_P1": 0.2,
+        "precisao": 0.2892427883500199,
+        "recall": 0.43033595747579256
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "dobra": "C",
+        "frac_P1": 0.3,
+        "precisao": 0.2330289274623308,
+        "recall": 0.5202411450067409
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "dobra": "C",
+        "frac_P1": 0.5,
+        "precisao": 0.19578911771992807,
+        "recall": 0.7296586732392467
+      },
+      {
+        "Dobra": "01/08 (controle)",
+        "dobra": "C",
+        "frac_P1": 1.0,
+        "precisao": 0.13415055965833564,
+        "recall": 1.0
+      }
+    ]
+  },
+  "height": 320,
+  "layer": [
+    {
+      "data": {
+        "name": "data-912b402da26e4d3dff5d7a2257669a72"
+      },
+      "encoding": {
+        "y": {
+          "field": "y",
+          "type": "quantitative"
+        }
+      },
+      "mark": {
+        "color": "#C43B15",
+        "strokeDash": [
+          4,
+          3
+        ],
+        "type": "rule"
+      }
+    },
+    {
+      "data": {
+        "name": "data-b7cc989307f955d8b1a49f72a6ef0fd4"
+      },
+      "encoding": {
+        "color": {
+          "field": "Dobra",
+          "legend": {
+            "orient": "top"
+          },
+          "scale": {
+            "range": [
+              "#3A5BD9",
+              "#00876A",
+              "#0D1B2A"
+            ]
+          },
+          "type": "nominal"
+        },
+        "x": {
+          "axis": {
+            "format": "%"
+          },
+          "field": "recall",
+          "title": "Recall no mensal",
+          "type": "quantitative"
+        },
+        "y": {
+          "axis": {
+            "format": "%"
+          },
+          "field": "precisao",
+          "title": "Precisão do topo",
+          "type": "quantitative"
+        }
+      },
+      "mark": {
+        "point": true,
+        "strokeWidth": 2,
+        "type": "line"
+      }
+    }
+  ],
+  "title": {
+    "subtitle": [
+      "Linha vermelha: precisão de break-even do cupom · cada ponto é um percentil do P1"
+    ],
+    "text": "No topo do mensal, a precisão fica acima do break-even do cupom"
+  },
+  "width": 360
+}

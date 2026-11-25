@@ -1,0 +1,202 @@
+{
+  "fonte": "notebooks/19_desafiante.py; validacao.tickets_em e com_tickets",
+  "modelo": {
+    "nome": "LightGBM + tickets de suporte + árvores por validação temporal interna",
+    "features_novas": [
+      "tickets_90d",
+      "tickets_cancelamento_90d",
+      "tickets_cobranca_90d"
+    ],
+    "regra_sem_vazamento": "tickets com aberto_em < corte, janela de 90 dias; status e resolução fora",
+    "categorias": "categoria do atendente (cancelamento, cobrança); rótulo humano com ruído, sem revisão"
+  },
+  "cobertura_tickets": [
+    {
+      "corte": "2026-02-01",
+      "com_ticket": 0.021129141311697092,
+      "com_cancelamento": 0.002281947261663286,
+      "com_cobranca": 0.004732927653820149,
+      "taxa_saida_com_cancelamento": 0.2222222222222222,
+      "taxa_saida_sem_ticket": 0.13477810395441203
+    },
+    {
+      "corte": "2026-03-01",
+      "com_ticket": 0.020274689339437543,
+      "com_cancelamento": 0.0013080444735120995,
+      "com_cobranca": 0.004986919555264879,
+      "taxa_saida_com_cancelamento": 0.1875,
+      "taxa_saida_sem_ticket": 0.1588785046728972
+    },
+    {
+      "corte": "2026-04-01",
+      "com_ticket": 0.0206286836935167,
+      "com_cancelamento": 0.001555337262606418,
+      "com_cobranca": 0.004092992796332679,
+      "taxa_saida_com_cancelamento": 0.3157894736842105,
+      "taxa_saida_sem_ticket": 0.1630725509862922
+    },
+    {
+      "corte": "2026-05-01",
+      "com_ticket": 0.021686946444830726,
+      "com_cancelamento": 0.001324393676020197,
+      "com_cobranca": 0.0047181524708219515,
+      "taxa_saida_com_cancelamento": 0.25,
+      "taxa_saida_sem_ticket": 0.15669684406464168
+    },
+    {
+      "corte": "2026-06-01",
+      "com_ticket": 0.07162557459256164,
+      "com_cancelamento": 0.006519013790221479,
+      "com_cobranca": 0.008608441287087338,
+      "taxa_saida_com_cancelamento": 0.1282051282051282,
+      "taxa_saida_sem_ticket": 0.14548073460568958
+    },
+    {
+      "corte": "2026-08-01",
+      "com_ticket": 0.08906570841889117,
+      "com_cancelamento": 0.009668035592060233,
+      "com_cobranca": 0.010181382614647502,
+      "taxa_saida_com_cancelamento": 0.10619469026548672,
+      "taxa_saida_sem_ticket": 0.11881281112050343
+    }
+  ],
+  "ajuste": {
+    "A": {
+      "validacao_interna": "2026-03-01",
+      "treino_interno": [
+        "2026-02-01"
+      ],
+      "melhor_iteracao": 377,
+      "n_arvores": 410
+    },
+    "B": {
+      "validacao_interna": "2026-04-01",
+      "treino_interno": [
+        "2026-02-01",
+        "2026-03-01"
+      ],
+      "melhor_iteracao": 365,
+      "n_arvores": 400
+    },
+    "C": {
+      "validacao_interna": "2026-06-01",
+      "treino_interno": [
+        "2026-02-01",
+        "2026-03-01",
+        "2026-04-01",
+        "2026-05-01"
+      ],
+      "melhor_iteracao": 924,
+      "n_arvores": 1020
+    },
+    "participacao_tickets_shap_C": 0.02077057803004818
+  },
+  "metricas": {
+    "auc_por_dobra": {
+      "A": {
+        "producao": 0.6502255818207561,
+        "desafiante": 0.6503323914928447
+      },
+      "B": {
+        "producao": 0.6744874863923656,
+        "desafiante": 0.6779818185757072
+      },
+      "C": {
+        "producao": 0.6884597589929677,
+        "desafiante": 0.687421703275102
+      }
+    },
+    "delta_auc_agregado": 0.0015278648055161606,
+    "delta_auc_ic": [
+      0.0003228391758364724,
+      0.003390602392080334
+    ],
+    "auc_agregado_producao": 0.6643119108665906,
+    "auc_agregado_desafiante": 0.6658397756721068
+  },
+  "lucro": {
+    "agregado": {
+      "delta_politica_v2_brl": -32.81534106008462,
+      "delta_politica_v2_ic": [
+        -133.174488719538,
+        87.4004356853716
+      ],
+      "delta_cupom_brl": -31.779192774274836,
+      "delta_cupom_ic": [
+        -132.07695434491072,
+        88.56650265855812
+      ],
+      "delta_escasso_brl": 112.93545306973901,
+      "delta_escasso_ic": [
+        -154.78428766519554,
+        422.8430155253059
+      ]
+    },
+    "por_dobra": {
+      "A": {
+        "producao": {
+          "politica_v2": 55626.177797582626,
+          "cupom": 1119.0151018118174,
+          "escasso": 10408.830828265074
+        },
+        "desafiante": {
+          "politica_v2": 55613.47540828696,
+          "cupom": 1106.787108236209,
+          "escasso": 10361.479235241613
+        },
+        "delta_politica_v2_ic": [
+          -194.93372378362602,
+          115.33723290755277
+        ],
+        "delta_escasso_ic": [
+          -420.0407694892484,
+          417.68687277283584
+        ]
+      },
+      "B": {
+        "producao": {
+          "politica_v2": 53383.872800507175,
+          "cupom": 1153.3461481733991,
+          "escasso": 12150.201590606353
+        },
+        "desafiante": {
+          "politica_v2": 53305.367866386834,
+          "cupom": 1077.7224605019182,
+          "escasso": 12477.445767655447
+        },
+        "delta_politica_v2_ic": [
+          -181.46672739033767,
+          148.87301504154328
+        ],
+        "delta_escasso_ic": [
+          -189.14786457841865,
+          757.3804480571262
+        ]
+      },
+      "C": {
+        "producao": {
+          "politica_v2": 39433.515435211,
+          "cupom": 769.2107672294788,
+          "escasso": 11053.519391306823
+        },
+        "desafiante": {
+          "politica_v2": 39532.0461118863,
+          "cupom": 862.0811388886842,
+          "escasso": 10916.933782916762
+        },
+        "delta_politica_v2_ic": [
+          -382.8804016451983,
+          403.1345894913957
+        ],
+        "delta_escasso_ic": [
+          -907.6670112172663,
+          900.740316813019
+        ]
+      }
+    },
+    "escala": "R$ por onda, reescalado para a carteira operada de 30/09"
+  },
+  "regra": "adota se Δ lucro da política v2 agregado tiver IC95% > 0 e o AUC agregado não piorar (pré-registrada)",
+  "adota": false,
+  "veredito": "MANTÉM o modelo de produção: Δ lucro da política v2 −R$ 33 por onda [IC95% −R$ 133; R$ 87], Δ AUC agregado 0,002 [0,000; 0,003]; no contato escasso, Δ R$ 113 [−R$ 155; R$ 423]. O ganho não passa da régua pré-registrada: os tickets cobrem poucos clientes e o ajuste de árvores não muda a ordem do topo o bastante para mudar o lucro."
+}

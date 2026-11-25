@@ -124,6 +124,8 @@ marimo run app/app.py                                      # app local
 | 15 | `15_roi_bootstrap` | ROI: valor de uma onda, fluxo de caixa, payback e bootstrap de P(lucro > 0) por cenário | `roi` |
 | 16 | `16_segmentos_risco` | Segmentação v3: persona → modalidade → tipo de corredor; faixa de risco, churn observado com IC, previsto × observado, segmentos como modelo ingênuo × LightGBM, teste das variáveis de esporte, ficha de intervenção por segmento | `segmentos` |
 | 17 | `17_politica_v2` | **S10, após a Aula 7:** "um score, três cortes" (cobertura por break-even, cupom pela fórmula t\*, WhatsApp e CS como testes top-N), validação na dobra, política ingênua × v2, matriz de payoff (Maximin, Laplace, Maximax, regret), experimentos com poder e ondas, ROI canônico (IA, cenários de reversão, sensibilidade, case v2, KPIs). Contrato das chaves: `docs/contrato_numeros_s10.md` | `threshold`, `politica_v2`, `payoff`, `experimentos_v2`, `roi_v2` |
+| 18 | `18_validacao_v2` | **S10 (1.1b):** três dobras fora do tempo (01/05, 01/06, 01/08 controle) com agregado pré-registrado; baselines só calendário e logística; calibração Platt k → k+1 e gatilho de recalibração; cupom e cobertura por dobra (matriz em R$, ROC, precisão × recall); SHAP agrupado; perfis de erro; os 3 clientes reais | `validacao`, `clientes` |
+| 19 | `19_desafiante` | **S10 (1.1c):** desafiante com tickets de suporte e ajuste temporal, julgado pelo lucro da política v2 nas dobras (regra pré-registrada) | `desafiante` |
 
 `tools/resultados_s10.py` não é notebook, mas grava a seção `plano_s10` (filas, KPIs e `plano_s10.segmentos`: oferta, E1 e holdout por segmento, ponta da fila).
 
@@ -139,6 +141,8 @@ marimo run app/app.py                                      # app local
 | `src/vitaliza/politica.py` | Regra π: ganho, corte no pico, canal, braços dos experimentos por hash, orçamento |
 | `src/vitaliza/roi.py` | P&L em dois blocos (política − aprendizado), fluxo de caixa e bootstrap |
 | `src/vitaliza/politica_v2.py` | Política v2 da S10: LTV e valor de reter, break-evens (p\*_cob, t\*, canais), cortes por percentil e métricas por dobra, matriz de payoff e critérios, poder/MDE/gate e ondas, regra por cliente (`decidir_v2`); o bloco "v2" de `roi.py` é a conta canônica do ROI |
+| `src/vitaliza/validacao.py` | Dobras fora do tempo (`DOBRAS`, `cortes_de_treino`, `dados_dobra`), agregado pré-registrado, viés de calibração, SHAP agrupado, fases do tempo de casa, lucro da política por linha e as features de tickets do desafiante |
+| `tools/regerar_score_30_09.py` | Regera `score_30_09.parquet` e `features_30_09.parquet` com o modelo de produção gravado, sem retreinar (p idêntico ao da carteira) |
 | `src/vitaliza/mensagens.py` | Prompt (com o segmento e o gancho como contexto que nunca se cita), guardrails determinísticos (inclusive nomes de segmento), Jev verificador, fallback de template, pré-geração |
 | `src/vitaliza/campaign.py` | Efeito contra o controle com IC95%, teste z e correção de Holm |
 | `src/vitaliza/segmentos.py` | Segmentação v3: modalidade principal e perfil de corrida por corte (`esporte_em`), regra de atribuição (`atribuir`), ficha de intervenção por segmento (`FICHA`) |
