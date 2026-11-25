@@ -33,15 +33,16 @@ def legenda(pg, texto: str, espera_ms: int) -> None:
 
 
 def rolar(pg, px: int, passos: int = 6, ms: int = 450) -> None:
+    pg.mouse.move(1880, 600)  # fora do canvas 3D, que captura a roda do mouse
     for _ in range(passos):
         pg.mouse.wheel(0, px // passos)
         pg.wait_for_timeout(ms)
 
 
 def aba(pg, nome: str) -> None:
-    pg.get_by_text(nome, exact=False).first.click()
+    pg.get_by_role("tab", name=nome).click()
     pg.wait_for_timeout(1800)
-    pg.mouse.move(720, 450)
+    pg.mouse.move(1880, 600)
     pg.evaluate("window.scrollTo({top:0,behavior:'instant'})")
 
 
@@ -53,7 +54,7 @@ def main() -> None:
     a = ap.parse_args()
     with tempfile.TemporaryDirectory() as tmp, sync_playwright() as p:
         b = p.chromium.launch(args=["--use-angle=d3d11", "--ignore-gpu-blocklist"])
-        ctx = b.new_context(viewport={"width": 1440, "height": 810}, record_video_dir=tmp,
+        ctx = b.new_context(viewport={"width": 1920, "height": 1080}, record_video_dir=tmp,
                             record_video_size={"width": 1920, "height": 1080}, device_scale_factor=1)
         pg = ctx.new_page()
         pg.goto(a.url)
@@ -64,14 +65,14 @@ def main() -> None:
         rolar(pg, 900, 6, 700)
         legenda(pg, "Cada ponto é um assinante. O score ordena; a regra econômica decide a ação de cada um.", 7000)
         rolar(pg, 900, 6, 700)
-        aba(pg, "Ficha do cliente")
+        aba(pg, "2 · Ficha do cliente")
         legenda(pg, "2 · Ficha do cliente: o modelo roda ao vivo sobre um cliente e explica o risco em linguagem simples.", 7000)
         rolar(pg, 700, 5, 700)
         legenda(pg, "O prompt é montado na tela: briefing do segmento + score + variáveis do cliente + oferta + guardrails.", 8000)
         rolar(pg, 900, 6, 700)
         legenda(pg, "A mensagem gerada passa por checagens automáticas antes de ir ao cliente.", 7000)
         rolar(pg, 700, 5, 600)
-        aba(pg, "O corte")
+        aba(pg, "3 · O corte")
         legenda(pg, "3 · O corte: mover o limiar do cupom muda precisão, recall, % de ativos acima do corte e lucro.", 6000)
         sl = pg.locator(".vzc-range").first
         if sl.count():
@@ -86,10 +87,10 @@ def main() -> None:
                 pg.mouse.up()
         legenda(pg, "Na cobertura (barata) pesa o recall; no cupom (caro) pesa a precisão. O corte sai do preço do erro.", 7000)
         rolar(pg, 900, 6, 700)
-        aba(pg, "O modelo")
+        aba(pg, "4 · O modelo")
         legenda(pg, "4 · O modelo: validação em dobras fora do tempo, contra baselines, com calibração, SHAP e análise de erros.", 7000)
         rolar(pg, 1400, 8, 700)
-        aba(pg, "ROI")
+        aba(pg, "5 · ROI")
         legenda(pg, "5 · ROI: só conta a receita incremental. Custos de oferta, canal, IA e projeto entram na conta.", 7000)
         rolar(pg, 1400, 8, 700)
         legenda(pg, "KPIs com meta e gatilho; experimentos com holdout decidem antes de escalar.", 6000)
