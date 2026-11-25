@@ -39,7 +39,7 @@ function reguaPalco(idRot, OX, OY, JW, JH, o = {}) {
   const brl = v => `${v < 0 ? '−' : '+'}R$ ${Math.abs(v) >= 1000 ? fmt(Math.abs(v) / 1000, 1) + ' mil' : fmt(Math.abs(v))}`;
   // rótulos: os dois cortes fixos no canto livre da janela; o do cupom acompanha o vidro
   const R1 = R(`<span class="kk">Corte 1 · score ≥ ${fmt(k.p_star_P1, 3)}</span><span class="nn" style="color:var(--p-vital)">${fmt(k.desafio)}</span><span class="d">recebem o desafio grátis</span><small>errar aqui custa R$ ${fmt(k.fp_cob, 2)}</small>`, 'rot4');
-  const R3 = R(`<span class="kk">Corte 3 · contexto</span><span class="nn" style="color:var(--p-pulso)">${fmt(k.quietos)}</span><span class="d">anuais parados em silêncio</span><small>da raia de ${fmt(k.quietos + k.parado_hold)}, ${fmt(k.parado_hold)} estão no holdout</small>`, 'rot4');
+  const R3 = R(`<span class="kk">Silêncio · contexto</span><span class="nn" style="color:var(--p-pulso)">${fmt(k.quietos)}</span><span class="d">anuais parados em silêncio</span><small>da raia de ${fmt(k.quietos + k.parado_hold)}, ${fmt(k.parado_hold)} estão no holdout</small>`, 'rot4');
   R1.style.transform = 'translate(36px,26px)'; R3.style.transform = 'translate(36px,184px)';
   const R2 = {el: R(`<span class="kk">Corte 2 · t* = ${fmt(k.t_star, 2)}</span><span class="nn"><span class="sol" data-cup>${fmt(k.cupom)}</span></span><span class="d">do mensal entram<br>no teste do cupom</span><small>errar aqui queima R$ ${fmt(k.fp_cupom, 2)}</small>`, 'rot4'), p: new THREE.Vector3(xw(k.t_star) + 3.5, 33, 6)};
   const LE = {el: R('', 'leit'), p: new THREE.Vector3()}, CT = {el: R('lucro do cupom por ciclo', 'eixo-r'), p: new THREE.Vector3(xw(.62), Y0 + 2.6, ZL[0])}, ZT = {el: R('lucro = 0', 'eixo-r'), p: new THREE.Vector3(xw(TMIN), Y0, ZL[0])};

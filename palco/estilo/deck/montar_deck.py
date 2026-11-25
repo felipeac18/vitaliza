@@ -57,6 +57,13 @@ def derivadas_board():
     assert abs(N["deriv.board.saidas_mes_jun_set"] / 3 - N["deriv.saidas_site_mes"]) < 3, "site = 1/3 das saídas de jun–set"
     N["deriv.board.churn_delta"] = N["base.churn_medio_2026"] - N["base.churn_medio_2025"]
     N["deriv.board.canal_fio"] = {"email": "e-mail"}.get(N["msg_fio.prompt.canal"], N["msg_fio.prompt.canal"])
+    # contatos por mês: truncado (5.692), a mesma regra do Excel e do app (o ciclo de 60 dias tem 11.385)
+    N["deriv.board.contatados_mes_trunc"] = int(N["roi_v2.regime.contatados_mes"])
+    # nota do s4: manchete 48,8% nas três dobras, com a dobra 01/08 rotulada e sem chave crua
+    pc = lambda x: f"{x*100:.1f}".replace(".", ",") + "%"
+    _t = N["politica_v2.tese"]; _a = "a precisão é 50,5% contra 30,3% de break-even (estável nas três dobras: validacao.cupom_dobras)"
+    assert _a in _t, "texto da tese mudou: revisar a nota do s4"
+    N["deriv.board.tese"] = _t.replace(_a, f"a precisão é {pc(N['validacao.precisao_cupom.manchete'])} nas três dobras ({pc(N['validacao.precisao_cupom.dobra_01_08_controle'])} na dobra 01/08), contra {pc(N['validacao.precisao_cupom.break_even'])} de break-even")
     derivadas_comuns()
     assert N["validacao.calibracao.gatilho.dispararia_nas_dobras"] is True, "o texto do risco 4 do s6 diz que o gatilho já dispararia"
     soma = N["threshold.cobertura.clientes_ciclo"] + N["politica_v2.quem_fica_de_fora.R_email_E4"] + N["deriv.fora_total"]

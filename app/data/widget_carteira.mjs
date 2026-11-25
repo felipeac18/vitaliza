@@ -706,8 +706,9 @@ const W3 = (function () {
     };
     const hex = (c) => '#' + c.map((v) => Math.round(v * 255).toString(16).padStart(2, '0')).join('');
     const legHTML = {}; for (const id in LEG) legHTML[id] = LEG[id].map(([g, c, p]) => `<div class="vzp-it"><i class="${g === 'silencio' ? 'anel' : ''}" style="--c:${hex(c)}"></i><span>${(['r', 'rc', 'pnc', 'nao'].includes(g) ? null : ((TX.grupos_por_passo || {})[id] || {})[g]) || (TX.grupos || {})[g] || g}</span><b>${fmt(conta(p))}</b></div>`).join('');
-    const ancoras = [['mensal', X0 + 0.5 * ESC, 2, Z[0] + 10], ['anual', X0 + 0.5 * ESC, 2, Z[1] - 8], ['sem score', X0 - 50, 36, 0], ['score →', X0 + 0.62 * ESC, -2, Z[0] + 20]];
-    lab.innerHTML = ancoras.map((a) => `<div class="vzp-rot on" data-a="${a[0]}">${a[0]}</div>`).join('');
+    const RG = TX.regua, ancoras = [['mensal', X0 - 7, 2, Z[0], 'mensal', 'fileira'], ['anual', X0 - 7, 2, Z[1], 'anual', 'fileira'], ['sem score', X0 - 50, 36, 0, 'sem score', ''],
+      ['score', X0 + 0.45 * ESC, -1, Z[0] + 18, 'score →', 'eixo']].concat(RG ? [['tcob', X0 + RG.cob * ESC, -1, Z[0] + 9, RG.cob_txt + ' · desafio', 'marca cob'], ['tcup', X0 + RG.cup * ESC, -1, Z[0] + 9, RG.cup_txt + ' · cupom', 'marca cup']] : []);
+    lab.innerHTML = ancoras.map((a) => `<div class="vzp-rot on ${a[5]}" data-a="${a[0]}">${a[4]}</div>`).join('');
     function rotular() {
       const w = stage.clientWidth, h = stage.clientHeight;
       ancoras.forEach((a) => { const e = lab.querySelector(`[data-a="${a[0]}"]`), p = mundo.projetar(new T.Vector3(a[1], a[2], a[3])); e.style.left = (p.x / 1920 * w).toFixed(0) + 'px'; e.style.top = (p.y / 1080 * h).toFixed(0) + 'px'; });
