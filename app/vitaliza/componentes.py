@@ -109,7 +109,8 @@ def precisao_variantes(R: dict) -> dict:
     return {"canonica": pc.get("manchete", ag), "fonte_canonica": "média das três dobras, ponderada pelas saídas",
             "frase_oficial": pc.get("frase_oficial"), "esperada_carteira": pc.get("esperada_carteira_30_09"),
             "dobra_controle": pc.get("dobra_01_08_controle", V["cupom_dobras"]["por_dobra"][-1]["precisao"]),
-            "politica_C": cup["validacao_arena"]["precisao"], "break_even": cup["precisao_break_even"]}
+            "politica_C": cup["validacao_arena"]["precisao"], "break_even": cup["precisao_break_even"],
+            "meta_escalar": next((k["meta"] for k in R["roi_v2"].get("kpis", []) if k["kpi"].startswith("Precisão do cupom")), None)}
 
 
 def frase_precisao(R: dict) -> str:
@@ -117,7 +118,10 @@ def frase_precisao(R: dict) -> str:
     p = precisao_variantes(R)
     f = lambda v: f"{v * 100:.1f}".replace(".", ",") + "%"  # noqa: E731
     if p["frase_oficial"]:
-        return p["frase_oficial"]
+        t = p["frase_oficial"]
+        if p.get("meta_escalar") is not None:
+            t = t.replace("(é a meta do KPI)", f"(é o valor esperado do KPI; a meta para escalar é {f(p['meta_escalar'])})")
+        return t
     return (f'A precisão acima do corte do cupom tem mais de uma leitura, todas acima do ponto de equilíbrio de {f(p["break_even"])}: '
             f'<b>{f(p["canonica"])}</b> é a de referência ({p["fonte_canonica"]}); {f(p["politica_C"])} é a da política na dobra 01/08 (controle), que a aba 3 usa, e '
             f'{f(p["dobra_controle"])} é a mesma dobra recalculada no pré-registro das dobras: duas contas da mesma amostra pequena, com ponderação própria.')

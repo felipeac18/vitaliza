@@ -81,6 +81,8 @@ def fmt(valor, f: str) -> str:
     if f == "janela":
         m = re.search(r"(\d\d/\d\d) a (\d\d/\d\d)", str(valor))
         return f"{m.group(1)} a {m.group(2)}"
+    if f == "txt2":  # "baixo: o lucro..." -> "baixo, porque o lucro..."
+        return corrigir_texto(str(valor)).replace(": ", ", porque ", 1)
     if f == "len":
         return str(len(valor))
     if f == "simnao":

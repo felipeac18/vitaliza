@@ -1,7 +1,7 @@
 """Prompt dinâmico: junta segmento, score e variáveis do cliente com a oferta e os guardrails, e o mostra em blocos coloridos.
 
 O texto enviado à API é o de `mensagens.montar_prompt` (o mesmo do lote), com o `contexto_modelo` ampliado com o score e o
-percentil. As mensagens pré-geradas usaram a faixa de risco no lugar do número; a geração ao vivo já leva o score.
+percentil. As mensagens pré-geradas v2 e a geração ao vivo levam esse mesmo contexto, com o score e o percentil.
 """
 import json
 

@@ -161,3 +161,25 @@ def test_drivers_com_veredito_e_natureza():
     assert set(d["por_segmento"]) == {"estudio", "pedal", "corrida_prova"}
     for k, x in d["por_segmento"].items():
         assert x["veredito"] in {"confirma", "refuta", "inconclusivo"} and "correlacional" in x["natureza"], k
+
+
+@pytest.mark.sem_dados
+def test_numeros_canonicos_batem_com_as_fontes():
+    q, k = RES["segmentos"]["quadrante_canonico"], RES["canonicos"]
+    vocab = {"Proteger", "Priorizar", "Manter", "Monitorar", "Não acordar", "A validar"}
+    assert len(q["lista"]) == 11 and all(r["quadrante_canonico"] in vocab for r in q["lista"])
+    for r in q["lista"]:
+        if r["zona"] is None:
+            alto_r, alto_v = r["lift"] >= 1, r["valor_em_risco_por_pessoa_brl"] >= q["criterio"]["valor_por_pessoa_carteira_brl"]
+            assert r["quadrante_canonico"] == {(True, True): "Priorizar", (True, False): "Monitorar",
+                                               (False, True): "Proteger", (False, False): "Manter"}[(alto_r, alto_v)]
+    assert k["ltv"]["manchete_brl"] == pytest.approx(RES["threshold"]["ltv"]["mensal_mix_brl"])
+    assert k["ltv"]["ltv_cac"] == pytest.approx(k["ltv"]["manchete_brl"] / k["ltv"]["cac_brl"])
+    tr = {f"{t['de']}->{t['para']}": t for t in RES["validacao"]["calibracao"]["transferencias"]}
+    assert k["vies_calibracao"]["manchete_pp"] == pytest.approx(tr["B->C"]["vies_pp_platt_k"])
+    tv = k["travas_genai"]
+    assert tv["total_checagens"] == tv["deterministicas"] + tv["verificador_llm"]
+    rp = k["custo_reposicao"]
+    assert rp["manchete_brl_mes"] == pytest.approx(RES["roi_v2"]["dimensionamento"]["saidas_mes_2026"] * rp["cac_brl"])
+    tor = {t["premissa"]: t for t in RES["roi_v2"]["sensibilidade"]}
+    assert k["sensibilidade_phi"]["mensal_025_brl"] == pytest.approx(tor["Persistência φ do mensal [H]"]["lucro_baixo_brl"])

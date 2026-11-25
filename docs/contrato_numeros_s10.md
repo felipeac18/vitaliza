@@ -1,5 +1,6 @@
 # Contrato de números da S10 · núcleo de decisão v2 (tarefa 1.1a)
 
+> Versão 5 · 25/11/2026 (v5: números canônicos da revisão final, notebook 21)
 > Versão 4 · 25/11/2026 (v1: 1.1a; v2: 1.1b/1.1c; v3: revisão independente — ciclo de 60 dias, regime mensal, tese, bases de %;
 > v4: bancas de Negócios e Tecnologia — score sem lesão, E5, oferta anual, KPIs, payback do projeto, drivers, precisão canônica) · dono: cientista de dados (1.1a). Gravado por `notebooks/17_politica_v2.py` em
 > `outputs/results.json` (via `outputs/results/<seção>.json` + `viz.merge_results`). Conta em `src/vitaliza/politica_v2.py`
@@ -147,6 +148,16 @@
 | `drivers.*` | drivers testáveis hoje (Estúdio, Ciclista, Corredor de prova): teste, efeito, IC, veredito, natureza | Plano |
 | `genai_v2.regeracao_gancho` | regeração dirigida pelo guardrail do gancho do segmento | model card, app |
 | `roi_v2.kpis[*].criterio_meta`, `roi_v2.kpis_regra` | meta = alvo para ESCALAR com critério escrito (em geral ROI do ciclo ≥ 2×), distinta do esperado e do gatilho; inclui o KPI de mensagens que caem no template (pausa o lote) | Deck s5–s6, Plano, app |
+
+## Números canônicos (v5 · revisão final): `notebooks/21_canonicos.py`
+| Chave | O que é (citar só esta; variantes com o nome) | Consumidores |
+|---|---|---|
+| `segmentos.quadrante_canonico` | quadrante A7 de cada segmento: risco = lift (alto se ≥ 1), valor = R$ em risco por pessoa (alto se ≥ o da carteira); "Não acordar" substitui o quadrante se ≥ 50% parados; marcador "a validar" se < 400 pagantes; lift, R$ em risco total e por pessoa, contatados e não perturbe da v2; frase "R$ em risco acompanha o risco?" | Deck s2, Plano, app |
+| `canonicos.ltv` | LTV de manchete (mensal, mix da base, 12 meses) e LTV/CAC; variantes nomeadas (canal, carteira, anual, churn de 2025, case v2) | Deck s1/s5, Plano, Excel |
+| `canonicos.vies_calibracao` | viés de manchete (Platt k → k+1, 01/06 → 01/08) e variantes nomeadas (Platt do treino no backtest, mensal) + frase | Deck s6, model card |
+| `canonicos.travas_genai` | nº de checagens da mensagem (determinísticas + verificador), lista e frase | Deck, model card, app |
+| `canonicos.custo_reposicao` | R$/mês para repor quem sai = saídas/mês (média jan–set/2026) × CAC; variante ativos × churn × CAC | Deck s1, Plano |
+| `canonicos.sensibilidade_phi` | lucro do ciclo com φ do mensal = 0,25 (fonte: tornado) e regra de arredondamento | Deck anexo, Excel |
 
 ## Chaves obrigatórias (conferidas pelo teste)
 ```chaves-obrigatorias
@@ -339,6 +350,12 @@ validacao.custo_lgpd_sem_lesao
 drivers.por_segmento
 drivers.resumo
 genai_v2.regeracao_gancho
+segmentos.quadrante_canonico
+canonicos.ltv
+canonicos.vies_calibracao
+canonicos.travas_genai
+canonicos.custo_reposicao
+canonicos.sensibilidade_phi
 clientes.lista
 clientes.criterio
 desafiante.modelo

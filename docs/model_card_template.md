@@ -47,7 +47,7 @@ O texto entra como **variável** (regex sobre o onboarding), com regra pré-regi
 
 - **Produção:** LightGBM, {{backtest.lgbm_n_arvores|n0}} árvores (hiperparâmetros congelados do backtest), com Platt refeito no controle de 31/07 para o horizonte de 60 dias.
 - **Baseline 1, só calendário:** o mesmo LightGBM com tempo de casa, dias até a renovação e plano; é a régua do que o comportamento acrescenta. **Baseline 2:** logística com todas as variáveis.
-- **LLM como motor de risco:** em {{torneio_risco.arena_n|n0}} clientes, LLMs zero-shot tiveram AUC de {{torneio_risco.placar.jev.auc_cru|n2}} a {{torneio_risco.placar.haiku.auc_cru|n2}}, contra {{torneio_risco.placar.lgbm.auc_cru|n2}} do LightGBM. Nenhum entra no score.
+- **LLM como motor de risco:** em {{torneio_risco.arena_n|n0}} clientes, LLMs zero-shot tiveram AUC de {{torneio_risco.placar.jev.auc_cru|n2}} a {{torneio_risco.placar.haiku.auc_cru|n2}}, contra {{torneio_risco.placar.lgbm.auc_cru|n2}} do LightGBM. Nenhum entra no score. **Três AUCs, três amostras:** {{validacao.agregado.lgbm.auc|n3}} é o agregado das 3 dobras fora do tempo (a manchete); {{validacao.metricas.lgbm.C.auc|n3}} é só a dobra 01/08 (controle inteiro, com IPW); {{torneio_risco.placar.lgbm.auc_cru|n2}} é o AUC cru numa amostra de {{torneio_risco.arena_n|n0}} clientes do torneio, sem o peso das dobras. São medidas do mesmo modelo em populações diferentes, não resultados concorrentes.
 
 ## 5. Validação temporal (3 dobras)
 
@@ -91,7 +91,7 @@ Na cobertura o recall é {{threshold.cobertura.recall|p0}} **por construção** 
 | Ligação do CS (300/mês) | **Precisão** | R$ {{threshold.canais.cs.custo_brl|n0}} por ligação | topo 300 | {{threshold.canais.cs.precisao|p1}} {{threshold.canais.cs.precisao_ic|icp1}} contra {{threshold.canais.cs.p_star_se_uplift_desafio|p1}} necessários: **não paga hoje**, vira teste |
 | WhatsApp (1.500/mês) | Precisão | R$ {{threshold.canais.whatsapp.custo_brl|n2}} por mensagem | 1.500 seguintes | {{threshold.canais.whatsapp.precisao|p1}} contra {{threshold.canais.whatsapp.p_star_se_uplift_desafio|p1}}: pagaria **se** o efeito existir; nunca medido |
 
-**Precisão canônica do cupom.** {{validacao.precisao_cupom.frase_oficial|txt}} A "{{validacao.cupom_dobras.por_dobra.2.nome|txt}}" é a dobra C, com só {{validacao.cupom_dobras.por_dobra.2.n_linhas|n0}} linhas no topo; por isso a manchete é a média das três dobras e não a melhor delas. O cupom para todo o mensal perde {{politica_v2.comparacao.carteira.ingenua_menos_so_estrato_brl|brlabs}} por ciclo contra a regra de estrato.
+**Precisão canônica do cupom.** A precisão é {{validacao.precisao_cupom.manchete|p1}} {{validacao.precisao_cupom.manchete_ic|icp1}}, média das três dobras fora do tempo ponderada pelas saídas: {{validacao.precisao_cupom.dobra_01_05|p1}} em 01/05, {{validacao.precisao_cupom.dobra_01_06|p1}} em 01/06 e {{validacao.precisao_cupom.dobra_01_08_controle|p1}} em 01/08 (controle), todas acima do break-even de {{validacao.precisao_cupom.break_even|p1}}. Na carteira de 30/09, o score calibrado **prevê** {{validacao.precisao_cupom.esperada_carteira_30_09|p1}} para o mesmo topo (valor esperado); a **meta** do KPI para escalar o cupom é {{roi_v2.kpis.6.meta|p1}}. A "{{validacao.cupom_dobras.por_dobra.2.nome|txt}}" é a dobra C, com só {{validacao.cupom_dobras.por_dobra.2.n_linhas|n0}} linhas no topo; por isso a manchete é a média das três dobras e não a melhor delas. O cupom para todo o mensal perde {{politica_v2.comparacao.carteira.ingenua_menos_so_estrato_brl|brlabs}} por ciclo contra a regra de estrato.
 
 ## 8. Calibração (k → k+1) e gatilho
 
@@ -135,7 +135,7 @@ Um só desafiante, definido antes: o mesmo LightGBM com 3 variáveis dos tickets
 
 {{@desafiante}}
 
-**Veredito:** {{desafiante.veredito|txt}} Só {{desafiante.cobertura_tickets.0.com_ticket|p1}} dos clientes do primeiro corte têm ticket. Limite do critério: {{desafiante.poder_do_criterio|txt}}.
+**Veredito:** {{desafiante.veredito|txt}} Só {{desafiante.cobertura_tickets.0.com_ticket|p1}} dos clientes do primeiro corte têm ticket. Poder do critério {{desafiante.poder_do_criterio|txt2}}.
 
 ## 12. GenAI: prompt dinâmico, guardrails, verificação e custo
 
@@ -150,24 +150,22 @@ Um só desafiante, definido antes: o mesmo LightGBM com 3 variáveis dos tickets
 
 ## 13. Ética e LGPD
 
-- **Saúde fora do score e fora do texto.** A lesão em posts saiu do modelo (decisão 107) e o guardrail impede qualquer menção a saúde na mensagem. A pausa de até 60 dias é opção de **autoatendimento**: quem a pede declara o motivo (base: consentimento); o post de lesão não escolhe quem a recebe. É hipótese [H] não testada ({{politica_v2.oferta_pausa_lesao.status|txt}}).
+- **Saúde fora do score e fora do texto.** A lesão em posts saiu do modelo (decisão 107) e o guardrail impede qualquer menção a saúde na mensagem. A pausa de até 60 dias é opção de **autoatendimento**: quem a pede declara o motivo (base: consentimento); o post de lesão não escolhe quem a recebe. Status: {{politica_v2.oferta_pausa_lesao.status|txt}}.
 - **Idade e gênero não decidem.** Sexo e nascimento ficam fora do modelo; a oferta não varia por canal de cobrança (pode carregar renda [H]).
-- **"Não perturbe" também é ética:** o anual parado reage mal a qualquer mensagem (+{{campanha.anual_ligado_parado_qualquer.efeito|pp1}} p.p. de desligamento); a política o deixa quieto.
+- **"Não perturbe" também é ética:** o anual parado reage mal a qualquer mensagem (+{{campanha.anual_ligado_parado_qualquer.efeito|pp1}} de desligamento); a política o deixa quieto.
 - **Sem efeito adverso.** Nenhum preço, crédito ou elegibilidade usa o score. Cupom só opt-in, no máximo 1 vez a cada 12 meses, em experimento com guardrail de dano.
 - **Privacidade.** Fichas enviadas aos LLMs são tipadas e **sem identificadores**; chamadas com retenção zero e sem treino nos dados; dados brutos fora do repositório.
 
 ## 14. Limitações honestas
 
-1. **Poder moderado.** AUC {{validacao.agregado.lgbm.auc|n3}}: ordena, não prevê com segurança cada pessoa. A dobra C tem {{validacao.dobras.C.n|n0}} pessoas e {{validacao.dobras.C.n_pos|n0}} saídas; o cupom nela tem {{validacao.cupom_dobras.por_dobra.2.n_linhas|n0}} linhas.
-2. **Calendário domina:** diz quando, não por quê.
-3. **Calibração derivou** até {{validacao.calibracao.gatilho.vies_k_k1_max_observado_pp|n1}} p.p.; o primeiro rótulo limpo do holdout é a prova real. Na carteira de 30/09 o score prevê {{validacao.precisao_cupom.esperada_carteira_30_09|p1}} de precisão no topo (meta do KPI), abaixo da manchete histórica.
-4. **Uplift por pessoa não existe.** "Risco em nível" e a persistência φ = {{threshold.valor_reter.phi|n1}} são [H]; só o E1 confirma o cupom.
-5. **Cupom, WhatsApp e CS não foram testados** no P1/P2; rótulo de 60 dias e uplift de 51 (φ cobre a diferença [H]); a dobra B é levemente otimista.
-5. **Cupom, WhatsApp e CS não foram testados** no P1/P2; o custo desses canais é aprendizado.
-6. **Janelas diferentes:** rótulo de 60 dias, uplift da campanha de 51; φ cobre a diferença [H].
-7. **Uma só coorte de teste de 2026**; a dobra B é levemente otimista; `relogio_conectado` é do cadastro atual.
-6. **Extração do onboarding por regex:** {{extracao_torneio.acerto.regex.linha_inteira|p0}} da linha inteira {{extracao_torneio.linha_inteira_ic_wilson.regex|icp1}} em {{extracao_torneio.n|n0}} casos, contra uma **referência gerada por IA, com conferência humana pendente**.
-7. **GenAI sem juiz independente:** o verificador é um LLM leve e não discrimina; a qualidade vem de guardrails e amostra.
+1. **Poder moderado.** O score ordena, não prevê com segurança cada pessoa. A dobra C é pequena ({{validacao.dobras.C.n|n0}} pessoas, {{validacao.dobras.C.n_pos|n0}} saídas; o cupom nela tem {{validacao.cupom_dobras.por_dobra.2.n_linhas|n0}} linhas).
+2. **Precisão na carteira de 30/09.** O score calibrado prevê {{validacao.precisao_cupom.esperada_carteira_30_09|p1}} para o topo do cupom, abaixo da manchete histórica; a meta para escalar o cupom é {{roi_v2.kpis.6.meta|p1}} (1,5 × break-even) e só o E1 diz se ela é atingida.
+3. **Uplift por pessoa não existe.** "Risco em nível" e a persistência φ = {{threshold.valor_reter.phi|n1}} são [H]; cupom, WhatsApp e CS não foram testados no P1/P2, e o custo desses canais é aprendizado.
+4. **Janelas e dobras.** Rótulo de 60 dias contra uplift de 51 (φ cobre a diferença [H]); a dobra B é levemente otimista.
+5. **Extração do onboarding por regex:** {{extracao_torneio.acerto.regex.linha_inteira|p0}} da linha inteira {{extracao_torneio.linha_inteira_ic_wilson.regex|icp1}} em {{extracao_torneio.n|n0}} casos, contra uma **referência gerada por IA, com conferência humana pendente**.
+6. **GenAI sem juiz independente:** o verificador é um LLM leve e não discrimina; a qualidade vem de guardrails e amostra.
+
+O domínio do calendário (seção 9) e a deriva de calibração (seção 8) são limitações do modelo e já estão tratadas nessas seções.
 
 ## 15. Monitoramento: "modelo é foto, não filme"
 

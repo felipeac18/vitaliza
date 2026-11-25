@@ -52,7 +52,7 @@ O texto entra como **variável** (regex sobre o onboarding), com regra pré-regi
 
 - **Produção:** LightGBM, 470 árvores (hiperparâmetros congelados do backtest), com Platt refeito no controle de 31/07 para o horizonte de 60 dias.
 - **Baseline 1, só calendário:** o mesmo LightGBM com tempo de casa, dias até a renovação e plano; é a régua do que o comportamento acrescenta. **Baseline 2:** logística com todas as variáveis.
-- **LLM como motor de risco:** em 2.000 clientes, LLMs zero-shot tiveram AUC de 0,54 a 0,56, contra 0,70 do LightGBM. Nenhum entra no score.
+- **LLM como motor de risco:** em 2.000 clientes, LLMs zero-shot tiveram AUC de 0,54 a 0,56, contra 0,70 do LightGBM. Nenhum entra no score. **Três AUCs, três amostras:** 0,663 é o agregado das 3 dobras fora do tempo (a manchete); 0,687 é só a dobra 01/08 (controle inteiro, com IPW); 0,70 é o AUC cru numa amostra de 2.000 clientes do torneio, sem o peso das dobras. São medidas do mesmo modelo em populações diferentes, não resultados concorrentes.
 
 ## 5. Validação temporal (3 dobras)
 
@@ -116,7 +116,7 @@ Na cobertura o recall é 100% **por construção** (quase todo ativo é contatad
 | Ligação do CS (300/mês) | **Precisão** | R$ 18 por ligação | topo 300 | 48,5% [36,7%; 59,0%] contra 55,2% necessários: **não paga hoje**, vira teste |
 | WhatsApp (1.500/mês) | Precisão | R$ 0,40 por mensagem | 1.500 seguintes | 18,1% contra 2,6%: pagaria **se** o efeito existir; nunca medido |
 
-**Precisão canônica do cupom.** A precisão do cupom é 48,8% (média das três dobras fora do tempo, ponderada pelas saídas; IC95% 44,6% a 52,4%). Por dobra: 46,5% em 01/05, 50,8% em 01/06 e 50,5% em 01/08 (controle). Na carteira de 30/09, o score calibrado prevê 43,7% para o mesmo topo (é a meta do KPI). Todas ficam acima do break-even de 30,3%. A "01/08 (controle)" é a dobra C, com só 70 linhas no topo; por isso a manchete é a média das três dobras e não a melhor delas. O cupom para todo o mensal perde R$ 16.716 por ciclo contra a regra de estrato.
+**Precisão canônica do cupom.** A precisão é 48,8% [44,6%; 52,4%], média das três dobras fora do tempo ponderada pelas saídas: 46,5% em 01/05, 50,8% em 01/06 e 50,5% em 01/08 (controle), todas acima do break-even de 30,3%. Na carteira de 30/09, o score calibrado **prevê** 43,7% para o mesmo topo (valor esperado); a **meta** do KPI para escalar o cupom é 45,4%. A "01/08 (controle)" é a dobra C, com só 70 linhas no topo; por isso a manchete é a média das três dobras e não a melhor delas. O cupom para todo o mensal perde R$ 16.716 por ciclo contra a regra de estrato.
 
 ## 8. Calibração (k → k+1) e gatilho
 
@@ -178,7 +178,7 @@ Um só desafiante, definido antes: o mesmo LightGBM com 3 variáveis dos tickets
 | **Agregado** | 0,663 | 0,663 | Δ −R$ 58 | IC95% −R$ 147; R$ 79 |
 | **Δ AUC agregado** | −0,000 | [−0,001; 0,002] |  |  |
 
-**Veredito:** MANTÉM o modelo de produção: Δ lucro da política v2 −R$ 58 por ciclo [IC95% −R$ 147; R$ 79], Δ AUC agregado -0,000 [-0,001; 0,002]; no contato escasso, Δ R$ 253 [−R$ 9; R$ 565]. O ganho não passa da régua pré-registrada: os tickets cobrem poucos clientes e o ajuste de árvores não muda a ordem do topo o bastante para mudar o lucro. Só 2,1% dos clientes do primeiro corte têm ticket. Limite do critério: baixo: o lucro do score muda só nas ~300 decisões de cupom por ciclo (topo do mensal), então o IC do Δ lucro é largo; a evidência principal contra a troca é o Δ AUC agregado, pequeno e com IC colado em zero.
+**Veredito:** MANTÉM o modelo de produção: Δ lucro da política v2 −R$ 58 por ciclo [IC95% −R$ 147; R$ 79], Δ AUC agregado -0,000 [-0,001; 0,002]; no contato escasso, Δ R$ 253 [−R$ 9; R$ 565]. O ganho não passa da régua pré-registrada: os tickets cobrem poucos clientes e o ajuste de árvores não muda a ordem do topo o bastante para mudar o lucro. Só 2,1% dos clientes do primeiro corte têm ticket. Poder do critério baixo, porque o lucro do score muda só nas ~300 decisões de cupom por ciclo (topo do mensal), então o IC do Δ lucro é largo; a evidência principal contra a troca é o Δ AUC agregado, pequeno e com IC colado em zero.
 
 ## 12. GenAI: prompt dinâmico, guardrails, verificação e custo
 
@@ -193,24 +193,22 @@ Um só desafiante, definido antes: o mesmo LightGBM com 3 variáveis dos tickets
 
 ## 13. Ética e LGPD
 
-- **Saúde fora do score e fora do texto.** A lesão em posts saiu do modelo (decisão 107) e o guardrail impede qualquer menção a saúde na mensagem. A pausa de até 60 dias é opção de **autoatendimento**: quem a pede declara o motivo (base: consentimento); o post de lesão não escolhe quem a recebe. É hipótese [H] não testada ([H] não testada; opção de autoatendimento no playbook, com o motivo declarado pelo cliente (base: consentimento, LGPD art. 11, I); o post de lesão não é usado para escolher quem recebe; fora do ROI).
+- **Saúde fora do score e fora do texto.** A lesão em posts saiu do modelo (decisão 107) e o guardrail impede qualquer menção a saúde na mensagem. A pausa de até 60 dias é opção de **autoatendimento**: quem a pede declara o motivo (base: consentimento); o post de lesão não escolhe quem a recebe. Status: [H] não testada; opção de autoatendimento no playbook, com o motivo declarado pelo cliente (base: consentimento, LGPD art. 11, I); o post de lesão não é usado para escolher quem recebe; fora do ROI.
 - **Idade e gênero não decidem.** Sexo e nascimento ficam fora do modelo; a oferta não varia por canal de cobrança (pode carregar renda [H]).
-- **"Não perturbe" também é ética:** o anual parado reage mal a qualquer mensagem (+22,0 p.p. p.p. de desligamento); a política o deixa quieto.
+- **"Não perturbe" também é ética:** o anual parado reage mal a qualquer mensagem (+22,0 p.p. de desligamento); a política o deixa quieto.
 - **Sem efeito adverso.** Nenhum preço, crédito ou elegibilidade usa o score. Cupom só opt-in, no máximo 1 vez a cada 12 meses, em experimento com guardrail de dano.
 - **Privacidade.** Fichas enviadas aos LLMs são tipadas e **sem identificadores**; chamadas com retenção zero e sem treino nos dados; dados brutos fora do repositório.
 
 ## 14. Limitações honestas
 
-1. **Poder moderado.** AUC 0,663: ordena, não prevê com segurança cada pessoa. A dobra C tem 2.949 pessoas e 342 saídas; o cupom nela tem 70 linhas.
-2. **Calendário domina:** diz quando, não por quê.
-3. **Calibração derivou** até 3,4 p.p.; o primeiro rótulo limpo do holdout é a prova real. Na carteira de 30/09 o score prevê 43,7% de precisão no topo (meta do KPI), abaixo da manchete histórica.
-4. **Uplift por pessoa não existe.** "Risco em nível" e a persistência φ = 0,5 são [H]; só o E1 confirma o cupom.
-5. **Cupom, WhatsApp e CS não foram testados** no P1/P2; rótulo de 60 dias e uplift de 51 (φ cobre a diferença [H]); a dobra B é levemente otimista.
-5. **Cupom, WhatsApp e CS não foram testados** no P1/P2; o custo desses canais é aprendizado.
-6. **Janelas diferentes:** rótulo de 60 dias, uplift da campanha de 51; φ cobre a diferença [H].
-7. **Uma só coorte de teste de 2026**; a dobra B é levemente otimista; `relogio_conectado` é do cadastro atual.
-6. **Extração do onboarding por regex:** 98% da linha inteira [89,5%; 99,7%] em 50 casos, contra uma **referência gerada por IA, com conferência humana pendente**.
-7. **GenAI sem juiz independente:** o verificador é um LLM leve e não discrimina; a qualidade vem de guardrails e amostra.
+1. **Poder moderado.** O score ordena, não prevê com segurança cada pessoa. A dobra C é pequena (2.949 pessoas, 342 saídas; o cupom nela tem 70 linhas).
+2. **Precisão na carteira de 30/09.** O score calibrado prevê 43,7% para o topo do cupom, abaixo da manchete histórica; a meta para escalar o cupom é 45,4% (1,5 × break-even) e só o E1 diz se ela é atingida.
+3. **Uplift por pessoa não existe.** "Risco em nível" e a persistência φ = 0,5 são [H]; cupom, WhatsApp e CS não foram testados no P1/P2, e o custo desses canais é aprendizado.
+4. **Janelas e dobras.** Rótulo de 60 dias contra uplift de 51 (φ cobre a diferença [H]); a dobra B é levemente otimista.
+5. **Extração do onboarding por regex:** 98% da linha inteira [89,5%; 99,7%] em 50 casos, contra uma **referência gerada por IA, com conferência humana pendente**.
+6. **GenAI sem juiz independente:** o verificador é um LLM leve e não discrimina; a qualidade vem de guardrails e amostra.
+
+O domínio do calendário (seção 9) e a deriva de calibração (seção 8) são limitações do modelo e já estão tratadas nessas seções.
 
 ## 15. Monitoramento: "modelo é foto, não filme"
 
@@ -236,4 +234,4 @@ Também: AUC no holdout a cada 2 meses (abaixo de 0,653, retreinar [H]); calibra
 
 ## Rastreabilidade
 
-Gerado em 25/11/2026 por `tools/gerar_model_card.py` a partir de 195 chaves de `outputs/results.json` (`validacao` 82; `threshold` 27; `genai_v2` 18; `roi_v2` 12; `desafiante` 11; `experimentos_v2` 8; `politica_v2` 7; `backtest` 6; `base` 5; `drivers` 4; `torneio_risco` 4; `campanha` 3; `extracao_torneio` 3; `treino_final` 3; `genai` 1; `texto` 1). Lista completa em `docs/MODEL_CARD_chaves.json`.
+Gerado em 25/11/2026 por `tools/gerar_model_card.py` a partir de 199 chaves de `outputs/results.json` (`validacao` 85; `threshold` 27; `genai_v2` 18; `roi_v2` 13; `desafiante` 11; `experimentos_v2` 8; `politica_v2` 7; `backtest` 6; `base` 5; `drivers` 4; `torneio_risco` 4; `campanha` 3; `extracao_torneio` 3; `treino_final` 3; `genai` 1; `texto` 1). Lista completa em `docs/MODEL_CARD_chaves.json`.

@@ -53,6 +53,11 @@ def n_decisoes() -> int:
     return max(nums)
 
 
+def n_variaveis() -> int:
+    """Variáveis do score de produção: grupos do SHAP sem a lesão (decisão 107)."""
+    return sum(1 for gr in g("validacao.shap_agrupado.grupos").values() for v in gr if v != "lesao_posts_90d")
+
+
 def excel() -> str:
     xs = sorted((REPO / "reports" / "s10").glob("*.xlsx"), key=lambda p: p.stat().st_mtime, reverse=True)
     return xs[0].relative_to(REPO).as_posix()
@@ -87,7 +92,7 @@ Um modelo de risco ordena a carteira; uma regra econômica decide o que cada cli
 ```mermaid
 flowchart LR
   A["Dados do app<br/>{n(ativos)} ativos em 30/09"] --> B["Base as-of<br/>P1 mensal · P2 anual · R desligado"]
-  B --> C["Previsão: um score<br/>LightGBM · saída em 60 dias<br/>AUC {n(auc, 3)}"]
+  B --> C["Previsão: um score<br/>LightGBM · {n_variaveis()} variáveis · saída em 60 dias<br/>AUC {n(auc, 3)}"]
   C --> D{{"Decisão por cliente<br/>estrato + score + break-even"}}
   D --> E["Cobertura<br/>e-mail + push · {n(cob)} por ciclo"]
   D --> F["Cupom<br/>topo do mensal · {n(cup)} por ciclo"]

@@ -31,16 +31,16 @@ def _explica(var, l):
     """Uma frase com o valor do cliente (a variável original, não o log usado no modelo)."""
     m = _n(l, "tempo_casa_meses", 1)
     f = {"x_tempo_casa_meses": f"{num(m, 1)} meses de assinatura", "x_dias_ate_renovacao": f"{'falta' if _n(l, 'dias_ate_renovacao') == 1 else 'faltam'} {pl(_n(l, 'dias_ate_renovacao'), 'dia', 'dias')} para a cobrança",
-         "x_posts_3m": f"{num(_n(l, 'posts_3m'))} posts em 3 meses", "x_pct_ar_livre": f"{pct(_n(l, 'pct_ar_livre', 2), 0)} dos treinos ao ar livre",
+         "x_posts_3m": f"{pl(_n(l, 'posts_3m'), 'post', 'posts')} em 3 meses", "x_pct_ar_livre": f"{pct(_n(l, 'pct_ar_livre', 2), 0)} dos treinos ao ar livre",
          "x_dias_ult_mes_taxa": f"{pl(_n(l, 'dias_ult_mes_taxa'), 'dia', 'dias')} com treino no último mês", "x_dias_ativos_mes": f"{num(_n(l, 'dias_ativos_mes', 1), 1)} dias ativos por mês, em média",
          "x_tendencia": ("uso do último mês abaixo da média" if _n(l, "tendencia", 2) < -0.05 else "uso do último mês acima da média" if _n(l, "tendencia", 2) > 0.05 else "uso estável"),
-         "x_minutos_mes": f"{num(_n(l, 'minutos_mes'))} minutos por mês", "x_conexoes": f"{num(_n(l, 'conexoes'))} conexões",
+         "x_minutos_mes": f"{num(_n(l, 'minutos_mes'))} minutos por mês", "x_conexoes": f"{pl(_n(l, 'conexoes'), 'conexão', 'conexões')}",
          "x_lesao_posts_90d": "postou sobre lesão ou pausa (não vai para a mensagem)" if _n(l, "lesao_posts_90d") else "sem posts sobre lesão ou pausa",
          "x_evento_futuro": "tem um evento-alvo com data" if _n(l, "evento_futuro") else "sem evento-alvo",
          "x_publico_P2": "plano anual" if l.get("publico") == "P2" else "plano mensal",
          "x_zero_treino_2m": "sem treino há 2 meses" if _n(l, "zero_treino_2m") else "treinou nos últimos 2 meses",
-         "x_treinos_3m": f"{num(_n(l, 'treinos_3m'))} treinos em 3 meses", "x_pct_companhia": f"{pct(_n(l, 'pct_companhia', 2), 0)} dos treinos em companhia",
-         "x_sessoes_app_mes": f"{num(_n(l, 'sessoes_app_mes'))} sessões no app por mês", "x_recusas_pagto_90d": f"{num(_n(l, 'recusas_pagto_90d'))} cobranças recusadas",
+         "x_treinos_3m": f"{pl(_n(l, 'treinos_3m'), 'treino', 'treinos')} em 3 meses", "x_pct_companhia": f"{pct(_n(l, 'pct_companhia', 2), 0)} dos treinos em companhia",
+         "x_sessoes_app_mes": f"{pl(_n(l, 'sessoes_app_mes'), 'sessão', 'sessões')} no app por mês", "x_recusas_pagto_90d": f"{pl(_n(l, 'recusas_pagto_90d'), 'cobrança recusada', 'cobranças recusadas')}",
          "x_meses_assinante_3m": f"{num(_n(l, 'meses_assinante_3m'))} meses na janela",
          "x_evento_passou_90d": ("a prova ou meta com data que a pessoa tinha marcada já passou, nos últimos 90 dias (lido dos posts e metas do app)"
                                  if _n(l, "evento_passou_90d") else "nenhuma prova ou meta com data passou nos últimos 90 dias"),
@@ -269,7 +269,7 @@ def detalhe(D, ctx, aviso_busca, ao_vivo, botao, sims, n_gerado):
                       'costuma estar numa fase ou perto de um evento-alvo em que mais gente sai. Treinar mais continua sendo bom; o score apenas ordena quem tem mais chance de sair.</div>') if assoc else ""
         fora_prompt = any(f[3] not in {"x_" + k for k in M.FATORES_COMPORTAMENTO} for f in fatores)
         nota_prompt = ('<div class="vz-lead" style="margin-top:6px">Por que esta lista pode diferir dos fatores do prompt: o prompt usa só fatores de comportamento e momento da assinatura; '
-                       'pagamento, lesão e eventos pessoais pesam no score, mas ficam fora da mensagem por regra.</div>') if fora_prompt else ""
+                       'pagamento e eventos pessoais pesam no score, mas ficam fora da mensagem por regra.</div>') if fora_prompt else ""
         fat = cartao("", barras + '<div class="vz-lead" style="margin-top:10px">Quanto cada fator empurra o score deste cliente (' + G.termo("SHAP") + ' do modelo de produção, recalculado agora).</div>' + nota_prompt + nota_assoc,
                      "", rotulo="Por que este score · os 3 fatores que mais pesam")
     else:

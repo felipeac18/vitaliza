@@ -279,7 +279,7 @@ def fig_waffle() -> str:
 
 def fig_quadrante() -> str:
     W, Hh, ml, mr, mt, mb = 940, 520, 78, 16, 14, 58
-    x0, x1, y0, y1 = 0.7, 1.95, -11000, 50000
+    x0, x1, y0, y1 = 0.7, 2.0, -11000, 50000
     sx = lambda v: ml + (v - x0) / (x1 - x0) * (W - ml - mr)
     sy = lambda v: Hh - mb - (v - y0) / (y1 - y0) * (Hh - mt - mb)
     lst = D["segmentos"]["lista"]
@@ -318,13 +318,15 @@ def fig_quadrante() -> str:
     lab_fx = f"faixa alta do modelo (lift ≥ {fnum(fx, 2)})"
     ocup.append((xm + 4, Hh - mb - 48, xm + 12 + len(lab_fx) * 7.6, Hh - mb - 30))
     g.append(f'<text x="{xm + 6}" y="{Hh - mb - 34}" class="axs">{lab_fx}</text>')
+    # linhas de referência também são obstáculos: rótulo nenhum fica cortado por elas
+    ocup += [(xm - 3, mt, xm + 3, Hh - mb), (xm, ym - 3, W - mr, ym + 3)]
     bolhas = []
     for i in range(len(lst)):
         s = lst[i]
         cx, cy = sx(s["lift"]), sy(s["valor_em_risco_brl"])
         rr = 6 + math.sqrt(s["n"]) * 0.45 + (7 if s["segmento_id"] == "pausa" else 0)
         bolhas.append((cx, cy, rr))
-        ocup.append((cx - rr, cy - rr, cx + rr, cy + rr))
+        ocup.append((cx - rr - 2, cy - rr - 2, cx + rr + 2, cy + rr + 2))
 
     def livre(b):
         if b[0] < ml + 2 or b[2] > W - 2 or b[1] < mt or b[3] > Hh - mb - 2:
@@ -332,20 +334,23 @@ def fig_quadrante() -> str:
         return all(b[2] <= o[0] or b[0] >= o[2] or b[3] <= o[1] or b[1] >= o[3] for o in ocup)
 
     rot = {}
-    for i in sorted(range(len(lst)), key=lambda i: lst[i]["lift"]):  # da borda esquerda (mais apertada) para a direita
+    for i in sorted(range(len(lst)), key=lambda i: (lst[i]["segmento_id"] not in ("pausa", "corrida_5k"), lst[i]["lift"])):  # aglomerado primeiro, depois da esquerda para a direita
         s = lst[i]
         cx, cy, rr = bolhas[i]
         l1, l2 = s["segmento"], f'{fnum(s["n"])} · {brl_txt(s["valor_em_risco_brl"], True)}'
         w = max(len(l1) * 9.7, len(l2) * 8.3)
         escolha = None
-        for ext in (6, 14, 24, 36, 48, 62, 78, 96, 116):
+        for ext in (12, 20, 30, 42, 56, 72, 90, 110):
             d = rr + ext
-            for dx, dy, anc in [(d, 0, "start"), (-d, 0, "end"), (0, -(rr + ext + 20), "middle"), (0, rr + ext + 16, "middle"),
-                                (d * .75, -d * .75, "start"), (-d * .75, -d * .75, "end"), (d * .75, d * .75, "start"), (-d * .75, d * .75, "end"),
-                                (-rr, rr + ext + 16, "start"), (-rr, -(rr + ext + 20), "start")]:
+            cands = [(d, 0, "start"), (-d, 0, "end"), (0, -(rr + ext + 20), "middle"), (0, rr + ext + 16, "middle"),
+                     (d * .75, -d * .75, "start"), (-d * .75, -d * .75, "end"), (d * .75, d * .75, "start"), (-d * .75, d * .75, "end"),
+                     (-rr, rr + ext + 16, "start"), (-rr, -(rr + ext + 20), "start"), (rr, -(rr + ext + 20), "end"), (rr, rr + ext + 16, "end")]
+            pref = {"pausa": [3, 7, 6], "corrida_5k": [5, 1, 2]}.get(s["segmento_id"], [])
+            cands = [cands[j] for j in pref] + [c for j, c in enumerate(cands) if j not in pref]
+            for dx, dy, anc in cands:
                 tx, ty = cx + dx, cy + dy
                 bx = tx if anc == "start" else tx - w if anc == "end" else tx - w / 2
-                box = (bx - 2, ty - 14, bx + w + 2, ty + 22)
+                box = (bx - 4, ty - 16, bx + w + 4, ty + 24)
                 if livre(box):
                     escolha = (tx, ty, anc, box, ext)
                     break
@@ -353,26 +358,34 @@ def fig_quadrante() -> str:
                 break
         if not escolha:
             print("  aviso: rótulo sem lugar livre na figura 2:", l1)
-            tx = cx + rr + 6
-            escolha = (tx, cy + 5, "start", (tx - 2, cy - 9, tx + w + 2, cy + 27), 6)
+            tx = cx + rr + 10
+            if tx + w > W - 4:
+                escolha = (cx - rr - 10, cy + 5, "end", (cx - rr - 12 - w, cy - 11, cx - rr - 8, cy + 27), 12)
+            else:
+                escolha = (tx, cy + 5, "start", (tx - 2, cy - 11, tx + w + 2, cy + 27), 12)
         tx, ty, anc, box, ext = escolha
         ocup.append(box)
-        rot[i] = (tx, ty, anc, ext, l1, l2)
+        rot[i] = (tx, ty, anc, ext, l1, l2, box)
     for rank, i in enumerate(ordem):
         s = lst[i]
         cx, cy, rr = bolhas[i]
         if s["segmento_id"] == "pausa":
             rr -= 7
         q = QUAD[quadrante_de(s["segmento_id"])][1]
-        tx, ty, anc, ext, l1, l2 = rot[i]
+        tx, ty, anc, ext, l1, l2, bxx = rot[i]
         dl = f'style="--d:{200 + rank * 140}ms"'
         ring = (f'<circle cx="{cx}" cy="{cy}" r="{rr + 6}" fill="none" stroke="{COR["pulso"]}" stroke-width="2.4" stroke-dasharray="4 3"/>'
                 if s["segmento_id"] == "pausa" else "")
         lead = ""
-        if ext > 6:
-            ang = math.atan2(ty - 5 - cy, tx - cx)
-            lead = (f'<line x1="{cx + rr * math.cos(ang):.1f}" y1="{cy + rr * math.sin(ang):.1f}" x2="{tx - 4 * math.cos(ang):.1f}" '
-                    f'y2="{ty - 5 - 4 * math.sin(ang):.1f}" stroke="{COR["muted"]}" stroke-width="1"/>')
+        if ext > 12:
+            # a linha guia termina na borda da caixa do rótulo, nunca atravessa o texto
+            px = min(max(cx, bxx[0] + 4), bxx[2] - 4)
+            py = min(max(cy, bxx[1] + 4), bxx[3] - 4)
+            dx_, dy_ = px - cx, py - cy
+            dist = math.hypot(dx_, dy_) or 1
+            if dist > rr + 6:
+                lead = (f'<line x1="{cx + rr * dx_ / dist:.1f}" y1="{cy + rr * dy_ / dist:.1f}" x2="{px:.1f}" y2="{py:.1f}" '
+                        f'stroke="{COR["muted"]}" stroke-width="1"/>')
         g.append(f'<g class="bub" {dl}>{ring}<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{rr:.1f}" fill="{q}" fill-opacity=".75" stroke="#fff" stroke-width="1.5"/>{lead}'
                  f'<text x="{tx:.1f}" y="{ty:.1f}" text-anchor="{anc}" class="bl">{esc(l1)}</text>'
                  f'<text x="{tx:.1f}" y="{ty + 18:.1f}" text-anchor="{anc}" class="bs">{esc(l2)}</text></g>')
@@ -476,7 +489,7 @@ def fig_poder() -> str:
         leg.append(f'<li><i style="background:{cor}"></i><div><b>{tag}</b><br><span>{ciclos} ciclo(s) · semana {RW(f"experimentos_v2.{e}.semana_conclusao")} · P(adotar) {RP(f"experimentos_v2.{e}.p_adotar_na_conclusao", 0)}</span></div></li>')
     svg = f'<svg viewBox="0 0 {W} {Hh}" role="img" aria-label="Probabilidade de concluir cada teste por ciclo">{"".join(g)}</svg>'
     legenda = ""
-    return fig(5, "Quanto tempo cada teste leva para concluir com 80% de chance (gate pré-registrado: IC80% unilateral)",
+    return fig(4, "Quanto tempo cada teste leva para concluir com 80% de chance (gate pré-registrado: IC80% unilateral)",
                "cada ciclo soma pessoas ao teste; o ponto marcado é onde a chance de adotar um efeito real passa de 80%.",
                svg, legenda)
 
@@ -520,7 +533,7 @@ def capa() -> str:
   <h1>Quem recebe o quê, quando, e como medimos</h1>
   <p class="cv-sub">Segmentos vindos do modelo, playbook com drivers testáveis, experimentos com poder declarado e o ROI da retenção.</p>
   {rota}
-  <div class="cv-map"><div><b>Board Deck</b> decide</div><div class="on"><b>Este Plano</b> executa</div><div><b>Excel</b> faz a conta</div></div>
+  <div class="cv-map"><div><b>Board Deck</b> decide<br><code>Vitaliza_Board_Deck.html</code></div><div class="on"><b>Este Plano</b> executa<br><code>Vitaliza_Plano_de_Intervencao.html</code></div><div><b>Excel</b> faz a conta<br><code>Vitaliza_Modelo_de_ROI.xlsx</code></div></div>
   <p class="cv-ver">Versão dos números: enunciado + dados entregues (CAC de {RB(r + ".kpi_cac_base")}; CRM de {RB("roi_v2.orcamento.orcamento_mes_brl")} por mês). Com a régua do “case v2” da Aula 7 (LTV de {RB(r + ".ltv_v2_brl")}, CAC de {RB(r + ".kpi_cac_v2")}), o corte do cupom iria a {RD(r + ".t_star_v2")}, dentro da faixa: a decisão não muda. Passe o mouse num número para ver a chave no <code>results.json</code>.</p>
 </header>"""
 
@@ -538,7 +551,7 @@ def s1():
     corpo = f"""
 <div class="tiles">{th}</div>
 <div class="grid2">
- <div class="box ask"><h3>O que o Conselho aprova (Board Deck, slide 4)</h3>
+ <div class="box ask"><h3>O que o Conselho aprova (<code>Vitaliza_Board_Deck.html</code>, slide 4)</h3>
   <p><b>10 semanas</b> com reserva de até {RB("roi_v2.orcamento.reservado_mes_brl")}/mês ({RP("roi_v2.orcamento.fracao_reservada_mes")} do CRM; esperado {RB("roi_v2.orcamento.esperado_mes_brl")}, com IA), <b>holdout de 10%</b> e <b>silêncio</b> para o anual parado. Semana 10: gate de segurança; valor na semana {RW("experimentos_v2.holdout.semana_conclusao")}.</p></div>
  <div class="box honest"><h3>Onde está o valor, sem exagero</h3>
   <p>A <b>regra econômica</b> evita {der(lambda v: -v, ["politica_v2.comparacao.carteira.ingenua_menos_so_estrato_brl"], lambda v: brl_txt(v, True))} por ciclo contra cupom para todo o mensal. O <b>score</b> soma {RB("politica_v2.onde_o_modelo_paga.cupom.delta_brl", False)} por ciclo (IC90 {RIC("politica_v2.onde_o_modelo_paga.cupom.ic90", "brl")}: pode ser zero) e vale até {RB("politica_v2.onde_o_modelo_paga.canal_escasso.delta_brl", True)} se o E2 ou o E3 provarem efeito. Devolve {RP("roi_v2.dimensionamento.pct_churn_devolvido_60d")} do churn da janela: alavanca, não solução.</p></div>
@@ -929,11 +942,11 @@ def s7():
 <h3 class="sub">KPIs com meta e gatilho</h3>
 <table class="t sm"><thead><tr><th>KPI</th><th class='r'>Esperado<br>(base)</th><th class='r'>Meta<br>(escalar)</th><th class='r'>Gatilho</th><th>Se disparar</th></tr></thead><tbody>{"".join(kp)}</tbody></table>
 <p class="note"><b>Como ler:</b> esperado = {RT("roi_v2.kpis_regra.esperado")}; meta = {RT("roi_v2.kpis_regra.meta")} (o uplift pode cair a {RP("roi_v2.kpis_regra.fracao_do_uplift_na_meta", 0)} do esperado e o ciclo ainda rende {RX("roi_v2.kpis_regra.roi_escala", 0)}; zera o lucro a {RP("roi_v2.kpis_regra.fracao_do_uplift_que_zera_o_lucro", 0)}); gatilho = {RT("roi_v2.kpis_regra.gatilho")}. Na precisão e no resgate do cupom, a meta é uma folga sobre o break-even, com o critério escrito no Excel (aba KPIs e gates).</p>
-<div class="box ptr"><b>A conta inteira está no Excel</b> <code>Vitaliza_S10_Modelo_ROI.xlsx</code>: Capa (conta de 5 linhas), Premissas, Cortes, P&amp;L, Cenários, Payoff, KPIs e gates, Fluxo de caixa, Checks.</div>"""
+<div class="box ptr"><b>A conta inteira está no Excel</b> <code>Vitaliza_Modelo_de_ROI.xlsx</code>: Capa (conta de 5 linhas), Premissas, Cortes, P&amp;L, Cenários, Payoff, KPIs e gates, Fluxo de caixa, Checks.</div>"""
     secao("s7", "7", "ROI resumido", "ROI RESUMIDO",
           f"Em regime, o plano rende {RB('roi_v2.regime.lucro_mes_brl', True)} por mês com {RB('roi_v2.regime.custo_caixa_mes_brl', True)} de caixa; o retido custa um quinto do CAC e a IA cabe na linha de {RB('roi_v2.regime.custos_caixa_mes_brl.ia')}",
           f"A conta fecha até no pessimista ({RB('roi_v2.cenarios.pessimista.lucro_mes_regime_brl')} por mês, payback no mês {RN('roi_v2.cenarios.pessimista.payback_ciclo_meses')}). A maior incerteza não é o custo, é quanto do efeito persiste, e é isso que o holdout mede.",
-          corpo, 7, fonte("results.json → roi_v2.cenarios, roi_v2.kpis, roi_v2.bootstrap, roi_v2.ciclo, roi_v2.regime, roi_v2.dimensionamento", "src/vitaliza/roi.py (bloco v2)", "Excel: Vitaliza_S10_Modelo_ROI.xlsx"))
+          corpo, 7, fonte("results.json → roi_v2.cenarios, roi_v2.kpis, roi_v2.bootstrap, roi_v2.ciclo, roi_v2.regime, roi_v2.dimensionamento", "src/vitaliza/roi.py (bloco v2)", "Excel: Vitaliza_Modelo_de_ROI.xlsx"))
 
 
 
@@ -965,12 +978,19 @@ def s8():
  <li>{H()} <b>Janela 51 × 60 dias</b> do efeito medido em agosto.</li>
  <li><b>Drivers</b>: correlacionais; leitura por segmento é sinal.</li>
 </ul>
-<p class="note">Riscos de negócio e plano B: Board Deck, slide 6. Limitações técnicas: Model Card. Responsáveis: seção 9.</p></div>"""
+<p class="note">Riscos de negócio e plano B: <code>Vitaliza_Board_Deck.html</code>, slide 6. Limitações técnicas: <code>Vitaliza_Model_Card.html</code> e <code>Vitaliza_Apresentacao_Tecnologia.html</code>. Responsáveis: seção 9.</p></div>"""
     secao("s8", "8", "Governança e limites", "GOVERNANÇA, RISCOS E LIMITES",
-          "Saúde entra no score e nunca no texto; toda decisão tem dono, registro e um gatilho para quando o modelo envelhecer",
+          "Saúde fica fora do score e do texto; toda decisão tem dono, registro e um gatilho para quando o modelo envelhecer",
           "Os controles que importam são três: o que o prompt pode ver, quem confere o que a IA escreveu e quando recalibrar. Estão em código, em trava ou em gatilho com número, não em boa vontade.",
           corpo, 8, fonte("results.json → validacao.custo_lgpd_sem_lesao, genai_v2.guardrails_final, validacao.agregado, validacao.calibracao.gatilho, validacao.precisao_cupom, threshold.valor_reter.phi",
-                          "notebook 18_validacao_v2; src/vitaliza/mensagens.py", "Model Card (trilha de Tecnologia)"))
+                          "notebook 18_validacao_v2; src/vitaliza/mensagens.py", "Vitaliza_Model_Card.html"))
+
+
+def kpi_key(prefixo: str) -> str:
+    for i, k in enumerate(V("roi_v2.kpis") or []):
+        if str(k.get("kpi", "")).startswith(prefixo):
+            return f"roi_v2.kpis[{i}]"
+    return f"roi_v2.kpis[?{prefixo}]"
 
 
 def s9():
@@ -979,7 +999,7 @@ def s9():
     lin = [
         (S(0), "Sorteio por hash, SRM, briefing no app; metade A recebe o ciclo 1", "Dados (R) · CRM (A) · Produto", "Registro do sorteio"),
         (S(1), "Ligações do E3 até o dia 7; guardrails diários", "CS (R) · CRM (A)", "Painel de segurança"),
-        (S(2), "Metade B recebe o ciclo 1; resgate do cupom medido", "CRM (R) · Financeiro (A)", "Resgate × gatilho de " + RP("roi_v2.kpis[5].gatilho")),
+        (S(2), "Metade B recebe o ciclo 1; resgate do cupom medido", "CRM (R) · Financeiro (A)", "Resgate × gatilho de " + RP(kpi_key("Resgate") + ".gatilho")),
         (S(3), "Metade A recebe o ciclo 2 (o E1 acumula n)", "CRM (R) · Dados", "Carteira do ciclo 2"),
         (S(4), "Gate de segurança: só pode parar; nenhum teste decide valor", "Comitê de retenção (A)", "Ata do gate"),
         (S(5), "Holdout (lucro), E3 decide, E4 segurança; recalibrar se preciso", "Dados (R) → Conselho", "1ª leitura de valor"),
@@ -1015,6 +1035,7 @@ def anexo():
 <dl class="gloss g2">{g}</dl>
 <div class="grid2"><div><p>Todo número é inserido pelo <code>build_plano.py</code> a partir de chaves do <code>outputs/results.json</code> (contrato em <code>docs/contrato_numeros_s10.md</code>); passe o mouse sobre um número para ver a chave. Chaves lidas: <b>{{N_USADAS}}</b>.</p>
 </div><div><h3>Chaves faltantes</h3>{falt}
+<h3>Arquivos da entrega</h3><p><code>Vitaliza_Board_Deck.html</code> · <code>Vitaliza_Plano_de_Intervencao.html</code> · <code>Vitaliza_Modelo_de_ROI.xlsx</code> · <code>Vitaliza_Apresentacao_Tecnologia.html</code> · <code>Vitaliza_Model_Card.html</code></p>
 </div></div>
 </section>"""
 
@@ -1051,7 +1072,7 @@ main{margin-left:276px;padding:24px 28px 60px}
 .cvm{opacity:0;transition:opacity .5s ease}.cvm.on{opacity:1}
 .cv-top{display:flex;justify-content:space-between;align-items:center;gap:20px}.cv-meta{font-size:15px;color:#C9D6DE;line-height:1.5;text-align:right}.cv-meta b{color:#fff}
 .cv-map{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 12px}
-.cv-map div{border:1px solid #2C4157;border-radius:12px;padding:7px 14px;font-size:15px;color:#A9B8C4}.cv-map b{font-size:16px;color:#fff}.cv-map .on b{color:var(--ink)}.cv-map span{font-size:15px;color:#A9B8C4}
+.cv-map code{background:transparent;color:inherit;font-size:14px;padding:0}.cv-map div{border:1px solid #2C4157;border-radius:12px;padding:7px 14px;font-size:15px;color:#A9B8C4}.cv-map b{font-size:16px;color:#fff}.cv-map .on b{color:var(--ink)}.cv-map span{font-size:15px;color:#A9B8C4}
 .cv-map .on{background:#00C389;border-color:#00C389;color:var(--ink)}.cv-map .on span{color:#0D1B2A}
 .cv-ver{font-size:15px;color:#A9B8C4;margin:0;line-height:1.5}.cv-ver code{background:#1B2E44;color:#DCE6EC}
 .cover .k{border-bottom-color:#4E6A84}

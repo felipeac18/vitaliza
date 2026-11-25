@@ -59,7 +59,7 @@ def _roc(V):
     return f'<div class="vz-roc">{"".join(out)}</div>'
 
 
-def _confusao(V):
+def _confusao(V, R_):
     """Matriz de confusão do cupom em t*, por dobra, em pessoas (reescalada para os mensais operados) e lucro da decisão."""
     linhas = []
     for cod in "ABC":
@@ -67,7 +67,8 @@ def _confusao(V):
         linhas.append([dobra_rot(V, cod).capitalize(), num(c["vp"]["n"]), num(c["fp"]["n"]), num(c["fn"]["n"]), num(c["vn"]["n"]), pct(c["precisao"], 1), pct(c["recall"], 1),
                        brl(c["soma_brl"])])
     cb = V["confusao"]["cobertura"]["C"]
-    linhas.append(["Cobertura · dobra 01/08 (controle)", num(cb["vp"]["n"]), num(cb["fp"]["n"]), num(cb["fn"]["n"]), num(cb["vn"]["n"]), pct(cb["precisao"], 1), pct(cb["recall"], 1),
+    tcob = next(r for r in R_["threshold"]["tabela_cortes"] if r["corte"].startswith("Cobertura (p"))  # a mesma linha da aba 3
+    linhas.append(["Cobertura · dobra 01/08 (controle)", num(cb["vp"]["n"]), num(cb["fp"]["n"]), num(cb["fn"]["n"]), num(cb["vn"]["n"]), pct(tcob["precisao"], 1), pct(tcob["recall"], 1),
                    brl(cb["soma_brl"])])
     return tabela(["Dobra", "Acertos (VP)", "Alarmes falsos (FP)", "Escapam (FN)", "Corretos fora (VN)", "Precisão", "Recall", "Soma em R$"], linhas,
                   ["", "num", "num", "num", "num", "num", "num", "num"]).replace('class="vz-t"', 'class="vz-t compacta"')
@@ -143,7 +144,7 @@ def vista(D):
                 + cartao("AUC por dobra e agregado, contra os baselines", _auc_dobras(V) + '<p class="vz-lead">Cada linha é uma dobra temporal (treino antes do corte, teste depois). O ponto é o AUC; a linha, o intervalo de 95%. '
                          'O modelo supera a logística e o baseline de calendário em todas as dobras.</p>', "vz-bloco", rotulo="Poder de ordenação")
                 + cartao("Curva ROC por dobra", _roc(V), "vz-bloco", rotulo="A curva é traçada do corte mais rígido ao mais frouxo; a diagonal é o acaso")
-                + cartao("Matriz de confusão do cupom por dobra, e da cobertura", f'<div class="vz-scroll">{_confusao(V)}</div>'
+                + cartao("Matriz de confusão do cupom por dobra, e da cobertura", f'<div class="vz-scroll">{_confusao(V, R)}</div>'
                          f'<p class="vz-lead">{frase_precisao(R)}</p><p class="vz-lead">{G.humanizar(V["frase_precisao_recall"])}</p><p class="vz-lead">Mova o corte e veja a matriz mudar na aba <b>3 · O corte</b>.</p>',
                          "vz-bloco", rotulo="Trade-off precisão × recall")
                 + cartao("O que o score entrega", f'<div class="vz-callout">{V["tese_score"]}</div><p class="vz-lead">O ganho maior vem da regra econômica (não dar cupom a todos); o score soma ao escolher quem recebe o cupom.</p>', "vz-bloco", rotulo="Valor do modelo, sem exagero")

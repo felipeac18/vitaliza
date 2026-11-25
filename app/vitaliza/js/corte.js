@@ -73,7 +73,7 @@ function render({ model, el }) {
   $(".vzc-tstar").style.left = pos(D.t_star) + "%";
 
   // gráficos (eixos fixos; só o marcador se move)
-  const M = { l: 40, r: 12, t: 14, b: 30 }, W = 330, H = 200, pw = W - M.l - M.r, ph = H - M.t - M.b;
+  const M = { l: 62, r: 12, t: 14, b: 30 }, W = 330, H = 200, pw = W - M.l - M.r, ph = H - M.t - M.b;
   const svg = (inner) => inner;
   const prX = (r) => M.l + r * pw; // recall 0..1
   const prY = (p) => M.t + (1 - p / 0.7) * ph; // precisão 0..0.7
@@ -89,7 +89,7 @@ function render({ model, el }) {
   const pr = $(".vzc-pr");
   pr.innerHTML = svg(`
     ${eixos([0, 0.25, 0.5, 0.75, 1].map((r) => ({ x: prX(r), l: pc(r) })), [0, 0.2, 0.4, 0.6].map((p) => ({ y: prY(p), l: pc(p) })), T.eixo_recall, "")}
-    <text transform="translate(11 ${M.t + ph / 2}) rotate(-90)" text-anchor="middle" class="ax tit">${T.eixo_precisao}</text>
+    <text transform="translate(12 ${M.t + ph / 2}) rotate(-90)" text-anchor="middle" class="ax tit">${T.eixo_precisao}</text>
     <line class="be" x1="${M.l}" x2="${W - M.r}" y1="${prY(D.break_even)}" y2="${prY(D.break_even)}"/>
     <text class="be-t" x="${W - M.r}" y="${prY(D.break_even) - 5}" text-anchor="end">${T.break_even} ${pc(D.break_even)}</text>
     <path class="curva" d="${linha(G.map((r) => r.recall), G.map((r) => r.precisao), { x: prX, y: prY })}"/>
@@ -100,7 +100,7 @@ function render({ model, el }) {
   lu.innerHTML = svg(`
     <rect class="faixa" x="${luX(D.faixa.lo)}" y="${M.t}" width="${luX(D.faixa.hi) - luX(D.faixa.lo)}" height="${ph}"/>
     ${eixos([0.1, 0.2, 0.3, 0.4, 0.5, 0.6].map((t) => ({ x: luX(t), l: dec(t) })), ticksL, T.eixo_corte, "")}
-    <text transform="translate(11 ${M.t + ph / 2}) rotate(-90)" text-anchor="middle" class="ax tit">${T.eixo_lucro}</text>
+    <text transform="translate(12 ${M.t + ph / 2}) rotate(-90)" text-anchor="middle" class="ax tit">${T.eixo_lucro}</text>
     <line class="zero" x1="${M.l}" x2="${W - M.r}" y1="${luY(0)}" y2="${luY(0)}"/>
     <line class="tst" x1="${luX(D.t_star)}" x2="${luX(D.t_star)}" y1="${M.t}" y2="${H - M.b}"/>
     <path class="curva" d="${linha(G.map((r) => r.t), G.map((r) => r.lucro_carteira_brl), { x: luX, y: luY })}"/>
