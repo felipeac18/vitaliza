@@ -533,7 +533,7 @@ for nm_, col in [("bloco", "A"), ("extra", "B"), ("acima", "C"), ("plano", "D"),
                  ("evit", "O"), ("benef", "P"), ("benefc", "Q"), ("cemail", "R"), ("cwa", "S"), ("ccs", "T"), ("ccup", "U"), ("fad", "V"), ("lucro", "W"),
                  ("spl", "X"), ("spm", "Y"), ("inflow", "AA"), ("servir", "AB"), ("mrend", "AC"), ("ret", "AE"), ("psc", "AF")]:
     nome(f"b_{nm_}", ws, f"{col}{r1}:{col}{r2}")
-larguras(ws, {c: 12 for c in [L(i) for i in range(1, 33)]})
+larguras(ws, {c: 15 for c in [L(i) for i in range(1, 33)]})
 larguras(ws, {"A": 8, "B": 12, "C": 9, "D": 9, "E": 12, "F": 8, "G": 8})
 ws.freeze_panes = f"G{HB + 1}"
 imprimir(ws, f"{HB}:{HB}")
@@ -544,9 +544,9 @@ imprimir(ws, f"{HB}:{HB}")
 ws = ws_pl
 titulo(ws, "P&L do ciclo de 60 dias", "Unidade: o ciclo de 60 dias da carteira inteira (cada cliente elegível recebe o ciclo uma vez a cada 60 dias; desfecho em 60 dias, valor em 12 meses). "
        "Só entra a receita de quem fica por causa do contato (u × p × V); nunca 100%. O mês em regime é o ciclo ÷ 2. Segue o cenário da Capa.", 12)
-larguras(ws, {"A": 46, "B": 14, "C": 11, "D": 15, "E": 13, "F": 13, "G": 13, "H": 13, "I": 13, "J": 13, "K": 15, "L": 13, "M": 3, "N": 8, "O": 14})
+larguras(ws, {"A": 64, "B": 14, "C": 11, "D": 15, "E": 13, "F": 13, "G": 13, "H": 13, "I": 13, "J": 14, "K": 16, "L": 13, "M": 3, "N": 8, "O": 14})
 cab(ws, 5, ["Público · oferta (cobertura)", "Canal extra (teste)", "Clientes", "Benefício incremental", "E-mail + push", "WhatsApp", "Ligação CS", "Cupom", "IA (2 meses)", "Fadiga [H], não é caixa",
-            "Lucro econômico da linha", "Lucro/cliente", "", "bloco", "extra"], h=34)
+            "Lucro econômico da linha", "Lucro/cliente", "", "bloco", "extra"], h=50)
 put(ws, "A4", "Receita líquida preservada − custos de caixa − fadiga (econômica)", f_note)
 combos = [("D1", "nenhum", "P1 · desafio (cobertura)", "—"), ("D1", "whatsapp", "P1 · desafio (cobertura)", "WhatsApp (E2)"),
           ("D1", "ligacao_cs", "P1 · desafio (cobertura)", "Ligação do CS (E3)"),
@@ -725,7 +725,7 @@ imprimir(ws, "5:5")
 ws = ws_ct
 titulo(ws, "Cortes: um score, três cortes", "O mesmo score decide cobertura (pesa o recall), cupom (pesa a precisão) e canais top-N. "
        "Break-evens em fórmula viva, no cenário Base (o corte é decisão de projeto, não muda com o seletor).", 17)
-larguras(ws, {"A": 12, "B": 44, "C": 10, "D": 12, "E": 13, "F": 11, "G": 11, "H": 10, "I": 13, "J": 11, "K": 11, "L": 15, "M": 15, "N": 14, "O": 14, "P": 15, "Q": 16})
+larguras(ws, {"A": 12, "B": 44, "C": 15, "D": 15, "E": 15, "F": 15, "G": 14, "H": 14, "I": 15, "J": 15, "K": 16, "L": 16, "M": 16, "N": 15, "O": 15, "P": 16, "Q": 16})
 r = 5
 secao(ws, r, "1 · Preço do erro e break-evens (Base)", 17)
 BE = [
@@ -1073,7 +1073,7 @@ CT_LIN = {i: CT_0 + i for i in range(n_corte)}
 ws = ws_po
 titulo(ws, "Payoff: decisão sob incerteza (Aula 7)", "Ações = cortes do cupom (no lugar do desafio); estados = resgate × φ × Δu extra (27). "
        "Payoff (R$/onda) = Δu × φ × Σp×LTV − r × R$ 35,91 × N. Maximin, Laplace, Maximax e minimax regret por fórmula.", 17)
-larguras(ws, {"A": 34, "B": 11, "C": 9, "D": 11, "E": 13, "F": 13, "G": 13, "H": 13, "I": 13, "J": 3, "K": 12, "L": 12, "M": 12, "N": 12, "O": 12, "P": 12})
+larguras(ws, {"A": 34, "B": 11, "C": 12, "D": 16, "E": 15, "F": 15, "G": 15, "H": 15, "I": 15, "J": 3, "K": 15, "L": 15, "M": 15, "N": 15, "O": 15, "P": 12})
 r = 5
 secao(ws, r, "1 · Ações (cortes do cupom) e dados por corte", 17)
 cab(ws, r + 1, ["Ação", "Corte t", "N (clientes)", "Σp×LTV · P1"], h=22)
@@ -1132,7 +1132,7 @@ for j, t in enumerate(ACOES):
     for rr_ in range(EST0, EST1 + 1):
         calc(ws[f"{L(18 + j)}{rr_}"], BRL).value = f"=MAX($E{rr_}:$H{rr_})-{L(5 + j)}{rr_}"
 for c in "RSTU":
-    ws.column_dimensions[c].width = 12
+    ws.column_dimensions[c].width = 15
 put(ws, f"R{HDR - 1}", "Arrependimento só entre os 4 cortes", f_note)
 r = EST1 + 2
 secao(ws, r, "3 · Critérios de decisão (por corte) e escolha", 17)
@@ -1718,7 +1718,7 @@ imprimir(ws)
 # ======================================================================================================================
 ws = ws_capa
 ws.sheet_view.showGridLines = False
-larguras(ws, {"A": 5, "B": 54, "C": 20, "D": 20, "E": 20, "F": 62})
+larguras(ws, {"A": 5, "B": 54, "C": 20, "D": 24, "E": 34, "F": 62})
 put(ws, "A1", "Modelo de ROI da Retenção", f_title)
 put(ws, "A2", "Vitaliza · Entrega final S10 · trilha de Negócios · Racional Financeiro · unidade: o ciclo de 60 dias por cliente; manchete: o mês em regime (ciclo ÷ 2)", f_sub)
 ws.row_dimensions[1].height = 30
@@ -1780,7 +1780,7 @@ r5 = r + 2 + 4
 calc(ws[f"D{r5}"], '"ROI "0.0"×"', True).value = "=ciclo_roi"
 calc(ws[f"E{r5}"], "@", True).value = '="payback do ciclo "&payback_sel&IF(payback_sel=1," mês"," meses")'
 for cc in (f"D{r5}", f"E{r5}"):
-    ws[cc].font = Font(name=FONTE, size=12, bold=True, color=VITAL_S)
+    ws[cc].font = Font(name=FONTE, size=11, bold=True, color=VITAL_S)
     ws[cc].alignment = al_r
 r = r5 + 2
 secao(ws, r, "E daí?", 6)
@@ -2114,7 +2114,19 @@ wb.active = 0
 SAIDA.parent.mkdir(parents=True, exist_ok=True)
 
 
+def _centralizar():
+    """Centraliza verticalmente todo o conteúdo (rótulos, valores e notas), preservando quebra e alinhamento horizontal."""
+    for w in wb.worksheets:
+        for row in w.iter_rows():
+            for c in row:
+                if c.value is None:
+                    continue
+                a = c.alignment
+                c.alignment = Alignment(horizontal=a.horizontal, vertical="center", wrap_text=a.wrap_text, indent=a.indent)
+
+
 def gerar():
+    _centralizar()
     wb.save(SAIDA)
     nform = 0
     for w in wb.worksheets:
