@@ -9,7 +9,10 @@ CENAS.s6 = (() => {
   const R = T.map((r, i) => { const y = Y0 + i * RH, gg = svg(g, 'g');
     svg(gg, 'text', {class: 'rot', x: X0 - 16, y: y + 27, 'text-anchor': 'end', style: 'font-weight:' + (i === 0 ? 800 : 400)}, r.p.replace(' (IC95%)', '').replace(' [H]', ''));
     const a = svg(gg, 'rect', {y: y + 8, height: RH - 16, fill: COR[r.vlo]}), b = svg(gg, 'rect', {x: sx(k.base_ciclo), y: y + 8, height: RH - 16, fill: COR[r.vhi]});
-    return {gg, a, b, lo: Math.min(r.lo, r.hi), hi: Math.max(r.lo, r.hi)}; });
+    const fimV = /φ do mensal|Fadiga/.test(r.p), lo = Math.min(r.lo, r.hi), hi = Math.max(r.lo, r.hi);   // R$ mil nas pontas das premissas que mais pesam
+    const vlo = fimV ? svg(gg, 'text', {class: 'tick', x: sx(k.base_ciclo) - 8, y: y + 26, 'text-anchor': 'end', style: 'fill:#0D1B2A'}, fmt(lo / 1000, 1)) : null, vhi = fimV ? svg(gg, 'text', {class: 'tick', x: sx(hi) - 8, y: y + 26, 'text-anchor': 'end', style: 'fill:#0D1B2A'}, fmt(hi / 1000, 1)) : null;
+    return {gg, a, b, lo, hi, vlo, vhi}; });
+  const eixo6 = svg(g, 'g'), YE = Y0 + T.length * RH + 24; [0, 20000, 40000, 60000].forEach(v => svg(eixo6, 'text', {class: 'tick', x: sx(v), y: YE, 'text-anchor': 'middle'}, v ? `R$ ${fmt(v / 1000)} mil` : '0'));
   const marc = svg(g, 'path', {stroke: '#0D1B2A', 'stroke-width': 3, 'stroke-linecap': 'round'}), bol = svg(g, 'circle', {r: 9, fill: '#F5F8F6', stroke: '#0D1B2A', 'stroke-width': 4});
   // 100 saídas evitadas; φ × 100 ficam
   const figs = []; for (let j = 0; j < 100; j++) figs.push({e: figSvg(g, .92), x: 110 + (j % 50) * 16.9, y: 918 + Math.floor(j / 50) * 30, j});
@@ -17,9 +20,9 @@ CENAS.s6 = (() => {
   const lucro = f => f <= .5 ? lerp(k.phi025, k.base_ciclo, (f - .25) / .25) : lerp(k.base_ciclo, hi, (f - .5) / .5);
   function quadro(t, c) {
     const [, t2] = c.ini;
-    guias.style.opacity = seg(t, 900, 500);
+    guias.style.opacity = eixo6.style.opacity = seg(t, 900, 500);
     R.forEach((r, i) => { const p = seg(t, 1300 + i * 170, 700, E.out5), xb = sx(k.base_ciclo); r.gg.style.opacity = seg(t, 1200 + i * 170, 300);
-      const wl = (xb - sx(r.lo)) * p, wh = (sx(r.hi) - xb) * p; r.a.setAttribute('x', xb - wl); r.a.setAttribute('width', Math.max(0, wl)); r.b.setAttribute('width', Math.max(0, wh)); });
+      const wl = (xb - sx(r.lo)) * p, wh = (sx(r.hi) - xb) * p; r.a.setAttribute('x', xb - wl); r.a.setAttribute('width', Math.max(0, wl)); r.b.setAttribute('width', Math.max(0, wh)); if (r.vlo) r.vlo.style.opacity = r.vhi.style.opacity = seg(t, 1900 + i * 170, 400); });
     const p2 = t - t2, f = p2 < 1900 ? lerp(1, .25, E.io(clamp((p2 - 300) / 1600))) : lerp(.25, .5, E.out5(clamp((p2 - 2200) / 1200)));
     const on = seg(p2, 100, 400), xm = sx(lucro(f)); marc.setAttribute('d', `M${xm} ${Y0 + 2}V${Y0 + RH - 2}`); bol.setAttribute('cx', xm); bol.setAttribute('cy', Y0 + RH / 2); marc.style.opacity = bol.style.opacity = on;
     ePhi.textContent = fmt(f, 2); eN.textContent = fmt(Math.round(f * 100)); eL.textContent = `R$ ${fmt(lucro(f) / 1000, 1)} mil`;

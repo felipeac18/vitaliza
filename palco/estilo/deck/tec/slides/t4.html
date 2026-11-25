@@ -1,0 +1,29 @@
+<section class="slide papel" id="t4" data-passos="4200,6400,3600,3200" data-rotulo="4 · Precisão × recall" data-tecla="4">
+  <div class="miolo">
+    [[FOLIO 4 · Precisão × recall | Um corte por ação]]
+    <h1 class="tit"><span class="linha" data-t="450" data-d="1000" data-e="expo"><span>O corte segue o custo do erro: desafio a partir de</span></span><span class="linha" data-t="590" data-d="1000" data-e="expo"><span>{{threshold.cobertura.p_star_P1|pct}} de risco, cupom só a partir de <span class="sol num" style="font-size:1.08em">{{threshold.cupom.t_operacional|pct0}}</span></span></span></h1>
+    <p class="edai sobe" data-t="1050">No desafio, deixar passar custa <b>{{threshold.cobertura.custo_falso_negativo_P1_brl|brl2}}</b> e o alarme falso, {{threshold.cobertura.custo_falso_positivo_brl|brl2}}: vale o recall. No cupom, cada alarme falso queima <b>{{threshold.cupom.custo_falso_positivo_brl|brl2}}</b>: vale a precisão.</p>
+    <div class="bloco cab-g sobe" style="left:96px;top:360px;width:1084px" data-p="1" data-t="200"><span>Precisão e recall esperados, por corte</span><span>mensal de 30/09</span></div>
+    <svg class="graf" id="g4t" viewBox="0 0 1920 1080"></svg>
+    <div class="bloco" style="left:1260px;top:360px;width:564px">
+      <table class="t cortes4">
+        <tr data-p="2" data-t="0"><th>Ação</th><th class="n1">Equilíbrio de precisão</th><th class="n1">Pesa</th></tr>
+        <tr data-p="2" data-t="150"><td class="verde"><b>Desafio grátis</b></td><td class="n1">{{threshold.cobertura.p_star_P1|pct}}</td><td class="n1 tx">recall</td></tr>
+        <tr data-p="2" data-t="300"><td><b>Cupom</b></td><td class="n1"><span class="sol">{{threshold.cupom.precisao_break_even|pct0}}</span></td><td class="n1 tx">precisão</td></tr>
+        <tr data-p="2" data-t="450"><td class="coral"><b>Ligação do CS</b></td><td class="n1">{{threshold.canais.cs.p_star_se_uplift_desafio|pct0}}</td><td class="n1 tx">teste antes</td></tr>
+      </table>
+    </div>
+    <div class="bloco interativo sobe" id="ctl4" style="left:1260px;top:640px;width:564px" data-p="2" data-t="900">
+      <div class="cab4"><span class="k" id="ctl4-k">O corte do cupom anda sozinho</span><span class="k k-sol" id="ctl4-v">score ≥ 30%</span></div>
+      <input id="corte4" type="range" min="0.1" max="0.6" step="0.005" value="0.3" aria-label="corte do cupom no score" tabindex="-1">
+      <div class="leit4">
+        <div><span class="num" id="l4-n">—</span><small>do mensal acima do corte</small></div>
+        <div><span class="num" id="l4-luc">—</span><small>lucro do cupom por ciclo</small></div>
+        <div><span class="num" id="l4-p">—</span><small>precisão esperada</small></div>
+        <div><span class="num az" id="l4-r">—</span><small>recall esperado</small></div>
+      </div>
+    </div>
+    <footer class="pe" data-t="1400">Fonte: <code>threshold.*</code> (equilíbrios), <code>threshold.cupom.curva</code> (lucro), score calibrado da carteira de 30/09 (precisão e recall esperados), <code>threshold.cupom.validacao_arena</code> (medido) · nb 17, 18 · eixo em raiz</footer>
+    <aside class="notas">É a mesma regra do Board Deck, vista por dentro. {{validacao.frase_precisao_recall}}</aside>
+  </div>
+</section>

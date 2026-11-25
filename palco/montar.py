@@ -18,8 +18,8 @@ SAIDA = AQUI / "saida"
 NUCLEO = ["ease.js", "tl.js", "mundo.js", "pelotao.js", "solidos.js", "deck.js", "hud.js", "queda.js"]
 
 DECKS = {
-    "board": {"cfg": "board.json", "arquivo": "Vitaliza_Board_Deck.html"},
-    "tec": {"cfg": "tecnologia.json", "arquivo": "Vitaliza_Apresentacao_Tecnologia.html"},
+    "board": {"cfg": "board.json", "arquivo": "_motor_antigo_Board.html"},  # guarda: os decks finais são do estilo/deck/montar_deck.py
+    "tec": {"cfg": "tecnologia.json", "arquivo": "_motor_antigo_Tecnologia.html"},
 }
 
 # ---------------------------------------------------------------- números
@@ -360,7 +360,7 @@ if __name__ == "__main__":
     a = ap.parse_args()
     if a.widget:
         montar_widget(); sys.exit(0)
-    if a.aula:
+    if a.aula is not None:
         montar_aula(a.aula, a.cap); sys.exit(0)
     alvos = list(DECKS) if a.deck == "all" else [a.deck]
     rel = {}

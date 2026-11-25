@@ -1,14 +1,16 @@
-"""Board Deck no sistema Papel e Palco (estilo/SISTEMA.md).
-   python estilo/deck/montar_deck.py   ->  palco/saida/Vitaliza_Board_Deck.html (guarda o anterior como _v1_ na primeira vez)
+"""Decks no sistema Papel e Palco (estilo/SISTEMA.md): o Board Deck e a Apresentação da Tecnologia, no mesmo motor.
+   python estilo/deck/montar_deck.py [board|tec|todos]   (padrão: todos)
+     board -> palco/saida/Vitaliza_Board_Deck.html             (fontes em deck/slides + deck/*.js)
+     tec   -> palco/saida/Vitaliza_Apresentacao_Tecnologia.html (fontes em deck/tec/slides + deck/tec/*.js + deck/tec/tec.css)
 Números: {{chave|formato}} resolvidos pelo montar.py do palco (dados/numeros.json); séries de dados/series.json;
-pontos de dados/carteira.bin; fluxo de caixa de outputs/results.json. Chave faltante = erro."""
-import importlib.util, json, re, shutil, sys
+pontos de dados/carteira.bin e dados/teste.bin; fluxo de caixa de outputs/results.json. Chave faltante = erro."""
+import base64, importlib.util, json, re, shutil, sys
 from pathlib import Path
+import numpy as np
 
 AQUI = Path(__file__).resolve().parent
 EST = AQUI.parent
 PALCO = EST.parent
-SAIDA = PALCO / "saida" / "Vitaliza_Board_Deck.html"
 
 def modulo(nome, caminho):
     sp = importlib.util.spec_from_file_location(nome, caminho); m = importlib.util.module_from_spec(sp)
@@ -18,9 +20,9 @@ P = modulo("palco_montar", PALCO / "montar.py")          # resolver, N, SERIES, 
 S = modulo("estilo_montar", EST / "src" / "montar.py")   # dados(), fontes, three, logos
 N, SER = P.N, P.SERIES
 N["deriv.genai_v2_custo_total_brl"] = N["genai_v2.custo_total_usd"] * N["genai.custo.cambio"]   # custo de IA sempre em R$ (câmbio da chave)
-SLIDES = ["capa", "s1", "s2", "s3", "s4", "s5", "s6", "contra", "anA", "anB", "anC", "anD", "anE", "anF"]
 
 
+# ---------------------------------------------------------------- Board Deck
 def payback():
     """Acumulado do projeto, mês a mês: um ciclo novo por mês (metade da carteira), menos equipe e implantação.
     Reconstrói roi_v2.payback_projeto a partir de roi_v2.fluxo_caixa e confere com as chaves."""
@@ -37,7 +39,21 @@ def payback():
     return out
 
 
-def dados():
+def derivadas_board():
+    """Frases e somas derivadas só de chaves (nada digitado); booleanos viram texto."""
+    N["deriv.board.decisao_v2"] = "muda" if N["roi_v2.sensibilidade_v2.decisao_muda"] else "não muda"
+    N["deriv.board.faixa_v2"] = "dentro da faixa" if N["roi_v2.sensibilidade_v2.t_star_v2_dentro_da_faixa"] else "fora da faixa"
+    N["deriv.board.saidas_mes_jun_set"] = N["churn.pesquisa.encerradas_jun_set_total"] / 4
+    assert abs(N["deriv.board.saidas_mes_jun_set"] / 3 - N["deriv.saidas_site_mes"]) < 3, "site = 1/3 das saídas de jun–set"
+    N["deriv.board.churn_delta"] = N["base.churn_medio_2026"] - N["base.churn_medio_2025"]
+    N["deriv.board.canal_fio"] = {"email": "e-mail"}.get(N["msg_fio.prompt.canal"], N["msg_fio.prompt.canal"])
+    assert N["validacao.calibracao.gatilho.dispararia_nas_dobras"] is True, "o texto do risco 4 do s6 diz que o gatilho já dispararia"
+    soma = N["threshold.cobertura.clientes_ciclo"] + N["politica_v2.quem_fica_de_fora.R_email_E4"] + N["deriv.fora_total"]
+    assert soma == N["base.ativos_30_09"], ("a conta do s4 não fecha", soma)
+
+
+def dados_board():
+    derivadas_board()
     D = S.dados(); g = lambda k: N[k]
     D["churn"] = [[x["mes"], round(x["churn"], 5)] for x in SER["churn"]]
     D["tornado"] = [{"p": x["premissa"], "lo": round(x["lucro_baixo_brl"]), "hi": round(x["lucro_alto_brl"]), "vlo": x["ver_baixo"], "vhi": x["ver_alto"]} for x in SER["tornado"]]
@@ -54,23 +70,135 @@ def dados():
         "implant": g("roi_v2.payback_projeto.premissas.implantacao_brl"), "pb": g("roi_v2.payback_projeto.com_implantacao_revisao_mlops.payback_meses"),
         "base_ciclo": g("roi_v2.ciclo.lucro_ciclo_brl"), "phi025": g("canonicos.sensibilidade_phi.mensal_025_brl"),
         "sem": [g(f"experimentos_v2.cronograma.{i}.semana") for i in (0, 2, 4, 5)],
-        "lucro_min": min(c[1] for c in D["curva"]),
+        "lucro_min": min(c[1] for c in D["curva"]), "parado_hold": g("politica_v2.silencio.no_holdout"), "ia": g("roi_v2.regime.custos_caixa_mes_brl.ia"),
     })
     return D
 
 
-def folio(m):
-    rot, ctx = [x.strip() for x in m.group(1).split("|")]
-    marca = S.svg_limpo("vitaliza-mark-color.svg")
-    return f'<header class="folio"><span class="lock">{marca}<span>{rot}</span></span><span>Plano de Inteligência de Retenção</span><span>{ctx}</span></header>'
+# ---------------------------------------------------------------- Apresentação da Tecnologia
+def derivadas_tec():
+    """Chaves derivadas só de outras chaves (nada digitado)."""
+    m = re.search(r"(\d\d/\d\d) fora \(([^)]+)\)", N["validacao.pre_registro.dobras"])
+    N["deriv.tec.dobra_fora"] = m.group(1)
+    N["deriv.tec.n_guardrails"] = sum(1 for k in N if k.startswith("genai_v2.guardrails_final."))
+    N["deriv.tec.guardrails_min"] = min(N[k] for k in N if k.startswith("genai_v2.guardrails_final."))
+    for c in ("vp", "fp", "fn", "vn"):
+        N[f"deriv.tec.conf.{c}"] = round(N[f"validacao.confusao.cupom.C.{c}.n"])
+    N["deriv.tec.conf.saiu"] = N["deriv.tec.conf.vp"] + N["deriv.tec.conf.fn"]
+    N["deriv.tec.conf.total"] = sum(N[f"deriv.tec.conf.{c}"] for c in ("vp", "fp", "fn", "vn"))
+    N["deriv.tec.conf.fp_queima_brl"] = -N["validacao.confusao.cupom.C.fp.brl_por_cliente"]
 
 
-def montar():
+def precisao_recall_carteira(D):
+    """Precisão e recall ESPERADOS no mensal de 30/09 para cada corte: com o score calibrado, a chance de sair de quem
+    está acima do corte é a média do score; o recall é a fração do risco total que fica acima. Confere com a chave."""
+    sc = D["score"]; m = (D["fila"] == 0) & (sc >= 0); s = np.sort(sc[m])[::-1]; cs = np.cumsum(s); tot = cs[-1]
+    out = []
+    for t in np.round(np.arange(0.005, 0.7201, 0.005), 3):
+        k = int(np.searchsorted(-s, -t, side="right"))
+        out.append([float(t), round(float(cs[k - 1] / k), 4) if k else None, round(float(cs[k - 1] / tot), 4) if k else 0.0])
+    ref = N["threshold.cupom.precisoes.esperada_carteira_30_09"]; p30 = next(x[1] for x in out if abs(x[0] - .3) < 1e-9)
+    assert abs(p30 - ref) < .01, ("precisão esperada em 0,30 não confere", p30, ref)
+    return out
+
+
+def enxame_teste():
+    """Dobra de teste (arena_teste): fator nº 1 de cada cliente e o SHAP dele. Devolve x (SHAP) e um deslocamento vertical
+    em forma de violino (densidade local), por grupo, para o enxame 2D do slide 5."""
+    n = SER["teste"]["n"]; b = (PALCO / "dados" / "teste.bin").read_bytes(); assert len(b) == 15 * n
+    sh = np.frombuffer(b[8 * n:12 * n], np.float32).astype(float); g = np.frombuffer(b[14 * n:15 * n], np.uint8)
+    rng = np.random.default_rng(7); jit = np.zeros(n)
+    for k in range(4):
+        i = np.where(g == k)[0]
+        if not len(i): continue
+        x = sh[i]; bw = .035; dens = np.array([np.exp(-.5 * ((x - v) / bw) ** 2).sum() for v in x]); dens /= dens.max()
+        jit[i] = (rng.random(len(i)) * 2 - 1) * np.sqrt(dens)
+    return {"n": n, "grupos": SER["teste"]["grupos"], "g": base64.b64encode(g.tobytes()).decode(),
+            "x": base64.b64encode(np.round(sh * 1000).astype(np.int16).tobytes()).decode(),
+            "y": base64.b64encode(np.round(jit * 1000).astype(np.int16).tobytes()).decode()}
+
+
+def dados_tec():
+    derivadas_tec()
+    D = S.dados(); g = lambda k: N[k]
+    # o carteira.bin já vem empacotado em S.dados(); para a conta da precisão esperada, desempacota aqui também
+    u16 = np.frombuffer(base64.b64decode(D["score_u16"]), np.uint16); cf = np.frombuffer(base64.b64decode(D["cat_fila"]), np.uint8)
+    arr = {"score": np.where(u16 == 65535, -1, u16 / 65000), "fila": cf >> 3}
+    dob = {}
+    for d in "ABC":
+        dob[d] = {"nome": g(f"validacao.dobras.{d}.nome").split(" ")[0], "corte": g(f"validacao.dobras.{d}.corte"),
+                  "treino": [g(f"validacao.dobras.{d}.treino.{i}") for i in range(12) if f"validacao.dobras.{d}.treino.{i}" in N],
+                  "auc": {m: g(f"validacao.metricas.{m}.{d}.auc") for m in ("calendario", "logistica", "lgbm")},
+                  "ic": [g(f"validacao.metricas.lgbm.{d}.auc_ic.0"), g(f"validacao.metricas.lgbm.{d}.auc_ic.1")]}
+    roc = [{"d": x["dobra"], "fpr": [round(v, 3) for v in x["fpr"]], "tpr": [round(v, 4) for v in x["tpr"]], "auc": x["auc"]} for x in SER["roc"]]
+    for x in roc:
+        assert abs(x["auc"] - g(f"validacao.metricas.lgbm.{x['d']}.auc")) < .02, x["d"]
+    medidos = [{"t": g(f"threshold.cupom.validacao_arena.por_corte.{i}.t"), "p": g(f"threshold.cupom.validacao_arena.por_corte.{i}.precisao"),
+                "lo": g(f"threshold.cupom.validacao_arena.por_corte.{i}.precisao_ic.0"), "hi": g(f"threshold.cupom.validacao_arena.por_corte.{i}.precisao_ic.1")}
+               for i in range(12) if f"threshold.cupom.validacao_arena.por_corte.{i}.t" in N]
+    D["tec"] = {
+        "dobras": dob, "fora": g("deriv.tec.dobra_fora"), "agregado": g("validacao.agregado.lgbm.auc"), "agregado_cal": g("validacao.agregado.calendario.auc"),
+        "roc": roc, "pr": precisao_recall_carteira(arr), "medidos": medidos,
+        "conf": {c: g(f"deriv.tec.conf.{c}") for c in ("vp", "fp", "fn", "vn")},
+        "cortes": {"desafio": g("threshold.cobertura.p_star_P1"), "cupom": g("threshold.cupom.t_operacional"), "cs": g("threshold.canais.cs.score_min"),
+                   "be_cupom": g("threshold.cupom.precisao_break_even"), "be_cs": g("threshold.canais.cs.p_star_se_uplift_desafio")},
+        "enxame": enxame_teste(),
+        "participacao": {k: g(f"validacao.shap_agrupado.participacao.carteira_30_09.{k}") for k in ("calendário", "comportamento", "pagamento", "texto")},
+        "fator1": {k: g(f"validacao.shap_agrupado.fator1_por_grupo_30_09.{k}") for k in ("calendário", "comportamento", "pagamento", "texto")},
+        "fio": {"score": g("msg_fio.prompt.score")},
+    }
+    return D
+
+
+def mensagem_grifada():
+    """Mensagem do cliente-fio com o trecho que veio de cada bloco do prompt sublinhado na cor do bloco.
+    As âncoras saem das próprias chaves do prompt (variável de comportamento, segmento, oferta, tom)."""
+    t = N["msg_fio.texto"]; esc = lambda s: s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    regras = []
+    num = re.search(r":\s*(\d+)", N["msg_fio.prompt.var0"]).group(1)
+    regras.append(("az", rf"\b{num} treinos\b"))                                            # comportamento (var0)
+    seg = N["msg_fio.prompt.segmento"].split()[-1]
+    regras.append(("vd", rf"momentos em {seg}|em {seg}"))                                     # segmento
+    regras.append(("vd", rf"a {N['msg_fio.prompt.tom']} vem junto"))                          # tom do segmento
+    regras.append(("sl", rf"{N['msg_fio.prompt.oferta']}[^.?!]*"))                             # oferta travada pela regra
+    spans = []
+    for cls, rx in regras:
+        m = re.search(rx, t)
+        assert m, ("âncora da mensagem não encontrada", rx)
+        spans.append((m.start(), m.end(), cls))
+    spans.sort(); out, i = [], 0
+    for a, b, cls in spans:
+        assert a >= i, "trechos sobrepostos"
+        out.append(esc(t[i:a])); out.append(f'<span class="gr {cls}" data-gr="{cls}">{esc(t[a:b])}</span>'); i = b
+    out.append(esc(t[i:]))
+    return "".join(out)
+
+
+DECKS = {
+    "board": {"saida": "Vitaliza_Board_Deck.html", "pasta": AQUI, "titulo": "Board Deck · Vitaliza",
+              "descricao": "Recomendação ao Conselho: agir antes, gastar onde se paga, calar quem acorda.",
+              "folio": "Plano de Inteligência de Retenção", "mapa": "Board Deck · mapa", "dados": dados_board, "css": [],
+              "slides": ["capa", "s1", "s2", "s3", "s4", "s5", "s6", "contra", "anA", "anB", "anC", "anD", "anE", "anF"],
+              "js": ["motor.js", "palco3d.js", "capa.js", "s1.js", "s2.js", "s3.js", "s4.js", "s5.js", "s6.js", "contra.js", "anexos.js"]},
+    "tec": {"saida": "Vitaliza_Apresentacao_Tecnologia.html", "pasta": AQUI / "tec", "titulo": "Tecnologia · Vitaliza",
+            "descricao": "Apresentação executiva da tecnologia: do dado à mensagem, um modelo que sabe quando se calar.",
+            "folio": "Apresentação executiva da Tecnologia", "mapa": "Tecnologia · mapa", "dados": dados_tec, "css": ["tec/tec.css"],
+            "slides": ["capa", "t1", "t2", "t3", "t4", "t5", "t6", "t7", "t8"],
+            "js": ["motor.js", "palco3d.js", "tec/base.js", "tec/capa.js", "tec/t1.js", "tec/t2.js", "tec/t3.js", "tec/t4.js", "tec/t5.js", "tec/t6.js", "tec/t7.js", "tec/t8.js"]},
+}
+
+
+def montar(chave):
+    cfg = DECKS[chave]; P.faltas.clear()
+    D = cfg["dados"]()   # antes dos slides: as chaves derivadas entram em N
+    folio = lambda m: (lambda rot, ctx: f'<header class="folio"><span class="lock">{S.svg_limpo("vitaliza-mark-color.svg")}<span>{rot}</span></span><span>{cfg["folio"]}</span><span>{ctx}</span></header>')(*[x.strip() for x in m.group(1).split("|")])
     secoes = []
-    for nome in SLIDES:
-        h = (AQUI / "slides" / f"{nome}.html").read_text(encoding="utf-8")
+    for nome in cfg["slides"]:
+        h = (cfg["pasta"] / "slides" / f"{nome}.html").read_text(encoding="utf-8")
         h = re.sub(r"\[\[FOLIO (.+?)\]\]", folio, h)
         h = h.replace("[[LOCKUP_REV]]", S.svg_limpo("vitaliza-lockup-reverse.svg")).replace("[[LOCKUP]]", S.svg_limpo("vitaliza-lockup-color.svg"))
+        if "[[MSG_GRIFADA]]" in h:
+            h = h.replace("[[MSG_GRIFADA]]", mensagem_grifada())
         h = P.resolver(h)
         h = re.sub(r'<span class="n"( data-n="[^"]+">)([^<]{33,})</span>', lambda m: '<span class="n longo"' + m.group(1) + m.group(2) + '</span>', h)   # texto longo por chave pode quebrar linha
         h = re.sub(r'(R\$|US\$) (?=[\d−])', lambda m: m.group(1) + chr(160), h)   # R$ e o número ficam juntos
@@ -78,13 +206,14 @@ def montar():
         secoes.append(h)
     if P.faltas:
         raise SystemExit("CHAVES FALTANTES: " + ", ".join(sorted(P.faltas)))
-    js = "\n".join((AQUI / f).read_text(encoding="utf-8") for f in ["motor.js", "palco3d.js", "capa.js", "s1.js", "s2.js", "s3.js", "s4.js", "s5.js", "s6.js", "contra.js", "anexos.js"])
+    js = "\n".join((AQUI / f).read_text(encoding="utf-8") for f in cfg["js"])
+    css = "".join((AQUI / f).read_text(encoding="utf-8") for f in ["deck.css"] + cfg["css"])
     html = f"""<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Board Deck · Vitaliza</title>
-<meta name="description" content="Recomendação ao Conselho: agir antes, gastar onde se paga, calar quem acorda.">
+<title>{cfg['titulo']}</title>
+<meta name="description" content="{cfg['descricao']}">
 <style>{S.fontes_css()}</style>
-<style>{(AQUI / 'deck.css').read_text(encoding='utf-8')}</style>
+<style>{css}</style>
 </head><body>
 <div id="palco">
 <canvas id="c3d" aria-hidden="true"></canvas><canvas id="c2d" aria-hidden="true"></canvas>
@@ -94,20 +223,28 @@ def montar():
 <button data-acao="volta" title="voltar (←)">←</button><button data-acao="avanca" title="avançar (→)">→</button><button data-acao="mapa" title="mapa (M)">M</button><button data-acao="notas" title="notas (N)">N</button><button data-acao="origem" title="origem dos números (?)">?</button></nav>
 <div id="notas" class="vazio" role="note"></div>
 <div id="origem"></div>
-<div id="mapa"><h2>Board Deck · mapa<small>clique num slide · Esc fecha</small></h2><div class="grade"></div></div>
+<div id="mapa"><h2>{cfg['mapa']}<small>clique num slide · Esc fecha</small></h2><div class="grade"></div></div>
 </div>
-<script type="application/json" id="dados">{json.dumps(dados(), ensure_ascii=False, separators=(',', ':'))}</script>
+<script type="application/json" id="dados">{json.dumps(D, ensure_ascii=False, separators=(',', ':'))}</script>
 <script>{S.three_classico()}</script>
 <script>{S.addons_classico()}</script>
 <script>{js}
 window.DECK = VZ.Deck(CENAS);</script>
 </body></html>"""
-    v1 = SAIDA.with_name("_v1_Vitaliza_Board_Deck.html")
-    if SAIDA.exists() and not v1.exists():
-        shutil.copy2(SAIDA, v1); print("guardado:", v1.name)
-    SAIDA.write_text(html, encoding="utf-8")
-    print(f"{SAIDA.name}: {SAIDA.stat().st_size / 1e6:.2f} MB · {len(SLIDES)} slides")
+    saida = PALCO / "saida" / cfg["saida"]
+    v1 = saida.with_name("_v1_" + cfg["saida"])
+    if saida.exists() and not v1.exists():
+        shutil.copy2(saida, v1); print("guardado:", v1.name)
+    saida.write_text(html, encoding="utf-8")
+    import hashlib, datetime
+    reg = AQUI / "build_decks.json"; bj = json.loads(reg.read_text(encoding="utf-8")) if reg.exists() else {}
+    bj[chave] = {"arquivo": saida.name, "sha1": hashlib.sha1(saida.read_bytes()).hexdigest()[:12], "bytes": saida.stat().st_size,
+                 "motor": "estilo/deck/montar_deck.py (Papel e Palco)", "em": datetime.datetime.now().isoformat(timespec="seconds")}
+    reg.write_text(json.dumps(bj, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"{saida.name}: {saida.stat().st_size / 1e6:.2f} MB · {len(cfg['slides'])} slides · sha1 {bj[chave]['sha1']}")
 
 
 if __name__ == "__main__":
-    montar()
+    alvo = (sys.argv[1:] or ["todos"])[0]
+    for k in (DECKS if alvo == "todos" else [alvo]):
+        montar(k)

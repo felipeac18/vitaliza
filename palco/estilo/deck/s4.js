@@ -4,7 +4,7 @@
 function reguaPalco(idRot, OX, OY, JW, JH, o = {}) {
   const S = P3.cena(.0022), cam = new THREE.PerspectiveCamera(30, 16 / 9, 2, 1600), rot = $(idRot), k = D.k;
   cam.setViewOffset(1920, 1080, 960 - (OX + JW / 2), 540 - (OY + JH / 2), 1920, 1080);
-  P3.chao(S, .88);
+  P3.chao(S, .95);   // reflexo discreto: não passa por baixo dos ticks
   const chave = new THREE.DirectionalLight(0xfff3e0, 2.6); chave.position.set(-70, 150, 130); S.add(chave);
   const contra = new THREE.DirectionalLight(0x9ec1ff, 1.8); contra.position.set(90, 70, -200); S.add(contra);
   const SM = .72, xw = s => -70 + Math.sqrt(Math.max(0, s) / SM) * 140, PC = .62, COL = 3, FUN = 2, ZL = [6, -2, 14];   // raias: mensal, anual ativo, anual parado (à frente)
@@ -24,7 +24,7 @@ function reguaPalco(idRot, OX, OY, JW, JH, o = {}) {
   const R = (h, cls) => P3.rotulo(rot, h, cls);
   const marcas = [0, .02, .05, .1, .2, .3, .4, .6].map(s => { caixa(.14, .1, 1.1, xw(s), .06, 18.1, 0x9fb3c6); return {el: R(s === 0 ? '0' : fmt(s * 100) + '%', 'tick4'), p: new THREE.Vector3(xw(s), 0, 19.6)}; });
   const eixoT = {el: R('score = risco de sair em 60 dias →', 'eixo-r')}; eixoT.el.style.cssText = 'left:auto;top:auto;right:36px;bottom:22px;transform:none';
-  const raias = [['Mensal', '6.107', 0, -30], ['Anual ativo', '5.787', 1, -60], ['Anual parado', '609', 2, 0]].map(a => ({el: R(`${a[0]}<small>${fmt(idx[a[2]].length)}</small>`, 'raia4'), p: new THREE.Vector3(-73.5, 0, ZL[a[2]]), dy: a[3]}));
+  const raias = [['Mensal', 0, -30], ['Anual ativo', 1, -60], ['Anual parado', 2, -26]].map(a => ({el: R(`${a[0]}<small>${fmt(idx[a[1]].length)}</small>`, 'raia4'), p: new THREE.Vector3(-73.5, 0, ZL[a[1]]), dy: a[2]}));
   const xP = xw(k.p_star_P1), HV = 40, HS = 46;
   const v1 = [caixa(.08, HV, 11, xP, HV / 2, 2, 0x1FD69B, .13, true), caixa(.16, .16, 11, xP, HV, 2, 0x7dffd6), caixa(.16, HV, .16, xP, HV / 2, 7.5, 0x7dffd6), caixa(.16, HV, .16, xP, HV / 2, -3.5, 0x7dffd6)];
   const g2 = new THREE.Group(); S.add(g2);
@@ -39,7 +39,7 @@ function reguaPalco(idRot, OX, OY, JW, JH, o = {}) {
   const brl = v => `${v < 0 ? '−' : '+'}R$ ${Math.abs(v) >= 1000 ? fmt(Math.abs(v) / 1000, 1) + ' mil' : fmt(Math.abs(v))}`;
   // rótulos: os dois cortes fixos no canto livre da janela; o do cupom acompanha o vidro
   const R1 = R(`<span class="kk">Corte 1 · score ≥ ${fmt(k.p_star_P1 * 100, 1)}%</span><span class="nn" style="color:var(--p-vital)">${fmt(k.desafio)}</span><span class="d">recebem o desafio grátis</span><small>errar aqui custa R$ ${fmt(k.fp_cob, 2)}</small>`, 'rot4');
-  const R3 = R(`<span class="kk">Corte 3 · contexto</span><span class="nn" style="color:var(--p-pulso)">${fmt(k.quietos)}</span><span class="d">anuais parados em silêncio</span>`, 'rot4');
+  const R3 = R(`<span class="kk">Corte 3 · contexto</span><span class="nn" style="color:var(--p-pulso)">${fmt(k.quietos)}</span><span class="d">anuais parados em silêncio</span><small>da raia de ${fmt(k.quietos + k.parado_hold)}, ${fmt(k.parado_hold)} estão no holdout</small>`, 'rot4');
   R1.style.transform = 'translate(36px,26px)'; R3.style.transform = 'translate(36px,184px)';
   const R2 = {el: R(`<span class="kk">Corte 2 · t* = ${fmt(k.t_star, 2)}</span><span class="nn"><span class="sol" data-cup>${fmt(k.cupom)}</span></span><span class="d">do mensal entram<br>no teste do cupom</span><small>errar aqui queima R$ ${fmt(k.fp_cupom, 2)}</small>`, 'rot4'), p: new THREE.Vector3(xw(k.t_star) + 3.5, 33, 6)};
   const LE = {el: R('', 'leit'), p: new THREE.Vector3()}, CT = {el: R('lucro do cupom por ciclo', 'eixo-r'), p: new THREE.Vector3(xw(.62), Y0 + 2.6, ZL[0])}, ZT = {el: R('lucro = 0', 'eixo-r'), p: new THREE.Vector3(xw(TMIN), Y0, ZL[0])};
@@ -73,12 +73,12 @@ function reguaPalco(idRot, OX, OY, JW, JH, o = {}) {
     }
     I.atualiza(); estado = {s1, on2, xc, fr, lu, tc, t, t3};
     const vis = seg(t, 2400, 800);
-    marcas.forEach(q => { q.el.style.opacity = vis; A(q.el, q.p, 0, 6, '-50%,0'); }); eixoT.el.style.opacity = vis;
+    marcas.forEach((q, i) => { q.el.style.opacity = vis; A(q.el, q.p, i ? 0 : 16, 6, '-50%,0'); }); eixoT.el.style.opacity = vis;
     raias.forEach((q, i) => { q.el.style.opacity = seg(t, 2400 + i * 200, 700); const xy = A(q.el, q.p, 0, q.dy, '0,-50%'); q.el.style.transform = `translate(36px,${xy[1].toFixed(1)}px) translate(0,-50%)`; });
     if (o.final) { [R1, R3, R2.el, LE.el, CT.el, ZT.el].forEach(e => e.style.visibility = 'hidden'); }
     R1.style.opacity = seg(t, t1 + 400, 700); R3.style.opacity = seg(t, t3 + 200, 700);
-    R2.el.style.opacity = seg(p2, 400, 700); A(R2.el, R2.p, 0, 0, '0,0');
-    LE.el.style.opacity = o2; LE.p.set(xc, HS + 1.2, ZL[0]); A(LE.el, LE.p, 10, -4, '0,-100%'); LE.el.textContent = `t = ${fmt(tc, 2)} · ${brl(lu)}`; LE.el.style.color = lu < 0 ? '#FF7563' : '#FFD25E';
+    R2.el.style.opacity = seg(p2, 400, 700); { const xy = A(R2.el, R2.p, 0, 0, '0,0'), lim = JW - R2.el.offsetWidth - 24; if (xy[0] > lim) R2.el.style.transform = `translate(${lim.toFixed(1)}px,${xy[1].toFixed(1)}px)`; }
+    LE.el.style.opacity = o2; LE.p.set(xc, HS + 1.2, ZL[0]); A(LE.el, LE.p, 10, -18, '0,-100%'); LE.el.textContent = `t = ${fmt(tc, 2)} · ${brl(lu)}`; LE.el.style.color = lu < 0 ? '#FF7563' : '#FFD25E';
     CT.el.style.opacity = ZT.el.style.opacity = seg(p2, 3000, 500); A(CT.el, CT.p, 0, 0, '-100%,-100%'); A(ZT.el, ZT.p, 0, -8, '0,-100%');
     pinos.forEach(q => { const op = o.final ? seg(t, c.ini[q.i] + 700, 500) : seg(t, t3 + 500 + q.i * 200, 500); q.el.style.opacity = op; q.e.visible = op > 0; q.e.scale.setScalar(Math.max(.001, E.back(op))); A(q.el, q.p, q.i === 1 ? -14 : q.i === 2 ? 16 : 0, q.i === 0 ? -14 : 2, q.i === 1 ? '-100%,-50%' : q.i === 2 ? '0,-50%' : '-50%,-100%'); });
     if (on2) cupEl.textContent = fmt(p2 > 3400 ? k.cupom : nCup);

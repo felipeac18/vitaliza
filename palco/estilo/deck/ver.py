@@ -1,11 +1,12 @@
 """Capturas de conferência do HUD em 1366: notas (N), origem (?), mapa (M), transições e um meio de passo.
    python estilo/deck/ver.py  ->  deck/_qa/ver.png"""
+import sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 from PIL import Image
 
 A = Path(__file__).resolve().parent
-D = A.parents[1] / "saida" / "Vitaliza_Board_Deck.html"
+D = A.parents[1] / "saida" / ("Vitaliza_Apresentacao_Tecnologia.html" if "--tec" in sys.argv else "Vitaliza_Board_Deck.html")
 (A / "_qa").mkdir(exist_ok=True)
 SEEK = "(T)=>new Promise(r=>{DECK.seek(T); requestAnimationFrame(()=>requestAnimationFrame(r));})"
 with sync_playwright() as p:

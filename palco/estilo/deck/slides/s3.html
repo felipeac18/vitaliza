@@ -1,11 +1,11 @@
 <section class="slide papel" id="s3" data-passos="4000,3800,3800,3200" data-rotulo="3 · As duas apostas" data-tecla="3">
   <div class="miolo">
     [[FOLIO 3 · As duas apostas | Reagir (A) × agir antes (B)]]
-    <h1 class="tit"><span class="linha" data-t="450" data-d="1000" data-e="expo"><span>Reagir no cancelamento só alcança <span class="sol num" style="font-size:1.08em">1 em 3</span> saídas;</span></span><span class="linha" data-t="590" data-d="1000" data-e="expo"><span>agir antes alcança as outras 2</span></span></h1>
+    <h1 class="tit"><span class="linha" data-t="450" data-d="1000" data-e="expo"><span>Reagir no cancelamento só alcança <span class="sol num" style="font-size:1.08em">1 em 3</span> saídas;</span></span><span class="linha" data-t="590" data-d="1000" data-e="expo"><span>agir antes chega a {{threshold.cobertura.pct_ativos|pct0}} da base antes do aviso</span></span></h1>
     <p class="edai sobe" data-t="1050">A é um teto de benchmark externo e não incremental; B é medido em agosto. Não fazemos A em escala: a faixa de A é externa e falar com quem já desligou não reverteu nada; a versão medível de A entra como teste <b>(E4)</b>.</p>
     <svg class="graf" id="g3" viewBox="0 0 1920 1080"></svg>
     <div class="bloco sobe" style="left:96px;top:384px;width:960px" data-p="1" data-t="300"><div class="k">A · reagir no cancelamento · 1 figura = 1% das saídas</div></div>
-    <div class="bloco sobe" style="left:96px;top:568px;width:960px;font:400 21px/1.3 var(--f);color:var(--muted)" data-p="1" data-t="2200"><b class="verde" style="font-weight:700">A tela de cancelar do site</b> toca {{deriv.saidas_site_mes|int}} saídas por mês. As outras passam pela loja, que só avisa depois.</div>
+    <div class="bloco sobe" style="left:96px;top:568px;width:960px;font:400 21px/1.3 var(--f);color:var(--muted)" data-p="1" data-t="2200"><b style="font-weight:700;color:var(--ink)">A tela de cancelar do site</b> toca {{deriv.saidas_site_mes|int}} das {{deriv.board.saidas_mes_jun_set|int}} saídas por mês de jun–set. As outras passam pela loja, que só avisa depois.</div>
     <div class="bloco sobe" style="left:96px;top:660px;width:960px" data-p="2" data-t="200"><div class="k">B · agir antes do aviso · 1 figura = 1% dos pagantes</div></div>
     <div class="bloco sobe" style="left:96px;top:844px;width:960px;font:400 21px/1.3 var(--f);color:var(--muted)" data-p="2" data-t="2200"><b class="verde" style="font-weight:700">O desafio chega antes do aviso</b> a {{threshold.cobertura.clientes_ciclo|int}} ativos ({{threshold.cobertura.pct_ativos|pct0}} da base), nas duas portas. Em cinza: holdout, parados e renovação desligada.</div>
 
@@ -17,7 +17,7 @@
         <tr data-p="4" data-t="0"><th style="width:104px"></th><th style="width:262px">A · reagir</th><th>B · agir antes</th></tr>
         <tr data-p="4" data-t="150"><td><b>Alcance</b></td><td>1 em 3 saídas (site)</td><td>todos os ativos, antes do aviso</td></tr>
         <tr data-p="4" data-t="300"><td><b>Impacto</b></td><td>teto externo; em agosto: {{campanha.religamento_desligados_desafio.efeito|+pp}}</td><td>medido: {{roi_v2.cenarios.base.lucro_ciclo_brl|brlmil}} por ciclo</td></tr>
-        <tr data-p="4" data-t="450"><td><b>Prazo</b></td><td>~{{ext.prazo_site_semanas.v|int}} semanas <span class="ext">[ext]</span></td><td>protótipo pronto: onda 1 já</td></tr>
+        <tr data-p="4" data-t="450"><td><b>Prazo</b></td><td>~{{ext.prazo_site_semanas.v|int}} semanas <span class="ext">[ext]</span></td><td>protótipo pronto para o ciclo 1</td></tr>
         <tr data-p="4" data-t="600"><td><b>Risco</b></td><td>cego para a loja</td><td>acordar quem ia ficar</td></tr>
         <tr data-p="4" data-t="750"><td><b>Strava</b></td><td>não responde</td><td>acompanha a personalização</td></tr>
       </table>

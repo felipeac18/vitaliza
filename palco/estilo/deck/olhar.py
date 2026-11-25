@@ -3,7 +3,7 @@
 import sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-AQUI = Path(__file__).resolve().parent; DECK = AQUI.parents[1] / "saida" / "Vitaliza_Board_Deck.html"; OUT = AQUI / "_qa"; OUT.mkdir(exist_ok=True)
+AQUI = Path(__file__).resolve().parent; DECK = AQUI.parents[1] / "saida" / ("Vitaliza_Apresentacao_Tecnologia.html" if "--tec" in sys.argv else "Vitaliza_Board_Deck.html"); OUT = AQUI / "_qa"; OUT.mkdir(exist_ok=True)
 arg = [a for a in sys.argv[1:] if not a.startswith("--")]; W = int(sys.argv[sys.argv.index("--w") + 1]) if "--w" in sys.argv else 1920
 sem = "--semwebgl" in sys.argv
 SEEK = "(T)=>new Promise(r=>{DECK.seek(T); requestAnimationFrame(()=>requestAnimationFrame(r));})"

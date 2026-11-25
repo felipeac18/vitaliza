@@ -1,4 +1,4 @@
-<section class="slide papel" id="anD" data-passos="3200,3000" data-rotulo="D · A mensagem do app">
+<section class="slide papel" id="anD" data-atalho="d" data-passos="3200,3000" data-rotulo="D · A mensagem do app">
   <div class="miolo">
     [[FOLIO Anexo D · A mensagem do app | Do prompt à mensagem]]
     <h1 class="tit"><span class="linha" data-t="450" data-d="1000" data-e="expo"><span>O prompt carrega segmento, risco e comportamento;</span></span><span class="linha" data-t="590" data-d="1000" data-e="expo"><span>a mensagem não cita nenhum deles</span></span></h1>
@@ -9,14 +9,14 @@
         <div>fase: <b>{{msg_fio.prompt.fase}}</b></div>
         <div>score: <b class="r">{{msg_fio.prompt.score|dec2}}</b> (percentil {{msg_fio.prompt.percentil|pctl}} do público) · faixa: <b class="r">{{msg_fio.prompt.faixa_risco}}</b></div>
         <div>oferta (travada pela regra): <b class="o">{{msg_fio.prompt.oferta}}</b></div>
-        <div>canal: <b class="o">{{msg_fio.prompt.canal}}</b> · tom: <b>{{msg_fio.prompt.tom}}</b></div>
+        <div>canal: <b class="o">{{deriv.board.canal_fio}}</b> · tom: <b>{{msg_fio.prompt.tom}}</b></div>
         <div class="coral">nunca citar: risco, score, saúde, renovação</div>
       </div>
     </div>
     <div class="bloco" style="left:980px;top:320px;width:844px">
       <div class="k sobe" data-p="2" data-t="200" style="margin-bottom:10px">O que o cliente recebe</div>
       <div class="msg sobe" data-p="2" data-t="400" style="position:static"><h4 style="margin-top:2px">"{{msg_fio.assunto}}"</h4><p style="font-size:23px;line-height:1.46">{{msg_fio.texto}}</p></div>
-      <p class="sobe" data-p="2" data-t="900" style="margin:16px 0 0;font:400 20px/1.4 var(--f);color:var(--muted)">{{genai_v2.aprovacao_1a|pct0}} aprovadas na 1ª tentativa · {{genai_v2.custo_por_mil_brl|brl2}} por mil mensagens</p>
+      <p class="sobe" data-p="2" data-t="900" style="margin:16px 0 0;font:400 20px/1.4 var(--f);color:var(--muted)">{{genai_v2.aprovacao_1a|pct0}} aprovadas na 1ª tentativa e {{genai_v2.aprovacao_final_llm|pct}} depois das novas tentativas (o resto vai no modelo seguro) · {{genai_v2.custo_por_mil_brl|brl2}} por mil mensagens</p>
     </div>
     <footer class="pe" data-t="1400">Fonte: <code>msg_fio</code> (<code>mensagens_30_09_v2</code>, cliente-fio do cupom, {{msg_fio.user_id}}), <code>genai.pregeracao</code>, <code>genai_v2.custo_por_mil_brl</code> · nb 13 · no app: aba Ficha</footer>
   </div>

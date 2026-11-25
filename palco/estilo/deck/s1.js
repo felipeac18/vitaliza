@@ -16,7 +16,7 @@ CENAS.s1 = (() => {
   for (let j = 0; j < 100; j++) { const site = j < nSite, q = site ? j : j - nSite, cols = 12, e = figSvg(g, 1.15);
     saidas.push({e, site, x0: GX + (j % 10) * PXs + 40, y0: GY + Math.floor(j / 10) * PYs + 20, x: GX + (q % cols) * PXs, y: (site ? 452 : 692) + Math.floor(q / cols) * PYs, j}); }
   const porta = (y, h, cor) => svg(g, 'path', {d: `M${GX - 24} ${y}H${GX + 12 * PXs - 8}V${y + h}H${GX - 24}`, fill: 'none', stroke: cor, 'stroke-width': 3, pathLength: 1, 'stroke-dasharray': 1, 'stroke-linejoin': 'round'});
-  const pS = porta(428, 128, '#007653'), pL = porta(668, 236, '#0D1B2A');
+  const pS = porta(428, 128, '#0D1B2A'), pL = porta(668, 236, '#0D1B2A');
   // linha do churn mensal
   const LX = 1180, LW = 600, LY0 = 572, LH = 176, ch = D.churn, vx = i => LX + i / (ch.length - 1) * LW, vy = v => LY0 + LH - (v - .045) / .04 * LH;
   const gl = svg(g, 'g');
@@ -37,10 +37,10 @@ CENAS.s1 = (() => {
       f.e.setAttribute('transform', `translate(${f.x + sai * 18} ${f.y}) scale(${(ent * (1 - some)).toFixed(3)})`); f.e.setAttribute('fill', mixRgb(CZ, CR, sai));
     }
     const fm = base[cheio], sm = seg(t, 2500 + cheio * 90, 600, E.io);
-    meia.setAttribute('transform', `translate(${fm.x + sm * 18} ${fm.y}) scale(${(1 - some).toFixed(3)})`); meia.style.opacity = sm; fm.e.setAttribute('transform', `translate(${fm.x + sm * 18} ${fm.y}) scale(${(E.back(clamp((t - 1200) / 420)) * (1 - some)).toFixed(3)})`);
+    meia.setAttribute('transform', `translate(${fm.x} ${fm.y}) scale(${(1 - some).toFixed(3)})`); meia.style.opacity = sm; fm.e.setAttribute('transform', `translate(${fm.x} ${fm.y}) scale(${(E.back(clamp((t - 1200) / 420)) * (1 - some)).toFixed(3)})`);   // a 7ª fica no lugar, pintada só na fração que sai
     for (const f of saidas) {
       const ent = E.back(clamp((p2 - 300 - f.j * 9) / 420)), vai = E.io(clamp((p2 - 1500 - (f.site ? 0 : 300) - (f.j % 33) * 14) / 900));
-      f.e.setAttribute('transform', `translate(${lerp(f.x0, f.x, vai).toFixed(1)} ${lerp(f.y0, f.y, vai).toFixed(1)}) scale(${ent.toFixed(3)})`); f.e.setAttribute('fill', f.site ? mixRgb(CR, VD, vai) : mixRgb(CR, CR, 0));
+      f.e.setAttribute('transform', `translate(${lerp(f.x0, f.x, vai).toFixed(1)} ${lerp(f.y0, f.y, vai).toFixed(1)}) scale(${ent.toFixed(3)})`); f.e.setAttribute('fill', mixRgb(CR, CR, 0));   // as duas portas são saídas: coral nas duas
     }
     pS.style.strokeDashoffset = 1 - seg(p2, 1200, 800, E.io); pL.style.strokeDashoffset = 1 - seg(p2, 1400, 800, E.io);
     gl.style.opacity = seg(t, 1900, 600); linha.style.strokeDashoffset = 1 - seg(t, 2000, 1600, E.io);

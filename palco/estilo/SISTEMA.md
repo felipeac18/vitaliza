@@ -128,3 +128,11 @@ Sem sobreposição de caixas de texto · nada cortado nem fora do palco · contr
 | Contracapa, anexos, capa | rota com paradas rotuladas ao lado; tabelas em 25 px; C1 a C3 dentro da janela; vírgulas coladas |
 
 Pendência de conteúdo para o orquestrador: no slide 2 a tabela de 11 linhas virou rótulo direto (pagantes e lift de cada segmento); o R$ em risco total aparece só no Estúdio (o detalhe completo está na tabela-mestra do Plano).
+
+### QA independente do Board, rodada 1 (25/11): o que mudou no motor e nas regras
+- **Montagem:** `python estilo/deck/montar_deck.py [board|tec|todos]`; cada build grava sha1 em `deck/build_decks.json`. O `palco/montar.py` antigo não monta mais decks (os `conteudo/*.json` viraram `_aposentado_*`); o `qa.py` falha se o HTML não tiver `window.DECK`.
+- **Tabelas:** `border-collapse:separate` (fio no `td`, some junto com a linha). **Fólio** que sai apaga e o que entra só aparece com `--ent` > 0,6.
+- **Rótulo × traço:** no s2, linhas de referência, tendência e guias são recortadas (knockout) atrás de qualquer rótulo, medido com `getBBox` depois das fontes; o marca-texto mede o texto. Regra geral: nenhum traço cruza texto (o QA independente mede isso).
+- **Painel "?":** três colunas, sem as chaves das notas, rolável. **Teclas:** a–f vão aos anexos; tela cheia é Shift+F.
+- **Conteúdo:** pedido igual no s4 e na contracapa (implantação, equipe e CRM por chave); conta do s4 fecha a base (contato + E4 + fora = pagantes, com `assert` no build); booleanos viram frase (`deriv.board.*`).
+- **Lição:** editar JS por `python - <<EOF` com acentos e `R$` + nbsp falha em silêncio; usar script em arquivo (UTF-8) e `deck/sintaxe.py` antes de montar. Comentário `//` colado numa linha com mais código apaga o resto da linha.

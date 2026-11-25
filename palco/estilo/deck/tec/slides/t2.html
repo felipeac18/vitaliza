@@ -1,0 +1,15 @@
+<section class="slide papel" id="t2" data-passos="5400,3400,4600" data-rotulo="2 · Validação temporal" data-tecla="2">
+  <div class="miolo">
+    [[FOLIO 2 · Validação temporal | Treino no passado, teste no futuro]]
+    <h1 class="tit"><span class="linha" data-t="450" data-d="1000" data-e="expo"><span>Treinamos no passado e testamos no futuro:</span></span><span class="linha" data-t="590" data-d="1000" data-e="expo"><span>AUC <span class="sol num" style="font-size:1.08em">{{validacao.agregado.lgbm.auc|dec3}}</span> fora do tempo, estável nas três dobras</span></span></h1>
+    <p class="edai sobe" data-t="1050">O desempenho não depende de um corte de sorte: cada dobra treina só com o passado e é julgada nos 60 dias seguintes.</p>
+    <div class="bloco cab-g sobe" style="left:96px;top:376px;width:894px" data-p="1" data-t="300"><span>Treino e teste no tempo</span><span>uma linha por dobra</span></div>
+    <div class="bloco cab-g sobe" style="left:1100px;top:376px;width:724px" data-p="3" data-t="100"><span>AUC por dobra</span><span>IC95% no LightGBM</span></div>
+    <svg class="graf" id="g2t" viewBox="0 0 1920 1080"></svg>
+    <div class="bloco nota sobe" style="left:96px;top:872px;width:894px" data-p="2" data-t="1400">Cada variável só vê dados anteriores ao muro, e um teste automático barra qualquer coluna do futuro. A dobra de <b>{{deriv.tec.dobra_fora}}</b> fica fora: a campanha de agosto contaminaria o rótulo.</div>
+    <div class="bloco anot sobe" style="left:1100px;top:862px;width:340px" data-p="3" data-t="2600"><span class="num nn">+{{validacao.comportamento_acrescenta.dauc_agregado|dec3}}</span><p>de AUC que o comportamento soma ao modelo que só olha o calendário</p></div>
+    <div class="bloco anot sobe" style="left:1484px;top:862px;width:340px" data-p="3" data-t="2900"><span class="num nn">+{{validacao.lgbm_menos_logistica.dauc_agregado|dec3}}</span><p>de AUC do LightGBM sobre a regressão logística, com as mesmas variáveis</p></div>
+    <footer class="pe" data-t="1400">Fonte: <code>validacao.dobras</code>, <code>validacao.metricas</code>, <code>validacao.agregado</code> (média ponderada pelos positivos, pré-registrada) · nb 18_validacao_v2</footer>
+    <aside class="notas">Vazamento é o erro mais caro em churn. Cada dobra treina com fotos mensais anteriores ao corte e é testada nos 60 dias seguintes; um teste automático barra qualquer variável do futuro. O LightGBM supera a logística em {{validacao.lgbm_menos_logistica.dauc_agregado|dec3}} de AUC e o só-calendário em {{validacao.comportamento_acrescenta.dauc_agregado|dec3}}.</aside>
+  </div>
+</section>

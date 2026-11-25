@@ -1,0 +1,27 @@
+<section class="slide" id="t3" data-passos="4600,4800,4200" data-rotulo="3 · Matriz de confusão e AUC" data-tecla="3">
+  <div class="janela" id="jan3" style="left:96px;top:340px;width:1150px;height:600px" data-fundo="#04080D">
+    <div id="rot3">
+      <div class="anc fixo k3" id="l3-topo" data-p="1" data-t="600" data-ate-p="2">Mensal operado em 30/09 · 1 figura = 1 assinante</div>
+      <div class="anc fixo rot4" id="l3-saiu" data-p="1" data-t="2300" data-ate-p="2"><span class="nn" style="color:var(--p-pulso)">{{deriv.tec.conf.saiu|int}}</span><span class="d">saíram em 60 dias</span><small>de {{deriv.tec.conf.total|int}}; o modelo ainda não falou</small></div>
+      <div class="anc cab3" id="h-nao" data-p="2" data-t="2600">não aponta</div>
+      <div class="anc cab3" id="h-sim" data-p="2" data-t="2700">aponta · score ≥ {{threshold.cupom.t_operacional|pct0}}</div>
+      <div class="anc lin3" id="r-saiu" data-p="2" data-t="2800" style="color:var(--p-pulso)">saiu</div>
+      <div class="anc lin3" id="r-ficou" data-p="2" data-t="2900">ficou</div>
+      <div class="anc rot4" id="c-vp" data-p="3" data-t="500"><span class="kk">Acertou</span><span class="nn" style="color:var(--p-vital)">{{deriv.tec.conf.vp|int}}</span><small>cupom rende {{validacao.confusao.cupom.C.vp.brl_por_cliente|brl2}}</small></div>
+      <div class="anc rot4" id="c-fp" data-p="3" data-t="800"><span class="kk">Alarme falso</span><span class="nn" style="color:var(--p-sol)">{{deriv.tec.conf.fp|int}}</span><small>cupom queima {{deriv.tec.conf.fp_queima_brl|brl2}}</small></div>
+      <div class="anc rot4" id="c-fn" data-p="3" data-t="1100"><span class="kk">Deixou passar</span><span class="nn" style="color:var(--p-pulso)">{{deriv.tec.conf.fn|int}}</span><small>só o desafio: rende {{validacao.confusao.cupom.C.fn.brl_por_cliente|brl2}}</small></div>
+      <div class="anc rot4" id="c-vn" data-p="3" data-t="1400"><span class="kk">Acertou quieto</span><span class="nn">{{deriv.tec.conf.vn|int}}</span><small>sem cupom; o desafio custa {{validacao.confusao.cupom.C.vn.brl_por_cliente|brl2}}</small></div>
+    </div>
+  </div>
+  <div class="miolo" data-fundo="#F5F8F6">
+    [[FOLIO 3 · Matriz de confusão e AUC | O modelo presta? Onde agir?]]
+    <h1 class="tit"><span class="linha" data-t="450" data-d="1000" data-e="expo"><span>No topo da fila, o modelo acerta <span class="sol num" style="font-size:1.08em">{{validacao.agregado.lgbm.lift_top10|x}}</span> mais que o acaso;</span></span><span class="linha" data-t="590" data-d="1000" data-e="expo"><span>o corte decide onde agir, e cada erro tem preço</span></span></h1>
+    <p class="edai sobe" data-t="1050">A AUC diz se o modelo ordena bem; a matriz mostra um corte real, o do cupom no mensal, contado em gente.</p>
+    <div class="bloco cab-g sobe" style="left:1300px;top:340px;width:524px" data-p="1" data-t="300"><span>Curva ROC</span><span>três dobras</span></div>
+    <div class="bloco auc3 sobe" style="left:1300px;top:392px;width:524px" data-p="1" data-t="1800"><span class="k">AUC agregado</span><span class="num nn">{{validacao.agregado.lgbm.auc|dec3}}</span><span class="ic">IC95% {{validacao.agregado.lgbm.auc_ic.0|dec3}} a {{validacao.agregado.lgbm.auc_ic.1|dec3}} · 0,5 = acaso</span></div>
+    <div class="bloco pr3 sobe" id="l3-pr" style="left:96px;top:954px;width:1150px" data-p="3" data-t="2200">precisão <b>{{validacao.confusao.cupom.C.precisao|pct0}}</b> = acertos ÷ apontados · recall <b>{{validacao.confusao.cupom.C.recall|pct0}}</b> = acertos ÷ quem saiu</div>
+    <svg class="graf" id="g3t" viewBox="0 0 1920 1080"></svg>
+    <footer class="pe" data-t="1400">Fonte: <code>validacao.confusao.cupom.C</code> (dobra 01/08, IPW, reescalada para a carteira operada), <code>validacao.agregado</code>, <code>validacao.roc</code> · nb 18 · R$ por pessoa contra não fazer nada</footer>
+    <aside class="notas">AUC de {{validacao.agregado.lgbm.auc|dec3}} nas três dobras não é alta, e dizemos isso; nos 10% de maior risco o acerto é {{validacao.agregado.lgbm.lift_top10|x}} o do acaso, e o topo é onde vai o dinheiro caro. LLMs sem treino ficaram perto do acaso: AUC {{torneio_risco.placar.gpt.auc_cru|dec3}} contra {{torneio_risco.placar.lgbm.auc_cru|dec3}}. Na matriz, o erro que importa é o FN, em coral: quem saiu sem ser apontado. Ele não fica sem nada: recebe o desafio grátis.</aside>
+  </div>
+</section>

@@ -1,14 +1,18 @@
 """QA automático do Board Deck (estilo/SISTEMA.md §7). Todos os passos, em 1920, 1366 e 1280, mais o modo sem WebGL.
 Checa: erros de console · chaves faltantes · fonte efetiva < 18 px no palco · contraste < 4,5 (3,0 em texto grande) ·
 texto fora do palco ou cortado por um recorte · sobreposição de caixas de texto · texto sob o HUD · mapa e notas.
-  python estilo/deck/qa.py [--rapido]   ->  deck/qa_report.json, deck/QA.md, deck/prancha_board.png, deck/prancha_board_1366.png"""
+  python estilo/deck/qa.py [board|tec] [--rapido]
+     board -> deck/qa_report.json, deck/QA.md, deck/prancha_board*.png, deck/mapa_*.png
+     tec   -> deck/qa_report_tec.json, deck/QA_tec.md, deck/prancha_tec*.png, deck/mapa_tec_*.png"""
 import io, json, sys
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 from playwright.sync_api import sync_playwright
 
 AQUI = Path(__file__).resolve().parent
-DECK = AQUI.parents[1] / "saida" / "Vitaliza_Board_Deck.html"
+ALVO = next((a for a in sys.argv[1:] if a in ("board", "tec")), "board")
+DECK = AQUI.parents[1] / "saida" / ("Vitaliza_Board_Deck.html" if ALVO == "board" else "Vitaliza_Apresentacao_Tecnologia.html")
+SUF = "" if ALVO == "board" else "_tec"
 ARGS = ["--use-angle=d3d11", "--enable-gpu", "--ignore-gpu-blocklist", "--force-color-profile=srgb"]
 SEEK = "(T)=>new Promise(r=>{DECK.seek(T); requestAnimationFrame(()=>requestAnimationFrame(r));})"
 
@@ -70,6 +74,7 @@ with sync_playwright() as p:
         b = p.chromium.launch(headless=True, args=ARGS); pg = b.new_page(viewport={"width": W, "height": round(W * 9 / 16)}); erros = []
         pg.on("console", lambda m: erros.append(m.text[:160]) if m.type in ("error", "warning") else None); pg.on("pageerror", lambda e: erros.append("EXC " + str(e)[:160]))
         pg.goto(DECK.as_uri() + ("#semwebgl" if sem else "")); pg.wait_for_function("document.body.classList.contains('pronto')", timeout=40000); pg.evaluate("document.fonts.ready")
+        if not pg.evaluate("!!(window.DECK && window.DECK.slides && window.DECK.seek)"): raise SystemExit(f"{DECK.name} não foi montado pelo motor Papel e Palco (window.DECK ausente): remonte com montar_deck.py")
         info = pg.evaluate("DECK.slides.map(s=>({id:s.id,rot:s.rotulo,T0:s.T0,T1:s.T1,ini:s.ini,passos:s.passos,notas:!!(s.notas&&s.notas.textContent.trim())}))")
         ex = {"largura": W, "sem_webgl": sem, "slides": {}, "extra": []}; imgs = []
         if sem and not pg.evaluate("document.body.classList.contains('sem-webgl')"): ex["extra"].append("modo sem WebGL não ativou")
@@ -89,17 +94,17 @@ with sync_playwright() as p:
         pg.keyboard.press("m"); pg.wait_for_timeout(80)
         m = pg.evaluate("(()=>{const p=document.getElementById('palco').getBoundingClientRect();const cs=[...document.querySelectorAll('.cartao-mapa')].map(c=>c.getBoundingClientRect());return {n:cs.length,fora:cs.filter(r=>r.bottom>p.bottom+1||r.right>p.right+1).length,corta:[...document.querySelectorAll('.cartao-mapa')].filter(c=>c.scrollHeight>c.clientHeight+2).length,opaco:getComputedStyle(document.getElementById('mapa')).backgroundColor}})()")
         if m["fora"] or m["corta"] or m["n"] != len(info): ex["extra"].append(f"mapa: {m}")
-        if not sem and W in (1920, 1366): pg.screenshot(path=str(AQUI / f"mapa_{W}.png"))
+        if not sem and W in (1920, 1366): pg.screenshot(path=str(AQUI / f"mapa{SUF}_{W}.png"))
         pg.keyboard.press("Escape")
         # navegação por teclado (todos os passos acessíveis)
         pg.evaluate("DECK.capturando=false; DECK.T=0; DECK.alvo=DECK.stops[0]"); n = 0
         for _ in range(len(pg.evaluate("DECK.stops"))): pg.keyboard.press("ArrowRight"); n += 1
         if abs(pg.evaluate("DECK.alvo") - pg.evaluate("DECK.total")) > 1: ex["extra"].append("setas não chegam ao fim")
         ex["console"] = sorted(set(erros)); rel["execucoes"].append(ex)
-        if not sem and W in (1920, 1366): prancha(imgs, AQUI / ("prancha_board.png" if W == 1920 else f"prancha_board_{W}.png"))
-        if sem: prancha(imgs, AQUI / "prancha_board_sem_webgl.png")
+        if not sem and W in (1920, 1366): prancha(imgs, AQUI / ((f"prancha{SUF or '_board'}.png") if W == 1920 else f"prancha{SUF or '_board'}_{W}.png"))
+        if sem: prancha(imgs, AQUI / f"prancha{SUF or '_board'}_sem_webgl.png")
         b.close()
-tot = 0; md = ["# QA do Board Deck (Papel e Palco)", ""]
+tot = 0; md = [f"# QA {'do Board Deck' if ALVO == 'board' else 'da Apresentação da Tecnologia'} (Papel e Palco)", ""]
 for ex in rel["execucoes"]:
     cont = {k: sum(len(v.get(k, [])) if k != "faltas" else v.get(k, 0) for v in ex["slides"].values()) for k in ("fonte", "contraste", "fora", "cortado", "sobrepoe", "hud", "ponto", "faltas")}
     n = sum(cont.values()) + len(ex["console"]) + len(ex["extra"]); tot += n
@@ -110,5 +115,5 @@ for ex in rel["execucoes"]:
     for e in ex["extra"]: md.append(f"- {e}")
     md.append("")
 rel["resumo"]["total"] = tot
-(AQUI / "qa_report.json").write_text(json.dumps(rel, ensure_ascii=False, indent=1), encoding="utf-8"); (AQUI / "QA.md").write_text("\n".join(md), encoding="utf-8")
+(AQUI / f"qa_report{SUF}.json").write_text(json.dumps(rel, ensure_ascii=False, indent=1), encoding="utf-8"); (AQUI / f"QA{SUF}.md").write_text("\n".join(md), encoding="utf-8")
 print("\n".join(md)[:6000]); print("TOTAL", tot)

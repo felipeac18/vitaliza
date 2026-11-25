@@ -1,5 +1,5 @@
 /* Motor do deck (Papel e Palco): uma linha do tempo única, T em ms; cada quadro é função pura de T.
-   → avança até a próxima parada · ← volta · 0–7 pula · M mapa · N notas · ? origem dos números · F tela cheia.
+   → avança até a próxima parada · ← volta · 0–7 pula · a–f anexos · M mapa · N notas · ? origem dos números · Shift+F tela cheia.
    Marcação: <section class="slide" data-passos="4200,3000" data-rotulo="…" data-tecla="1">; elementos com data-t (ms no slide)
    ou data-p (passo, 1…) + data-t (atraso no passo); data-ate-p / data-ate: somem de vez quando o passo termina. */
 (function () {
@@ -33,7 +33,7 @@
     const W = 1920, H = 1080, palco = $('#palco'), TR = 900;
     const slides = $$('section.slide', palco).map((el, i) => {
       const passos = (el.dataset.passos || '3000').split(',').map(Number), c = cenas[el.id] || {};
-      return { el, id: el.id, i, passos, rotulo: el.dataset.rotulo || el.id, tecla: el.dataset.tecla, escuro: el.classList.contains('escuro'), quadro: c.quadro, notas: $('aside.notas', el) };
+      return { el, id: el.id, i, passos, rotulo: el.dataset.rotulo || el.id, tecla: el.dataset.tecla, atalho: el.dataset.atalho, escuro: el.classList.contains('escuro'), quadro: c.quadro, notas: $('aside.notas', el) };
     });
     let acc = 0; const stops = [];
     slides.forEach(s => { s.T0 = acc; s.ini = []; s.passos.forEach(d => { s.ini.push(acc - s.T0); acc += d; stops.push(acc); }); s.T1 = acc; });
@@ -90,10 +90,10 @@
     }
     function notas() { const a = self.atual, tem = a && a.notas && a.notas.textContent.trim(); elNotas.innerHTML = tem ? a.notas.innerHTML : ''; elNotas.classList.toggle('vazio', !tem); }
     function origem() {
-      const vistos = new Map(); $$('.n[data-n]', self.atual.el).forEach(e => { if (!vistos.has(e.dataset.n)) vistos.set(e.dataset.n, e.dataset.txt || e.textContent); });
-      elOrigem.innerHTML = '<b>Origem dos números deste slide</b>' + ([...vistos].map(([k, v]) => `<span><code>${k}</code> ${v}</span>`).join('') || '<span>sem números por chave neste slide</span>');
+      const vistos = new Map(); $$('.n[data-n]', self.atual.el).filter(e => !e.closest('aside')).forEach(e => { if (!vistos.has(e.dataset.n)) vistos.set(e.dataset.n, e.dataset.txt || e.textContent); });
+      elOrigem.innerHTML = `<b>Origem dos números deste slide <small>${vistos.size} chaves · role para ver todas</small></b><div class="lista-o">` + ([...vistos].map(([k, v]) => `<span><code>${k}</code> ${v}</span>`).join('') || '<span>sem números por chave neste slide</span>') + '</div>'; elOrigem.scrollTop = 0;
     }
-    const titulo = el => { const h = $('h1', el); if (!h) return ''; const ls = $$('.linha', h); return (ls.length ? ls.map(l => l.textContent.trim()).join(' ') : h.textContent).replace(/\s+/g, ' ').trim(); };
+    const titulo = el => { const h = $('h1', el); if (!h) return ''; const ls = $$('.linha', h); return (ls.length ? ls.map(l => l.textContent.trim()).join(' ') : h.textContent).replace(/[ \t\r\n]+/g, ' ').trim(); };
     slides.forEach(s => { const c = html($('.grade', elMapa), 'button', 'cartao-mapa', `<small>${s.rotulo}</small><span>${titulo(s.el)}</span>`); c.onclick = e => { e.stopPropagation(); ir(s); alterna('ver-mapa', false); }; });
     const alterna = (c, v) => { palco.classList.toggle(c, v); if (c === 'ver-origem' && palco.classList.contains(c)) origem(); };
     function ir(s) { self.T = s.T0 + (s.i ? 1 : 0); self.alvo = s.T0 + s.passos[0]; }
@@ -103,17 +103,18 @@
     self.volta = () => { const ant = [...stops].reverse().find(x => x < self.T - 250); self.alvo = self.T = ant ?? 0; };
     addEventListener('keydown', e => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.target && e.target.matches && e.target.matches('input,textarea,select') && e.key !== 'Escape') return;   // controle com foco (slider): as setas são dele; ao soltar, ele faz blur()
       const k = e.key;
       if (k === 'Escape') { ['ver-mapa', 'ver-origem'].forEach(c => palco.classList.remove(c)); return; }
       if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(k)) { self.avanca(); e.preventDefault(); }
       else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(k)) { self.volta(); e.preventDefault(); }
       else if (k === 'Home') { self.T = 0; self.alvo = stops[0]; }
       else if (k === 'End') { self.T = self.alvo = total; }
-      else if (k === 'f' || k === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
+      else if (k === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
       else if (k === 'm' || k === 'M') alterna('ver-mapa');
       else if (k === 'n' || k === 'N') alterna('ver-notas');
       else if (k === '?' || k === '/') alterna('ver-origem');
-      else { const s = slides.find(x => x.tecla === k); if (s) ir(s); }
+      else { const s = slides.find(x => x.tecla === k || (x.atalho && x.atalho === k)); if (s) ir(s); }
     });
     $$('[data-acao]', elHud).forEach(b => b.onclick = e => { e.stopPropagation(); const a = b.dataset.acao; a === 'volta' ? self.volta() : a === 'avanca' ? self.avanca() : alterna('ver-' + a); b.blur(); });
     elMapa.onclick = () => alterna('ver-mapa', false);

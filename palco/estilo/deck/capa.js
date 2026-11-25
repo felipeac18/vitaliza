@@ -18,7 +18,7 @@ CENAS.capa = (() => {
     k += nf; fila++;
   }
   const quietos = []; for (let i = 0; i < N; i++) if (D.cat[i] === 2) quietos.push(i);
-  const AN = new THREE.InstancedMesh(new THREE.RingGeometry(.5, .8, 28), new THREE.MeshBasicMaterial({color: 0xffffff, side: THREE.DoubleSide, transparent: true, depthWrite: false}), quietos.length);
+  const AN = new THREE.InstancedMesh(new THREE.RingGeometry(1.0, 1.6, 32), new THREE.MeshBasicMaterial({color: 0xffffff, side: THREE.DoubleSide, transparent: true, depthWrite: false}), quietos.length);
   AN.frustumCulled = false; AN.renderOrder = 3; const corA = new Float32Array(quietos.length * 3); AN.instanceColor = new THREE.InstancedBufferAttribute(corA, 3); S.add(AN);
   const m4 = new THREE.Matrix4(), q4 = new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2, 0, 0)), p4 = new THREE.Vector3(), s4v = new THREE.Vector3();
   const {mx, cor} = I, APAG = [.11, .15, .2], CINZA = [.08, .105, .14], VERDE = [.01, .7, .43], SOL = [1.0, .6, .05], CORAL = [1.0, .22, .14], PRETO = [.012, .016, .022];
@@ -41,13 +41,13 @@ CENAS.capa = (() => {
     quietos.forEach((i, q) => {
       const w = clamp((t - 6100 - rnd[i] * 900) / 700);
       p4.set(bx[i], 2.2, bz[i]); s4v.setScalar(Math.max(.0001, E.back(w))); m4.compose(p4, q4, s4v); AN.setMatrixAt(q, m4);
-      const br = 1.6 * (1 - .2 * clamp((t - 6100 - rnd[i] * 900 - 700) / 900)); corA[q * 3] = CORAL[0] * br; corA[q * 3 + 1] = CORAL[1] * br; corA[q * 3 + 2] = CORAL[2] * br;
+      const br = 2.2 * (1 - .15 * clamp((t - 6100 - rnd[i] * 900 - 700) / 900)); corA[q * 3] = CORAL[0] * br; corA[q * 3 + 1] = CORAL[1] * br; corA[q * 3 + 2] = CORAL[2] * br;
     });
     AN.instanceMatrix.needsUpdate = true; AN.instanceColor.needsUpdate = true;
     P3.render(S, cam, {bloom: .34, raio: .6, limiar: .9});
   }
   // sem WebGL: o anel dos parados vira um traço coral sobre a figura apagada
-  S.userData.extra2d = (ctx, proj) => { ctx.strokeStyle = '#FF7563'; ctx.lineWidth = 1.4; const p = new THREE.Vector3(); ctx.beginPath();
-    for (const i of quietos) { if (!AN.count) break; p.set(bx[i], 2.2, bz[i]); const [x, y] = proj(p), w = Math.max(2, 600 / -bz[i]); ctx.moveTo(x - w, y); ctx.lineTo(x + w, y); } ctx.globalAlpha = S.userData.anel || 0; ctx.stroke(); ctx.globalAlpha = 1; };
+  S.userData.extra2d = (ctx, proj) => { ctx.strokeStyle = '#FF8A7A'; ctx.lineWidth = 2.4; const p = new THREE.Vector3(); ctx.beginPath();
+    for (const i of quietos) { if (!AN.count) break; p.set(bx[i], 2.2, bz[i]); const [x, y] = proj(p), w = Math.max(3, 1200 / -bz[i]); ctx.moveTo(x - w, y); ctx.lineTo(x + w, y); } ctx.globalAlpha = S.userData.anel || 0; ctx.stroke(); ctx.globalAlpha = 1; };
   const q0 = quadro; return {quadro(t, c) { S.userData.anel = clamp((t - 6300) / 900); q0(t, c); }};
 })();

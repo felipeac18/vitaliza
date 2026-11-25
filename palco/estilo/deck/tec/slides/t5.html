@@ -1,0 +1,22 @@
+<section class="slide papel" id="t5" data-passos="5200,3600,4400" data-rotulo="5 · SHAP e erros" data-tecla="5">
+  <div class="miolo">
+    [[FOLIO 5 · SHAP e análise de erros | O que o score sabe e o que não sabe]]
+    <h1 class="tit"><span class="linha" data-t="450" data-d="1000" data-e="expo"><span>O calendário pesa <span class="sol num" style="font-size:1.08em">{{validacao.shap_agrupado.participacao.carteira_30_09.calendário|pct0}}</span> do score: ele diz quando</span></span><span class="linha" data-t="590" data-d="1000" data-e="expo"><span>a pessoa pode sair, não por quê</span></span></h1>
+    <p class="edai sobe" data-t="1050">O comportamento, que o CRM move, soma <b>{{validacao.shap_agrupado.participacao.carteira_30_09.comportamento|pct0}}</b> e é o que entra na mensagem; o porquê vem do segmento e do teste.</p>
+    <div class="bloco cab-g sobe" style="left:96px;top:360px;width:1084px" data-p="1" data-t="200"><span>Fator nº 1 de cada cliente do teste</span><span>1 ponto = 1 cliente</span></div>
+    <div class="bloco cab-g sobe" style="left:1240px;top:360px;width:584px" data-p="2" data-t="100"><span>Peso no score</span><span>nº 1 de</span></div>
+    <canvas class="tela" id="c5t" width="3840" height="2160"></canvas>
+    <svg class="graf" id="g5t" viewBox="0 0 1920 1080"></svg>
+    <div class="bloco" style="left:96px;top:812px;width:900px">
+      <table class="t erros5">
+        <tr data-p="3" data-t="0"><th>Quem o topo do cupom…</th><th class="n1">acerta (VP)</th><th class="n1">deixa passar (FN)</th></tr>
+        <tr data-p="3" data-t="150"><td>Tempo de casa, em meses</td><td class="n1">{{validacao.erros.cupom.perfil_medio.VP.tempo_casa_meses|n1}}</td><td class="n1 coral">{{validacao.erros.cupom.perfil_medio.FN.tempo_casa_meses|n1}}</td></tr>
+        <tr data-p="3" data-t="300"><td>Tendência de treino</td><td class="n1">{{validacao.erros.cupom.perfil_medio.VP.tendencia|dec2}}</td><td class="n1 coral">{{validacao.erros.cupom.perfil_medio.FN.tendencia|dec2}}</td></tr>
+        <tr data-p="3" data-t="450"><td>Dias ativos por mês</td><td class="n1">{{validacao.erros.cupom.perfil_medio.VP.dias_ativos_mes|n1}}</td><td class="n1 coral">{{validacao.erros.cupom.perfil_medio.FN.dias_ativos_mes|n1}}</td></tr>
+      </table>
+    </div>
+    <p class="bloco leitura5 sobe" style="left:1080px;top:812px;width:744px" data-p="3" data-t="900">Escapa quem sai com uso estável e mais tempo de casa: o score não vê o porquê dessa saída. No contato escasso (topo de 10%), escapam <b>{{validacao.erros.escasso.por_fase.Chegando.taxa_escape|pct0}}</b> das saídas de quem chega e <b>{{validacao.erros.escasso.por_fase.Veterano.taxa_escape|pct0}}</b> das dos veteranos.</p>
+    <footer class="pe" data-t="1400">Fonte: <code>arena_teste</code> (fator nº 1 de cada cliente, dobra 01/08), <code>validacao.shap_agrupado</code> (carteira de 30/09), <code>validacao.erros</code> (mensal, três dobras) · nb 08, 18</footer>
+    <aside class="notas">Ler o modelo é saber onde ele não serve: ele adianta o quando, não explica o porquê; o porquê vem do segmento e do teste. {{validacao.erros.leitura}}</aside>
+  </div>
+</section>
