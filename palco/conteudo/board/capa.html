@@ -1,0 +1,20 @@
+<section class="slide capa" id="capa" data-cena="largada" data-parada="0" data-tecla="0" data-rotulo="Capa">
+  <div class="veu esq" style="width:1100px"></div>
+  <div class="cab" style="top:84px;width:1200px">
+    <div class="lockup" style="height:64px">{{LOCKUP}}</div>
+    <h1 class="display" style="margin-top:120px;max-width:1180px">Plano de Inteligência de Retenção</h1>
+    <p class="sub">
+      <span class="frase">Agir antes<i class="sub-linha verde-bg" data-passo="tres" data-atraso="0" data-fx="clip" data-dur="600"></i></span>,
+      <span class="frase">gastar onde se paga<i class="sub-linha sol-bg" data-passo="tres" data-atraso="800" data-fx="clip" data-dur="600"></i></span>,
+      <span class="frase">calar quem acorda<i class="sub-linha coral-bg" data-passo="tres" data-atraso="1600" data-fx="clip" data-dur="600"></i></span>.
+    </p>
+  </div>
+  <div class="bloco legenda-capa" style="left:96px;top:660px;width:900px">
+    <div class="leg-item" data-passo="tres" data-atraso="200"><i class="pt" style="background:var(--vital)"></i><b>{{threshold.cobertura.clientes_ciclo|int|conta}}</b> recebem o desafio grátis</div>
+    <div class="leg-item" data-passo="tres" data-atraso="1000"><i class="pt grande" style="background:var(--sol)"></i><b>{{threshold.cupom.clientes_ciclo|int|conta}}</b> no topo do mensal entram no teste do cupom</div>
+    <div class="leg-item" data-passo="tres" data-atraso="1800"><i class="pt anel"></i><b>{{plano_s10.fila.quieto.n|int|conta}}</b> anuais parados ficam em silêncio</div>
+    <div class="leg-nota" data-passo="tres" data-atraso="2100">Cada ponto é um dos {{base.ativos_30_09|int}} pagantes de 30/09/2026. Em cinza, quem não recebe contato: holdout, renovação já desligada e abaixo do corte.</div>
+  </div>
+  <div class="rodape">Recomendação ao Conselho · dez/2026 · Grupo 12 · Fonte: <code>carteira_v2_30_09</code>, <code>threshold.*</code>, <code>plano_s10.fila</code> · nb 17_politica_v2</div>
+  <aside class="notas">Vamos pedir uma decisão: como usar o CRM que já existe. Em seis telas: o problema, quem sai, as duas apostas, o que propomos e o pedido, quanto volta, o que pode dar errado. Cada ponto aqui é um assinante real; as três cores são as três respostas que vamos propor.</aside>
+</section>

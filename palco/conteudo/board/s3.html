@@ -1,0 +1,31 @@
+<section class="slide" id="s3" data-cena="alcance" data-parada="3" data-tecla="3" data-rotulo="3 · As duas apostas">
+  <div class="veu topo" style="height:330px"></div>
+  <div class="veu dir" style="width:800px"></div>
+  <div class="cab">
+    <div class="eyebrow">3 · As duas apostas</div>
+    <h1>Reagir no cancelamento só alcança 1 em 3 saídas; agir antes alcança as outras 2</h1>
+    <p class="edai">Com as mesmas premissas, agir antes rende cerca de {{deriv.b_sobre_a_x|x}} mais por janela; o preço é um risco maior, que se mede e se corta.</p>
+  </div>
+  <div class="raia" data-ancora="rA" data-passo="raiaA">A · reagir no cancelamento</div>
+  <div class="raia" data-ancora="rB" data-passo="raiaB">B · agir antes do aviso</div>
+  <div class="placa" data-ancora="vA" data-passo="raiaA" data-atraso="600" data-esmaece="raiaB">tela de cancelar do site<small>toca {{deriv.saidas_site_mes|int}} por mês</small></div>
+  <div class="placa verde" data-ancora="vB" data-dy="130" data-dx="230" data-passo="raiaB" data-atraso="400">desafio antes do aviso<small>{{threshold.cobertura.clientes_ciclo|int}} ativos · holdout fica de fora</small></div>
+  <div class="placa" data-ancora="pA" data-dx="-190" data-dy="90" data-passo="pilares" data-atraso="600">A: {{deriv.caminho_a.valor_onda_lo_brl|brlmil}} a {{deriv.caminho_a.valor_onda_hi_brl|brlmil}}<small>teto, não incremental <span class="ext">[ext]</span></small></div>
+  <div class="placa verde" data-ancora="pB" data-dx="-150" data-passo="pilares" data-atraso="700">B: {{roi_v2.cenarios.base.lucro_ciclo_brl|brlmil}}<small>faixa {{roi_v2.cenarios.pessimista.lucro_ciclo_brl|brlmil}} a {{roi_v2.cenarios.otimista.lucro_ciclo_brl|brlmil}}</small></div>
+
+  <div class="bloco" style="left:1150px;top:330px;width:674px">
+    <div data-passo="pilares" data-atraso="900" style="display:flex;align-items:baseline;gap:16px;margin-bottom:12px">
+      <span class="heroi verde" style="font-size:120px;line-height:116px">≈ {{deriv.b_sobre_a_x|x}}</span><span class="corpo">mais valor por ciclo de 60 dias com B</span>
+    </div>
+    <table class="tabela ab" data-passo="tabela">
+      <tr><th></th><th>A · reagir</th><th>B · agir antes</th></tr>
+      <tr data-passo="tabela" data-atraso="0"><td>Alcance</td><td>1 em 3 saídas (site)</td><td>todos os ativos, antes do aviso</td></tr>
+      <tr data-passo="tabela" data-atraso="120"><td>Impacto</td><td>teto; agosto: {{campanha.religamento_desligados_desafio.efeito|+pp}}</td><td>{{roi_v2.cenarios.base.lucro_ciclo_brl|brlmil}} por ciclo</td></tr>
+      <tr data-passo="tabela" data-atraso="240"><td>Prazo</td><td>~{{ext.prazo_site_semanas.v|int}} semanas <span class="ext">[ext]</span></td><td>protótipo pronto: onda 1 já</td></tr>
+      <tr data-passo="tabela" data-atraso="360"><td>Risco</td><td>cego para a loja</td><td>acordar quem ia ficar</td></tr>
+      <tr data-passo="tabela" data-atraso="480"><td>Strava</td><td>não responde</td><td>põe a Vitaliza no piso</td></tr>
+    </table>
+  </div>
+  <div class="rodape">Fonte: A = benchmark de recuperação 15–25% <span class="ext">[ext]</span>, não medido no case; B = <code>roi_v2.cenarios.*</code> (só a reversão muda) · <code>campanha.religamento_desligados_desafio</code> · nb 05, 17 · 1 pessoinha = 1% das saídas</div>
+  <aside class="notas">A é rápido e barato, mas só vê quem cancela pelo site. Para os outros dois terços, a Vitaliza só sabe depois do aviso; e em agosto, falar com quem já tinha desligado não mudou nada ({{campanha.religamento_desligados_desafio.efeito|+pp}}). B alcança todos antes do aviso, rende cerca de {{deriv.b_sobre_a_x|x}} mais e tem mais risco. A melhor versão de A, agir entre os dois avisos da loja, entra como teste. Ainda não escolhemos: o próximo slide escolhe.</aside>
+</section>

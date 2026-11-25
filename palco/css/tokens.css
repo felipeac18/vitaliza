@@ -1,0 +1,9 @@
+/* tokens.css · palco Asfalto (§2.2–2.3). Contraste medido sobre #0B1622. */
+:root {
+  --fundo: #0B1622; --profundo: #07111C; --painel: #13212F; --borda: #24364A;
+  --texto: #EEF3F1; --sec: #A9B8C4; --vital: #1FD69B; --sol: #FFD25E; --pulso: #FF7563; --dinheiro: #7C96FF;
+  --neutro: #7F93A3; --apagado: #5C7183; --tinta: #0D1B2A; --ambar: #F5A524;
+  --p1: #E5A823; --p2: #9B83F0; --p3: #4FB3E0; --p4: #E571A8;
+  --viagem: cubic-bezier(0.65, 0, 0.35, 1); --chegada: cubic-bezier(0.16, 1, 0.3, 1);
+  --f: 'Archivo', system-ui, sans-serif; --fc: 'Archivo Cond', 'Archivo', sans-serif; --fi: 'Archivo Italic', 'Archivo', sans-serif; --fm: 'JetBrains Mono', ui-monospace, monospace;
+}

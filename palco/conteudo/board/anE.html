@@ -1,0 +1,14 @@
+<section class="slide anexo" id="anE" data-parada="12" data-passos="tabela:1400" data-rotulo="E · Versão dos números">
+  <div class="cab"><div class="eyebrow">Anexo E · Versão dos números</div><h1>Com os números do "case v2", o corte vai a {{roi_v2.sensibilidade_v2.t_star_v2|dec2}} e a decisão muda? {{roi_v2.sensibilidade_v2.decisao_muda}}</h1></div>
+  <div class="bloco" style="left:96px;top:300px;width:1300px">
+    <table class="tabela">
+      <tr><th></th><th>Enunciado + dados (usamos)</th><th>"Case v2" (Aula 7)</th></tr>
+      <tr data-passo="tabela" data-atraso="0"><td>Pagantes · churn</td><td>{{base.ativos_30_09|int}} · {{base.churn_medio_2026|pct}}</td><td>{{ext.case_v2.pagantes|int}} · {{ext.case_v2.churn|pct}} (não se reproduz)</td></tr>
+      <tr data-passo="tabela" data-atraso="100"><td>LTV · CAC</td><td>{{threshold.ltv.mensal_mix_brl|brl}} · {{mercado.cac|brl}}</td><td>{{roi_v2.sensibilidade_v2.ltv_v2_brl|brl}} · {{roi_v2.sensibilidade_v2.cac_v2_brl|brl}}</td></tr>
+      <tr data-passo="tabela" data-atraso="200" class="forte"><td>Corte do cupom t*</td><td>{{roi_v2.sensibilidade_v2.t_star_base|dec2}}</td><td>{{roi_v2.sensibilidade_v2.t_star_v2|dec2}} (dentro da faixa: {{roi_v2.sensibilidade_v2.t_star_v2_dentro_da_faixa}})</td></tr>
+      <tr data-passo="tabela" data-atraso="300"><td>Lucro do ciclo</td><td>{{roi_v2.ciclo.lucro_ciclo_brl|brlmil}}</td><td>{{roi_v2.sensibilidade_v2.lucro_ciclo_v2_brl|brlmil}}</td></tr>
+      <tr data-passo="tabela" data-atraso="400"><td>Custo por retido × CAC</td><td>{{roi_v2.sensibilidade_v2.custo_por_retido_caixa_brl|brl}} × {{roi_v2.sensibilidade_v2.kpi_cac_base|brl}}</td><td>{{roi_v2.sensibilidade_v2.custo_por_retido_caixa_brl|brl}} × {{roi_v2.sensibilidade_v2.kpi_cac_v2|brl}}</td></tr>
+    </table>
+  </div>
+  <div class="rodape">Fonte: <code>roi_v2.sensibilidade_v2</code> (LTV e CAC do v2 só onde a fórmula usa) · Aula 7, slides 4 e 17 · pergunta à tutoria pendente</div>
+</section>

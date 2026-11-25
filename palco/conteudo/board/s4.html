@@ -1,0 +1,80 @@
+<section class="slide" id="s4" data-cena="regua" data-parada="4" data-tecla="4" data-rotulo="4 · Recomendação e pedido">
+  <div class="veu topo" style="height:330px"></div>
+  <div class="veu dir" style="width:620px"></div>
+  <div class="cab">
+    <div class="eyebrow">4 · Recomendação e pedido</div>
+    <h1>Aprovem B dirigido: até <span class="sol-marca">{{roi_v2.orcamento.reservado_mes_brl|brlmil}}/mês</span> do CRM, com decisão na semana {{experimentos_v2.cronograma.5.semana|n0}}</h1>
+    <p class="edai">Não pedimos dinheiro novo: a regra dá desafio barato a quase todos, cupom só onde se paga e silêncio ao parado; o score escolhe quem recebe o cupom.</p>
+  </div>
+  <!-- o pedido: cartões no passo 'pedido', depois recolhe numa faixa fina -->
+  <div class="bloco pedido" style="left:96px;top:330px;width:1728px" data-passo="pedido" data-ate="ordenar">
+    <div class="ped-t">O Conselho aprova</div>
+    <div class="ped"><b>1</b><span>até <span class="solc">{{roi_v2.orcamento.reservado_mes_brl|brlmil}}/mês</span> do CRM de {{ext.crm_mes_brl.v|brlmil0}}, em regime (esperado {{roi_v2.orcamento.esperado_mes_brl|brlmil}}, IA incluída)</span></div>
+    <div class="ped"><b>2</b><span>silêncio para {{politica_v2.quem_fica_de_fora.nao_perturbe_P2_parado|int}} anuais parados e holdout de {{politica_v2.quem_fica_de_fora.holdout|int}}: o preço de medir</span></div>
+    <div class="ped"><b>3</b><span>segurança na semana {{experimentos_v2.cronograma.4.semana|n0}} e decisão na semana {{experimentos_v2.cronograma.5.semana|n0}}: escalar, ajustar o corte ou parar, contra o holdout</span></div>
+  </div>
+  <div class="bloco ped-fina" style="left:96px;top:322px;width:1200px" data-passo="ordenar" data-atraso="300">O Conselho aprova: <b>até {{roi_v2.orcamento.reservado_mes_brl|brlmil}}/mês</b> · <b>silêncio para os parados + holdout</b> · <b>decisão na semana {{experimentos_v2.cronograma.5.semana|n0}}</b></div>
+
+  <!-- rótulos presos à cena (só os do passo atual em destaque) -->
+  <div class="placa verde" data-ancora="cob" data-passo="cobertura" data-esmaece="cupom" data-dy="60">desafio · score ≥ {{threshold.cobertura.p_star_P1|pct}}<small><b data-v-cob>0</b> contatados</small></div>
+  <div class="placa sol" data-ancora="cup" data-passo="cupom" data-ate="porque" data-dy="-6"><span data-v-cup>—</span><small>cupom: <b data-v-lucro>—</b></small></div>
+  <div class="eixo" data-ancora="e0" data-passo="ordenar" data-atraso="900">0</div>
+  <div class="eixo" data-ancora="e2" data-passo="ordenar" data-atraso="900">0,2</div>
+  <div class="eixo" data-ancora="e4" data-passo="ordenar" data-atraso="900">0,4</div>
+  <div class="eixo titulo-eixo" data-ancora="titulo" data-passo="ordenar" data-atraso="1000">score = risco de sair em 60 dias →</div>
+  <div class="raia" data-ancora="mensal" data-passo="ordenar" data-atraso="1000" data-esmaece="cobertura">mensal</div>
+  <div class="raia" data-ancora="anual" data-passo="ordenar" data-atraso="1100" data-esmaece="cobertura">anual ativo</div>
+  <div class="raia coral" data-ancora="parados" data-passo="fora">anuais parados</div>
+  <div class="raia" data-ancora="r" data-passo="ordenar" data-atraso="1200" data-esmaece="cobertura">sem score<small style="display:block;font-size:24px;color:var(--sec)">renovação desligada</small></div>
+  <div class="pin-r" data-ancora="c1" data-dx="120" data-dy="30" data-passo="fora" data-atraso="200">C1 · {{clientes.lista.0.score|dec2}}</div>
+  <div class="pin-r" data-ancora="c2" data-passo="fora" data-atraso="450">C2 · {{clientes.lista.1.score|dec2}}</div>
+  <div class="pin-r coral" data-ancora="c3" data-passo="fora" data-atraso="700">C3 · {{clientes.lista.2.score|dec2}} · quieto</div>
+
+  <!-- coluna direita -->
+  <div class="bloco coluna" style="left:1330px;top:330px;width:494px;height:640px">
+    <div class="cartao mini-curva" data-passo="cupom" data-ate="porque" style="position:absolute;top:40px;left:0;right:0">
+      <h3>Lucro do cupom por ciclo</h3>
+      <svg viewBox="0 0 460 190" width="440" height="182" aria-hidden="true">
+        <line x1="30" x2="440" y1="33" y2="33" stroke="#24364A" stroke-width="2"/>
+        <text x="444" y="41" fill="#A9B8C4" font-size="22">0</text>
+        <path id="curva-lucro" fill="none" stroke="#FFD25E" stroke-width="5"/>
+        <circle id="curva-ponto" r="10" fill="#FFD25E" stroke="#0B1622" stroke-width="3" cx="-20" cy="-20"/>
+        <text x="20" y="184" fill="#A9B8C4" font-size="24">0,10</text><text x="190" y="184" fill="#A9B8C4" font-size="24">0,30</text><text x="390" y="184" fill="#A9B8C4" font-size="24">0,60</text>
+      </svg>
+      <p class="sec">Corte baixo: o cupom queima mais do que salva. Platô de {{threshold.cupom.faixa.lo|dec2}} a {{threshold.cupom.faixa.hi|dec2}}.</p>
+    </div>
+    <div class="cartao" data-passo="porque" data-ate="fora" style="position:absolute;top:40px;left:0;right:0">
+      <h3>Por que {{threshold.cupom.t_operacional|dec2}}</h3>
+      <p>Falso positivo queima <b class="solc">{{threshold.cupom.custo_falso_positivo_brl|brl2}}</b>. Acima do corte, acerta {{threshold.cupom.validacao_arena.precisao|pct0}}; o equilíbrio é {{threshold.cupom.precisao_break_even|pct0}}.</p>
+      <table class="tabela payoff"><tr><th>Critério</th><th>Escolhe</th></tr>
+        <tr class="forte"><td>Laplace</td><td class="num">{{payoff.criterios.laplace.escolha|dec2}}</td></tr>
+        <tr><td>Arrependimento</td><td class="num">{{payoff.criterios.minimax_regret.escolha|dec2}}</td></tr>
+        <tr><td>Maximin / Maximax</td><td class="num">{{payoff.criterios.maximin.escolha|dec2}} / {{payoff.criterios.maximax.escolha|dec2}}</td></tr></table>
+    </div>
+    <div class="cartao" data-passo="fora" data-ate="marcos" style="position:absolute;top:40px;left:0;right:0">
+      <h3>Fora do contato</h3>
+      <table class="tabela"><tr><td>Renovação desligada</td><td class="num">{{politica_v2.quem_fica_de_fora.R_deixar_ir|int}}</td></tr>
+        <tr><td>Holdout</td><td class="num">{{politica_v2.quem_fica_de_fora.holdout|int}}</td></tr>
+        <tr><td>Anuais parados</td><td class="num">{{politica_v2.quem_fica_de_fora.nao_perturbe_P2_parado|int}}</td></tr>
+        <tr><td>Parados e abaixo do corte</td><td class="num">{{politica_v2.carteira.resumo.por_acao.não contatar|int}}</td></tr></table>
+      <p class="sec">C3 tem score maior que C2 e fica quieto: score sem contexto engana.</p>
+    </div>
+    <div class="chips" data-passo="marcos" style="position:absolute;top:40px;left:0;right:0">
+      <span class="chip sol" data-chip="cupom">Corte <b>{{threshold.cupom.t_operacional|dec2}}</b></span>
+      <span class="chip" data-chip="porque">Acerto no topo <b>{{threshold.cupom.validacao_arena.precisao|pct0}}</b></span>
+      <span class="chip coral" data-chip="fora">De fora <b>{{deriv.fora_total|int}}</b></span>
+    </div>
+    <div class="cartao objecao" data-passo="marcos" data-atraso="250" style="position:absolute;top:330px;left:0;right:0">
+      <h3>Objeção: "o modelo não decide nada"</h3>
+      <p>A regra evita <b class="coral">{{deriv.ingenua_perde_brl|brlmil}}</b> por ciclo; o score soma {{politica_v2.onde_o_modelo_paga.cupom.delta_brl|brlmil}} no cupom e até {{politica_v2.onde_o_modelo_paga.canal_escasso.delta_brl|brlmil}} se WhatsApp/CS provarem efeito.</p>
+    </div>
+    <div class="marcos-v" data-passo="marcos" data-atraso="500" style="position:absolute;top:170px;left:0;right:0">
+      <b>S{{experimentos_v2.cronograma.0.semana|n0}}</b><span>metade A: ciclo 1</span>
+      <b>S{{experimentos_v2.cronograma.2.semana|n0}}</b><span>metade B: ciclo 1</span>
+      <b>S{{experimentos_v2.cronograma.4.semana|n0}}</b><span>segurança (nada decide)</span>
+      <b class="fim">S{{experimentos_v2.cronograma.5.semana|n0}}</b><span>holdout: escalar, ajustar ou parar</span>
+    </div>
+  </div>
+  <div class="rodape">Fonte: <code>threshold.*</code>, <code>payoff.criterios</code>, <code>politica_v2.quem_fica_de_fora</code>, <code>experimentos_v2.cronograma</code>, <code>clientes.lista</code> · nb 17, 18 · 1 ponto = 1 assinante</div>
+  <aside class="notas">Pedimos menos do que o orçamento já aprovado. A regra econômica dá três respostas: desafio quase para todos, porque errar custa centavos; cupom só no topo do mensal, porque errar queima dinheiro; silêncio para quem o contato acorda. {{politica_v2.tese}} Na semana {{experimentos_v2.cronograma.5.semana|n0}} o holdout diz se escalamos, ajustamos ou paramos.</aside>
+</section>

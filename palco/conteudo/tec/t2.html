@@ -1,0 +1,20 @@
+<section class="slide" id="t2" data-parada="2" data-tecla="2" data-passos="dobras:1600,muro:900,auc:1600" data-rotulo="T2 · Validação temporal">
+  <div class="cab"><div class="eyebrow">T2 · Validação temporal</div>
+    <h1>Treinamos no passado e testamos no futuro: AUC estável em três dobras fora do tempo</h1>
+    <p class="edai">O desempenho não depende de um corte de sorte, e o modelo bate o baseline que só olha o calendário.</p></div>
+  <div class="bloco" style="left:96px;top:350px;width:820px">
+    <div class="sub-t">Treino (verde) só antes do muro; teste (sol) depois</div>
+    [[grafico linha_tempo dobras]]
+    <div class="cartao" data-passo="muro" style="margin-top:14px"><p>Cada variável só vê dados anteriores ao corte; um teste automático barra qualquer coisa do futuro. A dobra de 01/07 fica fora: a campanha de agosto contaminaria o rótulo.</p></div>
+  </div>
+  <div class="bloco" style="left:1000px;top:330px;width:824px">
+    <div class="sub-t" data-passo="auc">AUC por dobra, com IC95%</div>
+    [[grafico dobras auc]]
+    <div class="chips" data-passo="auc" data-atraso="1100" style="margin-top:8px">
+      <span class="chip sol">LightGBM <b>{{validacao.agregado.lgbm.auc|dec3}}</b></span>
+      <span class="chip verde">comportamento soma <b>+{{validacao.comportamento_acrescenta.dauc_agregado|dec3}}</b></span>
+    </div>
+  </div>
+  <div class="rodape">Fonte: <code>validacao.dobras</code>, <code>validacao.metricas</code>, <code>validacao.agregado</code> (média ponderada pelos positivos, pré-registrada) · nb 18_validacao_v2</div>
+  <aside class="notas">Vazamento é o erro mais caro em churn. Aqui cada variável só vê dados anteriores ao corte e há teste automático para isso. O LightGBM supera a logística em {{validacao.lgbm_menos_logistica.dauc_agregado|dec3}} de AUC e o só-calendário em {{validacao.comportamento_acrescenta.dauc_agregado|dec3}}.</aside>
+</section>

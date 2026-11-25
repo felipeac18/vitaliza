@@ -1,0 +1,26 @@
+<section class="slide" id="t4" data-cena="precisao" data-parada="4" data-tecla="4" data-rotulo="T4 · Precisão × recall">
+  <div class="veu topo" style="height:320px"></div><div class="veu dir" style="width:660px"></div>
+  <div class="cab"><div class="eyebrow">T4 · Precisão × recall</div>
+    <h1>No canal barato vale o recall; no cupom, a precisão: o corte segue o custo</h1>
+    <p class="edai">Não existe um corte certo do modelo; existe um por ação, porque o erro custa diferente em cada uma.</p></div>
+  <div class="placa verde" data-ancora="cob" data-passo="cortes" data-dy="60">desafio ≥ {{threshold.cobertura.p_star_P1|pct}}<small>erro custa {{threshold.cobertura.custo_falso_positivo_brl|brl2}}</small></div>
+  <div class="placa coral" data-ancora="cs" data-passo="cortes" data-atraso="700" data-dy="60">CS ≥ {{threshold.canais.cs.score_min|dec2}}<small>precisaria de {{threshold.canais.cs.p_star_se_uplift_desafio|pct0}}</small></div>
+  <div class="placa sol" data-ancora="cup" data-passo="cortes" data-atraso="1400">cupom ≥ <span data-l-c>—</span></div>
+  <div class="bloco" style="left:1260px;top:340px;width:564px">
+    <table class="tabela" data-passo="curva">
+      <tr><th>Ação</th><th>Equilíbrio de precisão</th><th>Pesa</th></tr>
+      <tr><td class="verde">Desafio</td><td class="num">{{threshold.cobertura.p_star_P1|pct}}</td><td>recall</td></tr>
+      <tr><td class="solc">Cupom</td><td class="num">{{threshold.cupom.precisao_break_even|pct0}}</td><td>precisão</td></tr>
+      <tr><td class="coral">Ligação do CS</td><td class="num">{{threshold.canais.cs.p_star_se_uplift_desafio|pct0}}</td><td>teste antes</td></tr>
+    </table>
+    <div class="cartao interativo" data-passo="arraste" style="margin-top:16px">
+      <h3>Arraste o corte do cupom</h3>
+      <input id="corte-ctl" type="range" min="0.1" max="0.6" step="0.01" value="0.3" aria-label="corte do cupom" style="width:100%;height:36px">
+      <p>acima: <b data-l-n>—</b></p>
+      <p>precisão esperada <b data-l-prec>—</b> · recall <b data-l-rec>—</b></p>
+      <p>lucro do cupom por ciclo <b data-l-lucro>—</b></p>
+    </div>
+  </div>
+  <div class="rodape">Fonte: <code>threshold.*</code> (break-evens), <code>threshold.cupom.curva</code>, score calibrado da carteira (precisão e recall esperados) · nb 17, 18 · calibração: viés {{deriv.vies_pre_pp|n1}} p.p. antes do Platt</div>
+  <aside class="notas">É a mesma frase do Board Deck, vista por dentro. {{validacao.frase_precisao_recall}}</aside>
+</section>

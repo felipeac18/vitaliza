@@ -1,0 +1,430 @@
+{
+ "board": {
+  "arquivo": "C:\\Users\\felip\\Documents\\MBA Inteli Case Vitaliza\\Resolução\\Suporte\\vitaliza\\palco\\saida\\Board_Deck_Vitaliza.html",
+  "mb": 2.81,
+  "resolucoes": {
+   "1920x1080": {
+    "nivel_queda": 0,
+    "primeiro_quadro_ms": 495,
+    "erros": [],
+    "externas": [],
+    "slides": {
+     "capa": {
+      "fonte": [],
+      "contraste": [],
+      "fora": [],
+      "sobrepoe": [],
+      "faltas": 0,
+      "palavras": 27
+     },
+     "s1": {
+      "fonte": [],
+      "contraste": [],
+      "fora": [],
+      "sobrepoe": [],
+      "faltas": 0,
+      "palavras": 60
+     },
+     "s2": {
+      "fonte": [],
+      "contraste": [],
+      "fora": [],
+      "sobrepoe": [],
+      "faltas": 0,
+      "palavras": 115
+     },
+     "s3": {
+      "fonte": [],
+      "contraste": [],
+      "fora": [],
+      "sobrepoe": [],
+      "faltas": 0,
+      "palavras": 117
+     },
+     "s4": {
+      "fonte": [],
+      "contraste": [],
+      "fora": [],
+      "sobrepoe": [],
+      "faltas": 0,
+      "palavras": 105
+     },
+     "s5": {
+      "fonte": [],
+      "contraste": [],
+      "fora": [],
+      "sobrepoe": [],
+      "faltas": 0,
+      "palavras": 167
+     },
+     "s6": {
+      "fonte": [],
+      "contraste": [],
+      "fora": [],
+      "sobrepoe": [],
+      "faltas": 0,
+      "palavras": 159
+     },
+     "contra": {
+      "fonte": [],
+      "contraste": [],
+      "fora": [],
+      "sobrepoe": [],
+      "faltas": 0,
+      "palavras": 45
+     },
+     "anA": {
+      "fonte": [],
+      "contraste": [],
+      "fora": [],
+      "sobrepoe": [],
+      "faltas": 8,
+      "palavras": 123
+     },
+     "anB": {
+      "fonte": [],
+      "contraste": [],
+      "fora": [],
+      "sobrepoe": [],
+      "faltas": 0,
+      "palavras": 82
+     },
+     "anC": {
+      "fonte": [],
+      "contraste": [],
+      "fora": [],
+      "sobrepoe": [],
+      "faltas": 0,
+      "palavras": 79
+     },
+     "anD": {
+      "fonte": [],
+      "contraste": [],
+      "fora": [],
+      "sobrepoe": [],
+      "faltas": 0,
+      "palavras": 119
+     },
+     "anE": {
+      "fonte": [],
+      "contraste": [],
+      "fora": [],
+      "sobrepoe": [],
+      "faltas": 0,
+      "palavras": 64
+     },
+     "anF": {
+      "fonte": [],
+      "contraste": [],
+      "fora": [],
+      "sobrepoe": [],
+      "faltas": 0,
+      "palavras": 63
+     }
+    },
+    "determinismo": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "1366x768": {
+    "nivel_queda": 0,
+    "primeiro_quadro_ms": 254,
+    "erros": [],
+    "externas": [],
+    "slides": {
+     "capa": {
+      "fonte": [],
+      "contraste": [],
+      "fora": [],
+      "sobrepoe": [],
+      "faltas": 0,
+      "palavras": 27
+     },
+     "s1": {
+      "fonte": [],
+      "contraste": [],
+      "fora": [],
+      "sobrepoe": [],
+      "faltas": 0,
+      "palavras": 60
+     },
+     "s2": {
+      "fonte": [],
+      "contraste": [],
+      "fora": [],
+      "sobrepoe": [],
+      "faltas": 0,
+      "palavras": 115
+     },
+     "s3": {
+      "fonte": [],
+      "contraste": [],
+      "fora": [],
+      "sobrepoe": [],
+      "faltas": 0,
+      "palavras": 117
+     },
+     "s4": {
+      "fonte": [],
+      "contraste": [],
+      "fora": [],
+      "sobrepoe": [],
+      "faltas": 0,
+      "palavras": 105
+     },
+     "s5": {
+      "fonte": [],
+      "contraste": [],
+      "fora": [],
+      "sobrepoe": [],
+      "faltas": 0,
+      "palavras": 167
+     },
+     "s6": {
+      "fonte": [],
+      "contraste": [],
+      "fora": [],
+      "sobrepoe": [],
+      "faltas": 0,
+      "palavras": 159
+     },
+     "contra": {
+      "fonte": [],
+      "contraste": [],
+      "fora": [],
+      "sobrepoe": [],
+      "faltas": 0,
+      "palavras": 45
+     },
+     "anA": {
+      "fonte": [],
+      "contraste": [],
+      "fora": [],
+      "sobrepoe": [],
+      "faltas": 8,
+      "palavras": 123
+     },
+     "anB": {
+      "fonte": [],
+      "contraste": [],
+      "fora": [],
+      "sobrepoe": [],
+      "faltas": 0,
+      "palavras": 82
+     },
+     "anC": {
+      "fonte": [],
+      "contraste": [],
+      "fora": [],
+      "sobrepoe": [],
+      "faltas": 0,
+      "palavras": 79
+     },
+     "anD": {
+      "fonte": [],
+      "contraste": [],
+      "fora": [],
+      "sobrepoe": [],
+      "faltas": 0,
+      "palavras": 119
+     },
+     "anE": {
+      "fonte": [],
+      "contraste": [],
+      "fora": [],
+      "sobrepoe": [],
+      "faltas": 0,
+      "palavras": 64
+     },
+     "anF": {
+      "fonte": [],
+      "contraste": [],
+      "fora": [],
+      "sobrepoe": [],
+      "faltas": 0,
+      "palavras": 63
+     }
+    }
+   }
+  },
+  "estatico_tem_poster": 14
+ },
+ "tec": {
+  "arquivo": "C:\\Users\\felip\\Documents\\MBA Inteli Case Vitaliza\\Resolução\\Suporte\\vitaliza\\palco\\saida\\Tecnologia_Vitaliza.html",
+  "mb": 2.31,
+  "resolucoes": {
+   "1920x1080": {
+    "nivel_queda": 0,
+    "primeiro_quadro_ms": 182,
+    "erros": [],
+    "externas": [],
+    "slides": {
+     "t0": {
+      "fonte": [],
+      "contraste": [],
+      "fora": [],
+      "sobrepoe": [],
+      "faltas": 0,
+      "palavras": 25
+     },
+     "t1": {
+      "fonte": [],
+      "contraste": [],
+      "fora": [],
+      "sobrepoe": [],
+      "faltas": 0,
+      "palavras": 62
+     },
+     "t2": {
+      "fonte": [],
+      "contraste": [],
+      "fora": [],
+      "sobrepoe": [],
+      "faltas": 0,
+      "palavras": 81
+     },
+     "t3": {
+      "fonte": [],
+      "contraste": [],
+      "fora": [],
+      "sobrepoe": [],
+      "faltas": 0,
+      "palavras": 53
+     },
+     "t4": {
+      "fonte": [],
+      "contraste": [],
+      "fora": [],
+      "sobrepoe": [],
+      "faltas": 0,
+      "palavras": 54
+     },
+     "t5": {
+      "fonte": [],
+      "contraste": [],
+      "fora": [],
+      "sobrepoe": [],
+      "faltas": 0,
+      "palavras": 58
+     },
+     "t6": {
+      "fonte": [],
+      "contraste": [],
+      "fora": [],
+      "sobrepoe": [],
+      "faltas": 0,
+      "palavras": 126
+     },
+     "t7": {
+      "fonte": [],
+      "contraste": [],
+      "fora": [],
+      "sobrepoe": [],
+      "faltas": 0,
+      "palavras": 73
+     },
+     "t8": {
+      "fonte": [],
+      "contraste": [],
+      "fora": [],
+      "sobrepoe": [],
+      "faltas": 0,
+      "palavras": 150
+     }
+    },
+    "determinismo": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "1366x768": {
+    "nivel_queda": 0,
+    "primeiro_quadro_ms": 185,
+    "erros": [],
+    "externas": [],
+    "slides": {
+     "t0": {
+      "fonte": [],
+      "contraste": [],
+      "fora": [],
+      "sobrepoe": [],
+      "faltas": 0,
+      "palavras": 25
+     },
+     "t1": {
+      "fonte": [],
+      "contraste": [],
+      "fora": [],
+      "sobrepoe": [],
+      "faltas": 0,
+      "palavras": 62
+     },
+     "t2": {
+      "fonte": [],
+      "contraste": [],
+      "fora": [],
+      "sobrepoe": [],
+      "faltas": 0,
+      "palavras": 81
+     },
+     "t3": {
+      "fonte": [],
+      "contraste": [],
+      "fora": [],
+      "sobrepoe": [],
+      "faltas": 0,
+      "palavras": 53
+     },
+     "t4": {
+      "fonte": [],
+      "contraste": [],
+      "fora": [],
+      "sobrepoe": [],
+      "faltas": 0,
+      "palavras": 54
+     },
+     "t5": {
+      "fonte": [],
+      "contraste": [],
+      "fora": [],
+      "sobrepoe": [],
+      "faltas": 0,
+      "palavras": 58
+     },
+     "t6": {
+      "fonte": [],
+      "contraste": [],
+      "fora": [],
+      "sobrepoe": [],
+      "faltas": 0,
+      "palavras": 126
+     },
+     "t7": {
+      "fonte": [],
+      "contraste": [],
+      "fora": [],
+      "sobrepoe": [],
+      "faltas": 0,
+      "palavras": 73
+     },
+     "t8": {
+      "fonte": [],
+      "contraste": [],
+      "fora": [],
+      "sobrepoe": [],
+      "faltas": 0,
+      "palavras": 150
+     }
+    }
+   }
+  },
+  "estatico_tem_poster": 9
+ }
+}

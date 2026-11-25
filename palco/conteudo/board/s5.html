@@ -1,0 +1,52 @@
+<section class="slide" id="s5" data-cena="conta" data-parada="5" data-tecla="5" data-rotulo="5 · Plano, ROI e métricas">
+  <div class="veu topo" style="height:330px"></div>
+  <div class="veu dir" style="width:800px"></div>
+  <div class="cab">
+    <div class="eyebrow">5 · Plano, ROI e métricas</div>
+    <h1>Em regime, o plano custa {{roi_v2.regime.custo_caixa_mes_brl|brlmil}}/mês em caixa e devolve <span class="sol-marca">{{roi_v2.regime.lucro_mes_brl|brlmil}}/mês</span></h1>
+    <p class="edai">Mesmo com reversão baixa, o ciclo fica no azul ({{roi_v2.cenarios.pessimista.lucro_ciclo_brl|brlmil}}); ele devolve {{roi_v2.dimensionamento.pct_churn_devolvido_60d|pct0}} do churn da mesma janela: ajuda, não é bala de prata.</p>
+  </div>
+  <div class="placa verde" data-ancora="bloco" data-passo="conta" data-esmaece="cenarios">{{roi_v2.ciclo.n_contatados|int}} contatados<small>1 ponto = 1 pessoa</small></div>
+  <div class="placa" data-ancora="frente" data-passo="conta" data-atraso="800" data-esmaece="cenarios"><span data-v-ev>{{deriv.evitadas_inteiras|int}}</span> saídas evitadas<small>em 60 dias · <span data-v-ret>{{deriv.retidos_inteiros|int}}</span> ficam 12 meses</small></div>
+  <div class="placa" data-ancora="rec" data-passo="conta" data-atraso="2600" style="border-color:var(--dinheiro)">receita preservada<small>1 tijolo = 1 retido = {{deriv.receita_por_retido_brl|brl}}</small></div>
+  <div class="placa coral" data-ancora="cus" data-passo="conta" data-atraso="3000">custo de caixa<small>{{roi_v2.ciclo.custo_caixa_total_brl|brlmil}}</small></div>
+
+  <div class="bloco" style="left:1140px;top:340px;width:684px">
+    <div style="position:absolute;top:0;left:0;right:0"><table class="tabela conta" data-passo="conta" data-ate="kpis">
+      <tr><th colspan="2">Um ciclo de 60 dias · payback do ciclo: {{roi_v2.payback_ciclo_meses|int}} mês</th></tr>
+      <tr data-passo="conta" data-atraso="0"><td>Alcançados</td><td class="num">{{roi_v2.ciclo.n_contatados|int}}</td></tr>
+      <tr data-passo="conta" data-atraso="800"><td>Saídas evitadas (60 dias)</td><td class="num">{{roi_v2.ciclo.saidas_evitadas_60d|int}}</td></tr>
+      <tr data-passo="conta" data-atraso="1500"><td>Retidos em 12 meses</td><td class="num">{{roi_v2.ciclo.retidos_persistentes|int}}</td></tr>
+      <tr data-passo="conta" data-atraso="2200"><td>Receita preservada</td><td class="num azul">{{roi_v2.ciclo.beneficio_incremental_brl|brl}}</td></tr>
+      <tr data-passo="conta" data-atraso="2700"><td>− Custo total (caixa + IA + fadiga)</td><td class="num coral">{{roi_v2.ciclo.custo_total_brl|brl}}</td></tr>
+      <tr class="forte" data-passo="conta" data-atraso="3000"><td>= Líquido · ROI</td><td class="num">{{roi_v2.ciclo.lucro_ciclo_brl|brl}} · {{roi_v2.ciclo.roi_lucro_sobre_custo_total|x}}</td></tr>
+    </table>
+    <div class="cenarios" data-passo="cenarios" data-ate="kpis">
+      <span class="chip coral">pessimista <b>{{roi_v2.cenarios.pessimista.lucro_ciclo_brl|brlmil}}</b></span>
+      <span class="chip sol">base <b>{{roi_v2.cenarios.base.lucro_ciclo_brl|brlmil}}</b></span>
+      <span class="chip verde">otimista <b>{{roi_v2.cenarios.otimista.lucro_ciclo_brl|brlmil}}</b></span>
+      <p class="sec" style="font-size:22px;line-height:28px;margin-top:8px">Só a reversão muda (pontas do IC95% de ago/26); persistência, resgate e churn do retido fixos.</p>
+    </div>
+    </div>
+    <div style="position:absolute;top:0;left:0;right:0">
+    <div class="chips" data-passo="kpis" style="margin-bottom:14px">
+      <span class="chip sol" data-chip="conta">Líquido/mês <b>{{roi_v2.regime.lucro_mes_brl|brlmil}}</b></span>
+      <span class="chip" data-chip="cenarios">Pior ciclo <b>{{roi_v2.cenarios.pessimista.lucro_ciclo_brl|brlmil}}</b></span>
+      <span class="chip azul">IA <b>{{roi_v2.regime.custos_caixa_mes_brl.ia|brl}}</b>/mês</span>
+    </div>
+    <table class="tabela kpis" data-passo="kpis">
+      <tr><th>KPI</th><th>Meta</th><th>Age se…</th></tr>
+      <tr><td>Uplift contra holdout</td><td class="num">{{roi_v2.kpis.0.meta|pp}}</td><td>&lt; {{roi_v2.kpis.0.gatilho|pp}} 2×</td></tr>
+      <tr><td>Custo por retido</td><td class="num">{{roi_v2.kpis.3.meta|brl}}</td><td>≥ CAC {{roi_v2.kpis.3.gatilho|brl}}</td></tr>
+      <tr><td>Payback</td><td class="num">mês {{roi_v2.kpis.2.meta|int}}</td><td>&gt; mês {{roi_v2.kpis.2.gatilho|int}}</td></tr>
+    </table>
+    <div class="cartao app" data-passo="mensagem" style="margin-top:14px">
+      <div class="app-slots"><span class="slot">{{genai.exemplos_reais.E1B_cupom.persona}}</span><span class="slot">risco {{genai.exemplos_reais.E1B_cupom.contexto_modelo.faixa_risco}}</span><span class="slot">{{genai.exemplos_reais.E1B_cupom.contexto_modelo.fatores_comportamento.0.fator}}</span><span class="slot sol">{{genai.exemplos_reais.E1B_cupom.oferta}} · {{genai.exemplos_reais.E1B_cupom.canal}}</span></div>
+      <p class="app-assunto">"{{genai.exemplos_reais.E1B_cupom.assunto}}"</p>
+      <p class="app-texto">{{genai.exemplos_reais.E1B_cupom.texto}}</p>
+    </div>
+    </div>
+  </div>
+  <div class="rodape">Fonte: <code>roi_v2.ciclo</code>, <code>roi_v2.regime</code>, <code>roi_v2.cenarios</code>, <code>roi_v2.kpis</code>, <code>genai.exemplos_reais</code> (mensagem real do app) · nb 15, 17 · Excel Vitaliza_ROI_S10 · IA = tokens + infraestrutura + reserva</div>
+  <aside class="notas">Qualquer conselheiro refaz esta conta: alcançados, evitados, retidos, receita, custo, líquido. Só a reversão muda entre os cenários. A IA custa {{roi_v2.regime.custos_caixa_mes_brl.ia|brl}} por mês de linha, {{deriv.pct_ia_no_custo|pct0}} do custo de caixa. Acompanhamos poucos números, cada um com o gatilho que nos faz parar. Ponto de reavaliação: semana 10 (gate) e mês 6 (persistência no holdout).</aside>
+</section>

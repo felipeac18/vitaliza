@@ -1,0 +1,25 @@
+{
+ "titulo": "Board Deck · Vitaliza",
+ "descricao": "Recomendação ao Conselho: agir antes, gastar onde se paga, calar quem acorda.",
+ "pasta": "board",
+ "paradas": 8,
+ "vertice": 4,
+ "extras": 6,
+ "grade": 0.12,
+ "slides": [
+  "capa.html",
+  "s1.html",
+  "s2.html",
+  "s3.html",
+  "s4.html",
+  "s5.html",
+  "s6.html",
+  "contra.html",
+  "anA.html",
+  "anB.html",
+  "anC.html",
+  "anD.html",
+  "anE.html",
+  "anF.html"
+ ]
+}

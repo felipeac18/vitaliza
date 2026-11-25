@@ -1,0 +1,93 @@
+/* valor_risco.js · Slide 2. O espectador entende: "os grupos têm riscos diferentes, e o mesmo risco pode pedir reações opostas:
+   o contato reduz a saída do anual ativo e aumenta a do anual parado".
+   Mapeamento 2a: 1 ponto = 1 assinante · disco = grupo (área = pessoas) · x = risco médio previsto · profundidade = valor em risco
+   (R$) · linhas = médias (quadrantes). 2c: duas grades de 100 pessoinhas (1 = 1 em cada 100 do grupo, proporção medida em ago/26):
+   coral = sai em 60 dias; verde = ficou por causa do contato; as que caem = saíram por causa do contato. Cerca coral = "Não acordar". */
+(function () {
+  const VTZ = window.VTZ, T = window.THREE;
+  VTZ.cenas.valor_risco = function (ctx) {
+    const d = ctx.dados.carteira, P = ctx.P.carteira, I = ctx.P.icones, S = VTZ.sol, g = ctx.grupo, E = VTZ.EST;
+    const passos = [{ id: 'matriz', dur: 1800 }, { id: 'cartoes', dur: 1400 }, { id: 'onda', dur: 3000 }, { id: 'regra', dur: 700 }];
+    let t0 = 0; passos.forEach((p) => { p.ini = t0; t0 += p.dur; p.fim = t0; });
+    const u = VTZ.passos(passos);
+    const grupos = ctx.dados.series.grupos; // ordem: perdendo, chegando, veterana, companhia, pausa
+    const gIdx = (i) => {
+      const p = d.persona[i];
+      return p === 1 ? 0 : p === 0 ? (d.chegando[i] ? 1 : 2) : p === 2 ? 3 : 4;
+    };
+    // posição dos discos: x = risco (0,08–0,22 → −150…150), z = valor em risco (mais valor = mais perto)
+    const xr = (p) => -150 + ((p - 0.08) / 0.14) * 300, maxV = Math.max(...grupos.map((x) => x.valor_em_risco_brl));
+    const zv = (v) => 70 - (v / maxV) * 150;
+    const centros = grupos.map((x) => [xr(x.p_medio), 0, zv(x.valor_em_risco_brl)]);
+    // discos não se sobrepõem: afasta no eixo x (o rótulo traz o número exato)
+    const raio = grupos.map((x) => 1.15 * 0.56 * Math.sqrt(x.n) + 3);
+    for (let it = 0; it < 60; it++) for (let a = 0; a < centros.length; a++) for (let b = a + 1; b < centros.length; b++) {
+      const dx = centros[b][0] - centros[a][0], dz = centros[b][2] - centros[a][2], dd = Math.hypot(dx, dz), m = raio[a] + raio[b];
+      if (dd < m) { const s = (m - dd) / 2 * (dx >= 0 ? 1 : -1); centros[a][0] -= s; centros[b][0] += s; }
+    }
+    const por = grupos.map(() => []); for (let i = 0; i < d.n; i++) por[gIdx(i)].push(i);
+    const q0 = VTZ.Q(d.n), q1 = VTZ.Q(d.n);
+    VTZ.formas.nuvem(q0, [...Array(d.n).keys()], [0, 18, 0], 170, 24, 110, 6);
+    por.forEach((idx, k) => VTZ.formas.disco(q1, VTZ.ordenar(idx, (i) => -d.score[i]), centros[k], 1.15, 0.6));
+    for (let i = 0; i < d.n; i++) { VTZ.pintar(q0, i, E.neutro); VTZ.pintar(q1, i, d.fila[i] === 3 ? E.silencio : d.score[i] < 0 ? E.sem_score : E.neutro); }
+    const q2 = q1.copia(); for (let i = 0; i < d.n; i++) q2.c(i, E.apagado.c);
+    VTZ.noMundo(ctx, q0, q1, q2);
+    // linhas de média (quadrantes)
+    const pb = VTZ.num('deriv.grupo.p_base', 0.12);
+    const med = grupos.map((x) => x.valor_em_risco_brl).sort((a, b) => a - b)[2];
+    const lx = S.faixa(1.2, 240, VTZ.COR.texto, 0.5); lx.position.x = xr(pb); g.add(lx);
+    const lz = S.faixa(340, 1.2, VTZ.COR.texto, 0.5); lz.position.z = zv(med); g.add(lz);
+    // 2c: grades de 100 (ativo × parado), à frente da matriz
+    const A = { sem: VTZ.num('deriv.ativo_sem_contato_100', 8.7), com: VTZ.num('deriv.ativo_com_contato_100', 5.3) };
+    const B = { sem: VTZ.num('deriv.parado_sem_contato_100', 8.4), com: VTZ.num('deriv.parado_com_contato_100', 30.4) };
+    const ESP = 7, TAM = 4.6, OA = [-128, 0, 120], OB = [-14, 0, 120];
+    const qi0 = VTZ.Q(I.n), qi1 = VTZ.Q(I.n), qi2 = VTZ.Q(I.n);
+    for (let i = 0; i < I.n; i++) { for (const q of [qi0, qi1, qi2]) q.t(i, 0, 2); }
+    const ordem = new Float32Array(I.n);
+    for (let k = 0; k < 200; k++) {
+      const lado = k < 100 ? A : B, o = k < 100 ? OA : OB, j = k % 100, x = o[0] + (j % 10) * ESP, z = o[2] - Math.floor(j / 10) * ESP;
+      for (const q of [qi0, qi1, qi2]) q.p(k, x, 0, z);
+      qi0.p(k, x, 30, z);
+      const semSai = j < Math.round(lado.sem), comSai = j < Math.round(lado.com);
+      qi1.c(k, semSai ? E.saiu.c : E.neutro.c).t(k, TAM, 2);
+      if (k < 100) qi2.c(k, comSai ? E.saiu.c : semSai ? E.desafio.c : E.neutro.c).t(k, TAM, 2);
+      else { qi2.c(k, comSai ? E.saiu.c : E.neutro.c).t(k, TAM, 2); if (comSai && !semSai) qi2.p(k, x, -16, z + 8); }
+      ordem[k] = j / 100 * 0.6 + (k < 100 ? 0 : 0.4);
+    }
+    qi0.cor.set(qi1.cor);
+    VTZ.noMundo(ctx, qi0, qi1, qi2);
+    const cerca = S.cerca(10 * ESP + 8, 10 * ESP + 8, 5, VTZ.COR.pulso); cerca.position.set(OB[0] + 4.5 * ESP, 0, OB[2] - 4.5 * ESP); g.add(cerca);
+    const onda = S.vidro(170, 30, VTZ.COR.vital); onda.rotation.y = Math.PI / 2; g.add(onda);
+    const cams = {
+      inicio: { alvo: [0, 10, 0], elev: 30, azim: -16, dist: 560, fov: 32, jx: 0.36, jy: 0.62 },
+      zenital: { alvo: [0, 0, -10], elev: 62, azim: 0, dist: 520, fov: 24, jx: 0.34, jy: 0.62 },
+      grades: { alvo: [-38, 4, 86], elev: 40, azim: -4, dist: 380, fov: 32, jx: 0.29, jy: 0.62 },
+    };
+    passos[0].cam = cams.zenital; passos[2].cam = cams.grades;
+    return {
+      id: 'valor_risco', prova: 'Mesmo risco, reação oposta: o score sozinho não decide.', passos,
+      cam: (t) => VTZ.camMix([cams.inicio], t, passos),
+      entrada: () => ({ carteira: q0 }), saida: () => ({ carteira: q2, icones: qi2 }),
+      seek(t) {
+        P.ordem(P.ordemPadrao); P.alfa(1 - 0.8 * VTZ.clamp(u(t, 'onda', 'linear') * 2)); P.u.uSpread.value = 0.4; P.u.uAditivo.value = 0;
+        const um = u(t, 'matriz'), uo = u(t, 'onda', 'linear');
+        if (uo > 0) P.par(q1, q2, 1, VTZ.clamp(uo * 3)); else P.par(q0, q1, um, um, 20);
+        const ul0 = VTZ.clamp(um * 2 - 1) * (1 - VTZ.clamp(uo * 3)); S.alfa(lx, ul0); S.alfa(lz, ul0);
+        // ondas de contato: grades aparecem (0–30%), lâmina verde atravessa (30–80%), reação (atrás da lâmina)
+        I.ordem(ordem); I.alfa(1); I.u.uSpread.value = 0.5; I.u.uRespiro.value = 0;
+        if (uo <= 0) I.esconder();
+        else if (uo < 0.3) I.par(qi0, qi1, uo / 0.3, uo / 0.3, 0);
+        else { const m = VTZ.clamp((uo - 0.3) / 0.55); I.par(qi1, qi2, m, m, 0); }
+        const ul = VTZ.clamp((uo - 0.3) / 0.5);
+        S.alfa(onda, uo > 0.3 && ul < 1 ? 0.9 : 0); onda.position.set(0, 0, 150 - ul * 130 - 10); onda.position.x = -40;
+        S.alfa(cerca, VTZ.clamp((uo - 0.85) / 0.15));
+      },
+      ancoras() {
+        const o = ctx.origem, w = (x, y, z) => new T.Vector3(o.x + x, o.y + y, o.z + z);
+        const a = { gA: w(OA[0] + 44, 18, OA[2] + 6), gB: w(OB[0] + 32, 18, OB[2] + 6), eixoX: w(150, 0, 90), eixoZ: w(-175, 0, -90) };
+        centros.forEach((c, k) => { a['d' + k] = w(c[0], 4, c[2] - Math.sqrt(grupos[k].n) * 0.66 - 4); });
+        return a;
+      },
+    };
+  };
+})();

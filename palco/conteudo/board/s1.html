@@ -1,0 +1,39 @@
+<section class="slide" id="s1" data-cena="duas_portas" data-parada="1" data-tecla="1" data-rotulo="1 · Diagnóstico">
+  <div class="veu topo" style="height:330px"></div>
+  <div class="veu dir" style="width:720px"></div>
+  <div class="cab">
+    <div class="eyebrow">1 · Diagnóstico</div>
+    <h1>O churn subiu para {{base.churn_medio_2026|pct}} ao mês, e 2 em cada 3 saídas acontecem na loja</h1>
+    <p class="edai">Repor quem sai custa {{deriv.reposicao_cac_mes_brl|brlmil0}} por mês em CAC, e a tela de cancelar só vê 1 em cada 3 saídas: para reter, é preciso agir antes.</p>
+  </div>
+  <!-- rótulos da cena -->
+  <div class="placa" data-ancora="mult" data-passo="churn" data-ate="portas">1 pessoinha = 1 assinante<small>de cada 100 pagantes</small></div>
+  <div class="placa" data-ancora="site" data-passo="portas" data-atraso="900">Site<small>a tela de cancelar vê</small></div>
+  <div class="placa coral" data-ancora="loja" data-passo="portas" data-atraso="1000">Loja (App Store, Google Play)<small>só avisa depois</small></div>
+  <div class="placa" data-ancora="bSite" data-passo="portas" data-atraso="2400" style="transform:translate(0,-50%)"><span class="kpi-in">{{deriv.saidas_site_pct|pct0}}</span></div>
+  <div class="placa coral" data-ancora="bLoja" data-passo="portas" data-atraso="2600" style="transform:translate(0,-50%)"><span class="kpi-in">{{deriv.saidas_loja_pct|pct0}}</span></div>
+  <div class="bloco nota-escala" style="left:96px;top:846px" data-passo="portas" data-atraso="400">agora, 1 pessoinha = 1% das {{churn.pesquisa.encerradas_jun_set_total|int}} saídas de jun–set</div>
+
+  <!-- coluna direita: o número herói nasce da cena -->
+  <div class="bloco" style="left:1200px;top:340px;width:624px">
+    <div data-passo="churn" data-atraso="700">
+      <div class="heroi coral" style="font-size:136px;line-height:128px">{{base.churn_medio_2026|pct|conta}}</div>
+      <div class="corpo" style="font-size:26px;line-height:32px">saem por mês, de cada 100 <span class="cinza">(eram {{base.churn_medio_2025|pct}} em 2025)</span></div>
+    </div>
+    <svg id="churn-linha" viewBox="0 0 600 210" width="600" height="120" data-passo="churn" data-atraso="300" aria-hidden="true" style="margin-top:10px">
+      <line data-m25 stroke="#7F93A3" stroke-width="3" stroke-dasharray="8 6"/>
+      <line data-m26 stroke="#FF7563" stroke-width="3" stroke-dasharray="8 6"/>
+      <path data-l fill="none" stroke="#EEF3F1" stroke-width="4" pathLength="1" data-passo="churn" data-atraso="300" data-fx="traco" data-dur="1400"/>
+      <circle data-pico r="8" fill="#FF7563"/>
+      <text data-pico-t fill="#FF7563" font-size="24" font-weight="600" text-anchor="end">pico abr/26: {{base.churn_abr26|pct|svg}}</text>
+      <text x="20" y="206" fill="#A9B8C4" font-size="22">jan/25</text><text x="580" y="206" fill="#A9B8C4" font-size="22" text-anchor="end">set/26</text>
+    </svg>
+    <div class="kpis2" data-passo="custo">
+      <div class="kpi medio"><span class="v">{{deriv.reposicao_cac_mes_brl|brlmil0|conta}}</span><span class="r">por mês para repor quem sai (CAC {{mercado.cac|brl}})</span></div>
+      <div class="kpi medio"><span class="v">{{mercado.ltv_sobre_cac|dec1|conta}}</span><span class="r">LTV/CAC; referência {{ext.ltv_cac_ref.v|dec1}} <span class="ext">[ext]</span></span></div>
+    </div>
+  </div>
+  <div class="bloco pergunta" style="left:96px;top:906px;width:1728px" data-passo="pergunta">Onde gastar os {{ext.crm_mes_brl.v|brlmil0}}/mês do CRM: reagir no cancelamento (A) ou agir antes (B)?</div>
+  <div class="rodape">Fonte: <code>base.*</code>, <code>churn.pesquisa.*</code>, <code>mercado.*</code> · nb 03_churn · Versão dos números: enunciado + dados (14.753; CAC R$ 118); o "case v2" da Aula 7 não se reproduz; com ele, a decisão muda? {{roi_v2.sensibilidade_v2.decisao_muda}} (Anexo E)</div>
+  <aside class="notas">O churn subiu um ponto em 2026, puxado pelo mensal ({{churn.media_por_plano.mensal_2026|pct}}). Repor cada saída custa {{mercado.cac|brl}}; reter custa centavos. O problema é onde a saída acontece: 2 em cada 3 pela loja, onde a Vitaliza só recebe o aviso depois. Por que agora: o Strava lançou personalização ({{ext.strava.athlete_intelligence}}) e comprou o Runna ({{ext.strava.runna}}). Esta é a pergunta do deck.</aside>
+</section>

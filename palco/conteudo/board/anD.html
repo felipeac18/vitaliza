@@ -1,0 +1,18 @@
+<section class="slide anexo" id="anD" data-parada="11" data-passos="prompt:1200,mensagem:1200" data-rotulo="D · A mensagem do app">
+  <div class="cab"><div class="eyebrow">Anexo D · A mensagem do app</div><h1>O prompt carrega segmento, risco e comportamento; a mensagem não cita nenhum deles</h1></div>
+  <div class="bloco" style="left:96px;top:330px;width:820px" data-passo="prompt">
+    <div class="cartao mono prompt">
+      <div>segmento: <span class="slot">{{genai.exemplos_reais.E1B_cupom.contexto_modelo.persona}}</span></div>
+      <div>faixa de risco: <span class="slot">{{genai.exemplos_reais.E1B_cupom.contexto_modelo.faixa_risco}}</span></div>
+      <div>fator: <span class="slot">{{genai.exemplos_reais.E1B_cupom.contexto_modelo.fatores_comportamento.0.fator}}</span></div>
+      <div>oferta (travada pela regra): <span class="slot sol">{{genai.exemplos_reais.E1B_cupom.oferta}}</span></div>
+      <div>canal: <span class="slot sol">{{genai.exemplos_reais.E1B_cupom.canal}}</span> · tom: <span class="slot">{{genai.exemplos_reais.E1B_cupom.tom}}</span></div>
+      <div class="coral">nunca citar: risco, score, saúde, renovação</div>
+    </div>
+  </div>
+  <div class="bloco" style="left:980px;top:330px;width:844px" data-passo="mensagem">
+    <div class="cartao"><p class="app-assunto">{{genai.exemplos_reais.E1B_cupom.assunto}}</p><p class="corpo" style="font-size:24px;line-height:34px">{{genai.exemplos_reais.E1B_cupom.texto}}</p>
+    <p class="sec" style="font-size:22px;margin-top:10px">{{genai.pregeracao.aprovacao_1a|pct0}} aprovadas na 1ª tentativa · US$ {{genai.custo.por_mil_usd|dec2}} por mil mensagens</p></div>
+  </div>
+  <div class="rodape">Fonte: <code>genai.exemplos_reais.E1B_cupom</code> (cliente {{genai.exemplos_reais.E1B_cupom.user_id}}), <code>genai.pregeracao</code>, <code>genai.custo</code> · nb 13 · app: aba Ficha</div>
+</section>

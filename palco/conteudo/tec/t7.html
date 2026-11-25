@@ -1,0 +1,22 @@
+<section class="slide" id="t7" data-parada="7" data-tecla="7" data-passos="planta:1600,escala:1200,telas:1000" data-rotulo="T7 · Arquitetura e escala">
+  <div class="cab"><div class="eyebrow">T7 · Arquitetura e escala</div>
+    <h1>O app roda em CPU, custa centavos por mil clientes e escala por lote</h1>
+    <p class="edai">Um não técnico navega Carteira → Ficha → Modelo → ROI; escalar muda o lote, não a arquitetura.</p></div>
+  <div class="bloco planta" style="left:96px;top:360px;width:1728px">
+    <div class="caixa" data-passo="planta" data-atraso="0"><h3>Dados</h3><p>parquets reprodutíveis por script</p></div>
+    <div class="duto" data-passo="planta" data-atraso="250" data-fx="clip"></div>
+    <div class="caixa" data-passo="planta" data-atraso="400"><h3>Lote noturno (CPU)</h3><p>score + regra para a base inteira · inferência R$ {{roi_v2.ia.inferencia_score_brl|int}}</p></div>
+    <div class="duto" data-passo="planta" data-atraso="650" data-fx="clip"></div>
+    <div class="caixa" data-passo="planta" data-atraso="800"><h3>Cache de mensagens</h3><p>{{genai.pregeracao.n_mensagens|int}} geradas · p50 {{genai.pregeracao.lat_p50_s|dec1}} s</p></div>
+    <div class="duto" data-passo="planta" data-atraso="1050" data-fx="clip"></div>
+    <div class="caixa sol" data-passo="planta" data-atraso="1200"><h3>App Marimo (Docker, Space)</h3><p>GenAI ao vivo com teto de custo</p></div>
+  </div>
+  <div class="bloco escala" style="left:96px;top:620px;width:1728px" data-passo="escala">
+    <div class="kpi medio"><span class="v">US$ {{genai.custo.por_mil_usd|dec2}}</span><span class="r">por mil mensagens</span></div>
+    <div class="kpi medio"><span class="v">{{roi_v2.regime.custos_caixa_mes_brl.ia|brl}}</span><span class="r">por mês de IA na conta (tokens + infraestrutura + reserva)</span></div>
+    <div class="kpi medio"><span class="v">×7</span><span class="r">a base: o lote cresce, a planta não muda</span></div>
+  </div>
+  <div class="bloco telas" style="left:96px;top:830px;width:1728px" data-passo="telas">Telas do app: <b>Carteira</b> (régua e corte) · <b>Ficha</b> (prompt montado e mensagem) · <b>Modelo</b> (matriz e curvas) · <b>ROI</b> (cenários e KPIs)</div>
+  <div class="rodape">Fonte: <code>genai.custo</code>, <code>genai.pregeracao</code>, <code>roi_v2.ia</code>, <code>roi_v2.regime</code> · <code>app/*</code>, Dockerfile, README · Space e repositório privados até a liberação do professor</div>
+  <aside class="notas">Em produção, o score roda à noite para a base inteira; a GenAI só escreve para quem entra na fila. Escalar a 100 mil assinantes muda o lote, não a arquitetura.</aside>
+</section>

@@ -1,0 +1,7 @@
+{
+ "titulo": "Tecnologia · Vitaliza",
+ "descricao": "Apresentação executiva da tecnologia: do dado à mensagem, um modelo que sabe quando se calar.",
+ "pasta": "tec",
+ "paradas": 9, "vertice": 4, "extras": 0, "grade": 0.22,
+ "slides": ["t0.html","t1.html","t2.html","t3.html","t4.html","t5.html","t6.html","t7.html","t8.html"]
+}

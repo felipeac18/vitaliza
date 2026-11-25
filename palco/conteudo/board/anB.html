@@ -1,0 +1,15 @@
+<section class="slide anexo" id="anB" data-parada="9" data-passos="linhas:1400" data-rotulo="B · Registro de uso de IA">
+  <div class="cab"><div class="eyebrow">Anexo B · Registro de uso de IA</div><h1>A IA redigiu e comparou; o grupo decidiu segmento, corte e premissas</h1></div>
+  <div class="bloco" style="left:96px;top:250px;width:1728px">
+    <table class="tabela">
+      <tr><th>Ferramenta</th><th>Para quê</th><th>O que fizemos com a proposta</th></tr>
+      <tr data-passo="linhas" data-atraso="0"><td>Claude</td><td>código, análise, revisão dos documentos</td><td>mantido após revisão; números só do pipeline</td></tr>
+      <tr data-passo="linhas" data-atraso="80"><td>{{genai.modelo.vencedor}}</td><td>mensagens de retenção ({{genai.pregeracao.n_mensagens|int}})</td><td>{{genai.pregeracao.aprovacao_1a|pct0}} aprovadas na 1ª; {{genai.pregeracao.revisar_humano|pct0}} vão a revisão humana</td></tr>
+      <tr data-passo="linhas" data-atraso="160"><td>Jev</td><td>verificador de tom e dados sensíveis</td><td>limiar {{genai.guardrails.jev.limiar|dec2}}; abaixo, revisão humana</td></tr>
+      <tr data-passo="linhas" data-atraso="240"><td>{{genai.juiz.modelo}}</td><td>juiz cego das mensagens</td><td>nota {{genai.juiz.notas.llm.media|dec2}} × {{genai.juiz.notas.template.media|dec2}} do template</td></tr>
+      <tr data-passo="linhas" data-atraso="320"><td>LLMs do torneio</td><td>prever o churn sem treino</td><td>descartados: AUC {{torneio_risco.placar.jev.auc_cru|dec2}} contra {{torneio_risco.placar.lgbm.auc_cru|dec2}} do LightGBM</td></tr>
+      <tr data-passo="linhas" data-atraso="400"><td>Regex × LLMs</td><td>extrair objetivo e prova do cadastro</td><td>regex venceu (empate, custo zero); rótulo de IA, conferência humana pendente</td></tr>
+    </table>
+  </div>
+  <div class="rodape">Fonte: <code>genai.*</code>, <code>torneio_risco.placar</code>, <code>extracao_torneio</code>, <code>outputs/custos_api.jsonl</code> · nb 10, 13</div>
+</section>
