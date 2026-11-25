@@ -13,7 +13,7 @@
     const N = (c) => VTZ.num(c, '');
     const fx = { seg: N('msg_fio.prompt.segmento'), fase: N('msg_fio.prompt.fase'), risco: N('msg_fio.prompt.faixa_risco'), of: N('msg_fio.prompt.oferta'), canal: N('msg_fio.prompt.canal'), tom: N('msg_fio.prompt.tom'),
       v0: N('msg_fio.prompt.var0'), v1: N('msg_fio.prompt.var1'), fator: N('msg_fio.prompt.fator'), ass: N('msg_fio.assunto'), txt: String(N('msg_fio.texto')), cta: N('msg_fio.cta') };
-    const G = { n: VTZ.num('genai_v2.n_mensagens', 2580), ap: VTZ.num('genai_v2.aprovacao_1a', 0.77), tp: VTZ.num('genai_v2.taxa_template', 0.17), mil: VTZ.num('genai_v2.custo_por_mil_usd', 0.44), tot: VTZ.num('genai_v2.custo_total_usd', 1.13) };
+    const G = { n: VTZ.num('genai_v2.n_mensagens', 2580), ap: VTZ.num('genai_v2.aprovacao_1a', 0.77), tp: VTZ.num('genai_v2.taxa_template', 0.17), mil: VTZ.num('genai_v2.custo_por_mil_brl', 2.42) };
     const D = VTZ.d2(ctx), card = (html, css) => D.el(html, Object.assign({ width: '540px' }, css), 'a2d-card');
     const pino = D.el('<svg width="60" height="90"><line x1="30" y1="40" x2="30" y2="88" stroke="#EEF3F1" stroke-width="4"/><circle cx="30" cy="26" r="22" fill="#FF7563"/></svg><b style="display:block;text-align:center">C1</b>', { left: '20px', top: '560px' });
     const doc = card('<small>prompt</small><div class="fixo" style="margin:10px 0 14px;padding:12px;border-radius:10px;background:#24364A;font:500 24px/30px var(--f);color:#A9B8C4">voz da marca · regras · proibições:<br>sem culpa, sem urgência falsa, sem saúde, sem dado pessoal</div><div class="slots" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"></div>', { left: '0px', top: '0px', height: '560px' });
@@ -29,7 +29,7 @@
     const lz = [...luzes.querySelectorAll('i')];
     const mos = D.el([...Array(120).keys()].map((i) => `<i style="display:inline-block;width:34px;height:24px;margin:3px;border-radius:4px;background:#24364A"></i>`).join(''), { left: '0px', top: '80px', width: '640px' });
     const ms = [...mos.querySelectorAll('i')], nAp = Math.round(120 * G.ap), nTp = Math.round(120 * G.tp);
-    const tag = D.el(`US$ ${VTZ.fmtNum(G.mil, { dec: 2 })} por mil<br><small>lote inteiro: US$ ${VTZ.fmtNum(G.tot, { dec: 2 })}</small>`, { left: '680px', top: '120px', font: '800 40px/48px var(--fc)', background: '#FFD25E', color: '#07111C', padding: '12px 22px', borderRadius: '12px', rotate: '-6deg' });
+    const tag = D.el(`R$ ${VTZ.fmtNum(G.mil, { dec: 2 })} por mil<br><small>mensagens geradas por IA</small>`, { left: '680px', top: '120px', font: '800 40px/48px var(--fc)', background: '#FFD25E', color: '#07111C', padding: '12px 22px', borderRadius: '12px', rotate: '-6deg' });
     const selo = D.el('retenção zero · sem identificador', { left: '700px', top: '420px', font: '800 32px/38px var(--f)', background: '#1FD69B', color: '#07111C', padding: '8px 18px', borderRadius: '10px' });
     const lupa = D.el('🔍', { left: '0px', top: '0px', font: '60px/60px sans-serif' }), mao = D.el('✋', { left: '0px', top: '0px', font: '70px/70px sans-serif' });
     const tons = D.el('', { left: '300px', top: '420px', font: '800 30px/36px var(--f)', color: '#E571A8' });
