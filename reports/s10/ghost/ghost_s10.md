@@ -106,22 +106,21 @@ Palco 16:9 (1920×1080), PDF primário. Por slide: no máximo 1 visual principal
 ### Slide 3 · As duas apostas (o que cada caminho entrega)
 
 - **Título:** Reagir no cancelamento só alcança 1 em 3 saídas; agir antes alcança as outras 2 (15 palavras)
-- **E daí?:** Com as mesmas premissas, agir antes rende ~{{caminho_b_sobre_a_x}}× mais por janela (≈ 3× †); o preço é um risco maior, que se mede e se corta. A melhor versão de A, agir no intervalo entre os dois avisos da loja, entra no plano como teste.
+- **E daí?:** B tem valor medido em agosto; o valor de A não foi medido no case, e falar com quem já tinha desligado não reverteu nada. A melhor versão de A, agir no intervalo entre os dois avisos da loja, entra no plano como teste.
 - **Visual:**
-  1. **Barras de intervalo (SVG)** em R$ por janela de 2 meses: A = faixa de recuperação 15–25% [ext]; B = faixa pessimista–otimista só de reversão, com o ponto base marcado. **Prova:** B rende mais mesmo no meio da faixa, e a incerteza de B é maior.
-  2. **Tabela A × B em 5 linhas** (curta, sem veredito: "um conselheiro de A e um de B concordam que é justa").
+  1. **Barra de intervalo (SVG)** em R$ por janela de 2 meses só para B (faixa pessimista–otimista só de reversão, com o ponto base marcado); A aparece como "valor não medido no case", sem barra.
+  2. **Tabela A × B em 4 linhas** (curta, sem veredito: "um conselheiro de A e um de B concordam que é justa").
 
 | | **A · Reagir no cancelamento** | **B · Prever e agir antes** |
 |---|---|---|
 | Alcance | Tela do site: {{caminho_a.saidas_site_mes}} (≈ 280/mês †) = 1 em 3 saídas. Loja (67%): só depois do aviso; hoje são 2.250 com renovação desligada (`base.publico_R`) | Todos os ativos antes do aviso: {{cortes.cobertura.n}} (10.606) com desafio; cupom e canais caros só no topo; 609 calados de propósito |
-| Impacto (R$) | {{caminho_a.valor_onda_brl}} (≈ R$ 7,9–13,1 mil por 2 meses † = 280 × 15–25% [ext] × R$ 130 de valor de reter − cupom R$ 35,91 por aceite; teto, pois não é incremental). **Dado do grupo:** contatar quem já desligou não reverteu nada em agosto (+0,2 p.p., n.s.) | {{roi_s10.valor_onda_brl}} (31,3 mil) por onda; faixa {{roi_s10.cenarios_reversao.pess}}–{{…otim}}; P(valor > 0) {{roi_s10.p_lucro_pos}} (97,6%) |
-| Prazo | Tela de oferta no site: ~4 semanas [ext, docx]; na loja, depende de Apple/Google | Protótipo pronto (modelo, regra, app, mensagens): onda 1 na semana 1, leitura na semana 10 |
+| Impacto (R$) | Não medido no case. **Dado do grupo:** contatar quem já desligou não reverteu nada em agosto (+0,2 p.p., n.s.) | {{roi_s10.valor_onda_brl}} (31,3 mil) por onda; faixa {{roi_s10.cenarios_reversao.pess}}–{{…otim}}; P(valor > 0) {{roi_s10.p_lucro_pos}} (97,6%) |
 | Risco | Cego para 67% das saídas; ensina a clicar em "cancelar" para ganhar desconto [H] | Acordar quem ia ficar (+22 p.p. nos parados) → silêncio para eles; efeito do desafio não confirmado após correção múltipla → holdout e gate; modelo envelhece |
 | Frente ao Strava | Não responde: é reativo | Personalização preditiva vira piso competitivo; B coloca a Vitaliza nesse piso |
 
-- **Números com chave:** `churn.pesquisa.encerradas_jun_set_site` (1.118 em 4 meses) → {{caminho_a.saidas_site_mes}}; {{caminho_a.recuperacao}} (0,15/0,20/0,25 [ext]); `politica.break_even.valor_retencao_P1_brl` (129,65); cupom R$ 35,91 (enunciado); `campanha.religamento_desligados_desafio` (+0,23 p.p.; IC [−2,41; +2,86]; p 0,87); {{roi_s10.*}}.
-- **Rodapé (fonte):** A: benchmark de 15–25% do material da disciplina, não medido no case [ext]; B: `roi.py` (cenários só de reversão) · nb 05_campanha, 15_roi ({{nb.s3}}).
-- **Nota do apresentador:** "A é rápido e barato, mas só vê quem cancela pelo site. Para os outros dois terços, a Vitaliza só sabe depois do aviso, e em agosto, falar com quem já tinha desligado não mudou nada. B alcança todos antes do aviso, rende umas três vezes mais e tem mais risco. Ainda não escolhemos: o próximo slide escolhe."
+- **Números com chave:** `churn.pesquisa.encerradas_jun_set_site` (1.118 em 4 meses) → {{caminho_a.saidas_site_mes}}; `campanha.religamento_desligados_desafio` (+0,23 p.p.; IC [−2,41; +2,86]; p 0,87); {{roi_s10.*}}.
+- **Rodapé (fonte):** A: `churn.pesquisa.*` (saídas pelo site) e `campanha.religamento_desligados_desafio`; valor de A não medido no case; B: `roi.py` (cenários só de reversão) · nb 05_campanha, 15_roi ({{nb.s3}}).
+- **Nota do apresentador:** "A é rápido e barato, mas só vê quem cancela pelo site. Para os outros dois terços, a Vitaliza só sabe depois do aviso, e em agosto, falar com quem já tinha desligado não mudou nada. B alcança todos antes do aviso, tem valor medido e tem mais risco. Ainda não escolhemos: o próximo slide escolhe."
 - **Checklist:** N10 (A × B com R$: impacto, prazo, risco, concorrência), N4 (R$ com premissas), N8 (só incremental: A marcado como teto).
 
 ---
@@ -393,8 +392,7 @@ Regra: **repete-se o número, nunca a explicação.** "Explica" = único lugar c
 | Chave | Definição | Ref. |
 |---|---|---|
 | `diag.perdas_mes_2026`, `diag.reposicao_cac_mes_brl`, `diag.mrr_perdido_mes_brl`, `diag.pct_saidas_loja` | média de perdas/mês 2026; × CAC; × R$ 39,90 (teto); loja ÷ total jun–set | 924 †; 109,1 mil †; 36,9 mil †; 67% † |
-| `caminho_a.saidas_site_mes`, `caminho_a.recuperacao`, `caminho_a.valor_mes_brl`, `caminho_a.valor_onda_brl` | conta de A com benchmark [ext], líquida de cupom | 280; 15/20/25%; 3,9/5,2/6,6 mil †; 7,9/10,5/13,1 mil † |
-| `caminho_b_sobre_a_x` | valor da onda B ÷ A (base) | ≈ 3,0 † |
+| `caminho_a.saidas_site_mes` | saídas pelo site por mês (A); o valor de A não é medido no case | 280 |
 | `cortes.cobertura.{p_star,n,pct_base,precisao,recall}` | corte do desafio por break-even | ≈ 0,02 †; 10.606; 72%; 13%; 97% |
 | `cortes.cupom.{t_star,faixa,n,pct_p1,precisao,recall,custo_fp_brl,validacao_dobras,por_persona}` | t* por fórmula de break-even, faixa e validação nas dobras | 0,30 †; 0,25–0,35; 295 †; 5,4%; 46% †; 17% †; 5,91 †; —; Rotina 243/Perdendo 70/Companhia 15/Pausa 4 (com holdout) † |
 | `cortes.cupom.{ganho_acima_brl,perda_cupom_abaixo_brl,perda_fn_bruta_brl,perda_fn_uplift_brl,confusao_brl}` | o que o corte ganha e evita | +0,9 mil †; −17,8 mil †; 180 mil †; 12,7 mil †; — |

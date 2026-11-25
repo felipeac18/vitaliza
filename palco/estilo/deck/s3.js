@@ -1,4 +1,4 @@
-/* Slide 3 — as duas apostas contadas em gente, com a mesma régua: A só enxerga a porta do site (1 em 3 saídas); B chega antes do aviso a quase toda a base. Depois, o valor de cada uma na mesma escala. */
+/* Slide 3 — as duas apostas contadas em gente, com a mesma régua: A só enxerga a porta do site (1 em 3 saídas); B chega antes do aviso a quase toda a base. Depois, o valor: B medido; A sem valor medido no case (não ganha barra). */
 CENAS.s3 = (() => {
   const g = $('#g3'), k = D.k, GX = 110, PX = 37.6, PY = 34;
   const raia = (y, nOn, ordem) => { const fs = []; for (let j = 0; j < 100; j++) { const col = Math.floor(j / 4), lin = j % 4, e = figSvg(g, 1.12); fs.push({e, x: GX + col * PX, y: y + lin * PY, on: j < nOn, j}); } return fs; };
@@ -7,9 +7,7 @@ CENAS.s3 = (() => {
   const cA = chave(GX - 12, GX + Math.ceil(nA / 4) * PX - 22, 412, '#0D1B2A'), cB = chave(GX - 12, GX + Math.ceil(nB / 4) * PX - 22, 688);
   // valor por ciclo, mesma escala; a grade só aparece na faixa das barras
   const BX = 1150, BW = 600, MAX = 70000, bx = v => BX + v / MAX * BW, gb = svg(g, 'g');
-  const pat = svg(svg(g, 'defs'), 'pattern', {id: 'hach', width: 8, height: 8, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)'}); svg(pat, 'rect', {width: 4, height: 8, fill: '#8A939C'});
-  [0, 20000, 40000, 60000].forEach(v => { svg(gb, 'path', {d: `M${bx(v)} 464V498M${bx(v)} 536V578`, stroke: '#DCE3DF', 'stroke-width': 1}); svg(gb, 'text', {class: 'tick', x: bx(v), y: 606, 'text-anchor': 'middle'}, fmt(v / 1000)); });
-  const rA = svg(g, 'rect', {x: bx(k.a_lo), y: 466, width: 0, height: 30, fill: 'url(#hach)', stroke: '#4A5A68', 'stroke-width': 1.5});
+  [0, 20000, 40000, 60000].forEach(v => { svg(gb, 'path', {d: `M${bx(v)} 536V578`, stroke: '#DCE3DF', 'stroke-width': 1}); svg(gb, 'text', {class: 'tick', x: bx(v), y: 606, 'text-anchor': 'middle'}, fmt(v / 1000)); });
   const rB = svg(g, 'rect', {x: bx(0), y: 538, width: 0, height: 38, fill: '#00C389'});
   const wB = svg(g, 'path', {d: `M${bx(k.b_lo)} 557H${bx(k.b_hi)}M${bx(k.b_lo)} 545V569M${bx(k.b_hi)} 545V569`, stroke: '#0D1B2A', 'stroke-width': 2.5, fill: 'none', pathLength: 1, 'stroke-dasharray': 1});
     function quadro(t, c) {
@@ -20,7 +18,6 @@ CENAS.s3 = (() => {
     }
     cA.style.strokeDashoffset = 1 - seg(t, 1700, 700, E.io); cB.style.strokeDashoffset = 1 - seg(t, t2 + 1500, 900, E.io);
     const p3 = t - t3; gb.style.opacity = seg(p3, 300, 500);
-    rA.setAttribute('width', Math.max(0, (bx(k.a_hi) - bx(k.a_lo)) * seg(p3, 600, 700, E.out5)));
     rB.setAttribute('width', Math.max(0, (bx(k.b) - bx(0)) * seg(p3, 1200, 900, E.out5)));
     wB.style.strokeDashoffset = 1 - seg(p3, 2000, 700, E.io);
   }

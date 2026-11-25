@@ -78,7 +78,6 @@ def dados_board():
         "churn26": g("base.churn_medio_2026"), "churn25": g("base.churn_medio_2025"), "churn_pico": g("base.churn_abr26"),
         "site": g("deriv.saidas_site_pct"), "loja": g("deriv.saidas_loja_pct"),
         "cob_pct": g("threshold.cobertura.pct_ativos"),
-        "a_lo": g("deriv.caminho_a.valor_onda_lo_brl"), "a_hi": g("deriv.caminho_a.valor_onda_hi_brl"),
         "b": g("roi_v2.cenarios.base.lucro_ciclo_brl"), "b_lo": g("roi_v2.cenarios.pessimista.lucro_ciclo_brl"), "b_hi": g("roi_v2.cenarios.otimista.lucro_ciclo_brl"),
         "rec": g("roi_v2.regime.beneficio_mes_brl"), "caixa": g("roi_v2.regime.custo_caixa_mes_brl"), "fadiga": g("roi_v2.regime.custo_fadiga_mes_brl"),
         "antes_eq": g("roi_v2.regime.lucro_mes_brl"), "equipe": g("deriv.equipe_mes_brl"), "liq": g("roi_v2.lucro_mes_liquido_revisao_mlops_brl"),

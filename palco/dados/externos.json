@@ -1,17 +1,8 @@
 {
   "_nota": "Números externos ao case ou do enunciado/ghost que não estão no results.json. Cada um tem fonte; marcar [ext] no slide.",
-  "recuperacao_a": {
-    "lo": 0.15,
-    "hi": 0.25,
-    "fonte": "benchmark do material da disciplina, não medido no case [ext]"
-  },
   "ltv_cac_ref": {
     "v": 3.0,
     "fonte": "referência de mercado [ext]"
-  },
-  "prazo_site_semanas": {
-    "v": 4,
-    "fonte": "tela de oferta no site, estimativa do docx [ext]"
   },
   "crm_mes_brl": {
     "v": 40000,

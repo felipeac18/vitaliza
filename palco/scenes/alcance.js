@@ -37,7 +37,7 @@
     const vB = S.vidro(10 * ESP + 6, 24, VTZ.COR.vital); vB.position.set(XB, 0, ZB + 4.5 * ESP); g.add(vB);
     // pilares: 1 u = R$ 1.000
     const k = 1 / 1600, XP = XF + NC * ESP + 26;
-    const aLo = VTZ.num('deriv.caminho_a.valor_onda_lo_brl', 0), aHi = VTZ.num('deriv.caminho_a.valor_onda_hi_brl', 0);
+    const aLo = 0, aHi = 0; // o valor de A não é medido com os dados do case: sem pilar de A
     const bP = VTZ.num('roi_v2.cenarios.pessimista.lucro_ciclo_brl', 0), bB = VTZ.num('roi_v2.cenarios.base.lucro_ciclo_brl', 0), bO = VTZ.num('roi_v2.cenarios.otimista.lucro_ciclo_brl', 0);
     const pA = S.pilar(12, 12, VTZ.COR.texto, 0.35), pB = S.pilar(12, 12, VTZ.COR.vital, 0.35), pBb = S.pilar(16, 16, VTZ.COR.vital);
     pA.position.set(XP, aLo * k, ZA + 12); pB.position.set(XP, bP * k, ZB + 12); pBb.position.set(XP, bB * k - 0.8, ZB + 12);
@@ -60,7 +60,7 @@
         S.alfa(vA, VTZ.clamp(a * 4)); S.alfa(vB, VTZ.clamp(b * 4));
         const p = u(t, 'pilares', 'chegada');
         S.altura(pA, (aHi - aLo) * k * p); S.altura(pB, (bO - bP) * k * p); S.altura(pBb, 1.6 * (p > 0.6 ? 1 : 0));
-        S.alfa(pA, p > 0 ? 1 : 0); S.alfa(pB, p > 0 ? 1 : 0); S.alfa(pBb, p > 0.6 ? 1 : 0);
+        S.alfa(pA, 0); S.alfa(pB, p > 0 ? 1 : 0); S.alfa(pBb, p > 0.6 ? 1 : 0);
       },
       ancoras() {
         const o = ctx.origem, w = (x, y, z) => new T.Vector3(o.x + x, o.y + y, o.z + z);

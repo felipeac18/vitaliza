@@ -2,7 +2,7 @@
   <div class="miolo">
     [[FOLIO 3 · As duas apostas | Reagir (A) × agir antes (B)]]
     <h1 class="tit"><span class="linha" data-t="450" data-d="1000" data-e="expo"><span>Reagir no cancelamento só alcança <span class="sol num" style="font-size:1.08em">1 em 3</span> saídas;</span></span><span class="linha" data-t="590" data-d="1000" data-e="expo"><span>agir antes chega a {{threshold.cobertura.pct_ativos|pct0}} da base antes do aviso</span></span></h1>
-    <p class="edai sobe" data-t="1050">A é um teto de benchmark externo e não incremental; B é medido em agosto. Não fazemos A em escala: a faixa de A é externa e falar com quem já desligou não reverteu nada; a versão medível de A entra como teste <b>(E4)</b>.</p>
+    <p class="edai sobe" data-t="1050">O valor de A não foi medido no case; o de B foi medido em agosto. Não fazemos A em escala: falar com quem já tinha desligado não reverteu nada; a versão medível de A entra como teste <b>(E4)</b>.</p>
     <svg class="graf" id="g3" viewBox="0 0 1920 1080"></svg>
     <div class="bloco sobe" style="left:96px;top:384px;width:960px" data-p="1" data-t="300"><div class="k">A · reagir no cancelamento · 1 figura = 1% das saídas</div></div>
     <div class="bloco sobe" style="left:96px;top:568px;width:960px;font:400 21px/1.3 var(--f);color:var(--muted)" data-p="1" data-t="2200"><b style="font-weight:700;color:var(--ink)">A tela de cancelar do site</b> toca {{deriv.saidas_site_mes|int}} das {{deriv.board.saidas_mes_jun_set|int}} saídas por mês de jun–set. As outras passam pela loja, que só avisa depois.</div>
@@ -10,19 +10,18 @@
     <div class="bloco sobe" style="left:96px;top:844px;width:960px;font:400 21px/1.3 var(--f);color:var(--muted)" data-p="2" data-t="2200"><b class="verde" style="font-weight:700">O desafio chega antes do aviso</b> a {{threshold.cobertura.clientes_ciclo|int}} ativos ({{threshold.cobertura.pct_ativos|pct0}} da base), nas duas portas. Em cinza: holdout, parados e renovação desligada.</div>
 
     <div class="bloco" style="left:1150px;top:384px;width:674px"><div class="cab sobe" data-p="3" data-t="200"><b>Quanto vale cada aposta</b><span>R$ mil por ciclo de 60 dias</span></div></div>
-    <div class="bloco sobe" style="left:1150px;top:434px;width:674px;font:400 20px/1.3 var(--f)" data-p="3" data-t="500"><b>A</b> · {{deriv.caminho_a.valor_onda_lo_brl|brlmil}} a {{deriv.caminho_a.valor_onda_hi_brl|brlmil}} <span class="cinza">teto externo, não medido <span class="ext">[ext]</span></span></div>
+    <div class="bloco sobe" style="left:1150px;top:434px;width:674px;font:400 20px/1.3 var(--f)" data-p="3" data-t="500"><b>A</b> · <span class="cinza">valor não medido no case; em agosto, falar com quem já desligou: {{campanha.religamento_desligados_desafio.efeito|+pp}}</span></div>
     <div class="bloco sobe" style="left:1150px;top:506px;width:674px;font:400 20px/1.3 var(--f)" data-p="3" data-t="1100"><b>B</b> · <b class="verde">{{roi_v2.cenarios.base.lucro_ciclo_brl|brlmil}}</b> <span class="cinza">medido; de {{roi_v2.cenarios.pessimista.lucro_ciclo_brl|brlmil}} (pessimista) a {{roi_v2.cenarios.otimista.lucro_ciclo_brl|brlmil}}</span></div>
     <div class="bloco" style="left:1150px;top:628px;width:674px">
       <table class="t">
         <tr data-p="4" data-t="0"><th style="width:104px"></th><th style="width:262px">A · reagir</th><th>B · agir antes</th></tr>
         <tr data-p="4" data-t="150"><td><b>Alcance</b></td><td>1 em 3 saídas (site)</td><td>todos os ativos, antes do aviso</td></tr>
-        <tr data-p="4" data-t="300"><td><b>Impacto</b></td><td>teto externo; em agosto: {{campanha.religamento_desligados_desafio.efeito|+pp}}</td><td>medido: {{roi_v2.cenarios.base.lucro_ciclo_brl|brlmil}} por ciclo</td></tr>
-        <tr data-p="4" data-t="450"><td><b>Prazo</b></td><td>~{{ext.prazo_site_semanas.v|int}} semanas <span class="ext">[ext]</span></td><td>protótipo pronto para o ciclo 1</td></tr>
-        <tr data-p="4" data-t="600"><td><b>Risco</b></td><td>cego para a loja</td><td>acordar quem ia ficar</td></tr>
-        <tr data-p="4" data-t="750"><td><b>Strava</b></td><td>não responde</td><td>acompanha a personalização</td></tr>
+        <tr data-p="4" data-t="300"><td><b>Impacto</b></td><td>não medido no case; agosto: {{campanha.religamento_desligados_desafio.efeito|+pp}}</td><td>medido: {{roi_v2.cenarios.base.lucro_ciclo_brl|brlmil}} por ciclo</td></tr>
+        <tr data-p="4" data-t="450"><td><b>Risco</b></td><td>cego para a loja</td><td>acordar quem ia ficar</td></tr>
+        <tr data-p="4" data-t="600"><td><b>Strava</b></td><td>não responde</td><td>acompanha a personalização</td></tr>
       </table>
     </div>
-    <footer class="pe" data-t="1400">Fonte: A = benchmark de recuperação de 15–25% <span class="ext">[ext]</span>, não medido no case; B = <code>roi_v2.cenarios.*</code> (só a reversão muda) · <code>campanha.religamento_desligados_desafio</code> · nb 05, 17</footer>
-    <aside class="notas">A é rápido e barato, mas só vê quem cancela pelo site, e o valor dele é um benchmark externo, não medido. B é medido: {{roi_v2.cenarios.base.lucro_ciclo_brl|brlmil}} por ciclo no base, {{roi_v2.cenarios.pessimista.lucro_ciclo_brl|brlmil}} no pessimista, abaixo do mínimo da faixa de A ({{deriv.caminho_a.valor_onda_lo_brl|brlmil}}). Não somamos A + B em escala porque o efeito de A não foi medido e, em agosto, falar com quem já tinha desligado não mudou nada ({{campanha.religamento_desligados_desafio.efeito|+pp}}). A versão de A que dá para medir entra como teste (E4, religamento).</aside>
+    <footer class="pe" data-t="1400">Fonte: A = <code>churn.pesquisa.*</code> (saídas pelo site) e <code>campanha.religamento_desligados_desafio</code>; valor de A não medido no case · B = <code>roi_v2.cenarios.*</code> (só a reversão muda) · nb 03, 05, 17</footer>
+    <aside class="notas">A é rápido e barato, mas só vê quem cancela pelo site, e o valor dele não foi medido no case. B é medido: {{roi_v2.cenarios.base.lucro_ciclo_brl|brlmil}} por ciclo no base, {{roi_v2.cenarios.pessimista.lucro_ciclo_brl|brlmil}} no pessimista. Não somamos A + B em escala porque o efeito de A não foi medido e, em agosto, falar com quem já tinha desligado não mudou nada ({{campanha.religamento_desligados_desafio.efeito|+pp}}). A versão de A que dá para medir entra como teste (E4, religamento).</aside>
   </div>
 </section>

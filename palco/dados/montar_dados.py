@@ -96,13 +96,6 @@ deriv("churn_por_100", lambda: 100 * g("base.churn_medio_2026"), "100 × churn m
 deriv("churn_por_100_2025", lambda: 100 * g("base.churn_medio_2025"), "100 × churn médio mensal 2025")
 deriv("reposicao_cac_mes_brl", lambda: g("roi_v2.dimensionamento.saidas_mes_2026") * g("mercado.cac"), "saídas/mês 2026 × CAC")
 deriv("pct_voluntario_2026", lambda: g("churn.composicao_perdas_share.2026.voluntário"), "churn.composicao_perdas_share.2026.voluntário")
-V1 = "threshold.valor_reter.P1_mix_brl"
-for nome, rk in (("lo", "ext.recuperacao_a.lo"), ("hi", "ext.recuperacao_a.hi")):
-    deriv(f"caminho_a.valor_onda_{nome}_brl",
-          lambda rk=rk: 2 * num["deriv.saidas_site_mes"] * g(rk) * (g(V1) - g("threshold.cupom.custo_cupom_brl")),
-          "2 meses × saídas do site/mês × recuperação [ext] × (valor de reter P1 − cupom R$ 35,91)")
-deriv("caminho_a.valor_onda_mid_brl", lambda: (num["deriv.caminho_a.valor_onda_lo_brl"] + num["deriv.caminho_a.valor_onda_hi_brl"]) / 2, "meio da faixa de A")
-deriv("b_sobre_a_x", lambda: g("roi_v2.ciclo.lucro_ciclo_brl") / num["deriv.caminho_a.valor_onda_mid_brl"], "lucro da onda B ÷ meio da faixa de A")
 deriv("contato_icones_b", lambda: 100 - round(100 * g("politica_v2.carteira.resumo.holdout") / g("base.ativos_30_09")), "100 − holdout em % da base")
 deriv("receita_por_retido_brl", lambda: g("roi_v2.ciclo.beneficio_incremental_brl") / g("roi_v2.ciclo.retidos_persistentes"), "benefício incremental ÷ retidos persistentes")
 deriv("retidos_inteiros", lambda: round(g("roi_v2.ciclo.retidos_persistentes")), "retidos persistentes arredondado")

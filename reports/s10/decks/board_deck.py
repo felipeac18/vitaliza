@@ -209,41 +209,36 @@ def slide2() -> str:
 
 # ------------------------------------------------------------------ slide 3
 def slide3() -> str:
-    lo, hi = RN("caminho_a.valor_onda_lo_brl"), RN("caminho_a.valor_onda_hi_brl")
-    ab = RN("caminho_a.valor_onda_brl")
     bl, bb, bh = RN("roi_s10.cenarios_reversao.pess"), RN("roi_s10.cenarios_reversao.base"), RN("roi_s10.cenarios_reversao.otim")
-    if None not in (lo, hi, ab, bl, bb, bh):
-        ch = C.interval_bars([{"label": "A · reagir", "tag": "recuperação 15–25% [ext]", "lo": lo, "base": ab, "hi": hi, "color": "#8A939C"},
-                              {"label": "B · agir antes", "tag": "só a reversão varia", "lo": bl, "base": bb, "hi": bh, "color": "#007653"}], w=830, h=300)
+    if None not in (bl, bb, bh):
+        ch = C.interval_bars([{"label": "B · agir antes", "tag": "só a reversão varia", "lo": bl, "base": bb, "hi": bh, "color": "#007653"}], w=830, h=300)
     else:
-        ch = K.chart_placeholder(830, 300, "A × B em R$ por janela de 2 meses",
-                                 ["caminho_a.valor_onda_lo_brl", "caminho_a.valor_onda_hi_brl", "caminho_a.valor_onda_brl", "roi_s10.cenarios_reversao.pess", "roi_s10.cenarios_reversao.base", "roi_s10.cenarios_reversao.otim"])
+        ch = K.chart_placeholder(830, 300, "B em R$ por janela de 2 meses",
+                                 ["roi_s10.cenarios_reversao.pess", "roi_s10.cenarios_reversao.base", "roi_s10.cenarios_reversao.otim"])
     rg = get("campanha.religamento_desligados_desafio")
     USED.add("campanha.religamento_desligados_desafio")
     rtxt = (f"{Rz.f_pp(rg['efeito'])}" if rg else ph("campanha.religamento_desligados_desafio"))
     ric = (f"IC95% {Rz.f_pp(rg['ic_lo'])} a {Rz.f_pp(rg['ic_hi'])}" if rg else "")
-    tiles = (K.kpi(R("caminho_b_sobre_a_x", "x"), "", "B rende mais que A por janela, com as mesmas premissas", delay=.3, style="flex:1")
-             + K.kpi(rtxt, "", "reagir depois do aviso, em agosto: nada mudou · " + ric, hot=True, delay=.45, style="flex:1.25"))
+    tiles = K.kpi(rtxt, "", "reagir depois do aviso, em agosto: nada mudou · " + ric, hot=True, delay=.45, style="flex:1")
     rows = [
         ["Alcance", f"Só a tela do site: {R('caminho_a.saidas_site_mes', 'n')}/mês, 1 em 3 saídas. Loja: só depois do aviso",
          f"Todos os ativos antes do aviso: {R('cortes.cobertura.n', 'n')} com desafio; canal caro só no topo"],
-        ["Impacto (R$)", f"{R('caminho_a.valor_onda_brl', 'mil')} por 2 meses, teto{EXT}", f"<b>{R('roi_s10.valor_onda_brl', 'mil')}</b> por onda; P(valor &gt; 0) {R('roi_s10.p_lucro_pos', 'pct0')}"],
-        ["Prazo", f"Tela no site: ~{R('ext.prazo_site_semanas.v', 'n')} semanas{EXT}; loja depende de Apple e Google", "Protótipo pronto: onda 1 na semana 1, leitura na semana 10"],
+        ["Impacto (R$)", f"Não medido no case; em agosto, falar com quem já desligou: {rtxt}", f"<b>{R('roi_s10.valor_onda_brl', 'mil')}</b> por onda; P(valor &gt; 0) {R('roi_s10.p_lucro_pos', 'pct0')}"],
         ["Risco", f"Cego para 2 em 3 saídas; ensina a cancelar para ganhar desconto{H}", "Acordar quem ia ficar; efeito do desafio a confirmar → holdout e gate"],
         ["Frente ao Strava", "Não responde: é reativo", "Põe a Vitaliza no piso de personalização"],
     ]
     tb = K.table(["", "A · Reagir no cancelamento", "B · Prever e agir antes"], rows, widths=["17%", "41%", "42%"], hi=())
-    body = f'''<div style="position:absolute;left:0;top:0;width:830px"><div class="lbl a-fade" style="margin-bottom:6px">Valor por janela de 2 meses, em R$ mil</div>{ch}
+    body = f'''<div style="position:absolute;left:0;top:0;width:830px"><div class="lbl a-fade" style="margin-bottom:6px">Valor de B por janela de 2 meses, em R$ mil (A: não medido no case)</div>{ch}
 <div style="display:flex;gap:20px;margin-top:22px">{tiles}</div></div>
 <div style="position:absolute;right:0;top:0;width:860px">{tb}</div>'''
     title = "Reagir no cancelamento só alcança 1 em 3 saídas; agir antes alcança as outras 2"
-    sow = (f"Com as mesmas premissas, agir antes rende ~{R('caminho_b_sobre_a_x', 'x', d=0)} mais por janela; o preço é um risco maior, que se mede e se corta. "
+    sow = ("B tem valor medido em agosto; o de A não foi medido no case, e falar com quem já tinha desligado não reverteu nada. "
            "A melhor versão de A, agir no intervalo entre os dois avisos da loja, entra no plano como teste.")
-    src = (f"Fonte: A = benchmark de 15–25% do material da disciplina, não medido no case{EXT}; B = roi.py (cenários só de reversão) · "
-           f"campanha.religamento_desligados_desafio · nb 05_campanha, 15_roi ({R('nb.s3', 'raw')}).")
+    src = (f"Fonte: A = churn.pesquisa.* (saídas pelo site) e campanha.religamento_desligados_desafio; valor de A não medido no case; B = roi.py (cenários só de reversão) · "
+           f"nb 05_campanha, 15_roi ({R('nb.s3', 'raw')}).")
     notes = note("A é rápido e barato, mas só vê quem cancela pelo site. Para os outros dois terços, a Vitaliza só sabe depois do aviso, e em agosto, falar com quem já tinha desligado não mudou nada.",
-                 "B alcança todos antes do aviso, rende umas três vezes mais e tem mais risco. Ainda não escolhemos: o próximo slide escolhe.",
-                 f"Conta de A: {R('churn.pesquisa.encerradas_jun_set_site', 'n')} saídas pelo site em 4 meses → {R('caminho_a.saidas_site_mes', 'n')}/mês × 15–25% de recuperação × R$ 130 de valor de reter − cupom por aceite. É teto, pois não é incremental.",
+                 "B alcança todos antes do aviso, tem valor medido e mais risco. Ainda não escolhemos: o próximo slide escolhe.",
+                 f"A: {R('churn.pesquisa.encerradas_jun_set_site', 'n')} saídas pelo site em 4 meses → {R('caminho_a.saidas_site_mes', 'n')}/mês; o valor de recuperá-las não foi medido no case.",
                  f"Strava: lançou personalização (out/2024) e comprou o Runna (abr/2025); A é reativo e não responde.")
     return K.slide(3, "3 · As duas apostas", title, sow, body, src, notes, bt=312)
 

@@ -4,26 +4,25 @@
   <div class="cab">
     <div class="eyebrow">3 · As duas apostas</div>
     <h1>Reagir no cancelamento só alcança 1 em 3 saídas; agir antes alcança as outras 2</h1>
-    <p class="edai">A é um teto de benchmark externo e não incremental; B é medido em agosto. Não fazemos A em escala: o piso de A é externo e falar com quem já desligou não reverteu nada; a versão medível de A entra como teste (E4).</p>
+    <p class="edai">O valor de A não foi medido no case; o de B foi medido em agosto. Não fazemos A em escala: falar com quem já tinha desligado não reverteu nada; a versão medível de A entra como teste (E4).</p>
   </div>
   <div class="raia" data-ancora="rA" data-passo="raiaA">A · reagir no cancelamento</div>
   <div class="raia" data-ancora="rB" data-passo="raiaB">B · agir antes do aviso</div>
   <div class="placa" data-ancora="vA" data-passo="raiaA" data-atraso="600" data-esmaece="raiaB">tela de cancelar do site<small>toca {{deriv.saidas_site_mes|int}} por mês</small></div>
   <div class="placa verde" data-ancora="vB" data-dy="130" data-dx="230" data-passo="raiaB" data-atraso="400">desafio antes do aviso<small>{{threshold.cobertura.clientes_ciclo|int}} ativos · holdout fica de fora</small></div>
-  <div class="placa" data-ancora="pA" data-dx="-190" data-dy="90" data-passo="pilares" data-atraso="600">A: {{deriv.caminho_a.valor_onda_lo_brl|brlmil}} a {{deriv.caminho_a.valor_onda_hi_brl|brlmil}}<small>teto, não incremental <span class="ext">[ext]</span></small></div>
+  <div class="placa" data-ancora="pA" data-dx="-190" data-dy="90" data-passo="pilares" data-atraso="600">A: valor não medido<small>agosto: {{campanha.religamento_desligados_desafio.efeito|+pp}}</small></div>
   <div class="placa verde" data-ancora="pB" data-dx="-150" data-passo="pilares" data-atraso="700">B: {{roi_v2.cenarios.base.lucro_ciclo_brl|brlmil}}<small>faixa {{roi_v2.cenarios.pessimista.lucro_ciclo_brl|brlmil}} a {{roi_v2.cenarios.otimista.lucro_ciclo_brl|brlmil}}</small></div>
 
   <div class="bloco" style="left:1150px;top:330px;width:674px">
-    <div data-passo="pilares" data-atraso="900" class="cmpAB"><div><b class="verde">{{roi_v2.cenarios.base.lucro_ciclo_brl|brlmil}}</b><span>B por ciclo, medido</span></div><div><b class="coral">{{roi_v2.cenarios.pessimista.lucro_ciclo_brl|brlmil}}</b><span>B no pessimista</span></div><div><b>{{deriv.caminho_a.valor_onda_lo_brl|brlmil}}</b><span>piso de A <span class="ext">[ext]</span>, não medido</span></div></div>
+    <div data-passo="pilares" data-atraso="900" class="cmpAB"><div><b class="verde">{{roi_v2.cenarios.base.lucro_ciclo_brl|brlmil}}</b><span>B por ciclo, medido</span></div><div><b class="coral">{{roi_v2.cenarios.pessimista.lucro_ciclo_brl|brlmil}}</b><span>B no pessimista</span></div><div><b>não medido</b><span>valor de A no case</span></div></div>
     <table class="tabela ab" data-passo="tabela">
       <tr><th></th><th>A · reagir</th><th>B · agir antes</th></tr>
       <tr data-passo="tabela" data-atraso="0"><td>Alcance</td><td>1 em 3 saídas (site)</td><td>todos os ativos, antes do aviso</td></tr>
-      <tr data-passo="tabela" data-atraso="120"><td>Impacto</td><td>teto externo; agosto: {{campanha.religamento_desligados_desafio.efeito|+pp}}</td><td>medido: {{roi_v2.cenarios.base.lucro_ciclo_brl|brlmil}} por ciclo</td></tr>
-      <tr data-passo="tabela" data-atraso="240"><td>Prazo</td><td>~{{ext.prazo_site_semanas.v|int}} semanas <span class="ext">[ext]</span></td><td>protótipo pronto: onda 1 já</td></tr>
-      <tr data-passo="tabela" data-atraso="360"><td>Risco</td><td>cego para a loja</td><td>acordar quem ia ficar</td></tr>
-      <tr data-passo="tabela" data-atraso="480"><td>Strava</td><td>não responde</td><td>acompanha a personalização do Strava</td></tr>
+      <tr data-passo="tabela" data-atraso="120"><td>Impacto</td><td>não medido no case; agosto: {{campanha.religamento_desligados_desafio.efeito|+pp}}</td><td>medido: {{roi_v2.cenarios.base.lucro_ciclo_brl|brlmil}} por ciclo</td></tr>
+      <tr data-passo="tabela" data-atraso="240"><td>Risco</td><td>cego para a loja</td><td>acordar quem ia ficar</td></tr>
+      <tr data-passo="tabela" data-atraso="360"><td>Strava</td><td>não responde</td><td>acompanha a personalização do Strava</td></tr>
     </table>
   </div>
-  <div class="rodape">Fonte: A = benchmark de recuperação 15–25% <span class="ext">[ext]</span>, não medido no case; B = <code>roi_v2.cenarios.*</code> (só a reversão muda) · <code>campanha.religamento_desligados_desafio</code> · nb 05, 17 · 1 pessoinha = 1% das saídas</div>
-  <aside class="notas">A é rápido e barato, mas só vê quem cancela pelo site, e o valor dele é um benchmark externo, não medido. B é medido: {{roi_v2.cenarios.base.lucro_ciclo_brl|brlmil}} por ciclo no base, {{roi_v2.cenarios.pessimista.lucro_ciclo_brl|brlmil}} no pessimista, abaixo do piso de A ({{deriv.caminho_a.valor_onda_lo_brl|brlmil}}). Não somamos A + B em escala porque o efeito de A não foi medido e, em agosto, falar com quem já tinha desligado não mudou nada ({{campanha.religamento_desligados_desafio.efeito|+pp}}). A versão de A que dá para medir entra como teste (E4, religamento).</aside>
+  <div class="rodape">Fonte: A = <code>churn.pesquisa.*</code> e <code>campanha.religamento_desligados_desafio</code>; valor de A não medido no case · B = <code>roi_v2.cenarios.*</code> (só a reversão muda) · nb 03, 05, 17 · 1 pessoinha = 1% das saídas</div>
+  <aside class="notas">A é rápido e barato, mas só vê quem cancela pelo site, e o valor dele não foi medido no case. B é medido: {{roi_v2.cenarios.base.lucro_ciclo_brl|brlmil}} por ciclo no base, {{roi_v2.cenarios.pessimista.lucro_ciclo_brl|brlmil}} no pessimista. Não somamos A + B em escala porque o efeito de A não foi medido e, em agosto, falar com quem já tinha desligado não mudou nada ({{campanha.religamento_desligados_desafio.efeito|+pp}}). A versão de A que dá para medir entra como teste (E4, religamento).</aside>
 </section>
