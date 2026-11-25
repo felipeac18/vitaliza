@@ -62,7 +62,13 @@
     ['saidas.3', 'saidas.4'].forEach((id) => (pp[id].bx = [-95, 0, -36, 92, 12, 56])); ['quatro_tipos.1', 'quatro_tipos.2', 'quatro_tipos.3'].forEach((id) => (pp[id].bx = [-80, 0, -70, 70, 14, 70]));
     ['barras_ic.1', 'barras_ic.2', 'barras_ic.3', 'barras_ic.4', 'barras_ic.5'].forEach((id) => { pp[id].bx = [-100, 30, -10, 110, 80, 10]; pp[id].cam = cB; });
     ['holm.1', 'holm.2', 'holm.3', 'holm.4', 'holm.5'].forEach((id) => { pp[id].bx = [-150, 0, -10, 150, 82, 10]; pp[id].cam = cB; });
-    return {
+    // Aula 0 (0.3): o mesmo sorteio, sem resultado. Os 4 braços se fecham num envelope lacrado (o resultado nunca foi aberto)
+    const qEnv = VTZ.Q(n); for (let i = 0; i < n; i++) { if (i >= nc) { qEnv.p(i, 0, -50, 0).t(i, 0, 0); continue; } qEnv.p(i, -31 + (i % 140) * 0.45, 0.8, -22 + Math.floor(i / 140) * 0.45).c(i, rgb(C.neutro)).t(i, 0.8, 0); }
+    VTZ.noMundo(ctx, qEnv);
+    const env = VTZ.av.tela(78, 54, 10, (x, W, H) => { x.fillStyle = '#F5F8F6'; x.beginPath(); x.roundRect(0, 0, W, H, 16); x.fill(); x.strokeStyle = '#C5CEC9'; x.lineWidth = 8; x.beginPath(); x.moveTo(12, 14); x.lineTo(W / 2, H * 0.58); x.lineTo(W - 12, 14); x.stroke();
+      x.fillStyle = '#E5A823'; x.beginPath(); x.arc(W / 2, H * 0.58, 92, 0, 7); x.fill(); x.fillStyle = '#FFC83D'; x.beginPath(); x.arc(W / 2, H * 0.58, 74, 0, 7); x.fill(); x.fillStyle = '#0D1B2A'; x.font = '800 54px Archivo, sans-serif'; x.textAlign = 'center'; x.fillText('10/08', W / 2, H * 0.58 + 19); });
+    env.pinta('1'); env.rotation.x = -Math.PI / 2 + 0.5; g.add(env);
+    const cena = {
       id: 'sorteio', prova: 'Só o sorteio prova causa; Holm peneira o acaso.', passos,
       // gráficos de barras (efeito, Holm): a câmera orbita devagar para o quadro nunca congelar
       cam: (t) => { const c = AV.cam(t, passos, c0); if (t >= pp['barras_ic.1'].ini && t < pp['barras_ic.5'].fim) return { ...c, azim: (c.azim || 0) + 7 * Math.sin(ctx.mundo.tempo.value / 1900), elev: (c.elev || 0) + 3 * Math.sin(ctx.mundo.tempo.value / 2600) }; return c; },
@@ -98,7 +104,13 @@
         // quatro tipos
         if (ate('quatro_tipos.1', 'quatro_tipos.3', t)) { P.alfa(0); I.alfa(1); I.u.uSpread.value = 0.3; if (em('quatro_tipos.1', t)) I.par(qQ, qQ, 1, 1, 0); else if (em('quatro_tipos.2', t)) I.par(qQ, qQ2, 1, u(t, 'quatro_tipos.2'), 0); else { I.parado(qQ2); I.alfa(1 - u(t, 'quatro_tipos.3') * 0.8); }
           qn.forEach((s, q) => vis(s, VTZ.clamp(u(t, 'quatro_tipos.1') * 3) * (t >= pp['quatro_tipos.2'].ini && q > 0 ? 0.35 : 1))); }
+        S.alfa(env, 0);
       },
     };
+    const fe = (t, f) => { const k = VTZ.ease.viagem(VTZ.clamp(f / 0.55)), ke = VTZ.ease.chegada(VTZ.clamp((f - 0.45) / 0.35)); P.ordem(P.ordemPadrao); P.u.uSpread.value = 0.3; P.par(qB, qEnv, k, k, 10); P.alfa(1 - 0.85 * ke);
+      nomes.forEach((sp) => S.alfa(sp, 1 - VTZ.clamp(f * 3))); S.alfa(env, ke); env.position.set(0, 4 + (1 - ke) * 30 + 1.2 * Math.sin(ctx.mundo.tempo.value / 700), 0); };
+    const ce = VTZ.apelidos(cena, [['voo@0.3.1', 'sorteio', 'voo', 1, '0.3', ['voo.2', 'voo.3']], ['voo@0.3.2', 'sorteio', 'voo', 2, '0.3', ['voo.4', 'voo.4']],
+      ['voo@0.3.3', 'sorteio', 'voo', 3, '0.3', ['voo.4', 'voo.4'], fe]]), ae = ce.apelido && ce.apelido('voo@0.3.3'); if (ae) { const A0 = [-150, 0, -36, 150, 16, 36], A1 = [-46, 0, -34, 46, 34, 34]; ae.bx = (f) => { const k = VTZ.ease.viagem(VTZ.clamp(f / 0.6)); return A0.map((v, q) => VTZ.lerp(v, A1[q], k)); }; ae.cam = { alvo: [0, 0, 0], elev: 52, azim: -4, dist: 400, fov: 30 }; } ['voo@0.3.1', 'voo@0.3.2'].forEach((id) => { const a = ce.apelido(id); if (a) { a.bx = [-150, 0, -36, 150, 16, 36]; a.cam = { alvo: [0, 0, 0], elev: 52, azim: -4, dist: 400, fov: 30 }; } });
+    return ce;
   };
 })();

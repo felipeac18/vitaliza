@@ -15,10 +15,41 @@
     if (document.fonts) ['400', '600', '800'].forEach((p) => document.fonts.load(p + ' 40px Archivo').then(() => { k0 = null; }));
     return m;
   };
+  /* Aula 0 (0.6) · passo 'estantes': os 12 arquivos em 3 prateleiras (tabelas, eventos, texto e imagem), altura = √linhas; fios ligam os
+     arquivos às 4 lacunas (eventos → 1, texto → 2, campanha → 3, uso → 4); rachaduras = arquivos com problema (os mesmos da faxina 1.3). */
+  VTZ.faxEstantes = function (ctx, o) {
+    const S = o.S, g = o.g, C = o.C, cl = VTZ.clamp, lerp = VTZ.lerp, V = VTZ.ease.viagem, e = VTZ.ease.chegada, AV = VTZ.av, T = window.THREE;
+    const TIER = [[0, 1, 2, 3], [4, 5, 6, 11], [7, 8, 9, 10]], YS = [8, 72, 136], XT = [[-105, -35, 35, 105], [-105, -35, 35, 105], [-118, -58, 2, 62]], onde = {}; TIER.forEach((l, k) => l.forEach((i, j) => (onde[i] = [k, j])));
+    const XS = (k, q) => XT[k][q], HT = (i) => o.HT(i) * 0.82, YC = [140, 96, 52, 8];
+    const est = new T.Group(); g.add(est); const mt = new T.MeshStandardMaterial({ color: 0x24364a, emissive: 0x0b1622, roughness: 0.6, transparent: true });
+    const tab = YS.map((y) => { const m = new T.Mesh(new T.BoxGeometry(296, 3, 34), mt.clone()); m.position.set(0, y - 1.5, 0); est.add(m); return m; }); [-149, 149].forEach((x) => { const m = new T.Mesh(new T.BoxGeometry(4, 186, 34), mt); m.position.set(x, 85, 0); est.add(m); });
+    const nomesT = ['tabelas', 'eventos', 'texto e imagem'].map((s, k) => { const m = AV.tela(80, 14, 8, (x, W, H) => o.tx(x, s, W - 8, 84, 74, '#1FD69B', 800, 'right')); m.pinta('1'); m.position.set(-198, YS[k] + 12, 2); est.add(m); return m; });
+    const mapa = AV.tela(22, 22, 10, (x, W, H) => { const gr = x.createRadialGradient(W * 0.4, H * 0.5, 4, W / 2, H / 2, W * 0.6); gr.addColorStop(0, '#FFD25E'); gr.addColorStop(0.4, '#FF7563'); gr.addColorStop(1, '#13212F'); x.fillStyle = gr; x.fillRect(0, 0, W, H); x.strokeStyle = '#EEF3F1'; x.lineWidth = 6; x.beginPath(); x.moveTo(20, H - 30); x.bezierCurveTo(W * 0.3, 20, W * 0.7, H, W - 20, 30); x.stroke(); });
+    mapa.pinta('1'); mapa.position.set(120, YS[2] + 13, 6); est.add(mapa);
+    const rach = o.RUIM.map(() => { const m = AV.tela(26, 40, 8, (x, W, H) => { x.strokeStyle = '#FF7563'; x.lineWidth = 7; x.lineJoin = 'round'; x.beginPath(); x.moveTo(W * 0.55, 0); x.lineTo(W * 0.38, H * 0.25); x.lineTo(W * 0.62, H * 0.42); x.lineTo(W * 0.35, H * 0.7); x.lineTo(W * 0.5, H); x.stroke(); }); m.pinta('1'); g.add(m); return m; });
+    const cads = [0, 1, 2, 3].map((j) => { const c = AV.cadeado(j + 1); c.scale.setScalar(1.3); c.position.set(206, YC[j], 0); c.children[c.children.length - 1].visible = false; g.add(c); return c; });
+    const LIG = [[4, 0], [8, 1], [3, 2], [6, 3]], fios = LIG.map(([i, j]) => { const [k, q] = onde[i], a = new T.Vector3(XS(k, q), YS[k] + 10, 14), b = new T.Vector3(194, YC[j] + 10, 2);
+      const cv = new T.CatmullRomCurve3([a, new T.Vector3(a.x + 6, a.y, 34), new T.Vector3(160, (a.y + b.y) / 2, 34), b]); const m = new T.Mesh(new T.TubeGeometry(cv, 48, 1.1, 8), new T.MeshBasicMaterial({ color: C.vital, transparent: true })); g.add(m); return m; });
+    let st = { t: 0, est: false }; const ids = o.passos.filter((p) => p.gr === 'estantes'), uu = (t, k) => { const p = ids[k - 1]; return p ? cl((t - p.ini) / p.dur) : 0; }, ja = (t, k) => ids[k - 1] && t >= ids[k - 1].ini;
+    return {
+      cam: { alvo: [0, 0, 0], elev: 10, azim: -4, dist: 400, fov: 30 },
+      caixa: () => (st.est && ja(st.t, 5) && !ja(st.t, 7) ? [-240, -6, -20, 226, 180, 36] : st.est && ja(st.t, 7) ? [-280, -30, -60, 280, 200, 90] : [-240, -6, -20, 150, 176, 24]),
+      seek(t, on) { st = { t, est: on }; const a = on ? 1 : 0, k1 = e(cl(uu(t, 1) * 2)), fora = ja(t, 7) ? 1 - 0.5 * V(uu(t, 7)) : 1;
+        est.visible = on; S.alfa(est, a * k1 * fora); tab.forEach((m, k) => m.material.emissive.setHex(on && (ja(t, k + 2) && !ja(t, k + 3)) ? 0x1d4a3c : 0x0b1622)); nomesT.forEach((m) => S.alfa(m, a * k1 * fora));
+        S.alfa(mapa, a * (ja(t, 4) ? e(cl(uu(t, 4) * 2.5 - 1)) : 0) * fora); mapa.rotation.y = 0.15 * Math.sin(ctx.mundo.tempo.value / 900);
+        o.RUIM.forEach((i, j) => { const [k, q] = onde[i]; rach[j].position.set(XS(k, q), YS[k] + HT(i) / 2, 13.4); rach[j].scale.set(1, Math.max(0.2, HT(i) / 40), 1); S.alfa(rach[j], a * (ja(t, 6) ? cl(uu(t, 6) * 4 - j * 0.5) : 0) * fora); });
+        cads.forEach((c, j) => { const k = ja(t, 5) ? e(cl(uu(t, 5) * 2.5 - j * 0.3)) : 0; c.position.x = 206 + (1 - k) * 30; S.alfa(c, a * k * (ja(t, 7) ? 1 - uu(t, 7) : 1)); });
+        fios.forEach((m, j) => { const k = ja(t, 5) ? cl(uu(t, 5) * 2.5 - 0.6 - j * 0.35) : 0; m.geometry.setDrawRange(0, Math.floor(k * 48) * 8 * 6); S.alfa(m, a * (k > 0 ? 1 : 0) * (ja(t, 7) ? 1 - uu(t, 7) : 1)); }); },
+      bloco(t, b, i) { const [k, q] = onde[i], kc = e(cl(uu(t, 1) * 2.2 - (k * 4 + q) * 0.05)), lit = ja(t, 2) ? (k === 0 ? cl(uu(t, 2) * 5 - q) : k === 1 ? cl(uu(t, 3) * 5 - q) : cl(uu(t, 4) * 5 - q)) : 0, fora = ja(t, 7) ? 1 - 0.5 * V(uu(t, 7)) : 1;
+        const X = XS(k, q), Y = YS[k] + (1 - kc) * 60; b.m.position.set(X, Y, 0); b.m.rotation.set(0, 0, 0); S.altura(b.m, HT(i)); b.m.material.color.set(i === 11 ? C.vital : C.dinheiro); S.alfa(b.m, kc * (0.35 + 0.65 * Math.max(lit, ja(t, 5) ? 1 : 0)) * fora);
+        b.sb.visible = false; b.lb.rotation.x = 0; b.lb.scale.setScalar(1.15); b.lb.position.set(X, YS[k] - 10, 18); b.lb.pinta(Math.round(o.LIN[i]) + ':0'); S.alfa(b.lb, lit * fora); },
+    };
+  };
   VTZ.cenas.faxina = function (ctx) {
     const S = VTZ.sol, g = ctx.grupo, d = ctx.dados.carteira, P = ctx.P.carteira, I = ctx.P.icones, cartaz = VTZ.cartaz, cl = VTZ.clamp, lerp = VTZ.lerp, V = VTZ.ease.viagem, e = VTZ.ease.chegada, C = VTZ.COR, E = VTZ.EST, n = d.n;
-    const GR = [['arquivos', [5000, 4500, 10500, 6100, 4200]], ['internos', [6700, 5500, 6700]], ['fuso', [7300, 5800, 5600, 9300]], ['grafias', [9700, 6800, 8800]], ['duplicatas', [3800, 6400, 8000, 8200, 11200, 10400, 7600]], ['retrato_filme', [5000, 8400, 6700]], ['reconciliacao', [4000, 3900, 5700, 7900]]];
-    const passos = []; GR.forEach(([id, ds]) => ds.forEach((dur, i) => passos.push({ id: id + '.' + (i + 1), dur, gr: id, k: i + 1 }))); let t0 = 0; passos.forEach((p) => { p.ini = t0; t0 += p.dur; p.fim = t0; });
+    const GR = [['arquivos', [5000, 4500, 10500, 6100, 4200]], ['internos', [6700, 5500, 6700]], ['fuso', [7300, 5800, 5600, 9300]], ['grafias', [9700, 6800, 8800]], ['duplicatas', [3800, 6400, 8000, 8200, 11200, 10400, 7600]], ['retrato_filme', [5000, 8400, 6700]], ['reconciliacao', [4000, 3900, 5700, 7900]], ['estantes', [6000, 7000, 7000, 7000, 9000, 4000, 5000]]];
+    // durações: as da fala real quando o capítulo está no HTML (1.3 ou 0.6), senão as fixas acima
+    const passos = []; GR.forEach(([id, ds]) => ds.forEach((dur, i) => passos.push({ id: id + '.' + (i + 1), dur: VTZ.durFala ? VTZ.durFala('faxina', id, i + 1, id === 'estantes' ? '0.6' : '1.3', dur) : dur, gr: id, k: i + 1 }))); let t0 = 0; passos.forEach((p) => { p.ini = t0; t0 += p.dur; p.fim = t0; });
     const atual = (t, gr) => { let c = 0, f = 0; passos.forEach((p) => { if (p.gr === gr && t >= p.ini) { c = p.k; f = cl((t - p.ini) / p.dur); } }); return [c, f]; };
     const grupoDe = (t) => { let r = 'arquivos'; passos.forEach((p) => { if (t >= p.ini) r = p.gr; }); return r; };
     const NOM = ['usuários', 'assinaturas', 'amizades', 'campanha ago', 'eventos', 'pagamentos', 'uso mensal', 'onboarding', 'pesquisa saída', 'posts', 'tickets', 'treinos'];
@@ -72,16 +103,18 @@
     VTZ.noMundo(ctx, q0, qi0, qi1);
     const L = document.createElement('div'); L.className = 'placa verde'; L.dataset.ancora = 'cont'; ctx.el.appendChild(L);
     const cam = { alvo: [0, 0, 0], elev: 58, azim: -2, dist: 300, fov: 30 }; passos.forEach((p) => (p.cam = cam));
-    const BX = { arq: [-172, 0, -70, 172, 50, 134], int: [-105, 0, -70, 175, 30, 70], pan: [-150, 0, -85, 150, 6, 85] };
-    const caixaDe = (gr) => (gr === 'arquivos' ? BX.arq : gr === 'internos' ? BX.int : BX.pan), ini = (gr) => passos.find((p) => p.gr === gr).ini;
+    const BX = { arq: [-172, 0, -70, 172, 50, 134], int: [-105, 0, -70, 175, 30, 70], pan: [-150, 0, -85, 150, 6, 85], est: [-150, -14, -20, 150, 186, 40] };
+    const ES = VTZ.faxEstantes(ctx, { passos, atual, HT, LIN, RUIM, S, g, C, cartaz, tx, rr, F, n0 });
+    const caixaDe = (gr) => (gr === 'arquivos' ? BX.arq : gr === 'internos' ? BX.int : gr === 'estantes' ? ES.caixa() : BX.pan), ini = (gr) => passos.find((p) => p.gr === gr).ini;
     return {
-      id: 'faxina', prova: 'A base limpa bate com o enunciado: cada problema é corrigido à vista.', passos, cam: () => cam,
+      id: 'faxina', prova: 'A base limpa bate com o enunciado: cada problema é corrigido à vista.', passos, cam: (t) => (grupoDe(t) === 'estantes' ? ES.cam : cam),
       seek(t) {
-        const gr = grupoDe(t), tp = ctx.mundo.tempo.value / 1000; const [c, f] = atual(t, gr), arq = gr === 'arquivos', itn = gr === 'internos', pan = !arq && !itn;
+        const gr = grupoDe(t), tp = ctx.mundo.tempo.value / 1000; const [c, f] = atual(t, gr), arq = gr === 'arquivos', itn = gr === 'internos', est = gr === 'estantes', pan = !arq && !itn && !est;
         const [ca, fa] = atual(t, 'arquivos'), a1 = arq ? (ca === 1 ? 0 : ca === 2 ? f : 1) : 1, aligned = arq ? (ca < 3 ? 0 : ca === 3 ? V(cl(f * 1.3)) : 1) : 1, cnt = arq ? (ca < 4 ? 0 : ca === 4 ? cl(f * 1.2) : 1) : 1, ok = arq && ca >= 5 ? 1 : 0;
         blocos.forEach((b, i) => { const [px, pz] = POS(i), pile = [VTZ.hash(i, 1) * 50 - 25, VTZ.hash(i, 2) * 40 - 20], ang = (1 - a1) * (VTZ.hash(i, 5) - 0.5) * 0.9; const X = lerp(pile[0], px, aligned), Z = lerp(pile[1], pz, aligned);
           b.m.position.set(X, 0, Z); b.m.rotation.set(0, ang * 2, ang); S.altura(b.m, HT(i)); b.m.material.color.set(arq && ca <= 2 && RUIM.includes(i) ? 0xff7563 : i === 11 ? C.vital : C.dinheiro); b.sb.position.set(X, 0.05, Z);
-          b.lb.position.set(px, 0.3, pz + 24); b.lb.pinta(Math.round(LIN[i] * cnt) + ':' + ok); S.alfa(b.lb, arq && ca >= 3 ? 1 : 0); S.alfa(b.m, arq ? 1 : 0); S.alfa(b.sb, arq ? 1 : 0); });
+          b.lb.position.set(px, 0.3, pz + 24); b.lb.rotation.x = -Math.PI / 2; b.lb.scale.setScalar(1); b.lb.pinta(Math.round(LIN[i] * cnt) + ':' + ok); S.alfa(b.lb, arq && ca >= 3 ? 1 : 0); S.alfa(b.m, arq ? 1 : 0); S.alfa(b.sb, arq ? 1 : 0); });
+        ES.seek(t, est); if (est) blocos.forEach((b, i) => ES.bloco(t, b, i));
         const [ci, fi] = atual(t, 'internos'); tags.pinta(Math.round((arq && ca === 5 ? f : arq ? 0 : 1) * 100)); S.alfa(tags, arq && ca >= 5 ? 1 : 0);
         S.alfa(painel, pan ? 1 : 0); if (pan) painel.pinta({ fuso: 'fuso', grafias: 'grafias', duplicatas: 'dupl', retrato_filme: 'retrato', reconciliacao: 'recon' }[gr] + ':' + c + ':' + Math.round(f * 100));
         P.alfa(1); P.u.uSpread.value = 0.4; P.u.uAditivo.value = 0; P.u.uRespiro.value = 0.6; I.u.uSpread.value = 0.3; I.u.uRespiro.value = 0.5; I.u.uAditivo.value = 0; I.alfa(1); P.ordem(P.ordemPadrao); I.ordem(Float32Array.from({ length: I.n }, (_, k) => (k % 60) / 60));

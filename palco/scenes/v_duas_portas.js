@@ -111,6 +111,47 @@
         return { p2: w(175, 40, 0), pl: ltv.rotation.z > 0.1 ? w(-36, lLtv + 8, 52) : barra.visible ? w(-20 + barra.scale.x / 2, 12, 52) : w(moedas.position.x, hCac + 6, 52) }; },
     };
     cena._b = { ctx, I, S, g, D, pp, u };
-    return cena;
+    // ---- Aula 0 (0.2, 0.3): apelidos para os passos acima + 4 provas novas (taxa × contagem, fio da receita, alavanca, cadeados)
+    const X = [], mk = (o) => { g.add(o); X.push(o); return o; }, V = VTZ.ease.viagem, ch = VTZ.ease.chegada, cl = VTZ.clamp, tp = () => ctx.mundo.tempo.value;
+    const B25 = VTZ.num('base.reconciliacao.0.ativos', 8540), B26 = VTZ.num('base.reconciliacao.2.ativos', 14319), r25 = VTZ.num('base.churn_medio_2025', 0.056), r26 = VTZ.num('base.churn_medio_2026', 0.066);
+    // (a) taxa × contagem: pilar cinza = base (60 u = base de set/26); pilar coral = saídas do mês (40 u = as de 2026); faixa Sol = saídas de 2026 se a taxa fosse a de 2025
+    const pb = [B25, B26].map((v, j) => { const m = mk(S.pilar(24, 24, C.neutro)); m.position.set(j ? 40 : -60, 0, 0); return m; }), ps = [B25 * r25, B26 * r26].map((v, j) => { const m = mk(S.pilar(14, 14, C.pulso)); m.position.set(j ? 70 : -30, 0, 0); return m; });
+    const mesmo = mk(new T.Mesh(new T.BoxGeometry(22, 0.9, 22), new T.MeshBasicMaterial({ color: C.sol, transparent: true }))), anos = mk(AV.sprite('2025      2026', '#EEF3F1', 10)); anos.position.set(5, -2, 26); anos.scale.multiplyScalar(1.4);
+    function taxa(t, f) { I.alfa(0); const k1 = ch(cl(f * 2.4)), k2 = ch(cl(f * 2.4 - 1)), sc = 60 / B26, se = 40 / (B26 * r26);
+      S.altura(pb[0], B25 * sc * k1); S.altura(ps[0], B25 * r25 * se * k1); S.altura(pb[1], B26 * sc * k2); S.altura(ps[1], B26 * r26 * se * k2); [...pb, ...ps].forEach((m) => S.alfa(m, 1)); S.alfa(anos, k1);
+      const km = cl(f * 3 - 2); mesmo.position.set(70, B26 * r25 * se, 0); S.alfa(mesmo, km); }
+    // (b) fio da receita: 100 fios = as 100 pessoinhas; a cada mês (jan→set) se rompem os que saíram (taxa de 2026) e não voltam
+    const fios = [...Array(100).keys()].map((k) => { const m = mk(new T.Mesh(new T.BoxGeometry(1, 0.7, 0.8).translate(0.5, 0, 0), new T.MeshStandardMaterial({ color: C.dinheiro, emissive: new T.Color(C.dinheiro).multiplyScalar(0.2), transparent: true }))); return m; });
+    const corte = [...Array(100).keys()].map((k) => { const ord = k % 2 ? 99 - (k >> 1) : k >> 1; void ord; return k; }), mesCorte = new Float32Array(100);
+    { const lado = [...Array(100).keys()].sort((a, b) => Math.abs(a - 49.5) - Math.abs(b - 49.5)).reverse(); let m = 0; lado.forEach((k, j) => { while (m < 9 && j >= 100 * (1 - Math.pow(1 - r26, m + 1))) m++; mesCorte[k] = j < 100 * (1 - Math.pow(1 - r26, 9)) ? m + 1 : 99; }); } void corte;
+    const caps = fios.map(() => mk(new T.Mesh(new T.BoxGeometry(2.4, 1.4, 0.9), new T.MeshStandardMaterial({ color: C.pulso, emissive: new T.Color(C.pulso).multiplyScalar(0.3), transparent: true }))));
+    const meses = mk(AV.sprite('jan  fev  mar  abr  mai  jun  jul  ago  set', '#A9B8C4', 7)); meses.scale.multiplyScalar(1.5);
+    function fio(t, f) { I.alfa(0); const XM = (m) => -120 + m * 27, mm = f * 10.5; S.alfa(meses, cl(f * 4)); meses.position.set(0, 0, 50);
+      fios.forEach((o, k) => { const c = mesCorte[k], fim = Math.min(9, c, mm); o.position.set(XM(0), 1.5, -40 + k * 0.8); o.scale.x = Math.max(0.01, XM(fim) - XM(0)); S.alfa(o, 1); const cp = caps[k]; if (c < 99 && mm > c) { const q = cl((mm - c) * 1.5); cp.position.set(XM(c) + 1.2 + q * 6, 1.5 - q * 1.2, -40 + k * 0.8); S.alfa(cp, 1 - 0.5 * q); } }); }
+    // (c) alavanca: +5% de retenção (cubo verde) num braço longo levanta o bloco do lucro, que quase dobra
+    const apoio = mk(new T.Mesh(new T.ConeGeometry(8, 14, 4), new T.MeshStandardMaterial({ color: C.neutro, transparent: true }))); apoio.position.set(0, 7, 0);
+    const tabua = mk(new T.Group()); tabua.position.set(0, 14.6, 0); const tb = new T.Mesh(new T.BoxGeometry(150, 2, 12), new T.MeshStandardMaterial({ color: 0x8a6a3a, transparent: true })); tabua.add(tb);
+    const peso = new T.Mesh(new T.BoxGeometry(8, 8, 8), new T.MeshStandardMaterial({ color: C.vital, emissive: new T.Color(C.vital).multiplyScalar(0.25), transparent: true })); peso.position.set(-66, 5, 0); tabua.add(peso);
+    const lucro = new T.Mesh(new T.BoxGeometry(28, 1, 20).translate(0, 0.5, 0), new T.MeshStandardMaterial({ color: C.sol, emissive: new T.Color(C.sol).multiplyScalar(0.18), transparent: true })); lucro.position.set(54, 1, 0); tabua.add(lucro);
+    function alavanca(t, f) { I.alfa(0); const k = V(cl((f - 0.15) / 0.6)); S.alfa(apoio, 1); S.alfa(tabua, ch(cl(f * 4))); tabua.rotation.z = 0.16 * k; peso.position.y = 5 + (1 - ch(cl(f * 3))) * 40; lucro.scale.y = 22 * (1 + 0.9 * k); }
+    // (d) quatro cadeados descem sobre a grade com as saídas paradas
+    const cads = [0, 1, 2, 3].map((j) => { const c = mk(AV.cadeado(j + 1)); c.scale.setScalar(1.3); return c; });
+    function cadeados(t, f) { cads.forEach((c, j) => { const k = ch(cl(f * 2 - j * 0.18)); c.position.set(-78 + j * 52, (1 - k) * 120 + Math.abs(Math.sin(k * Math.PI)) * 4, 86); S.alfa(c, cl(k * 3)); }); }
+    const ce = VTZ.apelidos(cena, [['churn@0.2.1', 'duas_portas', 'churn', 1, '0.2', ['churn.1', 'churn.1']], ['churn@0.2.2', 'duas_portas', 'churn', 2, '0.2', ['churn.2', 'churn.3']],
+      ['churn@0.2.3', 'duas_portas', 'churn', 3, '0.2', ['churn@1.4.3', 'churn@1.4.3']], ['churn@0.2.4', 'duas_portas', 'churn', 4, '0.2', ['churn.1'], taxa],
+      ['custo@0.2.1', 'duas_portas', 'custo', 1, '0.2', ['custo.2', 'custo.3']], ['custo@0.2.2', 'duas_portas', 'custo', 2, '0.2', ['custo.10', 'custo.10']], ['custo@0.2.3', 'duas_portas', 'custo', 3, '0.2', ['churn.1'], fio],
+      ['custo@0.2.4', 'duas_portas', 'custo', 4, '0.2', ['churn.1'], alavanca], ['custo@0.2.5', 'duas_portas', 'custo', 5, '0.2', ['custo.12', 'custo.12'], () => { repo.visible = false; cofre.visible = false; }], ['custo@0.2.6', 'duas_portas', 'custo', 6, '0.2', ['churn.2', 'fim']],
+      ['custo@0.2.7', 'duas_portas', 'custo', 7, '0.2', ['churn.2', 'fim'], cadeados], ['portas@0.3.1', 'duas_portas', 'portas', 1, '0.3', ['portas.3', 'portas.4']], ['portas@0.3.2', 'duas_portas', 'portas', 2, '0.3', ['portas.7', 'portas.8']],
+      // Aula 1 depois dos cortes (§13.2): 1.1 só tem o CAC já conhecido e o LTV; 1.4.18 foi fundido no 1.4.19
+      ['custo@1.1.1', 'duas_portas', 'custo', 1, '1.1', ['custo.2', 'custo.3']], ['custo@1.1.2', 'duas_portas', 'custo', 2, '1.1', ['custo.4', 'custo.4']], ['custo@1.1.3', 'duas_portas', 'custo', 3, '1.1', ['custo.5', 'custo.5']],
+      ['custo@1.1.4', 'duas_portas', 'custo', 4, '1.1', ['custo.6', 'custo.6']], ['custo@1.1.5', 'duas_portas', 'custo', 5, '1.1', ['custo.7', 'custo.7']], ['custo@1.1.6', 'duas_portas', 'custo', 6, '1.1', ['custo.8', 'custo.8']],
+      ['custo@1.1.7', 'duas_portas', 'custo', 7, '1.1', ['custo.9', 'custo.9']],
+      ['portas@1.4.7', 'duas_portas', 'portas', 7, '1.4', ['portas.7', 'portas.8']], ['portas@1.4.8', 'duas_portas', 'portas', 8, '1.4', ['portas.9', 'portas.9']], ['portas@1.4.9', 'duas_portas', 'portas', 9, '1.4', ['portas.10', 'portas.10']]]);
+    const ap = (id, bx) => { const a = ce.apelido && ce.apelido(id); if (a) { a.bx = bx; a.cam = c0; } };
+    ap('churn@0.2.4', [-76, 0, -14, 86, 62, 30]); ap('custo@0.2.3', [-124, 0, -44, 132, 6, 50]); { const a = ce.apelido && ce.apelido('custo@0.2.3'); if (a) a.cam = { ...c0, elev: 60 }; } ap('custo@0.2.4', [-80, 0, -14, 84, 60, 14]); ap('custo@0.2.7', [X0 - 30, 0, Z0 - 6, X0 + 190, 30, 100]); [['portas@0.3.1', [-130, 0, -40, 110, 32, 40]], ['portas@0.3.2', [0, 0, -45, 205, 50, 45]]].forEach(([id, bx]) => { const a = ce.apelido && ce.apelido(id); if (a) { a.bx = bx; a.cam = { alvo: [0, 0, 0], elev: 30, azim: -8, dist: 400, fov: 30 }; } });
+    const L2 = VTZ.dp2 ? VTZ.dp2.passos : [], noDp2 = ['churn@0.2.3', 'portas@0.3.1', 'portas@0.3.2', 'portas@1.4.7', 'portas@1.4.8', 'portas@1.4.9'].map((id) => ce.apelido && ce.apelido(id)).filter(Boolean);
+    const dentro = (t) => (L2.length && t >= pp[L2[0][0]].ini && t < pp[L2[L2.length - 1][0]].fim) || noDp2.some((a) => t >= a.ini && t < a.fim);
+    const s1 = ce.seek; ce.seek = (t) => { X.forEach((o) => { o.visible = false; }); if (VTZ.dp2 && !dentro(t)) VTZ.dp2.seek(-1, cena._b); s1(t); };
+    return ce;
   };
 })();

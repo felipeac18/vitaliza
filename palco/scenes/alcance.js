@@ -45,7 +45,7 @@
     const cams = { geral: { alvo: [-80, 10, -8], elev: 34, azim: -22, dist: 340, fov: 32, jx: 0.32, jy: 0.64 },
       pilares: { alvo: [-70, 24, -8], elev: 26, azim: -20, dist: 380, fov: 32, jx: 0.31, jy: 0.64 } };
     passos[2].cam = cams.pilares;
-    return {
+    const cena = {
       id: 'alcance', prova: 'A só enxerga quem passa pela porta do site; B alcança todos antes das portas.', passos, ordem: { icones: ordem },
       cam: (t) => VTZ.camMix([cams.geral], t, passos),
       entrada: () => ({ icones: q0 }), saida: () => ({ icones: qB2 }),
@@ -68,5 +68,35 @@
           pA: w(XP, aHi * k + 8, ZA + 12), pB: w(XP, bO * k + 8, ZB + 12) };
       },
     };
+    if (!VTZ.apelidos || !VTZ.av || !VTZ.av.tela) return cena;
+    // ---- vídeo: Aula 0 (0.7: as raias + o caminho C, os atalhos, a escolha) e Aula 4 (4.5: raias, depois pilares)
+    const AV = VTZ.av, C = VTZ.COR, cl = VTZ.clamp, ch = VTZ.ease.chegada, X = [], mk = (o) => { g.add(o); X.push(o); return o; };
+    const FT = (w, px) => w + ' ' + px + 'px Archivo, sans-serif', tx = (x, s, X0, Y, px, c, w, al) => { x.font = FT(w || 800, px); x.fillStyle = c; x.textAlign = al || 'left'; x.fillText(s, X0, Y); };
+    const rr = (x, a, b, w, h, r, c) => { x.fillStyle = c; x.beginPath(); x.roundRect(a, b, w, h, r); x.fill(); };
+    const ZC = 74, XC = [-160, -60];
+    const faixaC = mk(S.faixa(XC[1] - XC[0], 8, C.vital, 0.8)); faixaC.position.set((XC[0] + XC[1]) / 2, 0.3, ZC);
+    const env = (k) => { const m = mk(AV.tela(22, 16, 10, (x, W, H) => { rr(x, 0, 0, W, H, 12, '#F5F8F6'); x.strokeStyle = '#C5CEC9'; x.lineWidth = 7; x.beginPath(); x.moveTo(8, 8); x.lineTo(W / 2, H * 0.55); x.lineTo(W - 8, 8); x.stroke(); tx(x, String(k), W / 2, H * 0.92, 90, k === 1 ? '#C43B15' : '#4A5A68', 800, 'center'); })); m.pinta('1'); return m; };
+    const envs = [env(1), env(2)]; envs.forEach((m, j) => m.position.set(XC[j], 9, ZC));
+    const tag = (s) => { const m = mk(AV.tela(34, 11, 8, (x, W, H) => { x.setLineDash([18, 12]); x.strokeStyle = '#FFD25E'; x.lineWidth = 6; x.strokeRect(4, 4, W - 8, H - 8); tx(x, s, W / 2, H * 0.72, 56, '#FFD25E', 800, 'center'); })); m.pinta('1'); return m; };
+    const tA = tag('teste'), tC = tag('teste'); tA.position.set(-76, 34, -62); tC.position.set(-110, 22, ZC);
+    const placa = (s, selo, cor, z) => { const gp = mk(new T.Group()); const poste = new T.Mesh(new T.CylinderGeometry(0.8, 0.8, 34, 8), new T.MeshStandardMaterial({ color: 0xa9b8c4, transparent: true })); poste.position.y = 17; gp.add(poste);
+      const b = AV.tela(84, 24, 8, (x, W, H) => { rr(x, 0, 0, W, H, 14, '#F5F8F6'); tx(x, s, 24, 78, 60, '#0D1B2A', 800); x.font = FT(800, 44); const w = x.measureText(selo).width + 30; if (cor === 'tr') { x.setLineDash([14, 10]); x.strokeStyle = '#4A5A68'; x.lineWidth = 5; x.strokeRect(20, 108, w, 62); tx(x, selo, 35, 154, 44, '#4A5A68', 800); } else { rr(x, 20, 108, w, 62, 10, '#C43B15'); tx(x, selo, 35, 154, 44, '#FFFFFF', 800); } });
+      b.pinta('1'); b.position.set(0, 40, 0); gp.add(b); gp.position.set(52, 0, z); gp.rotation.y = -0.3; return gp; };
+    const pl1 = placa('oferta para todos', 'custo sem retorno', 'c', -46), pl2 = placa('mexer no preço', 'hipótese', 'tr', 24);
+    const porta = mk(new T.Mesh(new T.BoxGeometry(30, 44, 16).translate(0, 22, 0), new T.MeshStandardMaterial({ color: 0x0b1622, emissive: 0x050a10, roughness: 0.8, transparent: true }))); porta.position.set(-130, 0, 112);
+    const lacre = mk(AV.tela(52, 36, 10, (x, W, H) => { rr(x, 0, 0, W, H, 16, '#F5F8F6'); x.strokeStyle = '#C5CEC9'; x.lineWidth = 8; x.beginPath(); x.moveTo(12, 14); x.lineTo(W / 2, H * 0.58); x.lineTo(W - 12, 14); x.stroke(); x.fillStyle = '#E5A823'; x.beginPath(); x.arc(W / 2, H * 0.58, 70, 0, 7); x.fill(); x.fillStyle = '#FFC83D'; x.beginPath(); x.arc(W / 2, H * 0.58, 56, 0, 7); x.fill(); tx(x, '10/08', W / 2, H * 0.58 + 16, 44, '#0D1B2A', 800, 'center'); }));
+    lacre.pinta('1'); lacre.position.set(-60, 22, 112); const brilhoB = mk(S.faixa(56, 54, C.vital, 0.2)); brilhoB.position.set(-40, 0.2, 30);
+    const seg = (t, f, tm) => ({ t, f, tm }); void seg;
+    const fC = (t, f) => { const k = ch(cl(f * 2)); S.alfa(faixaC, k); faixaC.scale.x = Math.max(0.01, k); envs.forEach((m, j) => { S.alfa(m, ch(cl(f * 3 - j * 0.6))); m.rotation.y = 0.1 * Math.sin(ctx.mundo.tempo.value / 800 + j); }); };
+    const fAt = (t, f) => { fC(t, 1); [pl1, pl2].forEach((p, j) => { const k = ch(cl(f * 2.5 - j * 0.7)); S.alfa(p, k); p.position.y = (1 - k) * -30; }); };
+    const fEs = (t, f) => { fC(t, 1); [pl1, pl2].forEach((p) => S.alfa(p, 0.35)); const k = ch(cl(f * 2)); S.alfa(brilhoB, k * (0.8 + 0.2 * Math.sin(ctx.mundo.tempo.value / 300))); S.alfa(tA, cl(f * 3 - 1)); S.alfa(tC, cl(f * 3 - 1.3)); S.alfa(faixaC, 1 - 0.5 * k); S.alfa(vA, 1 - 0.55 * k); };
+    const fPor = (t, f) => { const k = ch(cl(f * 2)); I.alfa(1 - 0.6 * k); S.alfa(porta, k); S.alfa(lacre, ch(cl(f * 2 - 0.5))); lacre.position.y = 22 + 1.5 * Math.sin(ctx.mundo.tempo.value / 600); S.alfa(brilhoB, 0.3); };
+    const ce = VTZ.apelidos(cena, [['raias@0.7.1', 'alcance', 'raias', 1, '0.7', ['raiaA', 0, 0.62]], ['raias@0.7.2', 'alcance', 'raias', 2, '0.7', ['raiaA', 0.62, 1]], ['raias@0.7.3', 'alcance', 'raias', 3, '0.7', ['raiaB', 0, 1]],
+      ['raia_c@0.7.1', 'alcance', 'raia_c', 1, '0.7', ['raiaB', 'fim'], fC], ['raia_c@0.7.2', 'alcance', 'raia_c', 2, '0.7', ['raiaB', 'fim'], fAt], ['raia_c@0.7.3', 'alcance', 'raia_c', 3, '0.7', ['raiaB', 'fim'], fEs],
+      ['raia_c@0.7.4', 'alcance', 'raia_c', 4, '0.7', ['raiaB', 'fim'], fPor], ['raias@4.5.1', 'alcance', 'raias', 1, '4.5', ['raiaA', 'raiaB']], ['raias@4.5.2', 'alcance', 'raias', 2, '4.5', ['pilares', 'pilares']]]);
+    const cam0 = { alvo: [0, 0, 0], elev: 34, azim: -14, dist: 400, fov: 30 }, ap = (id, bx, cam) => { const a = ce.apelido(id); if (a) { a.bx = bx; a.cam = cam || cam0; } };
+    ['raias@0.7.1', 'raias@0.7.2', 'raias@0.7.3', 'raias@4.5.1'].forEach((id) => ap(id, [-182, 0, -70, -10, 24, 58])); ap('raia_c@0.7.1', [-182, 0, -70, -10, 24, 84]); ap('raia_c@0.7.2', [-182, 0, -70, 96, 60, 84]); ap('raia_c@0.7.3', [-182, 0, -70, 96, 60, 84]);
+    ap('raia_c@0.7.4', [-160, 0, 60, -20, 50, 130], { ...cam0, elev: 24, azim: -6 }); ap('raias@4.5.2', [-182, 0, -70, 30, 60, 58]);
+    const s1 = ce.seek; ce.seek = (t) => { X.forEach((o) => { o.visible = false; }); S.alfa(vA, 1); s1(t); }; return ce;
   };
 })();
