@@ -1,0 +1,3176 @@
+{
+  "fonte": "notebooks/17_politica_v2.py; src/vitaliza/roi.py (bloco v2)",
+  "premissas": [
+    {
+      "nome": "t_operacional",
+      "valor": 0.3,
+      "fonte": "threshold.cupom.t_star_formula (arredondado)"
+    },
+    {
+      "nome": "n_topo_cs",
+      "valor": 300,
+      "fonte": "enunciado: teto de 300 atendimentos/mês"
+    },
+    {
+      "nome": "n_topo_whatsapp",
+      "valor": 1500,
+      "fonte": "enunciado: teto de 1.500 mensagens/mês"
+    },
+    {
+      "nome": "fracao_teste",
+      "valor": 0.5,
+      "fonte": "desenho 50/50 (poder máximo para n fixo)"
+    },
+    {
+      "nome": "mensagens_por_contato",
+      "valor": 2,
+      "fonte": "genai.pregeracao (principal + alternativa); +1 por WhatsApp/CS"
+    },
+    {
+      "nome": "custo_mensagem_usd",
+      "valor": 0.00024597103698811097,
+      "fonte": "genai.custo.por_mensagem_usd"
+    },
+    {
+      "nome": "infra_usd_hora",
+      "valor": 0.03,
+      "fonte": "[H] Hugging Face Spaces, CPU upgrade (conferir na publicação)"
+    },
+    {
+      "nome": "horas_mes",
+      "valor": 730.0,
+      "fonte": "24 h × 365 ÷ 12"
+    },
+    {
+      "nome": "cambio_brl_usd",
+      "valor": 5.5,
+      "fonte": "premissas.cambio_brl_usd"
+    },
+    {
+      "nome": "ltv_case_v2",
+      "valor": 287.0,
+      "fonte": "Aula 7, slide 17 (case v2)"
+    },
+    {
+      "nome": "cac_case_v2",
+      "valor": 142.0,
+      "fonte": "Aula 7, slide 17 (case v2)"
+    }
+  ],
+  "ia": {
+    "n_mensagens": 22115.0,
+    "tokens_brl": 29.918072156456407,
+    "inferencia_score_brl": 0.0,
+    "infraestrutura_brl": 120.44999999999999,
+    "calculado_brl": 150.3680721564564,
+    "reserva_brl": 349.6319278435436,
+    "total_brl": 500.0
+  },
+  "onda": {
+    "n_contatados": 10606.0,
+    "beneficio_incremental_brl": 45257.77549262471,
+    "custos_caixa_brl": {
+      "email_push": 106.06,
+      "whatsapp": 304.8,
+      "ligacao_cs": 2538.0,
+      "cupom": 826.7987903225805,
+      "ia": 500.0
+    },
+    "custo_caixa_total_brl": 4275.658790322581,
+    "custo_fadiga_brl": 5754.5,
+    "custo_total_brl": 10030.15879032258,
+    "lucro_onda_brl": 35227.616702302126,
+    "lucro_alvo_brl": 38993.96744580918,
+    "custo_aprendizado_brl": {
+      "E1_braco_desafio_acima_t": 472.05074350705297,
+      "E2_whatsapp": 685.8000000000001,
+      "E3_ligacao_cs": 2608.5,
+      "total": 3766.3507435070533
+    },
+    "holdout_oportunidade_brl": 4355.292317396019,
+    "saidas_evitadas_60d": 386.0734323616349,
+    "retidos_persistentes": 193.03671618081745,
+    "saidas_sem_contato_60d": 1267.882428351655,
+    "custo_por_retido_caixa_brl": 22.149458791650662,
+    "custo_por_retido_total_brl": 51.95984986051738,
+    "roi_lucro_sobre_custo_total": 3.5121693922025305
+  },
+  "linhas": [
+    {
+      "linha": "P1 · desafio (cobertura) + ligação do CS (E3)",
+      "n": 65,
+      "beneficio": 993.3016705754903,
+      "email_push": 0.65,
+      "whatsapp": 0.0,
+      "ligacao_cs": 1170.0,
+      "cupom": 0.0,
+      "fadiga": 65.0,
+      "lucro": -242.34832942450967,
+      "ia": 0.0
+    },
+    {
+      "linha": "P1 · desafio (cobertura)",
+      "n": 4676,
+      "beneficio": 17607.5922746141,
+      "email_push": 46.760000000000005,
+      "whatsapp": 0.0,
+      "ligacao_cs": 0.0,
+      "cupom": 0.0,
+      "fadiga": 2338.0,
+      "lucro": 15222.832274614102,
+      "ia": 0.0
+    },
+    {
+      "linha": "P1 · desafio (cobertura) + WhatsApp (E2)",
+      "n": 528,
+      "beneficio": 3539.4472258671067,
+      "email_push": 5.279999999999999,
+      "whatsapp": 211.20000000000002,
+      "ligacao_cs": 0.0,
+      "cupom": 0.0,
+      "fadiga": 528.0,
+      "lucro": 2794.967225867106,
+      "ia": 0.0
+    },
+    {
+      "linha": "P1 · cupom (E1-B, acima de t*) + ligação do CS (E3)",
+      "n": 51,
+      "beneficio": 1243.0791201592783,
+      "email_push": 0.51,
+      "whatsapp": 0.0,
+      "ligacao_cs": 918.0,
+      "cupom": 301.19098790322573,
+      "fadiga": 51.0,
+      "lucro": -27.62186774394742,
+      "ia": 0.0
+    },
+    {
+      "linha": "P1 · cupom (E1-B, acima de t*)",
+      "n": 77,
+      "beneficio": 1779.8758380935017,
+      "email_push": 0.77,
+      "whatsapp": 0.0,
+      "ligacao_cs": 0.0,
+      "cupom": 454.7393346774193,
+      "fadiga": 38.5,
+      "lucro": 1285.8665034160824,
+      "ia": 0.0
+    },
+    {
+      "linha": "P1 · cupom (E1-B, acima de t*) + WhatsApp (E2)",
+      "n": 12,
+      "beneficio": 197.42682097629978,
+      "email_push": 0.12,
+      "whatsapp": 4.800000000000001,
+      "ligacao_cs": 0.0,
+      "cupom": 70.86846774193548,
+      "fadiga": 12.0,
+      "lucro": 109.6383532343643,
+      "ia": 0.0
+    },
+    {
+      "linha": "P2 ativo · desafio (cobertura) + ligação do CS (E3)",
+      "n": 25,
+      "beneficio": 434.7008620225531,
+      "email_push": 0.25,
+      "whatsapp": 0.0,
+      "ligacao_cs": 450.0,
+      "cupom": 0.0,
+      "fadiga": 25.0,
+      "lucro": -40.549137977446954,
+      "ia": 0.0
+    },
+    {
+      "linha": "P2 ativo · desafio (cobertura)",
+      "n": 4950,
+      "beneficio": 17464.4287322545,
+      "email_push": 49.5,
+      "whatsapp": 0.0,
+      "ligacao_cs": 0.0,
+      "cupom": 0.0,
+      "fadiga": 2475.0,
+      "lucro": 14939.928732254499,
+      "ia": 0.0
+    },
+    {
+      "linha": "P2 ativo · desafio (cobertura) + WhatsApp (E2)",
+      "n": 222,
+      "beneficio": 1997.922948061874,
+      "email_push": 2.22,
+      "whatsapp": 88.8,
+      "ligacao_cs": 0.0,
+      "cupom": 0.0,
+      "fadiga": 222.0,
+      "lucro": 1684.9029480618738,
+      "ia": 0.0
+    },
+    {
+      "linha": "IA · tokens",
+      "n": 0,
+      "beneficio": 0.0,
+      "email_push": 0.0,
+      "whatsapp": 0.0,
+      "ligacao_cs": 0.0,
+      "cupom": 0.0,
+      "fadiga": 0.0,
+      "lucro": -29.918072156456407,
+      "ia": 29.918072156456407
+    },
+    {
+      "linha": "IA · infraestrutura",
+      "n": 0,
+      "beneficio": 0.0,
+      "email_push": 0.0,
+      "whatsapp": 0.0,
+      "ligacao_cs": 0.0,
+      "cupom": 0.0,
+      "fadiga": 0.0,
+      "lucro": -120.44999999999999,
+      "ia": 120.44999999999999
+    },
+    {
+      "linha": "IA · inferência do score",
+      "n": 0,
+      "beneficio": 0.0,
+      "email_push": 0.0,
+      "whatsapp": 0.0,
+      "ligacao_cs": 0.0,
+      "cupom": 0.0,
+      "fadiga": 0.0,
+      "lucro": -0.0,
+      "ia": 0.0
+    },
+    {
+      "linha": "IA · reserva da linha",
+      "n": 0,
+      "beneficio": 0.0,
+      "email_push": 0.0,
+      "whatsapp": 0.0,
+      "ligacao_cs": 0.0,
+      "cupom": 0.0,
+      "fadiga": 0.0,
+      "lucro": -349.6319278435436,
+      "ia": 349.6319278435436
+    }
+  ],
+  "cenarios": {
+    "pessimista": {
+      "uplifts": {
+        "uplift_mensal_desafio": -0.0102135655228245,
+        "uplift_mensal_cupom": -0.010103963466023748,
+        "uplift_anual_ativo_desafio": -0.0149921122545702
+      },
+      "lucro_onda_brl": 5808.907579280069,
+      "lucro_alvo_brl": 8186.791737767595,
+      "beneficio_incremental_brl": 15839.06636960265,
+      "custo_total_brl": 10030.15879032258,
+      "roi_lucro_sobre_custo_total": 0.5791441292918202,
+      "payback_meses": 7,
+      "saidas_evitadas_60d": 138.553765841107,
+      "retidos_persistentes": 69.2768829205535,
+      "custo_por_retido_caixa_brl": 61.71840605510343,
+      "caixa_12m_brl": 6814.930111089092
+    },
+    "base": {
+      "uplifts": {
+        "uplift_mensal_desafio": -0.034569597069597086,
+        "uplift_mensal_cupom": -0.05639671361502348,
+        "uplift_anual_ativo_desafio": -0.034205613268570814
+      },
+      "lucro_onda_brl": 35227.616702302126,
+      "lucro_alvo_brl": 38993.96744580918,
+      "beneficio_incremental_brl": 45257.77549262471,
+      "custo_total_brl": 10030.15879032258,
+      "roi_lucro_sobre_custo_total": 3.5121693922025305,
+      "payback_meses": 3,
+      "saidas_evitadas_60d": 386.0734323616349,
+      "retidos_persistentes": 193.03671618081745,
+      "custo_por_retido_caixa_brl": 22.149458791650662,
+      "caixa_12m_brl": 37522.931537077195
+    },
+    "otimista": {
+      "uplifts": {
+        "uplift_mensal_desafio": -0.05892562861636967,
+        "uplift_mensal_cupom": -0.10268946376402321,
+        "uplift_anual_ativo_desafio": -0.05341911428257143
+      },
+      "lucro_onda_brl": 64646.325825324195,
+      "lucro_alvo_brl": 69801.14315385077,
+      "beneficio_incremental_brl": 74676.48461564677,
+      "custo_total_brl": 10030.15879032258,
+      "roi_lucro_sobre_custo_total": 6.445194655113242,
+      "payback_meses": 2,
+      "saidas_evitadas_60d": 633.5930988821628,
+      "retidos_persistentes": 316.7965494410814,
+      "custo_por_retido_caixa_brl": 13.496544699953489,
+      "caixa_12m_brl": 68230.93296306528
+    }
+  },
+  "payback_meses": 3,
+  "fluxo_caixa": {
+    "pessimista": {
+      "mes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "caixa": [
+        -7893.92335955841,
+        1377.7994781904572,
+        1142.7193080169968,
+        1663.994273880477,
+        1421.3842731342863,
+        1211.5659891439832,
+        1199.0706701560284,
+        1259.8820145577622,
+        1156.5221159677487,
+        1404.1378911157083,
+        1464.402135658134,
+        1407.3753208259204,
+        -158.00810918525033,
+        -144.069245706477,
+        -132.82349319800133,
+        -116.54483224788866,
+        -103.20413877583364,
+        -92.26777848162646,
+        -80.57195334598816,
+        -67.24689983279985,
+        -54.820827944363295,
+        -37.682167323423016,
+        -18.78308576737582
+      ],
+      "acumulado": [
+        -7893.92335955841,
+        -6516.123881367953,
+        -5373.404573350956,
+        -3709.4102994704785,
+        -2288.0260263361924,
+        -1076.4600371922093,
+        122.61063296381917,
+        1382.4926475215814,
+        2539.01476348933,
+        3943.152654605038,
+        5407.554790263172,
+        6814.930111089093,
+        6656.922001903842,
+        6512.852756197365,
+        6380.029262999364,
+        6263.484430751475,
+        6160.280291975641,
+        6068.012513494015,
+        5987.4405601480275,
+        5920.193660315228,
+        5865.372832370865,
+        5827.690665047442,
+        5808.907579280066
+      ]
+    },
+    "base": {
+      "mes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "caixa": [
+        -4766.068523842692,
+        4516.808653262817,
+        3909.3293998201616,
+        4679.288578501651,
+        4064.2026528869915,
+        3528.225440355618,
+        3446.4478847592272,
+        3535.639214967155,
+        3253.7170268979253,
+        3775.7861907050087,
+        3873.3892299891545,
+        3706.1657887741776,
+        -360.5071910024682,
+        -328.70464273826474,
+        -303.0466263969237,
+        -265.9056570968844,
+        -235.46787795735366,
+        -210.51576284259602,
+        -183.83087250471056,
+        -153.42877708842346,
+        -125.0777747582646,
+        -85.97465258397209,
+        -42.85499980520744
+      ],
+      "acumulado": [
+        -4766.068523842692,
+        -249.2598705798755,
+        3660.069529240286,
+        8339.358107741937,
+        12403.560760628929,
+        15931.786200984547,
+        19378.234085743774,
+        22913.87330071093,
+        26167.590327608854,
+        29943.376518313864,
+        33816.76574830302,
+        37522.931537077195,
+        37162.424346074724,
+        36833.71970333646,
+        36530.673076939536,
+        36264.767419842654,
+        36029.2995418853,
+        35818.78377904271,
+        35634.952906538,
+        35481.52412944957,
+        35356.44635469131,
+        35270.47170210734,
+        35227.61670230213
+      ]
+    },
+    "otimista": {
+      "mes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "caixa": [
+        -1638.2136881269741,
+        7655.817828335177,
+        6675.939491623325,
+        7694.5828831228255,
+        6707.021032639694,
+        5844.884891567251,
+        5693.825099362422,
+        5811.396415376545,
+        5350.9119378280975,
+        6147.434490294302,
+        6282.376324320173,
+        6004.956256722432,
+        -563.0062728196857,
+        -513.3400397700525,
+        -473.2697595958463,
+        -415.26648194587995,
+        -367.73161713887345,
+        -328.7637472035654,
+        -287.0897916634329,
+        -239.61065434404694,
+        -195.33472157216596,
+        -134.2671378445212,
+        -66.92691384303906
+      ],
+      "acumulado": [
+        -1638.2136881269741,
+        6017.604140208203,
+        12693.543631831528,
+        20388.126514954354,
+        27095.147547594046,
+        32940.032439161296,
+        38633.85753852372,
+        44445.25395390026,
+        49796.16589172836,
+        55943.60038202266,
+        62225.97670634284,
+        68230.93296306526,
+        67667.92669024559,
+        67154.58665047554,
+        66681.3168908797,
+        66266.05040893382,
+        65898.31879179495,
+        65569.55504459138,
+        65282.46525292795,
+        65042.8545985839,
+        64847.519877011735,
+        64713.25273916721,
+        64646.32582532417
+      ]
+    }
+  },
+  "bootstrap": {
+    "so_uplift": {
+      "B": 10000,
+      "p_lucro_positivo": 0.9999,
+      "media_brl": 34547.88787273523,
+      "ic90_brl": [
+        19932.379447253308,
+        48292.05961570391
+      ]
+    },
+    "integrado": {
+      "B": 2000,
+      "p_lucro_positivo": 0.9015,
+      "media_brl": 36251.85602438974,
+      "ic90_brl": [
+        -6305.749712025848,
+        93629.59863706208
+      ],
+      "premissas_sorteadas": "φ, k e fadiga nos 3 níveis de premissas.json; resgate em ½, 1 e 2 × clique"
+    }
+  },
+  "sensibilidade": [
+    {
+      "premissa": "Persistência φ [H]",
+      "baixo": 0.25,
+      "alto": 1.0,
+      "lucro_baixo_brl": 12598.728955989773,
+      "lucro_alto_brl": 80485.39219492683,
+      "amplitude_brl": 67886.66323893705
+    },
+    {
+      "premissa": "Uplift do desafio no mensal (IC95%)",
+      "baixo": -0.0102135655228245,
+      "alto": -0.05892562861636967,
+      "lucro_baixo_brl": 18237.839985125072,
+      "lucro_alto_brl": 52217.39341947918,
+      "amplitude_brl": 33979.55343435411
+    },
+    {
+      "premissa": "Fadiga por contato [H]",
+      "baixo": 2.0,
+      "alto": 0.0,
+      "lucro_baixo_brl": 17964.116702302126,
+      "lucro_alto_brl": 40982.116702302126,
+      "amplitude_brl": 23018.0
+    },
+    {
+      "premissa": "Uplift do desafio no anual ativo (IC95%)",
+      "baixo": -0.0149921122545702,
+      "alto": -0.05341911428257143,
+      "lucro_baixo_brl": 24051.321273939953,
+      "lucro_alto_brl": 46403.9121306643,
+      "amplitude_brl": 22352.590856724346
+    },
+    {
+      "premissa": "Churn do retido k",
+      "baixo": 0.1394559860561062,
+      "alto": 0.05622263425763091,
+      "lucro_baixo_brl": 28126.09545197159,
+      "lucro_alto_brl": 37017.84618849003,
+      "amplitude_brl": 8891.750736518443
+    },
+    {
+      "premissa": "Δu extra do cupom (IC95%)",
+      "baixo": 0.00010960205680075191,
+      "alto": -0.043763835147653536,
+      "lucro_baixo_brl": 33974.97972481929,
+      "lucro_alto_brl": 36480.25367978495,
+      "amplitude_brl": 2505.2739549656617
+    },
+    {
+      "premissa": "Resgate do cupom r",
+      "baixo": 0.3289170506912442,
+      "alto": 0.08222926267281105,
+      "lucro_baixo_brl": 34400.817911979546,
+      "lucro_alto_brl": 35641.01609746342,
+      "amplitude_brl": 1240.198185483874
+    },
+    {
+      "premissa": "Custo de IA (linha × 2 / só o calculado)",
+      "baixo": 1000.0,
+      "alto": 150.3680721564564,
+      "lucro_baixo_brl": 34727.616702302126,
+      "lucro_alto_brl": 35577.24863014567,
+      "amplitude_brl": 849.6319278435403
+    }
+  ],
+  "sensibilidade_v2": {
+    "fonte": "Aula 7, slides 4 e 17 (régua do 'case v2'); não bate com os dados entregues (D-S10-1)",
+    "ltv_v2_brl": 287.0,
+    "cac_v2_brl": 142.0,
+    "ltv_nosso_mensal_brl": 259.29831578214845,
+    "escala_ltv": 1.1068332593456771,
+    "t_star_v2": 0.27496684533379384,
+    "t_star_base": 0.3043424496328017,
+    "t_star_v2_dentro_da_faixa": true,
+    "p_star_cob_P1_v2": 0.014992731384267481,
+    "lucro_onda_v2_brl": 37936.98539444387,
+    "custo_por_retido_caixa_brl": 22.149458791650662,
+    "kpi_cac_base": 118.0,
+    "kpi_cac_v2": 142.0,
+    "perda_fn_aula7_v2": {
+      "formula": "27.901 × 10,2% × (1 − recall) × R$ 287 (ilustrativo; N e churn do case v2 não se reproduzem)",
+      "cobertura_brl": 0.0,
+      "corte_no_t_star_brl": 668077.0918330253
+    },
+    "nao_reproduzivel": [
+      "27.901 assinantes",
+      "churn de 10,2%/mês",
+      "MRR perdido de R$ 113,5 mil",
+      "orçamento de R$ 600 mil"
+    ],
+    "decisao_muda": false
+  },
+  "kpis": [
+    {
+      "kpi": "Uplift da política",
+      "definicao": "saída em 60 dias do holdout elegível − dos contatados (P1 + P2)",
+      "valor_esperado": 0.035497033243904526,
+      "meta": 0.035497033243904526,
+      "gatilho": 0.02577764758185304,
+      "unidade": "fração (p.p./100)",
+      "frequencia": "a cada onda (leitura aos 60 dias)",
+      "fonte": "experimentos_v2.holdout",
+      "gatilho_regra": "abaixo do MDE de uma onda por 2 leituras seguidas → rever oferta e canal"
+    },
+    {
+      "kpi": "Retenção em 60 dias dos contatados",
+      "definicao": "1 − saída dos contatados em 60 dias",
+      "valor_esperado": 0.9168575338497058,
+      "meta": 0.9168575338497058,
+      "gatilho": 0.8804561165046525,
+      "unidade": "fração",
+      "frequencia": "a cada onda",
+      "fonte": "roi_v2.onda",
+      "gatilho_regra": "igual ou pior que sem contato (holdout)"
+    },
+    {
+      "kpi": "Payback",
+      "definicao": "primeiro mês com caixa acumulado da onda ≥ 0",
+      "valor_esperado": 3,
+      "meta": 3,
+      "gatilho": 7,
+      "unidade": "meses",
+      "frequencia": "mensal (caixa realizado)",
+      "fonte": "roi_v2.cenarios",
+      "gatilho_regra": "acima do payback do cenário pessimista"
+    },
+    {
+      "kpi": "Custo por retido incremental",
+      "definicao": "custo de caixa da onda ÷ retidos persistentes (saídas evitadas × φ)",
+      "valor_esperado": 22.149458791650662,
+      "meta": 22.149458791650662,
+      "gatilho": 118.0,
+      "unidade": "R$",
+      "frequencia": "a cada leitura do holdout",
+      "fonte": "roi_v2.onda; enunciado (CAC R$ 118)",
+      "gatilho_regra": "≥ CAC: reter custaria mais que adquirir"
+    },
+    {
+      "kpi": "Precisão do topo do mensal (acima de t*)",
+      "definicao": "saída em 60 dias do braço A do E1 ÷ (1 − u do desafio)",
+      "valor_esperado": 0.4576962542626486,
+      "meta": 0.30252729322370897,
+      "gatilho": 0.30252729322370897,
+      "unidade": "fração",
+      "frequencia": "a cada onda",
+      "fonte": "threshold.cupom",
+      "gatilho_regra": "abaixo do break-even por 2 ondas → subir o percentil ou recalibrar"
+    },
+    {
+      "kpi": "Resgate do cupom r̂",
+      "definicao": "cupons usados na 1ª cobrança ÷ cupons enviados (E1-B)",
+      "valor_esperado": 0.1644585253456221,
+      "meta": 0.1644585253456221,
+      "gatilho": 0.3289170506912442,
+      "unidade": "fração",
+      "frequencia": "onda 1 e depois mensal",
+      "fonte": "premissas.resgate_r",
+      "gatilho_regra": "acima de 2 × clique → recalcular t*"
+    },
+    {
+      "kpi": "Uso do orçamento",
+      "definicao": "reserva da onda ÷ R$ 40 mil",
+      "valor_esperado": 0.21190649999999997,
+      "meta": 0.21190649999999997,
+      "gatilho": 1.0,
+      "unidade": "fração",
+      "frequencia": "mensal",
+      "fonte": "roi_v2.orcamento",
+      "gatilho_regra": "reserva acima do teto: o braço cupom encolhe antes do sorteio"
+    }
+  ],
+  "dimensionamento": {
+    "saidas_mes_2026": 924.4444444444445,
+    "fonte_saidas": "churn.serie_mensal (média jan–set/2026)",
+    "receita_liquida_media_por_saida_brl": 31.6367981454527,
+    "mix_saidas_mensal": 0.7170673076923076,
+    "mrr_perdido_mes_brl": 29246.462285574053,
+    "mrr_perdido_mes_preco_cheio_brl": 32985.97592592592,
+    "saidas_esperadas_contatados_60d": 1267.882428351655,
+    "saidas_evitadas_onda_60d": 386.0734323616349,
+    "retidos_persistentes_onda": 193.03671618081745,
+    "pct_saidas_dos_contatados_evitadas": 0.30450254986462755,
+    "pct_um_mes_de_churn_devolvido_persistente": 0.20881375548405734,
+    "mrr_devolvido_persistente_brl": 6107.063624473565,
+    "leitura": "uma onda evita parte das saídas da janela de 60 dias dos contatados; ondas seguidas não somam [H]"
+  },
+  "orcamento": {
+    "orcamento_brl": 40000.0,
+    "reservado_brl": 8476.259999999998,
+    "esperado_brl": 4275.658790322582,
+    "folga_brl": 31523.74,
+    "fracao_reservada": 0.21190649999999997,
+    "fracao_esperada": 0.10689146975806454,
+    "leitura": "o orçamento é teto, não meta: gastar mais (cupom a todos) destrói valor"
+  },
+  "carteira_agregada": [
+    {
+      "bloco": "D1",
+      "canal_extra": "ligacao_cs",
+      "acima_t": true,
+      "plano": "mensal",
+      "canal": "app_store",
+      "mes_renov": 0,
+      "n": 17,
+      "soma_p": 7.110745305855049
+    },
+    {
+      "bloco": "D1",
+      "canal_extra": "ligacao_cs",
+      "acima_t": true,
+      "plano": "mensal",
+      "canal": "google_play",
+      "mes_renov": 0,
+      "n": 24,
+      "soma_p": 12.457534713378944
+    },
+    {
+      "bloco": "D1",
+      "canal_extra": "ligacao_cs",
+      "acima_t": true,
+      "plano": "mensal",
+      "canal": "web_cartao",
+      "mes_renov": 0,
+      "n": 13,
+      "soma_p": 6.459875758558048
+    },
+    {
+      "bloco": "D1",
+      "canal_extra": "ligacao_cs",
+      "acima_t": true,
+      "plano": "mensal",
+      "canal": "web_pix",
+      "mes_renov": 0,
+      "n": 11,
+      "soma_p": 5.794310598163096
+    },
+    {
+      "bloco": "D1",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "mensal",
+      "canal": "app_store",
+      "mes_renov": 0,
+      "n": 1840,
+      "soma_p": 191.67404358894302
+    },
+    {
+      "bloco": "D1",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "mensal",
+      "canal": "google_play",
+      "mes_renov": 0,
+      "n": 1439,
+      "soma_p": 175.67490859925027
+    },
+    {
+      "bloco": "D1",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "mensal",
+      "canal": "web_cartao",
+      "mes_renov": 0,
+      "n": 811,
+      "soma_p": 106.22713738465364
+    },
+    {
+      "bloco": "D1",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "mensal",
+      "canal": "web_pix",
+      "mes_renov": 0,
+      "n": 513,
+      "soma_p": 63.65590727261751
+    },
+    {
+      "bloco": "D1",
+      "canal_extra": "nenhum",
+      "acima_t": true,
+      "plano": "mensal",
+      "canal": "app_store",
+      "mes_renov": 0,
+      "n": 19,
+      "soma_p": 8.345182980840827
+    },
+    {
+      "bloco": "D1",
+      "canal_extra": "nenhum",
+      "acima_t": true,
+      "plano": "mensal",
+      "canal": "google_play",
+      "mes_renov": 0,
+      "n": 29,
+      "soma_p": 13.826625186457267
+    },
+    {
+      "bloco": "D1",
+      "canal_extra": "nenhum",
+      "acima_t": true,
+      "plano": "mensal",
+      "canal": "web_cartao",
+      "mes_renov": 0,
+      "n": 17,
+      "soma_p": 7.801212447806698
+    },
+    {
+      "bloco": "D1",
+      "canal_extra": "nenhum",
+      "acima_t": true,
+      "plano": "mensal",
+      "canal": "web_pix",
+      "mes_renov": 0,
+      "n": 8,
+      "soma_p": 3.629313809527706
+    },
+    {
+      "bloco": "D1",
+      "canal_extra": "whatsapp",
+      "acima_t": false,
+      "plano": "mensal",
+      "canal": "app_store",
+      "mes_renov": 0,
+      "n": 82,
+      "soma_p": 17.060430352710558
+    },
+    {
+      "bloco": "D1",
+      "canal_extra": "whatsapp",
+      "acima_t": false,
+      "plano": "mensal",
+      "canal": "google_play",
+      "mes_renov": 0,
+      "n": 216,
+      "soma_p": 45.299031252248554
+    },
+    {
+      "bloco": "D1",
+      "canal_extra": "whatsapp",
+      "acima_t": false,
+      "plano": "mensal",
+      "canal": "web_cartao",
+      "mes_renov": 0,
+      "n": 159,
+      "soma_p": 34.238205997661396
+    },
+    {
+      "bloco": "D1",
+      "canal_extra": "whatsapp",
+      "acima_t": false,
+      "plano": "mensal",
+      "canal": "web_pix",
+      "mes_renov": 0,
+      "n": 55,
+      "soma_p": 11.48862979848758
+    },
+    {
+      "bloco": "D1",
+      "canal_extra": "whatsapp",
+      "acima_t": true,
+      "plano": "mensal",
+      "canal": "app_store",
+      "mes_renov": 0,
+      "n": 6,
+      "soma_p": 1.8587712125539604
+    },
+    {
+      "bloco": "D1",
+      "canal_extra": "whatsapp",
+      "acima_t": true,
+      "plano": "mensal",
+      "canal": "google_play",
+      "mes_renov": 0,
+      "n": 5,
+      "soma_p": 1.600264216182647
+    },
+    {
+      "bloco": "D1",
+      "canal_extra": "whatsapp",
+      "acima_t": true,
+      "plano": "mensal",
+      "canal": "web_cartao",
+      "mes_renov": 0,
+      "n": 5,
+      "soma_p": 1.5925952027060986
+    },
+    {
+      "bloco": "C1",
+      "canal_extra": "ligacao_cs",
+      "acima_t": true,
+      "plano": "mensal",
+      "canal": "app_store",
+      "mes_renov": 0,
+      "n": 19,
+      "soma_p": 8.845093364615353
+    },
+    {
+      "bloco": "C1",
+      "canal_extra": "ligacao_cs",
+      "acima_t": true,
+      "plano": "mensal",
+      "canal": "google_play",
+      "mes_renov": 0,
+      "n": 14,
+      "soma_p": 6.558247885679494
+    },
+    {
+      "bloco": "C1",
+      "canal_extra": "ligacao_cs",
+      "acima_t": true,
+      "plano": "mensal",
+      "canal": "web_cartao",
+      "mes_renov": 0,
+      "n": 10,
+      "soma_p": 5.090712228606856
+    },
+    {
+      "bloco": "C1",
+      "canal_extra": "ligacao_cs",
+      "acima_t": true,
+      "plano": "mensal",
+      "canal": "web_pix",
+      "mes_renov": 0,
+      "n": 8,
+      "soma_p": 3.983257756603106
+    },
+    {
+      "bloco": "C1",
+      "canal_extra": "nenhum",
+      "acima_t": true,
+      "plano": "mensal",
+      "canal": "app_store",
+      "mes_renov": 0,
+      "n": 30,
+      "soma_p": 13.134194821102616
+    },
+    {
+      "bloco": "C1",
+      "canal_extra": "nenhum",
+      "acima_t": true,
+      "plano": "mensal",
+      "canal": "google_play",
+      "mes_renov": 0,
+      "n": 27,
+      "soma_p": 13.781196990156593
+    },
+    {
+      "bloco": "C1",
+      "canal_extra": "nenhum",
+      "acima_t": true,
+      "plano": "mensal",
+      "canal": "web_cartao",
+      "mes_renov": 0,
+      "n": 13,
+      "soma_p": 6.082178646662987
+    },
+    {
+      "bloco": "C1",
+      "canal_extra": "nenhum",
+      "acima_t": true,
+      "plano": "mensal",
+      "canal": "web_pix",
+      "mes_renov": 0,
+      "n": 7,
+      "soma_p": 2.785077752212815
+    },
+    {
+      "bloco": "C1",
+      "canal_extra": "whatsapp",
+      "acima_t": true,
+      "plano": "mensal",
+      "canal": "app_store",
+      "mes_renov": 0,
+      "n": 6,
+      "soma_p": 1.9230695716234718
+    },
+    {
+      "bloco": "C1",
+      "canal_extra": "whatsapp",
+      "acima_t": true,
+      "plano": "mensal",
+      "canal": "web_cartao",
+      "mes_renov": 0,
+      "n": 5,
+      "soma_p": 1.5720180517687457
+    },
+    {
+      "bloco": "C1",
+      "canal_extra": "whatsapp",
+      "acima_t": true,
+      "plano": "mensal",
+      "canal": "web_pix",
+      "mes_renov": 0,
+      "n": 1,
+      "soma_p": 0.33122025215629186
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "ligacao_cs",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "app_store",
+      "mes_renov": 1,
+      "n": 2,
+      "soma_p": 0.7353307123704143
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "ligacao_cs",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "app_store",
+      "mes_renov": 2,
+      "n": 2,
+      "soma_p": 0.9927212505537014
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "ligacao_cs",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "app_store",
+      "mes_renov": 3,
+      "n": 1,
+      "soma_p": 0.3970895624839353
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "ligacao_cs",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "app_store",
+      "mes_renov": 11,
+      "n": 3,
+      "soma_p": 1.120657549691289
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "ligacao_cs",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 2,
+      "n": 2,
+      "soma_p": 0.8147180592088875
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "ligacao_cs",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 3,
+      "n": 1,
+      "soma_p": 0.3782882624946557
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "ligacao_cs",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 9,
+      "n": 1,
+      "soma_p": 0.404631084333137
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "ligacao_cs",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 10,
+      "n": 2,
+      "soma_p": 1.0434077890911297
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "ligacao_cs",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 11,
+      "n": 1,
+      "soma_p": 0.3740196056770969
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "ligacao_cs",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_cartao",
+      "mes_renov": 3,
+      "n": 2,
+      "soma_p": 1.0812089229065132
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "ligacao_cs",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_cartao",
+      "mes_renov": 9,
+      "n": 1,
+      "soma_p": 0.4608156221201949
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "ligacao_cs",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_cartao",
+      "mes_renov": 10,
+      "n": 1,
+      "soma_p": 0.36924901757664064
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "ligacao_cs",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_cartao",
+      "mes_renov": 11,
+      "n": 2,
+      "soma_p": 0.7875620583522001
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "ligacao_cs",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_cartao",
+      "mes_renov": 12,
+      "n": 1,
+      "soma_p": 0.34564418451098616
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "ligacao_cs",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_pix",
+      "mes_renov": 4,
+      "n": 1,
+      "soma_p": 0.4263358649026135
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "ligacao_cs",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_pix",
+      "mes_renov": 8,
+      "n": 1,
+      "soma_p": 0.34701267532755936
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "ligacao_cs",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_pix",
+      "mes_renov": 11,
+      "n": 1,
+      "soma_p": 0.41556890408562347
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "app_store",
+      "mes_renov": 1,
+      "n": 110,
+      "soma_p": 9.6174543208904
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "app_store",
+      "mes_renov": 2,
+      "n": 118,
+      "soma_p": 9.94600636268243
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "app_store",
+      "mes_renov": 3,
+      "n": 99,
+      "soma_p": 9.661208322591076
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "app_store",
+      "mes_renov": 4,
+      "n": 191,
+      "soma_p": 14.327191897180448
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "app_store",
+      "mes_renov": 5,
+      "n": 173,
+      "soma_p": 12.505148373446918
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "app_store",
+      "mes_renov": 6,
+      "n": 156,
+      "soma_p": 9.857888452408128
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "app_store",
+      "mes_renov": 7,
+      "n": 156,
+      "soma_p": 11.484710867995664
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "app_store",
+      "mes_renov": 8,
+      "n": 135,
+      "soma_p": 10.354293595962298
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "app_store",
+      "mes_renov": 9,
+      "n": 113,
+      "soma_p": 8.266505711998438
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "app_store",
+      "mes_renov": 10,
+      "n": 172,
+      "soma_p": 12.234228211912296
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "app_store",
+      "mes_renov": 11,
+      "n": 205,
+      "soma_p": 14.803651232925505
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "app_store",
+      "mes_renov": 12,
+      "n": 250,
+      "soma_p": 16.097913810355188
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 1,
+      "n": 91,
+      "soma_p": 9.38889977439058
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 2,
+      "n": 108,
+      "soma_p": 11.887566865023956
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 3,
+      "n": 76,
+      "soma_p": 8.024605522875541
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 4,
+      "n": 160,
+      "soma_p": 15.660055745592729
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 5,
+      "n": 155,
+      "soma_p": 12.782074185809702
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 6,
+      "n": 136,
+      "soma_p": 11.875272967828629
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 7,
+      "n": 145,
+      "soma_p": 12.782551388965704
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 8,
+      "n": 113,
+      "soma_p": 12.772696366745944
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 9,
+      "n": 107,
+      "soma_p": 11.434023374782802
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 10,
+      "n": 154,
+      "soma_p": 14.743519596035117
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 11,
+      "n": 176,
+      "soma_p": 16.659202436036637
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 12,
+      "n": 224,
+      "soma_p": 19.248818871197226
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_cartao",
+      "mes_renov": 1,
+      "n": 70,
+      "soma_p": 6.913247469763311
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_cartao",
+      "mes_renov": 2,
+      "n": 63,
+      "soma_p": 7.01794659153805
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_cartao",
+      "mes_renov": 3,
+      "n": 50,
+      "soma_p": 5.3721823935750965
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_cartao",
+      "mes_renov": 4,
+      "n": 95,
+      "soma_p": 9.271835319707126
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_cartao",
+      "mes_renov": 5,
+      "n": 90,
+      "soma_p": 7.457699737573437
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_cartao",
+      "mes_renov": 6,
+      "n": 84,
+      "soma_p": 6.786190594416494
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_cartao",
+      "mes_renov": 7,
+      "n": 66,
+      "soma_p": 5.675294440583301
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_cartao",
+      "mes_renov": 8,
+      "n": 78,
+      "soma_p": 6.934506972816129
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_cartao",
+      "mes_renov": 9,
+      "n": 78,
+      "soma_p": 6.466595013710431
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_cartao",
+      "mes_renov": 10,
+      "n": 97,
+      "soma_p": 10.542924367659154
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_cartao",
+      "mes_renov": 11,
+      "n": 118,
+      "soma_p": 10.976286608032554
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_cartao",
+      "mes_renov": 12,
+      "n": 129,
+      "soma_p": 11.445181320520026
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_pix",
+      "mes_renov": 1,
+      "n": 23,
+      "soma_p": 2.313213747698235
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_pix",
+      "mes_renov": 2,
+      "n": 26,
+      "soma_p": 2.5908982931964766
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_pix",
+      "mes_renov": 3,
+      "n": 23,
+      "soma_p": 2.55537316487787
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_pix",
+      "mes_renov": 4,
+      "n": 28,
+      "soma_p": 2.515088374423742
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_pix",
+      "mes_renov": 5,
+      "n": 44,
+      "soma_p": 3.956642268889024
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_pix",
+      "mes_renov": 6,
+      "n": 32,
+      "soma_p": 2.457075679299359
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_pix",
+      "mes_renov": 7,
+      "n": 32,
+      "soma_p": 1.9844236516808718
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_pix",
+      "mes_renov": 8,
+      "n": 33,
+      "soma_p": 3.320163768098228
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_pix",
+      "mes_renov": 9,
+      "n": 29,
+      "soma_p": 3.1809888947955685
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_pix",
+      "mes_renov": 10,
+      "n": 32,
+      "soma_p": 3.0974210484754385
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_pix",
+      "mes_renov": 11,
+      "n": 50,
+      "soma_p": 4.454356241600988
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_pix",
+      "mes_renov": 12,
+      "n": 57,
+      "soma_p": 4.724356362316248
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "whatsapp",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "app_store",
+      "mes_renov": 1,
+      "n": 7,
+      "soma_p": 1.328831652262101
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "whatsapp",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "app_store",
+      "mes_renov": 2,
+      "n": 6,
+      "soma_p": 1.4310692668798235
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "whatsapp",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "app_store",
+      "mes_renov": 3,
+      "n": 3,
+      "soma_p": 0.7669211149623057
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "whatsapp",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "app_store",
+      "mes_renov": 4,
+      "n": 4,
+      "soma_p": 1.0199172168128603
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "whatsapp",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "app_store",
+      "mes_renov": 5,
+      "n": 1,
+      "soma_p": 0.17540091795817364
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "whatsapp",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "app_store",
+      "mes_renov": 7,
+      "n": 1,
+      "soma_p": 0.1949735865038198
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "whatsapp",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "app_store",
+      "mes_renov": 8,
+      "n": 3,
+      "soma_p": 0.6906396254681795
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "whatsapp",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "app_store",
+      "mes_renov": 9,
+      "n": 5,
+      "soma_p": 1.089665481735456
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "whatsapp",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "app_store",
+      "mes_renov": 10,
+      "n": 4,
+      "soma_p": 0.8240573897537596
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "whatsapp",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "app_store",
+      "mes_renov": 11,
+      "n": 5,
+      "soma_p": 0.9778639793414781
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "whatsapp",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "app_store",
+      "mes_renov": 12,
+      "n": 6,
+      "soma_p": 1.3215811696162705
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "whatsapp",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 1,
+      "n": 10,
+      "soma_p": 2.050670683738656
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "whatsapp",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 2,
+      "n": 11,
+      "soma_p": 2.842555638986201
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "whatsapp",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 3,
+      "n": 10,
+      "soma_p": 2.5102481335149966
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "whatsapp",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 4,
+      "n": 11,
+      "soma_p": 2.5069221456929593
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "whatsapp",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 5,
+      "n": 4,
+      "soma_p": 0.7892645803779925
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "whatsapp",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 6,
+      "n": 1,
+      "soma_p": 0.1833284781156827
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "whatsapp",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 7,
+      "n": 6,
+      "soma_p": 1.3336237768205403
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "whatsapp",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 8,
+      "n": 11,
+      "soma_p": 2.2696489469870005
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "whatsapp",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 9,
+      "n": 11,
+      "soma_p": 2.372391158714292
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "whatsapp",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 10,
+      "n": 18,
+      "soma_p": 4.0450877867788115
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "whatsapp",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 11,
+      "n": 14,
+      "soma_p": 2.979499133653605
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "whatsapp",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 12,
+      "n": 3,
+      "soma_p": 0.6642266841642983
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "whatsapp",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_cartao",
+      "mes_renov": 1,
+      "n": 6,
+      "soma_p": 1.266645367544846
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "whatsapp",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_cartao",
+      "mes_renov": 2,
+      "n": 8,
+      "soma_p": 1.8131658075664094
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "whatsapp",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_cartao",
+      "mes_renov": 3,
+      "n": 6,
+      "soma_p": 1.4246467455616818
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "whatsapp",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_cartao",
+      "mes_renov": 4,
+      "n": 3,
+      "soma_p": 0.6146734442542069
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "whatsapp",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_cartao",
+      "mes_renov": 5,
+      "n": 2,
+      "soma_p": 0.47113069475863056
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "whatsapp",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_cartao",
+      "mes_renov": 7,
+      "n": 1,
+      "soma_p": 0.17834512666868954
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "whatsapp",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_cartao",
+      "mes_renov": 8,
+      "n": 5,
+      "soma_p": 1.0915385489799427
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "whatsapp",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_cartao",
+      "mes_renov": 9,
+      "n": 6,
+      "soma_p": 1.3593103352345761
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "whatsapp",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_cartao",
+      "mes_renov": 10,
+      "n": 7,
+      "soma_p": 1.4022512958894895
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "whatsapp",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_cartao",
+      "mes_renov": 11,
+      "n": 4,
+      "soma_p": 0.799806463961618
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "whatsapp",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_cartao",
+      "mes_renov": 12,
+      "n": 1,
+      "soma_p": 0.16718035585560065
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "whatsapp",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_pix",
+      "mes_renov": 2,
+      "n": 3,
+      "soma_p": 0.7476258060911313
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "whatsapp",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_pix",
+      "mes_renov": 3,
+      "n": 1,
+      "soma_p": 0.16786766173954962
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "whatsapp",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_pix",
+      "mes_renov": 4,
+      "n": 2,
+      "soma_p": 0.4708572337199969
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "whatsapp",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_pix",
+      "mes_renov": 5,
+      "n": 1,
+      "soma_p": 0.22674349694596738
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "whatsapp",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_pix",
+      "mes_renov": 6,
+      "n": 1,
+      "soma_p": 0.29015813593859663
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "whatsapp",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_pix",
+      "mes_renov": 8,
+      "n": 3,
+      "soma_p": 0.5386276067377453
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "whatsapp",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_pix",
+      "mes_renov": 9,
+      "n": 3,
+      "soma_p": 0.6989816397201054
+    },
+    {
+      "bloco": "D2",
+      "canal_extra": "whatsapp",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_pix",
+      "mes_renov": 10,
+      "n": 4,
+      "soma_p": 0.9838493292888482
+    },
+    {
+      "bloco": "H1",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "mensal",
+      "canal": "app_store",
+      "mes_renov": 0,
+      "n": 237,
+      "soma_p": 24.71241553753106
+    },
+    {
+      "bloco": "H1",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "mensal",
+      "canal": "google_play",
+      "mes_renov": 0,
+      "n": 188,
+      "soma_p": 26.423874580079023
+    },
+    {
+      "bloco": "H1",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "mensal",
+      "canal": "web_cartao",
+      "mes_renov": 0,
+      "n": 103,
+      "soma_p": 13.477509894703553
+    },
+    {
+      "bloco": "H1",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "mensal",
+      "canal": "web_pix",
+      "mes_renov": 0,
+      "n": 70,
+      "soma_p": 9.276259816085107
+    },
+    {
+      "bloco": "H1",
+      "canal_extra": "nenhum",
+      "acima_t": true,
+      "plano": "mensal",
+      "canal": "app_store",
+      "mes_renov": 0,
+      "n": 12,
+      "soma_p": 5.4789774159400215
+    },
+    {
+      "bloco": "H1",
+      "canal_extra": "nenhum",
+      "acima_t": true,
+      "plano": "mensal",
+      "canal": "google_play",
+      "mes_renov": 0,
+      "n": 15,
+      "soma_p": 5.903840149703107
+    },
+    {
+      "bloco": "H1",
+      "canal_extra": "nenhum",
+      "acima_t": true,
+      "plano": "mensal",
+      "canal": "web_cartao",
+      "mes_renov": 0,
+      "n": 8,
+      "soma_p": 3.2537613169695176
+    },
+    {
+      "bloco": "H1",
+      "canal_extra": "nenhum",
+      "acima_t": true,
+      "plano": "mensal",
+      "canal": "web_pix",
+      "mes_renov": 0,
+      "n": 2,
+      "soma_p": 0.6733362717292982
+    },
+    {
+      "bloco": "H2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "app_store",
+      "mes_renov": 1,
+      "n": 14,
+      "soma_p": 1.1334768357283285
+    },
+    {
+      "bloco": "H2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "app_store",
+      "mes_renov": 2,
+      "n": 16,
+      "soma_p": 1.3567558992765916
+    },
+    {
+      "bloco": "H2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "app_store",
+      "mes_renov": 3,
+      "n": 11,
+      "soma_p": 1.3886055943935345
+    },
+    {
+      "bloco": "H2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "app_store",
+      "mes_renov": 4,
+      "n": 20,
+      "soma_p": 1.3964605518934994
+    },
+    {
+      "bloco": "H2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "app_store",
+      "mes_renov": 5,
+      "n": 32,
+      "soma_p": 2.3837539142953523
+    },
+    {
+      "bloco": "H2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "app_store",
+      "mes_renov": 6,
+      "n": 26,
+      "soma_p": 1.742927164034059
+    },
+    {
+      "bloco": "H2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "app_store",
+      "mes_renov": 7,
+      "n": 24,
+      "soma_p": 1.5240272952252318
+    },
+    {
+      "bloco": "H2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "app_store",
+      "mes_renov": 8,
+      "n": 19,
+      "soma_p": 1.5997877106095326
+    },
+    {
+      "bloco": "H2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "app_store",
+      "mes_renov": 9,
+      "n": 18,
+      "soma_p": 1.2919672108580564
+    },
+    {
+      "bloco": "H2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "app_store",
+      "mes_renov": 10,
+      "n": 13,
+      "soma_p": 1.2367505701534527
+    },
+    {
+      "bloco": "H2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "app_store",
+      "mes_renov": 11,
+      "n": 13,
+      "soma_p": 0.9748698310600187
+    },
+    {
+      "bloco": "H2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "app_store",
+      "mes_renov": 12,
+      "n": 29,
+      "soma_p": 1.9611144708903727
+    },
+    {
+      "bloco": "H2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 1,
+      "n": 14,
+      "soma_p": 1.6286831581599097
+    },
+    {
+      "bloco": "H2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 2,
+      "n": 12,
+      "soma_p": 1.2105011620444959
+    },
+    {
+      "bloco": "H2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 3,
+      "n": 12,
+      "soma_p": 2.1603142563093622
+    },
+    {
+      "bloco": "H2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 4,
+      "n": 14,
+      "soma_p": 1.2918871399364322
+    },
+    {
+      "bloco": "H2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 5,
+      "n": 16,
+      "soma_p": 1.4310296485797482
+    },
+    {
+      "bloco": "H2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 6,
+      "n": 11,
+      "soma_p": 1.1333494568648326
+    },
+    {
+      "bloco": "H2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 7,
+      "n": 10,
+      "soma_p": 1.3009114917469586
+    },
+    {
+      "bloco": "H2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 8,
+      "n": 10,
+      "soma_p": 1.047299840140278
+    },
+    {
+      "bloco": "H2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 9,
+      "n": 22,
+      "soma_p": 2.5517111160808064
+    },
+    {
+      "bloco": "H2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 10,
+      "n": 12,
+      "soma_p": 1.7107850807668767
+    },
+    {
+      "bloco": "H2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 11,
+      "n": 18,
+      "soma_p": 1.5355024332275187
+    },
+    {
+      "bloco": "H2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 12,
+      "n": 28,
+      "soma_p": 2.370701030318311
+    },
+    {
+      "bloco": "H2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_cartao",
+      "mes_renov": 1,
+      "n": 8,
+      "soma_p": 1.0709019974549205
+    },
+    {
+      "bloco": "H2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_cartao",
+      "mes_renov": 2,
+      "n": 7,
+      "soma_p": 0.7537814901039392
+    },
+    {
+      "bloco": "H2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_cartao",
+      "mes_renov": 3,
+      "n": 5,
+      "soma_p": 1.1995763615787867
+    },
+    {
+      "bloco": "H2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_cartao",
+      "mes_renov": 4,
+      "n": 10,
+      "soma_p": 1.2237104885132997
+    },
+    {
+      "bloco": "H2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_cartao",
+      "mes_renov": 5,
+      "n": 11,
+      "soma_p": 0.8560362118542221
+    },
+    {
+      "bloco": "H2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_cartao",
+      "mes_renov": 6,
+      "n": 3,
+      "soma_p": 0.20425894789933838
+    },
+    {
+      "bloco": "H2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_cartao",
+      "mes_renov": 7,
+      "n": 10,
+      "soma_p": 1.3141160303241597
+    },
+    {
+      "bloco": "H2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_cartao",
+      "mes_renov": 8,
+      "n": 6,
+      "soma_p": 0.5231333421318644
+    },
+    {
+      "bloco": "H2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_cartao",
+      "mes_renov": 9,
+      "n": 10,
+      "soma_p": 1.1649776785246808
+    },
+    {
+      "bloco": "H2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_cartao",
+      "mes_renov": 10,
+      "n": 13,
+      "soma_p": 1.5868889577518945
+    },
+    {
+      "bloco": "H2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_cartao",
+      "mes_renov": 11,
+      "n": 11,
+      "soma_p": 1.266442905784914
+    },
+    {
+      "bloco": "H2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_cartao",
+      "mes_renov": 12,
+      "n": 17,
+      "soma_p": 1.8526633399325823
+    },
+    {
+      "bloco": "H2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_pix",
+      "mes_renov": 1,
+      "n": 1,
+      "soma_p": 0.12491965490521449
+    },
+    {
+      "bloco": "H2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_pix",
+      "mes_renov": 2,
+      "n": 3,
+      "soma_p": 0.17857489933096846
+    },
+    {
+      "bloco": "H2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_pix",
+      "mes_renov": 3,
+      "n": 4,
+      "soma_p": 0.3000350458108063
+    },
+    {
+      "bloco": "H2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_pix",
+      "mes_renov": 4,
+      "n": 2,
+      "soma_p": 0.09534195704078938
+    },
+    {
+      "bloco": "H2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_pix",
+      "mes_renov": 5,
+      "n": 3,
+      "soma_p": 0.3336219602096104
+    },
+    {
+      "bloco": "H2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_pix",
+      "mes_renov": 6,
+      "n": 2,
+      "soma_p": 0.16755037640481268
+    },
+    {
+      "bloco": "H2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_pix",
+      "mes_renov": 7,
+      "n": 4,
+      "soma_p": 0.2612586000996059
+    },
+    {
+      "bloco": "H2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_pix",
+      "mes_renov": 8,
+      "n": 3,
+      "soma_p": 0.3059419561044329
+    },
+    {
+      "bloco": "H2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_pix",
+      "mes_renov": 9,
+      "n": 4,
+      "soma_p": 0.3355143903492013
+    },
+    {
+      "bloco": "H2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_pix",
+      "mes_renov": 10,
+      "n": 5,
+      "soma_p": 0.6016104090976153
+    },
+    {
+      "bloco": "H2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_pix",
+      "mes_renov": 11,
+      "n": 8,
+      "soma_p": 1.0669607089666577
+    },
+    {
+      "bloco": "H2",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_pix",
+      "mes_renov": 12,
+      "n": 6,
+      "soma_p": 0.4227764631503216
+    },
+    {
+      "bloco": "Q",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "app_store",
+      "mes_renov": 1,
+      "n": 14,
+      "soma_p": 1.929501765293871
+    },
+    {
+      "bloco": "Q",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "app_store",
+      "mes_renov": 2,
+      "n": 15,
+      "soma_p": 3.256511118408087
+    },
+    {
+      "bloco": "Q",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "app_store",
+      "mes_renov": 3,
+      "n": 15,
+      "soma_p": 4.440184473894729
+    },
+    {
+      "bloco": "Q",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "app_store",
+      "mes_renov": 4,
+      "n": 22,
+      "soma_p": 3.467041249043178
+    },
+    {
+      "bloco": "Q",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "app_store",
+      "mes_renov": 5,
+      "n": 28,
+      "soma_p": 0.41331451669336416
+    },
+    {
+      "bloco": "Q",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "app_store",
+      "mes_renov": 6,
+      "n": 12,
+      "soma_p": 0.12334556022730943
+    },
+    {
+      "bloco": "Q",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "app_store",
+      "mes_renov": 7,
+      "n": 11,
+      "soma_p": 0.11348976970885637
+    },
+    {
+      "bloco": "Q",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "app_store",
+      "mes_renov": 8,
+      "n": 17,
+      "soma_p": 0.2183109053943732
+    },
+    {
+      "bloco": "Q",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "app_store",
+      "mes_renov": 9,
+      "n": 8,
+      "soma_p": 0.09582216077279782
+    },
+    {
+      "bloco": "Q",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "app_store",
+      "mes_renov": 10,
+      "n": 8,
+      "soma_p": 0.050957275120685146
+    },
+    {
+      "bloco": "Q",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "app_store",
+      "mes_renov": 11,
+      "n": 11,
+      "soma_p": 0.08639925499500137
+    },
+    {
+      "bloco": "Q",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "app_store",
+      "mes_renov": 12,
+      "n": 23,
+      "soma_p": 1.0839706092056751
+    },
+    {
+      "bloco": "Q",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 1,
+      "n": 11,
+      "soma_p": 1.6870577730358174
+    },
+    {
+      "bloco": "Q",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 2,
+      "n": 11,
+      "soma_p": 2.7210177551667103
+    },
+    {
+      "bloco": "Q",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 3,
+      "n": 12,
+      "soma_p": 3.150198658735755
+    },
+    {
+      "bloco": "Q",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 4,
+      "n": 18,
+      "soma_p": 1.925960715770718
+    },
+    {
+      "bloco": "Q",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 5,
+      "n": 25,
+      "soma_p": 0.4437851839671804
+    },
+    {
+      "bloco": "Q",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 6,
+      "n": 18,
+      "soma_p": 0.22321607143704875
+    },
+    {
+      "bloco": "Q",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 7,
+      "n": 26,
+      "soma_p": 0.43245302109590406
+    },
+    {
+      "bloco": "Q",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 8,
+      "n": 18,
+      "soma_p": 0.3251592374238477
+    },
+    {
+      "bloco": "Q",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 9,
+      "n": 7,
+      "soma_p": 0.07155215952766676
+    },
+    {
+      "bloco": "Q",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 10,
+      "n": 12,
+      "soma_p": 0.11792510141965704
+    },
+    {
+      "bloco": "Q",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 11,
+      "n": 9,
+      "soma_p": 0.08190586053645132
+    },
+    {
+      "bloco": "Q",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 12,
+      "n": 22,
+      "soma_p": 1.045796843321411
+    },
+    {
+      "bloco": "Q",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_cartao",
+      "mes_renov": 1,
+      "n": 9,
+      "soma_p": 1.4724256349229505
+    },
+    {
+      "bloco": "Q",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_cartao",
+      "mes_renov": 2,
+      "n": 18,
+      "soma_p": 4.693843708619593
+    },
+    {
+      "bloco": "Q",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_cartao",
+      "mes_renov": 3,
+      "n": 13,
+      "soma_p": 3.8596536168324045
+    },
+    {
+      "bloco": "Q",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_cartao",
+      "mes_renov": 4,
+      "n": 19,
+      "soma_p": 1.957046215300038
+    },
+    {
+      "bloco": "Q",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_cartao",
+      "mes_renov": 5,
+      "n": 16,
+      "soma_p": 0.2850353940272936
+    },
+    {
+      "bloco": "Q",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_cartao",
+      "mes_renov": 6,
+      "n": 9,
+      "soma_p": 0.13101627792242207
+    },
+    {
+      "bloco": "Q",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_cartao",
+      "mes_renov": 7,
+      "n": 8,
+      "soma_p": 0.13409247013293546
+    },
+    {
+      "bloco": "Q",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_cartao",
+      "mes_renov": 8,
+      "n": 6,
+      "soma_p": 0.10680625011172248
+    },
+    {
+      "bloco": "Q",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_cartao",
+      "mes_renov": 9,
+      "n": 5,
+      "soma_p": 0.2059967705053811
+    },
+    {
+      "bloco": "Q",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_cartao",
+      "mes_renov": 10,
+      "n": 4,
+      "soma_p": 0.03348869398935862
+    },
+    {
+      "bloco": "Q",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_cartao",
+      "mes_renov": 11,
+      "n": 6,
+      "soma_p": 0.17397996978440336
+    },
+    {
+      "bloco": "Q",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_cartao",
+      "mes_renov": 12,
+      "n": 17,
+      "soma_p": 1.558475363338155
+    },
+    {
+      "bloco": "Q",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_pix",
+      "mes_renov": 1,
+      "n": 2,
+      "soma_p": 0.2585414424934375
+    },
+    {
+      "bloco": "Q",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_pix",
+      "mes_renov": 2,
+      "n": 8,
+      "soma_p": 1.7470690253942973
+    },
+    {
+      "bloco": "Q",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_pix",
+      "mes_renov": 3,
+      "n": 3,
+      "soma_p": 0.8242048352059959
+    },
+    {
+      "bloco": "Q",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_pix",
+      "mes_renov": 4,
+      "n": 8,
+      "soma_p": 0.9539667601070874
+    },
+    {
+      "bloco": "Q",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_pix",
+      "mes_renov": 5,
+      "n": 3,
+      "soma_p": 0.05184625791972884
+    },
+    {
+      "bloco": "Q",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_pix",
+      "mes_renov": 6,
+      "n": 3,
+      "soma_p": 0.04887760034353856
+    },
+    {
+      "bloco": "Q",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_pix",
+      "mes_renov": 7,
+      "n": 5,
+      "soma_p": 0.12360463734149091
+    },
+    {
+      "bloco": "Q",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_pix",
+      "mes_renov": 8,
+      "n": 4,
+      "soma_p": 0.03916281121043161
+    },
+    {
+      "bloco": "Q",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_pix",
+      "mes_renov": 9,
+      "n": 1,
+      "soma_p": 0.007862597650741722
+    },
+    {
+      "bloco": "Q",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_pix",
+      "mes_renov": 10,
+      "n": 2,
+      "soma_p": 0.014541289262864226
+    },
+    {
+      "bloco": "Q",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_pix",
+      "mes_renov": 11,
+      "n": 5,
+      "soma_p": 0.043759884568638545
+    },
+    {
+      "bloco": "Q",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_pix",
+      "mes_renov": 12,
+      "n": 2,
+      "soma_p": 0.11582305409514146
+    }
+  ],
+  "figuras": [
+    "outputs/figures/17_tornado.svg",
+    "outputs/figures/17_fluxo_caixa.svg"
+  ]
+}
