@@ -29,11 +29,11 @@ def _():
 
 @app.cell
 def _(D, cabecalho, dados, dec, mo):
-    _logo = (dados.DATA / "vitaliza-lockup-reverse.svg").read_text(encoding="utf-8")
+    _logo = (dados.DATA / "vitaliza-lockup-color.svg").read_text(encoding="utf-8")
     _fontes = (dados.DATA / "fontes.css").read_text(encoding="utf-8")
     _auc = D.R["validacao"]["agregado"]["lgbm"]["auc"]
-    mo.Html(f"<style>{_fontes}</style>" + cabecalho(_logo, "Quem recebe o quê, por quê e quanto rende · carteira de 30/09/2026",
-                                                    [f"Risco: <b>LightGBM</b> · AUC {dec(_auc, 3)}", "Texto: <b>GPT-6 Luna</b> + guardrails", "Dados: <b>results.json</b>"]))
+    mo.Html(f"<style>{_fontes}</style>" + cabecalho(_logo, "quem recebe o quê, por quê e quanto rende · carteira de 30/09/2026",
+                                                    [f"Risco <b>LightGBM</b> · AUC {dec(_auc, 3)}", "Texto <b>GPT-6 Luna</b> + guardrails", "Dados <b>results.json</b>"]))
     return
 
 
@@ -65,14 +65,14 @@ def _(ABAS, D, aba, carteira, mo, painel):
 @app.cell
 def _(ABAS, D, aba, ficha, mo):
     mo.stop(aba.value != ABAS[1])
-    f_fio, f_busca, f_tabela, _vista = ficha.seletor(D)
+    f_lista, _vista = ficha.seletor(D)
     _vista
-    return f_busca, f_fio, f_tabela
+    return (f_lista,)
 
 
 @app.cell
-def _(D, ficha, f_busca, f_fio, f_tabela):
-    cliente_id, aviso_busca = ficha.resolver(D, f_fio, f_busca, f_tabela)
+def _(D, f_lista, ficha):
+    cliente_id, aviso_busca = ficha.resolver(D, f_lista)
     return aviso_busca, cliente_id
 
 

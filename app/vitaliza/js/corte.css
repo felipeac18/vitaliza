@@ -76,3 +76,18 @@
 @media (prefers-reduced-motion: reduce) { .vzc-cell, .vzc-charts .mk { transition: none; } }
 .vzc-grid::before, .vzc-grid::after { content: ""; position: absolute; background: #DCE3DF; }
 .vzc-grid::before { left: 50%; top: 28px; bottom: 0; width: 1px; } .vzc-grid::after { left: 0; right: 0; top: calc(50% + 14px); height: 1px; }
+
+/* ---- direção A (papel e rota): sem caixas, fio de 2 px e rótulos em mono */
+.vzc-head, .vzc-esq, .vzc-mat, .vzc-charts figure { background: transparent; border: 0; border-top: 2px solid #0D1B2A; border-radius: 0; box-shadow: none; padding: 16px 0 0; }
+.vzc { gap: 28px; }
+.vzc-main { gap: 32px; } .vzc-charts { gap: 32px; }
+.vzc-lbl, .vzc-k span, .vzc-ch, .vzc-rh { font-family: "JetBrains Mono", ui-monospace, monospace; letter-spacing: .12em; font-weight: 400; font-size: 11.5px; }
+.vzc-k { background: transparent; border-radius: 0; border-top: 1px solid #C5CEC9; padding: 12px 0 8px; }
+.vzc-k b { font-size: 44px; } .vzc-k.bad { background: transparent; } .vzc-k.good { background: transparent; }
+.vzc-t { font-size: 72px; }
+.vzc-atalhos button, .vzc-tog button { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; letter-spacing: .03em; font-weight: 400; }
+.vzc-charts figcaption { font: 600 15px Archivo, sans-serif; margin-bottom: 8px; }
+.vzc-charts .pt text { font-size: 11px; paint-order: stroke; stroke: #F5F8F6; stroke-width: 4px; stroke-linejoin: round; }
+.vzc-charts .ax text, .vzc-charts text.tit { font-size: 11px; }
+.vzc-lado { border-radius: 0 8px 8px 0; border-left: 4px solid currentColor; }
+.vzc-mat-nota { font-size: 12.5px; }

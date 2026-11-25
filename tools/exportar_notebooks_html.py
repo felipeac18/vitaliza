@@ -15,6 +15,8 @@ import sys
 from pathlib import Path
 
 import nbformat
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from nbconvert import HTMLExporter
 
 REPO = Path(__file__).resolve().parents[1]
@@ -73,6 +75,8 @@ NOTEBOOKS = [
      "Efeito por estrato, com IC e correção de Holm: de onde vêm os uplifts da política.", VIGENTE, "Base de dados (EDA da S5)"),
 ]
 
+SANS = """<style>body,.jp-Notebook,.jp-RenderedHTMLCommon,.jp-RenderedText,.jp-OutputArea,.jp-InputPrompt,.jp-OutputPrompt,.jp-RenderedHTMLCommon *:not(code):not(pre):not(.highlight *){font-family:Archivo,"Helvetica Neue",Helvetica,Arial,"Segoe UI",system-ui,sans-serif!important}
+svg text{font-family:Archivo,"Helvetica Neue",Arial,sans-serif!important}.jp-RenderedHTMLCommon table{font-variant-numeric:tabular-nums}.jp-OutputArea-output{overflow-x:auto}</style>"""
 BARRA = """<div style="position:sticky;top:0;z-index:9;display:flex;gap:16px;align-items:center;padding:10px 20px;background:#0D1B2A;color:#fff;font:600 14px Archivo,Arial,sans-serif">
 <a href="index.html" style="color:#00C389;text-decoration:none">&larr; Índice dos notebooks</a><span style="opacity:.8">{titulo}</span></div>"""
 
@@ -101,6 +105,7 @@ def exportar(nome: str, titulo: str) -> int:
     corpo, _ = HTMLExporter(template_name="lab").from_notebook_node(nb, resources={"metadata": {"name": f"{nome}"}})
     corpo = re.sub(r"<script[^>]*src=\"https?://[^\"]*\"[^>]*>\s*</script>", "", corpo, flags=re.S)
     corpo = re.sub(r"<title>.*?</title>", f"<title>{html.escape(nome)} · Vitaliza</title>", corpo, count=1, flags=re.S)
+    corpo = corpo.replace("</head>", SANS + "</head>", 1)
     corpo = re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + BARRA.format(titulo=html.escape(f"{nome} · {titulo}")), corpo, count=1)
     if re.search(r"(?:src|href)=\"https?://", corpo):
         raise SystemExit(f"{nome}: sobrou referência externa (não abriria offline)")
@@ -114,56 +119,42 @@ def logo() -> str:
     return svg
 
 
-CSS = """
-:root { --surface:#F5F8F6; --raised:#FFFFFF; --line:#DCE3DF; --ink:#0D1B2A; --muted:#4A5A68; --vital:#00C389; --vital-strong:#007653; --vital-soft:#D6F6E9; --pulso:#FF5A47; --sol:#FFC83D; }
-@font-face { font-family:"Archivo"; src: local("Archivo"), url("../../../assets/fonts/Archivo.ttf"); font-weight:100 900; }
-* { box-sizing:border-box; }
-body { margin:0; background:var(--surface); color:var(--ink); font:16px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif; }
-header { background:var(--ink); color:#fff; padding:28px 16px; }
-.wrap { max-width:1040px; margin:0 auto; padding:0 16px; }
-header .wrap { display:flex; flex-direction:column; gap:10px; }
-header svg { height:34px; width:auto; align-self:flex-start; }
-header svg * { fill:#fff; }
-h1 { margin:0; font-size:26px; line-height:1.2; }
-header p { margin:0; color:#cfe3da; max-width:760px; }
-main { padding:24px 0 48px; }
-h2 { font-size:17px; margin:30px 0 10px; color:var(--vital-strong); text-transform:none; }
-.card { background:var(--raised); border:1px solid var(--line); border-radius:10px; margin:0 0 10px; padding:14px 16px; display:grid; grid-template-columns:3.2rem 1fr auto; gap:6px 14px; align-items:start; }
-.num { font-weight:700; font-size:22px; color:var(--vital-strong); }
-.card h3 { margin:0; font-size:16px; }
-.card p { margin:2px 0 0; color:var(--muted); font-size:14.5px; }
-.tag { display:inline-block; border-radius:9999px; padding:2px 10px; font-size:12.5px; font-weight:600; white-space:nowrap; }
-.tag.v { background:var(--vital-soft); color:var(--vital-strong); }
-.tag.s { background:#FFE9E6; color:#A32C1B; }
-.abrir { grid-column:2 / 4; font-weight:600; }
-a { color:var(--vital-strong); }
-a:focus-visible { outline:3px solid var(--sol); outline-offset:2px; }
-.nota { background:var(--raised); border-left:4px solid var(--vital); padding:10px 14px; font-size:14.5px; color:var(--muted); }
-@media (max-width:640px) { .card { grid-template-columns:2.4rem 1fr; } .tag { grid-column:2; justify-self:start; } .abrir { grid-column:2; } }
+CSS_INDICE = """
+.grupo{font:400 12.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--verde-txt);margin:48px 0 0;padding-top:14px;border-top:2px solid var(--tinta)}
+.nb{display:grid;grid-template-columns:3.4rem minmax(0,1fr) auto;gap:4px 18px;padding:18px 0;border-bottom:1px solid var(--fio);align-items:start}
+.nb .num{font:800 34px/1 var(--sans);letter-spacing:-.03em;color:var(--verde-txt);font-variant-numeric:tabular-nums}
+.nb h3{margin:2px 0 4px;font:700 18px/1.25 var(--sans)}
+.nb p{margin:0;color:var(--sec);font-size:15.5px;line-height:1.5}
+.nb .abrir{grid-column:2 / 4;margin-top:8px;font:600 14px/1.3 var(--sans)}
+.tag{font:400 11.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--verde-txt);color:var(--verde-txt);border-radius:999px;padding:6px 12px;white-space:nowrap}
+.tag.s{border-color:var(--coral-txt);color:var(--coral-txt);border-style:dashed}
+@media (max-width:640px){.nb{grid-template-columns:2.6rem minmax(0,1fr)}.nb .num{font-size:28px}.tag{grid-column:2;justify-self:start;margin-top:6px}.nb .abrir{grid-column:2}}
 """
 
 
 def indice() -> str:
+    from doc_editorial import CSS_BASE, JS, fontes_css, logo_svg
     blocos, atual = [], None
     for nome, titulo, resp, status, grupo in NOTEBOOKS:
         if grupo != atual:
-            blocos.append(f"<h2>{html.escape(grupo)}</h2>")
+            blocos.append(f'<div class="grupo">{html.escape(grupo)}</div>')
             atual = grupo
-        classe = "v" if status == VIGENTE else "s"
+        classe = "" if status == VIGENTE else " s"
         blocos.append(
-            f'<article class="card"><div class="num">{nome[:2]}</div><div><h3>{html.escape(titulo)}</h3><p>{html.escape(resp)}</p></div>'
-            f'<span class="tag {classe}">{html.escape(status.capitalize())}</span>'
-            f'<a class="abrir" href="{nome}.html">Abrir {nome}.html</a></article>')
+            f'<article class="nb"><div class="num">{nome[:2]}</div><div><h3>{html.escape(titulo)}</h3><p>{html.escape(resp)}</p></div>'
+            f'<span class="tag{classe}">{html.escape(status.capitalize())}</span>'
+            f'<a class="abrir" href="{nome}.html">Abrir {nome}.html &rarr;</a></article>')
     return f"""<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Notebooks da S10 · Vitaliza</title><style>{CSS}</style></head>
-<body><header><div class="wrap">{logo()}<h1>Notebooks da entrega final (S10)</h1>
-<p>Grupo 12 · MBA em IA e Dados · Inteli. Cada página abaixo é um notebook executado, com o código visível e todas as saídas. Os números vêm de <code>outputs/results.json</code>; funciona sem internet.</p></div></header>
-<main><div class="wrap">
-<p class="nota"><strong>Por onde começar:</strong> 18 (o modelo vale fora do tempo?), 17 (o que fazer com o score e quanto rende) e 19 (vale trocar o modelo?). Os notebooks marcados como substituídos ficam por rastreabilidade: os números vigentes estão nos 17 a 19.
-Documentação do modelo: <code>docs/MODEL_CARD.md</code>.</p>
+<title>Notebooks da S10 · Vitaliza</title><style>{fontes_css()}{CSS_BASE}{CSS_INDICE}</style></head>
+<body class="sem-toc"><header class="folio"><div class="in">{logo_svg()}<span>Notebooks</span><span class="ctx">Grupo 12 · S10</span></div></header>
+<div class="wrap"><main>
+<div class="olho">Entrega final · Tecnologia</div>
+<h1>Os notebooks, executados</h1>
+<p class="lead">Cada página é um notebook com o <strong>código visível e todas as saídas</strong>. Os números vêm de <code>outputs/results.json</code>; abre sem internet.</p>
+<p><strong>Por onde começar:</strong> o 18 (o modelo vale fora do tempo?), o 17 (o que fazer com o score e quanto rende) e o 19 (vale trocar o modelo?). Os marcados como substituídos ficam por rastreabilidade: os números vigentes estão nos 17 a 19. A documentação do modelo é o <code>docs/MODEL_CARD.md</code>.</p>
 {''.join(blocos)}
-</div></main></body></html>"""
+<footer>Grupo 12 · MBA em IA e Dados · Inteli · S10</footer></main></div></body></html>"""
 
 
 def main() -> int:

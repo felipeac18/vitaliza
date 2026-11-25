@@ -180,6 +180,10 @@ function render({ model, el }) {
   function legenda(lab, id) {
     const nomes = { ...T.grupos, ...((T.grupos_por_passo || {})[id] || {}) };
     legEl.innerHTML = "";
+    if (id === "score") { // a cor é o risco: legenda em degradê, do menor ao maior score
+      legEl.innerHTML = `<div class="vzp-grad"><i></i><span><em>${T.escala_menor || "menor risco"}</em><em>${T.escala_maior || "maior risco"}</em></span></div>`;
+      return;
+    }
     lab.forEach((l) => {
       const amostra = corDe(id, l.g === "todos" ? 0 : { contato: BIT.contatar, fora: 0, e1: BIT.contatar | BIT.acima_t, teste: BIT.contatar | BIT.teste,
         padrao: BIT.contatar, r4: BIT.contatar | BIT.r4, holdout: BIT.holdout, silencio: BIT.silencio, r: BIT.r, rc: BIT.r | BIT.rc, pnc: BIT.nao | BIT.pnc, nao: BIT.nao }[l.g] || 0, 100, 5);

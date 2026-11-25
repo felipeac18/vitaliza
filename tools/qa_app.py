@@ -13,12 +13,15 @@ from playwright.sync_api import sync_playwright
 ABAS = ["1 · Carteira", "2 · Ficha do cliente", "3 · O corte", "4 · O modelo", "5 · ROI"]
 
 
+LARG = {"w": 1440}
+
+
 def inteira(pg, caminho, alt=4600):
     """O marimo rola dentro de um contêiner: para capturar a aba inteira, aumenta a janela por um instante."""
-    pg.set_viewport_size({"width": 1440, "height": alt})
+    pg.set_viewport_size({"width": LARG["w"], "height": alt})
     pg.wait_for_timeout(500)
     pg.screenshot(path=str(caminho))
-    pg.set_viewport_size({"width": 1440, "height": 900})
+    pg.set_viewport_size({"width": LARG["w"], "height": 900})
     pg.wait_for_timeout(300)
 
 
@@ -26,6 +29,7 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
     ap.add_argument("--url", default="http://localhost:2718")
+    ap.add_argument("--largura", type=int, default=1440)
     ap.add_argument("--saida", default=str(Path(__file__).resolve().parents[1] / "outputs" / "qa_app"))
     a = ap.parse_args()
     out = Path(a.saida)
@@ -33,7 +37,8 @@ def main():
     erros, tempos = [], {}
     with sync_playwright() as p:
         b = p.chromium.launch()
-        pg = b.new_page(viewport={"width": 1440, "height": 900})
+        LARG["w"] = a.largura
+        pg = b.new_page(viewport={"width": a.largura, "height": 900})
         pg.on("console", lambda m: erros.append(f"console.{m.type}: {m.text}") if m.type == "error" else None)
         pg.on("pageerror", lambda e: erros.append(f"pageerror: {e}"))
         t0 = time.perf_counter()
@@ -57,12 +62,24 @@ def main():
             pg.screenshot(path=str(out / f"0{i}_{nome.split('·')[1].strip().replace(' ', '_')}_topo.png"))
             inteira(pg, out / f"0{i}_{nome.split('·')[1].strip().replace(' ', '_')}_inteira.png")
             if nome == ABAS[1]:
-                for rot in ("C2", "C3", "Outro"):
-                    pg.get_by_text(rot, exact=False).first.click()
+                for rot in ("C2", "C3"):  # troca de cliente-fio
+                    pg.get_by_role("button", name=rot).first.click()
                     pg.wait_for_timeout(1800)
                     inteira(pg, out / f"02_ficha_{rot}.png")
-                pg.get_by_text("C1", exact=False).first.click()
-                pg.wait_for_timeout(1500)
+                pg.get_by_role("button", name="Outro cliente").first.click()  # "Outro" sem escolha: não mostra ninguém
+                pg.wait_for_timeout(1200)
+                assert pg.locator(".vz-fgrid").count() == 0, "Outro cliente sem escolha não pode mostrar a ficha de outro cliente"
+                pg.get_by_placeholder("Buscar por id").fill("rotina")
+                pg.wait_for_timeout(600)
+                inteira(pg, out / "02_ficha_Outro_busca.png", 1700)
+                pg.get_by_role("button", name="Próxima").first.click()
+                pg.locator(".vzl tbody tr").first.click()  # escolhe um da lista
+                pg.wait_for_selector(".vz-fgrid", timeout=10000)
+                pg.wait_for_timeout(1200)
+                inteira(pg, out / "02_ficha_Outro_escolhido.png")
+                pg.get_by_role("button", name="C1").first.click()
+                pg.wait_for_selector(".vz-fgrid", timeout=10000)
+                pg.wait_for_timeout(1200)
                 t1 = time.perf_counter()
                 pg.get_by_role("button", name="Gerar ao vivo com este prompt").click()
                 pg.wait_for_selector("text=Modo demo", timeout=10000)

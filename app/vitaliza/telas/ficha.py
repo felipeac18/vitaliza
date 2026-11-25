@@ -63,41 +63,26 @@ _ASSOCIACAO = {"x_posts_3m", "x_pct_ar_livre", "x_treinos_3m", "x_minutos_mes", 
 
 # ---------------------------------------------------------------- seleção do cliente
 def seletor(D):
-    """Clientes-fio em destaque, busca por id e tabela. Devolve (fio, busca, tabela, vista)."""
-    papeis = {"cupom": "recebe o cupom", "só desafio": "só o desafio", "silêncio": "fica em silêncio"}
-    opcoes = {f'C{i + 1} · {papeis.get(f["papel"], f["papel"])} ({f["persona"]})': f["user_id"] for i, f in enumerate(D.FIO)}
-    opcoes["Outro cliente (busque ou escolha na tabela)"] = ""
-    fio = mo.ui.radio(opcoes, value=next(iter(opcoes)), inline=True, label="")
-    busca = mo.ui.text(placeholder="id do cliente, ex.: " + D.FIO[0]["user_id"], label="Buscar por id", full_width=False)
-    com = {u for u, v in D.MSG.items() if v}
-    c = D.CART[D.CART["acao"] == "contatar"].assign(_m=lambda x: x.user_id.isin(com)).sort_values(["_m", "p_churn"], ascending=[False, False]).head(300)
-    t = c.assign(Cliente=c.user_id, Segmento=c.segmento_nome, Persona=c.persona, Canal=c.canal.map(lambda x: CANAL_ROT.get(x, x)),
-                 Oferta=c.oferta, Risco=c.p_churn.map(lambda v: pct(v, 0)), Mensagem=c._m.map({True: "pré-gerada", False: "template"}))
-    tabela = mo.ui.table(t[["Cliente", "Segmento", "Persona", "Canal", "Oferta", "Risco", "Mensagem"]].reset_index(drop=True), selection="single",
-                         page_size=5, show_column_summaries=False, show_data_types=False, show_download=False, label="")
+    """Seletor do cliente: os clientes-fio em destaque e a busca (widget em pt-BR). Devolve (lista, vista)."""
+    from vitaliza import widgets
+    lista = mo.ui.anywidget(widgets.clientes(D))
     vista = mo.vstack([
         mo.Html(pergunta(2, "Por que este cliente e o que dizer?",
                          "O modelo roda aqui, ao vivo, sobre o cliente escolhido: mostra o risco, o motivo, a decisão da regra e o prompt que vai para a IA.")
-                + '<div class="vz-lbl" style="margin:6px 0 4px">Escolha um cliente</div>'),
-        mo.hstack([fio, busca], justify="start", wrap=True, gap=1.2),
-        mo.accordion({"Ver a lista de clientes (300 maiores riscos com mensagem pronta primeiro)": tabela}),
+                + '<div class="vz-lbl" style="margin:6px 0 10px">Escolha um cliente</div>'),
+        lista,
     ], gap=0.5)
-    return fio, busca, tabela, vista
+    return lista, vista
 
 
-def resolver(D, fio, busca, tabela):
-    """Id do cliente: busca por id > tabela (se 'Outro') > cliente-fio escolhido."""
-    b = (busca.value or "").strip()
-    if b and D.cliente(b) is not None:
-        return b, None
-    if b:
-        return None, f'Não achei "{esc(b)}" na carteira de 30/09. Confira o id (começa com u_) ou escolha um cliente acima.'
-    if fio.value:
-        return fio.value, None
-    sel = tabela.value
-    if sel is not None and len(sel):
-        return str(sel["Cliente"].iloc[0]), None
-    return None, None  # "Outro cliente" sem escolha: não mostra ninguém
+def resolver(D, lista):
+    """Id do cliente escolhido; sem escolha (ou id inexistente) devolve (None, aviso) e a tela não mostra ninguém."""
+    sel = str((lista.value or {}).get("selecionado") or "").strip()
+    if not sel:
+        return None, None
+    if D.cliente(sel) is None:
+        return None, f'Não achei "{esc(sel)}" na carteira de 30/09. Confira o id (começa com u_) ou escolha outro cliente.'
+    return sel, None
 
 
 def sliders(D, user_id):
@@ -326,7 +311,7 @@ def detalhe(D, ctx, aviso_busca, ao_vivo, botao, sims, n_gerado):
     sim = mo.accordion({"Simule: mude o comportamento e o modelo re-pontua ao vivo (o prompt acompanha)": sims}) if tem_p else mo.Html("")
     g2 = D.R.get("genai_v2")
     lote = (f' Pré-geração v2: {num(g2["n_mensagens"])} mensagens para {num(g2["n_clientes"])} clientes (todo o teste do cupom, os testes de CS e WhatsApp e uma amostra da cobertura): '
-            f'{pct(g2["aprovacao_1a"], 0)} aprovadas na 1ª tentativa, {pct(g2["revisar_humano"], 1)} para revisão humana, {brl(g2["custo_por_mil_brl"], 2)} por mil mensagens. '
+            f'{pct(g2["aprovacao_1a"], 0)} aprovadas na 1ª tentativa, {pct(g2["revisar_humano"], 1)} para revisão humana, US$ {dec(g2["custo_por_mil_usd"], 2)} por mil mensagens (≈ {brl(g2["custo_por_mil_brl"], 2)}). '
             "Os demais clientes veem o modelo de mensagem do segmento." if g2 else "")
     rodape = fonte("O score vem do LightGBM de produção rodando neste app (árvores + calibração de Platt); a regra escolhe canal e oferta; a IA só escreve. "
                    "Segmento, score e fatores orientam o tom e nunca aparecem no texto. “Ana” é só exemplo: o texto usa o placeholder {nome}." + lote)

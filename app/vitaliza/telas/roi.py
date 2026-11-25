@@ -77,7 +77,7 @@ def _cenarios(roi):
                      f'<div class="vz-kv"><span>Saídas evitadas</span><b>{num(c["saidas_evitadas_60d"])}</b></div><div class="vz-kv"><span>Retidos</span><b>{num(c["retidos_persistentes"])}</b></div>'
                      f'<div class="vz-kv"><span>Custo por retido</span><b>{brl(c["custo_por_retido_caixa_brl"], 2)}</b></div>'
                      f'<div class="vz-kv"><span>Caixa em 12 meses</span><b>{brl_mil(c["caixa_12m_brl"])}</b></div>'
-                     f'<div class="vz-kv"><span>Reversão do desafio (mensal)</span><b>{dec(-up * 100, 1)} p.p.</b></div></div>')
+                     f'<div class="vz-kv"><span>Reversão (mensal)</span><b>{dec(-up * 100, 1)} p.p.</b></div></div>')
     return (f'<div class="vz-cens">{"".join(cards)}</div><p class="vz-lead">Os três cenários mudam <b>só a reversão</b> (o uplift de agosto no IC de 95%): decisão, custos e premissas ficam fixos.</p>')
 
 
@@ -132,7 +132,7 @@ def vista(D):
     g2 = R.get("genai_v2")
     if g2:  # custo medido na pré-geração v2 (3 mil mensagens reais) projetado para as mensagens de um ciclo
         por_ciclo = ia["n_mensagens"] / 1000 * g2["custo_por_mil_brl"]
-        medido = (f'<div><div class="vz-lbl">Medido: custo por mil mensagens</div><div class="vz-cen-n">{brl(g2["custo_por_mil_brl"], 2)}</div>'
+        medido = (f'<div><div class="vz-lbl">Medido: custo por mil mensagens</div><div class="vz-cen-n">US$ {dec(g2["custo_por_mil_usd"], 2)}<small style="font:600 17px var(--vz-f);color:var(--vz-muted)"> ≈ {brl(g2["custo_por_mil_brl"], 2)}</small></div>'
                   f'<div class="vz-k-s">{num(g2["n_mensagens"])} mensagens reais, US$ {dec(g2["custo_total_usd"], 2)} no total: texto com {g2["modelo_texto"].split("/")[-1]} e verificação com '
                   f'{g2["verificador"].split(" (")[0].split("/")[-1]}; {pct(g2["aprovacao_1a"], 0)} aprovadas na 1ª tentativa.</div></div>'
                   f'<div><div class="vz-lbl">Se escrevêssemos todas as mensagens de um ciclo</div><div class="vz-cen-n">{brl(por_ciclo)}</div>'

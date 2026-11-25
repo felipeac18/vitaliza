@@ -374,7 +374,7 @@ fig_pr = alt.layer(be_rule, pr_ch).properties(width=360, height=320, title=alt.T
     "No topo do mensal, a precisão fica acima do break-even do cupom",
     subtitle=["Linha vermelha: precisão de break-even do cupom · cada ponto é um percentil do P1"]))
 viz.save_svg(fig_pr, "18_precisao_recall_dobras")
-alt.hconcat(fig_roc, fig_pr)
+alt.hconcat(fig_roc, fig_pr).resolve_scale(color="independent", strokeDash="independent")
 
 # %%
 V_P1 = TH["valor_reter"]["P1_mix_brl"]

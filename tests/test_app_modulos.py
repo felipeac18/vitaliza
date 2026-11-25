@@ -221,13 +221,21 @@ def test_ficha_do_r_contatado_mostra_a_mensagem_do_religamento_e_holdout_nao_cal
 
 
 def test_resolver_outro_sem_escolha_nao_mostra_o_cliente_1(app):
-    class W:  # radio, texto e tabela falsos
-        def __init__(self, v):
-            self.value = v
-    uid, aviso = app.ficha.resolver(app.D, W(""), W(""), W(None))
-    assert uid is None
-    uid, aviso = app.ficha.resolver(app.D, W(""), W("u_inexistente"), W(None))
+    class W:  # seletor falso: só `.value` (dict de traits)
+        def __init__(self, sel):
+            self.value = {"selecionado": sel}
+    uid, aviso = app.ficha.resolver(app.D, W(""))
+    assert uid is None and aviso is None
+    uid, aviso = app.ficha.resolver(app.D, W("u_inexistente"))
     assert uid is None and "Não achei" in aviso
+    uid, aviso = app.ficha.resolver(app.D, W(app.D.FIO[1]["user_id"]))
+    assert uid == app.D.FIO[1]["user_id"] and aviso is None
+
+
+def test_seletor_de_clientes_tem_os_fio_e_a_lista(app):
+    w = app.widgets.clientes(app.D)
+    assert [f["id"] for f in w.dados["fio"]] == [f["user_id"] for f in app.D.FIO] and w.selecionado == app.D.FIO[0]["user_id"]
+    assert 3000 <= len(w.dados["linhas"]) <= 3500 and all(len(l) == 8 for l in w.dados["linhas"][:50])
 
 
 def test_textos_em_portugues_simples(app):
@@ -250,3 +258,10 @@ def test_prompt_usa_o_rotulo_fatores_de_comportamento_e_momento(app):
     assert "fatores_comportamento_e_momento" in enviado and "fatores_comportamento" not in enviado
     html = app.prompt.html_blocos(pr, {})
     assert "fatores_comportamento_e_momento" in html and "momento da assinatura" in html
+
+
+def test_ficha_nao_quebra_para_cliente_com_texto_padrao_pre_gerado(app):
+    ids = [u for u, vs in app.D.MSG.items() if any(json.loads(v).get("tom") == "template seguro" for v in vs)]
+    assert ids, "sem cliente com template seguro no lote"
+    for uid in ids[:5]:
+        assert _ctx(app, uid)["pr"] is not None

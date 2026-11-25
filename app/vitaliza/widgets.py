@@ -35,6 +35,27 @@ class Palco3D(anywidget.AnyWidget):
     autoplay = traitlets.Bool(False).tag(sync=True)
 
 
+class Clientes(anywidget.AnyWidget):
+    """Seletor de cliente em pt-BR: os clientes-fio em destaque e, em "Outro cliente", busca e lista paginada (`js/clientes.js`)."""
+    _esm = JS / "clientes.js"
+    _css = JS / "clientes.css"
+    dados = traitlets.Dict().tag(sync=True)
+    selecionado = traitlets.Unicode("").tag(sync=True)
+    outro = traitlets.Bool(False).tag(sync=True)
+
+
+def clientes(D, n_linhas: int = 3500) -> Clientes:
+    """Seletor com os clientes-fio e até `n_linhas` clientes (todos com mensagem pré-gerada primeiro, depois os de maior risco)."""
+    from vitaliza.componentes import CANAL_ROT
+    papeis = {"cupom": "recebe o cupom", "só desafio": "só o desafio", "silêncio": "fica em silêncio"}
+    fio = [{"id": f["user_id"], "rotulo": f'C{i + 1} · {papeis.get(f["papel"], f["papel"])}', "sub": f["persona"].lower()} for i, f in enumerate(D.FIO)]
+    c = D.CART.assign(tem_msg=D.CART["user_id"].isin(set(D.MSG)))
+    c = c.sort_values(["tem_msg", "p_churn"], ascending=[False, False]).head(n_linhas)
+    linhas = [[r.user_id, r.segmento_nome, r.persona, CANAL_ROT.get(r.canal, r.canal), str(r.oferta).replace("nenhuma", "—"), r.acao,
+               None if r.p_churn != r.p_churn else int(round(r.p_churn * 100)), int(r.tem_msg)] for r in c.itertuples()]
+    return Clientes(dados={"fio": fio, "linhas": linhas}, selecionado=D.FIO[0]["user_id"])
+
+
 class Corte(anywidget.AnyWidget):
     """Slider do corte do cupom: precisão, recall, % acima, matriz (pessoas e R$) e lucro, tudo no navegador."""
     _esm = JS / "corte.js"

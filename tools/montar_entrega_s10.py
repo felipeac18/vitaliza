@@ -16,7 +16,10 @@ import shutil
 import subprocess
 from pathlib import Path
 
-import markdown
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from doc_editorial import pagina_md  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[1]
 DESTINO_PADRAO = REPO.parents[1] / "Entregaveis Semana 10"
@@ -36,34 +39,36 @@ def _fonte(nome: str) -> str:
     return base64.b64encode(dados).decode()
 
 
+def _kpis_model_card() -> list[dict]:
+    """Números em destaque do topo do model card: todos lidos de results.json."""
+    import json
+    d = json.loads((REPO / "outputs" / "results.json").read_text(encoding="utf-8"))
+    pt = lambda x, k=1: f"{x * 100:.{k}f}%".replace(".", ",")
+    n3 = lambda x: f"{x:.3f}".replace(".", ",")
+    auc, ic = d["validacao"]["agregado"]["lgbm"]["auc"], d["validacao"]["agregado"]["lgbm"]["auc_ic"]
+    pc = d["validacao"]["precisao_cupom"]
+    return [
+        {"v": n3(auc), "t": "AUC agregado, 3 dobras", "ic": f"IC95% {n3(ic[0])} a {n3(ic[1])}"},
+        {"v": pt(pc["manchete"]), "t": "Precisão do cupom", "ic": f"break-even {pt(pc['break_even'])}"},
+        {"v": pt(d["validacao"]["shap_agrupado"]["participacao"]["carteira_30_09"]["calendário"], 0), "t": "Do peso é calendário",
+         "ic": "diz quando, não por quê"},
+        {"v": f"+{d['canonicos']['vies_calibracao']['manchete_pp']:.1f}".replace(".", ","), "t": "p.p. de viés de calibração",
+         "ic": "gatilho em 2,0 p.p."},
+    ]
+
+
 def model_card_html(destino: Path) -> None:
     md_html((REPO / "docs" / "MODEL_CARD.md"), destino / "Vitaliza_Model_Card.html",
-            "Vitaliza · Model card", "Vitaliza · Trilha de Tecnologia · S10")
+            "Vitaliza · Model card", "Vitaliza · Trilha de Tecnologia · S10", secao="Model card", kpis=_kpis_model_card(),
+            olho="Model card · risco de churn")
 
 
-def md_html(origem: Path, alvo: Path, titulo: str, topo: str, links: dict[str, str] | None = None) -> None:
+def md_html(origem: Path, alvo: Path, titulo: str, topo: str, links: dict[str, str] | None = None, secao: str = "",
+            kpis: list[dict] | None = None, olho: str = "") -> None:
     md = origem.read_text(encoding="utf-8")
     for de, para in (links or {}).items():
         md = md.replace(de, para)
-    corpo = markdown.markdown(md, extensions=["tables", "fenced_code", "toc", "sane_lists"])
-    css = f"""
-@font-face{{font-family:Archivo;src:url(data:font/ttf;base64,{_fonte('Archivo-Regular.ttf')});font-weight:400}}
-@font-face{{font-family:Archivo;src:url(data:font/ttf;base64,{_fonte('Archivo-Bold.ttf')});font-weight:700}}
-:root{{--ink:#0D1B2A;--muted:#4A5A68;--line:#DCE3DF;--surface:#F5F8F6;--vital:#007653;--soft:#D6F6E9}}
-body{{margin:0;background:var(--surface);color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif}}
-main{{max-width:880px;margin:0 auto;padding:56px 32px 96px;background:#fff;box-shadow:0 0 0 1px var(--line)}}
-h1{{font-size:34px;line-height:1.15;margin:0 0 8px}} h2{{font-size:24px;margin:48px 0 12px;padding-top:16px;border-top:2px solid var(--soft)}}
-h3{{font-size:18px;margin:28px 0 8px}} a{{color:var(--vital)}} p,li{{max-width:76ch}}
-table{{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}} th,td{{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}}
-th{{background:var(--surface);font-weight:700}} code{{font-size:13px;background:var(--surface);padding:1px 4px;border-radius:4px}}
-pre{{background:var(--surface);padding:12px;overflow:auto;border-radius:8px}} blockquote{{margin:16px 0;padding:8px 16px;border-left:4px solid var(--vital);background:var(--soft)}}
-.topo{{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--vital);font-weight:700;margin-bottom:12px}}
-"""
-    html = f"""<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>{titulo}</title>
-<style>{css}</style></head><body><main><div class="topo">{topo}</div>
-{corpo}</main></body></html>"""
-    alvo.write_text(html, encoding="utf-8")
+    alvo.write_text(pagina_md(md, titulo, topo, secao, kpis, olho), encoding="utf-8")
 
 
 def leia_me_html(raiz: Path) -> None:

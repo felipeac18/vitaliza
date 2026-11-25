@@ -20,13 +20,10 @@ def icone(nome, cor=None, tam=20):
 
 
 def cabecalho(logo_svg: str, subtitulo: str, selos: list[str]) -> str:
-    """Barra de marca (Asfalto) com o lockup reverso, o nome do app e selos de versão."""
+    """Fólio do app: marca (lockup colorido), nome, subtítulo em mono e selos de versão (fio de tinta embaixo)."""
     pills = "".join(f'<span class="vz-pill">{s}</span>' for s in selos)
-    return (f'<header class="vz-top"><div class="vz-top-in"><div class="vz-logo">{logo_svg}</div>'
-            f'<div class="vz-top-t"><b>Motor de retenção</b><span>{subtitulo}</span></div><div class="vz-pills">{pills}</div></div>'
-            '<svg class="vz-rota" viewBox="0 0 420 70" preserveAspectRatio="none" aria-hidden="true"><path d="M6 56 C 90 56, 110 14, 190 20 S 300 62, 410 12" '
-            f'fill="none" stroke="{C["vital"]}" stroke-width="7" stroke-linecap="round" opacity=".55"/><circle cx="6" cy="56" r="6" fill="{C["pulso"]}"/>'
-            '<circle cx="410" cy="12" r="6.5" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/></svg></header>')
+    return (f'<header class="vz-top"><div class="vz-logo">{logo_svg}</div>'
+            f'<div class="vz-top-t"><b>Motor de retenção</b><span>{subtitulo}</span></div><div class="vz-pills">{pills}</div></header>')
 
 
 def pergunta(n: int, titulo: str, sub: str) -> str:

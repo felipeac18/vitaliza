@@ -30,3 +30,6 @@
 .vzp-it i { width: 11px; height: 11px; border-radius: 3px; background: var(--c); }
 .vzp-it i.anel { background: transparent; border: 1.5px solid var(--c); }
 @media (prefers-reduced-motion: reduce) { .vzp-rot { transition: none; opacity: 1; transform: none; } }
+.vzp-grad { grid-column: 1 / -1; display: grid; gap: 6px; }
+.vzp-grad i { display: block; height: 10px; border-radius: 5px; background: linear-gradient(90deg, #3F566A, #58748B, #7F93A3, #C7A79F, #FF9E8E, #FF7563); }
+.vzp-grad span { display: flex; justify-content: space-between; font: 400 12px "JetBrains Mono", ui-monospace, monospace; color: #A9B8C4; letter-spacing: .04em; }

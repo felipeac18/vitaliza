@@ -35,7 +35,7 @@ def faixa_de(p, publico, D):
 def tom_padrao(persona, oferta, versoes):
     """Tom da mensagem pré-gerada (a regra escolhe pelo Jev); sem mensagem, a primeira variante compatível."""
     for v in versoes:
-        if v.get("tom"):
+        if v.get("tom") in M.VARIANTES.get(persona, {}):  # o texto-padrão ("template seguro") não tem variante de tom
             return v["tom"]
     return next(iter(M.variantes_compativeis(persona, oferta)))
 

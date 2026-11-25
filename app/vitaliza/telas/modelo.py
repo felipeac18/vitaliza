@@ -39,24 +39,33 @@ def _auc_dobras(V):
 
 
 def _roc(V):
-    """Três ROCs (uma por dobra): a curva é traçada do corte mais rígido ao mais frouxo; a diagonal é o acaso."""
+    """Três ROCs (uma por dobra, mesmo tamanho): a curva é traçada do corte mais rígido ao mais frouxo; a diagonal é o acaso."""
     por = {(r["dobra"], r["modelo"]): r for r in V["roc"]}
+    W, H, l, t, r_, b = 230, 214, 40, 10, 10, 40
+    pw, ph = W - l - r_, H - t - b
+    P = lambda x, y: f"{l + x * pw:.1f},{t + (1 - y) * ph:.1f}"  # noqa: E731
     out = []
     for cod in "ABC":
-        s = 190
-        P = lambda x, y: f"{34 + x * (s - 44):.1f},{10 + (1 - y) * (s - 44):.1f}"
-        svg = [f'<svg viewBox="0 0 {s} {s}" class="vz-svg roc" role="img" aria-label="Curva ROC da dobra {cod}">',
-               f'<rect class="fr" x="34" y="10" width="{s - 44}" height="{s - 44}"/><line class="dg" x1="34" y1="{s - 34}" x2="{s - 10}" y2="10"/>']
+        svg = [f'<svg viewBox="0 0 {W} {H}" class="vz-svg roc" role="img" aria-label="Curva ROC, {dobra_rot(V, cod)}">',
+               f'<rect class="fr" x="{l}" y="{t}" width="{pw}" height="{ph}"/>']
+        for v in (0, 0.25, 0.5, 0.75, 1):
+            x, y = l + v * pw, t + (1 - v) * ph
+            svg.append(f'<line class="g" x1="{l}" x2="{l + pw}" y1="{y:.1f}" y2="{y:.1f}"/><text x="{l - 6}" y="{y + 3:.1f}" text-anchor="end">{dec(v, 2)}</text>'
+                       f'<text x="{x:.1f}" y="{t + ph + 14}" text-anchor="middle">{dec(v, 2)}</text>')
+        svg.append(f'<line class="dg" x1="{l}" y1="{t + ph}" x2="{l + pw}" y2="{t}"/>')
         for k, (m, cor) in enumerate([("calendario", "#8A939C"), ("lgbm", "#0D1B2A")]):
             r = por.get((cod, m))
             if not r:
                 continue
             pts = " ".join(P(x, y) for x, y in zip(r["fpr"], r["tpr"]))
             svg.append(f'<polyline class="tr" pathLength="1" style="--d:{0.5 * k:.1f}s" points="{pts}" fill="none" stroke="{cor}" stroke-width="2.4"/>')
-        svg.append(f'<text x="{s / 2 + 12}" y="{s - 4}" text-anchor="middle" class="ax">falsos positivos →</text><text x="10" y="{s / 2 - 8}" class="ax" transform="rotate(-90 10 {s / 2 - 8})" text-anchor="middle">saídas pegas →</text></svg>')
+        svg.append(f'<text x="{l + pw / 2}" y="{H - 6}" text-anchor="middle" class="tit">falsos positivos (quem ficaria e foi marcado)</text>'
+                   f'<text transform="translate(9 {t + ph / 2}) rotate(-90)" text-anchor="middle" class="tit">saídas pegas (recall)</text></svg>')
         a_l, a_c = por.get((cod, "lgbm"), {}).get("auc"), por.get((cod, "calendario"), {}).get("auc")
-        out.append(f'<figure><figcaption><b>{dobra_rot(V, cod).capitalize()}</b> · AUC {dec(a_l, 3) if a_l else "—"} (calendário {dec(a_c, 3) if a_c else "—"})</figcaption>{"".join(svg)}</figure>')
-    return f'<div class="vz-roc">{"".join(out)}</div>'
+        out.append(f'<figure><figcaption>{dobra_rot(V, cod).capitalize()}<small>AUC {dec(a_l, 3) if a_l else "—"} · só calendário {dec(a_c, 3) if a_c else "—"}</small></figcaption>{"".join(svg)}</figure>')
+    leg = ('<div class="vz-leg"><span class="vz-leg-i"><i style="background:#0D1B2A"></i>LightGBM (produção)</span><span class="vz-leg-i"><i style="background:#8A939C"></i>só calendário</span>'
+           '<span class="vz-leg-i"><i style="background:#C43B15"></i>acaso (diagonal)</span></div>')
+    return f'<div class="vz-roc">{"".join(out)}</div>{leg}'
 
 
 def _confusao(V, R_):
