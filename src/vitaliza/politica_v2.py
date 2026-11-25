@@ -28,7 +28,7 @@ from vitaliza import politica as pl
 
 ALFA, PODER = 0.05, 0.80
 Z80_UNI = float(norm.ppf(0.80))  # IC80% unilateral (regra dos gates de valor esperado, experimentos.gates.regra)
-SAIS = {"holdout": "controle", "e1": "cupom", "e2": "whatsapp", "e3": "cs", "e4": "religamento"}  # sais da v1 + E4
+SAIS = {"holdout": "controle", "e1": "cupom", "e2": "whatsapp", "e3": "cs", "e4": "religamento", "e5": "texto"}  # v1 + E4/E5
 CADENCIA_DIAS = 60  # cada cliente elegível recebe o ciclo uma vez a cada 60 dias (decisão 100)
 MESES_POR_CICLO = 2  # a carteira roda em duas metades por hash, uma por mês
 
@@ -341,7 +341,9 @@ def decidir_v2(carteira: pd.DataFrame, c: dict, t_cupom: float, n_topo_cs: int =
        se não couber no saldo, a fração cai ANTES do sorteio);
     5. E3 (high touch): topo `n_topo_cs` da cobertura por score → 50/50 ligação do CS (+ e-mail) × só e-mail;
     6. E2 (mid touch): os `n_topo_wa` seguintes → 50/50 WhatsApp (+ e-mail) × só e-mail;
-    7. E4 (R ativo, fora do holdout): 50/50 e-mail de religamento × nada (ganho = efeito absoluto de agosto × V − custo).
+    7. E4 (R ativo, fora do holdout): 50/50 e-mail de religamento × nada (ganho = efeito absoluto de agosto × V − custo);
+    8. E5 (conteúdo, toda a cobertura): 50/50 texto da IA com o gancho do segmento × template genérico; a oferta e o
+       canal não mudam, só o conteúdo (ganho igual no base [H]).
     O ganho de WhatsApp e CS é zero no base [H] (canais não testados): entram como custo do aprendizado.
     Unidade: UM ciclo de 60 dias da carteira inteira (cada cliente recebe o ciclo uma vez a cada 60 dias; a operação
     roda metade da carteira por mês). Tetos e orçamento mensais ficam folgados: em regime, metade por mês."""
@@ -392,6 +394,8 @@ def decidir_v2(carteira: pd.DataFrame, c: dict, t_cupom: float, n_topo_cs: int =
     acao[b4], camada[b4], oferta[b4], canal[b4] = "contatar", "teste R", "religamento", "e-mail"
     motivo[b4] = "R ativo: e-mail de religamento (E4, 50/50 por hash); testa se a decisão 'deixar ir' se sustenta"
     motivo[pop_e4 & ~b4] = "R ativo: controle do E4 (deixar ir)"
+    # E5 · conteúdo: na cobertura, texto da IA com o gancho do segmento × template genérico (mesma oferta, mesmo canal)
+    e5 = np.where(contato, np.where(u["e5"] < frac_teste, "E5-IA", "E5-template"), "").astype(object)
 
     # 4. E1 — oferta (cupom × desafio) acima de t*
     pop_e1 = contato & (pub == "P1") & (p >= t_cupom)
@@ -445,7 +449,7 @@ def decidir_v2(carteira: pd.DataFrame, c: dict, t_cupom: float, n_topo_cs: int =
         "user_id": d["user_id"], "publico": pub, "plano": d["plano"], "canal_cobranca": d["canal_cobranca"],
         "persona": d.get("persona", pd.Series([None] * n)), "p_churn": d["p_churn"], "percentil_publico": pct,
         "parado": parado, "holdout": holdout, "camada": camada, "acao": acao, "oferta": oferta, "canal": canal,
-        "canal_extra": canal_extra, "e1": e1, "e2": e2, "e3": e3, "e4": e4, "rank_score": rank, "motivo": motivo,
+        "canal_extra": canal_extra, "e1": e1, "e2": e2, "e3": e3, "e4": e4, "e5": e5, "rank_score": rank, "motivo": motivo,
         "valor_retencao_brl": V, "ganho_desafio_brl": np.where(ativo, g_des, np.nan),
         "ganho_cupom_extra_brl": g_cup_extra,
         "ganho_esperado_brl": np.where(contato_total, ganho, 0.0), "custo_brl": custo, "custo_reservado_brl": reservado,
@@ -476,6 +480,7 @@ def resumo_v2(s: pd.DataFrame, c: dict) -> dict:
         "e2": s[s.e2.ne("")].groupby("e2").size().to_dict(),
         "e3": s[s.e3.ne("")].groupby("e3").size().to_dict(),
         "e4": s[s.e4.ne("")].groupby("e4").size().to_dict(),
+        "e5": s[s.e5.ne("")].groupby("e5").size().to_dict(),
         "holdout": int(s["holdout"].sum()),
         "deixar_quieto": int(s["acao"].eq("deixar quieto").sum()),
         "deixar_ir_R": int(s["acao"].eq("deixar ir").sum()),

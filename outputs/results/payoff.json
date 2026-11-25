@@ -4,23 +4,23 @@
   "acoes": [
     {
       "corte": 0.2,
-      "clientes": 845,
-      "percentil_regra_P1": 0.1564929693961952
+      "clientes": 905,
+      "percentil_regra_P1": 0.16559139784946236
     },
     {
       "corte": 0.25,
-      "clientes": 461,
-      "percentil_regra_P1": 0.08552522746071133
+      "clientes": 481,
+      "percentil_regra_P1": 0.08850289495450786
     },
     {
       "corte": 0.3,
-      "clientes": 294,
-      "percentil_regra_P1": 0.05475599669148056
+      "clientes": 283,
+      "percentil_regra_P1": 0.0532671629445823
     },
     {
       "corte": 0.4,
-      "clientes": 182,
-      "percentil_regra_P1": 0.033085194375516956
+      "clientes": 152,
+      "percentil_regra_P1": 0.02795698924731183
     }
   ],
   "estados": [
@@ -272,591 +272,591 @@
     {
       "corte": 0.2,
       "estado": "r baixo · φ 0,25 · Δu ≈ 0",
-      "payoff_brl": -2495.1606350806446
+      "payoff_brl": -2672.3318044354833
     },
     {
       "corte": 0.2,
       "estado": "r baixo · φ 0,25 · Δu ponto",
-      "payoff_brl": 116.68040236031175
+      "payoff_brl": 3.8394779380419095
     },
     {
       "corte": 0.2,
       "estado": "r baixo · φ 0,25 · Δu alto",
-      "payoff_brl": 2741.6364634528977
+      "payoff_brl": 2693.4488100094645
     },
     {
       "corte": 0.2,
       "estado": "r baixo · φ 0,5 · Δu ≈ 0",
-      "payoff_brl": -2495.1606350806446
+      "payoff_brl": -2672.3318044354833
     },
     {
       "corte": 0.2,
       "estado": "r baixo · φ 0,5 · Δu ponto",
-      "payoff_brl": 2728.521439801268
+      "payoff_brl": 2680.010760311567
     },
     {
       "corte": 0.2,
       "estado": "r baixo · φ 0,5 · Δu alto",
-      "payoff_brl": 7978.43356198644
+      "payoff_brl": 8059.229424454412
     },
     {
       "corte": 0.2,
       "estado": "r baixo · φ 1 · Δu ≈ 0",
-      "payoff_brl": -2495.1606350806446
+      "payoff_brl": -2672.3318044354833
     },
     {
       "corte": 0.2,
       "estado": "r baixo · φ 1 · Δu ponto",
-      "payoff_brl": 7952.20351468318
+      "payoff_brl": 8032.353325058617
     },
     {
       "corte": 0.2,
       "estado": "r baixo · φ 1 · Δu alto",
-      "payoff_brl": 18452.027759053526
+      "payoff_brl": 18790.79065334431
     },
     {
       "corte": 0.2,
       "estado": "r clique · φ 0,25 · Δu ≈ 0",
-      "payoff_brl": -4990.321270161289
+      "payoff_brl": -5344.6636088709665
     },
     {
       "corte": 0.2,
       "estado": "r clique · φ 0,25 · Δu ponto",
-      "payoff_brl": -2378.480232720333
+      "payoff_brl": -2668.4923264974414
     },
     {
       "corte": 0.2,
       "estado": "r clique · φ 0,25 · Δu alto",
-      "payoff_brl": 246.4758283722531
+      "payoff_brl": 21.11700557398126
     },
     {
       "corte": 0.2,
       "estado": "r clique · φ 0,5 · Δu ≈ 0",
-      "payoff_brl": -4990.321270161289
+      "payoff_brl": -5344.6636088709665
     },
     {
       "corte": 0.2,
       "estado": "r clique · φ 0,5 · Δu ponto",
-      "payoff_brl": 233.3608047206235
+      "payoff_brl": 7.678955876083819
     },
     {
       "corte": 0.2,
       "estado": "r clique · φ 0,5 · Δu alto",
-      "payoff_brl": 5483.272926905795
+      "payoff_brl": 5386.897620018929
     },
     {
       "corte": 0.2,
       "estado": "r clique · φ 1 · Δu ≈ 0",
-      "payoff_brl": -4990.321270161289
+      "payoff_brl": -5344.6636088709665
     },
     {
       "corte": 0.2,
       "estado": "r clique · φ 1 · Δu ponto",
-      "payoff_brl": 5457.042879602536
+      "payoff_brl": 5360.021520623134
     },
     {
       "corte": 0.2,
       "estado": "r clique · φ 1 · Δu alto",
-      "payoff_brl": 15956.86712397288
+      "payoff_brl": 16118.458848908824
     },
     {
       "corte": 0.2,
       "estado": "r alto · φ 0,25 · Δu ≈ 0",
-      "payoff_brl": -9980.642540322578
+      "payoff_brl": -10689.327217741933
     },
     {
       "corte": 0.2,
       "estado": "r alto · φ 0,25 · Δu ponto",
-      "payoff_brl": -7368.801502881623
+      "payoff_brl": -8013.155935368408
     },
     {
       "corte": 0.2,
       "estado": "r alto · φ 0,25 · Δu alto",
-      "payoff_brl": -4743.845441789036
+      "payoff_brl": -5323.546603296985
     },
     {
       "corte": 0.2,
       "estado": "r alto · φ 0,5 · Δu ≈ 0",
-      "payoff_brl": -9980.642540322578
+      "payoff_brl": -10689.327217741933
     },
     {
       "corte": 0.2,
       "estado": "r alto · φ 0,5 · Δu ponto",
-      "payoff_brl": -4756.960465440666
+      "payoff_brl": -5336.984652994883
     },
     {
       "corte": 0.2,
       "estado": "r alto · φ 0,5 · Δu alto",
-      "payoff_brl": 492.9516567445062
+      "payoff_brl": 42.23401114796252
     },
     {
       "corte": 0.2,
       "estado": "r alto · φ 1 · Δu ≈ 0",
-      "payoff_brl": -9980.642540322578
+      "payoff_brl": -10689.327217741933
     },
     {
       "corte": 0.2,
       "estado": "r alto · φ 1 · Δu ponto",
-      "payoff_brl": 466.721609441247
+      "payoff_brl": 15.357911752167638
     },
     {
       "corte": 0.2,
       "estado": "r alto · φ 1 · Δu alto",
-      "payoff_brl": 10966.54585381159
+      "payoff_brl": 10773.795240037858
     },
     {
       "corte": 0.25,
       "estado": "r baixo · φ 0,25 · Δu ≈ 0",
-      "payoff_brl": -1361.265151209677
+      "payoff_brl": -1420.3222076612901
     },
     {
       "corte": 0.25,
       "estado": "r baixo · φ 0,25 · Δu ponto",
-      "payoff_brl": 398.14455300667964
+      "payoff_brl": 322.95057884974176
     },
     {
       "corte": 0.25,
       "estado": "r baixo · φ 0,25 · Δu alto",
-      "payoff_brl": 2166.3889066342854
+      "payoff_brl": 2074.9769853164257
     },
     {
       "corte": 0.25,
       "estado": "r baixo · φ 0,5 · Δu ≈ 0",
-      "payoff_brl": -1361.265151209677
+      "payoff_brl": -1420.3222076612901
     },
     {
       "corte": 0.25,
       "estado": "r baixo · φ 0,5 · Δu ponto",
-      "payoff_brl": 2157.554257223036
+      "payoff_brl": 2066.2233653607736
     },
     {
       "corte": 0.25,
       "estado": "r baixo · φ 0,5 · Δu alto",
-      "payoff_brl": 5694.042964478248
+      "payoff_brl": 5570.276178294142
     },
     {
       "corte": 0.25,
       "estado": "r baixo · φ 1 · Δu ≈ 0",
-      "payoff_brl": -1361.265151209677
+      "payoff_brl": -1420.3222076612901
     },
     {
       "corte": 0.25,
       "estado": "r baixo · φ 1 · Δu ponto",
-      "payoff_brl": 5676.373665655749
+      "payoff_brl": 5552.768938382837
     },
     {
       "corte": 0.25,
       "estado": "r baixo · φ 1 · Δu alto",
-      "payoff_brl": 12749.351080166174
+      "payoff_brl": 12560.874564249574
     },
     {
       "corte": 0.25,
       "estado": "r clique · φ 0,25 · Δu ≈ 0",
-      "payoff_brl": -2722.530302419354
+      "payoff_brl": -2840.6444153225802
     },
     {
       "corte": 0.25,
       "estado": "r clique · φ 0,25 · Δu ponto",
-      "payoff_brl": -963.1205982029974
+      "payoff_brl": -1097.3716288115484
     },
     {
       "corte": 0.25,
       "estado": "r clique · φ 0,25 · Δu alto",
-      "payoff_brl": 805.1237554246086
+      "payoff_brl": 654.6547776551356
     },
     {
       "corte": 0.25,
       "estado": "r clique · φ 0,5 · Δu ≈ 0",
-      "payoff_brl": -2722.530302419354
+      "payoff_brl": -2840.6444153225802
     },
     {
       "corte": 0.25,
       "estado": "r clique · φ 0,5 · Δu ponto",
-      "payoff_brl": 796.2891060133593
+      "payoff_brl": 645.9011576994835
     },
     {
       "corte": 0.25,
       "estado": "r clique · φ 0,5 · Δu alto",
-      "payoff_brl": 4332.777813268571
+      "payoff_brl": 4149.953970632851
     },
     {
       "corte": 0.25,
       "estado": "r clique · φ 1 · Δu ≈ 0",
-      "payoff_brl": -2722.530302419354
+      "payoff_brl": -2840.6444153225802
     },
     {
       "corte": 0.25,
       "estado": "r clique · φ 1 · Δu ponto",
-      "payoff_brl": 4315.108514446072
+      "payoff_brl": 4132.446730721547
     },
     {
       "corte": 0.25,
       "estado": "r clique · φ 1 · Δu alto",
-      "payoff_brl": 11388.085928956496
+      "payoff_brl": 11140.552356588283
     },
     {
       "corte": 0.25,
       "estado": "r alto · φ 0,25 · Δu ≈ 0",
-      "payoff_brl": -5445.060604838708
+      "payoff_brl": -5681.2888306451605
     },
     {
       "corte": 0.25,
       "estado": "r alto · φ 0,25 · Δu ponto",
-      "payoff_brl": -3685.6509006223514
+      "payoff_brl": -3938.0160441341286
     },
     {
       "corte": 0.25,
       "estado": "r alto · φ 0,25 · Δu alto",
-      "payoff_brl": -1917.4065469947454
+      "payoff_brl": -2185.9896376674446
     },
     {
       "corte": 0.25,
       "estado": "r alto · φ 0,5 · Δu ≈ 0",
-      "payoff_brl": -5445.060604838708
+      "payoff_brl": -5681.2888306451605
     },
     {
       "corte": 0.25,
       "estado": "r alto · φ 0,5 · Δu ponto",
-      "payoff_brl": -1926.2411964059947
+      "payoff_brl": -2194.7432576230967
     },
     {
       "corte": 0.25,
       "estado": "r alto · φ 0,5 · Δu alto",
-      "payoff_brl": 1610.2475108492172
+      "payoff_brl": 1309.3095553102712
     },
     {
       "corte": 0.25,
       "estado": "r alto · φ 1 · Δu ≈ 0",
-      "payoff_brl": -5445.060604838708
+      "payoff_brl": -5681.2888306451605
     },
     {
       "corte": 0.25,
       "estado": "r alto · φ 1 · Δu ponto",
-      "payoff_brl": 1592.5782120267186
+      "payoff_brl": 1291.802315398967
     },
     {
       "corte": 0.25,
       "estado": "r alto · φ 1 · Δu alto",
-      "payoff_brl": 8665.555626537142
+      "payoff_brl": 8299.907941265703
     },
     {
       "corte": 0.3,
       "estado": "r baixo · φ 0,25 · Δu ≈ 0",
-      "payoff_brl": -868.1387298387095
+      "payoff_brl": -835.6573487903224
     },
     {
       "corte": 0.3,
       "estado": "r baixo · φ 0,25 · Δu ponto",
-      "payoff_brl": 445.8152008423157
+      "payoff_brl": 371.31102187066494
     },
     {
       "corte": 0.3,
       "estado": "r baixo · φ 0,25 · Δu alto",
-      "payoff_brl": 1766.3669820934956
+      "payoff_brl": 1584.3400288801404
     },
     {
       "corte": 0.3,
       "estado": "r baixo · φ 0,5 · Δu ≈ 0",
-      "payoff_brl": -868.1387298387095
+      "payoff_brl": -835.6573487903224
     },
     {
       "corte": 0.3,
       "estado": "r baixo · φ 0,5 · Δu ponto",
-      "payoff_brl": 1759.769131523341
+      "payoff_brl": 1578.2793925316523
     },
     {
       "corte": 0.3,
       "estado": "r baixo · φ 0,5 · Δu alto",
-      "payoff_brl": 4400.8726940257
+      "payoff_brl": 4004.337406550603
     },
     {
       "corte": 0.3,
       "estado": "r baixo · φ 1 · Δu ≈ 0",
-      "payoff_brl": -868.1387298387095
+      "payoff_brl": -835.6573487903224
     },
     {
       "corte": 0.3,
       "estado": "r baixo · φ 1 · Δu ponto",
-      "payoff_brl": 4387.676992885391
+      "payoff_brl": 3992.216133853627
     },
     {
       "corte": 0.3,
       "estado": "r baixo · φ 1 · Δu alto",
-      "payoff_brl": 9669.884117890111
+      "payoff_brl": 8844.332161891529
     },
     {
       "corte": 0.3,
       "estado": "r clique · φ 0,25 · Δu ≈ 0",
-      "payoff_brl": -1736.277459677419
+      "payoff_brl": -1671.3146975806449
     },
     {
       "corte": 0.3,
       "estado": "r clique · φ 0,25 · Δu ponto",
-      "payoff_brl": -422.32352899639386
+      "payoff_brl": -464.3463269196575
     },
     {
       "corte": 0.3,
       "estado": "r clique · φ 0,25 · Δu alto",
-      "payoff_brl": 898.228252254786
+      "payoff_brl": 748.682680089818
     },
     {
       "corte": 0.3,
       "estado": "r clique · φ 0,5 · Δu ≈ 0",
-      "payoff_brl": -1736.277459677419
+      "payoff_brl": -1671.3146975806449
     },
     {
       "corte": 0.3,
       "estado": "r clique · φ 0,5 · Δu ponto",
-      "payoff_brl": 891.6304016846314
+      "payoff_brl": 742.6220437413299
     },
     {
       "corte": 0.3,
       "estado": "r clique · φ 0,5 · Δu alto",
-      "payoff_brl": 3532.733964186991
+      "payoff_brl": 3168.6800577602808
     },
     {
       "corte": 0.3,
       "estado": "r clique · φ 1 · Δu ≈ 0",
-      "payoff_brl": -1736.277459677419
+      "payoff_brl": -1671.3146975806449
     },
     {
       "corte": 0.3,
       "estado": "r clique · φ 1 · Δu ponto",
-      "payoff_brl": 3519.538263046682
+      "payoff_brl": 3156.5587850633046
     },
     {
       "corte": 0.3,
       "estado": "r clique · φ 1 · Δu alto",
-      "payoff_brl": 8801.7453880514
+      "payoff_brl": 8008.674813101206
     },
     {
       "corte": 0.3,
       "estado": "r alto · φ 0,25 · Δu ≈ 0",
-      "payoff_brl": -3472.554919354838
+      "payoff_brl": -3342.6293951612897
     },
     {
       "corte": 0.3,
       "estado": "r alto · φ 0,25 · Δu ponto",
-      "payoff_brl": -2158.600988673813
+      "payoff_brl": -2135.661024500302
     },
     {
       "corte": 0.3,
       "estado": "r alto · φ 0,25 · Δu alto",
-      "payoff_brl": -838.0492074226331
+      "payoff_brl": -922.6320174908269
     },
     {
       "corte": 0.3,
       "estado": "r alto · φ 0,5 · Δu ≈ 0",
-      "payoff_brl": -3472.554919354838
+      "payoff_brl": -3342.6293951612897
     },
     {
       "corte": 0.3,
       "estado": "r alto · φ 0,5 · Δu ponto",
-      "payoff_brl": -844.6470579927877
+      "payoff_brl": -928.692653839315
     },
     {
       "corte": 0.3,
       "estado": "r alto · φ 0,5 · Δu alto",
-      "payoff_brl": 1796.456504509572
+      "payoff_brl": 1497.365360179636
     },
     {
       "corte": 0.3,
       "estado": "r alto · φ 1 · Δu ≈ 0",
-      "payoff_brl": -3472.554919354838
+      "payoff_brl": -3342.6293951612897
     },
     {
       "corte": 0.3,
       "estado": "r alto · φ 1 · Δu ponto",
-      "payoff_brl": 1783.2608033692627
+      "payoff_brl": 1485.2440874826598
     },
     {
       "corte": 0.3,
       "estado": "r alto · φ 1 · Δu alto",
-      "payoff_brl": 7065.467928373982
+      "payoff_brl": 6337.3601155205615
     },
     {
       "corte": 0.4,
       "estado": "r baixo · φ 0,25 · Δu ≈ 0",
-      "payoff_brl": -537.4192137096773
+      "payoff_brl": -448.833629032258
     },
     {
       "corte": 0.4,
       "estado": "r baixo · φ 0,25 · Δu ponto",
-      "payoff_brl": 396.51889886558376
+      "payoff_brl": 316.5248996117411
     },
     {
       "corte": 0.4,
       "estado": "r baixo · φ 0,25 · Δu alto",
-      "payoff_brl": 1335.1466614846252
+      "payoff_brl": 1085.7265776133202
     },
     {
       "corte": 0.4,
       "estado": "r baixo · φ 0,5 · Δu ≈ 0",
-      "payoff_brl": -537.4192137096773
+      "payoff_brl": -448.833629032258
     },
     {
       "corte": 0.4,
       "estado": "r baixo · φ 0,5 · Δu ponto",
-      "payoff_brl": 1330.4570114408448
+      "payoff_brl": 1081.8834282557402
     },
     {
       "corte": 0.4,
       "estado": "r baixo · φ 0,5 · Δu alto",
-      "payoff_brl": 3207.712536678928
+      "payoff_brl": 2620.286784258898
     },
     {
       "corte": 0.4,
       "estado": "r baixo · φ 1 · Δu ≈ 0",
-      "payoff_brl": -537.4192137096773
+      "payoff_brl": -448.833629032258
     },
     {
       "corte": 0.4,
       "estado": "r baixo · φ 1 · Δu ponto",
-      "payoff_brl": 3198.3332365913666
+      "payoff_brl": 2612.600485543738
     },
     {
       "corte": 0.4,
       "estado": "r baixo · φ 1 · Δu alto",
-      "payoff_brl": 6952.844287067533
+      "payoff_brl": 5689.407197550055
     },
     {
       "corte": 0.4,
       "estado": "r clique · φ 0,25 · Δu ≈ 0",
-      "payoff_brl": -1074.8384274193545
+      "payoff_brl": -897.667258064516
     },
     {
       "corte": 0.4,
       "estado": "r clique · φ 0,25 · Δu ponto",
-      "payoff_brl": -140.9003148440935
+      "payoff_brl": -132.3087294205169
     },
     {
       "corte": 0.4,
       "estado": "r clique · φ 0,25 · Δu alto",
-      "payoff_brl": 797.7274477749479
+      "payoff_brl": 636.8929485810621
     },
     {
       "corte": 0.4,
       "estado": "r clique · φ 0,5 · Δu ≈ 0",
-      "payoff_brl": -1074.8384274193545
+      "payoff_brl": -897.667258064516
     },
     {
       "corte": 0.4,
       "estado": "r clique · φ 0,5 · Δu ponto",
-      "payoff_brl": 793.0377977311675
+      "payoff_brl": 633.0497992234822
     },
     {
       "corte": 0.4,
       "estado": "r clique · φ 0,5 · Δu alto",
-      "payoff_brl": 2670.2933229692503
+      "payoff_brl": 2171.4531552266403
     },
     {
       "corte": 0.4,
       "estado": "r clique · φ 1 · Δu ≈ 0",
-      "payoff_brl": -1074.8384274193545
+      "payoff_brl": -897.667258064516
     },
     {
       "corte": 0.4,
       "estado": "r clique · φ 1 · Δu ponto",
-      "payoff_brl": 2660.9140228816896
+      "payoff_brl": 2163.7668565114805
     },
     {
       "corte": 0.4,
       "estado": "r clique · φ 1 · Δu alto",
-      "payoff_brl": 6415.425073357856
+      "payoff_brl": 5240.573568517796
     },
     {
       "corte": 0.4,
       "estado": "r alto · φ 0,25 · Δu ≈ 0",
-      "payoff_brl": -2149.676854838709
+      "payoff_brl": -1795.334516129032
     },
     {
       "corte": 0.4,
       "estado": "r alto · φ 0,25 · Δu ponto",
-      "payoff_brl": -1215.7387422634479
+      "payoff_brl": -1029.9759874850329
     },
     {
       "corte": 0.4,
       "estado": "r alto · φ 0,25 · Δu alto",
-      "payoff_brl": -277.1109796444066
+      "payoff_brl": -260.77430948345386
     },
     {
       "corte": 0.4,
       "estado": "r alto · φ 0,5 · Δu ≈ 0",
-      "payoff_brl": -2149.676854838709
+      "payoff_brl": -1795.334516129032
     },
     {
       "corte": 0.4,
       "estado": "r alto · φ 0,5 · Δu ponto",
-      "payoff_brl": -281.800629688187
+      "payoff_brl": -264.6174588410338
     },
     {
       "corte": 0.4,
       "estado": "r alto · φ 0,5 · Δu alto",
-      "payoff_brl": 1595.4548955498958
+      "payoff_brl": 1273.7858971621242
     },
     {
       "corte": 0.4,
       "estado": "r alto · φ 1 · Δu ≈ 0",
-      "payoff_brl": -2149.676854838709
+      "payoff_brl": -1795.334516129032
     },
     {
       "corte": 0.4,
       "estado": "r alto · φ 1 · Δu ponto",
-      "payoff_brl": 1586.075595462335
+      "payoff_brl": 1266.0995984469644
     },
     {
       "corte": 0.4,
       "estado": "r alto · φ 1 · Δu alto",
-      "payoff_brl": 5340.586645938501
+      "payoff_brl": 4342.906310453281
     }
   ],
   "criterios": {
     "maximin": {
       "escolha": 0.4,
-      "valor": -2149.676854838709,
+      "valor": -1795.334516129032,
       "valores_por_corte": {
-        "0.2": -9980.642540322578,
-        "0.25": -5445.060604838708,
-        "0.3": -3472.554919354838,
-        "0.4": -2149.676854838709
+        "0.2": -10689.327217741933,
+        "0.25": -5681.2888306451605,
+        "0.3": -3342.6293951612897,
+        "0.4": -1795.334516129032
       }
     },
     "laplace": {
       "escolha": 0.3,
-      "valor": 1045.3671301866345,
+      "valor": 871.1062126359312,
       "valores_por_corte": {
-        "0.2": 282.4548461253282,
-        "0.25": 935.8753510021129,
-        "0.3": 1045.3671301866345,
-        "0.4": 928.8582696093025
+        "0.2": 19.410598287129147,
+        "0.25": 760.3597217260157,
+        "0.3": 871.1062126359312,
+        "0.4": 741.547215261069
       }
     },
     "maximax": {
       "escolha": 0.2,
-      "valor": 18452.027759053526,
+      "valor": 18790.79065334431,
       "valores_por_corte": {
-        "0.2": 18452.027759053526,
-        "0.25": 12749.351080166174,
-        "0.3": 9669.884117890111,
-        "0.4": 6952.844287067533
+        "0.2": 18790.79065334431,
+        "0.25": 12560.874564249574,
+        "0.3": 8844.332161891529,
+        "0.4": 5689.407197550055
       }
     },
     "minimax_regret": {
       "escolha": 0.25,
-      "valor": 5702.676678887352,
+      "valor": 6229.916089094735,
       "valores_por_corte": {
-        "0.2": 7830.9656854838695,
-        "0.25": 5702.676678887352,
-        "0.3": 8782.143641163415,
-        "0.4": 11499.183471985994
+        "0.2": 8893.9927016129,
+        "0.25": 6229.916089094735,
+        "0.3": 9946.45849145278,
+        "0.4": 13101.383455794254
       }
     }
   },
   "regret_max_por_corte": {
-    "0.2": 7830.9656854838695,
-    "0.25": 5702.676678887352,
-    "0.3": 8782.143641163415,
-    "0.4": 11499.183471985994
+    "0.2": 8893.9927016129,
+    "0.25": 6229.916089094735,
+    "0.3": 9946.45849145278,
+    "0.4": 13101.383455794254
   },
   "com_sem_cupom": {
     "escolha": {
@@ -868,37 +868,37 @@
     "valores": {
       "maximin": {
         "sem cupom": 0.0,
-        "0.2": -9980.642540322578,
-        "0.25": -5445.060604838708,
-        "0.3": -3472.554919354838,
-        "0.4": -2149.676854838709
+        "0.2": -10689.327217741933,
+        "0.25": -5681.2888306451605,
+        "0.3": -3342.6293951612897,
+        "0.4": -1795.334516129032
       },
       "laplace": {
         "sem cupom": 0.0,
-        "0.2": 282.4548461253282,
-        "0.25": 935.8753510021129,
-        "0.3": 1045.3671301866345,
-        "0.4": 928.8582696093025
+        "0.2": 19.410598287129147,
+        "0.25": 760.3597217260157,
+        "0.3": 871.1062126359312,
+        "0.4": 741.547215261069
       },
       "maximax": {
         "sem cupom": 0.0,
-        "0.2": 18452.027759053526,
-        "0.25": 12749.351080166174,
-        "0.3": 9669.884117890111,
-        "0.4": 6952.844287067533
+        "0.2": 18790.79065334431,
+        "0.25": 12560.874564249574,
+        "0.3": 8844.332161891529,
+        "0.4": 5689.407197550055
       },
       "minimax_regret": {
-        "sem cupom": 18452.027759053526,
-        "0.2": 9980.642540322578,
-        "0.25": 5702.676678887352,
-        "0.3": 8782.143641163415,
-        "0.4": 11499.183471985994
+        "sem cupom": 18790.79065334431,
+        "0.2": 10689.327217741933,
+        "0.25": 6229.916089094735,
+        "0.3": 9946.45849145278,
+        "0.4": 13101.383455794254
       }
     }
   },
   "recomendacao": {
     "corte": 0.3,
-    "texto": "Corte 0,30 (t* da fórmula). Laplace escolhe 0,30 e o minimax regret escolhe 0,25; Maximin (0,40) e Maximax (0,20) ficam nas pontas, como esperado. Com a ação 'sem cupom' na mesa, o Maximin escolhe sem cupom: no estado em que o cupom não acrescenta nada (Δu ≈ 0), todo cupom é prejuízo. Por isso o cupom acima de t* entra como teste (E1, 50/50) e não em escala; o arrependimento máximo de operar em 0,30 é R$ 8.782 por ciclo, pequeno contra os R$ 16.718 que a ingênua destrói."
+    "texto": "Corte 0,30 (t* da fórmula). Laplace escolhe 0,30 e o minimax regret escolhe 0,25; Maximin (0,40) e Maximax (0,20) ficam nas pontas, como esperado. Com a ação 'sem cupom' na mesa, o Maximin escolhe sem cupom: no estado em que o cupom não acrescenta nada (Δu ≈ 0), todo cupom é prejuízo. Por isso o cupom acima de t* entra como teste (E1, 50/50) e não em escala; o arrependimento máximo de operar em 0,30 é R$ 9.946 por ciclo, pequeno contra os R$ 16.716 que a ingênua destrói."
   },
   "figura": "outputs/figures/17_payoff.svg"
 }

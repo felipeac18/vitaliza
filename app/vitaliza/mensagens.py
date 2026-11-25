@@ -518,6 +518,47 @@ def compor_roteiro(r: dict) -> str:
     return "\n".join([r["abertura"], *[f"• {x}" for x in r["pontos"]], r["fechamento"]])
 
 
+# Gancho do segmento obrigatório (S10, decisão 112): o texto da IA precisa usar o gancho do briefing do segmento e não
+# pode usar o que contradiz o segmento (ex.: Estúdio treina em casa, então nada de "rota" ou quilômetros).
+# Termos normalizados (sem acento, minúsculos); basta um de "usar"; nenhum de "evitar".
+GANCHO_LEXICO = {
+    "corrida_prova": {"usar": ["prova", "proxima meta", "proximo ciclo", "recupera"], "evitar": []},
+    "corrida_longa": {"usar": ["volume", "longao", "progress", "por semana", "quilometr"], "evitar": []},
+    "corrida_10k": {"usar": ["10 km", "10k", "baixar o tempo", "seu tempo", "4 semanas", "quatro semanas", "pace"], "evitar": []},
+    "corrida_5k": {"usar": ["constancia", "tres corridas", "3 corridas", "por semana", "regularidade", "sequencia"], "evitar": []},
+    "pedal": {"usar": ["km", "quilometr", "rota", "pedal", "pedalada", "bike"], "evitar": ["aula"]},
+    "caminhada": {"usar": ["passo", "dias seguidos", "sequencia", "caminhad"], "evitar": []},
+    "forca": {"usar": ["forca", "6 semanas", "seis semanas", "novo ciclo", "treino novo", "treinos novos"], "evitar": []},
+    "estudio": {"usar": ["serie nova", "frequencia", "por semana", "em casa"], "evitar": ["rota", "percurso", "pedal", "quilometr", " km"]},
+    "companhia": {"usar": ["dupla", "grupo", "junto", "amig", "turma", "parceir"], "evitar": []},
+    "perdendo": {"usar": ["dois treinos", "2 treinos", "nesta semana", "esta semana", "meta pequena", "retom", "de volta"], "evitar": []},
+    "pausa": {"usar": ["treino curto", "leve", "seu ritmo", "no seu tempo", "nesta semana", "esta semana", "com calma"],
+              "evitar": []},
+}
+
+
+def checar_gancho_segmento(msg: dict, segmento) -> tuple[bool | None, str | None]:
+    """Guardrail determinístico do gancho do segmento. Devolve (ok, motivo); (None, None) se o segmento é desconhecido.
+    Olha assunto, texto, CTA e roteiro (no CS)."""
+    lex = GANCHO_LEXICO.get(str(segmento)) if segmento is not None else None
+    if lex is None:
+        return None, None
+    tn = " " + _norm(" ".join([msg.get("assunto") or "", msg.get("texto") or "", msg.get("cta") or ""]
+                              + _roteiro_partes(msg))) + " "
+    usa = any(w in tn for w in lex["usar"])
+    evita = [w.strip() for w in lex["evitar"] if w in tn]
+    if usa and not evita:
+        return True, None
+    from vitaliza import segmentos as _sg
+    gancho = (_sg.FICHA.get(str(segmento)) or {}).get("gancho", "")
+    partes = []
+    if not usa:
+        partes.append(f"use o gancho do segmento ({gancho})")
+    if evita:
+        partes.append("não use termos que não combinam com o segmento: " + ", ".join(evita))
+    return False, "; ".join(partes)
+
+
 def template(oferta: str, canal: str) -> dict:
     if canal == "ligacao_cs":
         r = TEMPLATES_CS[oferta]

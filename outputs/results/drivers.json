@@ -1,0 +1,107 @@
+{
+  "fonte": "notebooks/20_drivers.py (cortes de 01/02 a 01/06/2026, P1 e P2, rótulo de 60 dias)",
+  "regra_veredito": "confirma: efeito na direção da hipótese com IC95% excluindo zero; refuta: IC95% exclui a direção da hipótese; inconclusivo: o resto",
+  "natureza": "todos correlacionais (nenhum vem de sorteio nem de braço tratado); DiD = quase-experimental",
+  "por_segmento": {
+    "estudio": {
+      "segmento": "estudio",
+      "hipotese": "Conteúdo e novidade: a renomeação do funcional para HIIT em abr/26 coincide com a mudança de catálogo [H].",
+      "teste": "diferença em diferenças da saída em 60 dias: Estúdio × demais modalidades, pós × pré abr/26",
+      "pre": [
+        "2026-02-01"
+      ],
+      "pos": [
+        "2026-04-01",
+        "2026-05-01",
+        "2026-06-01"
+      ],
+      "efeito_pp": -4.505057143947797,
+      "ic_pp": [
+        -6.152178299682586,
+        -2.891700488782795
+      ],
+      "sensibilidade_com_marco_como_pre": {
+        "efeito_pp": -4.6897278233475195,
+        "ic_pp": [
+          -6.114316981862021,
+          -3.150332878213192
+        ]
+      },
+      "taxas": {
+        "estudio_pre": 0.12921860747947705,
+        "estudio_pos": 0.12284681959499202,
+        "demais_pre": 0.13996670508387757,
+        "demais_pos": 0.1786454886388705
+      },
+      "n_linhas": 45664,
+      "veredito": "refuta",
+      "natureza": "quase-experimental (DiD), correlacional; um corte pré: tendência paralela não testável"
+    },
+    "pedal": {
+      "segmento": "pedal",
+      "hipotese": "Sazonalidade e clima: o uso cai fora da temporada e o app compete com o ciclocomputador [H].",
+      "limite": "atividades por tipo só existem de jan a set/2026; a sazonalidade de 2025 por modalidade não é observável",
+      "uso_indice_mensal": {
+        "demais": {
+          "2026-01": 1.0,
+          "2026-02": 0.7677,
+          "2026-03": 0.8841,
+          "2026-04": 0.9082,
+          "2026-05": 0.9246,
+          "2026-06": 0.8009,
+          "2026-07": 0.7976,
+          "2026-08": 0.9087,
+          "2026-09": 0.9591
+        },
+        "pedal": {
+          "2026-01": 1.0,
+          "2026-02": 0.7821,
+          "2026-03": 0.8892,
+          "2026-04": 0.9155,
+          "2026-05": 0.9423,
+          "2026-06": 0.822,
+          "2026-07": 0.8193,
+          "2026-08": 0.8846,
+          "2026-09": 0.9577
+        }
+      },
+      "queda_uso_jun_jul_vs_jan": {
+        "pedal": -0.17931858936043032,
+        "demais": -0.2007341363021078
+      },
+      "teste": "DiD da saída em 60 dias: pedal × demais, inverno (01/06) × verão (01/02)",
+      "efeito_pp": 2.7316032349587682,
+      "ic_pp": [
+        -0.5413016462078734,
+        5.730338262322066
+      ],
+      "n_linhas": 22473,
+      "veredito": "inconclusivo",
+      "leitura_uso": "o uso do pedal cai no inverno menos que o das demais modalidades",
+      "natureza": "quase-experimental (DiD), correlacional; um inverno só"
+    },
+    "corrida_prova": {
+      "segmento": "corrida_prova",
+      "hipotese": "Fim do objetivo: passada a prova, some o motivo para pagar [H].",
+      "teste": "saída em 60 dias: evento já passou × evento por vir (corredores), logística com ajuste de calendário",
+      "taxa_passou": 0.30203442879499215,
+      "n_passou": 639,
+      "taxa_por_vir": 0.2920353982300885,
+      "n_por_vir": 1469,
+      "diferenca_bruta_pp": 0.9999030564903644,
+      "odds_ratio_ajustado": 1.2556391041144452,
+      "odds_ratio_ic": [
+        0.9446857714691264,
+        1.6689460214156016
+      ],
+      "veredito": "inconclusivo",
+      "natureza": "correlacional (sem sorteio; ajuste de calendário, erro agrupado por usuário)"
+    }
+  },
+  "demais_segmentos": "drivers seguem [H]; leitura por segmento no E1 e no E5 (teste do conteúdo)",
+  "resumo": {
+    "estudio": "refuta",
+    "pedal": "inconclusivo",
+    "corrida_prova": "inconclusivo"
+  }
+}

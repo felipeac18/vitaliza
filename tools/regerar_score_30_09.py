@@ -1,4 +1,6 @@
-"""Regera `outputs/cache/score_30_09.parquet` e `features_30_09.parquet` SEM retreinar (decisão 94).
+"""Regera `outputs/cache/score_30_09.parquet` e `features_30_09.parquet` SEM retreinar (decisões 94 e 107).
+
+Usa o modelo gravado em `modelo_final.pkl` (desde a decisão 107, a v2 sem a variável de lesão).
 
 Reproduz a seção 6 do notebook 11 com o modelo de produção já gravado (`modelo_final.pkl`: LightGBM do backtest +
 Platt de produção): base de 30/09 (corte 01/10, só dado anterior), persona do notebook 04 (`personas_0930.parquet`),
@@ -34,8 +36,9 @@ def main():
     bs.loc[risco, "p_churn"] = prod.predict_controle(bs[risco])
     bs = bs.join(prod.shap_top(bs[risco]))
     bs["valor_mensal_brl"] = T.valor_mensal_brl(bs["plano"], bs["canal_cobranca"])
-    ref = pd.read_parquet(CACHE / "carteira_30_09.parquet").set_index("user_id")["p_churn"]
-    assert np.allclose(bs.loc[risco, "p_churn"].values, ref.loc[bs.loc[risco, "user_id"]].values), "p ≠ carteira v1"
+    if list(prod.vars) == list(M.VARS_MODELO):  # só o modelo v1 reproduz o p da carteira v1
+        ref = pd.read_parquet(CACHE / "carteira_30_09.parquet").set_index("user_id")["p_churn"]
+        assert np.allclose(bs.loc[risco, "p_churn"].values, ref.loc[bs.loc[risco, "user_id"]].values), "p ≠ carteira v1"
     score = bs[COLS].copy()
     score.to_parquet(CACHE / "score_30_09.parquet", index=False)
     xall = prod.matriz_controle(bs)

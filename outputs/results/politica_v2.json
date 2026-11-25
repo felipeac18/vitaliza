@@ -15,67 +15,71 @@
     "resumo": {
       "n": 14753,
       "por_acao": {
-        "contatar": 11388,
+        "contatar": 11385,
         "deixar ir": 1237,
         "deixar quieto": 549,
         "holdout": 1504,
-        "não contatar": 75
+        "não contatar": 78
       },
       "por_fila_acao": {
-        "P1 | contatar": 5409,
+        "P1 | contatar": 5408,
         "P1 | holdout": 641,
-        "P1 | não contatar": 57,
-        "P2 | contatar": 5197,
+        "P1 | não contatar": 58,
+        "P2 | contatar": 5195,
         "P2 | holdout": 572,
-        "P2 | não contatar": 18,
+        "P2 | não contatar": 20,
         "R | contatar": 782,
         "R | deixar ir": 1237,
         "R | holdout": 231,
         "deixar quieto | deixar quieto": 549,
         "deixar quieto | holdout": 60
       },
-      "contatados": 11388,
-      "contatados_pct_ativos": 0.7719107978038365,
+      "contatados": 11385,
+      "contatados_pct_ativos": 0.7717074493323391,
       "cobertura": {
-        "P1": 5409,
-        "P2": 5197
+        "P1": 5408,
+        "P2": 5195
       },
       "e1": {
-        "E1-A": 148,
-        "E1-B": 146
+        "E1-A": 142,
+        "E1-B": 141
       },
       "e2": {
-        "E2-WhatsApp": 762,
-        "E2-controle": 738
+        "E2-WhatsApp": 754,
+        "E2-controle": 746
       },
       "e3": {
-        "E3-controle": 159,
-        "E3-ligação": 141
+        "E3-controle": 156,
+        "E3-ligação": 144
       },
       "e4": {
         "E4-controle": 795,
         "E4-e-mail": 782
+      },
+      "e5": {
+        "E5-IA": 5254,
+        "E5-template": 5349
       },
       "holdout": 1504,
       "deixar_quieto": 549,
       "deixar_ir_R": 1237,
       "cadencia_dias": 60,
       "unidade": "um ciclo de 60 dias (a carteira inteira; metade por mês)",
-      "cupons": 146,
-      "whatsapp": 762,
+      "cupons": 141,
+      "whatsapp": 754,
       "teto_whatsapp": 1500,
-      "cs": 141,
+      "cs": 144,
       "teto_cs": 300,
-      "emails": 11388,
+      "emails": 11385,
       "push_max_por_cliente": 1,
-      "custo_esperado_ciclo_brl": 4818.913024193549,
-      "custo_reservado_ciclo_brl": 9199.539999999999,
-      "custo_esperado_mes_brl": 2409.4565120967745,
-      "custo_reservado_mes_brl": 4599.7699999999995,
+      "custo_esperado_ciclo_brl": 4840.154495967743,
+      "custo_reservado_ciclo_brl": 9070.759999999998,
+      "custo_esperado_mes_brl": 2420.0772479838715,
+      "custo_reservado_mes_brl": 4535.379999999999,
       "orcamento_mes_brl": 40000.0,
-      "fracao_orcamento_reservada_mes": 0.11499424999999999,
+      "fracao_orcamento_reservada_mes": 0.11338449999999999,
       "fracao_e1_efetiva": 0.5,
-      "lucro_esperado_ciclo_brl": 34535.0643805664
+      "lucro_esperado_ciclo_brl": 34075.570626805056
     },
     "arquivo": "outputs/cache/carteira_v2_30_09.parquet",
     "colunas": [
@@ -97,6 +101,7 @@
       "e2",
       "e3",
       "e4",
+      "e5",
       "rank_score",
       "motivo",
       "valor_retencao_brl",
@@ -121,7 +126,7 @@
     "R_parado_deixar_ir": 442,
     "R_controle_E4": 795,
     "R_email_E4": 782,
-    "abaixo_p_star_cobertura": 19,
+    "abaixo_p_star_cobertura": 22,
     "regra": "fora do contato: holdout (mede), P2 parado (contato faz sair), P1 e R parados (decisão 30), metade do R ativo (controle do E4) e quem fica abaixo do break-even de cobertura",
     "R_evidencia": {
       "efeito_religamento_email_agosto": 0.0022627726812286877,
@@ -135,126 +140,140 @@
       "break_even_sem_fadiga": 9.403142014941367e-05,
       "leitura": "a decisão depende da fadiga [H]: com R$ 0,50 por contato, o efeito pontual de agosto (+0,23 p.p.) fica abaixo do break-even (0,48 p.p.); sem fadiga o break-even cai para 0,01 p.p. e o e-mail se pagaria. Por isso o R ativo vira o teste E4 (50/50), que também mede o descadastro, isto é, a própria fadiga"
     },
-    "whatsapp_sem_uso_mes": 1119
+    "whatsapp_sem_uso_mes": 1123
   },
   "comparacao": {
     "carteira": {
       "populacao": "P1 ativo na cobertura, fora do holdout",
-      "n": 5409,
-      "n_cupom_v2": 294,
-      "so_estrato_brl": 21355.754501785617,
-      "ingenua_cupom_todos_brl": 4637.501164588579,
-      "politica_v2_brl": 22247.38490347025,
-      "v2_menos_ingenua_brl": 17609.883738881672,
-      "v2_menos_so_estrato_brl": 891.6304016846334,
-      "ingenua_menos_so_estrato_brl": -16718.25333719704,
+      "n": 5408,
+      "n_cupom_v2": 283,
+      "so_estrato_brl": 21351.025148004912,
+      "ingenua_cupom_todos_brl": 4635.369407730679,
+      "politica_v2_brl": 22093.64719174624,
+      "v2_menos_ingenua_brl": 17458.27778401556,
+      "v2_menos_so_estrato_brl": 742.6220437413285,
+      "ingenua_menos_so_estrato_brl": -16715.655740274233,
       "ic90": {
         "so_estrato": [
-          7601.600703312408,
-          33083.779216657545
+          7599.8597317246795,
+          33076.501700283174
         ],
         "ingenua": [
-          -7227.3369932910155,
-          14845.287695636101
+          -7226.890861927433,
+          14840.938080235534
         ],
         "v2": [
-          9845.606479463255,
-          32724.954141538554
+          9597.146884506452,
+          32651.380829667254
         ],
         "v2_menos_ingenua": [
-          6386.787333137176,
-          28190.948416109175
+          6047.506453620746,
+          28216.281199379755
         ],
         "v2_menos_so_estrato": [
-          -1315.5852742918169,
-          3232.7742350710664
+          -1284.8763684365651,
+          2893.1438330409646
         ],
         "ingenua_menos_so_estrato": [
-          -29506.533690400996,
-          -3154.0130980661165
+          -29501.15756781632,
+          -3154.362620579789
         ]
       },
-      "p_v2_maior_que_ingenua": 0.9942,
-      "p_v2_maior_que_so_estrato": 0.744,
+      "p_v2_maior_que_ingenua": 0.9934,
+      "p_v2_maior_que_so_estrato": 0.7224,
       "fonte_ic": "uplifts sorteados das taxas da campanha (politica_v2.sortear_uplifts), B = 10.000"
     },
     "arena": {
-      "dobra": "arena: controle da coorte de 31/07, rótulo de 60 dias, peso IPW (P1 ativo)",
+      "dobra": "01/08 (controle): controle da campanha no corte de 01/08, rótulo de 60 dias, peso IPW (P1 ativo)",
       "escala": "somas ponderadas reescaladas para o P1 operado",
-      "so_estrato_brl": 19866.554369044155,
-      "ingenua_cupom_todos_brl": 2208.0255408897965,
-      "politica_v2_brl": 20748.840969760036,
-      "v2_menos_ingenua_brl": 18540.81542887024,
-      "v2_menos_so_estrato_brl": 882.2866007158809,
+      "so_estrato_brl": 19862.881498944498,
+      "ingenua_cupom_todos_brl": 2207.6173276265517,
+      "politica_v2_brl": 20984.943538336902,
+      "v2_menos_ingenua_brl": 18777.32621071035,
+      "v2_menos_so_estrato_brl": 1122.0620393924037,
       "ic95": {
         "so_estrato": [
-          4135.277981251467,
-          32929.22142035567
+          4134.51346322942,
+          32923.13356281817
         ],
         "ingenua": [
-          -11924.993337499032,
-          14930.61738183877
+          -11922.788679828946,
+          14927.857053241645
         ],
         "v2": [
-          6486.848956224854,
-          32593.480169071354
+          6523.534463384557,
+          32974.2839236217
         ],
         "v2_menos_ingenua": [
-          6036.422542276956,
-          30176.4261697499
+          6660.0322497410925,
+          30230.912970396424
         ],
         "v2_menos_so_estrato": [
-          -1734.5505471729207,
-          3781.8838580524643
+          -1675.1633886798209,
+          4290.056410249687
         ]
       },
       "B": 2000
     },
     "orcamento_ingenua": {
-      "n_cupons_ciclo": 5409,
-      "reserva_100pct_ciclo_brl": 194237.18999999997,
-      "esperado_ciclo_brl": 31943.96183467741,
-      "reserva_100pct_mes_brl": 97118.59499999999,
-      "esperado_mes_brl": 15971.980917338706,
+      "n_cupons_ciclo": 5408,
+      "reserva_100pct_ciclo_brl": 194201.27999999997,
+      "esperado_ciclo_brl": 31938.05612903225,
+      "reserva_100pct_mes_brl": 97100.63999999998,
+      "esperado_mes_brl": 15969.028064516126,
       "orcamento_mes_brl": 40000.0,
-      "fracao_orcamento_esperada_mes": 0.39929952293346765,
-      "fracao_orcamento_reserva_mes": 2.427964875
+      "fracao_orcamento_esperada_mes": 0.39922570161290316,
+      "fracao_orcamento_reserva_mes": 2.427516
     },
     "figura": "outputs/figures/17_politicas.svg"
   },
   "onde_o_modelo_paga": {
     "cupom": {
-      "delta_brl": 891.6304016846334,
+      "delta_brl": 742.6220437413285,
       "ic90": [
-        -1315.5852742918169,
-        3232.7742350710664
+        -1284.8763684365651,
+        2893.1438330409646
       ],
       "leitura": "o score escolhe quem recebe o cupom (v2 − só estrato), por ciclo"
     },
     "canal_escasso": {
       "frac_base": 0.1,
-      "delta_brl": 7258.530297968659,
+      "delta_brl": 6351.633434307039,
       "ic95": [
-        2787.2326231032407,
-        11589.685036863626
+        2277.232497704061,
+        10660.174212222339
       ],
       "definicao": "benefício do topo de 10% da base por score − o de 10% sorteados, por ciclo, se o canal escasso tiver o efeito relativo do desafio [H]; custos iguais nas duas escolhas",
       "condicao": "só vale se o E2 (WhatsApp) ou o E3 (CS) mostrarem efeito; hoje o efeito desses canais é zero no base",
-      "dobra": "arena: controle da coorte de 31/07, rótulo de 60 dias, peso IPW (P1 ativo)"
+      "dobra": "01/08 (controle): controle da campanha no corte de 01/08, rótulo de 60 dias, peso IPW (P1 ativo)"
     },
     "nota": "valores da v2; o número da v1 (politica.onde_o_modelo_paga) não se soma a estes"
   },
-  "tese": "A regra econômica (estrato da campanha + break-even do cupom) evita R$ 16.718 por ciclo contra o cupom para todo o mensal, que ainda reservaria R$ 97.119 por mês contra R$ 40 mil. O score soma R$ 892 por ciclo [IC90 −R$ 1.316; R$ 3.233] ao escolher QUEM recebe o cupom: no topo de 5,5% do mensal, a precisão é 45,1% contra 30,3% de break-even (estável nas três dobras: validacao.cupom_dobras). E vale até R$ 7.259 por ciclo se o E2 ou o E3 provarem que um canal escasso tem efeito: é onde ordenar pesa.",
+  "tese": "A regra econômica (estrato da campanha + break-even do cupom) evita R$ 16.716 por ciclo contra o cupom para todo o mensal, que ainda reservaria R$ 97.101 por mês contra R$ 40 mil. O score soma R$ 743 por ciclo [IC90 −R$ 1.285; R$ 2.893] ao escolher QUEM recebe o cupom: no topo de 5,3% do mensal, a precisão é 50,5% contra 30,3% de break-even (estável nas três dobras: validacao.cupom_dobras). E vale até R$ 6.352 por ciclo se o E2 ou o E3 provarem que um canal escasso tem efeito: é onde ordenar pesa.",
   "unidade": "ciclo de 60 dias (carteira inteira); a operação roda metade por mês",
   "oferta_pausa_lesao": {
     "oferta": "pausa da assinatura por até 60 dias (enunciado, seção 03)",
-    "publico": "P1 ativo com post de lesão/pausa nos 90 dias",
-    "n_ciclo": 111,
-    "p_medio": 0.44031479636703463,
+    "publico": "autoatendimento: quem pede a pausa e declara o motivo; precificada no topo do mensal (acima de t*)",
+    "n_ciclo_referencia": 283,
+    "p_medio": 0.4369853738678963,
     "custo_por_pausa_de_quem_ficaria_brl": 70.75333152579135,
     "valor_reter_brl": 129.64915789107422,
-    "retorno_break_even": 0.6936777103232692,
+    "retorno_break_even": 0.7031208393329054,
     "formula": "paga se a fração q de quem sairia e volta após a pausa ≥ (1 − p̄) × 2 meses de receita ÷ (p̄ × V)",
-    "status": "[H] não testada; entra no playbook como opção para o caso lesão, por consentimento (dado de saúde, LGPD art. 11), nunca citada na mensagem; fora do score e do ROI até haver teste"
+    "status": "[H] não testada; opção de autoatendimento no playbook, com o motivo declarado pelo cliente (base: consentimento, LGPD art. 11, I); o post de lesão não é usado para escolher quem recebe; fora do ROI"
+  },
+  "silencio": {
+    "canonico": 549,
+    "definicao": "silêncio = 'não perturbe': P2 parado (zero treino em 2 meses) fora do holdout; não recebe nada",
+    "com_holdout": 609,
+    "no_holdout": 60,
+    "outros_sem_contato": {
+      "holdout_total": 1504,
+      "P1_parado": 56,
+      "R_parado": 442,
+      "R_controle_E4": 795,
+      "abaixo_p_star_cobertura": 22
+    },
+    "nota": "a contagem oficial é o canônico (fora do holdout); 'com_holdout' só para reconciliar com a base"
   }
 }

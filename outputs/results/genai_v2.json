@@ -1,46 +1,46 @@
 {
   "fonte": "tools/pregerar_mensagens_v2.py (prompt v3 + score e percentil; carteira v2 de 30/09)",
-  "gerado_em": "2026-11-25T01:29:15",
+  "gerado_em": "2026-11-25T02:00:27",
   "teto_total_usd": 2.0,
   "modelo_texto": "openai/gpt-6-luna",
   "verificador": "google/gemini-3.1-flash-lite (Jev indisponível: sem TYPESAFE_API_KEY neste ambiente)",
   "tom": "rodízio determinístico entre as variantes compatíveis com a persona e a oferta (no lugar da escolha do Jev)",
-  "n_clientes": 2400,
-  "n_mensagens": 3303,
-  "n_pedidos_planejados": 3303,
+  "n_clientes": 1818,
+  "n_mensagens": 2580,
+  "n_pedidos_planejados": 3298,
   "por_escopo": {
-    "whatsapp": 1450,
+    "whatsapp": 1456,
     "amostra": 600,
-    "cupom": 293,
-    "cs": 55,
+    "cupom": 282,
+    "cs": 60,
     "fio": 2
   },
   "por_versao": {
-    "principal": 2400,
-    "canal_do_teste": 903
+    "principal": 1818,
+    "canal_do_teste": 762
   },
   "por_canal": {
-    "email": 2400,
-    "whatsapp": 762,
-    "ligacao_cs": 141
+    "email": 1818,
+    "whatsapp": 654,
+    "ligacao_cs": 108
   },
   "por_oferta": {
-    "desafio": 3085,
-    "cupom": 218
+    "desafio": 2379,
+    "cupom": 201
   },
-  "aprovacao_1a": 0.932788374205268,
-  "aprovacao_final_llm": 0.9860732667272177,
-  "taxa_template": 0.01392673327278232,
-  "n_template": 46,
+  "aprovacao_1a": 0.7701550387596899,
+  "aprovacao_final_llm": 0.8267441860465117,
+  "taxa_template": 0.17325581395348838,
+  "n_template": 447,
   "revisar_humano": 0.0,
   "n_revisar_humano": 0,
-  "tentativas_media": 1.0672116257947322,
-  "verificador_confianca_media": 0.9998618360454407,
-  "custo_total_usd": 1.3566547,
-  "custo_por_mil_usd": 0.4107340902210112,
-  "custo_por_mil_brl": 2.2590374962155617,
-  "gasto_log_usd": 1.3566549500000027,
-  "lat_p50_s": 4.39,
+  "tentativas_media": 1.2298449612403102,
+  "verificador_confianca_media": 0.9997655883731833,
+  "custo_total_usd": 1.1341016000000002,
+  "custo_por_mil_usd": 0.4395742635658915,
+  "custo_por_mil_brl": 2.417658449612403,
+  "gasto_log_usd": 2.1277452950000106,
+  "lat_p50_s": 4.5535,
   "guardrails_final": {
     "tamanho": 1.0,
     "assunto": 1.0,
@@ -57,11 +57,53 @@
     "numeros_conferem": 1.0,
     "cta": 1.0,
     "json_valido": 1.0,
+    "gancho_segmento": 1.0,
     "verif_sem_culpa": 1.0,
     "verif_voz": 1.0,
     "roteiro_estrutura": 1.0
   },
   "cobertura": "demais contatos (e o R) usam o modelo de mensagem do segmento (template seguro por oferta × canal)",
   "arquivo": "outputs/cache/mensagens_30_09_v2.parquet",
-  "log": "outputs/custos_genai_v2.jsonl"
+  "log": "outputs/custos_genai_v2.jsonl",
+  "regeracao_gancho": {
+    "decisao": "112",
+    "gerado_em": "2026-11-25T02:00:27",
+    "teto_extra_usd": 0.8,
+    "custo_usd": 0.7059147000000052,
+    "n_refeitas": 1527,
+    "por_motivo": {
+      "falha no gancho do segmento": 1220,
+      "oferta mudou": 236,
+      "gancho do 'Em pausa' reescrito": 71
+    },
+    "n_removidas": 723,
+    "removidas_por_motivo": {
+      "saiu do escopo": 659,
+      "canal mudou": 64
+    },
+    "clientes_sem_mensagem_template": 582,
+    "gancho_ok_nas_refeitas": 1.0,
+    "origem_template_nas_refeitas": 0.3516699410609037,
+    "complemento": {
+      "motivo": "Estúdio caía 100% no template: o gancho tinha 'aulas', marcador da oferta conteúdo; gancho reescrito ('série nova de treinos em casa') e refeito o que coube no teto",
+      "refeitas": 137,
+      "viraram_ia": 94,
+      "custo_usd": 0.0652
+    },
+    "custo_total_lote_usd": 0.7711
+  },
+  "gancho_segmento_ok_llm": 1.0,
+  "taxa_template_por_segmento": {
+    "caminhada": 0.03089887640449438,
+    "companhia": 0.0,
+    "corrida_10k": 0.15105162523900573,
+    "corrida_5k": 0.055299539170506916,
+    "corrida_longa": 0.09316770186335403,
+    "corrida_prova": 0.3257918552036199,
+    "estudio": 0.7112462006079028,
+    "forca": 0.12195121951219512,
+    "pausa": 0.16901408450704225,
+    "pedal": 0.0029069767441860465,
+    "perdendo": 0.028985507246376812
+  }
 }

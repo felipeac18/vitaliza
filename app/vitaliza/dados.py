@@ -10,7 +10,7 @@ BASE = Path(__file__).resolve().parent.parent
 DATA = BASE / "data"
 
 # bits do estado de cada assinante enviado ao painel do pelotão (widget 2D e, depois, o 3D do palco)
-BIT = {"contatar": 1, "acima_t": 2, "cupom": 4, "teste_canal": 8, "silencio": 16, "holdout": 32, "r": 64, "nao_contatar": 128, "r4": 256}
+BIT = {"contatar": 1, "acima_t": 2, "cupom": 4, "teste_canal": 8, "silencio": 16, "holdout": 32, "r": 64, "nao_contatar": 128, "r4": 256, "parado_nc": 512, "r_ctrl": 1024}
 
 
 @dataclass
@@ -75,7 +75,9 @@ def estado_pelotao(CART: pd.DataFrame) -> dict:
              + CART["acao"].eq("holdout").astype(int) * BIT["holdout"]
              + CART["acao"].eq("deixar ir").astype(int) * BIT["r"]
              + CART["acao"].eq("não contatar").astype(int) * BIT["nao_contatar"]
-             + (contatar & CART["publico"].eq("R")).astype(int) * BIT["r4"])
+             + (contatar & CART["publico"].eq("R")).astype(int) * BIT["r4"]
+             + (CART["acao"].eq("não contatar") & CART["parado"].fillna(False).astype(bool)).astype(int) * BIT["parado_nc"]  # P1 parado (decisão 30)
+             + (CART["acao"].eq("deixar ir") & CART["e4"].fillna("").eq("E4-controle")).astype(int) * BIT["r_ctrl"])  # R ativo, braço controle do E4
     score = np.where(CART["p_churn"].notna(), np.round(CART["p_churn"].fillna(0) * 1000), -1).astype(int)
     pub = CART["publico"].map({"P1": 0, "P2": 1, "R": 2}).fillna(2).astype(int)
     return {"n": int(len(CART)), "score": score.tolist(), "flags": flags.astype(int).tolist(), "publico": pub.tolist()}

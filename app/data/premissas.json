@@ -1,0 +1,594 @@
+{
+  "versao": 1,
+  "data": "2026-11-02",
+  "moeda": "BRL",
+  "convencao": "valor = cenário base; faixa pessimista/otimista do ponto de vista do lucro da regra π",
+  "gerado_por": "tools/gerar_premissas.py a partir de outputs/results.json e do enunciado",
+  "premissas": {
+    "preco_mensal": {
+      "valor": 39.9,
+      "unidade": "R$/mês",
+      "fonte": "enunciado, seção 03",
+      "faixa": {
+        "pessimista": 39.9,
+        "base": 39.9,
+        "otimista": 39.9
+      }
+    },
+    "preco_anual": {
+      "valor": 299.9,
+      "unidade": "R$/ano",
+      "fonte": "enunciado, seção 03",
+      "faixa": {
+        "pessimista": 299.9,
+        "base": 299.9,
+        "otimista": 299.9
+      }
+    },
+    "taxa_canal_app_store": {
+      "valor": 0.15,
+      "unidade": "fração da cobrança",
+      "fonte": "enunciado, seção 03",
+      "faixa": {
+        "pessimista": 0.15,
+        "base": 0.15,
+        "otimista": 0.15
+      }
+    },
+    "taxa_canal_google_play": {
+      "valor": 0.15,
+      "unidade": "fração da cobrança",
+      "fonte": "enunciado, seção 03",
+      "faixa": {
+        "pessimista": 0.15,
+        "base": 0.15,
+        "otimista": 0.15
+      }
+    },
+    "taxa_canal_web_cartao": {
+      "valor": 0.035,
+      "unidade": "fração da cobrança",
+      "fonte": "enunciado, seção 03",
+      "faixa": {
+        "pessimista": 0.035,
+        "base": 0.035,
+        "otimista": 0.035
+      }
+    },
+    "taxa_canal_web_pix": {
+      "valor": 0.0099,
+      "unidade": "fração da cobrança",
+      "fonte": "enunciado, seção 03",
+      "faixa": {
+        "pessimista": 0.0099,
+        "base": 0.0099,
+        "otimista": 0.0099
+      },
+      "nota": "Pix Automático; mesmo valor da S5 (campaign.TAXA_CANAL)"
+    },
+    "mix_canal": {
+      "valor": {
+        "app_store": 0.36568833457601846,
+        "google_play": 0.33647393750423643,
+        "web_cartao": 0.20294177455432794,
+        "web_pix": 0.0948959533654172
+      },
+      "unidade": "fração dos ativos em 30/09",
+      "fonte": "results.json: base.canal_pct",
+      "nota": "usado só quando o canal do cliente não é conhecido"
+    },
+    "custo_servir_mes": {
+      "valor": 4.2,
+      "unidade": "R$/assinante/mês",
+      "fonte": "enunciado, seção 03",
+      "faixa": {
+        "pessimista": 4.2,
+        "base": 4.2,
+        "otimista": 4.2
+      }
+    },
+    "margem": {
+      "valor": "receita líquida do canal − custo de servir",
+      "unidade": "R$/mês",
+      "fonte": "enunciado, seção 03",
+      "nota": "mensal: 39,90 × (1 − taxa) − 4,20; anual: 299,90 × (1 − taxa) − 12 × 4,20 por ciclo"
+    },
+    "cac": {
+      "valor": 118.0,
+      "unidade": "R$/assinante novo",
+      "fonte": "enunciado, seção 03",
+      "faixa": {
+        "pessimista": 118.0,
+        "base": 118.0,
+        "otimista": 118.0
+      },
+      "nota": "referência; não entra no ganho da regra π"
+    },
+    "custo_push": {
+      "valor": 0.0,
+      "unidade": "R$/envio",
+      "fonte": "enunciado, seção 03",
+      "faixa": {
+        "pessimista": 0.0,
+        "base": 0.0,
+        "otimista": 0.0
+      },
+      "nota": "custo desprezível; teto de 1 por semana por assinante"
+    },
+    "custo_email": {
+      "valor": 0.01,
+      "unidade": "R$/envio",
+      "fonte": "enunciado, seção 03",
+      "faixa": {
+        "pessimista": 0.01,
+        "base": 0.01,
+        "otimista": 0.01
+      }
+    },
+    "custo_whatsapp": {
+      "valor": 0.4,
+      "unidade": "R$/mensagem",
+      "fonte": "enunciado, seção 03",
+      "faixa": {
+        "pessimista": 0.4,
+        "base": 0.4,
+        "otimista": 0.4
+      }
+    },
+    "custo_cs": {
+      "valor": 18.0,
+      "unidade": "R$/atendimento",
+      "fonte": "enunciado, seção 03",
+      "faixa": {
+        "pessimista": 18.0,
+        "base": 18.0,
+        "otimista": 18.0
+      }
+    },
+    "custo_cupom_mensal": {
+      "valor": 35.91,
+      "unidade": "R$ por resgate (30% × 3 meses)",
+      "fonte": "enunciado, seção 03",
+      "faixa": {
+        "pessimista": 35.91,
+        "base": 35.91,
+        "otimista": 35.91
+      }
+    },
+    "custo_cupom_anual": {
+      "valor": 25.0,
+      "unidade": "R$ por resgate (1 mês grátis)",
+      "fonte": "enunciado, seção 03",
+      "faixa": {
+        "pessimista": 25.0,
+        "base": 25.0,
+        "otimista": 25.0
+      }
+    },
+    "custo_desafio": {
+      "valor": 0.0,
+      "unidade": "R$",
+      "fonte": "enunciado, seção 03",
+      "faixa": {
+        "pessimista": 0.0,
+        "base": 0.0,
+        "otimista": 0.0
+      },
+      "nota": "plano de treino ou conteúdo personalizado, sem custo direto"
+    },
+    "resgate_r": {
+      "valor": 0.1644585253456221,
+      "unidade": "fração dos que recebem o cupom",
+      "fonte": "premissa [H] ancorada em results.json: campanha.taxa_clique_cupom (clique observado; o resgate não foi observado, campanha.cobrancas_com_desconto = 0)",
+      "faixa": {
+        "pessimista": 0.3289170506912442,
+        "base": 0.1644585253456221,
+        "otimista": 0.1644585253456221
+      },
+      "limite_superior_ic_clique": 0.17678896082754017,
+      "nota": "pessimista = 2 × o clique [H] (mais prudente que o limite superior do IC95% do clique); otimista = base, porque só resgata quem clica [H]. r = 100% fica só no estresse de caixa (resgate_estresse_caixa). O r de break-even sai em results.json: politica.break_even"
+    },
+    "resgate_reserva_orcamento": {
+      "valor": 1.0,
+      "unidade": "fração",
+      "fonte": "premissa [H]",
+      "faixa": {
+        "pessimista": 1.0,
+        "base": 1.0,
+        "otimista": 1.0
+      },
+      "nota": "o braço cupom é dimensionado antes do sorteio como se todos resgatassem: o teto de R$ 40 mil nunca estoura, qualquer que seja o r"
+    },
+    "resgate_estresse_caixa": {
+      "valor": 1.0,
+      "unidade": "fração",
+      "fonte": "premissa [H]",
+      "faixa": {
+        "pessimista": 1.0,
+        "base": 1.0,
+        "otimista": 1.0
+      },
+      "nota": "estresse de reserva de caixa (todos resgatam); não é cenário de lucro"
+    },
+    "custo_cupom_liquido_taxa": {
+      "valor": "nota",
+      "unidade": "—",
+      "fonte": "enunciado, seção 03 [H]",
+      "nota": "o desconto abate a cobrança bruta; como a loja/operadora fica com a taxa do canal, a perda econômica é 35,91 × (1 − taxa) (≈ R$ 30,52 na loja). Usamos R$ 35,91 cheio (enunciado), o que é conservador"
+    },
+    "uplift_mensal_desafio": {
+      "valor": -0.034569597069597086,
+      "unidade": "fração (p.p./100), tratado − controle",
+      "fonte": "results.json: campanha.mensal_desafio",
+      "faixa": {
+        "pessimista": -0.0102135655228245,
+        "base": -0.034569597069597086,
+        "otimista": -0.05892562861636967
+      },
+      "taxa_controle": 0.14583333333333334,
+      "n_t": 1456,
+      "n_c": 1440,
+      "p": 0.005436469695325854,
+      "sig_holm": false,
+      "nota": "P1; significativo sem ajuste, n.s. após Holm (decisão 9); desafio padrão no mensal é premissa [H] (decisão 29)"
+    },
+    "uplift_mensal_cupom": {
+      "valor": -0.05639671361502348,
+      "unidade": "fração (p.p./100), tratado − controle",
+      "fonte": "results.json: campanha.mensal_cupom",
+      "faixa": {
+        "pessimista": -0.03288858703187412,
+        "base": -0.05639671361502348,
+        "otimista": -0.07990484019817284
+      },
+      "taxa_controle": 0.14583333333333334,
+      "n_t": 1420,
+      "n_c": 1440,
+      "p": 2.907771299868361e-06,
+      "sig_holm": true,
+      "nota": "P1; só no braço B do E1 (regra do cientista de dados, plano seção 6). O uplift do braço B = cupom de agosto é premissa [H]: o E1 oferece só o cupom, uma oferta por cliente"
+    },
+    "uplift_anual_ativo_desafio": {
+      "valor": -0.034205613268570814,
+      "unidade": "fração (p.p./100), tratado − controle",
+      "fonte": "results.json: campanha.anual_ligado_ativo_desafio",
+      "faixa": {
+        "pessimista": -0.0149921122545702,
+        "base": -0.034205613268570814,
+        "otimista": -0.05341911428257143
+      },
+      "taxa_controle": 0.08711566617862372,
+      "n_t": 1323,
+      "n_c": 1366,
+      "p": 0.0005225105489432111,
+      "sig_holm": true,
+      "nota": "P2 ativo; significativo após Holm (decisão 28)"
+    },
+    "uplift_anual_parado_qualquer": {
+      "valor": 0.21950063211125154,
+      "unidade": "fração (p.p./100), tratado − controle",
+      "fonte": "results.json: campanha.anual_ligado_parado_qualquer",
+      "faixa": {
+        "pessimista": 0.2696753939105065,
+        "base": 0.21950063211125154,
+        "otimista": 0.1693258703119966
+      },
+      "taxa_controle": 0.084070796460177,
+      "n_t": 672,
+      "n_c": 226,
+      "p": 3.9201788450500704e-11,
+      "sig_holm": true,
+      "nota": "P2 parado: qualquer mensagem eleva o desligamento ('não perturbe'); o estrato decide, o dano não escala com p (decisão 42)"
+    },
+    "uplift_cupom_menos_desafio_mensal": {
+      "valor": -0.021827116545426392,
+      "unidade": "fração (p.p./100), tratado − controle",
+      "fonte": "results.json: campanha.mensal_cupom_vs_desafio",
+      "faixa": {
+        "pessimista": 0.00010960205680075191,
+        "base": -0.021827116545426392,
+        "otimista": -0.043763835147653536
+      },
+      "taxa_controle": 0.11126373626373626,
+      "n_t": 1420,
+      "n_c": 1456,
+      "p": 0.05158711149866686,
+      "sig_holm": false,
+      "nota": "IC encosta em zero: a regra do cientista de dados dá cupom zero em prevenção"
+    },
+    "uplift_whatsapp_R": {
+      "valor": 0.0,
+      "unidade": "fração (religamento, tratado − controle)",
+      "fonte": "premissa [H]",
+      "faixa": {
+        "pessimista": -0.024061975800284824,
+        "base": 0.0,
+        "otimista": 0.0285875211627422
+      },
+      "nota": "WhatsApp não foi testado: efeito zero no base (plano, risco 4). Faixa = IC do religamento por push/e-mail (results.json: campanha.religamento_desligados_desafio). Sinal positivo = mais religamento"
+    },
+    "modo_p": {
+      "valor": "nivel",
+      "alternativa": "absoluto",
+      "unidade": "—",
+      "fonte": "decisoes.md, decisão 42 [H]",
+      "nota": "nivel: ganho = p × uplift relativo do estrato × valor − custo; alternativa 'absoluto': p só ordena e o ganho usa o uplift absoluto do estrato. É uma alternativa de modelagem, não um cenário pessimista"
+    },
+    "horizonte_meses": {
+      "valor": 12,
+      "unidade": "meses",
+      "fonte": "plano elevado, seção 2 (ROI com horizonte de 12 meses)",
+      "faixa": {
+        "pessimista": 12,
+        "base": 12,
+        "otimista": 12
+      }
+    },
+    "persistencia_phi": {
+      "valor": 0.5,
+      "unidade": "fração do efeito de 51 dias que vira retenção real",
+      "fonte": "premissa [H]",
+      "faixa": {
+        "pessimista": 0.25,
+        "base": 0.5,
+        "otimista": 1.0
+      },
+      "nota": "a janela da campanha tem 51 dias; parte do efeito pode ser churn adiado (plano, risco 4). Otimista = S5 (efeito persiste no horizonte)"
+    },
+    "churn_pos_retencao_k": {
+      "valor": 0.0697279930280531,
+      "unidade": "fração por mês (mensal retido)",
+      "fonte": "results.json: backtest.taxa_base.P1.taxa_controle_ipw (2 meses → mensal) [H]",
+      "faixa": {
+        "pessimista": 0.1394559860561062,
+        "base": 0.0697279930280531,
+        "otimista": 0.05622263425763091
+      },
+      "nota": "retido sai depois na taxa do P1 controle; pessimista = o dobro [H]; otimista = churn médio de 2025 (results.json: base.churn_medio_2025). Não se aplica ao anual, que paga o ciclo inteiro"
+    },
+    "persistencia_phi_dano": {
+      "valor": 1.0,
+      "unidade": "fração do dano de 51 dias que vira perda real",
+      "fonte": "premissa [H]",
+      "faixa": {
+        "pessimista": 0.5,
+        "base": 1.0,
+        "otimista": 1.0
+      },
+      "nota": "φ próprio do dano 'não perturbe': o desligamento induzido só é desfeito pelo religamento (já descontado). Pessimista = metade [H] (menos dano evitado); não entra no lucro da π, que nunca contata o P2 parado"
+    },
+    "desconto_temporal": {
+      "valor": 0.0,
+      "unidade": "taxa ao mês",
+      "fonte": "premissa [H]",
+      "faixa": {
+        "pessimista": 0.0,
+        "base": 0.0,
+        "otimista": 0.0
+      },
+      "nota": "valores de 12 meses sem desconto; com o horizonte curto, o efeito é pequeno"
+    },
+    "ondas_nao_aditivas": {
+      "valor": "nota",
+      "unidade": "—",
+      "fonte": "premissa [H]",
+      "nota": "o lucro é de UMA onda de contato; ondas seguidas na mesma pessoa não somam uplift (a campanha mediu uma onda)"
+    },
+    "R_sem_plano_anual": {
+      "valor": "anual",
+      "unidade": "—",
+      "fonte": "premissa [H] (results.json: base.publico_R_anual)",
+      "nota": "se a carteira não traz o plano, R é tratado como anual (92,5% do R)"
+    },
+    "religamento_anual": {
+      "valor": 0.03779527559055118,
+      "unidade": "fração dos anuais que desligaram",
+      "fonte": "results.json: campanha.religamento_observado_anual_desligou_janela",
+      "faixa": {
+        "pessimista": 0.03779527559055118,
+        "base": 0.03779527559055118,
+        "otimista": 0.03779527559055118
+      },
+      "nota": "o desligamento evitado vale um ciclo × (1 − religamento)"
+    },
+    "teto_whatsapp_mes": {
+      "valor": 1500,
+      "unidade": "mensagens/mês",
+      "fonte": "enunciado, seção 03",
+      "faixa": {
+        "pessimista": 1500,
+        "base": 1500,
+        "otimista": 1500
+      }
+    },
+    "teto_cs_mes": {
+      "valor": 300,
+      "unidade": "atendimentos/mês",
+      "fonte": "enunciado, seção 03",
+      "faixa": {
+        "pessimista": 300,
+        "base": 300,
+        "otimista": 300
+      }
+    },
+    "teto_push_semana": {
+      "valor": 1,
+      "unidade": "push/assinante/semana",
+      "fonte": "enunciado, seção 03",
+      "faixa": {
+        "pessimista": 1,
+        "base": 1,
+        "otimista": 1
+      }
+    },
+    "orcamento_crm_mes": {
+      "valor": 40000.0,
+      "unidade": "R$/mês (inclui descontos e IA)",
+      "fonte": "enunciado, seção 03",
+      "faixa": {
+        "pessimista": 40000.0,
+        "base": 40000.0,
+        "otimista": 40000.0
+      }
+    },
+    "genai_mes": {
+      "valor": 500.0,
+      "unidade": "R$/mês",
+      "fonte": "plano elevado, seção 4 (linha conservadora no ROI, 1,25% do orçamento)",
+      "faixa": {
+        "pessimista": 500.0,
+        "base": 500.0,
+        "otimista": 500.0
+      }
+    },
+    "controle_permanente": {
+      "valor": 0.1,
+      "unidade": "fração sorteada fora de todo contato",
+      "fonte": "plano elevado, seção 2 (2 experimentos)",
+      "faixa": {
+        "pessimista": 0.1,
+        "base": 0.1,
+        "otimista": 0.1
+      }
+    },
+    "fracao_braco_cupom_P1": {
+      "valor": 0.2,
+      "unidade": "fração do P1 elegível (fora do holdout) no braço B do E1",
+      "fonte": "premissa [H]",
+      "faixa": {
+        "pessimista": 0.2,
+        "base": 0.2,
+        "otimista": 0.2
+      },
+      "nota": "E1 em 80/20: B = só cupom, A = desafio. A fração é reduzida ANTES do sorteio se o braço não couber no orçamento com resgate_reserva_orcamento; o excedente por hash volta ao desafio"
+    },
+    "fracao_braco_whatsapp_R": {
+      "valor": 0.5,
+      "unidade": "fração do R (fora do holdout) no braço WhatsApp do E2",
+      "fonte": "plano elevado, seção 2 (E2) [H: 50/50]",
+      "faixa": {
+        "pessimista": 0.5,
+        "base": 0.5,
+        "otimista": 0.5
+      },
+      "nota": "o resto do R fora do holdout é o controle do E2"
+    },
+    "custo_fadiga_contato": {
+      "valor": 0.5,
+      "unidade": "R$ por contato",
+      "fonte": "premissa [H]",
+      "faixa": {
+        "pessimista": 2.0,
+        "base": 0.5,
+        "otimista": 0.0
+      },
+      "nota": "custo de fadiga/opt-out de cada contato (canal perdido para ondas futuras, reclamação); sem medida no data room. Move o corte e o pico da curva"
+    },
+    "uplift_cs": {
+      "valor": 0.0,
+      "unidade": "fração (religamento, ligação − controle)",
+      "fonte": "premissa [H]",
+      "faixa": {
+        "pessimista": -0.024061975800284824,
+        "base": 0.0,
+        "otimista": 0.0285875211627422
+      },
+      "nota": "a ligação do CS nunca foi testada: efeito zero no base; só entra no E3 (R), como custo do aprendizado. Faixa = IC do religamento por push/e-mail (results.json: campanha.religamento_desligados_desafio)"
+    },
+    "n_grupo_cs_E3": {
+      "valor": 300,
+      "unidade": "clientes",
+      "fonte": "pedido do Felipe (02/11) e teto de CS do enunciado [H]",
+      "faixa": {
+        "pessimista": 300,
+        "base": 300,
+        "otimista": 300
+      },
+      "nota": "os 300 de maior valor de retenção do R fora do holdout, com renovação nos próximos janela_renovacao_cs_dias; separados ANTES do sorteio do E2"
+    },
+    "janela_renovacao_cs_dias": {
+      "valor": 60,
+      "unidade": "dias até a renovação",
+      "fonte": "pedido do Felipe (02/11) [H]",
+      "faixa": {
+        "pessimista": 60,
+        "base": 60,
+        "otimista": 60
+      }
+    },
+    "fracao_braco_cs_E3": {
+      "valor": 0.5,
+      "unidade": "fração do grupo E3 que recebe a ligação",
+      "fonte": "premissa [H] escolhida pelo MDE (notebook 14: 50/50 dentro dos 300 × controle do holdout)",
+      "faixa": {
+        "pessimista": 0.5,
+        "base": 0.5,
+        "otimista": 0.5
+      },
+      "nota": "o controle vem do próprio grupo: o holdout tem poucos clientes com o mesmo perfil (contagem no notebook 14)"
+    },
+    "cambio_brl_usd": {
+      "valor": 5.5,
+      "unidade": "R$/US$",
+      "fonte": "results.json: torneio_risco.cambio_brl_usd",
+      "faixa": {
+        "pessimista": 5.5,
+        "base": 5.5,
+        "otimista": 5.5
+      }
+    },
+    "custo_inferencia_dia_base": {
+      "valor": {
+        "lgbm": 0.0,
+        "jev": 3.21592,
+        "gpt": 14.00042,
+        "gemini": 17.01696,
+        "haiku": 15.15722
+      },
+      "unidade": "R$/dia (re-score diário de 14.753)",
+      "fonte": "results.json: torneio_risco.placar.<motor>.brl_por_dia_base"
+    },
+    "dias_mes": {
+      "valor": 30,
+      "unidade": "dias",
+      "fonte": "premissa [H]",
+      "faixa": {
+        "pessimista": 30,
+        "base": 30,
+        "otimista": 30
+      },
+      "nota": "converte o custo diário de inferência em mensal"
+    },
+    "fracao_contato_escasso": {
+      "valor": 0.10167423574866129,
+      "unidade": "fração da base",
+      "fonte": "enunciado (1.500 WhatsApp / results.json: base.ativos_30_09)",
+      "faixa": {
+        "pessimista": 0.10167423574866129,
+        "base": 0.10167423574866129,
+        "otimista": 0.10167423574866129
+      },
+      "nota": "capacidade de um canal escasso (≈ 1 em 10 pagantes): ponto em que a ordem da fila decide"
+    },
+    "preco_liquido_mensal": {
+      "valor": {
+        "app_store": 33.915,
+        "google_play": 33.915,
+        "web_cartao": 38.5035,
+        "web_pix": 39.505
+      },
+      "unidade": "R$/mês",
+      "fonte": "enunciado, seção 03 (conta: preço × (1 − taxa do canal))"
+    },
+    "preco_liquido_anual": {
+      "valor": {
+        "app_store": 254.915,
+        "google_play": 254.915,
+        "web_cartao": 289.4035,
+        "web_pix": 296.931
+      },
+      "unidade": "R$/ano",
+      "fonte": "enunciado, seção 03 (conta: preço × (1 − taxa do canal))"
+    }
+  }
+}

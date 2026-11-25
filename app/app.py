@@ -77,7 +77,9 @@ def _(D, ficha, f_busca, f_fio, f_tabela):
 
 
 @app.cell
-def _(D, cliente_id, ficha):
+def _(D, aviso_busca, cliente_id, ficha, mo):
+    # "Outro cliente" sem escolha (ou id que não existe): não mostra ninguém, só orienta
+    mo.stop(cliente_id is None, mo.Html(f'<div class="vz-aviso">{aviso_busca or "Escolha um cliente na lista acima ou busque pelo id para ver o score, o prompt e a mensagem."}</div>'))
     s_dias, s_posts, s_con = ficha.sliders(D, cliente_id)
     return s_con, s_dias, s_posts
 

@@ -108,7 +108,7 @@ FICHA = {
     "estudio": {
         "quem": "Funcional, HIIT e yoga em vídeo; treina em casa, com aula guiada.",
         "driver": "Conteúdo e novidade: a renomeação do funcional para HIIT em abr/26 coincide com a mudança de catálogo [H].",
-        "gancho": "Série nova de aulas e desafio de frequência semanal.",
+        "gancho": "Série nova de treinos em casa e desafio de frequência semanal.",  # sem "aulas": é marcador da oferta conteúdo
         "tom": "Leve e prático: aula curta, resultado da semana.",
         "teste": "Holdout: confirmar que o contato não acorda quem não ia sair.",
     },
@@ -129,9 +129,9 @@ FICHA = {
     "pausa": {
         "quem": "Quase sem treino nos últimos meses; boa parte já desligou a renovação.",
         "driver": "Esquecimento: paga sem usar; a mensagem lembra da cobrança.",
-        "gancho": "Nenhum no anual com renovação ligada: não perturbe. Em R: WhatsApp do teste E2.",
-        "tom": "Acolhedor, só quando a regra libera o contato.",
-        "teste": "E2 (WhatsApp em R) e E3 (ligação do CS).",
+        "gancho": "Volta leve: um treino curto nesta semana, no ritmo da pessoa, sem citar ausência nem cobrança.",
+        "tom": "Acolhedor, só quando a regra libera o contato (P1/P2 ativos na cobertura e R ativo no E4).",
+        "teste": "P1/P2 ativos: cobertura e E1–E3 pelo score; R ativo: E4 (e-mail de religamento); anual parado: quieto.",
     },
 }
 

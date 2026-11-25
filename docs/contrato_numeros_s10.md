@@ -1,6 +1,7 @@
 # Contrato de números da S10 · núcleo de decisão v2 (tarefa 1.1a)
 
-> Versão 3 · 25/11/2026 (v1: 1.1a; v2: 1.1b/1.1c; v3: revisão independente — ciclo de 60 dias, regime mensal, tese, bases de %) · dono: cientista de dados (1.1a). Gravado por `notebooks/17_politica_v2.py` em
+> Versão 4 · 25/11/2026 (v1: 1.1a; v2: 1.1b/1.1c; v3: revisão independente — ciclo de 60 dias, regime mensal, tese, bases de %;
+> v4: bancas de Negócios e Tecnologia — score sem lesão, E5, oferta anual, KPIs, payback do projeto, drivers, precisão canônica) · dono: cientista de dados (1.1a). Gravado por `notebooks/17_politica_v2.py` em
 > `outputs/results.json` (via `outputs/results/<seção>.json` + `viz.merge_results`). Conta em `src/vitaliza/politica_v2.py`
 > e `src/vitaliza/roi.py` (bloco "v2"). Teste: `tests/test_politica_v2.py::test_contrato_chaves` confere que toda chave
 > do bloco `chaves-obrigatorias` abaixo existe no `results.json`.
@@ -119,6 +120,33 @@
 | `roi_v2.orcamento.*` | uso do R$ 40 mil por mês em regime (reservado, esperado, folga) | R$/mês; fração | Deck s5 |
 | `roi_v2.carteira_agregada` | carteira v2 agregada (bloco × canal extra × acima de t* × plano × canal × mês) | linhas | Excel (fórmulas vivas) |
 
+## Convenções fixadas pelas bancas (v4)
+- **Precisão do cupom — uma manchete:** `validacao.precisao_cupom.manchete` = média das três dobras fora do tempo,
+  ponderada pelas saídas. As demais são nomeadas e não competem com ela: `dobra_01_05`, `dobra_01_06`,
+  `dobra_01_08_controle` (= `threshold.cupom.precisoes.teste_01_08_controle`) e `esperada_carteira_30_09` (o score
+  calibrado na carteira; é a meta do KPI). Frase oficial: `validacao.precisao_cupom.frase_oficial`.
+- **Nome da dobra:** "01/08 (controle)" (corte de 01/08, coorte de 31/07, braço controle da campanha). As outras: "01/05",
+  "01/06".
+- **% dos clientes do cupom:** clientes do ciclo fora do holdout ÷ 14.753 ativos (`threshold.cupom.pct_ativos`); a regra
+  de percentil (`percentil_operacao_P1`) não é % dos ativos.
+- **Break-even do cupom:** o acerto rende Δu × V a mais que o desafio, MAS também paga o resgate; a precisão de
+  break-even é r × R$ 35,91 ÷ (Δu × V̄) (`threshold.cupom.precisao_break_even`).
+- **Silêncio:** "não perturbe" = P2 parado fora do holdout (`politica_v2.silencio.canonico`); `com_holdout` só reconcilia.
+- **Score de produção v2:** sem a variável de lesão (decisão 107); o custo em AUC está em `validacao.custo_lgpd_sem_lesao`.
+
+| Chave nova (v4) | Definição | Consumidores |
+|---|---|---|
+| `threshold.oferta_anual` | 1 mês grátis no anual precificado como o cupom: efeito extra, break-even, decisão (excluída) | Plano, Deck s4 |
+| `threshold.cupom.precisoes` | precisão na dobra 01/08 (controle) e esperada na carteira | model card, app |
+| `threshold.cupom.grade` | grade do slider do app: por corte (passo 0,01) — clientes do ciclo, % do P1 operado e dos ativos, precisão, recall, VP/FP/FN/VN reescalados para os P1 operados e em R$ contra 'não fazer nada', lucro da decisão; método e base gravados na chave; no corte operacional reproduz a matriz canônica | app (única fonte do slider) |
+| `politica_v2.silencio` | contagem canônica do "não perturbe" e reconciliação | Deck s2/s4, Plano, app |
+| `experimentos_v2.e5` | teste do conteúdo (IA com gancho × template), MDE, ciclos, gate | Plano, Deck s5 |
+| `roi_v2.payback_projeto` | payback do projeto com e sem implantação, revisão humana e MLOps [H] | Deck s5, Excel |
+| `validacao.precisao_cupom` | manchete e precisões nomeadas + frase oficial | Deck s4, model card, app |
+| `validacao.custo_lgpd_sem_lesao` | ΔAUC de tirar a lesão do score | model card |
+| `drivers.*` | drivers testáveis hoje (Estúdio, Ciclista, Corredor de prova): teste, efeito, IC, veredito, natureza | Plano |
+| `genai_v2.regeracao_gancho` | regeração dirigida pelo guardrail do gancho do segmento | model card, app |
+
 ## Chaves obrigatórias (conferidas pelo teste)
 ```chaves-obrigatorias
 threshold.ltv.mensal_mix_brl
@@ -163,6 +191,9 @@ threshold.canais.cs.precisao
 threshold.canais.cs.precisao_ic
 threshold.canais.cs.p_star_se_uplift_desafio
 threshold.canais.cs.uplift_rel_minimo
+threshold.oferta_anual
+threshold.cupom.precisoes
+threshold.cupom.grade
 threshold.tabela_cortes
 threshold.matriz_confusao_t_star
 threshold.frase_precisao_recall
@@ -176,6 +207,7 @@ politica_v2.comparacao.orcamento_ingenua
 politica_v2.onde_o_modelo_paga
 politica_v2.tese
 politica_v2.oferta_pausa_lesao
+politica_v2.silencio
 payoff.acoes
 payoff.estados
 payoff.matriz
@@ -190,6 +222,7 @@ experimentos_v2.e1
 experimentos_v2.e2
 experimentos_v2.e3
 experimentos_v2.e4
+experimentos_v2.e5
 experimentos_v2.holdout
 experimentos_v2.gates
 experimentos_v2.antes_depois
@@ -205,6 +238,7 @@ roi_v2.cenarios.otimista
 roi_v2.payback_ciclo_meses
 roi_v2.janela_51_60
 roi_v2.phi_anual
+roi_v2.payback_projeto
 roi_v2.fluxo_caixa
 roi_v2.bootstrap
 roi_v2.sensibilidade
@@ -298,6 +332,11 @@ validacao.shap_agrupado
 validacao.erros
 validacao.lucro_dobras
 validacao.tese_score
+validacao.precisao_cupom
+validacao.custo_lgpd_sem_lesao
+drivers.por_segmento
+drivers.resumo
+genai_v2.regeracao_gancho
 clientes.lista
 clientes.criterio
 desafiante.modelo

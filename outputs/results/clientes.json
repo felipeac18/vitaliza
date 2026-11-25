@@ -3,41 +3,41 @@
   "criterio": "um cliente por decisão da política v2: cupom (E1-B, sem dado de saúde no top-3 SHAP, o mais perto da mediana do score do braço), só desafio logo abaixo de t* e silêncio do 'não perturbe' com risco alto (os dois últimos do rascunho do Board Deck); dados só do arquivo. Fator de saúde (lesão) aparece marcado em fatores_sensiveis e não é citado na mensagem",
   "lista": [
     {
-      "user_id": "u_6c53f6cf",
+      "user_id": "u_17156220",
       "papel": "cupom",
       "publico": "P1",
       "plano": "mensal",
-      "canal_cobranca": "app_store",
-      "segmento": "Corredor de prova",
-      "persona": "Rotina firme",
+      "canal_cobranca": "web_pix",
+      "segmento": "Treina em companhia",
+      "persona": "Treina em companhia",
       "fase": "Chegando",
-      "tempo_casa_meses": 2.463863337713535,
-      "dias_ate_renovacao": 17.0,
-      "dias_ativos_mes": 14.276315789473683,
-      "score": 0.4205983122742266,
-      "percentil_publico": 0.9705256263304405,
+      "tempo_casa_meses": 1.6754270696452036,
+      "dias_ate_renovacao": 10.0,
+      "dias_ativos_mes": 13.711538461538463,
+      "score": 0.43679813514065335,
+      "percentil_publico": 0.9782217127886033,
       "acima_t_cupom": true,
       "top3_shap": [
         {
-          "fator": "Evento-alvo passou há menos de 90 dias",
-          "variavel": "evento_passou_90d",
+          "fator": "Tem evento-alvo marcado (onboarding)",
+          "variavel": "evento_futuro",
           "valor": 1.0,
           "direcao": "aumenta risco",
-          "shap": 0.7985091907169147
+          "shap": 0.7444600946491524
         },
         {
           "fator": "Tempo de casa (meses)",
           "variavel": "tempo_casa_meses",
-          "valor": 2.463863337713535,
+          "valor": 1.6754270696452036,
           "direcao": "aumenta risco",
-          "shap": 0.5574408571887453
+          "shap": 0.5110597016674941
         },
         {
-          "fator": "Dias até a próxima cobrança",
-          "variavel": "dias_ate_renovacao",
-          "valor": 17.0,
+          "fator": "Dias até o evento-alvo",
+          "variavel": "dias_ate_evento",
+          "valor": 14.0,
           "direcao": "aumenta risco",
-          "shap": 0.2458540388834964
+          "shap": 0.4362206060505283
         }
       ],
       "decisao": {
@@ -53,8 +53,8 @@
       },
       "fatores_sensiveis": [],
       "motivo": "acima de t* no P1: cupom de 30% por 3 meses no lugar do desafio (E1, braço B, 50/50 por hash, estratificado por E2/E3; cupom no máximo 1 vez a cada 12 meses)",
-      "ganho_esperado_brl": -4.816435468237691,
-      "valor_reter_brl": 123.570774246112,
+      "ganho_esperado_brl": -0.11557914030002792,
+      "valor_reter_brl": 146.81692576312437,
       "limite": "não sabemos se o cupom muda a decisão desta pessoa (só o E1 mede); o score diz quando, não por quê"
     },
     {
@@ -69,8 +69,8 @@
       "tempo_casa_meses": 2.8252299605781865,
       "dias_ate_renovacao": 6.0,
       "dias_ativos_mes": 8.195402298850574,
-      "score": 0.24471537393873244,
-      "percentil_publico": 0.9097756672670706,
+      "score": 0.27139960222607545,
+      "percentil_publico": 0.9308989683969215,
       "acima_t_cupom": false,
       "top3_shap": [
         {
@@ -78,21 +78,21 @@
           "variavel": "posts_3m",
           "valor": 5.0,
           "direcao": "aumenta risco",
-          "shap": 0.3931668813544176
+          "shap": 0.4332780126495113
         },
         {
           "fator": "Tendência de treino (último mês × média)",
           "variavel": "tendencia",
           "valor": -0.6092656965792431,
           "direcao": "aumenta risco",
-          "shap": 0.3607694316637152
+          "shap": 0.3629860623728396
         },
         {
           "fator": "Tempo de casa (meses)",
           "variavel": "tempo_casa_meses",
           "valor": 2.8252299605781865,
           "direcao": "aumenta risco",
-          "shap": 0.188170229238635
+          "shap": 0.2073166733422549
         }
       ],
       "decisao": {
@@ -107,7 +107,7 @@
       },
       "fatores_sensiveis": [],
       "motivo": "cobertura: desafio por e-mail no dia 0 + 1 push no dia 3, uma vez a cada 60 dias (p ≥ p*_cob; pesa o recall)",
-      "ganho_esperado_brl": 6.658273002131767,
+      "ganho_esperado_brl": 7.439915079358885,
       "valor_reter_brl": 123.570774246112,
       "limite": "abaixo do corte do cupom por pouco: num mês com outra calibração poderia cruzar t*; o percentil decide"
     },
@@ -123,8 +123,8 @@
       "tempo_casa_meses": 10.315374507227332,
       "dias_ate_renovacao": 51.0,
       "dias_ativos_mes": 0.3333333333333333,
-      "score": 0.44015591172157387,
-      "percentil_publico": 0.9968730456535334,
+      "score": 0.31529957413325277,
+      "percentil_publico": 0.9796747967479674,
       "acima_t_cupom": true,
       "top3_shap": [
         {
@@ -132,21 +132,21 @@
           "variavel": "dias_ate_renovacao",
           "valor": 51.0,
           "direcao": "aumenta risco",
-          "shap": 0.7775249068067693
-        },
-        {
-          "fator": "Posts sobre lesão ou pausa (90 dias)",
-          "variavel": "lesao_posts_90d",
-          "valor": 1.0,
-          "direcao": "aumenta risco",
-          "shap": 0.7602063198178006
+          "shap": 0.8174254108710602
         },
         {
           "fator": "Dias com treino no último mês",
           "variavel": "dias_ult_mes_taxa",
           "valor": 0.0,
           "direcao": "aumenta risco",
-          "shap": 0.19948074241128452
+          "shap": 0.2895148273498645
+        },
+        {
+          "fator": "Treinos nos últimos 3 meses",
+          "variavel": "treinos_3m",
+          "valor": 1.0,
+          "direcao": "aumenta risco",
+          "shap": 0.19430321519674854
         }
       ],
       "decisao": {
@@ -157,9 +157,7 @@
         "experimentos": [],
         "camada": "nenhuma"
       },
-      "fatores_sensiveis": [
-        "Posts sobre lesão ou pausa (90 dias)"
-      ],
+      "fatores_sensiveis": [],
       "motivo": "P2 parado: qualquer mensagem eleva o desligamento ('não perturbe')",
       "ganho_esperado_brl": 0.0,
       "valor_reter_brl": 118.60664164566927,

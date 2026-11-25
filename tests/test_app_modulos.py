@@ -14,12 +14,13 @@ from types import SimpleNamespace
 import pytest
 
 APP = Path(__file__).resolve().parents[1] / "app"
+pytestmark = pytest.mark.sem_dados  # só precisam de app/data (versionado): rodam no CI sem o data room
 pytest.importorskip("marimo")
 pytest.importorskip("anywidget")
 if not (APP / "data" / "results_app.json").exists():
     pytest.skip("rode python tools/export_app_data.py", allow_module_level=True)
 
-MODULOS = ["dados", "formatos", "componentes", "prompt", "genai", "widgets", "palco", "risco",
+MODULOS = ["dados", "formatos", "componentes", "glossario", "prompt", "genai", "widgets", "palco", "risco",
            "telas.carteira", "telas.ficha", "telas.corte", "telas.modelo", "telas.roi", "telas.rodape"]
 
 
@@ -119,7 +120,8 @@ def test_roi_le_o_regime_quando_o_nucleo_publica(app):
     h = app.roi._regime({"regime": {"lucro_mensal_brl": 12345.0, "leitura": "mensal em regime"}})
     assert "R$ 12.345" in h and "mensal em regime" in h
     real = app.roi._regime(app.D.R["roi_v2"])  # formato publicado pelo núcleo (decisão 100+)
-    assert "Lucro do mês" in real and "R$ 17.268" in real
+    lucro_mes = f'{app.D.R["roi_v2"]["regime"]["lucro_mes_brl"]:,.0f}'.replace(",", ".")  # lido do núcleo, não fixo
+    assert "Lucro do mês" in real and f"R$ {lucro_mes}" in real
 
 
 def test_prompt_dinamico_leva_segmento_score_e_variaveis(app):
@@ -205,3 +207,38 @@ def test_mensagem_fora_do_escopo_diz_modelo_de_mensagem_do_segmento(app):
     wa = {"versao": "canal_do_teste", "canal": "whatsapp", "texto": "Oi {nome}", "oferta": "desafio", "guardrails": {}, "experimento": "E2-WhatsApp"}
     h2 = app.ficha.painel_mensagem(app.D, ctx["pr"], [wa], None, "whatsapp")
     assert "Canal do teste" in h2 and "WhatsApp" in h2
+
+
+def test_ficha_do_r_contatado_mostra_a_mensagem_do_religamento_e_holdout_nao_cala(app):
+    import marimo as mo
+    D = app.D
+    uid = D.CART[(D.CART.publico == "R") & (D.CART.acao == "contatar")].user_id.iloc[0]
+    ctx = _ctx(app, uid)
+    h = app.ficha.detalhe(D, ctx, None, None, mo.Html("b"), mo.Html("s"), 0)
+    assert "religamento" in str(h.text if hasattr(h, "text") else h)
+    uid2 = D.CART[(D.CART.acao == "holdout") & (D.CART.publico == "P1")].user_id.iloc[0]
+    assert "Calar também" not in str(app.ficha.detalhe(D, _ctx(app, uid2), None, None, mo.Html("b"), mo.Html("s"), 0))
+
+
+def test_resolver_outro_sem_escolha_nao_mostra_o_cliente_1(app):
+    class W:  # radio, texto e tabela falsos
+        def __init__(self, v):
+            self.value = v
+    uid, aviso = app.ficha.resolver(app.D, W(""), W(""), W(None))
+    assert uid is None
+    uid, aviso = app.ficha.resolver(app.D, W(""), W("u_inexistente"), W(None))
+    assert uid is None and "Não achei" in aviso
+
+
+def test_textos_em_portugues_simples(app):
+    D = app.D
+    assert "risco alto" in app.componentes.selo_faixa("alta") and "risco alta" not in app.componentes.selo_faixa("alta")
+    assert app.formatos.pl(1, "mês", "meses") == "1 mês" and app.formatos.pl(3, "mês", "meses") == "3 meses"
+    h = app.glossario.humanizar("cupom acima de t* no teste E1-B com p*_cob e holdout")
+    assert h.count("<abbr") == 4 and "decisão 30" not in h
+    pelo = app.widgets.textos_pelotao(D)
+    k = app.widgets.contagens(D.R)
+    fora = D.R["politica_v2"]["quem_fica_de_fora"]  # lido do núcleo (o score v2 mudou o "abaixo de p*", decisão 107)
+    assert k["r_parado"] == fora["R_parado_deixar_ir"] and k["p1_parado"] == fora["P1_parado"]
+    assert k["abaixo"] == fora["abaixo_p_star_cobertura"] and k["r_ctrl"] == fora["R_controle_E4"]
+    assert any("1.800" in p["titulo"] for p in pelo["passos"])

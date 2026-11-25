@@ -140,7 +140,7 @@ def test_deterministica_e_sem_rotulo(cart, c, t_star, saida):
     rng = np.random.default_rng(3)
     com_rotulo = cart.assign(rotulo=rng.integers(0, 2, len(cart)), saiu=rng.integers(0, 2, len(cart)))
     s2 = pv.decidir_v2(com_rotulo, c, t_star)
-    cols = ["acao", "oferta", "canal", "canal_extra", "e1", "e2", "e3", "e4", "ganho_esperado_brl"]
+    cols = ["acao", "oferta", "canal", "canal_extra", "e1", "e2", "e3", "e4", "e5", "ganho_esperado_brl"]
     pd.testing.assert_frame_equal(s2[cols], saida[cols])
 
 
@@ -303,3 +303,39 @@ def test_carteira_v2_gravada_bate_com_a_regra():
     for col in ["acao", "oferta", "canal_extra", "e1", "e2", "e3", "e4"]:
         assert (s[col].to_numpy() == gravada[col].to_numpy()).all(), col
     assert len(gravada) == RES["base"]["ativos_30_09"]
+
+
+def test_e5_so_na_cobertura_e_50_50(saida):
+    e5 = saida[saida.e5.ne("")]
+    assert e5["camada"].eq("cobertura").all() and (saida.loc[saida.camada.eq("cobertura"), "e5"] != "").all()
+    assert 0.45 < e5["e5"].eq("E5-IA").mean() < 0.55
+
+
+def test_gancho_do_segmento_obrigatorio():
+    from vitaliza import mensagens as Mg
+    ok = {"assunto": "Série nova de aulas", "texto": "Bora pra aula de 20 minutos?", "cta": "Ver aulas"}
+    rota = {"assunto": "Nova rota", "texto": "Uma rota de 5 km para hoje", "cta": "Ver rota"}
+    assert Mg.checar_gancho_segmento(ok, "estudio")[0] is True
+    assert Mg.checar_gancho_segmento(rota, "estudio")[0] is False          # Estúdio treina em casa: nada de rota
+    assert Mg.checar_gancho_segmento(rota, "pedal")[0] is True
+    assert Mg.checar_gancho_segmento(ok, "segmento_que_nao_existe") == (None, None)
+    from vitaliza import segmentos as Sg
+    assert set(Mg.GANCHO_LEXICO) == set(Sg.FICHA)
+    assert "não perturbe" not in Sg.FICHA["pausa"]["gancho"].lower()
+
+
+def test_revisao_da_banca_gravada():
+    th, pv2, ex, r2 = RES["threshold"], RES["politica_v2"], RES["experimentos_v2"], RES["roi_v2"]
+    oa = th["oferta_anual"]  # oferta anual: efeito extra negativo, sem break-even, excluída
+    assert oa["du_rel_extra_sobre_desafio"] < 0 and oa["break_even_p"] is None and oa["decisao"] == "excluída"
+    assert all(k["meta"] != k["gatilho"] for k in r2["kpis"]), "meta e gatilho não podem ser iguais"
+    si = pv2["silencio"]
+    assert si["canonico"] + si["no_holdout"] == si["com_holdout"] == RES["politica_v2"]["carteira"]["resumo"]["deixar_quieto"] + si["no_holdout"]
+    assert {"teste_01_08_controle", "esperada_carteira_30_09"} <= set(th["cupom"]["precisoes"])
+    for k in ["e1", "e2", "e3", "e4", "e5"]:
+        assert "criterio_gate" in ex[k] and "p_adotar_se_esperado_na_conclusao" in ex[k], k
+    assert ex["holdout"]["criterio_gate"] != ex["e1"]["criterio_gate"]
+    pp = r2["payback_projeto"]
+    assert pp["sem_custos_extras"]["payback_meses"] <= pp["com_implantacao_revisao_mlops"]["payback_meses"]
+    assert r2["ciclo"]["custo_por_retido_total_brl"] > r2["ciclo"]["custo_por_retido_caixa_brl"]
+    assert "lesao" not in json.dumps(pv2["oferta_pausa_lesao"]["publico"])

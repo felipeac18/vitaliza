@@ -66,7 +66,7 @@
         "y": 1
       }
     ],
-    "data-ae72a0bbb09b81e365879488edb56c63": [
+    "data-cbc969f9c74a13eae94f0b149e8c31a8": [
       {
         "Dobra": "01/05",
         "Modelo": "Só calendário",
@@ -383,49 +383,49 @@
         "Dobra": "01/05",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.02,
-        "tpr": 0.09521304576538664
+        "tpr": 0.08627038400841662
       },
       {
         "Dobra": "01/05",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.04,
-        "tpr": 0.13308784850078906
+        "tpr": 0.13098369279326671
       },
       {
         "Dobra": "01/05",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.06,
-        "tpr": 0.17096265123619148
+        "tpr": 0.165176223040505
       },
       {
         "Dobra": "01/05",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.08,
-        "tpr": 0.20147290899526565
+        "tpr": 0.19779063650710152
       },
       {
         "Dobra": "01/05",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.1,
-        "tpr": 0.23934771173066807
+        "tpr": 0.23093108890057865
       },
       {
         "Dobra": "01/05",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.12,
-        "tpr": 0.26880589163598106
+        "tpr": 0.25986322987901106
       },
       {
         "Dobra": "01/05",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.14,
-        "tpr": 0.291951604418727
+        "tpr": 0.2866912151499211
       },
       {
         "Dobra": "01/05",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.16,
-        "tpr": 0.32140978432404
+        "tpr": 0.31351920042083115
       },
       {
         "Dobra": "01/05",
@@ -437,73 +437,73 @@
         "Dobra": "01/05",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.2,
-        "tpr": 0.37769594950026303
+        "tpr": 0.3745397159389795
       },
       {
         "Dobra": "01/05",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.22,
-        "tpr": 0.40084166228300894
+        "tpr": 0.3997895844292478
       },
       {
         "Dobra": "01/05",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.24,
-        "tpr": 0.4266175697001578
+        "tpr": 0.4260915307732772
       },
       {
         "Dobra": "01/05",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.26,
-        "tpr": 0.4460810099947396
+        "tpr": 0.4471330878485008
       },
       {
         "Dobra": "01/05",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.28,
-        "tpr": 0.47711730668069435
+        "tpr": 0.47290899526564967
       },
       {
         "Dobra": "01/05",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.3,
-        "tpr": 0.49710678590215673
+        "tpr": 0.49763282482903737
       },
       {
         "Dobra": "01/05",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.32,
-        "tpr": 0.5181483429773803
+        "tpr": 0.5192004208311415
       },
       {
         "Dobra": "01/05",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.34,
-        "tpr": 0.545502367175171
+        "tpr": 0.5423461336138874
       },
       {
         "Dobra": "01/05",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.36,
-        "tpr": 0.5670699631772751
+        "tpr": 0.5570752235665439
       },
       {
         "Dobra": "01/05",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.38,
-        "tpr": 0.578642819568648
+        "tpr": 0.5833771699105734
       },
       {
         "Dobra": "01/05",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.4,
-        "tpr": 0.6007364544976328
+        "tpr": 0.6065228826933193
       },
       {
         "Dobra": "01/05",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.42,
-        "tpr": 0.6207259337190952
+        "tpr": 0.6286165176223041
       },
       {
         "Dobra": "01/05",
@@ -521,73 +521,73 @@
         "Dobra": "01/05",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.48,
-        "tpr": 0.6764860599684377
+        "tpr": 0.67859021567596
       },
       {
         "Dobra": "01/05",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.5,
-        "tpr": 0.6948974224092583
+        "tpr": 0.6970015781167807
       },
       {
         "Dobra": "01/05",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.52,
-        "tpr": 0.7112046291425566
+        "tpr": 0.7138348237769595
       },
       {
         "Dobra": "01/05",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.54,
-        "tpr": 0.7290899526564966
+        "tpr": 0.7338243029984218
       },
       {
         "Dobra": "01/05",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.56,
-        "tpr": 0.7485533929510784
+        "tpr": 0.7480273540241978
       },
       {
         "Dobra": "01/05",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.58,
-        "tpr": 0.7674907943187795
+        "tpr": 0.7664387164650184
       },
       {
         "Dobra": "01/05",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.6,
-        "tpr": 0.7806417674907943
+        "tpr": 0.7827459231983167
       },
       {
         "Dobra": "01/05",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.62,
-        "tpr": 0.7990531299316149
+        "tpr": 0.8011572856391374
       },
       {
         "Dobra": "01/05",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.64,
-        "tpr": 0.8179905312993162
+        "tpr": 0.8148342977380326
       },
       {
         "Dobra": "01/05",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.66,
-        "tpr": 0.8337716991057338
+        "tpr": 0.8285113098369279
       },
       {
         "Dobra": "01/05",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.68,
-        "tpr": 0.8500789058390321
+        "tpr": 0.8469226722777485
       },
       {
         "Dobra": "01/05",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.7000000000000001,
-        "tpr": 0.8648079957916885
+        "tpr": 0.864281956864808
       },
       {
         "Dobra": "01/05",
@@ -599,31 +599,31 @@
         "Dobra": "01/05",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.74,
-        "tpr": 0.8921620199894792
+        "tpr": 0.8884797475013151
       },
       {
         "Dobra": "01/05",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.76,
-        "tpr": 0.9058390320883746
+        "tpr": 0.9068911099421357
       },
       {
         "Dobra": "01/05",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.78,
-        "tpr": 0.9221462388216728
+        "tpr": 0.917937927406628
       },
       {
         "Dobra": "01/05",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.8,
-        "tpr": 0.929510783798001
+        "tpr": 0.9310889005786428
       },
       {
         "Dobra": "01/05",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.8200000000000001,
-        "tpr": 0.9405576012624934
+        "tpr": 0.9426617569700158
       },
       {
         "Dobra": "01/05",
@@ -635,31 +635,31 @@
         "Dobra": "01/05",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.86,
-        "tpr": 0.9610731194108364
+        "tpr": 0.9637033140452393
       },
       {
         "Dobra": "01/05",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.88,
-        "tpr": 0.9694897422409259
+        "tpr": 0.9689637033140452
       },
       {
         "Dobra": "01/05",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.9,
-        "tpr": 0.979484481851657
+        "tpr": 0.9773803261441346
       },
       {
         "Dobra": "01/05",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.92,
-        "tpr": 0.9873750657548659
+        "tpr": 0.988427143608627
       },
       {
         "Dobra": "01/05",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.9400000000000001,
-        "tpr": 0.9936875328774329
+        "tpr": 0.9926354550236718
       },
       {
         "Dobra": "01/05",
@@ -989,37 +989,37 @@
         "Dobra": "01/06",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.0,
-        "tpr": 0.0038461538461538464
+        "tpr": 0.0005494505494505495
       },
       {
         "Dobra": "01/06",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.02,
-        "tpr": 0.1076923076923077
+        "tpr": 0.1054945054945055
       },
       {
         "Dobra": "01/06",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.04,
-        "tpr": 0.16593406593406593
+        "tpr": 0.16153846153846155
       },
       {
         "Dobra": "01/06",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.06,
-        "tpr": 0.2153846153846154
+        "tpr": 0.20714285714285716
       },
       {
         "Dobra": "01/06",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.08,
-        "tpr": 0.25384615384615383
+        "tpr": 0.24395604395604395
       },
       {
         "Dobra": "01/06",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.1,
-        "tpr": 0.29120879120879123
+        "tpr": 0.28736263736263734
       },
       {
         "Dobra": "01/06",
@@ -1031,121 +1031,121 @@
         "Dobra": "01/06",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.14,
-        "tpr": 0.3510989010989011
+        "tpr": 0.3478021978021978
       },
       {
         "Dobra": "01/06",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.16,
-        "tpr": 0.3840659340659341
+        "tpr": 0.37032967032967035
       },
       {
         "Dobra": "01/06",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.18,
-        "tpr": 0.4126373626373626
+        "tpr": 0.40054945054945057
       },
       {
         "Dobra": "01/06",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.2,
-        "tpr": 0.42637362637362636
+        "tpr": 0.42417582417582417
       },
       {
         "Dobra": "01/06",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.22,
-        "tpr": 0.4478021978021978
+        "tpr": 0.4445054945054945
       },
       {
         "Dobra": "01/06",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.24,
-        "tpr": 0.46923076923076923
+        "tpr": 0.460989010989011
       },
       {
         "Dobra": "01/06",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.26,
-        "tpr": 0.48626373626373626
+        "tpr": 0.48021978021978023
       },
       {
         "Dobra": "01/06",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.28,
-        "tpr": 0.5076923076923077
+        "tpr": 0.5005494505494505
       },
       {
         "Dobra": "01/06",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.3,
-        "tpr": 0.532967032967033
+        "tpr": 0.5175824175824176
       },
       {
         "Dobra": "01/06",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.32,
-        "tpr": 0.5494505494505495
+        "tpr": 0.5456043956043956
       },
       {
         "Dobra": "01/06",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.34,
-        "tpr": 0.5708791208791208
+        "tpr": 0.5653846153846154
       },
       {
         "Dobra": "01/06",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.36,
-        "tpr": 0.5879120879120879
+        "tpr": 0.5824175824175825
       },
       {
         "Dobra": "01/06",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.38,
-        "tpr": 0.6087912087912087
+        "tpr": 0.6032967032967033
       },
       {
         "Dobra": "01/06",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.4,
-        "tpr": 0.6236263736263736
+        "tpr": 0.6252747252747253
       },
       {
         "Dobra": "01/06",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.42,
-        "tpr": 0.6428571428571429
+        "tpr": 0.6406593406593407
       },
       {
         "Dobra": "01/06",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.44,
-        "tpr": 0.6587912087912088
+        "tpr": 0.6543956043956044
       },
       {
         "Dobra": "01/06",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.46,
-        "tpr": 0.676923076923077
+        "tpr": 0.6752747252747253
       },
       {
         "Dobra": "01/06",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.48,
-        "tpr": 0.6934065934065934
+        "tpr": 0.6945054945054945
       },
       {
         "Dobra": "01/06",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.5,
-        "tpr": 0.7115384615384616
+        "tpr": 0.7142857142857143
       },
       {
         "Dobra": "01/06",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.52,
-        "tpr": 0.7285714285714285
+        "tpr": 0.7258241758241758
       },
       {
         "Dobra": "01/06",
@@ -1157,31 +1157,31 @@
         "Dobra": "01/06",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.56,
-        "tpr": 0.771978021978022
+        "tpr": 0.7615384615384615
       },
       {
         "Dobra": "01/06",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.58,
-        "tpr": 0.7879120879120879
+        "tpr": 0.7884615384615384
       },
       {
         "Dobra": "01/06",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.6,
-        "tpr": 0.8010989010989011
+        "tpr": 0.8071428571428572
       },
       {
         "Dobra": "01/06",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.62,
-        "tpr": 0.8181318681318681
+        "tpr": 0.8208791208791208
       },
       {
         "Dobra": "01/06",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.64,
-        "tpr": 0.8362637362637363
+        "tpr": 0.8340659340659341
       },
       {
         "Dobra": "01/06",
@@ -1193,97 +1193,97 @@
         "Dobra": "01/06",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.68,
-        "tpr": 0.8598901098901099
+        "tpr": 0.8664835164835165
       },
       {
         "Dobra": "01/06",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.7000000000000001,
-        "tpr": 0.8774725274725275
+        "tpr": 0.8796703296703297
       },
       {
         "Dobra": "01/06",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.72,
-        "tpr": 0.889010989010989
+        "tpr": 0.8917582417582418
       },
       {
         "Dobra": "01/06",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.74,
-        "tpr": 0.9027472527472528
+        "tpr": 0.9032967032967033
       },
       {
         "Dobra": "01/06",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.76,
-        "tpr": 0.9159340659340659
+        "tpr": 0.9192307692307692
       },
       {
         "Dobra": "01/06",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.78,
-        "tpr": 0.9307692307692308
+        "tpr": 0.9346153846153846
       },
       {
         "Dobra": "01/06",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.8,
-        "tpr": 0.9461538461538461
+        "tpr": 0.9467032967032967
       },
       {
         "Dobra": "01/06",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.8200000000000001,
-        "tpr": 0.9615384615384616
+        "tpr": 0.9560439560439561
       },
       {
         "Dobra": "01/06",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.84,
-        "tpr": 0.9686813186813187
+        "tpr": 0.9675824175824176
       },
       {
         "Dobra": "01/06",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.86,
-        "tpr": 0.9774725274725274
+        "tpr": 0.9741758241758242
       },
       {
         "Dobra": "01/06",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.88,
-        "tpr": 0.9824175824175824
+        "tpr": 0.9818681318681318
       },
       {
         "Dobra": "01/06",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.9,
-        "tpr": 0.9851648351648352
+        "tpr": 0.9873626373626374
       },
       {
         "Dobra": "01/06",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.92,
-        "tpr": 0.987912087912088
+        "tpr": 0.9884615384615385
       },
       {
         "Dobra": "01/06",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.9400000000000001,
-        "tpr": 0.993956043956044
+        "tpr": 0.9928571428571429
       },
       {
         "Dobra": "01/06",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.96,
-        "tpr": 0.9972527472527473
+        "tpr": 0.9956043956043956
       },
       {
         "Dobra": "01/06",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.98,
-        "tpr": 0.9989010989010989
+        "tpr": 0.9994505494505495
       },
       {
         "Dobra": "01/06",
@@ -1607,277 +1607,277 @@
         "Dobra": "01/08 (controle)",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.02,
-        "tpr": 0.13825022640341972
+        "tpr": 0.15105942850211387
       },
       {
         "Dobra": "01/08 (controle)",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.04,
-        "tpr": 0.22224550313093
+        "tpr": 0.21770912811537807
       },
       {
         "Dobra": "01/08 (controle)",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.06,
-        "tpr": 0.27208415737953784
+        "tpr": 0.26117224531315475
       },
       {
         "Dobra": "01/08 (controle)",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.08,
-        "tpr": 0.3129608959668832
+        "tpr": 0.2817063412226465
       },
       {
         "Dobra": "01/08 (controle)",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.1,
-        "tpr": 0.3304940259803384
+        "tpr": 0.31147165627534207
       },
       {
         "Dobra": "01/08 (controle)",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.12,
-        "tpr": 0.3478047940588369
+        "tpr": 0.3373783808605214
       },
       {
         "Dobra": "01/08 (controle)",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.14,
-        "tpr": 0.37185923515406727
+        "tpr": 0.3523760718545607
       },
       {
         "Dobra": "01/08 (controle)",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.16,
-        "tpr": 0.3947131160509295
+        "tpr": 0.37279427769040424
       },
       {
         "Dobra": "01/08 (controle)",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.18,
-        "tpr": 0.4183934755496037
+        "tpr": 0.410495934443844
       },
       {
         "Dobra": "01/08 (controle)",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.2,
-        "tpr": 0.4391538516003778
+        "tpr": 0.4425136298031478
       },
       {
         "Dobra": "01/08 (controle)",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.22,
-        "tpr": 0.46543171106849174
+        "tpr": 0.4633780240989025
       },
       {
         "Dobra": "01/08 (controle)",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.24,
-        "tpr": 0.4859639048705483
+        "tpr": 0.4926202685815648
       },
       {
         "Dobra": "01/08 (controle)",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.26,
-        "tpr": 0.5058380350685378
+        "tpr": 0.5159805878178546
       },
       {
         "Dobra": "01/08 (controle)",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.28,
-        "tpr": 0.5355146386295875
+        "tpr": 0.5279688102254376
       },
       {
         "Dobra": "01/08 (controle)",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.3,
-        "tpr": 0.5557509914007872
+        "tpr": 0.5655606164271917
       },
       {
         "Dobra": "01/08 (controle)",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.32,
-        "tpr": 0.5881408718097882
+        "tpr": 0.5779113965460414
       },
       {
         "Dobra": "01/08 (controle)",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.34,
-        "tpr": 0.6087097638711695
+        "tpr": 0.5959298485692734
       },
       {
         "Dobra": "01/08 (controle)",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.36,
-        "tpr": 0.6208660904343225
+        "tpr": 0.6379297856937691
       },
       {
         "Dobra": "01/08 (controle)",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.38,
-        "tpr": 0.6473063871104551
+        "tpr": 0.6501293376838126
       },
       {
         "Dobra": "01/08 (controle)",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.4,
-        "tpr": 0.6625830086690747
+        "tpr": 0.664952843846785
       },
       {
         "Dobra": "01/08 (controle)",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.42,
-        "tpr": 0.6714396507478311
+        "tpr": 0.6737758344708498
       },
       {
         "Dobra": "01/08 (controle)",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.44,
-        "tpr": 0.6953444288585321
+        "tpr": 0.6766803804095883
       },
       {
         "Dobra": "01/08 (controle)",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.46,
-        "tpr": 0.7070190920742913
+        "tpr": 0.6918106572152771
       },
       {
         "Dobra": "01/08 (controle)",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.48,
-        "tpr": 0.7100796127853481
+        "tpr": 0.7156181040692867
       },
       {
         "Dobra": "01/08 (controle)",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.5,
-        "tpr": 0.7274125869721976
+        "tpr": 0.7216648446136608
       },
       {
         "Dobra": "01/08 (controle)",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.52,
-        "tpr": 0.7415926870527058
+        "tpr": 0.7447909580712276
       },
       {
         "Dobra": "01/08 (controle)",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.54,
-        "tpr": 0.7625964104480258
+        "tpr": 0.7562713829423331
       },
       {
         "Dobra": "01/08 (controle)",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.56,
-        "tpr": 0.7803956716486892
+        "tpr": 0.7828906992637394
       },
       {
         "Dobra": "01/08 (controle)",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.58,
-        "tpr": 0.7978532880498553
+        "tpr": 0.8036968705549424
       },
       {
         "Dobra": "01/08 (controle)",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.6,
-        "tpr": 0.818040219457823
+        "tpr": 0.8185153682515279
       },
       {
         "Dobra": "01/08 (controle)",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.62,
-        "tpr": 0.8266345875521446
+        "tpr": 0.8381845578881545
       },
       {
         "Dobra": "01/08 (controle)",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.64,
-        "tpr": 0.8381353500522167
+        "tpr": 0.8381845578881545
       },
       {
         "Dobra": "01/08 (controle)",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.66,
-        "tpr": 0.8464619651567624
+        "tpr": 0.8501693006992632
       },
       {
         "Dobra": "01/08 (controle)",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.68,
-        "tpr": 0.8552086304495197
+        "tpr": 0.8618060496802357
       },
       {
         "Dobra": "01/08 (controle)",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.7000000000000001,
-        "tpr": 0.8609569611520156
+        "tpr": 0.8734657232891545
       },
       {
         "Dobra": "01/08 (controle)",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.72,
-        "tpr": 0.8790699500845836
+        "tpr": 0.8907851747554244
       },
       {
         "Dobra": "01/08 (controle)",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.74,
-        "tpr": 0.9049584862044229
+        "tpr": 0.9085744003593497
       },
       {
         "Dobra": "01/08 (controle)",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.76,
-        "tpr": 0.9195050720826184
+        "tpr": 0.914374449525969
       },
       {
         "Dobra": "01/08 (controle)",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.78,
-        "tpr": 0.9281800393042448
+        "tpr": 0.9256429445363433
       },
       {
         "Dobra": "01/08 (controle)",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.8,
-        "tpr": 0.9368828306499083
+        "tpr": 0.9346332377921157
       },
       {
         "Dobra": "01/08 (controle)",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.8200000000000001,
-        "tpr": 0.9397117818681688
+        "tpr": 0.9489606634745144
       },
       {
         "Dobra": "01/08 (controle)",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.84,
-        "tpr": 0.9513981048112912
+        "tpr": 0.9519834745395491
       },
       {
         "Dobra": "01/08 (controle)",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.86,
-        "tpr": 0.9662859067744762
+        "tpr": 0.9636643475650318
       },
       {
         "Dobra": "01/08 (controle)",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.88,
-        "tpr": 0.9806773113809887
+        "tpr": 0.9748549971166267
       },
       {
         "Dobra": "01/08 (controle)",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.9,
-        "tpr": 0.9806773113809887
+        "tpr": 0.9859549466862874
       },
       {
         "Dobra": "01/08 (controle)",
         "Modelo": "LightGBM (produção)",
         "fpr": 0.92,
-        "tpr": 0.9943870130283918
+        "tpr": 0.9941372048338402
       },
       {
         "Dobra": "01/08 (controle)",
@@ -1932,7 +1932,7 @@
     },
     {
       "data": {
-        "name": "data-ae72a0bbb09b81e365879488edb56c63"
+        "name": "data-cbc969f9c74a13eae94f0b149e8c31a8"
       },
       "encoding": {
         "color": {
@@ -1980,7 +1980,7 @@
   ],
   "title": {
     "subtitle": [
-      "AUC agregado 0,664 contra 0,598 só calendário"
+      "AUC agregado 0,663 contra 0,598 só calendário"
     ],
     "text": "ROC nas três dobras: o LightGBM sempre acima do calendário"
   },

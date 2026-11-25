@@ -23,7 +23,7 @@ function render({ model, el }) {
     <div class="vzc-head">
       <div class="vzc-val"><span class="vzc-lbl">${T.rotulo_corte}</span><output class="vzc-t">0,30</output></div>
       <div class="vzc-slidebox">
-        <div class="vzc-track"><div class="vzc-band"></div><div class="vzc-tstar"><i></i><span>t* ${dec(D.t_star)}</span></div></div>
+        <div class="vzc-track"><div class="vzc-band"></div><div class="vzc-tstar"><i></i><span>corte da fórmula ${dec(D.t_star)}</span></div></div>
         <input class="vzc-range" type="range" min="${D.t_min}" max="${D.t_max}" step="0.01" value="${D.t_star}" aria-label="${T.rotulo_corte}">
         <div class="vzc-ticks"><span>${dec(D.t_min)}</span><span>${dec(D.t_max)}</span></div>
       </div>

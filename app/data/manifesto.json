@@ -1,0 +1,18 @@
+{
+ "gerado_em": "2026-11-25T02:19:21",
+ "results_sha256_16": "16492a6175e2f30a",
+ "arquivos": [
+  "carteira_app.parquet",
+  "fontes.css",
+  "grade_cortes.json",
+  "lgbm.txt",
+  "mensagens.parquet",
+  "modelo_app.json",
+  "premissas.json",
+  "results_app.json",
+  "vitaliza-lockup-color.svg",
+  "vitaliza-lockup-reverse.svg",
+  "vitaliza-mark-color.svg",
+  "widget_carteira.mjs"
+ ]
+}

@@ -33,6 +33,9 @@ Sem `OPENROUTER_API_KEY` o botão "Gerar ao vivo" roda em **modo demo**: não ch
 US$ 0,50 por dia (log em `app/custos_app.jsonl`). Docker (igual ao Space): `docker build -t vitaliza-app . && docker run -p 7860:7860 vitaliza-app`.
 
 ## Dados (`app/data/`, gerados por `tools/export_app_data.py`; nenhum número é digitado no app)
+**Reprodutibilidade:** `app/data/` soma 5,7 MB (3,8 MB de parquet, 0,7 MB do widget 3D) e fica **versionado** (o `.gitignore` abre exceção para `app/data/`), então quem clonar roda
+`marimo run app/app.py` e os testes do app sem o data room (eles rodam no CI; `marimo` e `anywidget` estão no `requirements.txt` da raiz). `VITALIZA_2D=1` força o painel 2D no lugar da régua 3D.
+
 `results_app.json` (recorte do `outputs/results.json`: politica_v2, threshold, validacao, clientes, roi_v2, genai...), `grade_cortes.json` (grade
 do slider, calculada da dobra de 31/07 com as funções do notebook 17 e conferida contra `threshold.matriz_confusao_t_star`), `carteira_app.parquet`
 (decisão v2 + variáveis + matriz do modelo), `lgbm.txt` + `modelo_app.json` (modelo leve), `mensagens.parquet` (pré-geradas), `fontes.css`
@@ -53,8 +56,9 @@ atual, ou `--space` baixa a versão do Space `FelipeCordeiro/vitaliza-mod2-mba`.
 Contrato: módulo ESM `export default { render({ model, el }) }` que lê os traitlets `dados` (`{n, score[], flags[], publico[]}`, bits em `dados.BIT`),
 `textos` (passos e rótulos) e `passo`. Sem o arquivo, o app usa o 2D animado (`js/pelotao.js`), que prova as mesmas frases.
 Gerar: `python palco/montar.py --widget` (grava `palco/saida/widget_carteira.mjs` e copia para `app/data/`; 0,74 MB, three r170 embutido, sem CDN). O módulo traz o
-2D embutido: sem WebGL (ou contexto perdido) ele cai sozinho no painel 2D. Renderiza sob demanda (laço parado em repouso, DPR ≤ 1,5). Como `app/data/` fica fora do git,
-suba o `.mjs` junto com os dados para o Space (`hf upload`).
+2D embutido: sem WebGL (ou contexto perdido) ele cai sozinho no painel 2D. Renderiza sob demanda (laço parado em repouso, DPR ≤ 1,5). Suba o `.mjs` junto com os
+dados para o Space (`hf upload`). A legenda da régua 3D (`palco/app_widget/widget3d.js`) ainda usa a classificação anterior dos blocos de "sem contato" e do bloco de testes;
+o painel 2D já separa R parado, controle do religamento, mensais parados e abaixo do corte.
 
 ## Testes
 `PYTHONPATH=src pytest -q tests` (o do app: `tests/test_app_modulos.py`, inclui conferência da grade contra o contrato, prompt dinâmico, geração ao vivo com mock e slot 3D).

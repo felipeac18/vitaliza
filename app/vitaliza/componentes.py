@@ -6,8 +6,8 @@ from vitaliza.tema import C, FAIXA
 
 CANAL_ROT = {"email": "E-mail", "e-mail": "E-mail", "push": "Push", "whatsapp": "WhatsApp", "ligacao_cs": "Ligação do time",
              "push+e-mail": "E-mail + push", "nenhum": "Sem contato"}
-ACAO_ROT = {"contatar": "Contatar", "deixar quieto": "Silêncio (não perturbe)", "holdout": "Holdout (sem contato, mede a política)",
-            "deixar ir": "Sem contato ativo (renovação desligada)", "não contatar": "Fora: abaixo do break-even"}
+ACAO_ROT = {"contatar": "Contatar", "deixar quieto": "Silêncio (não perturbar)", "holdout": "Grupo de comparação (sem contato)",
+            "deixar ir": "Sem contato", "não contatar": "Sem contato"}
 _ICONES = {"E-mail": '<path d="M3 6h18v12H3z M3 7l9 6 9-6"/>', "Push": '<path d="M7 3h10v18H7z M11 18h2"/>',
            "WhatsApp": '<path d="M4 20l1.5-4A8 8 0 1 1 8 18.5z"/>',
            "Ligação do time": '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
@@ -62,7 +62,8 @@ def selo_faixa(f) -> str:
     if f not in FAIXA:
         return chip("sem score", "")
     c, b = FAIXA[f]
-    return f'<span class="vz-tag" style="background:{b};color:{c}">risco {f}</span>'
+    nome = {"alta": "alto", "média": "médio", "baixa": "baixo"}[f]
+    return f'<span class="vz-tag" style="background:{b};color:{c}">risco {nome}</span>'
 
 
 def medidor(nome: str, usado, teto, sub: str, fmt=num, cor=None) -> str:
@@ -92,3 +93,31 @@ def barra_h(rotulo: str, v: float, vmax: float, texto: str, cor: str, atraso: fl
 
 def esc(s) -> str:
     return escape(str(s), quote=False)
+
+
+def dobra_rot(V: dict, cod: str, longo: bool = True) -> str:
+    """Nome único da dobra em todo o app, o do contrato: 'dobra 01/05', 'dobra 01/06', 'dobra 01/08 (controle)'."""
+    return f'dobra {V["dobras"][cod]["nome"]}'
+
+
+def precisao_variantes(R: dict) -> dict:
+    """Leituras da precisão acima de t*. A de referência é `validacao.precisao_cupom.manchete` (média das 3 dobras, ponderada pelas saídas);
+    enquanto o núcleo não a publica, usa a média de `validacao.cupom_dobras`."""
+    V, cup = R["validacao"], R["threshold"]["cupom"]
+    pc = V.get("precisao_cupom") or {}
+    ag = V["cupom_dobras"]["agregado"]["precisao"]
+    return {"canonica": pc.get("manchete", ag), "fonte_canonica": "média das três dobras, ponderada pelas saídas",
+            "frase_oficial": pc.get("frase_oficial"), "esperada_carteira": pc.get("esperada_carteira_30_09"),
+            "dobra_controle": pc.get("dobra_01_08_controle", V["cupom_dobras"]["por_dobra"][-1]["precisao"]),
+            "politica_C": cup["validacao_arena"]["precisao"], "break_even": cup["precisao_break_even"]}
+
+
+def frase_precisao(R: dict) -> str:
+    """A frase oficial da precisão do cupom (do núcleo) ou, sem ela, uma que explica as leituras."""
+    p = precisao_variantes(R)
+    f = lambda v: f"{v * 100:.1f}".replace(".", ",") + "%"  # noqa: E731
+    if p["frase_oficial"]:
+        return p["frase_oficial"]
+    return (f'A precisão acima do corte do cupom tem mais de uma leitura, todas acima do ponto de equilíbrio de {f(p["break_even"])}: '
+            f'<b>{f(p["canonica"])}</b> é a de referência ({p["fonte_canonica"]}); {f(p["politica_C"])} é a da política na dobra 01/08 (controle), que a aba 3 usa, e '
+            f'{f(p["dobra_controle"])} é a mesma dobra recalculada no pré-registro das dobras: duas contas da mesma amostra pequena, com ponderação própria.')

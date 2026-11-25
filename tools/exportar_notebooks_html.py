@@ -77,8 +77,27 @@ BARRA = """<div style="position:sticky;top:0;z-index:9;display:flex;gap:16px;ali
 <a href="index.html" style="color:#00C389;text-decoration:none">&larr; Índice dos notebooks</a><span style="opacity:.8">{titulo}</span></div>"""
 
 
+def gráficos_estaticos(nb) -> int:
+    """Troca cada gráfico Altair (vega-embed via CDN) por SVG estático, para abrir sem internet."""
+    import json
+    import vl_convert as vlc
+    n = 0
+    for cell in nb.cells:
+        for o in cell.get("outputs", []):
+            h = o.get("data", {}).get("text/html")
+            if not h or "vega-embed" not in h or "altair-viz" not in h:
+                continue
+            ini = h.rindex("})(") + 3
+            fim = h.rindex(', {"mode"')
+            spec = json.loads(h[ini:fim])
+            o["data"] = {"text/html": '<div style="overflow-x:auto">' + vlc.vegalite_to_svg(spec) + "</div>"}
+            n += 1
+    return n
+
+
 def exportar(nome: str, titulo: str) -> int:
     nb = nbformat.read(NB / f"{nome}.ipynb", as_version=4)
+    gráficos_estaticos(nb)
     corpo, _ = HTMLExporter(template_name="lab").from_notebook_node(nb, resources={"metadata": {"name": f"{nome}"}})
     corpo = re.sub(r"<script[^>]*src=\"https?://[^\"]*\"[^>]*>\s*</script>", "", corpo, flags=re.S)
     corpo = re.sub(r"<title>.*?</title>", f"<title>{html.escape(nome)} · Vitaliza</title>", corpo, count=1, flags=re.S)

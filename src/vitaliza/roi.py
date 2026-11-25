@@ -420,3 +420,19 @@ def cenario_reversao(premissas: dict, nome: str, extra: dict | None = None) -> d
     for k, v in (extra or {}).items():
         c[k] = v[nome] if isinstance(v, dict) else v
     return c
+
+
+def payback_projeto(caixa_ciclo, implantacao_brl: float = 0.0, custo_mensal_extra_brl: float = 0.0,
+                    meses: int = 36, meses_ciclo: int = MESES_CICLO) -> dict:
+    """Payback DO PROJETO em regime: todo mês começa meio ciclo (metade da carteira), e cada meio ciclo gera o caixa de
+    `caixa_ciclo` (fluxo de um ciclo inteiro por mês 1..n) ÷ meses_ciclo. Subtrai a implantação no mês 0 e um custo fixo
+    mensal (revisão humana, MLOps). Devolve o primeiro mês com caixa acumulado ≥ 0 e a série."""
+    f = np.asarray(caixa_ciclo, float) / meses_ciclo
+    m = np.arange(1, meses + 1)
+    mensal = np.array([f[:min(k, len(f))].sum() for k in m])  # mês k: meios ciclos iniciados nos meses 1..k
+    liquido = mensal - custo_mensal_extra_brl
+    acum = np.cumsum(liquido) - implantacao_brl
+    ok = np.where(acum >= -0.005)[0]
+    return {"payback_meses": int(m[ok[0]]) if len(ok) else None, "caixa_mensal_brl": liquido.tolist(),
+            "acumulado_brl": acum.tolist(), "implantacao_brl": float(implantacao_brl),
+            "custo_mensal_extra_brl": float(custo_mensal_extra_brl)}

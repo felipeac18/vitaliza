@@ -4,7 +4,7 @@
 // Contrato de dados (o mesmo do widget 3D do palco): model.dados = {n, score[], flags[], publico[]}, model.textos, model.passo.
 // flags (bits): 1 contatar · 2 acima de t* · 4 cupom · 8 teste de canal (WhatsApp/CS) · 16 silêncio · 32 holdout · 64 R · 128 não contatar · 256 R contatado (e-mail de religamento, teste E4)
 
-const BIT = { contatar: 1, acima_t: 2, cupom: 4, teste: 8, silencio: 16, holdout: 32, r: 64, nao: 128, r4: 256 };
+const BIT = { contatar: 1, acima_t: 2, cupom: 4, teste: 8, silencio: 16, holdout: 32, r: 64, nao: 128, r4: 256, pnc: 512, rc: 1024 };
 const COR = {  // paleta do palco escuro (DIRECAO_DE_ARTE §2.2)
   fundo: "#0B1622", texto: "#EEF3F1", texto2: "#A9B8C4", vital: "#1FD69B", vitalClaro: "#9BE7D0", vitalEscuro: "#17936F", sol: "#FFD25E", solDim: "#C9A646",
   pulso: "#FF7563", neutro: "#7F93A3", apagado: "#4F6275", holdout: "#C9D6E0",
@@ -14,14 +14,14 @@ const fmt = (v) => new Intl.NumberFormat("pt-BR").format(v);
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
 // grupos de cada passo (predicados sobre os bits); a ordem define a posição, `dy` levanta (-) ou afunda (+) o bloco
-const excl = (f) => (f & BIT.silencio ? "silencio" : f & BIT.holdout ? "holdout" : f & BIT.r ? "r" : f & BIT.nao ? "nao" : f & BIT.r4 ? "r4"
+const excl = (f) => (f & BIT.silencio ? "silencio" : f & BIT.holdout ? "holdout" : f & BIT.rc ? "rc" : f & BIT.r ? "r" : f & BIT.pnc ? "pnc" : f & BIT.nao ? "nao" : f & BIT.r4 ? "r4"
   : f & BIT.acima_t ? "e1" : f & BIT.teste ? "teste" : "padrao");
 const PASSOS = {
   score: { grupos: [["todos", () => "todos", 0]] },
   cobertura: { grupos: [["contato", (f) => (f & BIT.r4 ? "r4" : f & BIT.contatar ? "contato" : "fora"), 0], ["r4", null, 0], ["fora", null, 0]] },
   cupom: { grupos: [["contato", (f) => (f & BIT.acima_t ? "e1" : f & BIT.r4 ? "r4" : f & BIT.contatar ? "contato" : "fora"), 0], ["e1", null, -16], ["r4", null, 0], ["fora", null, 0]] },
   testes: { grupos: [["contato", (f) => (f & BIT.teste ? "teste" : f & BIT.r4 ? "r4" : f & BIT.contatar ? "contato" : "fora"), 0], ["teste", null, -16], ["r4", null, 0], ["fora", null, 0]] },
-  silencio: { grupos: [["padrao", excl, 0], ["e1", null, -16], ["teste", null, -16], ["r4", null, 0], ["holdout", null, 0], ["silencio", null, 18], ["r", null, 0], ["nao", null, 0]] },
+  silencio: { grupos: [["padrao", excl, 0], ["e1", null, -16], ["teste", null, -16], ["r4", null, 0], ["holdout", null, 0], ["silencio", null, 18], ["rc", null, 0], ["r", null, 0], ["pnc", null, 0], ["nao", null, 0]] },
 };
 
 function corDe(passo, f, sc, q) {
@@ -35,6 +35,7 @@ function corDe(passo, f, sc, q) {
   if (f & BIT.silencio) return COR.pulso;
   if (f & BIT.holdout) return COR.holdout;
   if (f & BIT.r4) return COR.vitalClaro;
+  if (f & BIT.rc) return COR.neutro;
   if (f & (BIT.r | BIT.nao)) return COR.apagado;
   if (f & BIT.cupom) return COR.sol;
   if (f & BIT.acima_t) return COR.solDim;
@@ -156,7 +157,7 @@ function render({ model, el }) {
   }
 
   function rotulos(lab, id) {
-    const nomes = T.grupos;
+    const nomes = { ...T.grupos, ...((T.grupos_por_passo || {})[id] || {}) };
     labelsEl.innerHTML = "";
     const fim = [0, 0, 0]; // borda direita ocupada em cada nível (rótulos estreitos sobem para não se sobrepor)
     lab.forEach((l) => {
@@ -177,13 +178,14 @@ function render({ model, el }) {
   }
 
   function legenda(lab, id) {
+    const nomes = { ...T.grupos, ...((T.grupos_por_passo || {})[id] || {}) };
     legEl.innerHTML = "";
     lab.forEach((l) => {
       const amostra = corDe(id, l.g === "todos" ? 0 : { contato: BIT.contatar, fora: 0, e1: BIT.contatar | BIT.acima_t, teste: BIT.contatar | BIT.teste,
-        padrao: BIT.contatar, r4: BIT.contatar | BIT.r4, holdout: BIT.holdout, silencio: BIT.silencio, r: BIT.r, nao: BIT.nao }[l.g] || 0, 100, 5);
+        padrao: BIT.contatar, r4: BIT.contatar | BIT.r4, holdout: BIT.holdout, silencio: BIT.silencio, r: BIT.r, rc: BIT.r | BIT.rc, pnc: BIT.nao | BIT.pnc, nao: BIT.nao }[l.g] || 0, 100, 5);
       const it = document.createElement("div");
       it.className = "vzp-it";
-      it.innerHTML = `<i class="${l.g === "silencio" ? "anel" : ""}" style="--c:${amostra}"></i><span>${T.grupos[l.g] || l.g}</span><b>${fmt(l.n)}</b>`;
+      it.innerHTML = `<i class="${l.g === "silencio" ? "anel" : ""}" style="--c:${amostra}"></i><span>${nomes[l.g] || l.g}</span><b>${fmt(l.n)}</b>`;
       legEl.appendChild(it);
     });
   }

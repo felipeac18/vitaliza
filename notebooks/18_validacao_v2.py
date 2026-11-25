@@ -91,9 +91,10 @@ pd.DataFrame(dobras_info).T[["nome", "treino", "n", "n_pos", "taxa_base", "taxa_
 # (escores fora da dobra por usuário), nunca no teste.
 
 # %%
-MODELOS = {"calendario": ("lgbm", V.VARS_CALENDARIO), "logistica": ("logistica", M.VARS_MODELO),
-           "lgbm": ("lgbm", M.VARS_MODELO)}
-NOME_MODELO = {"calendario": "Só calendário", "logistica": "Logística", "lgbm": "LightGBM (produção)"}
+MODELOS = {"calendario": ("lgbm", V.VARS_CALENDARIO), "logistica": ("logistica", M.VARS_MODELO_V2),
+           "lgbm": ("lgbm", M.VARS_MODELO_V2), "lgbm_v1_com_lesao": ("lgbm", M.VARS_MODELO)}
+NOME_MODELO = {"calendario": "Só calendário", "logistica": "Logística", "lgbm": "LightGBM (produção)",
+               "lgbm_v1_com_lesao": "LightGBM v1 (com lesão)"}
 FIT, PRED, RAW, FILLS = {}, {}, {}, {}
 for k, (tr, te) in D.items():
     Xtr, fill = M.matriz(tr)
@@ -105,8 +106,8 @@ for k, (tr, te) in D.items():
         FIT[(k, nm)] = mc
         RAW[(k, nm)] = mc.score(Xte)
         PRED[(k, nm)] = mc.predict(Xte)
-auc_c = roc_auc_score(D["C"][1]["rotulo"], PRED[("C", "lgbm")], sample_weight=D["C"][1]["w"])
-assert abs(auc_c - R["backtest"]["teste"]["lgbm"]["ipw"]["total"]["auc"]) < 1e-9, "dobra C não reproduz o backtest"
+auc_c = roc_auc_score(D["C"][1]["rotulo"], PRED[("C", "lgbm_v1_com_lesao")], sample_weight=D["C"][1]["w"])
+assert abs(auc_c - R["backtest"]["teste"]["lgbm"]["ipw"]["total"]["auc"]) < 1e-9, "a v1 na dobra C não reproduz o backtest"
 met = {nm: {k: M.metricas(D[k][1]["rotulo"], PRED[(k, nm)], D[k][1]["w"], n_boot=B) for k in D} for nm in MODELOS}
 pd.DataFrame({(nm, k): {m: met[nm][k][m] for m in ["auc", "pr_auc", "brier", "lift_top10", "taxa_base"]}
               for nm in MODELOS for k in D}).T.round(3)
@@ -154,6 +155,12 @@ comport = {"dauc_agregado": agregado["lgbm"]["auc"] - agregado["calendario"]["au
            "fracao_do_ganho_sobre_acaso": (agregado["calendario"]["auc"] - 0.5) / (agregado["lgbm"]["auc"] - 0.5)}
 lgbm_log = {"dauc_agregado": agregado["lgbm"]["auc"] - agregado["logistica"]["auc"], "dauc_ic": ic(d_log),
             "por_dobra": {k: met["lgbm"][k]["auc"] - met["logistica"][k]["auc"] for k in D}}
+d_lgpd = np.array(boot["lgbm"]["auc"]) - np.array(boot["lgbm_v1_com_lesao"]["auc"])
+custo_lgpd = {"decisao": "lesão em posts (dado de saúde, LGPD art. 11) sai do score (decisão 107)",
+              "dauc_v2_menos_v1_agregado": agregado["lgbm"]["auc"] - agregado["lgbm_v1_com_lesao"]["auc"], "dauc_ic": ic(d_lgpd),
+              "por_dobra": {k: met["lgbm"][k]["auc"] - met["lgbm_v1_com_lesao"][k]["auc"] for k in D}}
+print(f"Custo de tirar a lesão: ΔAUC {sc(custo_lgpd['dauc_v2_menos_v1_agregado'], 4)} [{sc(custo_lgpd['dauc_ic'][0], 4)}; "
+      f"{sc(custo_lgpd['dauc_ic'][1], 4)}]")
 print(f"AUC agregado: LightGBM {sc(agregado['lgbm']['auc'], 3)} [{sc(agregado['lgbm']['auc_ic'][0], 3)}; "
       f"{sc(agregado['lgbm']['auc_ic'][1], 3)}] · logística {sc(agregado['logistica']['auc'], 3)} · só calendário "
       f"{sc(agregado['calendario']['auc'], 3)}.")
@@ -225,6 +232,7 @@ print(f"Gatilho: |viés| k→k+1 máximo {sc(max_vies, 1)} p.p. (limiar {sc(LIM_
 
 # %%
 FRAC = TH["cupom"]["percentil_operacao_P1"]
+PRS = {}
 BE = TH["cupom"]["precisao_break_even"]
 DU = pv.uplift_rel_extra_cupom(c)
 R_CUP = c["resgate_r"] * c["custo_cupom_mensal"]
@@ -258,6 +266,7 @@ for k in D:
         m = pv.topo(PRED[(k, "lgbm")][~D[k][1]["zero_treino_2m"].astype(bool).to_numpy()][i], FRAC, w[i])
         prs.append((w[i] * y[i])[m].sum() / w[i][m].sum())
     prec = float((w * y)[sel].sum() / w[sel].sum())
+    PRS[k] = np.array(prs)
     rec = float((w * y)[sel].sum() / (w * y)[p1].sum())
     cupom_dobras.append({"dobra": k, "nome": V.DOBRAS[k]["nome"], "frac_P1": FRAC, "precisao": prec, "precisao_ic": ic(prs),
                          "recall_no_P1": rec, "break_even": BE, "p_acima_be": float((np.array(prs) > BE).mean()),
@@ -296,6 +305,22 @@ pos_cup = {d["dobra"]: d["positivos"] for d in cupom_dobras}
 cupom_agregado = {"precisao": V.agregar({d["dobra"]: d["precisao"] for d in cupom_dobras}, POS),
                   "break_even": BE, "todas_acima_do_be": bool(all(p > BE for p in prs_all)),
                   "ic_inferior_acima_do_be": [d["dobra"] for d in cupom_dobras if d["precisao_ic"][0] > BE]}
+agr_b = [V.agregar({k: PRS[k][i] for k in D}, POS) for i in range(B)]
+pc = {d_["dobra"]: d_ for d_ in cupom_dobras}
+precisao_cupom = {
+    "manchete": cupom_agregado["precisao"], "manchete_ic": ic(agr_b),
+    "definicao_manchete": "precisão do topo do mensal no percentil de t*, média das três dobras fora do tempo ponderada pelas saídas",
+    "dobra_01_05": pc["A"]["precisao"], "dobra_01_06": pc["B"]["precisao"], "dobra_01_08_controle": pc["C"]["precisao"],
+    "teste_01_08_controle_notebook_17": TH["cupom"]["precisoes"]["teste_01_08_controle"],
+    "esperada_carteira_30_09": TH["cupom"]["precisoes"]["esperada_carteira_30_09"], "break_even": BE}
+precisao_cupom["frase_oficial"] = (
+    f"A precisão do cupom é {pct(precisao_cupom['manchete'])} (média das três dobras fora do tempo, ponderada pelas saídas; "
+    f"IC95% {pct(precisao_cupom['manchete_ic'][0])} a {pct(precisao_cupom['manchete_ic'][1])}). Por dobra: "
+    f"{pct(pc['A']['precisao'])} em 01/05, {pct(pc['B']['precisao'])} em 01/06 e {pct(pc['C']['precisao'])} em 01/08 (controle). "
+    f"Na carteira de 30/09, o score calibrado prevê {pct(precisao_cupom['esperada_carteira_30_09'])} para o mesmo topo (é a meta "
+    f"do KPI). Todas ficam acima do break-even de {pct(BE)}.")
+assert abs(precisao_cupom["dobra_01_08_controle"] - precisao_cupom["teste_01_08_controle_notebook_17"]) < 1e-9,     "a dobra 01/08 do notebook 18 tem de bater com a do notebook 17"
+print(precisao_cupom["frase_oficial"])
 _t = pd.DataFrame(cupom_dobras)
 _t["IC95% da precisão"] = [f"{pct(a)} a {pct(b)}" for a, b in _t["precisao_ic"]]
 _t["precisao"] = _t["precisao"].map(pct)
@@ -356,7 +381,7 @@ V_P1 = TH["valor_reter"]["P1_mix_brl"]
 frase = (f"Na cobertura, pesa o recall: deixar passar quem vai sair custa {r2(pv.uplift_rel(c, 'uplift_mensal_desafio') * V_P1)} "
          f"no mensal e o alarme falso, {r2(CC)}; nas três dobras fora do tempo, a cobertura pegou "
          f"{pct(min(conf_cob[k]['recall'] for k in D))} de quem saiu (pior das três). No cupom do mensal, pesa a precisão: cada falso "
-         f"positivo queima {r2(R_CUP)} e o acerto rende {r2(DU * V_P1)} a mais que o desafio; no topo de {pct(FRAC)} do "
+         f"positivo queima {r2(R_CUP)} e o acerto rende {r2(DU * V_P1)} a mais que o desafio, mas também paga o resgate; no topo de {pct(FRAC)} do "
          f"mensal, a precisão foi " + ", ".join(f"{pct(d['precisao'])} em {d['nome']}" for d in cupom_dobras)
          + f", contra {pct(BE)} de break-even. Queremos verificar no E1 se o cupom reduz a saída desse grupo além do "
            f"desafio o bastante para pagar o resgate.")
@@ -527,9 +552,9 @@ viz.record("validacao", {
                      "registro": "docs/contrato_numeros_s10.md, versão 2 (25/11/2026), antes da execução"},
     "dobras": dobras_info,
     "metricas": {nm: met[nm] for nm in MODELOS}, "agregado": agregado,
-    "comportamento_acrescenta": comport, "lgbm_menos_logistica": lgbm_log,
+    "comportamento_acrescenta": comport, "lgbm_menos_logistica": lgbm_log, "custo_lgpd_sem_lesao": custo_lgpd,
     "calibracao": {"transferencias": transf.to_dict(orient="records"), "gatilho": gatilho},
-    "cupom_dobras": {"por_dobra": cupom_dobras, "agregado": cupom_agregado},
+    "cupom_dobras": {"por_dobra": cupom_dobras, "agregado": cupom_agregado}, "precisao_cupom": precisao_cupom,
     "confusao": {"cupom": conf_cup, "cobertura": conf_cob,
                  "base": "contrafactual único 'não fazer nada' em todas as células; a soma das células = lucro realizado da "
                          "camada (cupom: P1 com cupom acima de t* e desafio abaixo; cobertura: desafio para quem passa p*_cob)",

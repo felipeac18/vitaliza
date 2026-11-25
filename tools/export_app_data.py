@@ -50,7 +50,7 @@ DROP = {"roi_v2": {"carteira_agregada", "figuras", "fluxo_caixa"}, "validacao": 
 
 COLS_CART = [  # decisão da política v2
     "user_id", "publico", "plano", "canal_cobranca", "persona", "p_churn", "percentil_publico", "parado", "holdout", "camada",
-    "acao", "oferta", "canal", "canal_extra", "e1", "e2", "e3", "rank_score", "motivo", "valor_retencao_brl",
+    "acao", "oferta", "canal", "canal_extra", "e1", "e2", "e3", "e4", "rank_score", "motivo", "valor_retencao_brl",
     "ganho_desafio_brl", "ganho_cupom_extra_brl", "ganho_esperado_brl", "custo_brl", "fila", "acima_t_cupom", "briefing",
     "segmento", "segmento_nome"]
 COLS_FEAT = [  # variáveis do cliente (legíveis) e matriz do modelo para o score ao vivo
@@ -111,41 +111,16 @@ def exportar_modelo():
 
 
 def exportar_grade(R, cart):
-    """Grade do slider (cupom): mesmas funções do notebook 17 (`politica_v2.topo` e `metricas`), dobra de 31/07 reescalada
-    para os P1 operados. Confere com `threshold.matriz_confusao_t_star` no corte operacional."""
-    from vitaliza import politica_v2 as pv
+    """Grade do slider (cupom): publicada pelo notebook 17 em `threshold.cupom.grade` (contrato v4). O app consome só
+    essa chave; aqui só repassamos e conferimos com a matriz do contrato no corte operacional."""
     T = R["threshold"]
-    arena = pd.read_parquet(CACHE / "arena_teste.parquet")
-    a1 = arena[~arena["zero_treino_2m"].astype(bool) & arena["publico"].eq("P1")].reset_index(drop=True)
-    p1_ativo = cart[cart["publico"].eq("P1") & ~cart["parado"]]
-    n_op = int(((cart["fila"] == "P1") & (cart["acao"] == "contatar")).sum())
-    n_ativos = len(cart)
-    esc = n_op / a1["peso_ipw"].sum()
+    grade = T["cupom"]["grade"]
     conf = T["matriz_confusao_t_star"]
-    brl = {k: conf[k]["brl_por_cliente"] for k in ("vp", "fp", "fn", "vn")}
-    curva = {round(c["t"], 3): c for c in T["cupom"]["curva"]}
-    opera = cart[(cart["fila"] == "P1") & (cart["acao"] == "contatar")]["p_churn"]
-    linhas = []
-    for t in np.round(np.arange(0.10, 0.6001, 0.01), 2):
-        frac = float((p1_ativo["p_churn"] >= t).mean())
-        m = pv.metricas(a1["rotulo"], pv.topo(a1["p_lgbm_recal"], frac, a1["peso_ipw"]), a1["peso_ipw"])
-        c = {k: m[f"{k}_w"] * esc for k in ("vp", "fp", "fn", "vn")}
-        cu = curva.get(round(float(t), 3))
-        linhas.append({"t": float(t), "pct_P1": frac, "clientes": int((opera >= t).sum()),
-                       "pct_ativos": float((p1_ativo["p_churn"] >= t).sum() / n_ativos),
-                       "precisao": m["precisao"], "recall": m["recall"],
-                       **{f"n_{k}": v for k, v in c.items()}, **{f"brl_{k}": c[k] * brl[k] for k in c},
-                       "lucro_decisao_brl": sum(c[k] * brl[k] for k in c),
-                       "lucro_carteira_brl": cu["lucro_brl"] if cu else None})
-    grade = {"fonte": "dobra de 31/07 (controle, peso IPW, P1 ativo) reescalada para os P1 operados; mesmas funções do notebook 17",
-             "n_p1_operados": n_op, "n_linhas_arena": int(len(a1)), "valor_por_cliente_brl": brl,
-             "valores_do_texto_brl": {"vp": T["cupom"]["ganho_extra_acerto_brl"], "fp": -T["cupom"]["custo_falso_positivo_brl"]}, "linhas": linhas}
     (OUT / "grade_cortes.json").write_text(json.dumps(grade, ensure_ascii=False), encoding="utf-8")
     t_op = T["cupom"]["t_operacional"]
-    g = next(x for x in linhas if abs(x["t"] - t_op) < 1e-9)
-    assert abs(g["n_vp"] - conf["vp"]["n"]) < 0.5 and abs(g["precisao"] - T["cupom"]["validacao_arena"]["precisao"]) < 1e-6 \
-        and abs(g["lucro_decisao_brl"] - conf["soma_brl"]) < 1, "a grade não reproduz a matriz do contrato no corte operacional"
-    log(f"  grade_cortes.json: {len(linhas)} cortes; em t={t_op}: precisão {g['precisao']:.3f}, VP {g['n_vp']:.1f} (confere)")
+    g = next(x for x in grade["linhas"] if abs(x["t"] - t_op) < 1e-9)
+    assert abs(g["n_vp"] - conf["vp"]["n"]) < 0.5 and abs(g["precisao"] - T["cupom"]["validacao_arena"]["precisao"]) < 1e-6         and abs(g["lucro_decisao_brl"] - conf["soma_brl"]) < 1, "a grade não reproduz a matriz do contrato no corte operacional"
+    log(f"  grade_cortes.json: {len(grade['linhas'])} cortes; em t={t_op}: precisão {g['precisao']:.3f}, VP {g['n_vp']:.1f} (confere)")
 
 
 def exportar_mensagens(cart):

@@ -82,7 +82,14 @@ def test_lucro_por_linha_cupom_so_no_P1_e_no_percentil():
 @pytest.mark.sem_dados
 def test_validacao_gravada_coerente():
     v, bt = RES["validacao"], RES["backtest"]
-    assert v["metricas"]["lgbm"]["C"]["auc"] == pytest.approx(bt["teste"]["lgbm"]["ipw"]["total"]["auc"])
+    # a v1 (com lesão) reproduz o backtest; a produção v2 tira a lesão (decisão 107)
+    assert v["metricas"]["lgbm_v1_com_lesao"]["C"]["auc"] == pytest.approx(bt["teste"]["lgbm"]["ipw"]["total"]["auc"])
+    assert "dauc_v2_menos_v1_agregado" in v["custo_lgpd_sem_lesao"]
+    pc = v["precisao_cupom"]
+    fold = [pc["dobra_01_05"], pc["dobra_01_06"], pc["dobra_01_08_controle"]]
+    assert min(fold) <= pc["manchete"] <= max(fold) and pc["manchete_ic"][0] <= pc["manchete"] <= pc["manchete_ic"][1]
+    assert pc["dobra_01_08_controle"] == pytest.approx(RES["threshold"]["cupom"]["precisoes"]["teste_01_08_controle"])
+    assert all(x > pc["break_even"] for x in fold)
     ag = v["agregado"]
     assert ag["lgbm"]["auc_ic"][0] <= ag["lgbm"]["auc"] <= ag["lgbm"]["auc_ic"][1]
     assert ag["lgbm"]["auc"] > ag["logistica"]["auc"] > ag["calendario"]["auc"] > 0.5
@@ -146,3 +153,11 @@ def test_tickets_sem_dado_posterior_ao_corte(monkeypatch):
     monkeypatch.setattr(V.io, "tabela", sem_futuro)
     depois = V.tickets_em(corte).set_index("user_id").sort_index()
     pd.testing.assert_frame_equal(antes, depois)
+
+
+@pytest.mark.sem_dados
+def test_drivers_com_veredito_e_natureza():
+    d = RES["drivers"]
+    assert set(d["por_segmento"]) == {"estudio", "pedal", "corrida_prova"}
+    for k, x in d["por_segmento"].items():
+        assert x["veredito"] in {"confirma", "refuta", "inconclusivo"} and "correlacional" in x["natureza"], k

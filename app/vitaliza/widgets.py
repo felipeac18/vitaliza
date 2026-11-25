@@ -9,6 +9,7 @@ from pathlib import Path
 import anywidget
 import traitlets
 
+from vitaliza import glossario
 from vitaliza.dados import DATA, estado_pelotao
 from vitaliza.formatos import brl, dec, num, pct
 
@@ -42,42 +43,66 @@ class Corte(anywidget.AnyWidget):
     corte = traitlets.Float(0.3).tag(sync=True)
 
 
+def contagens(R) -> dict:
+    """Todas as contagens que a aba 1 e o pelotão mostram, numa só fonte (results.json): o mesmo número nos passos, na legenda e nos cartões."""
+    res = R["politica_v2"]["carteira"]["resumo"]
+    ff = R["politica_v2"]["quem_fica_de_fora"]
+    cup = R["threshold"]["cupom"]
+    e1 = res["e1"]["E1-A"] + res["e1"]["E1-B"]
+    return {
+        "n": res["n"], "cobertura": sum(res["cobertura"].values()), "r4": res["e4"]["E4-e-mail"], "contatados": res["contatados"],
+        "e1": e1, "e1_a": res["e1"]["E1-A"], "e1_b": res["e1"]["E1-B"],
+        "pct_e1_mensal": cup.get("pct_P1_operado", cup["percentil_operacao_P1"]),
+        "wa": res["e2"]["E2-WhatsApp"], "cs": res["e3"]["E3-ligação"], "ctrl_testes": res["e2"]["E2-controle"] + res["e3"]["E3-controle"],
+        "testes": res["e2"]["E2-WhatsApp"] + res["e2"]["E2-controle"] + res["e3"]["E3-ligação"] + res["e3"]["E3-controle"],
+        "teto_wa": res["teto_whatsapp"], "teto_cs": res["teto_cs"], "silencio": ff["nao_perturbe_P2_parado"], "holdout": res["holdout"],
+        "r_parado": ff["R_parado_deixar_ir"], "r_ctrl": ff["R_controle_E4"], "p1_parado": ff["P1_parado"], "abaixo": ff["abaixo_p_star_cobertura"],
+        "pct_contatados": res["contatados_pct_ativos"]}
+
+
 def textos_pelotao(D) -> dict:
-    """Textos dos 5 passos, com os números lidos do results.json (nada digitado)."""
-    res = D.R["politica_v2"]["carteira"]["resumo"]
-    th = D.R["threshold"]
-    ff = D.R["politica_v2"]["quem_fica_de_fora"]
-    t_star, n_cup = th["cupom"]["t_operacional"], res["e1"]["E1-A"] + res["e1"]["E1-B"]
-    n_cob = sum(res["cobertura"].values())
-    n_r4 = res["e4"]["E4-e-mail"]
+    """Textos dos 5 passos, com os números lidos do results.json (nada digitado) e em linguagem de não técnico."""
+    R = D.R
+    th, k = R["threshold"], contagens(R)
+    t_star = th["cupom"]["t_operacional"]
+    t_ = glossario.termo
     return {
         "passos": [
             {"id": "score", "curto": "Um score", "titulo": "Cada assinante tem um score de risco; o score ordena a carteira.",
-             "texto": f"Os {num(res['n'])} assinantes aparecem do maior risco (esquerda) ao menor. Quanto mais coral, maior a "
+             "texto": f"Os {num(k['n'])} assinantes aparecem do maior risco (esquerda) ao menor. Quanto mais coral, maior a "
                       "chance de sair em 60 dias. É só um número por pessoa: o que fazer com ele vem a seguir."},
-            {"id": "cobertura", "curto": "Cobertura", "titulo": f"Corte 1 · cobertura: {num(n_cob)} recebem o desafio por e-mail e push.",
-             "texto": f"Errar o desafio custa centavos, então o corte é baixo (score ≥ {dec(th['cobertura']['p_star_P1'], 3)} no mensal): "
-                      f"fica de fora só quem a regra protege ou mede. Com os {num(n_r4)} e-mails de religamento do teste E4 (renovação desligada), {pct(res['contatados_pct_ativos'], 0)} da base é contatada no ciclo."},
-            {"id": "cupom", "curto": "Cupom", "titulo": f"Corte 2 · cupom: só quem tem score ≥ {dec(t_star)} entra no teste do cupom.",
-             "texto": f"São {num(n_cup)} clientes do mensal ({pct(th['cupom']['percentil_operacao_P1'], 1)} do mensal), sorteados 50/50 entre desafio ({num(res['e1']['E1-A'])}) "
-                      f"e cupom de 30% ({num(res['e1']['E1-B'])}). Cada cupom desperdiçado custa mais, por isso o corte é alto."},
-            {"id": "testes", "curto": "Testes de canal", "titulo": "Corte 3 · canais escassos: os maiores scores viram testes de WhatsApp e ligação.",
-             "texto": f"Teto de {num(res['teto_whatsapp'])} WhatsApp e {num(res['teto_cs'])} ligações do time por mês: os melhores scores "
-                      f"entram num teste 50/50 ({num(res['e2']['E2-WhatsApp'])} recebem WhatsApp, {num(res['e3']['E3-ligação'])} ligação), com controle."},
+            {"id": "cobertura", "curto": "Cobertura", "titulo": f"Corte 1 · cobertura: {num(k['cobertura'])} recebem o desafio por e-mail e push.",
+             "texto": f"Errar o desafio custa centavos, então o {t_('p*_cob')} é baixo (score a partir de {dec(th['cobertura']['p_star_P1'], 3)} no mensal): "
+                      f"fica de fora só quem a regra protege ou mede. Mais {num(k['r4'])} assinantes com a renovação desligada recebem um e-mail de religamento ({t_('E4')}); "
+                      f"no total, {pct(k['pct_contatados'], 0)} da base é contatada no ciclo."},
+            {"id": "cupom", "curto": "Cupom", "titulo": f"Corte 2 · cupom: só quem tem score a partir de {dec(t_star)} entra no teste do cupom.",
+             "texto": f"São {num(k['e1'])} clientes do mensal ({pct(k['pct_e1_mensal'], 1)} dos mensais contatados), sorteados 50/50: {num(k['e1_a'])} ficam no desafio e "
+                      f"{num(k['e1_b'])} recebem o cupom de 30%. Cada cupom desperdiçado custa mais, por isso o corte é alto."},
+            {"id": "testes", "curto": "Testes de canal", "titulo": f"Corte 3 · canais escassos: {num(k['testes'])} clientes entram nos testes de WhatsApp e ligação.",
+             "texto": f"Teto de {num(k['teto_wa'])} WhatsApp e {num(k['teto_cs'])} ligações do time por mês: {num(k['wa'])} recebem WhatsApp, {num(k['cs'])} recebem ligação e "
+                      f"{num(k['ctrl_testes'])} ficam de controle. Os {num(k['e1'])} do cupom também estão aqui: os testes são sorteados dentro do teste do cupom."},
             {"id": "silencio", "curto": "Quem fica quieto", "titulo": "Quem recebe o quê: cada assinante tem uma decisão, e alguns ficam em silêncio de propósito.",
-             "texto": f"{num(ff['nao_perturbe_P2_parado'])} anuais parados não são contatados (qualquer mensagem aumentou o desligamento), "
-                      f"{num(res['holdout'])} formam o holdout que mede a política e {num(res['deixar_ir_R'])} com renovação desligada e parados ficam sem contato."},
+             "texto": f"{num(k['silencio'])} anuais parados não recebem nada (qualquer mensagem aumentou o desligamento); {num(k['holdout'])} formam o {t_('holdout')}. "
+                      f"Sem contato também ficam {num(k['r_parado'])} com renovação desligada e parados, {num(k['r_ctrl'])} de controle do teste de religamento, "
+                      f"{num(k['p1_parado'])} mensais parados ({t_('decisão 30')}) e {num(k['abaixo'])} abaixo do {t_('p*_cob')}."},
         ],
-        "grupos": {"todos": "carteira de 30/09", "contato": "desafio por e-mail e push", "fora": "sem contato", "e1": "teste do cupom (≥ t*)",
-                   "teste": "testes WhatsApp e ligação", "padrao": "desafio padrão", "r4": "e-mail de religamento (teste E4)", "holdout": "holdout (mede a política)",
-                   "silencio": "silêncio (não perturbe)", "r": "renovação desligada e parada", "nao": "abaixo do break-even"},
+        "grupos": {"todos": "carteira de 30/09", "contato": "desafio por e-mail e push", "fora": "sem contato", "e1": "teste do cupom",
+                   "teste": "testes de WhatsApp e ligação", "padrao": "desafio padrão", "r4": "e-mail de religamento (teste E4)", "holdout": "grupo de comparação (holdout)",
+                   "silencio": "silêncio (anual parado)", "rc": "controle do teste de religamento", "r": "renovação desligada e parada",
+                   "pnc": "mensais parados (regra do parado)", "nao": "abaixo do corte de cobertura"},
+        "grupos_por_passo": {"testes": {"teste": "testes de WhatsApp e ligação (inclui os do cupom)"},
+                             "silencio": {"teste": f"testes de canal (os {num(k['e1'])} do cupom estão no bloco amarelo)"}},
     }
 
 
 def pelotao(D, autoplay=False) -> anywidget.AnyWidget:
     """Painel da aba 1: usa o widget 3D do palco se `data/widget_carteira.mjs` existir; senão o 2D animado."""
     from vitaliza import palco
-    return palco.carteira(D, Pelotao, Palco3D, autoplay=autoplay, dados=estado_pelotao(D.CART), textos=textos_pelotao(D))
+    textos = textos_pelotao(D)
+    if palco.tem_3d():
+        # a régua 3D agrupa "renovação desligada" e "não contatar" num bloco só (1.312 = 442 + 795 + 56 + 19): o rótulo diz o que há nele
+        textos["grupos"]["r"] = "sem contato por outras regras (R parado ou controle, mensais parados, abaixo do corte)"
+    return palco.carteira(D, Pelotao, Palco3D, autoplay=autoplay, dados=estado_pelotao(D.CART), textos=textos)
 
 
 def corte(D) -> Corte:
@@ -89,24 +114,24 @@ def corte(D) -> Corte:
     pontos += [{"nome": f"t* {dec(cup['t_operacional'])}", "precisao": r["precisao"], "recall": r["recall"]}
                for r in th["tabela_cortes"] if r["camada"] == "cupom" and abs(r["score_min"] - cup["t_operacional"]) < 1e-9]
     t = {
-        "rotulo_corte": "Cupom só para quem tem score ≥", "atalho_tstar": f"t* da fórmula ({dec(cup['t_operacional'])})",
+        "rotulo_corte": "Cupom só para quem tem score ≥", "atalho_tstar": f"corte da fórmula ({dec(cup['t_operacional'])})",
         "atalho_lo": f"início da faixa ({dec(cup['faixa']['lo'])})", "atalho_hi": f"fim da faixa ({dec(cup['faixa']['hi'])})",
         "atalho_todos": f"corte mínimo ({dec(G['linhas'][0]['t'])})",
-        "k_precisao": "Precisão", "k_precisao_sub": "break-even {be}", "k_recall": "Recall", "k_recall_sub": "de {n} que sairiam",
-        "k_clientes": "Clientes com cupom", "k_clientes_sub": "{a} do mensal · {b} dos ativos",
+        "k_precisao": "Precisão", "k_precisao_sub": "ponto de equilíbrio {be}", "k_recall": "Recall", "k_recall_sub": "de {n} que sairiam",
+        "k_clientes": "Clientes com cupom", "k_clientes_sub": "{a} dos mensais contatados · {b} da base",
         "k_lucro": "Lucro esperado", "k_lucro_sub": "no pico: {max}",
         "frase_a": "De cada 100 cupons, {acertos} vão a quem sairia (cada acerto rende {vp} a mais que o desafio) e {erros} queimam {fp} de resgate em quem ficaria.",
         "frase_b": "{escapam} de quem sairia fica sem cupom (continua com o desafio).",
-        "lado_baixo": "Corte baixo demais: o cupom vira regra de desperdício e a precisão cai perto do break-even.",
+        "lado_baixo": "Corte baixo demais: o cupom vira regra de desperdício e a precisão cai perto do ponto de equilíbrio.",
         "lado_alto": "Corte conservador: sobra ganho na mesa porque o cupom chega a poucos.",
         "lado_dentro": "Dentro da faixa: lucro de pelo menos 90% do máximo. Aqui o trade-off está equilibrado.",
         "mat_titulo": "Matriz de confusão do cupom", "mat_pessoas": "pessoas", "mat_brl": "R$",
         "col_cupom": "recebe cupom", "col_desafio": "só o desafio", "lin_sairia": "sairia", "lin_ficaria": "ficaria",
         "vp": "acertou o cupom", "fn": "sairia e ficou sem cupom", "fp": "cupom queimado", "vn": "resgate poupado",
-        "nota_pessoas": "Dobra de 31/07 reescalada para {n} clientes do mensal. A área de cada bloco é proporcional ao número de pessoas.",
+        "nota_pessoas": "Dobra 01/08 (controle) reescalada para {n} clientes do mensal. A área de cada bloco é proporcional ao número de pessoas.",
         "nota_brl": "Soma das quatro células: {l}, o lucro do mensal neste ciclo contra não fazer nada. Área proporcional ao valor em R$.",
         "graf_pr": "Precisão × recall: cada corte é um ponto da curva", "graf_lucro": "Lucro esperado do cupom por corte",
-        "eixo_recall": "recall (quem sairia e foi coberto)", "eixo_precisao": "precisão", "break_even": "break-even",
+        "eixo_recall": "recall (quem sairia e foi coberto)", "eixo_precisao": "precisão", "break_even": "ponto de equilíbrio",
         "eixo_corte": "corte do cupom (score mínimo)", "eixo_lucro": "lucro esperado (R$)",
     }
     dados = {"grade": G["linhas"], "t_star": cup["t_operacional"], "faixa": cup["faixa"], "pico": cup["t_argmax_curva"],

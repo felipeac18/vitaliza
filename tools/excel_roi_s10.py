@@ -1954,6 +1954,17 @@ def gerar():
 def _calcular(caminho: Path) -> dict:
     """Recalcula o arquivo com `formulas` e devolve {(ABA, CÉLULA): valor}."""
     import formulas
+    # o cache gravado no arquivo segue o formato pt-BR (milhar com ponto, decimal com vírgula), como o Excel em português
+    from formulas.functions import text as _txt, wrap_ufunc
+    _fx = formulas.get_functions()
+    if not getattr(_txt, "_ptbr", False):
+        _orig = _txt.xfixed
+
+        def _fixed_ptbr(*a, **k):
+            v = _orig(*a, **k)
+            return v.translate(str.maketrans(",.", ".,")) if isinstance(v, str) else v
+        _fx["FIXED"] = wrap_ufunc(_fixed_ptbr, input_parser=lambda *a: a, args_parser=lambda *a: a)
+        _txt._ptbr = True
     xl = formulas.ExcelModel().loads(str(caminho)).finish()
     sol = xl.calculate()
     out = {}

@@ -54,6 +54,10 @@ with sync_playwright() as p:
         el.screenshot(path=str(QA / f"{i:02d}_{sid}.png"))
     pg.screenshot(path=str(QA / "viewport_topo.png"))
     total_h = pg.evaluate("document.documentElement.scrollHeight")
+    pg.set_viewport_size({"width": 1280, "height": 800})
+    pg.wait_for_timeout(400)
+    h1280 = pg.evaluate("document.documentElement.scrollHeight")
+    palavras = pg.evaluate("document.querySelector('main').innerText.split(/\s+/).length")
     # tela estreita (overflow horizontal)
     pg.set_viewport_size({"width": 390, "height": 844})
     pg.wait_for_timeout(400)
@@ -61,7 +65,7 @@ with sync_playwright() as p:
     pg.screenshot(path=str(QA / "mobile_topo.png"))
     b.close()
 
-linhas = [f"altura total a 1440 px: {total_h} px (~{total_h / 1123:.1f} telas A4 de 1123 px)",
+linhas = [f"altura total a 1440 px: {total_h} px · a 1280×800: {h1280} px = {h1280 / 800:.1f} telas · {palavras} palavras",
           f"overflow horizontal do documento (1440): {res['overflowDoc']} px · (390): {narrow} px",
           f"marcadores de chave faltante: {res['miss']}",
           f"textos < 14 px: {len(res['small'])}", *res["small"][:40],

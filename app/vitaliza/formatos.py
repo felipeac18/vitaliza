@@ -33,3 +33,8 @@ def num(v, casas=0):
 def dec(v, casas=2):
     """0,30 (escore ou razão)."""
     return f"{v:.{casas}f}".replace(".", ",")
+
+
+def pl(n, singular: str, plural: str, casas: int = 0) -> str:
+    """'1 mês' / '3 meses' (o número já formatado em pt-BR)."""
+    return f"{num(n, casas)} {singular if round(float(n), casas) == 1 else plural}"

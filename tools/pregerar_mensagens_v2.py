@@ -141,6 +141,14 @@ def gerar_um(ped: dict) -> dict:
     fts, ctx = M.fatos(r), contexto(r)
     tom = tom_de(r["user_id"], persona, oferta)
     custo, tentativas, correcao, final, guard, ver = 0.0, [], None, None, None, None
+    if str(r.get("segmento")) in M.GANCHO_LEXICO:  # decisão 112: o gancho do segmento é obrigatório desde a 1ª tentativa
+        from vitaliza import segmentos as _sg
+        _seg = str(r.get("segmento"))
+        correcao = [f"use na mensagem o gancho do segmento, sem citar o nome do segmento: {_sg.FICHA[_seg]['gancho']}"]
+        if M.GANCHO_LEXICO[_seg]["evitar"]:
+            correcao.append("não use estas palavras, que não combinam com quem é: " + ", ".join(w.strip() for w in M.GANCHO_LEXICO[_seg]["evitar"]))
+        if _seg == "estudio":
+            correcao.append("não fale em aulas nem em vídeos: isso é outra oferta; fale do desafio de frequência com a série nova de treinos em casa")
     for _ in range(2):
         g = M.gerar_texto("gpt", persona, tom, oferta, canal, plano, fts, TAREFA, correcao, TETO_USD, r["publico"], ctx)
         custo += g["custo_usd"]
@@ -150,6 +158,11 @@ def gerar_um(ped: dict) -> dict:
             continue
         gd, motivos = M.checar_deterministico(g["msg"], oferta, canal, fts, plano)
         gd["json_valido"] = True
+        ok_g, mot_g = M.checar_gancho_segmento(g["msg"], r.get("segmento"))  # decisão 112
+        if ok_g is not None:
+            gd["gancho_segmento"] = ok_g
+            if not ok_g:
+                motivos.append(mot_g)
         v = None
         if all(gd.values()):
             v = verificar(g["msg"], persona)
@@ -235,7 +248,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--piloto", action="store_true", help="só o piloto e a estimativa")
     ap.add_argument("--workers", type=int, default=12)
+    ap.add_argument("--regerar-gancho", action="store_true",
+                    help="refaz só o que falha no gancho do segmento, o 'Em pausa' e o que a carteira nova invalidou")
+    ap.add_argument("--teto-extra", type=float, default=0.80, help="teto da regeração, em US$ além do gasto já feito")
+    ap.add_argument("--simular", action="store_true", help="só conta o que seria refeito (sem chamar a API)")
     a = ap.parse_args()
+    if a.regerar_gancho:
+        return regerar_gancho(a)
     llm.LOG = LOG
     inicio = datetime.now().isoformat(timespec="seconds")
     c = carregar()
@@ -281,6 +300,83 @@ def main():
         viz.record("genai_v2", st)
         viz.merge_results()
     print(json.dumps({k: v for k, v in st.items() if k not in ("guardrails_final", "fonte", "tom", "cobertura")}, ensure_ascii=False, indent=1))
+
+
+def regerar_gancho(a) -> None:
+    """Regeração dirigida (decisão 112): refaz só as mensagens que (1) falham no gancho do segmento, (2) são do segmento
+    'Em pausa' (gancho reescrito) ou (3) ficaram com a oferta errada na carteira nova; apaga as de quem saiu do escopo
+    ou do canal. Teto: gasto já feito + `teto_extra`."""
+    global TETO_USD
+    llm.LOG = LOG
+    inicio = datetime.now().isoformat(timespec="seconds")
+    TETO_USD = gasto() + a.teto_extra
+    c = carregar()
+    fio = [x["user_id"] for x in json.loads((REPO / "outputs" / "results.json").read_text(encoding="utf-8"))["clientes"]["lista"]]
+    sel = selecionar(c, fio)
+    linhas = {r["user_id"]: r for _, r in sel.iterrows()}
+    res = carregar_cache()
+    refazer, remover = [], []
+    for k, msg in list(res.items()):
+        uid, canal = k.split("|")
+        r = linhas.get(uid)
+        if r is None:
+            remover.append((k, "saiu do escopo"))
+            continue
+        validos = {M.normalizar_canal(r["canal"])}
+        if r["canal_extra"] in ("whatsapp", "ligacao_cs"):
+            validos.add(M.normalizar_canal(r["canal_extra"]))
+        if canal not in validos:
+            remover.append((k, "canal mudou"))
+            continue
+        oferta = M.normalizar_oferta(r["oferta"], M.plano_de(r))
+        motivo = None
+        if msg.get("oferta") != oferta:
+            motivo = "oferta mudou"
+        elif str(r.get("segmento")) == "pausa":
+            motivo = "gancho do 'Em pausa' reescrito"
+        elif M.checar_gancho_segmento(msg, r.get("segmento"))[0] is False:
+            motivo = "falha no gancho do segmento"
+        if motivo:
+            refazer.append(({"linha": r, "canal": canal, "versao": msg.get("versao", "principal")}, motivo))
+    prioridade = {"oferta mudou": 0, "gancho do 'Em pausa' reescrito": 1, "falha no gancho do segmento": 2}
+    refazer.sort(key=lambda x: prioridade[x[1]])
+    for k, _ in remover:
+        res.pop(k)
+    sem_msg = [u for u in linhas if not any(kk.startswith(u + "|") for kk in res)]
+    print(f"refazer {len(refazer)} ({pd.Series([m for _, m in refazer]).value_counts().to_dict()}); remover {len(remover)}; "
+          f"clientes do escopo sem mensagem (ficam com template) {len(sem_msg)}; teto US$ {TETO_USD:.2f}", flush=True)
+    custo_med = float(pd.DataFrame(res.values())["custo_usd"].mean()) if res else 0.0005
+    print(f"custo médio por mensagem US$ {custo_med:.6f}; estimativa US$ {len(refazer) * custo_med:.3f}", flush=True)
+    if a.simular:
+        return
+    if len(refazer) * custo_med * 1.2 > a.teto_extra:
+        refazer = refazer[: int(a.teto_extra / (custo_med * 1.2))]
+        print(f"cortei para {len(refazer)} pedidos para caber no teto", flush=True)
+    feitos, gasto0 = [], gasto()
+    try:
+        with ThreadPoolExecutor(a.workers) as ex:
+            for (ped, mot), r in zip(refazer, ex.map(gerar_um, [p for p, _ in refazer])):
+                r["motivo_regeracao"] = mot
+                res[f'{r["user_id"]}|{r["canal"]}'] = r
+                feitos.append(r)
+    except TetoAtingido as e:
+        print("TETO ATINGIDO, parei:", e, flush=True)
+    gravar(res)
+    peds = pedidos(sel)
+    st = estatisticas(res, sel, len(peds), inicio)
+    dfx = pd.DataFrame(feitos)
+    st["regeracao_gancho"] = {
+        "decisao": "112", "gerado_em": inicio, "teto_extra_usd": a.teto_extra, "custo_usd": gasto() - gasto0,
+        "n_refeitas": len(feitos), "por_motivo": pd.Series([m for _, m in refazer[:len(feitos)]]).value_counts().to_dict(),
+        "n_removidas": len(remover), "removidas_por_motivo": pd.Series([m for _, m in remover]).value_counts().to_dict(),
+        "clientes_sem_mensagem_template": len(sem_msg),
+        "gancho_ok_nas_refeitas": float(np.mean([bool((x.get("guardrails") or {}).get("gancho_segmento", True)) for x in feitos])) if feitos else None,
+        "origem_template_nas_refeitas": float((dfx["origem"] == "template").mean()) if len(dfx) else None}
+    todas_gancho = [M.checar_gancho_segmento(m, linhas[m["user_id"]].get("segmento"))[0] for m in res.values() if m["origem"] == "llm"]
+    st["gancho_segmento_ok_llm"] = float(np.mean([x for x in todas_gancho if x is not None])) if todas_gancho else None
+    viz.record("genai_v2", st)
+    viz.merge_results()
+    print(json.dumps(st["regeracao_gancho"], ensure_ascii=False, indent=1), "gancho ok nas mensagens da IA:", st["gancho_segmento_ok_llm"])
 
 
 if __name__ == "__main__":

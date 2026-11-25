@@ -57,12 +57,12 @@ cobertura_tk.round(3)
 # ## Treino nas mesmas dobras: produção × desafiante
 
 # %%
-VARS_D = M.VARS_MODELO + V.VARS_TICKETS
+VARS_D = M.VARS_MODELO_V2 + V.VARS_TICKETS
 PRED, AJUSTE = {}, {}
 for k, (tr, te) in D.items():
     Xtr, fill = M.matriz(tr)
     Xte, _ = M.matriz(te, fill)
-    prod = M.ModeloCalibrado("lgbm", "platt", vars=M.VARS_MODELO, n_estimators=N_ARVORES).fit(Xtr, tr["rotulo"], tr["user_id"])
+    prod = M.ModeloCalibrado("lgbm", "platt", vars=M.VARS_MODELO_V2, n_estimators=N_ARVORES).fit(Xtr, tr["rotulo"], tr["user_id"])
     PRED[(k, "producao")] = prod.predict(Xte)
     Xtr_t, Xte_t = V.com_tickets(tr, Xtr), V.com_tickets(te, Xte)
     cortes = sorted(tr["corte"].unique())

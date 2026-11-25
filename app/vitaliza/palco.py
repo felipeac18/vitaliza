@@ -5,13 +5,16 @@ ESM com `export default { render({ model, el }) }` e ler os mesmos traitlets do 
 `textos` (passos e rótulos), `passo` (id do passo corrente; o widget grava de volta) e `autoplay`. Sem o arquivo, o app mostra o
 painel 2D animado equivalente (`js/pelotao.js`), que prova as mesmas frases. Nenhuma outra linha do app muda.
 """
+import os
+
 from vitaliza.dados import DATA
 
 MJS = DATA / "widget_carteira.mjs"
 
 
 def tem_3d() -> bool:
-    return MJS.exists()
+    """Há o widget 3D e a pessoa não pediu a vista simples (VITALIZA_2D=1 força o painel 2D)."""
+    return MJS.exists() and not os.environ.get("VITALIZA_2D")
 
 
 def carteira(D, Pelotao, Palco3D, autoplay=False, dados=None, textos=None):

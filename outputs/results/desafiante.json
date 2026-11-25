@@ -66,8 +66,8 @@
       "treino_interno": [
         "2026-02-01"
       ],
-      "melhor_iteracao": 377,
-      "n_arvores": 410
+      "melhor_iteracao": 436,
+      "n_arvores": 480
     },
     "B": {
       "validacao_interna": "2026-04-01",
@@ -75,8 +75,8 @@
         "2026-02-01",
         "2026-03-01"
       ],
-      "melhor_iteracao": 365,
-      "n_arvores": 400
+      "melhor_iteracao": 355,
+      "n_arvores": 390
     },
     "C": {
       "validacao_interna": "2026-06-01",
@@ -86,111 +86,111 @@
         "2026-04-01",
         "2026-05-01"
       ],
-      "melhor_iteracao": 924,
-      "n_arvores": 1020
+      "melhor_iteracao": 985,
+      "n_arvores": 1080
     },
-    "participacao_tickets_shap_C": 0.02077057803004818
+    "participacao_tickets_shap_C": 0.021444509353929143
   },
   "metricas": {
     "auc_por_dobra": {
       "A": {
-        "producao": 0.6502255818207561,
-        "desafiante": 0.6503323914928447
+        "producao": 0.6492559236220414,
+        "desafiante": 0.6472234394264625
       },
       "B": {
-        "producao": 0.6744874863923656,
-        "desafiante": 0.6779818185757072
+        "producao": 0.6722647436348768,
+        "desafiante": 0.675045196301973
       },
       "C": {
-        "producao": 0.6884597589929677,
-        "desafiante": 0.687421703275102
+        "producao": 0.6873713521061167,
+        "desafiante": 0.6819788494246034
       }
     },
-    "delta_auc_agregado": 0.0015278648055161606,
+    "delta_auc_agregado": -0.00015938088081659193,
     "delta_auc_ic": [
-      0.0003228391758364724,
-      0.003390602392080334
+      -0.0012553752951348113,
+      0.0016981399383147427
     ],
-    "auc_agregado_producao": 0.6643119108665906,
-    "auc_agregado_desafiante": 0.6658397756721068
+    "auc_agregado_producao": 0.6627709442877845,
+    "auc_agregado_desafiante": 0.6626115634069679
   },
   "lucro": {
     "agregado": {
-      "delta_politica_v2_brl": -32.81534106008462,
+      "delta_politica_v2_brl": -58.06635005215058,
       "delta_politica_v2_ic": [
-        -133.174488719538,
-        87.4004356853716
+        -147.01275963130206,
+        79.48052437479582
       ],
-      "delta_cupom_brl": -31.779192774274836,
+      "delta_cupom_brl": -58.207695327568786,
       "delta_cupom_ic": [
-        -132.07695434491072,
-        88.56650265855812
+        -146.17540577943657,
+        78.86383402315349
       ],
-      "delta_escasso_brl": 112.93545306973901,
+      "delta_escasso_brl": 252.5472125113346,
       "delta_escasso_ic": [
-        -154.78428766519554,
-        422.8430155253059
+        -9.494518646218472,
+        565.1714376107847
       ]
     },
     "por_dobra": {
       "A": {
         "producao": {
-          "politica_v2": 55626.177797582626,
-          "cupom": 1119.0151018118174,
-          "escasso": 10408.830828265074
+          "politica_v2": 55392.315932442434,
+          "cupom": 900.0968035458226,
+          "escasso": 10352.841553862012
         },
         "desafiante": {
-          "politica_v2": 55613.47540828696,
-          "cupom": 1106.787108236209,
-          "escasso": 10361.479235241613
+          "politica_v2": 55343.4801647248,
+          "cupom": 851.7352973612485,
+          "escasso": 10244.351909945426
         },
         "delta_politica_v2_ic": [
-          -194.93372378362602,
-          115.33723290755277
+          -159.42191394969032,
+          179.05486907444336
         ],
         "delta_escasso_ic": [
-          -420.0407694892484,
-          417.68687277283584
+          -425.5433271881643,
+          416.1768638841682
         ]
       },
       "B": {
         "producao": {
-          "politica_v2": 53383.872800507175,
-          "cupom": 1153.3461481733991,
-          "escasso": 12150.201590606353
+          "politica_v2": 53374.82224566965,
+          "cupom": 1160.9897429387895,
+          "escasso": 11733.096584383544
         },
         "desafiante": {
-          "politica_v2": 53305.367866386834,
-          "cupom": 1077.7224605019182,
-          "escasso": 12477.445767655447
+          "politica_v2": 53325.494860996914,
+          "cupom": 1112.6225020870752,
+          "escasso": 12301.056757141541
         },
         "delta_politica_v2_ic": [
-          -181.46672739033767,
-          148.87301504154328
+          -201.50332205779378,
+          118.7095035000986
         ],
         "delta_escasso_ic": [
-          -189.14786457841865,
-          757.3804480571262
+          38.109759534623436,
+          1027.1460282586747
         ]
       },
       "C": {
         "producao": {
-          "politica_v2": 39433.515435211,
-          "cupom": 769.2107672294788,
-          "escasso": 11053.519391306823
+          "politica_v2": 39743.10148420128,
+          "cupom": 1091.66736491784,
+          "escasso": 9614.034940845415
         },
         "desafiante": {
-          "politica_v2": 39532.0461118863,
-          "cupom": 862.0811388886842,
-          "escasso": 10916.933782916762
+          "politica_v2": 39587.22152593729,
+          "cupom": 926.3624979327036,
+          "escasso": 10194.884715989938
         },
         "delta_politica_v2_ic": [
-          -382.8804016451983,
-          403.1345894913957
+          -525.3220967277318,
+          220.15262066095676
         ],
         "delta_escasso_ic": [
-          -907.6670112172663,
-          900.740316813019
+          -512.0767266166,
+          1282.9712177765211
         ]
       }
     },
@@ -198,6 +198,6 @@
   },
   "regra": "adota se Δ lucro da política v2 agregado tiver IC95% > 0 e o AUC agregado não piorar (pré-registrada)",
   "adota": false,
-  "veredito": "MANTÉM o modelo de produção: Δ lucro da política v2 −R$ 33 por ciclo [IC95% −R$ 133; R$ 87], Δ AUC agregado 0,002 [0,000; 0,003]; no contato escasso, Δ R$ 113 [−R$ 155; R$ 423]. O ganho não passa da régua pré-registrada: os tickets cobrem poucos clientes e o ajuste de árvores não muda a ordem do topo o bastante para mudar o lucro.",
+  "veredito": "MANTÉM o modelo de produção: Δ lucro da política v2 −R$ 58 por ciclo [IC95% −R$ 147; R$ 79], Δ AUC agregado -0,000 [-0,001; 0,002]; no contato escasso, Δ R$ 253 [−R$ 9; R$ 565]. O ganho não passa da régua pré-registrada: os tickets cobrem poucos clientes e o ajuste de árvores não muda a ordem do topo o bastante para mudar o lucro.",
   "poder_do_criterio": "baixo: o lucro do score muda só nas ~300 decisões de cupom por ciclo (topo do mensal), então o IC do Δ lucro é largo; a evidência principal contra a troca é o Δ AUC agregado, pequeno e com IC colado em zero"
 }

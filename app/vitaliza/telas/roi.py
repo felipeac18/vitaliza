@@ -1,8 +1,9 @@
 """Aba 5 · "Quanto rende?": a conta em cinco linhas, cenários, incerteza, KPIs com meta e gatilho, custo de IA e orçamento."""
 import marimo as mo
 
+from vitaliza import glossario as G
 from vitaliza.componentes import barra_h, cartao, chip, fonte, grade_kpis, kpi, medidor, pergunta, tabela
-from vitaliza.formatos import brl, brl_mil, dec, num
+from vitaliza.formatos import brl, brl_mil, dec, num, pl
 from vitaliza.formatos import pct as _pct
 
 
@@ -17,7 +18,7 @@ def _fmt_kpi(v, unidade):
     if unidade.startswith("fração"):
         return pct(v, 1)
     if unidade == "meses":
-        return f"{num(v)} meses"
+        return pl(v, "mês", "meses")
     if unidade == "R$":
         return brl(v, 2)
     return dec(v)
@@ -72,7 +73,7 @@ def _cenarios(roi):
         c = roi["cenarios"][k]
         up = c["uplifts"]["uplift_mensal_desafio"]
         cards.append(f'<div class="vz-cen {"base" if k == "base" else ""}"><div class="vz-lbl">{nome}</div><div class="vz-cen-n">{brl_mil(c["lucro_ciclo_brl"])}</div>'
-                     f'<div class="vz-k-s">lucro do ciclo · ROI {dec(c["roi_lucro_sobre_custo_total"], 1)}× · payback {num(c["payback_ciclo_meses"])} meses</div>'
+                     f'<div class="vz-k-s">lucro do ciclo · ROI {dec(c["roi_lucro_sobre_custo_total"], 1)}× · payback {pl(c["payback_ciclo_meses"], "mês", "meses")}</div>'
                      f'<div class="vz-kv"><span>Saídas evitadas</span><b>{num(c["saidas_evitadas_60d"])}</b></div><div class="vz-kv"><span>Retidos</span><b>{num(c["retidos_persistentes"])}</b></div>'
                      f'<div class="vz-kv"><span>Custo por retido</span><b>{brl(c["custo_por_retido_caixa_brl"], 2)}</b></div>'
                      f'<div class="vz-kv"><span>Caixa em 12 meses</span><b>{brl_mil(c["caixa_12m_brl"])}</b></div>'
@@ -115,14 +116,29 @@ def vista(D):
         kpi("Lucro por mês, em regime", brl_mil(rg["lucro_mes_brl"]), f'cenário base; o ciclo de 60 dias (carteira inteira) rende {brl_mil(onda["lucro_ciclo_brl"])}; pessimista {brl_mil(roi["cenarios"]["pessimista"]["lucro_ciclo_brl"])} por ciclo', True) if "lucro_mes_brl" in rg
         else kpi("Lucro do ciclo de 60 dias", brl_mil(onda["lucro_ciclo_brl"]), f'depois de {brl_mil(onda["custo_total_brl"])} de custo total', True),
         kpi("ROI", f'{dec(onda["roi_lucro_sobre_custo_total"], 1)}×', "lucro ÷ custo total (caixa + IA + fadiga), uma base só"),
-        kpi("Payback do ciclo", (f'{num(roi["payback_ciclo_meses"])} mês' if roi["payback_ciclo_meses"] == 1 else f'{num(roi["payback_ciclo_meses"])} meses'), f'no pessimista: {num(roi["cenarios"]["pessimista"]["payback_ciclo_meses"])} meses'),
+        kpi("Payback do ciclo", pl(roi["payback_ciclo_meses"], "mês", "meses"), f'no pessimista: {pl(roi["cenarios"]["pessimista"]["payback_ciclo_meses"], "mês", "meses")}'),
         kpi("Custo por retido", brl(onda["custo_por_retido_caixa_brl"], 2), f'contra o CAC de {brl(next(k["gatilho"] for k in roi["kpis"] if k["kpi"].startswith("Custo por retido")))}: reter custa uma fração de adquirir'))
-    linhas = [[x["kpi"], _fmt_kpi(x["valor_esperado"], x["unidade"]), _fmt_kpi(x["meta"], x["unidade"]), _fmt_kpi(x["gatilho"], x["unidade"]), x["frequencia"], x["gatilho_regra"]] for x in roi["kpis"]]
+    linhas = [[G.humanizar(x["kpi"]), _fmt_kpi(x["valor_esperado"], x["unidade"]), _fmt_kpi(x["meta"], x["unidade"]), _fmt_kpi(x["gatilho"], x["unidade"]), x["frequencia"], G.humanizar(x["gatilho_regra"])] for x in roi["kpis"]]
     tab = tabela(["KPI", "Esperado", "Meta", "Gatilho", "Quando se lê", "O que fazer se cruzar o gatilho"], linhas, ["", "num", "num", "num", "", ""])
-    ia_html = (f'<div class="vz-dois"><div><div class="vz-lbl">Custo de IA por mês</div><div class="vz-cen-n">{brl(ia["total_brl"] / ia["meses"])}</div>'
-               f'<div class="vz-k-s">por ciclo de {num(ia["meses"])} meses: calculado {brl(ia["calculado_brl"])} (tokens {brl(ia["tokens_brl"], 2)} + infraestrutura {brl(ia["infraestrutura_brl"], 2)}) + reserva {brl(ia["reserva_brl"])}</div></div>'
-               f'<div><div class="vz-lbl">Por mil mensagens ({cus["modelo"].split("/")[-1]})</div><div class="vz-cen-n">{brl(cus["por_mil_brl"], 2)}</div>'
-               f'<div class="vz-k-s">{pct(cus["fracao_da_linha_roi"], 1)} da linha de {brl(cus["linha_roi_brl"])}; geração ao vivo no app tem teto de US$ 0,50 por dia</div></div></div>')
+    g2 = R.get("genai_v2")
+    if g2:  # custo medido na pré-geração v2 (3 mil mensagens reais) projetado para as mensagens de um ciclo
+        por_ciclo = ia["n_mensagens"] / 1000 * g2["custo_por_mil_brl"]
+        medido = (f'<div><div class="vz-lbl">Medido: custo por mil mensagens</div><div class="vz-cen-n">{brl(g2["custo_por_mil_brl"], 2)}</div>'
+                  f'<div class="vz-k-s">{num(g2["n_mensagens"])} mensagens reais, US$ {dec(g2["custo_total_usd"], 2)} no total: texto com {g2["modelo_texto"].split("/")[-1]} e verificação com '
+                  f'{g2["verificador"].split(" (")[0].split("/")[-1]}; {pct(g2["aprovacao_1a"], 0)} aprovadas na 1ª tentativa.</div></div>'
+                  f'<div><div class="vz-lbl">Se escrevêssemos todas as mensagens de um ciclo</div><div class="vz-cen-n">{brl(por_ciclo)}</div>'
+                  f'<div class="vz-k-s">{num(ia["n_mensagens"])} mensagens × custo medido: {pct(por_ciclo / ia["total_brl"], 0)} da reserva de IA de {brl(ia["total_brl"])} por ciclo.</div></div>')
+        nota = (f'<p class="vz-lead">O verificador de culpa e voz foi o Gemini Flash Lite, e não o Jev: a chave do Jev (TypeSafe) não estava disponível neste ambiente. '
+                f'O custo por mil do Jev não foi medido; o do verificador usado está incluído acima. O tom foi sorteado entre as variantes da persona. '
+                f'Fora do escopo da pré-geração ({pct(g2["taxa_template"], 1)} caiu no texto-padrão), o cliente vê o modelo de mensagem do segmento. '
+                'A geração ao vivo no app tem teto de US$ 0,50 por dia.</p>')
+    else:  # sem a pré-geração v2: usa o custo da rodada anterior (genai.custo)
+        medido = (f'<div><div class="vz-lbl">Por mil mensagens ({cus["modelo"].split("/")[-1]})</div><div class="vz-cen-n">{brl(cus["por_mil_brl"], 2)}</div>'
+                  f'<div class="vz-k-s">custo da pré-geração anterior; a geração ao vivo no app tem teto de US$ 0,50 por dia</div></div>')
+        nota = ""
+    ia_html = (f'<div class="vz-dois"><div><div class="vz-lbl">Reserva de IA por mês</div><div class="vz-cen-n">{brl(ia["total_brl"] / ia["meses"])}</div>'
+               f'<div class="vz-k-s">por ciclo de {num(ia["meses"])} meses: calculado {brl(ia["calculado_brl"])} (tokens {brl(ia["tokens_brl"], 2)} + infraestrutura {brl(ia["infraestrutura_brl"], 2)}) + folga {brl(ia["reserva_brl"])}</div></div>'
+               f'{medido}</div>{nota}')
     med = '<div class="vz-ms">' + medidor("Orçamento do mês", orc["reservado_mes_brl"], orc["orcamento_mes_brl"], f'reserva em regime com resgate de 100%; esperado {brl(orc["esperado_mes_brl"])}', brl) + "</div>"
     return mo.vstack([
         mo.Html(pergunta(5, "Quanto rende?", "A conta fecha em cinco linhas e em três cenários, com meta e gatilho para cada indicador. Número que ainda é hipótese vem marcado [H].")),

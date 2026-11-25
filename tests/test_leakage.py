@@ -274,7 +274,9 @@ def test_score_30_09_pontua_como_controle_e_reproduz():
     fe = pd.read_parquet(cache / "features_30_09.parquet")
     with open(cache / "modelo_final.pkl", "rb") as fh:
         mf = pickle.load(fh)
-    assert isinstance(mf, T.ModeloProducao) and mf.vars == M.VARS_MODELO
+    # decisão 107: o modelo de produção v2 não usa a variável de lesão (dado de saúde, LGPD art. 11)
+    assert isinstance(mf, T.ModeloProducao) and mf.vars == M.VARS_MODELO_V2
+    assert not (set(M.VARS_SENSIVEIS) & set(mf.vars))
     assert not (set(T.VARS_BRACO) & set(mf.vars))
     risco = fe.publico.ne("R").values
     X = fe.loc[risco, [f"m_{v}" for v in mf.vars]].set_axis(mf.vars, axis=1)

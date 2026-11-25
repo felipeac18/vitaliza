@@ -58,6 +58,10 @@ VARS_TEXTO = [f"x_{c}" for c in LEGIVEIS_TEXTO]
 # Decisões do backtest (notebook 08), regra pré-registrada "entra se o IC95% do ganho pareado de AUC na validação
 # excluir zero": canal entra (backtest.canal); texto: ver backtest.vars_texto. O notebook confere esta lista.
 VARS_MODELO = VARS_BASE + VARS_CANAL + VARS_TEXTO
+# S10 (decisão 107, LGPD art. 11): lesão em posts é dado de saúde; sem consentimento específico não entra em decisão
+# automatizada. O modelo de produção v2 usa VARS_MODELO_V2; VARS_MODELO fica para reproduzir a v1.
+VARS_SENSIVEIS = ["x_lesao_posts_90d"]
+VARS_MODELO_V2 = [v for v in VARS_MODELO if v not in VARS_SENSIVEIS]
 # Campos lidos sem data (não dá para reconstruir o valor no corte): ver backtest.campos_estaticos
 CAMPOS_ESTATICOS = {
     "usuarios.relogio_conectado": "cadastro atual; entra como `relogio` em todos os cortes (pode ter sido conectado depois do corte)",
