@@ -1,0 +1,154 @@
+"""Aba 4 · "O modelo é confiável?": AUC por dobra contra baselines, ROC, matriz por dobra, calibração, SHAP agrupado e erros."""
+import marimo as mo
+
+from vitaliza.componentes import barra_h, cartao, chip, fonte, grade_kpis, kpi, pergunta, tabela
+from vitaliza.formatos import brl, dec, num, pct
+from vitaliza.tema import C
+
+MODELOS = [("lgbm", "LightGBM (produção)", "#0D1B2A"), ("logistica", "Regressão logística", "#3A5BD9"), ("calendario", "Só calendário", "#8A939C")]
+GRUPOS = {"calendário": ("Calendário", "tempo de casa, dias até a cobrança, plano", "#8A939C"),
+          "comportamento": ("Comportamento", "treinos, dias ativos, tendência, social", "#00876A"),
+          "texto": ("Texto", "eventos e posts", "#6A4BC9"), "pagamento": ("Pagamento", "recusas, canal de cobrança", "#3A5BD9")}
+VAR_ROT = {"tempo_casa_meses": "Tempo de casa", "dias_ate_renovacao": "Dias até a cobrança", "posts_3m": "Posts no feed", "pct_ar_livre": "Treino ao ar livre",
+           "canal_app_store": "Cobrança App Store", "dias_ult_mes_taxa": "Dias com treino no último mês", "dias_ate_evento": "Dias até o evento-alvo",
+           "evento_futuro": "Evento-alvo marcado", "publico_P2": "Plano anual", "tendencia": "Tendência de uso"}
+
+
+def _auc_dobras(V):
+    """Intervalos de AUC por dobra e agregado, três modelos: o ponto é a estimativa e a linha é o IC95%."""
+    linhas = [("A", V["dobras"]["A"]["nome"], lambda m: V["metricas"][m]["A"]), ("B", V["dobras"]["B"]["nome"], lambda m: V["metricas"][m]["B"]),
+              ("C", V["dobras"]["C"]["nome"], lambda m: V["metricas"][m]["C"]), ("agregado", "Agregado (média ponderada)", lambda m: V["agregado"][m])]
+    W, x0, x1, top = 640, 170, 620, 28
+    X = lambda a: x0 + (a - 0.50) / 0.25 * (x1 - x0)
+    g = [f'<line class="g" x1="{X(a)}" x2="{X(a)}" y1="{top - 8}" y2="{top + 4 * 58 - 12}"/><text x="{X(a)}" y="{top - 14}" text-anchor="middle">{dec(a)}</text>' for a in (0.5, 0.55, 0.6, 0.65, 0.7, 0.75)]
+    out = [f'<svg viewBox="0 0 {W} {top + 4 * 58}" class="vz-svg" role="img" aria-label="AUC por dobra com intervalo de 95%">{"".join(g)}']
+    for i, (cod, nome, get) in enumerate(linhas):
+        y = top + i * 58 + 12
+        out.append(f'<text class="rl{" ag" if cod == "agregado" else ""}" x="0" y="{y + 18}">{nome}</text>')
+        for j, (m, _, cor) in enumerate(MODELOS):
+            d = get(m)
+            yy = y + j * 15
+            lo, hi = d["auc_ic"]
+            out.append(f'<line class="ic" style="--d:{0.15 * i + 0.08 * j:.2f}s;transform-origin:{X(d["auc"])}px {yy}px" x1="{X(lo):.1f}" x2="{X(hi):.1f}" y1="{yy}" y2="{yy}" stroke="{cor}"/>'
+                       f'<circle cx="{X(d["auc"]):.1f}" cy="{yy}" r="{5 if cod == "agregado" else 4}" fill="{cor}"/>'
+                       f'<text class="v" x="{X(hi) + 6:.1f}" y="{yy + 4}">{dec(d["auc"], 3)}</text>')
+    out.append("</svg>")
+    leg = "".join(f'<span class="vz-leg-i"><i style="background:{c}"></i>{n}</span>' for _, n, c in MODELOS)
+    return "".join(out) + f'<div class="vz-leg">{leg}</div>'
+
+
+def _roc(V):
+    """Três ROCs (uma por dobra): a curva é traçada do corte mais rígido ao mais frouxo; a diagonal é o acaso."""
+    por = {(r["dobra"], r["modelo"]): r for r in V["roc"]}
+    out = []
+    for cod in "ABC":
+        s = 190
+        P = lambda x, y: f"{34 + x * (s - 44):.1f},{10 + (1 - y) * (s - 44):.1f}"
+        svg = [f'<svg viewBox="0 0 {s} {s}" class="vz-svg roc" role="img" aria-label="Curva ROC da dobra {cod}">',
+               f'<rect class="fr" x="34" y="10" width="{s - 44}" height="{s - 44}"/><line class="dg" x1="34" y1="{s - 34}" x2="{s - 10}" y2="10"/>']
+        for k, (m, cor) in enumerate([("calendario", "#8A939C"), ("lgbm", "#0D1B2A")]):
+            r = por.get((cod, m))
+            if not r:
+                continue
+            pts = " ".join(P(x, y) for x, y in zip(r["fpr"], r["tpr"]))
+            svg.append(f'<polyline class="tr" pathLength="1" style="--d:{0.5 * k:.1f}s" points="{pts}" fill="none" stroke="{cor}" stroke-width="2.4"/>')
+        svg.append(f'<text x="{s / 2 + 12}" y="{s - 4}" text-anchor="middle" class="ax">falsos positivos →</text><text x="10" y="{s / 2 - 8}" class="ax" transform="rotate(-90 10 {s / 2 - 8})" text-anchor="middle">saídas pegas →</text></svg>')
+        a_l, a_c = por.get((cod, "lgbm"), {}).get("auc"), por.get((cod, "calendario"), {}).get("auc")
+        out.append(f'<figure><figcaption><b>Dobra {V["dobras"][cod]["nome"]}</b> · AUC {dec(a_l, 3) if a_l else "—"} (calendário {dec(a_c, 3) if a_c else "—"})</figcaption>{"".join(svg)}</figure>')
+    return f'<div class="vz-roc">{"".join(out)}</div>'
+
+
+def _confusao(V):
+    """Matriz de confusão do cupom em t*, por dobra, em pessoas (reescalada para os mensais operados) e lucro da decisão."""
+    linhas = []
+    for cod in "ABC":
+        c = V["confusao"]["cupom"][cod]
+        linhas.append([V["dobras"][cod]["nome"], num(c["vp"]["n"]), num(c["fp"]["n"]), num(c["fn"]["n"]), num(c["vn"]["n"]), pct(c["precisao"], 1), pct(c["recall"], 1),
+                       brl(c["soma_brl"])])
+    cb = V["confusao"]["cobertura"]["C"]
+    linhas.append(["Cobertura (dobra C)", num(cb["vp"]["n"]), num(cb["fp"]["n"]), num(cb["fn"]["n"]), num(cb["vn"]["n"]), pct(cb["precisao"], 1), pct(cb["recall"], 1),
+                   brl(cb["soma_brl"])])
+    return tabela(["Dobra", "Acertos (VP)", "Alarmes falsos (FP)", "Escapam (FN)", "Corretos fora (VN)", "Precisão", "Recall", "Soma em R$ (vs. nada fazer)"], linhas,
+                  ["", "num", "num", "num", "num", "num", "num", "num"])
+
+
+def _calibracao(R):
+    V = R["validacao"]
+    ant = R["backtest"]["calibracao_producao"]["antes"]["total"]["vies_pp"]
+    dep = R["backtest"]["calibracao_producao"]["oof_global"]["total"]["vies_pp"]
+    linhas = [barra_h("Antes da calibração (teste)", abs(ant), 8, f"{'+' if ant > 0 else ''}{dec(ant, 1)} p.p.", "#C43B15", 0.0, "o modelo superestimava o risco"),
+              barra_h("Platt de produção (fora da dobra)", abs(dep), 8, f"{dec(dep, 1)} p.p.", "#00876A", 0.2, "viés ≈ 0")]
+    for i, t in enumerate(V["calibracao"]["transferencias"]):
+        linhas.append(barra_h(f'Platt da dobra {t["de"]} testado na {t["para"]}', abs(t["vies_pp_platt_k"]), 8, f'{"+" if t["vies_pp_platt_k"] > 0 else ""}{dec(t["vies_pp_platt_k"], 1)} p.p.',
+                              "#C43B15" if abs(t["vies_pp_platt_k"]) > V["calibracao"]["gatilho"]["limiar_vies_pp"] else "#8A939C", 0.4 + 0.2 * i, f'taxa-base mudou {dec(t["drift_taxa_base_pp"], 1)} p.p.'))
+    g = V["calibracao"]["gatilho"]
+    return (f'<div class="vz-bhs">{"".join(linhas)}</div><p class="vz-lead">Gatilho de recalibração: refazer o Platt na última leitura do holdout quando |viés| passar de {dec(g["limiar_vies_pp"], 0)} p.p. '
+            f'ou a taxa-base mudar mais de {dec(g["limiar_drift_pp"], 0)} p.p. entre ondas. Nas dobras, o gatilho {"dispararia" if g["dispararia_nas_dobras"] else "não dispararia"}: '
+            'o escore ordena bem, mas o nível absoluto precisa ser reajustado a cada leitura.</p>')
+
+
+def _shap(V):
+    sh = V["shap_agrupado"]
+    part = sh["participacao"]["carteira_30_09"]
+    bar = "".join(f'<div style="--w:{v * 100:.1f}%;background:{GRUPOS[k][2]};--d:{0.12 * i:.2f}s" title="{GRUPOS[k][0]} {pct(v, 0)}"><span>{pct(v, 0)}</span></div>'
+                  for i, (k, v) in enumerate(sorted(part.items(), key=lambda kv: -kv[1])))
+    leg = "".join(f'<span class="vz-leg-i"><i style="background:{GRUPOS[k][2]}"></i><b>{GRUPOS[k][0]}</b> {pct(part[k], 0)} <small>{GRUPOS[k][1]}</small></span>'
+                  for k in sorted(part, key=lambda k: -part[k]))
+    top = sh["top10_variaveis_30_09"]
+    mx = max(top.values())
+    barras = "".join(barra_h(VAR_ROT.get(k, k), v, mx, dec(v, 2), "#0D1B2A", 0.06 * i) for i, (k, v) in enumerate(top.items()))
+    return (f'<div class="vz-stack">{bar}</div><div class="vz-leg col">{leg}</div><p class="vz-lead">{V["shap_agrupado"]["leitura"]}</p>'
+            f'<div class="vz-lbl" style="margin-top:12px">As dez variáveis que mais pesam (|SHAP| médio na carteira de 30/09)</div><div class="vz-bhs">{barras}</div>')
+
+
+def _erros(V):
+    e = V["erros"]
+    pm = e["cupom"]["perfil_medio"]
+    rot = {"tempo_casa_meses": "Tempo de casa (meses)", "dias_ate_renovacao": "Dias até a cobrança", "dias_ativos_mes": "Dias ativos por mês", "tendencia": "Tendência de uso",
+           "recusas_pagto_90d": "Recusas de pagamento", "posts_3m": "Posts em 3 meses"}
+    linhas = [[rot[v], *[dec(pm[g][v], 2) for g in ("VP", "FP", "FN", "VN")]] for v in rot]
+    tab = tabela(["Perfil médio (cupom em t*)", "Acertos (VP)", "Alarmes falsos (FP)", "Escapam (FN)", "Corretos fora (VN)"], linhas, ["", "num", "num", "num fn", "num"])
+    fase = e["cupom"]["por_fase"]
+    bars = "".join(barra_h(f'{k} ({pct(f["pct_dos_fn"], 0)} dos que escapam)', f["taxa_escape"] if f["taxa_escape"] else 0, 1, pct(f["taxa_escape"], 0) if f["taxa_escape"] is not None else "—",
+                           "#C43B15", 0.1 * i) for i, (k, f) in enumerate(fase.items()))
+    faz = "".join(f'<li><b>{k.replace("_", " ").replace("FN", "Quem escapa").replace("FP", "Alarme falso")}:</b> {v}</li>' for k, v in e["o_que_a_politica_faz"].items())
+    return (f'<p class="vz-lead">{e["leitura"]}</p>{tab}<div class="vz-lbl" style="margin-top:14px">Quem escapa do cupom, por fase de tempo de casa (parcela das saídas que o corte não pega)</div>'
+            f'<div class="vz-bhs">{bars}</div><details class="vz-det"><summary>O que a política faz com cada tipo de erro</summary><ul class="vz-regras">{faz}</ul></details>')
+
+
+def vista(D):
+    """Aba inteira: manchetes de validação e as seis provas do modelo (AUC, ROC, matriz, calibração, SHAP, erros)."""
+    R = D.R
+    V = R["validacao"]
+    ag = V["agregado"]
+    kp = grade_kpis(
+        kpi("AUC agregado (3 dobras)", dec(ag["lgbm"]["auc"], 3), f'IC95% {dec(ag["lgbm"]["auc_ic"][0], 3)} a {dec(ag["lgbm"]["auc_ic"][1], 3)}; acaso = 0,500', True),
+        kpi("Só calendário", dec(ag["calendario"]["auc"], 3), f'o comportamento acrescenta {dec(V["comportamento_acrescenta"]["dauc_agregado"], 3)} de AUC [{dec(V["comportamento_acrescenta"]["dauc_ic"][0], 3)}; {dec(V["comportamento_acrescenta"]["dauc_ic"][1], 3)}]'),
+        kpi("Lift do topo 10%", f'{dec(ag["lgbm"]["lift_top10"], 2)}×', f'o topo 10% tem {dec(ag["lgbm"]["lift_top10"], 1)} vezes a taxa de saída média'),
+        kpi("Precisão acima de t*", pct(V["cupom_dobras"]["agregado"]["precisao"], 0), f'contra {pct(V["cupom_dobras"]["agregado"]["break_even"], 0)} de break-even; nas três dobras o IC fica acima', tom="ok"),
+    )
+    ca = V["comportamento_acrescenta"]
+    c_pos = V["cupom_dobras"]["por_dobra"][-1]["positivos"]
+    honesto = "".join(f"<li>{t}</li>" for t in [
+        f'O AUC de {dec(ag["lgbm"]["auc"], 2)} é de um modelo <b>moderado</b>: ordena bem o topo (lift {dec(ag["lgbm"]["lift_top10"], 1)}× nos 10% de maior risco), mas não separa quem sai de quem fica com folga.',
+        f'O calendário sozinho já entrega {pct(ca["fracao_do_ganho_sobre_acaso"], 0)} do ganho sobre o acaso (quando a pessoa pode sair); o comportamento acrescenta {dec(ca["dauc_agregado"], 2)} de AUC e é a parte que o CRM move.',
+        f"A dobra C (controle de 31/07) tem só {num(c_pos)} saídas no topo operado, e a calibração de produção foi ajustada nesta mesma dobra: por isso o corte opera por percentil e tem gatilho de recalibração.",
+        "O score diz <b>quando</b> e <b>quem</b>, não <b>por quê</b>: o efeito de cada oferta só o teste E1 mede. Não há uplift por pessoa.",
+        f'Desafiante testado e não adotado: {R["desafiante"]["veredito"].split(". ")[0]}.'])
+    return mo.vstack([
+        mo.Html(pergunta(4, "O modelo é confiável?", "Validado no tempo, sem vazamento, contra baselines honestos. Confiável para ordenar e escolher o momento; menos para prometer o nível exato de cada risco.")),
+        mo.Html(kp
+                + cartao("AUC por dobra e agregado, contra os baselines", _auc_dobras(V) + '<p class="vz-lead">Cada linha é uma dobra temporal (treino antes do corte, teste depois). O ponto é o AUC; a linha, o intervalo de 95%. '
+                         'O modelo supera a logística e o baseline de calendário em todas as dobras.</p>', "vz-bloco", rotulo="Poder de ordenação")
+                + cartao("Curva ROC por dobra", _roc(V), "vz-bloco", rotulo="A curva é traçada do corte mais rígido ao mais frouxo; a diagonal é o acaso")
+                + cartao("Matriz de confusão do cupom por dobra, e da cobertura", f'<div class="vz-scroll">{_confusao(V)}</div>'
+                         f'<p class="vz-lead">{V["frase_precisao_recall"]}</p><p class="vz-lead">Mova o corte e veja a matriz mudar na aba <b>3 · O corte</b>.</p>',
+                         "vz-bloco", rotulo="Trade-off precisão × recall")
+                + cartao("O que o score entrega", f'<div class="vz-callout">{V["tese_score"]}</div><p class="vz-lead">O ganho maior vem da regra econômica (não dar cupom a todos); o score soma ao escolher quem recebe o cupom.</p>', "vz-bloco", rotulo="Valor do modelo, sem exagero")
+                + cartao("Calibração: o nível do risco", _calibracao(R), "vz-bloco", rotulo="Viés do risco previsto, em pontos percentuais")
+                + cartao("O que o modelo olha", _shap(V), "vz-bloco", rotulo="Importância de variáveis (SHAP), em quatro grupos")
+                + cartao("Onde o modelo erra", _erros(V), "vz-bloco", rotulo="Análise de erros")
+                + cartao("O que dizer com honestidade", f'<ul class="vz-regras">{honesto}</ul>', "vz-bloco vz-honesto", rotulo="Limites")
+                + fonte("Fonte: validacao.* e backtest.calibracao_producao (notebook 18; src/vitaliza/validacao.py). Dobras: A = 01/05, B = 01/06, C = 01/08 (só controle, peso IPW); "
+                        "pré-registro das regras gravado antes de rodar.")),
+    ], gap=1.0)

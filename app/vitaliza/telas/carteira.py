@@ -1,83 +1,71 @@
-"""Tela Carteira: filas P1, P2, R e 'deixar quieto', canais, tetos e orçamento."""
+"""Aba 1 · "Quem recebe o quê neste ciclo?": a carteira em um painel animado, os três cortes, o silêncio, o holdout e os tetos."""
 import marimo as mo
 
-from vitaliza.componentes import CANAL_ROT, ESTILO, medidor
-from vitaliza.formatos import brl, brl_mil, num, pct
+from vitaliza.componentes import cartao, chip, fonte, grade_kpis, kpi, medidor, pergunta, tabela
+from vitaliza.formatos import brl, brl_mil, dec, num, pct
+
+_FILA = {"P1": "Mensal (P1)", "P2": "Anual treinando (P2)", "R": "Renovação desligada (R)", "deixar quieto": "Anual parado"}
+_ACAO = {"contatar": ("Contatar", "ok"), "holdout": ("Holdout", ""), "não contatar": ("Fora do contato", "warn"),
+         "deixar ir": ("Sem contato ativo", ""), "deixar quieto": ("Silêncio", "bad")}
+_PORQUE = {
+    "P1 | contatar": "desafio por e-mail e push; cupom para quem passa de t*",
+    "P1 | holdout": "10% sem contato: é o grupo de comparação",
+    "P1 | não contatar": "score abaixo do break-even da cobertura",
+    "P2 | contatar": "desafio por e-mail e push (reduziu o desligamento em agosto)",
+    "P2 | holdout": "10% sem contato: é o grupo de comparação",
+    "P2 | não contatar": "score abaixo do break-even da cobertura",
+    "R | deixar ir": "R parado: o contato não move; monitorado pelo holdout",
+    "R | contatar": "R ativo: e-mail de religamento contra nada (teste E4, metade recebe)",
+    "R | holdout": "10% sem contato: é o grupo de comparação",
+    "deixar quieto | deixar quieto": "qualquer mensagem aumentou o desligamento: calar é o lucro",
+    "deixar quieto | holdout": "silêncio medido dentro do holdout",
+}
 
 
-def controles(SEG_NOMES):
-    """Seletores da tela: fila, ordenação só por risco e segmento. Devolve (fila, ordem, c_seg, vista)."""
-    fila = mo.ui.radio(["P1 · mensal", "P2 · anual ativo", "R · renovação desligada", "Deixar quieto"],
-                       value="P1 · mensal", inline=True, label="Fila")
-    ordem = mo.ui.switch(label="Ordenar só por risco", value=False)
-    c_seg = mo.ui.dropdown(["Todos os segmentos"] + SEG_NOMES, value="Todos os segmentos", label="Segmento")
-    return fila, ordem, c_seg, mo.vstack([fila, mo.hstack([c_seg, ordem], justify="start", gap=1.5, wrap=True)], gap=0.5)
+def vista(D, painel):
+    """Aba inteira: pergunta, painel do pelotão (`painel`: widget 2D ou 3D), cortes, tetos e tabela de decisões."""
+    R = D.R
+    res = R["politica_v2"]["carteira"]["resumo"]
+    th, ff = R["threshold"], R["politica_v2"]["quem_fica_de_fora"]
+    cup, cob = th["cupom"], th["cobertura"]
+    n_cup = res["e1"]["E1-A"] + res["e1"]["E1-B"]
+    n_cob = sum(res["cobertura"].values())
 
-
-def vista(CART, PREM, R, c_seg, fila, ordem):
-    """Medidores de canal e tabela da fila escolhida."""
-    _res = R["politica"]["carteira_30_09"]["resumo"]
-    _fid = {"P1 · mensal": "P1", "P2 · anual ativo": "P2", "R · renovação desligada": "R", "Deixar quieto": "deixar quieto"}[fila.value]
-    _canais = CART[CART.acao == "contatar"].canal.map(lambda c: CANAL_ROT.get(c, c)).value_counts()
-    _wa, _cs = int(_canais.get("WhatsApp", 0)), int(_canais.get("Ligação do time", 0))
-    _ct = CART[CART.acao == "contatar"]
-    _planos = _ct.plano_contato.fillna("") if "plano_contato" in _ct else _ct.canal.astype(str)
-    _em = int(_canais.get("E-mail", 0) + _canais.get("E-mail + push", 0))
-    _pu = int(_planos.str.contains("push", case=False).sum())
-    _med = ('<div class="vz-ms">'
-            + medidor("E-mail", _em, 0, "sem teto; custo por envio nas premissas")
-            + medidor("Push", _pu, 0, "no máximo 1 por semana por cliente")
-            + medidor("WhatsApp", _wa, _res["teto_whatsapp"], "teto mensal; usado só no teste em R")
-            + medidor("Ligação do time", _cs, _res["teto_cs"], "capacidade do CS no mês")
-            + medidor("Orçamento", _res["custo_reservado_brl"], _res["orcamento_brl"], "reserva de cupom com resgate de 100%", brl)
-            + "</div>")
-    _f = CART[CART.fila == _fid].copy()
-    _n_fila = len(_f)
-    if c_seg.value != "Todos os segmentos" and "segmento_nome" in _f:
-        _f = _f[_f.segmento_nome == c_seg.value]
-    _txt = {"P1": "Mensal com renovação ligada. O desafio grátis é o padrão; um sorteio de 20% recebe cupom (teste E1).",
-            "P2": "Anual com renovação ligada e treinando. O desafio grátis reduziu o desligamento em "
-                  f"{num(-PREM['uplift_anual_ativo_desafio']['valor'] * 100, 1)} p.p. na campanha de agosto.",
-            "R": "Renovação já desligada. Os canais escassos vão para cá, dentro dos tetos, como testes: ligação do time e WhatsApp.",
-            "deixar quieto": "Anual sem treinar há 2 meses. Qualquer mensagem aumentou o desligamento em "
-                             f"{num(PREM['uplift_anual_parado_qualquer']['valor'] * 100)} p.p.: aqui, o lucro é não contatar."}[_fid]
-    if _fid == "R":
-        _f["_o"] = (_f.acao != "contatar").astype(int)
-        _f = _f.sort_values(["_o", "dias_ate_renovacao"])
-    elif _fid == "deixar quieto":
-        _f = _f.sort_values("dias_ate_renovacao")
-    else:
-        _f = _f.sort_values("p_churn" if ordem.value else "ganho_esperado_brl", ascending=False)
-    _perda = R["politica"]["curva_arena"]["lucro_politicas"].get("pi_menos_risco_no_pico_brl")
-    _aviso = (f"Ordenar só por risco perde {brl_mil(_perda)} no pico da curva: põe na frente quem sairia de qualquer jeito "
-              "e quem não deve ser perturbado." if ordem.value and _fid in ("P1", "P2") and _perda else "")
-    _quieto_pp = R["politica"]["dano_evitado"]["dano_evitado_brl"] / max(_res["por_fila_acao"].get("deixar quieto | deixar quieto", 1), 1)
-    _valor_rot = {"P1": "Ganho esperado", "P2": "Ganho esperado", "R": "Custo do teste", "deixar quieto": "Valor de calar"}[_fid]
-    if _fid == "deixar quieto":
-        _valor = _f.acao.map(lambda a: brl(_quieto_pp, 2) if a == "deixar quieto" else "—")
-    elif _fid == "R":
-        _valor = _f.ganho_esperado_brl.map(lambda v: brl(abs(v), 2) if v else "—")
-    else:
-        _valor = _f.ganho_esperado_brl.map(lambda v: brl(v, 2))
-    _plano = _f["plano_contato"] if "plano_contato" in _f else _f.canal.map(lambda c: CANAL_ROT.get(c, c))
-    _segcol = _f["segmento_nome"] if "segmento_nome" in _f else _f.persona
-    _tab = (_f.assign(Cliente=_f.user_id, Segmento=_segcol, Ação=_f.acao.str.replace("_", " "),
-                      Canal=_f.canal.map(lambda c: CANAL_ROT.get(c, c)), Plano=_plano,
-                      Risco=_f.p_churn.map(lambda v: "fora do modelo" if v != v else pct(v)), Valor=_valor)
-            [["Cliente", "Segmento", "Ação", "Canal", "Plano", "Risco", "Valor"]].rename(columns={"Valor": _valor_rot}))
-    _filtro = (f' Filtro: <b>{c_seg.value}</b>, {num(len(_f))} de {num(_n_fila)} da fila.'
-               if c_seg.value != "Todos os segmentos" else "")
-    _acoes = " · ".join(f"{k.replace('_', ' ')} {num(v)}" for k, v in _f.acao.value_counts().items())
+    cortes = grade_kpis(
+        kpi("Corte 1 · cobertura", num(n_cob),
+            f'e-mail no dia 0 e 1 push para o mensal e o anual treinando, com score ≥ {dec(cob["p_star_P1"], 3)} no mensal: errar custa {brl(cob["custo_falso_positivo_brl"], 2)}. Com o religamento do R, {pct(res["contatados_pct_ativos"], 0)} da base é contatada', True),
+        kpi("Corte 2 · cupom", num(n_cup),
+            f'só o mensal com score ≥ {dec(cup["t_operacional"])} ({pct(cup["percentil_operacao_P1"], 1)} do mensal): {num(res["e1"]["E1-A"])} seguem no desafio e {num(res["e1"]["E1-B"])} recebem o cupom (50/50)'),
+        kpi("Corte 3 · testes de canal", f'{num(res["e2"]["E2-WhatsApp"])} + {num(res["e3"]["E3-ligação"])}',
+            f'WhatsApp e ligação do time nos maiores scores, contra controles de {num(res["e2"]["E2-controle"])} e {num(res["e3"]["E3-controle"])}; mais {num(res["e4"]["E4-e-mail"])} e-mails de religamento no R (E4)'),
+        kpi("Silêncio", num(ff["nao_perturbe_P2_parado"]),
+            f'anuais parados ficam sem mensagem (o contato aumentou o desligamento); mais {num(res["holdout"])} formam o holdout de 10%', tom="risco"),
+    )
+    medidores = ('<div class="vz-ms">'
+                 + medidor("E-mail", res["emails"], 0, "um por contato; custo por envio nas premissas")
+                 + medidor("Push", n_cob, 0, f'no máximo {res["push_max_por_cliente"]} por cliente por semana')
+                 + medidor("WhatsApp", res["whatsapp"], res["teto_whatsapp"], "teto mensal do enunciado; só no teste")
+                 + medidor("Ligação do time", res["cs"], res["teto_cs"], "capacidade do time por mês; só no teste")
+                 + medidor("Orçamento do mês", res["custo_reservado_mes_brl"], res["orcamento_mes_brl"], "reserva em regime (metade da carteira por mês) com resgate de 100%", brl)
+                 + "</div>")
+    linhas = []
+    for k, n in sorted(res["por_fila_acao"].items(), key=lambda kv: -kv[1]):
+        fila, acao = [x.strip() for x in k.split("|")]
+        rot, tom = _ACAO.get(acao, (acao, ""))
+        linhas.append([_FILA.get(fila, fila), chip(rot, tom), f'<b>{num(n)}</b>', f'{pct(n / res["n"], 1)}', _PORQUE.get(k, "")])
+    tab = tabela(["Público", "Decisão", "Clientes", "Da base", "Por quê"], linhas, ["", "", "num", "num", ""])
+    regra = R["politica_v2"]["regra"]
+    regras = "".join(f'<li><b>{t}</b> {regra[k]}</li>' for t, k in [("Cadência:", "cadencia"), ("Cobertura:", "cobertura"), ("Cupom:", "cupom"), ("Canais escassos:", "canais"), ("Renovação desligada:", "R"), ("Fora do contato:", "fora")])
     return mo.vstack([
-        ESTILO,
-        mo.Html('<div class="vz-h2">Cada contato tem um canal, e os canais escassos vão para os testes</div>'
-                '<p class="vz-lead">E-mail e push levam o padrão. WhatsApp e ligação do time ficam dentro do teto e servem para aprender.</p>'
-                + _med),
-        mo.Html(f'<div class="vz-h2">{fila.value}: {num(len(_f))} clientes</div><p class="vz-lead">{_txt} {_acoes}.{_filtro}</p>'
-                + (f'<p class="vz-lead" style="color:#C43B15">{_aviso}</p>' if _aviso else "")),
-        mo.ui.table(_tab.head(400).reset_index(drop=True), selection=None, page_size=12, show_column_summaries=False,
-                    show_data_types=False, wrapped_columns=["Plano"]),
-        mo.Html('<div class="vz-src">Fonte: regra π (notebook 12) sobre o score de produção do LightGBM em 30/09 (notebook 11). '
-                '"Controle" = sem contato dentro do teste; "holdout" = 10% permanente para medir a política. '
-                'Segmento = persona, modalidade principal e tipo de corredor (aba "Segmentos de risco").</div>'),
-    ])
+        mo.Html(pergunta(1, "Quem recebe o quê neste ciclo?",
+                         f'Um score por assinante e três cortes decidem {num(res["n"])} pessoas: quem recebe o desafio, quem entra no teste do cupom e quem fica em silêncio. '
+                         'Aperte Reproduzir e veja os mesmos pontos trocarem de lugar a cada regra.')),
+        painel,
+        mo.Html(cortes
+                + cartao("Tetos e orçamento do ciclo", medidores, "vz-bloco",
+                         rotulo=f'{res["unidade"]} · reserva {pct(res["fracao_orcamento_reservada_mes"], 0)} do orçamento mensal; o orçamento é teto, não meta')
+                + cartao("Cada público tem uma decisão e um motivo", tab, "vz-bloco", rotulo="Quem recebe o quê")
+                + cartao("A regra em seis linhas", f'<ul class="vz-regras">{regras}</ul>', "vz-bloco", rotulo="Política v2")
+                + fonte("Fonte: política v2 sobre o score de produção de 30/09 (notebook 17; chaves politica_v2.* e threshold.*). "
+                        "Holdout = 10% permanente sem contato; E1, E2 e E3 são testes 50/50 com leitura aos 60 dias.")),
+    ], gap=1.0)

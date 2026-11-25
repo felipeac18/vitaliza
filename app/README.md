@@ -7,35 +7,57 @@ sdk: docker
 app_port: 7860
 pinned: false
 ---
-# App Vitaliza (Marimo)
+# App Vitaliza v2 (Marimo)
 
-App de retenção da Vitaliza (case do MBA Inteli, Módulo 2). Código em github.com/felipeac18/vitaliza (privado).
+Aplicativo web preditivo-generativo do case Vitaliza (MBA Inteli, Módulo 2): **(1)** roda o modelo de churn de produção em Python e mostra o
+risco, os fatores e a decisão de cada cliente; **(2)** monta um prompt dinâmico (segmento + score + variáveis do cliente + oferta + guardrails),
+mostra-o na tela e chama uma API de GenAI para o texto de retenção (modo demo sem chave). Visual novo, na direção de arte `DIRECAO_DE_ARTE.md` §5.
+
+Cinco abas, cada uma com uma pergunta:
+| Aba | Pergunta | O que mostra |
+|---|---|---|
+| 1 · Carteira | Quem recebe o quê neste ciclo? | pelotão animado (14.753 pontos, 5 passos), 3 cortes, silêncio, holdout, tetos e orçamento, decisão por público |
+| 2 · Ficha do cliente | Por que este cliente e o que dizer? | os 3 clientes-fio + busca; score ao vivo, percentil, top-3 SHAP em linguagem simples, segmento/persona/fase, decisão e limite; **prompt montado em blocos coloridos**; mensagem; "gerar ao vivo" |
+| 3 · O corte | Onde cortar o cupom? | slider de corte no navegador (precisão, recall, % dos ativos, matriz em pessoas e R$, lucro, curvas), 3 cortes lado a lado, payoff |
+| 4 · O modelo | O modelo é confiável? | AUC por dobra vs baselines, ROC, matriz por dobra, calibração, SHAP agrupado, erros, limites |
+| 5 · ROI | Quanto rende? | conta de 5 linhas, regra econômica × score, cenários, incerteza, KPIs com meta e gatilho, custo de IA |
 
 ## Rodar local
 ```
-pip install -r requirements.txt          # marimo 0.25.2 pinado (local testado também com 0.26)
-python ../tools/export_app_data.py       # só se app/data/ estiver incompleto
+pip install -r requirements.txt          # marimo 0.25.2 pinado (testado local com 0.26); anywidget para os painéis
+python ../tools/export_app_data.py       # gera app/data/ a partir de outputs/ (rode de novo quando o results.json mudar)
 marimo run app.py                        # http://localhost:2718   (ou: marimo edit app.py)
+python ../tools/qa_app.py                # QA com Playwright: 5 abas, slider, troca de cliente, modo demo, tempos, erros de console
 ```
-Sem `OPENROUTER_API_KEY` e `TYPESAFE_API_KEY` o botão "Gerar ao vivo" mostra "Modo demo" e não gasta nada.
-Docker (igual ao Space): `docker build -t vitaliza-app . && docker run -p 7860:7860 vitaliza-app`.
+Sem `OPENROUTER_API_KEY` o botão "Gerar ao vivo" roda em **modo demo**: não chama nada e não gasta nada. Com chave: 5 gerações por sessão e
+US$ 0,50 por dia (log em `app/custos_app.jsonl`). Docker (igual ao Space): `docker build -t vitaliza-app . && docker run -p 7860:7860 vitaliza-app`.
 
-## De onde vêm os dados (`app/data/`, fora do git por `.gitignore`)
-`python tools/export_app_data.py` gera tudo a partir de `outputs/results`, `outputs/cache` e `Marca Vitaliza/logos`:
-`results_app.json`, `premissas.json`, `arena_app.parquet`, `lgbm.txt` + `modelo_app.json` (de `modelo_final.pkl`), logos.
-Dois arquivos **não são reproduzíveis só com o repo** e são baixados do Space `FelipeCordeiro/vitaliza-mod2-mba` (pasta `data/`):
-- `carteira_app.parquet`: exige `score_30_09` e `features_30_09` (notebook 11), ausentes do cache local;
-- `mensagens.parquet`: exige `mensagens_30_09_v2` (geradas por LLM, pagas, não determinísticas).
-Se o cache estiver completo o script gera a carteira localmente; `--space` força o download. Também copia `llm.py` e
-`mensagens.py` de `src/vitaliza/` para `app/vitaliza/` (a geração ao vivo usa o núcleo do repo).
+## Dados (`app/data/`, gerados por `tools/export_app_data.py`; nenhum número é digitado no app)
+`results_app.json` (recorte do `outputs/results.json`: politica_v2, threshold, validacao, clientes, roi_v2, genai...), `grade_cortes.json` (grade
+do slider, calculada da dobra de 31/07 com as funções do notebook 17 e conferida contra `threshold.matriz_confusao_t_star`), `carteira_app.parquet`
+(decisão v2 + variáveis + matriz do modelo), `lgbm.txt` + `modelo_app.json` (modelo leve), `mensagens.parquet` (pré-geradas), `fontes.css`
+(Archivo e JetBrains Mono embutidas), logos, `manifesto.json`. Se o núcleo regravar o `results.json`, basta rodar o export: as telas leem por chave
+(ex.: `roi_v2.regime` aparece sozinho na aba 5 quando existir). `mensagens.parquet` não é reproduzível só com o repo (geração paga): fica o arquivo
+atual, ou `--space` baixa a versão do Space `FelipeCordeiro/vitaliza-mod2-mba`.
 
 ## Arquitetura
-`app.py` só orquestra células marimo (estado reativo, `mo.stop` por aba, `mo.state` das gerações). Lógica em `vitaliza/`:
-- `dados.py` carga de `data/` e segmentos; `formatos.py` R$/%/milhar pt-BR; `tema.py` paleta `C` e tema Altair;
-  `componentes.py` canais, ícones, medidor, CSS (`ESTILO`), selo de faixa; `risco.py` re-score ao vivo (LightGBM + Platt).
-- `telas/`: `cabecalho` (hero, KPIs), `carteira`, `ficha`, `segmentos`, `roi`, `torneio`, `modelo_risco`, `rodape`.
-  Cada tela expõe funções que recebem dados/controles e devolvem conteúdo marimo; tela nova = novo módulo + uma célula + uma aba.
+`app.py` só orquestra células marimo (só a aba aberta é calculada; `mo.stop`). Lógica em `vitaliza/`:
+- `dados.py` carga e estado do pelotão; `formatos.py` pt-BR; `tema.py` tokens; `componentes.py` blocos HTML; `custom.css` estilos.
+- `widgets.py` + `js/*.js|css` painéis **anywidget** (pelotão e slider do corte): o Python manda os dados uma vez, o navegador anima; zero ida ao servidor por quadro.
+- `prompt.py` monta o prompt dinâmico (reusa `mensagens.montar_prompt`) e o desenha em blocos; `genai.py` chamada ao vivo com tetos; `risco.py` score ao vivo (LightGBM + Platt).
+- `telas/`: `carteira`, `ficha`, `corte`, `modelo`, `roi`, `rodape`. Tela nova = módulo + célula + aba.
 - `llm.py`, `mensagens.py`: cópias geradas de `src/vitaliza/` (não editar aqui).
 
+## Slot do widget 3D do palco
+`palco.py` procura `app/data/widget_carteira.mjs` (saída de `palco/montar.py`). Se existir, ele substitui o painel 2D das abas 1 (e pode ser reusado na 3).
+Contrato: módulo ESM `export default { render({ model, el }) }` que lê os traitlets `dados` (`{n, score[], flags[], publico[]}`, bits em `dados.BIT`),
+`textos` (passos e rótulos) e `passo`. Sem o arquivo, o app usa o 2D animado (`js/pelotao.js`), que prova as mesmas frases.
+
 ## Testes
-`PYTHONPATH=src pytest tests/test_app_modulos.py`.
+`PYTHONPATH=src pytest -q tests` (o do app: `tests/test_app_modulos.py`, inclui conferência da grade contra o contrato, prompt dinâmico, geração ao vivo com mock e slot 3D).
+
+## Pendências conhecidas
+- Mensagens pré-geradas usaram o prompt v3 (faixa de risco, sem o número do score) e a política anterior de canais: só parte dos contatos tem texto pré-gerado
+  que cobre a decisão v2; os demais mostram template seguro. Regerar em lote exige: (1) `mensagens.contexto_modelo` levar `score_60d` e `percentil_no_publico`
+  (hoje o app os acrescenta no prompt ao vivo, sem tocar em `src/`), (2) rodar `mensagens.pregerar_v2` sobre `carteira_v2_30_09`, (3) `export_app_data.py`. Custo estimado em `genai.custo`.
+- Marimo do Docker está pinado em 0.25.2 e o app foi testado em 0.26; validar o build no Space (anywidget).

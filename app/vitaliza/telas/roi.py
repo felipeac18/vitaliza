@@ -1,99 +1,139 @@
-"""Tela ROI: valor de uma onda por cenário, política π, KPIs e gates."""
-import altair as alt
+"""Aba 5 · "Quanto rende?": a conta em cinco linhas, cenários, incerteza, KPIs com meta e gatilho, custo de IA e orçamento."""
 import marimo as mo
-import pandas as pd
 
-from vitaliza.formatos import brl, brl_mil, pct
-from vitaliza.tema import C
+from vitaliza.componentes import barra_h, cartao, chip, fonte, grade_kpis, kpi, medidor, pergunta, tabela
+from vitaliza.formatos import brl, brl_mil, dec, num
+from vitaliza.formatos import pct as _pct
 
 
-def vista(R):
-    """Conteúdo da aba."""
-    _pol = R["politica"]
-    _cart = _pol["carteira_30_09"]
-    _cen_df = pd.DataFrame([{"cenário": k, "bloco": "Política", "lucro": v} for k, v in _cart["lucro_politica_cenarios_brl"].items()]
-                           + [{"cenário": k, "bloco": "Custo de aprender (testes e holdout)", "lucro": -v["total"]}
-                              for k, v in _cart["custo_aprendizado_brl"].items()])
-    _g3 = alt.Chart(_cen_df, title=alt.Title("A política paga no base; aprender custa pouco perto dela",
-                                             subtitle="Valor de uma onda por cenário, em dois blocos (R$)")).mark_bar(cornerRadiusEnd=5).encode(
-        x=alt.X("cenário:N", sort=["pessimista", "base", "otimista"], title=None, axis=alt.Axis(labelAngle=0)),
-        xOffset="bloco:N", y=alt.Y("lucro:Q", title="R$", axis=alt.Axis(format=",.0f")),
-        color=alt.Color("bloco:N", title=None, scale=alt.Scale(range=[C["neutro"], C["valor"]])),
-        tooltip=["cenário", "bloco", alt.Tooltip("lucro:Q", format=",.0f")]).properties(width="container", height=280)
-    _lp = _pol["curva_arena"]["lucro_politicas"]
-    _pol_df = pd.DataFrame([{"política": "Regra π (estrato × risco)", "lucro": _lp["pi_pico"]["lucro_brl"]},
-                            {"política": "Só por risco", "lucro": _lp["risco_pico"]["lucro_brl"]},
-                            {"política": "Contatar todos", "lucro": _lp["todos_100pct_brl"]}])
-    _g1 = alt.Chart(_pol_df, title=alt.Title("A regra π lucra mais que ordenar só por risco",
-                                             subtitle="Lucro no pico de cada política, teste fora do tempo (coorte de 31/07)")).mark_bar(
-        cornerRadiusEnd=6).encode(y=alt.Y("política:N", sort=_pol_df["política"].tolist(), title=None),
-                                  x=alt.X("lucro:Q", title="R$ em 12 meses", axis=alt.Axis(format=",.0f")),
-                                  color=alt.Color("política:N", legend=None, scale=alt.Scale(
-                                      domain=_pol_df["política"].tolist(), range=[C["vital_strong"], C["valor"], C["neutro"]]))
-                                  ).properties(width="container", height=150)
-    _omp = _pol["onde_o_modelo_paga"]
-    _om = pd.DataFrame([{"contato": rot, "política": nome, "lucro": _omp[k][campo]}
-                        for k, rot in [("10pct", "10% da base"), ("20pct", "20% da base")]
-                        for campo, nome in [("pi_brl", "π (estrato × risco)"), ("so_risco_brl", "só risco"),
-                                            ("so_estrato_sem_modelo_brl", "só estrato")]])
-    _g4 = alt.Chart(_om, title=alt.Title("Quando o contato é escasso, o modelo de risco paga",
-                                         subtitle="Lucro contatando 10% ou 20% da base. No pico, o ganho vem do estrato")).mark_bar(
-        cornerRadiusEnd=4).encode(y=alt.Y("contato:N", title=None), yOffset="política:N",
-                                  x=alt.X("lucro:Q", title="R$", axis=alt.Axis(format=",.0f")),
-                                  color=alt.Color("política:N", title=None, scale=alt.Scale(
-                                      domain=["π (estrato × risco)", "só risco", "só estrato"],
-                                      range=[C["vital_strong"], C["valor"], C["neutro"]]))).properties(width="container", height=210)
-    _mot = pd.DataFrame([{"motor": v.get("nome", k), "lucro": v["lucro_liq_escasso_brl"], "lo": v["ic_escasso"][0],
-                          "hi": v["ic_escasso"][1], "tipo": "vencedor" if k == "lgbm" else "LLM"}
-                         for k, v in _pol["torneio_lucro"]["placar"].items()]).sort_values("lucro", ascending=False)
-    _bm = alt.Chart(_mot, title=alt.Title("Em reais, o LightGBM também vence os LLMs",
-                                          subtitle="Lucro da regra π com contato escasso (~1 em 10), IC bootstrap 95%")).encode(
-        y=alt.Y("motor:N", sort=_mot.motor.tolist(), title=None))
-    _g2 = (_bm.mark_bar(cornerRadiusEnd=6).encode(x=alt.X("lucro:Q", title="R$", axis=alt.Axis(format=",.0f")), color=alt.Color(
-        "tipo:N", legend=None, scale=alt.Scale(domain=["vencedor", "LLM"], range=[C["vital_strong"], C["neutro"]])))
-           + _bm.mark_rule(color=C["ink"]).encode(x="lo:Q", x2="hi:Q")).properties(width="container", height=190)
-    _pp = R["roi"]["p_lucro_positivo"]
-    _est = _cart["estresse_caixa_brl"]
-    _pb = R["roi"].get("payback_meses", {})
-    _onda = _cart["lucro_realizado_cenarios_brl"]
-    _itens = [("Pessimista", brl_mil(_onda["pessimista"]), "chance de lucro < 0,1%; não se paga em 23 meses"),
-              ("Base", brl_mil(_onda["base"]), f"chance de lucro > 99,9%; payback em {_pb.get('base', '—')} meses"),
-              ("Otimista", brl_mil(_onda["otimista"]), f"chance de lucro > 99,9%; payback em {_pb.get('otimista', '—')} mês"),
-              ("Estresse de caixa", "R$ " + f"{_est['caixa_total_brl'] / 1000:.2f}".replace(".", ",") + " mil", f"de {brl_mil(_est['orcamento_brl'])} se 100% resgatarem o cupom")]
-    _card = (f'<div class="vz-card"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px">'
-             + "".join(f'<div><div class="vz-lbl">{t}</div><div style="font:800 26px Archivo;font-stretch:80%;margin:4px 0">{v}</div>'
-                       f'<div class="vz-lead">{s}</div></div>' for t, v, s in _itens) + "</div></div>")
-    _kp = R["plano_s10"]["kpis_retencao"]
-    _pu, _tt = _kp["publicos"], _kp["total"]
-    _hd = R["experimentos"]["holdout"]["desenhos"]
+def pct(v, c=1):
+    """Fração em %; acima de 99,95% mostra '> 99,9%' (nunca arredonda uma probabilidade para 100%)."""
+    return "> 99,9%" if v >= 0.9995 and c <= 1 else _pct(v, c)
 
-    def _ppv(x):
-        return f"{x:.1f}".replace(".", ",").replace("-", "−") + " p.p."
 
-    _kpis = pd.DataFrame([
-        {"KPI": "Saídas evitadas em 2 meses (P1 + P2 ativo)", "Meta (base)": f"{_tt['saidas_evitadas']:,.0f}".replace(",", ".") + " de " + f"{_tt['saidas_sem_contato']:,.0f}".replace(",", "."),
-         "Gate · ação": "abaixo de zero em 2 ondas contra o holdout: pausa a política"},
-        {"KPI": "Uplift · P1 com desafio", "Meta (base)": _ppv(_pu["P1_desafio"]["uplift_pp"]) + f" ({pct(_pu['P1_desafio']['taxa_sem_contato'])} → {pct(_pu['P1_desafio']['taxa_com_contato'])})",
-         "Gate · ação": f"menor efeito detectável por onda {_ppv(_hd[0]['mde_pp'])}: leitura em {_hd[0]['ondas_para_80pct']:.0f} ondas"},
-        {"KPI": "Uplift · P2 ativo com desafio", "Meta (base)": _ppv(_pu["P2_ativo"]["uplift_pp"]) + f" ({pct(_pu['P2_ativo']['taxa_sem_contato'])} → {pct(_pu['P2_ativo']['taxa_com_contato'])})",
-         "Gate · ação": f"menor efeito detectável por onda {_ppv(_hd[1]['mde_pp'])}: leitura em {_hd[1]['ondas_para_80pct']:.0f} ondas"},
-        {"KPI": "Uplift · cupom (teste E1-B)", "Meta (base)": _ppv(_pu["P1_cupom_E1B"]["uplift_pp"]),
-         "Gate · ação": "vira regra só se passar no gate de valor esperado do E1"},
-        {"KPI": "LTV de 12 meses de um retido", "Meta (base)": f"P1 {brl(_pu['P1_desafio']['ltv_12m_brl'])} · P2 {brl(_pu['P2_ativo']['ltv_12m_brl'])}",
-         "Gate · ação": "saída de quem foi retido acima do cenário pessimista: rever o LTV"},
-        {"KPI": "Payback de caixa", "Meta (base)": f"mês {_pb.get('base', '—')}", "Gate · ação": "passou de 12 meses: pausa e revisão"},
-        {"KPI": "Lucro da onda", "Meta (base)": brl_mil(_onda["base"]),
-         "Gate · ação": "em 6 meses, a faixa do lucro contra o holdout exclui perda maior que a linha de GenAI"},
-    ])
+def _fmt_kpi(v, unidade):
+    if v is None:
+        return "—"
+    if unidade.startswith("fração"):
+        return pct(v, 1)
+    if unidade == "meses":
+        return f"{num(v)} meses"
+    if unidade == "R$":
+        return brl(v, 2)
+    return dec(v)
+
+
+def _regime(roi):
+    """Manchete mensal em regime (`roi_v2.regime`): a conta de um mês com a carteira em ciclos de 60 dias. Se a chave vier com outro
+    formato, mostra os campos numéricos como estiverem (formatados pelo nome)."""
+    rg = roi.get("regime")
+    if not isinstance(rg, dict):
+        return ""
+    if "lucro_mes_brl" in rg:
+        ben, cx, fad, luc = rg["beneficio_mes_brl"], rg["custo_caixa_mes_brl"], rg["custo_fadiga_mes_brl"], rg["lucro_mes_brl"]
+        barras = (barra_h("Receita preservada", ben, ben, brl(ben), "#3A5BD9", 0.0) + barra_h("Custo de caixa", cx, ben, "− " + brl(cx), "#C43B15", 0.2)
+                  + barra_h("Custo de fadiga [H]", fad, ben, "− " + brl(fad), "#E58A7B", 0.4) + barra_h("Lucro do mês", luc, ben, brl(luc), "#00876A", 0.6))
+        corpo = (f'<div class="vz-bhs">{barras}</div><p class="vz-lead">{num(rg["contatados_mes"])} contatados por mês, {num(rg["saidas_evitadas_mes"])} saídas evitadas e '
+                 f'{num(rg["retidos_persistentes_mes"])} retidos persistentes; ROI de {dec(rg["roi_lucro_sobre_custo_total"], 1)}× e custo por retido de {brl(rg["custo_por_retido_caixa_brl"], 2)}. '
+                 f'{rg["regra"][0].upper() + rg["regra"][1:]}.</p>')
+    else:
+        itens = []
+        for k, v in rg.items():
+            if isinstance(v, (int, float)) and not isinstance(v, bool):
+                txt = brl(v) if "brl" in k else pct(v, 1) if ("pct" in k or "fracao" in k) else dec(v, 1)
+                itens.append(f'<div class="vz-kv"><span>{k.replace("_", " ")}</span><b>{txt}</b></div>')
+        texto = next((v for k, v in rg.items() if k in ("leitura", "texto", "nota") and isinstance(v, str)), "")
+        corpo = f'<div class="vz-reg">{"".join(itens)}</div><p class="vz-lead">{texto}</p>'
+    return cartao("A conta de um mês, com a carteira em regime", corpo, "vz-bloco vz-regime", rotulo="Mês em regime: metade da carteira por mês")
+
+
+def _conta(onda, dim):
+    """A conta em cinco linhas; as barras crescem na ordem da conta (o movimento é a ordem do raciocínio)."""
+    ben, cx, fad, luc = onda["beneficio_incremental_brl"], onda["custo_caixa_total_brl"], onda["custo_fadiga_brl"], onda["lucro_ciclo_brl"]
+
+    def linha(n, grande, texto, extra="", d=0.0):
+        return (f'<div class="vz-conta-l" style="--d:{d:.2f}s"><div class="vz-conta-n">{n}</div><div class="vz-conta-g">{grande}</div>'
+                f'<div class="vz-conta-t">{texto}{extra}</div></div>')
+    barras = (barra_h("Receita preservada", ben, ben, brl(ben), "#3A5BD9", 1.2) + barra_h("Custo de caixa (e-mail, WhatsApp, ligação, cupom, IA)", cx, ben, "− " + brl(cx), "#C43B15", 1.4)
+              + barra_h("Custo de fadiga por contato [H]", fad, ben, "− " + brl(fad), "#E58A7B", 1.6) + barra_h("Lucro do ciclo", luc, ben, brl(luc), "#00876A", 1.8))
+    return (f'<div class="vz-conta">'
+            + linha(1, num(onda["n_contatados"]), "assinantes contatados no ciclo de 60 dias (desafio, cupom, testes de canal e religamento do R)", d=0.0)
+            + linha(2, f'{num(onda["saidas_evitadas_60d"])}<small> de {num(onda["saidas_sem_contato_60d"])}</small>',
+                    f'saídas evitadas: das que aconteceriam sem contato, o desafio e o cupom seguram {pct(dim["pct_saidas_dos_contatados_evitadas"], 0)} (uplift medido em agosto)', d=0.2)
+            + linha(3, num(onda["retidos_persistentes"]), "retidos de forma persistente (só parte do efeito de 51 dias vira retenção real: persistência φ [H])", d=0.4)
+            + linha(4, brl_mil(ben), "de receita preservada em 12 meses, líquida da taxa do canal e do custo de servir", d=0.6)
+            + linha(5, brl_mil(luc), f'de lucro do ciclo de 60 dias, depois de {brl_mil(cx)} de caixa e {brl_mil(fad)} de fadiga: ROI de {dec(onda["roi_lucro_sobre_custo_total"], 1)}× sobre o custo total', d=0.8)
+            + f'</div><div class="vz-bhs conta-b">{barras}</div>')
+
+
+def _cenarios(roi):
+    cards = []
+    for k, nome in (("pessimista", "Pessimista"), ("base", "Base"), ("otimista", "Otimista")):
+        c = roi["cenarios"][k]
+        up = c["uplifts"]["uplift_mensal_desafio"]
+        cards.append(f'<div class="vz-cen {"base" if k == "base" else ""}"><div class="vz-lbl">{nome}</div><div class="vz-cen-n">{brl_mil(c["lucro_ciclo_brl"])}</div>'
+                     f'<div class="vz-k-s">lucro do ciclo · ROI {dec(c["roi_lucro_sobre_custo_total"], 1)}× · payback {num(c["payback_ciclo_meses"])} meses</div>'
+                     f'<div class="vz-kv"><span>Saídas evitadas</span><b>{num(c["saidas_evitadas_60d"])}</b></div><div class="vz-kv"><span>Retidos</span><b>{num(c["retidos_persistentes"])}</b></div>'
+                     f'<div class="vz-kv"><span>Custo por retido</span><b>{brl(c["custo_por_retido_caixa_brl"], 2)}</b></div>'
+                     f'<div class="vz-kv"><span>Caixa em 12 meses</span><b>{brl_mil(c["caixa_12m_brl"])}</b></div>'
+                     f'<div class="vz-kv"><span>Reversão do desafio (mensal)</span><b>{dec(-up * 100, 1)} p.p.</b></div></div>')
+    return (f'<div class="vz-cens">{"".join(cards)}</div><p class="vz-lead">Os três cenários mudam <b>só a reversão</b> (o uplift de agosto no IC de 95%): decisão, custos e premissas ficam fixos.</p>')
+
+
+def _incerteza(roi):
+    b = roi["bootstrap"]
+    return (f'<div class="vz-dois"><div><div class="vz-lbl">Só a incerteza do uplift</div><div class="vz-cen-n">{pct(b["so_uplift"]["p_lucro_positivo"], 1)}</div>'
+            f'<div class="vz-k-s">de chance de lucro positivo · lucro de {brl_mil(b["so_uplift"]["ic90_brl"][0])} a {brl_mil(b["so_uplift"]["ic90_brl"][1])} (IC90)</div></div>'
+            f'<div><div class="vz-lbl">Com as premissas [H] também sorteadas</div><div class="vz-cen-n">{pct(b["integrado"]["p_lucro_positivo"], 0)}</div>'
+            f'<div class="vz-k-s">de chance de lucro positivo · de {brl_mil(b["integrado"]["ic90_brl"][0])} a {brl_mil(b["integrado"]["ic90_brl"][1])} (IC90)</div></div></div>'
+            f'<p class="vz-lead">A premissa mais frágil é a persistência φ: se o efeito não se mantém, o lucro cai muito. Por isso o holdout de 10% e o gatilho da semana 10.</p>')
+
+
+def _tornado(roi):
+    s = sorted(roi["sensibilidade"], key=lambda x: -x["amplitude_brl"])
+    mx = s[0]["amplitude_brl"]
+    return '<div class="vz-bhs">' + "".join(barra_h(x["premissa"], x["amplitude_brl"], mx, f'{brl_mil(x["lucro_baixo_brl"])} a {brl_mil(x["lucro_alto_brl"])}', "#3A5BD9", 0.08 * i)
+                                           for i, x in enumerate(s)) + "</div>"
+
+
+def _origem(P):
+    cm = P["comparacao"]["carteira"]
+    return (f'<div class="vz-dois"><div><div class="vz-lbl">A regra econômica evita</div><div class="vz-cen-n">{brl_mil(-cm["ingenua_menos_so_estrato_brl"])}</div>'
+            f'<div class="vz-k-s">por ciclo que o cupom para todo o mensal destruiria; só vai acima do corte e como teste</div></div>'
+            f'<div><div class="vz-lbl">O score soma</div><div class="vz-cen-n">{brl_mil(cm["v2_menos_so_estrato_brl"])}</div>'
+            f'<div class="vz-k-s">ao escolher quem recebe o cupom (IC90 {brl_mil(cm["ic90"]["v2_menos_so_estrato"][0])} a {brl_mil(cm["ic90"]["v2_menos_so_estrato"][1])}: ainda não se distingue de zero)</div></div></div>')
+
+
+def vista(D):
+    R = D.R
+    roi, P = R["roi_v2"], R["politica_v2"]
+    onda, dim, orc, ia = roi["ciclo"], roi["dimensionamento"], roi["orcamento"], roi["ia"]
+    rg = roi.get("regime") or {}
+    cen = roi["cenarios"]["base"]
+    cus = R["genai"]["custo"]
+    kp = grade_kpis(
+        kpi("Lucro por mês, em regime", brl_mil(rg["lucro_mes_brl"]), f'cenário base; o ciclo de 60 dias (carteira inteira) rende {brl_mil(onda["lucro_ciclo_brl"])}; pessimista {brl_mil(roi["cenarios"]["pessimista"]["lucro_ciclo_brl"])} por ciclo', True) if "lucro_mes_brl" in rg
+        else kpi("Lucro do ciclo de 60 dias", brl_mil(onda["lucro_ciclo_brl"]), f'depois de {brl_mil(onda["custo_total_brl"])} de custo total', True),
+        kpi("ROI", f'{dec(onda["roi_lucro_sobre_custo_total"], 1)}×', "lucro ÷ custo total (caixa + IA + fadiga), uma base só"),
+        kpi("Payback do ciclo", (f'{num(roi["payback_ciclo_meses"])} mês' if roi["payback_ciclo_meses"] == 1 else f'{num(roi["payback_ciclo_meses"])} meses'), f'no pessimista: {num(roi["cenarios"]["pessimista"]["payback_ciclo_meses"])} meses'),
+        kpi("Custo por retido", brl(onda["custo_por_retido_caixa_brl"], 2), f'contra o CAC de {brl(next(k["gatilho"] for k in roi["kpis"] if k["kpi"].startswith("Custo por retido")))}: reter custa uma fração de adquirir'))
+    linhas = [[x["kpi"], _fmt_kpi(x["valor_esperado"], x["unidade"]), _fmt_kpi(x["meta"], x["unidade"]), _fmt_kpi(x["gatilho"], x["unidade"]), x["frequencia"], x["gatilho_regra"]] for x in roi["kpis"]]
+    tab = tabela(["KPI", "Esperado", "Meta", "Gatilho", "Quando se lê", "O que fazer se cruzar o gatilho"], linhas, ["", "num", "num", "num", "", ""])
+    ia_html = (f'<div class="vz-dois"><div><div class="vz-lbl">Custo de IA por mês</div><div class="vz-cen-n">{brl(ia["total_brl"] / ia["meses"])}</div>'
+               f'<div class="vz-k-s">por ciclo de {num(ia["meses"])} meses: calculado {brl(ia["calculado_brl"])} (tokens {brl(ia["tokens_brl"], 2)} + infraestrutura {brl(ia["infraestrutura_brl"], 2)}) + reserva {brl(ia["reserva_brl"])}</div></div>'
+               f'<div><div class="vz-lbl">Por mil mensagens ({cus["modelo"].split("/")[-1]})</div><div class="vz-cen-n">{brl(cus["por_mil_brl"], 2)}</div>'
+               f'<div class="vz-k-s">{pct(cus["fracao_da_linha_roi"], 1)} da linha de {brl(cus["linha_roi_brl"])}; geração ao vivo no app tem teto de US$ 0,50 por dia</div></div></div>')
+    med = '<div class="vz-ms">' + medidor("Orçamento do mês", orc["reservado_mes_brl"], orc["orcamento_mes_brl"], f'reserva em regime com resgate de 100%; esperado {brl(orc["esperado_mes_brl"])}', brl) + "</div>"
     return mo.vstack([
-        mo.Html('<div class="vz-h2">Saber a quem falar e a quem calar vale dinheiro</div>'
-                '<p class="vz-lead">Valor de uma onda depois do custo dos testes. A conta completa, com premissas em azul e checks, '
-                'está no Excel de 6 abas.</p>' + _card),
-        mo.Html('<div class="vz-h2">KPIs de retenção: meta e gate</div><p class="vz-lead">Cada KPI é medido contra o holdout de '
-                '10% e tem um gate que pausa ou escala a política. O R (WhatsApp e ligação) só entra se E2 ou E3 passarem.</p>'),
-        mo.ui.table(_kpis, selection=None, show_column_summaries=False, show_data_types=False, show_download=False,
-                    pagination=False, wrapped_columns=["KPI", "Meta (base)", "Gate · ação"]),
-        mo.as_html(_g3), mo.as_html(_g1), mo.as_html(_g4), mo.as_html(_g2),
-        mo.Html('<div class="vz-src">Fonte: results.politica (notebook 12), results.roi (notebook 15) e premissas.json. '
-                'GenAI entra como R$ 500/mês. Premissas [H] com faixa no Excel.</div>'),
-    ], gap=0.8)
+        mo.Html(pergunta(5, "Quanto rende?", "A conta fecha em cinco linhas e em três cenários, com meta e gatilho para cada indicador. Número que ainda é hipótese vem marcado [H].")),
+        mo.Html(kp + _regime(roi)
+                + cartao("A conta de um ciclo, em cinco linhas", _conta(onda, dim), "vz-bloco", rotulo=f'De {num(onda["n_contatados"])} contatados ao lucro do ciclo de 60 dias')
+                + cartao("De onde vem o ganho", _origem(P), "vz-bloco", rotulo="Regra econômica × score")
+                + cartao("Três cenários, só a reversão muda", _cenarios(roi), "vz-bloco", rotulo="Cenários")
+                + cartao("Quanta incerteza cabe nessa conta", _incerteza(roi) + f'<div class="vz-lbl" style="margin-top:14px">O que mais move o lucro (premissa de baixo a alto)</div>{_tornado(roi)}',
+                         "vz-bloco", rotulo="Incerteza e sensibilidade")
+                + cartao("KPIs com meta e gatilho", f'<div class="vz-scroll">{tab}</div>', "vz-bloco", rotulo="Como acompanhar")
+                + cartao("Custo de IA e orçamento", ia_html + med, "vz-bloco", rotulo="Quanto custa o texto e o teto de gasto")
+                + fonte("Fonte: roi_v2.*, politica_v2.comparacao e genai.custo (notebook 17; docs/contrato_numeros_s10.md). Ciclo de 60 dias = a carteira inteira contatada uma vez, desfecho em 60 dias, valor em 12 meses; regime mensal = ciclo ÷ 2. "
+                        "Ciclos seguidos não se somam [H]. [H] = hipótese declarada.")),
+    ], gap=1.0)

@@ -1,7 +1,7 @@
 marimo==0.25.2
 pandas>=3.0
 pyarrow
-altair>=6
+anywidget
 openai
 requests
 lightgbm

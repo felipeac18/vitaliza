@@ -1,0 +1,110 @@
+"""Prompt dinâmico: junta segmento, score e variáveis do cliente com a oferta e os guardrails, e o mostra em blocos coloridos.
+
+O texto enviado à API é o de `mensagens.montar_prompt` (o mesmo do lote), com o `contexto_modelo` ampliado com o score e o
+percentil. As mensagens pré-geradas usaram a faixa de risco no lugar do número; a geração ao vivo já leva o score.
+"""
+import json
+
+import numpy as np
+
+from vitaliza import mensagens as M
+from vitaliza.componentes import esc
+from vitaliza.formatos import dec, num, pct
+
+# cor de cada bloco (bate com a legenda da tela)
+BLOCOS = {"segmento": ("Briefing do segmento", "#00C389", "tom, o que valorizar, o que evitar, gancho do segmento e fase"),
+          "score": ("Score do modelo", "#FF5A47", "risco calibrado, percentil no público e fatores de comportamento"),
+          "variaveis": ("Variáveis do cliente", "#3A5BD9", "números reais do treino que a mensagem pode citar"),
+          "oferta": ("Oferta permitida", "#FFC83D", "uma única oferta, definida pela regra, e as regras do canal"),
+          "guardrails": ("Guardrails", "#0D1B2A", "o que nunca pode aparecer no texto; conferido por regras e pelo verificador")}
+
+
+def faixa_de(p, publico, D):
+    """Percentil do score dentro do público e a faixa (tercis), lidos da própria carteira."""
+    if p is None or p != p:
+        return None, None
+    if not hasattr(D, "_ps"):
+        D._ps = {k: np.sort(g.dropna().to_numpy()) for k, g in D.CART.groupby("publico")["p_churn"]}
+    arr = D._ps.get(publico)
+    if arr is None or not len(arr):
+        return None, None
+    pc = float(np.searchsorted(arr, p) / len(arr))
+    return pc, ("alta" if pc >= 2 / 3 else "média" if pc >= 1 / 3 else "baixa")
+
+
+def tom_padrao(persona, oferta, versoes):
+    """Tom da mensagem pré-gerada (a regra escolhe pelo Jev); sem mensagem, a primeira variante compatível."""
+    for v in versoes:
+        if v.get("tom"):
+            return v["tom"]
+    return next(iter(M.variantes_compativeis(persona, oferta)))
+
+
+def montar(linha, D, p, fatores, versoes):
+    """Prompt do cliente. `p`: score (o re-score, se a pessoa mexeu nos controles); `fatores`: [(rótulo, direção)] do top-3 vivo.
+    Devolve dict com as mensagens da API, os blocos para a tela e os parâmetros da geração."""
+    plano = M.plano_de(linha)
+    oferta = M.normalizar_oferta(linha["oferta"], plano)
+    canal = M.normalizar_canal(linha["canal"])
+    persona = linha["persona"]
+    tom = tom_padrao(persona, oferta, versoes)
+    fts = M.fatos(linha)
+    ctx = M.contexto_modelo(linha)
+    pc, faixa = faixa_de(p, linha["publico"], D)
+    ctx["score_60d"] = round(float(p), 3)
+    ctx["percentil_no_publico"] = round(pc, 2) if pc is not None else None
+    ctx["faixa_risco"] = faixa or ctx.get("faixa_risco")
+    ctx["fatores_comportamento"] = [{"fator": r, "direcao": d} for r, d in fatores if r] or ctx.get("fatores_comportamento", [])
+    msgs = M.montar_prompt(persona, tom, oferta, canal, plano, fts, None, linha["publico"], ctx)
+    u = json.loads(msgs[1]["content"])
+    b = M.PERSONAS[persona]
+    return {
+        "mensagens": msgs, "tom": tom, "oferta": oferta, "canal": canal, "plano": plano, "persona": persona, "fatos": fts, "ctx": ctx,
+        "blocos": {
+            "segmento": {"persona": persona, "quem_e": b["quem"], "tom_da_persona": b["tom"], "valorizar": b["valorizar"], "evitar": b["evitar"],
+                         "variante_de_tom": u["variante_de_tom"], "segmento": ctx.get("segmento_v3"), "gancho_do_segmento": ctx.get("gancho_do_segmento"),
+                         "fase": ctx.get("fase_tempo_de_casa"), "orientacao_da_fase": ctx.get("orientacao_da_fase")},
+            "score": {"score_60d": ctx["score_60d"], "percentil_no_publico": ctx["percentil_no_publico"], "faixa_risco": ctx["faixa_risco"],
+                      "fatores_comportamento": ctx["fatores_comportamento"]},
+            "variaveis": fts,
+            "oferta": {"oferta": oferta, "descricao_da_oferta": u["descricao_da_oferta"], "canal": canal, "plano": plano,
+                       "regra_do_canal": M.REGRAS_CANAL[canal]},
+            "guardrails": {"uso_do_contexto": ctx["uso"]},
+        },
+    }
+
+
+def _linhas(d: dict, nivel=0) -> str:
+    """Pares `chave: valor` em mono, com os valores traduzidos para texto corrido."""
+    out = []
+    for k, v in d.items():
+        if v is None or v == "" or v == []:
+            continue
+        if isinstance(v, float):
+            v = dec(v, 3) if v < 1 else dec(v, 1)
+        elif isinstance(v, int) and not isinstance(v, bool):
+            v = num(v)
+        elif isinstance(v, list):
+            v = "; ".join(f'{x["fator"]} ({x["direcao"]})' if isinstance(x, dict) else str(x) for x in v)
+        out.append(f'<span class="k">{esc(k)}</span>: <span class="v">{esc(v)}</span>')
+    return "\n".join(out)
+
+
+def html_blocos(pr: dict, taxas_guardrail: dict | None = None) -> str:
+    """Os cinco blocos do prompt, na ordem em que entram, mais o texto completo enviado à API (recolhido)."""
+    partes = []
+    for i, (k, (rot, cor, sub)) in enumerate(BLOCOS.items()):
+        conteudo = _linhas(pr["blocos"][k])
+        extra = ""
+        if k == "guardrails":
+            regras = ["nunca citar score, risco, faixa, fator, nome do segmento ou da fase", "uma oferta só (a da regra)",
+                      "sem culpa, sem urgência falsa, sem promessa, sem saúde ou lesão", "só números do treino (nada inventado)",
+                      "placeholder {nome}; sem e-mail, telefone ou link"]
+            extra = '<div class="vz-pb-chips">' + "".join(f'<span class="vz-chip">{esc(r)}</span>' for r in regras) + "</div>"
+            if taxas_guardrail:
+                extra += f'<div class="vz-pb-nota">{len(taxas_guardrail)} checagens automáticas + verificador Jev; reprovou duas vezes → template seguro.</div>'
+        partes.append(f'<div class="vz-pb" style="--c:{cor};--i:{i}"><div class="vz-pb-h"><i></i><b>{rot}</b><small>{sub}</small></div>'
+                      f'<pre>{conteudo}</pre>{extra}</div>')
+    cheio = "\n\n".join(f'[{m["role"].upper()}]\n{m["content"]}' for m in pr["mensagens"])
+    return ('<div class="vz-pbs">' + "".join(partes) + '</div><details class="vz-det"><summary>Ver o texto exato enviado à API (sistema + usuário)</summary>'
+            f'<pre class="vz-mono">{esc(cheio)}</pre></details>')

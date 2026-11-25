@@ -87,7 +87,7 @@ def test_grade_reproduz_a_matriz_do_contrato(app):
     for k in ("vp", "fp", "fn", "vn"):
         assert g[f"n_{k}"] == pytest.approx(conf[k]["n"], abs=0.5)
     assert g["precisao"] == pytest.approx(th["cupom"]["validacao_arena"]["precisao"])
-    assert g["lucro_decisao_brl"] == pytest.approx(conf["lucro_da_decisao_brl"], abs=1)
+    assert g["lucro_decisao_brl"] == pytest.approx(conf["soma_brl"], abs=1)
     assert g["lucro_carteira_brl"] == pytest.approx(th["cupom"]["lucro_no_t_star_brl"], abs=1)
     # mais corte => menos clientes e mais precisão no trecho do cupom
     c = [x["clientes"] for x in app.D.GRADE["linhas"]]
@@ -118,6 +118,8 @@ def test_roi_le_o_regime_quando_o_nucleo_publica(app):
     assert app.roi._regime({}) == ""
     h = app.roi._regime({"regime": {"lucro_mensal_brl": 12345.0, "leitura": "mensal em regime"}})
     assert "R$ 12.345" in h and "mensal em regime" in h
+    real = app.roi._regime(app.D.R["roi_v2"])  # formato publicado pelo núcleo (decisão 100+)
+    assert "Lucro do mês" in real and "R$ 17.268" in real
 
 
 def test_prompt_dinamico_leva_segmento_score_e_variaveis(app):
