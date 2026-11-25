@@ -128,9 +128,12 @@ def publicar_space_estatico(raiz: Path, repo_id: str) -> str:
     with tempfile.TemporaryDirectory() as tmp:
         t = Path(tmp)
         shutil.copytree(raiz / "Trilha de Negocios", t / "Trilha de Negocios")
-        shutil.copytree(raiz / "Trilha de Tecnologia", t / "Trilha de Tecnologia",
-                        ignore=shutil.ignore_patterns("*.zip"))
-        shutil.copy2(raiz / "00_LEIA-ME.html", t / "index.html")
+        shutil.copytree(raiz / "Trilha de Tecnologia", t / "Trilha de Tecnologia")
+        # as videoaulas (~1,7 GB) ficam só na pasta de entrega: no índice publicado, o título fica sem link (evita 404)
+        import re
+        idx = (raiz / "00_LEIA-ME.html").read_text(encoding="utf-8")
+        idx = re.sub(r'<a [^>]*href="Videos%20Explicativos/[^"]*"[^>]*>(.*?)</a>', r"<span>\1</span>", idx, flags=re.S)
+        (t / "index.html").write_text(idx, encoding="utf-8")
         (t / "README.md").write_text("---\ntitle: Vitaliza S10 Entregaveis\nemoji: 🏃\ncolorFrom: green\n"
                                      "colorTo: blue\nsdk: static\npinned: false\n---\n", encoding="utf-8")
         c = api.upload_folder(folder_path=str(t), repo_id=repo_id, repo_type="space", delete_patterns=["*"],
