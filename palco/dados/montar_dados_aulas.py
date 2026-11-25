@@ -29,6 +29,19 @@ def _limpa_src(VTZ):
 def montar(r, num, form, series, AQUI, VTZ, CACHE, cart):
     g = lambda k: num[k]
 
+    # ---- premissas do enunciado (premissas.json) -> premissas.<nome>.valor (+ faixa); Aula 0 (ARQUITETURA §13)
+    import json as _json
+    pj = _json.loads((VTZ / "premissas.json").read_text(encoding="utf-8")).get("premissas", {})
+    def _ach(o, p, fonte):
+        if isinstance(o, dict):
+            for k2, v2 in o.items():
+                _ach(v2, f"{p}.{k2}", fonte)
+        elif isinstance(o, (int, float)) and not isinstance(o, bool) and not (isinstance(o, float) and (math.isnan(o) or math.isinf(o))):
+            num[p] = o; form[p] = fonte
+    for nome, spec in pj.items():
+        if isinstance(spec, dict):
+            _ach({k2: v2 for k2, v2 in spec.items() if k2 in ("valor", "faixa")}, "premissas." + nome, "premissas.json: " + str(spec.get("fonte", "")))
+
     def deriv(k, f, texto):
         try:
             v = f()
@@ -38,6 +51,10 @@ def montar(r, num, form, series, AQUI, VTZ, CACHE, cart):
         except (KeyError, ZeroDivisionError, IndexError, TypeError, ValueError):
             pass
 
+    deriv("crescimento_base", lambda: g("base.reconciliacao.2.ativos") / g("base.reconciliacao.0.ativos") - 1, "base.reconciliacao.2.ativos ÷ base.reconciliacao.0.ativos − 1 (jan/25 → set/26)")
+    deriv("fracao_cs", lambda: g("premissas.teto_cs_mes.valor") / g("base.ativos_30_09"), "premissas.teto_cs_mes ÷ pagantes em 30/09")
+    deriv("custo_teto_whatsapp", lambda: g("premissas.teto_whatsapp_mes.valor") * g("premissas.custo_whatsapp.valor"), "teto de WhatsApp × custo por mensagem")
+    deriv("custo_teto_cs", lambda: g("premissas.teto_cs_mes.valor") * g("premissas.custo_cs.valor"), "teto de CS × custo por ligação")
     deriv("u_rel_desafio_mensal", lambda: -g("campanha.mensal_desafio.efeito") / g("campanha.mensal_desafio.p_c"), "−efeito do desafio no mensal ÷ saída do controle")
     deriv("n_estados_payoff", lambda: len(r["payoff"]["estados"]), "len(payoff.estados)")
     deriv("n_features_producao", lambda: len(r["backtest"]["features_modelo"]) - 1, "len(backtest.features_modelo) − 1 (lesão fora, decisão 107)")

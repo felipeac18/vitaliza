@@ -80,6 +80,9 @@ for k, v in ext.items():
         for kk, vv in v.items():
             if kk == "fonte":
                 form["ext." + k] = vv
+            elif kk == "fontes" and isinstance(vv, dict):
+                for kf, vf in vv.items():
+                    form[f"ext.{k}.{kf}"] = vf
             elif isinstance(vv, (int, float, str)):
                 num[f"ext.{k}.{kk}"] = vv
 

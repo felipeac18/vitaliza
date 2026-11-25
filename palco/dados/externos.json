@@ -1,10 +1,70 @@
 {
   "_nota": "Números externos ao case ou do enunciado/ghost que não estão no results.json. Cada um tem fonte; marcar [ext] no slide.",
-  "recuperacao_a": {"lo": 0.15, "hi": 0.25, "fonte": "benchmark do material da disciplina, não medido no case [ext]"},
-  "ltv_cac_ref": {"v": 3.0, "fonte": "referência de mercado [ext]"},
-  "prazo_site_semanas": {"v": 4, "fonte": "tela de oferta no site, estimativa do docx [ext]"},
-  "crm_mes_brl": {"v": 40000, "fonte": "orçamento de CRM do enunciado (premissas.json: orcamento_crm_mes)"},
-  "case_v2": {"pagantes": 27901, "churn": 0.102, "cac": 142, "ltv": 287, "fonte": "régua da Aula 7 ('case v2'), não se reproduz com os dados"},
-  "strava": {"athlete_intelligence": "out/2024", "runna": "abr/2025", "fonte": "enunciado p.2"},
-  "semanas_piloto": {"v": 10, "fonte": "recomendação do grupo"}
+  "recuperacao_a": {
+    "lo": 0.15,
+    "hi": 0.25,
+    "fonte": "benchmark do material da disciplina, não medido no case [ext]"
+  },
+  "ltv_cac_ref": {
+    "v": 3.0,
+    "fonte": "referência de mercado [ext]"
+  },
+  "prazo_site_semanas": {
+    "v": 4,
+    "fonte": "tela de oferta no site, estimativa do docx [ext]"
+  },
+  "crm_mes_brl": {
+    "v": 40000,
+    "fonte": "orçamento de CRM do enunciado (premissas.json: orcamento_crm_mes)"
+  },
+  "case_v2": {
+    "pagantes": 27901,
+    "churn": 0.102,
+    "cac": 142,
+    "ltv": 287,
+    "fonte": "régua da Aula 7 ('case v2'), não se reproduz com os dados"
+  },
+  "strava": {
+    "athlete_intelligence": "out/2024",
+    "runna": "abr/2025",
+    "fonte": "enunciado p.2"
+  },
+  "semanas_piloto": {
+    "v": 10,
+    "fonte": "recomendação do grupo"
+  },
+  "enun": {
+    "relogio_em_10": 4,
+    "teste_dias": 7,
+    "base_fim_2020": 400,
+    "base_fim_2023": 4500,
+    "anual_por_mes": 24.99,
+    "desconto_anual": 0.37,
+    "preco_mensal_ate_fev26": 34.9,
+    "liquido_loja": 33.92,
+    "liquido_cartao": 38.5,
+    "liquido_pix": 39.5,
+    "reichheld_retencao": 0.05,
+    "pausa_dias": 60,
+    "fontes": {
+      "relogio_em_10": "enunciado p.3",
+      "teste_dias": "enunciado p.3",
+      "base_fim_2020": "enunciado p.3",
+      "base_fim_2023": "enunciado p.3",
+      "anual_por_mes": "enunciado p.3",
+      "desconto_anual": "enunciado p.3",
+      "preco_mensal_ate_fev26": "enunciado p.3 e p.6",
+      "liquido_loja": "enunciado p.6",
+      "liquido_cartao": "enunciado p.6",
+      "liquido_pix": "enunciado p.6",
+      "reichheld_retencao": "enunciado p.2 (Reichheld e Sasser, 1990)",
+      "pausa_dias": "enunciado p.7"
+    },
+    "fonte": "enunciado do case (páginas em fontes)"
+  },
+  "guia": {
+    "peso_40": 0.4,
+    "peso_20": 0.2,
+    "fonte": "Guia do Aluno, rubricas da S10 (peso 40/40/20 por trilha)"
+  }
 }
