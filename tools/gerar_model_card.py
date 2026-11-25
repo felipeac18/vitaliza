@@ -85,10 +85,11 @@ def fmt(valor, f: str) -> str:
         return str(len(valor))
     if f == "simnao":
         return "sim" if valor else "não"
-    if f in ("ic3", "icp1", "icbrl"):
+    if f in ("ic3", "ic4", "icp1", "icbrl"):
         a, b = valor
-        if f == "ic3":
-            return f"[{n(a, 3)}; {n(b, 3)}]"
+        if f in ("ic3", "ic4"):
+            d = int(f[-1])
+            return f"[{n(a, d)}; {n(b, d)}]"
         if f == "icp1":
             return f"[{pct(a)}; {pct(b)}]"
         return f"{brl(a)}; {brl(b)}"
@@ -141,10 +142,44 @@ def dmy(iso: str) -> str:
 
 
 # ---------------------------------------------------------------- blocos (tabelas)
+FORA_DO_SCORE = {"lesao_posts_90d"}  # decisão 107: dado de saúde (LGPD art. 11) fora do score de produção
+
+
+def bloco_n_vars(R: Resultados) -> str:
+    gs = R.get("validacao.shap_agrupado.grupos")
+    return str(sum(1 for g in gs.values() for v in g if v not in FORA_DO_SCORE))
+
+
+def bloco_kpis(R: Resultados) -> str:
+    def f(x, u):
+        if x is None:
+            return "·"
+        if u == "R$":
+            return brl(x)
+        if u == "meses":
+            return n(x, 0) + " meses"
+        return pct(x, 2 if abs(x) < 0.01 else 1)
+    lin = []
+    for i, k in enumerate(R.get("roi_v2.kpis")):
+        R.get(f"roi_v2.kpis.{i}")
+        lin.append([k["kpi"], f(k["meta"], k["unidade"]), f(k["gatilho"], k["unidade"]), k["gatilho_regra"]])
+    return tabela(["KPI", "Meta", "Gatilho", "O que fazer no gatilho"], lin, alinha_dir=False)
+
+
+def bloco_drivers(R: Resultados) -> str:
+    nomes = {"estudio": "Estúdio", "pedal": "Pedal", "corrida_prova": "Corredor de prova"}
+    lin = []
+    for k, nome in nomes.items():
+        v = R.get(f"drivers.por_segmento.{k}")
+        ef = "·" if v.get("efeito_pp") is None else f"{n(v['efeito_pp'], 1)} p.p. [{n(v['ic_pp'][0], 1)}; {n(v['ic_pp'][1], 1)}]"
+        lin.append([nome, v["hipotese"].split(":")[0], ef, f"**{v['veredito']}**"])
+    return tabela(["Segmento", "Hipótese de driver [H]", "Efeito (DiD) [IC95%]", "Veredito"], lin, alinha_dir=False)
+
+
 def bloco_grupos(R: Resultados) -> str:
     lin = []
     for g in ["calendário", "comportamento", "texto", "pagamento"]:
-        vs = R.get(f"validacao.shap_agrupado.grupos.{g}")
+        vs = [v for v in R.get(f"validacao.shap_agrupado.grupos.{g}") if v not in FORA_DO_SCORE]
         lin.append([f"**{g.capitalize()}** ({len(vs)})", ", ".join(NOME_VAR.get(v, v) for v in vs), GRUPO_DESC[g]])
     return tabela(["Grupo (nº)", "Variáveis", "O que representa"], lin, alinha_dir=False)
 

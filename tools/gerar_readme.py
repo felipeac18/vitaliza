@@ -1,0 +1,211 @@
+"""Gera o README.md da raiz a partir de outputs/results.json (nenhum número digitado à mão).
+
+Uso: python tools/gerar_readme.py          grava README.md
+     python tools/gerar_readme.py --check  falha se o README estiver desatualizado ou tiver link relativo quebrado
+
+Números: results.json. Contagens: pytest --collect-only (testes) e decisoes.md (decisões). Links relativos são
+conferidos contra o disco a cada geração.
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[1]
+RESULTADOS = REPO / "outputs" / "results.json"
+SAIDA = REPO / "README.md"
+D = json.loads(RESULTADOS.read_text(encoding="utf-8"))
+
+
+def g(caminho: str):
+    o = D
+    for k in caminho.split("."):
+        o = o[int(k)] if isinstance(o, list) else o[k]
+    return o
+
+
+def n(x, d=0):
+    return f"{x:,.{d}f}".replace(",", "§").replace(".", ",").replace("§", ".")
+
+
+def pct(x, d=1):
+    return n(x * 100, d) + "%"
+
+
+def brl(x, d=0):
+    return "R$ " + n(x, d)
+
+
+def n_testes() -> int:
+    env = {**os.environ, "PYTHONPATH": str(REPO / "src"), "PYTHONIOENCODING": "utf-8"}
+    out = subprocess.run([sys.executable, "-X", "utf8", "-m", "pytest", "--collect-only", "-q", "tests"], cwd=REPO, env=env,
+                         capture_output=True, text=True, encoding="utf-8").stdout
+    m = re.search(r"(\d+) tests? collected", out) or re.search(r"(\d+) tests?", out)
+    return int(m.group(1))
+
+
+def n_decisoes() -> int:
+    nums = [int(x) for x in re.findall(r"^\| (\d+) \|", (REPO / "decisoes.md").read_text(encoding="utf-8"), flags=re.M)]
+    return max(nums)
+
+
+def excel() -> str:
+    xs = sorted((REPO / "reports" / "s10").glob("*.xlsx"), key=lambda p: p.stat().st_mtime, reverse=True)
+    return xs[0].relative_to(REPO).as_posix()
+
+
+def montar() -> str:
+    ativos = g("base.ativos_30_09")
+    cob, cup = g("threshold.cobertura.clientes_ciclo"), g("threshold.cupom.clientes_ciclo")
+    auc = g("validacao.agregado.lgbm.auc")
+    auc_ic = g("validacao.agregado.lgbm.auc_ic")
+    prec, prec_ic = g("validacao.precisao_cupom.manchete"), g("validacao.precisao_cupom.manchete_ic")
+    be = g("validacao.precisao_cupom.break_even")
+    mes = g("roi_v2.regime.lucro_mes_brl")
+    ciclo = g("roi_v2.ciclo.lucro_ciclo_brl")
+    cac = g("mercado.cac")
+    x = excel()
+    testes, decs = n_testes(), n_decisoes()
+    return f"""# Vitaliza · retenção de assinantes com um score, três cortes e uma mensagem certa
+
+**Grupo 12** · MBA em IA e Dados · Inteli · Módulo 2: Felipe Cordeiro · Luca Gatti · João Henrique Leão · Allan Serapião
+
+## O problema
+
+A Vitaliza é um app de assinatura de treino com {n(ativos)} assinantes pagantes em 30/09/2026. A saída mensal média subiu de {pct(g("base.churn_medio_2025"))} em 2025 para {pct(g("base.churn_medio_2026"))} em 2026 (jan a set), cerca de {n(g("roi_v2.dimensionamento.saidas_mes_2026"))} cancelamentos por mês e {brl(g("roi_v2.dimensionamento.mrr_perdido_mes_brl"))} de receita mensal perdida.
+Falar com todo mundo não resolve: a campanha de 10/08 mostrou que a mesma mensagem segura um assinante e **acelera a saída** de outro (o anual parado, por exemplo).
+O trabalho responde a três perguntas: **quem** está em risco, **o que** dizer (e quando calar) e **quanto** isso rende contra o CAC de {brl(cac)}.
+
+## A solução
+
+Um modelo de risco ordena a carteira; uma regra econômica decide o que cada cliente recebe; uma GenAI com guardrails escreve a mensagem; experimentos e um holdout medem o resultado.
+
+```mermaid
+flowchart LR
+  A["Dados do app<br/>{n(ativos)} ativos em 30/09"] --> B["Base as-of<br/>P1 mensal · P2 anual · R desligado"]
+  B --> C["Previsão: um score<br/>LightGBM · saída em 60 dias<br/>AUC {n(auc, 3)}"]
+  C --> D{{"Decisão por cliente<br/>estrato + score + break-even"}}
+  D --> E["Cobertura<br/>e-mail + push · {n(cob)} por ciclo"]
+  D --> F["Cupom<br/>topo do mensal · {n(cup)} por ciclo"]
+  D --> G["Canal escasso<br/>WhatsApp e ligação do CS"]
+  D --> H["Silêncio<br/>anual parado · não perturbe"]
+  D --> I["Holdout<br/>não recebe contato: mede"]
+  E & F & G --> J["Mensagem<br/>GenAI + guardrails + verificador"]
+  J --> K["Experimentos E1 a E5<br/>cupom · WhatsApp · CS · religamento · texto"]
+  I --> K
+  K --> L["Gatilhos e recalibração<br/>modelo é foto, não filme"]
+  L --> C
+```
+
+- **Um score, três cortes.** O mesmo score serve a camadas com custos de erro diferentes: cobertura (barata, pesa o recall), cupom (cara, pesa a precisão) e canal escasso (capacidade limitada). Cada corte sai de uma conta de break-even, não de um limiar fixo.
+- **Silêncio e holdout.** Quem reage mal ao contato fica quieto; {n(g("politica_v2.quem_fica_de_fora.holdout"))} clientes ficam sem contato para medir o efeito real.
+- **Prudência.** Efeito por pessoa não é conhecido: cupom, WhatsApp e ligação entram como experimentos com regra de adoção, não como promessa.
+
+## Entregáveis da S10
+
+| Entregável | Onde | O que é |
+|---|---|---|
+| App de retenção (Marimo + GenAI) | [`app/`](app/) · Hugging Face Space privado `FelipeCordeiro/vitaliza-mod2-mba` | Carteira, ficha do cliente, decisão da política e geração de mensagem com guardrails |
+| Board Deck | [`palco/saida/Board_Deck_Vitaliza.html`](palco/saida/Board_Deck_Vitaliza.html) | Apresentação executiva (trilha de Negócios) |
+| Apresentação de Tecnologia | [`palco/saida/Tecnologia_Vitaliza.html`](palco/saida/Tecnologia_Vitaliza.html) | Modelo, validação e GenAI (trilha de Tecnologia) |
+| Plano de Intervenção | [`reports/s10/plano_v2/Plano_de_Intervencao_Vitaliza.html`](reports/s10/plano_v2/Plano_de_Intervencao_Vitaliza.html) | Quem recebe o quê, quando e quanto custa |
+| Modelo de ROI (Excel) | [`{x}`]({x}) | P&L do ciclo, cenários, fluxo de caixa |
+| Model card | [`docs/MODEL_CARD.md`](docs/MODEL_CARD.md) | Evidência técnica do modelo (Mitchell et al.) |
+| Notebooks executados | [`reports/s10/notebooks_html/index.html`](reports/s10/notebooks_html/index.html) | HTML offline com código e saídas |
+| Contrato de números | [`docs/contrato_numeros_s10.md`](docs/contrato_numeros_s10.md) | Cada número, sua chave e quem o consome |
+
+## Seis números-chave
+
+Todos de `outputs/results.json`, a fonte única de cada número dos entregáveis.
+
+| Número | Valor | Chave |
+|---|---|---|
+| Qualidade do score (AUC, 3 dobras fora do tempo) | **{n(auc, 3)}** [{n(auc_ic[0], 3)}; {n(auc_ic[1], 3)}] | `validacao.agregado.lgbm.auc` |
+| Precisão do cupom no topo do mensal | **{pct(prec)}** [{pct(prec_ic[0])}; {pct(prec_ic[1])}], break-even {pct(be)} | `validacao.precisao_cupom.manchete` |
+| Quem recebe contato por ciclo de 60 dias | **{n(cob)}** em cobertura ({pct(g("threshold.cobertura.pct_ativos"))} dos ativos); **{n(cup)}** com cupom | `threshold.cobertura`, `threshold.cupom` |
+| Lucro esperado | **{brl(ciclo)}** por ciclo, {brl(mes)} por mês em regime | `roi_v2.ciclo`, `roi_v2.regime` |
+| Custo por cliente retido (caixa) | **{brl(g("roi_v2.ciclo.custo_por_retido_caixa_brl"))}**, contra CAC de {brl(cac)} | `roi_v2.ciclo` |
+| Chance de lucro positivo (só incerteza do uplift) | **{pct(g("roi_v2.bootstrap.so_uplift.p_lucro_positivo"))}**; com as hipóteses [H] integradas, {pct(g("roi_v2.bootstrap.integrado.p_lucro_positivo"))} | `roi_v2.bootstrap` |
+
+## Como reproduzir
+
+Os dados brutos (data room do case) **não estão no repositório**. Aponte a variável de ambiente para a pasta `Exhibits - Módulo 2`:
+
+```bash
+pip install -r requirements.txt            # Python 3.13
+export VITALIZA_DATA="/caminho/Exhibits - Módulo 2"
+python tools/build_nb.py notebooks/0*.py notebooks/1*.py notebooks/2*.py   # executa os notebooks e grava outputs/results.json
+python tools/gerar_premissas.py && python tools/gerar_excel.py             # premissas.json e o Excel de ROI
+python tools/export_app_data.py            # app/data com agregados (sem dados brutos)
+python tools/gerar_model_card.py           # docs/MODEL_CARD.md
+python tools/exportar_notebooks_html.py    # reports/s10/notebooks_html/
+python tools/gerar_readme.py               # este arquivo
+marimo run app/app.py                      # app local (sem chave de API, entra em modo demo)
+PYTHONPATH=src python -m pytest -q tests   # {testes} testes
+```
+
+Sem o data room, os testes que leem dados brutos são pulados e o restante roda (a CI do GitHub faz exatamente isso). As chamadas de LLM usam a chave do OpenRouter lida por `src/vitaliza/llm.py`; sem chave, os notebooks leem as respostas em cache e não gastam.
+
+## Estrutura
+
+| Pasta | Conteúdo |
+|---|---|
+| `src/vitaliza/` | Pacote: leitura e limpeza, status as-of, features, modelo, validação, política v2, ROI, mensagens e guardrails |
+| `notebooks/` | Notebooks de análise (`.py` com células `# %%` e `.ipynb` executado); 17 a 19 são o núcleo de decisão da entrega final |
+| `tests/` | {testes} testes: vazamento, política, ROI, validação, guardrails, app e model card |
+| `tools/` | Geradores (model card, README, Excel, premissas, export do app) e utilitários |
+| `app/` | App Marimo (Docker, Hugging Face Space) com `app/data/` só de agregados |
+| `palco/` | Board Deck e apresentação de Tecnologia (HTML autocontido, números lidos do `results.json`) |
+| `reports/s10/` | Plano de Intervenção, Excel de ROI e notebooks em HTML |
+| `reports/s5/` | Histórico da S5 (EDA e segmentação), mantido por rastreabilidade |
+| `docs/` | Model card, contrato de números, arquivo da versão anterior |
+| `outputs/` | `results.json` (fonte única de números), figuras e caches |
+
+## Decisões
+
+Cada escolha de método, premissa ou escopo está registrada com motivo em [`decisoes.md`](decisoes.md) ({decs} decisões). As mais recentes tratam da cadência de 60 dias, da tese honesta da v2 (o score soma pouco sobre a regra de estrato), da retirada da lesão do score por LGPD e do desafiante que não entrou.
+
+## Privacidade, LGPD e uso de IA
+
+- **Saúde fora do score e do texto.** O dado de lesão foi retirado do modelo (LGPD, art. 11) e os guardrails impedem qualquer menção a saúde, score ou risco na mensagem. Sexo e idade não decidem nada.
+- **Sem decisão adversa.** O score nunca define preço, crédito ou elegibilidade; cupom só por opt-in.
+- **Dados.** O repositório não tem dados brutos. As fichas enviadas a LLMs são tipadas e sem identificadores; as chamadas exigem retenção zero e nenhum treino com os dados (`PROVEDOR_ZDR` em `src/vitaliza/llm.py`).
+- **Uso de IA.** LightGBM prevê o risco; um LLM ({g("genai_v2.modelo_texto")}) escreve as mensagens sob 15 guardrails determinísticos, verificadas por um segundo LLM e com revisão humana recomendada (a confiança do verificador não substitui a amostragem). A extração do onboarding por regex é conferida contra uma referência gerada por IA, com conferência humana pendente. Assistentes de código ajudaram a escrever e revisar este repositório; as decisões e a conferência dos números são do grupo.
+
+## Autoria
+
+Grupo 12 · MBA em IA e Dados · Inteli · Módulo 2. Felipe Cordeiro, Luca Gatti, João Henrique Leão e Allan Serapião.
+"""
+
+
+def links_quebrados(texto: str) -> list[str]:
+    ruins = []
+    for alvo in re.findall(r"\]\(([^)#\s]+)\)", texto):
+        if alvo.startswith(("http://", "https://", "mailto:")):
+            continue
+        if not (REPO / alvo).exists():
+            ruins.append(alvo)
+    return ruins
+
+
+def main() -> int:
+    texto = montar()
+    ruins = links_quebrados(texto)
+    if ruins:
+        print("links relativos quebrados:", ruins)
+        return 1
+    if "--check" in sys.argv:
+        ok = SAIDA.exists() and SAIDA.read_text(encoding="utf-8") == texto
+        print("README em dia" if ok else "README desatualizado: rode python tools/gerar_readme.py")
+        return 0 if ok else 1
+    SAIDA.write_text(texto, encoding="utf-8")
+    print(f"ok: README.md ({len(texto.split())} palavras; links conferidos)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
