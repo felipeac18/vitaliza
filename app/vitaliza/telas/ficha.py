@@ -141,29 +141,42 @@ def _bolha(d):
 
 def _chips(d):
     out = "".join(f'<span class="vz-chip {"ok" if v else "bad"}">{"✓" if v else "✗"} {k.replace("_", " ")}</span>' for k, v in (d.get("guardrails") or {}).items() if v is not None)
-    cf = d.get("jev_confianca")
+    cf = d.get("ver_confianca") if d.get("ver_confianca") is not None else d.get("jev_confianca")
+    quem = "Verificador" if d.get("ver_confianca") is not None else "Jev"
     if d.get("revisar_humano"):
-        out += '<span class="vz-chip warn">vai para revisão humana' + (f' (Jev: confiança {dec(cf)} &lt; 0,65)' if cf is not None else "") + "</span>"
+        out += '<span class="vz-chip warn">vai para revisão humana' + (f' ({quem}: confiança {dec(cf)} &lt; 0,65)' if cf is not None else "") + "</span>"
+    elif cf is not None:
+        out += f'<span class="vz-chip ok">{quem}: confiança {dec(cf)}</span>'
     if d.get("motivo_revisao"):
         out += f'<span class="vz-chip warn">{esc(d["motivo_revisao"])}</span>'
     return out
 
 
-def painel_mensagem(D, pr, versoes, ao_vivo=None):
-    """Mensagem do cliente: gerada agora (se houver), pré-gerada que cobre a decisão, ou template seguro."""
+def _extra_do_teste(versoes, canal_extra):
+    """Mensagem do canal do braço de teste (WhatsApp ou ligação), se foi pré-gerada."""
+    if canal_extra not in ("whatsapp", "ligacao_cs"):
+        return None
+    return next((d for d in versoes if d.get("versao") == "canal_do_teste" and d.get("canal") == canal_extra), None)
+
+
+def painel_mensagem(D, pr, versoes, ao_vivo=None, canal_extra=None):
+    """Mensagem do cliente: gerada agora (se houver), pré-gerada que cobre a decisão, ou o modelo de mensagem do segmento."""
     if ao_vivo and ao_vivo.get("mensagem"):
         d, origem = ao_vivo["mensagem"], "gerada agora com o prompt acima"
     else:
         d = _versao_compativel(versoes, pr)
-        origem = "pré-gerada em lote (prompt v3: faixa de risco no lugar do número do score)"
+        origem = "pré-gerada em lote com este mesmo prompt (segmento + score + variáveis)" if d and d.get("prompt") else "pré-gerada em lote (prompt anterior, com a faixa de risco no lugar do score)"
         if d is None:
-            d = {**M.template(pr["oferta"], pr["canal"]), "canal": pr["canal"], "oferta": pr["oferta"], "tom": "template seguro", "guardrails": {}, "custo_usd": 0.0}
-            origem = ("template seguro por oferta × canal: o lote anterior não gerou texto para esta combinação de canal e oferta (regeração na fila)"
-                      if versoes else "template seguro por oferta × canal: este cliente fica fora da pré-geração (a IA escreve ao vivo, se houver chave)")
+            d = {**M.template(pr["oferta"], pr["canal"]), "canal": pr["canal"], "oferta": pr["oferta"], "tom": "modelo do segmento", "guardrails": {}, "custo_usd": 0.0}
+            origem = ("modelo de mensagem do segmento (texto-padrão seguro por oferta × canal): este cliente está fora do escopo da pré-geração; "
+                      "com chave de API, o botão acima escreve uma mensagem só para ele")
     usd = d.get("custo_usd") or 0
     meta = (f'<div class="vz-lead">{origem} · tom: <b>{esc(d.get("tom"))}</b> · custo US$ {dec(usd, 5)} (≈ {brl(usd * 5.5, 4)}) · '
             f'{"vai para revisão humana" if d.get("revisar_humano") else "liberada"}</div>')
-    return (f'<div class="vz-msgwrap">{_bolha(d)}</div>{meta}<div class="vz-chips">{_chips(d)}</div>'
+    ex = _extra_do_teste(versoes, canal_extra)
+    extra_html = (f'<div class="vz-lbl" style="margin-top:16px">Canal do teste · {CANAL_ROT.get(ex["canal"], ex["canal"])} (braço de teste {esc(ex.get("experimento") or "")})</div>'
+                  f'<div class="vz-msgwrap">{_bolha(ex)}</div><div class="vz-chips">{_chips(ex)}</div>') if ex else ""
+    return (f'<div class="vz-msgwrap">{_bolha(d)}</div>{meta}<div class="vz-chips">{_chips(d)}</div>{extra_html}'
             '<details class="vz-det"><summary>JSON da mensagem, com guardrails e custo</summary><pre class="vz-mono">'
             + esc(json.dumps({k: d.get(k) for k in ["canal", "oferta", "assunto", "texto", "cta", "tom", "guardrails", "modelo", "custo_usd"] if d.get(k) is not None},
                              ensure_ascii=False, indent=1, default=str)) + "</pre></details>")
@@ -271,23 +284,29 @@ def detalhe(D, ctx, aviso_busca, ao_vivo, botao, sims, n_gerado):
         prompt_html = cartao("", P.html_blocos(pr, D.R["genai"]["guardrails"]["taxa_por_regra"])
                              + '<div class="vz-leg">' + "".join(f'<span class="vz-leg-i"><i style="background:{c}"></i>{n}</span>' for n, c, _ in P.BLOCOS.values()) + "</div>",
                              "vz-c-prompt", rotulo="O prompt montado para este cliente · segmento + score + variáveis")
-        msg_html = cartao("", painel_mensagem(D, pr, versoes, ao_vivo), "vz-c-msg", rotulo="Mensagem para este cliente")
+        msg_html = cartao("", painel_mensagem(D, pr, versoes, ao_vivo, r.get("canal_extra")), "vz-c-msg", rotulo="Mensagem para este cliente")
         if ao_vivo and ao_vivo.get("aviso"):
             nota = ao_vivo["aviso"]
         elif not _chave():
-            nota = "Modo demo (sem chave de API): o botão não chama a IA nem cobra; a mensagem abaixo é a pré-gerada."
+            nota = "Modo demo (sem chave de API): o botão não chama a IA nem cobra; a mensagem abaixo é a pré-gerada (ou o modelo de mensagem do segmento)."
         else:
             nota = f"Chave detectada: a IA escreve com este prompt (até 5 por sessão, US$ 0,50 por dia). Nesta sessão: {n_gerado}."
         acao = mo.hstack([botao, mo.Html(f'<span class="vz-lead" style="margin:0">{esc(nota)}</span>')], justify="start", wrap=True, align="center")
     else:
-        porque = "sem score, a regra não contata este cliente" if not tem_p else "a decisão desta regra é não contatar"
+        r4 = r["acao"] == "contatar" and not tem_p
+        porque = ("sem score, não há prompt dinâmico: o e-mail de religamento (teste E4) usa o modelo de mensagem do segmento" if r4
+                  else "sem score, a regra não contata este cliente" if not tem_p else "a decisão desta regra é não contatar")
         prompt_html = cartao("", f'<div class="vz-big">Nenhum prompt: {porque}.</div><p class="vz-lead">{esc(r["motivo"])}</p>'
                              '<p class="vz-lead">Calar também é uma decisão do modelo: para o anual parado, qualquer mensagem aumentou o desligamento.</p>',
                              "vz-c-prompt", rotulo="O prompt")
         msg_html, acao = "", mo.Html("")
     sim = mo.accordion({"Simule: mude o comportamento e o modelo re-pontua ao vivo (o prompt acompanha)": sims}) if tem_p else mo.Html("")
+    g2 = D.R.get("genai_v2")
+    lote = (f' Pré-geração v2: {num(g2["n_mensagens"])} mensagens para {num(g2["n_clientes"])} clientes (todo o teste do cupom, os testes de CS e WhatsApp e uma amostra da cobertura): '
+            f'{pct(g2["aprovacao_1a"], 0)} aprovadas na 1ª tentativa, {pct(g2["revisar_humano"], 1)} para revisão humana, {brl(g2["custo_por_mil_brl"], 2)} por mil mensagens. '
+            "Os demais clientes veem o modelo de mensagem do segmento." if g2 else "")
     rodape = fonte("O score vem do LightGBM de produção rodando neste app (árvores + calibração de Platt); a regra escolhe canal e oferta; a IA só escreve. "
-                   "Segmento, score e fatores orientam o tom e nunca aparecem no texto. “Ana” é só exemplo: o texto usa o placeholder {nome}.")
+                   "Segmento, score e fatores orientam o tom e nunca aparecem no texto. “Ana” é só exemplo: o texto usa o placeholder {nome}." + lote)
     return mo.vstack([mo.Html(aviso + topo), sim, mo.Html(prompt_html), acao, mo.Html(msg_html + rodape)], gap=0.8)
 
 

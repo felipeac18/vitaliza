@@ -42,7 +42,7 @@ sys.path.insert(0, str(REPO / "src"))  # pacote `vitaliza` do repo (politica_v2,
 SECOES = {
     "base": None, "politica_v2": None, "threshold": None, "payoff": None, "experimentos_v2": None, "validacao": None,
     "clientes": None, "desafiante": {"veredito", "metricas", "lucro"}, "roi_v2": None,
-    "genai": {"modelo", "guardrails", "juiz", "custo", "pregeracao", "exemplos_reais", "versao_prompt", "contrafactuais"},
+    "genai": {"modelo", "guardrails", "juiz", "custo", "pregeracao", "exemplos_reais", "versao_prompt", "contrafactuais"}, "genai_v2": None,
     "segmentos": {"por_id", "lista", "tempo_de_casa", "nao_perturbe_total", "contatados_total"},
     "plano_s10": {"segmentos"}, "backtest": {"calibracao_producao", "features_modelo"},
 }

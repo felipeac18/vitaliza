@@ -11233,6 +11233,73 @@
       }
     }
   },
+  "genai_v2": {
+    "fonte": "tools/pregerar_mensagens_v2.py (prompt v3 + score e percentil; carteira v2 de 30/09)",
+    "gerado_em": "2026-11-25T01:29:15",
+    "teto_total_usd": 2.0,
+    "modelo_texto": "openai/gpt-6-luna",
+    "verificador": "google/gemini-3.1-flash-lite (Jev indisponível: sem TYPESAFE_API_KEY neste ambiente)",
+    "tom": "rodízio determinístico entre as variantes compatíveis com a persona e a oferta (no lugar da escolha do Jev)",
+    "n_clientes": 2400,
+    "n_mensagens": 3303,
+    "n_pedidos_planejados": 3303,
+    "por_escopo": {
+      "whatsapp": 1450,
+      "amostra": 600,
+      "cupom": 293,
+      "cs": 55,
+      "fio": 2
+    },
+    "por_versao": {
+      "principal": 2400,
+      "canal_do_teste": 903
+    },
+    "por_canal": {
+      "email": 2400,
+      "whatsapp": 762,
+      "ligacao_cs": 141
+    },
+    "por_oferta": {
+      "desafio": 3085,
+      "cupom": 218
+    },
+    "aprovacao_1a": 0.932788374205268,
+    "aprovacao_final_llm": 0.9860732667272177,
+    "taxa_template": 0.01392673327278232,
+    "n_template": 46,
+    "revisar_humano": 0.0,
+    "n_revisar_humano": 0,
+    "tentativas_media": 1.0672116257947322,
+    "verificador_confianca_media": 0.9998618360454407,
+    "custo_total_usd": 1.3566547,
+    "custo_por_mil_usd": 0.4107340902210112,
+    "custo_por_mil_brl": 2.2590374962155617,
+    "gasto_log_usd": 1.3566549500000027,
+    "lat_p50_s": 4.39,
+    "guardrails_final": {
+      "tamanho": 1.0,
+      "assunto": 1.0,
+      "emoji_quantidade": 1.0,
+      "emoji_permitidos": 1.0,
+      "canal": 1.0,
+      "oferta_unica": 1.0,
+      "proibido_jargao_dados": 1.0,
+      "proibido_culpa": 1.0,
+      "proibido_urgencia_falsa": 1.0,
+      "proibido_promessa_resultado": 1.0,
+      "proibido_saude_lesao": 1.0,
+      "pii": 1.0,
+      "numeros_conferem": 1.0,
+      "cta": 1.0,
+      "json_valido": 1.0,
+      "verif_sem_culpa": 1.0,
+      "verif_voz": 1.0,
+      "roteiro_estrutura": 1.0
+    },
+    "cobertura": "demais contatos (e o R) usam o modelo de mensagem do segmento (template seguro por oferta × canal)",
+    "arquivo": "outputs/cache/mensagens_30_09_v2.parquet",
+    "log": "outputs/custos_genai_v2.jsonl"
+  },
   "mercado": {
     "preco_mensal": 39.9,
     "taxa_loja": 0.15,

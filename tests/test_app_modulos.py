@@ -194,3 +194,13 @@ def test_pacote_de_src_intacto_depois():
     """Depois do módulo, `vitaliza` volta a ser o de src (os outros testes dependem disso)."""
     import vitaliza
     assert not Path(vitaliza.__file__).resolve().is_relative_to(APP)
+
+
+def test_mensagem_fora_do_escopo_diz_modelo_de_mensagem_do_segmento(app):
+    ctx = _ctx(app, app.D.FIO[0]["user_id"])
+    h = app.ficha.painel_mensagem(app.D, ctx["pr"], [], None, "nenhum")
+    assert "modelo de mensagem do segmento" in h
+    assert app.ficha._extra_do_teste([], "nenhum") is None
+    wa = {"versao": "canal_do_teste", "canal": "whatsapp", "texto": "Oi {nome}", "oferta": "desafio", "guardrails": {}, "experimento": "E2-WhatsApp"}
+    h2 = app.ficha.painel_mensagem(app.D, ctx["pr"], [wa], None, "whatsapp")
+    assert "Canal do teste" in h2 and "WhatsApp" in h2

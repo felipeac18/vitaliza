@@ -56,8 +56,13 @@ Contrato: módulo ESM `export default { render({ model, el }) }` que lê os trai
 ## Testes
 `PYTHONPATH=src pytest -q tests` (o do app: `tests/test_app_modulos.py`, inclui conferência da grade contra o contrato, prompt dinâmico, geração ao vivo com mock e slot 3D).
 
+## Mensagens pré-geradas
+`python tools/pregerar_mensagens_v2.py` gera (com `OPENROUTER_API_KEY`, teto total de US$ 2,00, log em `outputs/custos_genai_v2.jsonl`) as mensagens da política v2 com o
+prompt dinâmico (segmento + score + percentil + variáveis + oferta permitida + guardrails): todo o teste do cupom, os testes de CS e WhatsApp e uma amostra estratificada
+(segmento × fase) da cobertura; quem está nos braços de WhatsApp ou ligação ganha também o texto desse canal. Grava `outputs/cache/mensagens_30_09_v2.parquet` e a seção
+`genai_v2` do results.json; depois, `python tools/export_app_data.py`. Os demais clientes veem, na ficha, o "modelo de mensagem do segmento" (texto-padrão seguro por oferta × canal).
+
 ## Pendências conhecidas
-- Mensagens pré-geradas usaram o prompt v3 (faixa de risco, sem o número do score) e a política anterior de canais: só parte dos contatos tem texto pré-gerado
-  que cobre a decisão v2; os demais mostram template seguro. Regerar em lote exige: (1) `mensagens.contexto_modelo` levar `score_60d` e `percentil_no_publico`
-  (hoje o app os acrescenta no prompt ao vivo, sem tocar em `src/`), (2) rodar `mensagens.pregerar_v2` sobre `carteira_v2_30_09`, (3) `export_app_data.py`. Custo estimado em `genai.custo`.
+- O verificador de culpa e voz da pré-geração é um LLM barato (Gemini Flash Lite), porque o Jev (`TYPESAFE_API_KEY`) não estava disponível; o tom foi por rodízio entre as variantes
+  compatíveis. Refazer com o Jev quando a chave existir muda só o verificador (`verificar` e `tom_de` no script).
 - Marimo do Docker está pinado em 0.25.2 e o app foi testado em 0.26; validar o build no Space (anywidget).

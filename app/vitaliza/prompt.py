@@ -102,7 +102,7 @@ def html_blocos(pr: dict, taxas_guardrail: dict | None = None) -> str:
                       "placeholder {nome}; sem e-mail, telefone ou link"]
             extra = '<div class="vz-pb-chips">' + "".join(f'<span class="vz-chip">{esc(r)}</span>' for r in regras) + "</div>"
             if taxas_guardrail:
-                extra += f'<div class="vz-pb-nota">{len(taxas_guardrail)} checagens automáticas + verificador Jev; reprovou duas vezes → template seguro.</div>'
+                extra += f'<div class="vz-pb-nota">{len(taxas_guardrail)} checagens automáticas + verificador de culpa e voz; reprovou duas vezes → template seguro.</div>'
         partes.append(f'<div class="vz-pb" style="--c:{cor};--i:{i}"><div class="vz-pb-h"><i></i><b>{rot}</b><small>{sub}</small></div>'
                       f'<pre>{conteudo}</pre>{extra}</div>')
     cheio = "\n\n".join(f'[{m["role"].upper()}]\n{m["content"]}' for m in pr["mensagens"])
