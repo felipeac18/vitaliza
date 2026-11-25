@@ -16,3 +16,7 @@ pillow
 lightgbm
 requests
 pypdf
+
+# app Marimo (testes do app não são pulados no CI)
+marimo>=0.25
+anywidget
