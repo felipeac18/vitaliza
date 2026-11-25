@@ -258,7 +258,7 @@ A pasta [Videos Explicativos](Videos%20Explicativos/) reúne {n_aulas} aulas ({t
 | **Tecnologia · Adequação ao Problema (20%)** | App (5 abas, cada uma com uma pergunta para quem não é técnico). Código modular e testado (README do repositório). Apresentação da Tecnologia, slides 7–8 |
 
 ## Como os números se amarram
-Todo número do Board Deck, do Plano, do Excel, do app e do model card vem de um único arquivo, `outputs/results.json`, gravado pelos notebooks (o 21 reúne os números canônicos). O Excel confere o próprio resultado contra o Python na aba Checks. Os números do enunciado e dos dados ({ncli} pagantes em 30/09, CAC de R$ 118) prevalecem sobre o "case v2" citado na Aula 7. O Anexo E do Board Deck mostra que a decisão não muda com os números do v2.
+Todo número do Board Deck, do Plano, do Excel, do app e do model card vem de um único arquivo, `outputs/results.json`, gravado pelos notebooks (o 21 reúne os números canônicos). O Excel confere o próprio resultado contra o Python na aba Checks. A base é o enunciado com os dados entregues ({ncli} pagantes em 30/09, CAC de R$ 118).
 
 ## Privacidade e uso de IA
 - **Dados de saúde:** lesão não entra no score nem no texto das mensagens (LGPD, art. 11).

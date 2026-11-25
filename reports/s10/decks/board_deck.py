@@ -130,8 +130,8 @@ def slide1() -> str:
 <div style="position:absolute;right:0;top:0;width:640px;display:flex;flex-direction:column;gap:18px">{kp}</div>
 <div class="pill dark a-up" style="position:absolute;left:0;bottom:0;--d:1.4s;font-size:23px;padding:12px 24px 13px;border-radius:14px">Onde gastar os {R("ext.crm_mes_brl.v", "mil0")}/mês do CRM: reagir no cancelamento (A) ou prever e agir antes (B)?</div>'''
     src = (f"Fonte: dados da Vitaliza, corte 30/09/2026 · results.json: base.*, churn.*, mercado.* · nb 03_churn ({R('nb.s1', 'raw')}).<br>"
-           f"<b>Versão dos números:</b> enunciado + dados entregues ({R('base.ativos_30_09', 'n')} pagantes em 30/09/2026; churn {R('base.churn_medio_2026', 'pct')}; CAC {R('mercado.cac', 'brl')}; CRM {R('ext.crm_mes_brl.v', 'mil0')}/mês). "
-           f"A régua da Aula 7 cita o “case v2” ({R('ext.case_v2.pagantes', 'n')} pagantes; {R('ext.case_v2.churn', 'pct')}; CAC {R('ext.case_v2.cac', 'brl')}), que não se reproduz com os dados; {R('sens_v2.frase', 'raw')} (Anexo E). results.json de {R('versao.data', 'raw')}.")
+           f"<b>Base:</b> enunciado + dados entregues ({R('base.ativos_30_09', 'n')} pagantes em 30/09/2026; churn {R('base.churn_medio_2026', 'pct')}; CAC {R('mercado.cac', 'brl')}; CRM {R('ext.crm_mes_brl.v', 'mil0')}/mês). "
+           f"results.json de {R('versao.data', 'raw')}.")
     notes = note("O churn subiu um ponto em 2026, puxado pelo mensal. Repor cada saída custa R$ 118; reter custa centavos.",
                  "O problema é onde a saída acontece: 2 em cada 3 pela loja, onde a Vitaliza só recebe o aviso depois. Esta é a pergunta do deck.",
                  f"Detalhe: pico de abril/26 em {R('base.churn_abr26', 'pct')}; mensal em {R('churn.media_por_plano.mensal_2026', 'pct')}; {R('churn.composicao_perdas_share.2026.voluntário', 'pct0')} das saídas são decisão do cliente; 70% da base paga pela loja (use 67% para saídas e 70% para base). "
@@ -417,12 +417,11 @@ def appA() -> str:
         ["nº 30", "Silêncio para o anual parado", "Contatar todos os anuais", q, "campanha (anual parado)"],
         ["nº 36", "LightGBM, não LLM zero-shot, para o score", "LLMs do torneio", q, "torneio_risco.placar"],
         ["—", "Holdout permanente de 10%", "Medir só no fim", q, "experimentos.holdout"],
-        ["D-S10-1", "Números do enunciado, não do case v2", "Usar o case v2", q, "Anexo E"],
         ["nº 44–46", "Gerador de texto com guardrails e verificador", "Texto livre", q, "genai.guardrails"],
         ["D-S10-3", "CS como teste, não como camada", "CS no topo da fila", q, "backtest.pontos_operacao"],
     ]
     tb = K.table(["Quando", "Decisão", "Alternativa descartada", "Quem defendeu", "Evidência"], rows, widths=["8%", "30%", "20%", "20%", "22%"], hi=(0,))
-    return K.slide(7, "Anexo A · Diário de decisões", "Oito decisões, uma mudada depois da Aula 7", "O grupo registra o que decidiu, o que descartou e com que evidência; a primeira linha é a decisão que a Aula 7 mudou.",
+    return K.slide(7, "Anexo A · Diário de decisões", "Sete decisões, uma mudada depois da Aula 7", "O grupo registra o que decidiu, o que descartou e com que evidência; a primeira linha é a decisão que a Aula 7 mudou.",
                    f'<div style="position:absolute;left:0;right:0;top:0">{tb}</div>', "Fonte: decisoes.md, PLANO_S10. “Quem defendeu”: o grupo preenche; o build não inventa.",
                    note("Cada linha referencia o diário de decisões do repositório. A primeira é a que mudou depois da Aula 7."), bt=262)
 
@@ -478,25 +477,6 @@ def appD() -> str:
 
 
 def appE() -> str:
-    cv = "ext.case_v2"
-    v2_ltvcac = get(f"{cv}.ltv") / get(f"{cv}.cac") if has(f"{cv}.ltv") else None
-    rows = [
-        ["Pagantes", R("base.ativos_30_09", "n"), R(f"{cv}.pagantes", "n")],
-        ["Churn mensal", R("base.churn_medio_2026", "pct"), R(f"{cv}.churn", "pct")],
-        ["CAC", R("mercado.cac", "brl"), R(f"{cv}.cac", "brl")],
-        ["LTV", R("mercado.ltv_mensal_loja", "brl"), R(f"{cv}.ltv", "brl")],
-        ["LTV ÷ CAC", R("mercado.ltv_sobre_cac", "n1"), Rz.f_n(v2_ltvcac, 1) if v2_ltvcac else "n/d"],
-        ["Corte do cupom (t*)", R("cortes.cupom.t_star", "n2"), R("sens_v2.t_star", "n2")],
-        ["Valor da onda", R("roi_s10.valor_onda_brl", "mil"), R("sens_v2.valor_onda_brl", "mil")],
-        ["Custo por retido × CAC", R("kpis_s10.custo_por_retido_brl", "brl"), R("sens_v2.custo_por_retido_vs_cac", "raw")],
-    ]
-    tb = K.table(["", "Enunciado + dados (nosso)", "Case v2 (Aula 7)"], rows, widths=["30%", "35%", "35%"], hi=(5, 6, 7))
-    body = f'<div style="position:absolute;left:0;top:0;width:1200px">{tb}</div><div style="position:absolute;right:0;top:0;width:480px">{K.callout("O que não se reproduz", "27.901 pagantes e 10,2% de churn", "Não saem dos dados entregues; por isso o deck usa o enunciado (D-S10-1).")}</div>'
-    return K.slide(11, "Anexo E · Versão dos números", f"Com os números do case v2, {R('sens_v2.frase', 'raw')}", "Refizemos só o que a fórmula usa: LTV, CAC e churn do case v2 mudam o corte, o valor da onda e o custo por retido.",
-                   body, f"Fonte: sens_v2.* (1.1a); enunciado; régua da Aula 7{EXT}.", note("Tabela enunciado × case v2. Só entra a frase “a decisão não muda” depois do cálculo de sens_v2."), bt=262)
-
-
-def appF() -> str:
     pf = lambda nm: R(f"plano_s10.persona_fila.{nm}.n", "n")
     rows = [
         ["1", "Churn histórico do grupo", "Risco atual previsto pelo modelo"],
@@ -506,7 +486,7 @@ def appF() -> str:
         ["5", "Rótulos próprios", f"Rótulos do app: Rotina firme {pf('Rotina firme')}; anual parado {R('politica.dano_evitado.ponte_n.parados_todas_origens', 'n')} (universo), {R('politica.dano_evitado.ponte_n.fora_do_holdout_deixar_quieto', 'n')} fora do holdout"],
     ]
     tb = K.table(["#", "Artefato 1 (retrato)", "Board Deck (plano)"], rows, widths=["6%", "40%", "54%"], keycol=True)
-    return K.slide(12, "Anexo F · Mudanças desde o Artefato 1", "Do retrato ao plano: cinco mudanças", "Mudamos o que o dado e a Aula 7 pediram; o resto do Artefato 1 segue valendo.",
+    return K.slide(11, "Anexo E · Mudanças desde o Artefato 1", "Do retrato ao plano: cinco mudanças", "Mudamos o que o dado e a Aula 7 pediram; o resto do Artefato 1 segue valendo.",
                    f'<div style="position:absolute;left:0;right:0;top:0">{tb}</div>', "Fonte: plano_s10.*, politica.dano_evitado, Artefato 1 (S5).",
                    note("Cinco mudanças, da primeira (churn histórico → risco previsto) à de rótulos unificados com o app."), bt=262)
 
@@ -519,5 +499,5 @@ def build() -> tuple[str, dict, int]:
     cupom = RN("cortes.cupom.n")
     g1 = int(cupom) if cupom else 0
     cloud = {"total": total, "groups": [total - g1 - quieto, g1, quieto]}
-    parts = [cover(cloud), slide1(), slide2(), slide3(), slide4(), slide5(), slide6(), appA(), appB(), appC(), appD(), appE(), appF()]
+    parts = [cover(cloud), slide1(), slide2(), slide3(), slide4(), slide5(), slide6(), appA(), appB(), appC(), appD(), appE()]
     return "\n".join(parts), cloud, len(parts)

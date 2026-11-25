@@ -4430,14 +4430,9 @@
         "mensal_com_churn_de_2025": {
           "ltv_brl": 277.602348026893,
           "ltv_cac": 2.3525622714143477
-        },
-        "case_v2": {
-          "ltv_brl": 287.0,
-          "cac_brl": 142.0,
-          "ltv_cac": 2.0211267605633805
         }
       },
-      "frase": "LTV de 12 meses do mensal: R$ 259; contra o CAC de R$ 118, LTV/CAC = 2,2. No case v2 da Aula 7, R$ 287 ÷ R$ 142 = 2,0.",
+      "frase": "LTV de 12 meses do mensal: R$ 259; contra o CAC de R$ 118, LTV/CAC = 2,2.",
       "nota": "R$ 274 não é uma variante desta conta (a mais próxima é o mensal com o churn de 2025); não usar"
     },
     "vies_calibracao": {
@@ -18902,16 +18897,6 @@
         "nome": "cambio_brl_usd",
         "valor": 5.5,
         "fonte": "premissas.cambio_brl_usd"
-      },
-      {
-        "nome": "ltv_case_v2",
-        "valor": 287.0,
-        "fonte": "Aula 7, slide 17 (case v2)"
-      },
-      {
-        "nome": "cac_case_v2",
-        "valor": 142.0,
-        "fonte": "Aula 7, slide 17 (case v2)"
       }
     ],
     "ia": {
@@ -19531,33 +19516,6 @@
         "amplitude_brl": 1249.0567439516162
       }
     ],
-    "sensibilidade_v2": {
-      "fonte": "Aula 7, slides 4 e 17 (régua do 'case v2'); não bate com os dados entregues (D-S10-1)",
-      "ltv_v2_brl": 287.0,
-      "cac_v2_brl": 142.0,
-      "ltv_nosso_mensal_brl": 259.29831578214845,
-      "escala_ltv": 1.1068332593456771,
-      "t_star_v2": 0.27496684533379384,
-      "t_star_base": 0.3043424496328017,
-      "t_star_v2_dentro_da_faixa": true,
-      "p_star_cob_P1_v2": 0.014992731384267481,
-      "lucro_ciclo_v2_brl": 36781.70704903992,
-      "custo_por_retido_caixa_brl": 25.199117777710622,
-      "kpi_cac_base": 118.0,
-      "kpi_cac_v2": 142.0,
-      "perda_fn_aula7_v2": {
-        "formula": "27.901 × 10,2% × (1 − recall) × R$ 287 (ilustrativo; N e churn do case v2 não se reproduzem)",
-        "cobertura_brl": 0.0,
-        "corte_no_t_star_brl": 654681.721814215
-      },
-      "nao_reproduzivel": [
-        "27.901 assinantes",
-        "churn de 10,2%/mês",
-        "MRR perdido de R$ 113,5 mil",
-        "orçamento de R$ 600 mil"
-      ],
-      "decisao_muda": false
-    },
     "kpis": [
       {
         "kpi": "Uplift da política",
@@ -22828,7 +22786,8 @@
       "roi_escala": 2.0,
       "fracao_do_uplift_na_meta": 0.7311804798927175,
       "fracao_do_uplift_que_zera_o_lucro": 0.24372682663090586
-    }
+    },
+    "kpi_cac_brl": 118.0
   },
   "segmentos": {
     "versao": 3,

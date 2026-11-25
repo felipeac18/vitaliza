@@ -1,14 +1,14 @@
-<section class="slide anexo" id="anE" data-parada="12" data-passos="tabela:1400" data-rotulo="E · Versão dos números">
-  <div class="cab"><div class="eyebrow">Anexo E · Versão dos números</div><h1>Com os números do "case v2", o corte vai a {{roi_v2.sensibilidade_v2.t_star_v2|dec2}} e a decisão muda? {{roi_v2.sensibilidade_v2.decisao_muda}}</h1></div>
-  <div class="bloco" style="left:96px;top:300px;width:1300px">
+<section class="slide anexo" id="anE" data-parada="12" data-passos="linhas:1400" data-rotulo="E · Mudanças desde o Artefato 1">
+  <div class="cab"><div class="eyebrow">Anexo E · Mudanças desde o Artefato 1</div><h1>Do retrato ao plano: cinco mudanças</h1></div>
+  <div class="bloco" style="left:96px;top:260px;width:1728px">
     <table class="tabela">
-      <tr><th></th><th>Enunciado + dados (usamos)</th><th>"Case v2" (Aula 7)</th></tr>
-      <tr data-passo="tabela" data-atraso="0"><td>Pagantes · churn</td><td>{{base.ativos_30_09|int}} · {{base.churn_medio_2026|pct}}</td><td>{{ext.case_v2.pagantes|int}} · {{ext.case_v2.churn|pct}} (não se reproduz)</td></tr>
-      <tr data-passo="tabela" data-atraso="100"><td>LTV · CAC</td><td>{{threshold.ltv.mensal_mix_brl|brl}} · {{mercado.cac|brl}}</td><td>{{roi_v2.sensibilidade_v2.ltv_v2_brl|brl}} · {{roi_v2.sensibilidade_v2.cac_v2_brl|brl}}</td></tr>
-      <tr data-passo="tabela" data-atraso="200" class="forte"><td>Corte do cupom t*</td><td>{{roi_v2.sensibilidade_v2.t_star_base|dec2}}</td><td>{{roi_v2.sensibilidade_v2.t_star_v2|dec2}} (dentro da faixa: {{roi_v2.sensibilidade_v2.t_star_v2_dentro_da_faixa}})</td></tr>
-      <tr data-passo="tabela" data-atraso="300"><td>Lucro do ciclo</td><td>{{roi_v2.ciclo.lucro_ciclo_brl|brlmil}}</td><td>{{roi_v2.sensibilidade_v2.lucro_ciclo_v2_brl|brlmil}}</td></tr>
-      <tr data-passo="tabela" data-atraso="400"><td>Custo por retido × CAC</td><td>{{roi_v2.sensibilidade_v2.custo_por_retido_caixa_brl|brl}} × {{roi_v2.sensibilidade_v2.kpi_cac_base|brl}}</td><td>{{roi_v2.sensibilidade_v2.custo_por_retido_caixa_brl|brl}} × {{roi_v2.sensibilidade_v2.kpi_cac_v2|brl}}</td></tr>
+      <tr><th>Antes (Artefato 1)</th><th></th><th>Depois (S10)</th></tr>
+      <tr data-passo="linhas" data-atraso="0"><td>churn histórico do grupo</td><td class="verde">→</td><td>risco atual previsto pelo modelo, calibrado</td></tr>
+      <tr data-passo="linhas" data-atraso="120"><td>4 personas</td><td class="verde">→</td><td>os 11 segmentos e as 3 fases do Plano, somando a base</td></tr>
+      <tr data-passo="linhas" data-atraso="240"><td>um corte, no pico da curva</td><td class="verde">→</td><td>um score, três cortes</td></tr>
+      <tr data-passo="linhas" data-atraso="360"><td>CS como camada</td><td class="verde">→</td><td>CS e WhatsApp como testes</td></tr>
+      <tr data-passo="linhas" data-atraso="480"><td>rótulos do deck ≠ app</td><td class="verde">→</td><td>mesmos rótulos no deck, no plano e no app</td></tr>
     </table>
   </div>
-  <div class="rodape">Fonte: <code>roi_v2.sensibilidade_v2</code> (LTV e CAC do v2 só onde a fórmula usa) · Aula 7, slides 4 e 17 · pergunta à tutoria pendente</div>
+  <div class="rodape">Fonte: <code>experimentos_v2.antes_depois</code>, <code>plano_s10.*</code>, S5</div>
 </section>

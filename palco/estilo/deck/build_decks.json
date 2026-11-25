@@ -1,10 +1,10 @@
 {
  "board": {
   "arquivo": "Vitaliza_Board_Deck.html",
-  "sha1": "098cb724ab88",
-  "bytes": 1132319,
+  "sha1": "a7e7bbe2f12b",
+  "bytes": 1128637,
   "motor": "estilo/deck/montar_deck.py (Papel e Palco)",
-  "em": "2026-11-25T11:58:42"
+  "em": "2026-11-25T13:35:06"
  },
  "tec": {
   "arquivo": "Vitaliza_Apresentacao_Tecnologia.html",

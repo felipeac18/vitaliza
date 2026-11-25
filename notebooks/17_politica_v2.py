@@ -1076,13 +1076,12 @@ print("Cenários (só a reversão muda): " + "; ".join(
 lin_pl.round(0)
 
 # %% [markdown]
-# ### Incerteza, sensibilidade e a versão "case v2"
+# ### Incerteza e sensibilidade
 # - **Bootstrap:** P(lucro do ciclo > 0) sorteando só os uplifts da campanha, e "integrado", sorteando também as
 #   premissas [H] (φ do mensal e do anual, resgate, k, fadiga) entre os seus três níveis.
 # - **Tornado:** cada premissa no seu limite, o resto no base. Duas linhas novas: o **φ próprio do anual** (o P2 é
 #   quase metade do benefício e decide na renovação, a ~200 dias) e a **janela 51 × 60 dias** (o uplift foi medido em 51
 #   dias e aplicado a um risco de 60).
-# - **Case v2** (régua da Aula 7): LTV R$ 287 e CAC R$ 142 entram só onde a fórmula usa.
 
 # %%
 xb = roi.linhas_v2(g, c)
@@ -1174,25 +1173,6 @@ phi_anual = {"base": c["persistencia_phi_anual"], "pessimista": PHI_A_PESS, "oti
              "mediana_dias_ate_renovacao_P2": MED_RENOV_P2,
              "parcela_do_beneficio_P2": ciclo["beneficio_por_bloco_brl"]["D2"] / ciclo["beneficio_incremental_brl"],
              "fonte": "[H] base = φ do mensal (sem dado para diferenciar); pessimista = φ × 60 ÷ dias até a renovação mediana"}
-LTV_V2, CAC_V2, N_V2, CHURN_V2 = 287.0, 142.0, 27901, 0.102
-esc_v2 = LTV_V2 / LTV_P1_MIX
-V_v2 = c["persistencia_phi"] * LTV_V2
-t_v2 = float(pv.p_star_cupom(V_v2, c))
-benef_mensal = float(xb.loc[ctb & xb["bloco"].isin(["D1", "C1"]), "beneficio"].sum())
-rec_cob = cobertura["recall"]
-rec_t = float(val.set_index("t").loc[T_OP, "recall"])
-sens_v2 = {
-    "fonte": "Aula 7, slides 4 e 17 (régua do 'case v2'); não bate com os dados entregues (D-S10-1)",
-    "ltv_v2_brl": LTV_V2, "cac_v2_brl": CAC_V2, "ltv_nosso_mensal_brl": LTV_P1_MIX, "escala_ltv": esc_v2,
-    "t_star_v2": t_v2, "t_star_base": T_STAR, "t_star_v2_dentro_da_faixa": bool(FAIXA[0] <= t_v2 <= FAIXA[1]),
-    "p_star_cob_P1_v2": float(pv.p_star_cobertura(V_v2, U_D, c)),
-    "lucro_ciclo_v2_brl": L0 + (esc_v2 - 1) * benef_mensal,
-    "custo_por_retido_caixa_brl": ciclo["custo_por_retido_caixa_brl"], "kpi_cac_base": c["cac"], "kpi_cac_v2": CAC_V2,
-    "perda_fn_aula7_v2": {"formula": "27.901 × 10,2% × (1 − recall) × R$ 287 (ilustrativo; N e churn do case v2 não se reproduzem)",
-                          "cobertura_brl": max(0.0, N_V2 * CHURN_V2 * (1 - rec_cob) * LTV_V2),
-                          "corte_no_t_star_brl": N_V2 * CHURN_V2 * (1 - rec_t) * LTV_V2},
-    "nao_reproduzivel": ["27.901 assinantes", "churn de 10,2%/mês", "MRR perdido de R$ 113,5 mil", "orçamento de R$ 600 mil"],
-    "decisao_muda": bool(not (FAIXA[0] <= t_v2 <= FAIXA[1]))}
 print(f"P(lucro > 0): só uplift {pct(boot['so_uplift']['p_lucro_positivo'])}, integrado {pct(boot['integrado']['p_lucro_positivo'])} "
       f"(IC90 {brl(boot['integrado']['ic90_brl'][0])}; {brl(boot['integrado']['ic90_brl'][1])}). Janela 51×60: "
       f"{brl(janela['lucro_ciclo_brl']['51_60'])} a {brl(janela['lucro_ciclo_brl']['60_51'])}. φ do anual pessimista {sc(PHI_A_PESS)}.")
@@ -1477,9 +1457,7 @@ viz.record("roi_v2", {
         {"nome": "custo_mensagem_usd", "valor": R["genai"]["custo"]["por_mensagem_usd"], "fonte": "genai.custo.por_mensagem_usd"},
         {"nome": "infra_usd_hora", "valor": INFRA_USD_H, "fonte": "[H] Hugging Face Spaces, CPU upgrade (conferir na publicação)"},
         {"nome": "horas_mes", "valor": HORAS_MES, "fonte": "24 h × 365 ÷ 12"},
-        {"nome": "cambio_brl_usd", "valor": c["cambio_brl_usd"], "fonte": "premissas.cambio_brl_usd"},
-        {"nome": "ltv_case_v2", "valor": LTV_V2, "fonte": "Aula 7, slide 17 (case v2)"},
-        {"nome": "cac_case_v2", "valor": CAC_V2, "fonte": "Aula 7, slide 17 (case v2)"}],
+        {"nome": "cambio_brl_usd", "valor": c["cambio_brl_usd"], "fonte": "premissas.cambio_brl_usd"}],
     "ia": ia, "ciclo": ciclo, "regime": regime, "linhas": lin_pl.to_dict(orient="records"),
     "cenarios": cen, "payback_ciclo_meses": cen["base"]["payback_ciclo_meses"],
     "payback_nota": "payback DO CICLO: meses até o caixa de um ciclo se pagar; sem implantação (dados, app, MLOps) nem time",
@@ -1487,7 +1465,7 @@ viz.record("roi_v2", {
                     for n, f in fluxo.items()},
     "fluxo_caixa_nota": "caixa sem a fadiga [H]; soma = lucro de caixa do ciclo",
     "bootstrap": boot, "sensibilidade": tornado, "janela_51_60": janela, "phi_anual": phi_anual,
-    "sensibilidade_v2": sens_v2, "kpis": kpis, "dimensionamento": dim, "orcamento": orc,
+    "kpi_cac_brl": c["cac"], "kpis": kpis, "dimensionamento": dim, "orcamento": orc,
     "payback_projeto": payback_projeto, "lucro_mes_liquido_revisao_mlops_brl": lucro_mes_liquido, "kpis_regra": kpis_regra,
     "carteira_agregada": g.to_dict(orient="records"),
     "figuras": ["outputs/figures/17_tornado.svg", "outputs/figures/17_fluxo_caixa.svg"],

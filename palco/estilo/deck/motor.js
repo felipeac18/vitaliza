@@ -1,5 +1,5 @@
 /* Motor do deck (Papel e Palco): uma linha do tempo única, T em ms; cada quadro é função pura de T.
-   → avança até a próxima parada · ← volta · 0–7 pula · a–f anexos · M mapa · N notas · ? origem dos números · Shift+F tela cheia.
+   → avança até a próxima parada · ← volta · 0–7 pula · a–e anexos · M mapa · N notas · ? origem dos números · Shift+F tela cheia.
    Marcação: <section class="slide" data-passos="4200,3000" data-rotulo="…" data-tecla="1">; elementos com data-t (ms no slide)
    ou data-p (passo, 1…) + data-t (atraso no passo); data-ate-p / data-ate: somem de vez quando o passo termina. */
 (function () {

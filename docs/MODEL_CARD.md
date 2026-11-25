@@ -107,7 +107,7 @@ Na cobertura o recall é 100% **por construção** (quase todo ativo é contatad
 
 > Na cobertura, pesa o recall: deixar passar quem vai sair custa R$ 30,73 no mensal e o alarme falso, R$ 0,51; nas três dobras fora do tempo, a cobertura pegou 100,0% de quem saiu (pior das três). No cupom do mensal, pesa a precisão: cada falso positivo queima R$ 5,91 e o acerto rende R$ 19,40 a mais que o desafio, mas também paga o resgate; no topo de 5,3% do mensal, a precisão foi 46,5% em 01/05, 50,8% em 01/06, 50,5% em 01/08 (controle), contra 30,3% de break-even. Queremos verificar no E1 se o cupom reduz a saída desse grupo além do desafio o bastante para pagar o resgate.
 
-**Regra.** Contato barato e omissão cara: priorizar **recall**. Contato caro ou comissão cara: priorizar **precisão**. O valor de reter parte do LTV: LTV de 12 meses do mensal: R$ 259; contra o CAC de R$ 118, LTV/CAC = 2,2. No case v2 da Aula 7, R$ 287 ÷ R$ 142 = 2,0. O corte sai da conta: p\*_cob = custo do contato ÷ (uplift × valor de reter) na cobertura; t\* = (resgate × R$ 35,91) ÷ (uplift extra do cupom × valor de reter) no cupom.
+**Regra.** Contato barato e omissão cara: priorizar **recall**. Contato caro ou comissão cara: priorizar **precisão**. O valor de reter parte do LTV: LTV de 12 meses do mensal: R$ 259; contra o CAC de R$ 118, LTV/CAC = 2,2. O corte sai da conta: p\*_cob = custo do contato ÷ (uplift × valor de reter) na cobertura; t\* = (resgate × R$ 35,91) ÷ (uplift extra do cupom × valor de reter) no cupom.
 
 | Camada | Pesa | Preço do erro | Corte | Resultado |
 |---|---|---|---|---|

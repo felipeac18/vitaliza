@@ -17,7 +17,7 @@ sys.path.insert(0, str(HERE))
 from deck_engine import results as Rz  # noqa: E402
 from deck_engine import render, qa  # noqa: E402
 
-EXPECTED_SLIDES = 13  # capa + 6 + anexos A-F
+EXPECTED_SLIDES = 12  # capa + 6 + anexos A-E
 
 
 def main(argv: list[str]) -> int:

@@ -51,8 +51,6 @@ def derivadas_comuns():
 
 def derivadas_board():
     """Frases e somas derivadas só de chaves (nada digitado); booleanos viram texto."""
-    N["deriv.board.decisao_v2"] = "muda" if N["roi_v2.sensibilidade_v2.decisao_muda"] else "não muda"
-    N["deriv.board.faixa_v2"] = "dentro da faixa" if N["roi_v2.sensibilidade_v2.t_star_v2_dentro_da_faixa"] else "fora da faixa"
     N["deriv.board.saidas_mes_jun_set"] = N["churn.pesquisa.encerradas_jun_set_total"] / 4
     assert abs(N["deriv.board.saidas_mes_jun_set"] / 3 - N["deriv.saidas_site_mes"]) < 3, "site = 1/3 das saídas de jun–set"
     N["deriv.board.churn_delta"] = N["base.churn_medio_2026"] - N["base.churn_medio_2025"]
@@ -231,7 +229,7 @@ DECKS = {
     "board": {"saida": "Vitaliza_Board_Deck.html", "pasta": AQUI, "titulo": "Board Deck · Vitaliza",
               "descricao": "Recomendação ao Conselho: agir antes, gastar onde se paga, calar quem acorda.",
               "folio": "Plano de Inteligência de Retenção", "mapa": "Board Deck · mapa", "dados": dados_board, "css": [],
-              "slides": ["capa", "s1", "s2", "s3", "s4", "s5", "s6", "contra", "anA", "anB", "anC", "anD", "anE", "anF"],
+              "slides": ["capa", "s1", "s2", "s3", "s4", "s5", "s6", "contra", "anA", "anB", "anC", "anD", "anE"],
               "js": ["motor.js", "palco3d.js", "capa.js", "s1.js", "s2.js", "s3.js", "s4.js", "s5.js", "s6.js", "contra.js", "anexos.js"]},
     "tec": {"saida": "Vitaliza_Apresentacao_Tecnologia.html", "pasta": AQUI / "tec", "titulo": "Tecnologia · Vitaliza",
             "descricao": "Apresentação executiva da tecnologia: do dado à mensagem, um modelo que sabe quando se calar.",

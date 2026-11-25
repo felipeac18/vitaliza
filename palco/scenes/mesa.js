@@ -1,18 +1,18 @@
 /* mesa.js · Aula 0 (0.4), 2D em papel. O espectador entende: "o grupo trabalha para a VP, que leva a decisão ao Conselho; a pergunta
    vira 8 objetivos em escada (cada degrau usa o anterior) e 5 peças; há entregas com data por trilha; a nota vem de 3 critérios por
-   trilha e de escolhas defendidas com número; a versão 'v2' do case não se reproduz com os dados".
+   trilha e de escolhas defendidas com número".
    Mapeamento: folha de papel = a mesa de trabalho · bloco aceso = quem fala com quem (cadeia) · pessoinha com pasta Sol = a VP levando
    a proposta · balão = o registro de cada público (glifo: número + incerteza + marcos; regra + mensagem) · degrau = objetivo (altura =
    ordem; aceso = em exame); patamar = tipo de análise · bloco na rota = peça do sistema (os degraus se fundem nelas) · linha do tempo =
    semanas 5 e 10; faixa = trilha; cartão = entrega · altura da barra = peso do critério (pela chave) · selo Sol = o que leva à nota
-   máxima · ficha = versão dos números (carimbo coral = não se reproduz). */
+   máxima · cofre = as regras do jogo (a seguir). */
 (function () {
   const VTZ = window.VTZ;
   VTZ.cenasAula.mesa = function (ctx) {
     const cl = VTZ.clamp, lerp = VTZ.lerp, V = VTZ.ease.viagem, ch = VTZ.ease.chegada;
-    const L = [['papel', 4], ['escada', 5], ['entregas', 3], ['rubrica', 6]], lst = []; L.forEach(([p, m]) => { for (let k = 1; k <= m; k++) lst.push([p + '.' + k, VTZ.durFala('mesa', p, k, '0.4', 5000)]); });
+    const L = [['papel', 4], ['escada', 5], ['entregas', 3], ['rubrica', 5]], lst = []; L.forEach(([p, m]) => { for (let k = 1; k <= m; k++) lst.push([p + '.' + k, VTZ.durFala('mesa', p, k, '0.4', 5000)]); });
     const passos = VTZ.mkPassos(lst), pp = {}; passos.forEach((p) => (pp[p.id] = p)); const u = (t, id, e) => VTZ.trecho(t, pp[id].ini, pp[id].dur, e || 'viagem'), ja = (t, id) => t >= pp[id].ini;
-    const N = { p40: VTZ.num('ext.guia.peso_40', 0.4), p20: VTZ.num('ext.guia.peso_20', 0.2), v2p: VTZ.num('ext.case_v2.pagantes', 0), v2c: VTZ.num('ext.case_v2.churn', 0), p: VTZ.num('base.ativos_30_09', 0), c: VTZ.num('base.churn_medio_2026', 0) };
+    const N = { p40: VTZ.num('ext.guia.peso_40', 0.4), p20: VTZ.num('ext.guia.peso_20', 0.2), };
     const int = (v) => VTZ.fmtNum(v, { dec: 0 }), pct = (v, d) => VTZ.fmtNum(v * 100, { dec: d == null ? 1 : d }) + '%';
     const TI = '#0D1B2A', SE = '#4A5A68', FI = '#C5CEC9', VT = '#007653', CT = '#C43B15', SOL = '#FFC83D', VE = '#00C389';
     const D = VTZ.d2(ctx, { cls: 'mesa2d' }), NS = 'http://www.w3.org/2000/svg';
@@ -50,16 +50,13 @@
     const card = (s, sub, x, y, w) => E(`<div style="width:${w || 400}px;border-top:3px solid ${TI};padding-top:10px"><div style="font:800 34px/40px var(--f)">${s}</div>${sub ? `<div style="font:400 28px/34px var(--f);color:${SE};margin-top:4px">${sub}</div>` : ''}</div>`, x, y);
     const c5 = [card('Relatório de segmentação', null, 260, 300, 380), card('Análise exploratória', null, 260, 590, 380)];
     const c10 = [card('Plano de Intervenção de Risco', 'segmentos do modelo, oferta, retorno', 700, 260, 470), card('Board Deck', 'o pedido ao Conselho', 700, 400, 470), card('App web', 'modelo de churn em Python + IA generativa', 700, 590, 470)];
-    // ---- D · rubrica: 3 critérios por trilha (altura = peso), selos da nota máxima, versão dos números
+    // ---- D · rubrica: 3 critérios por trilha (altura = peso), selos da nota máxima, cofre das regras
     const W = [N.p40, N.p40, N.p20], BX = [[110, 270, 430], [700, 860, 1020]], CAP = [[['segmento', '+ teste'], ['ROI', 'com IA'], ['alinha-', 'mento']], [['modelo', 'crítico'], ['prompt', 'dinâmico'], ['app', 'navegável']]];
     const barras = BX.map((xs, a) => xs.map((x, j) => { const r = no('rect', { x, width: 120, fill: a ? '#3A5BD9' : TI, rx: 4 }), tp = no('text', { x: x + 60, 'text-anchor': 'middle', 'font-family': 'Archivo Cond', 'font-weight': 800, 'font-size': 44, fill: TI }); tp.textContent = pct(W[j], 0);
       const cp = E(`<div style="width:150px;text-align:center;font:700 28px/32px var(--f)">${CAP[a][j][0]}<br>${CAP[a][j][1]}</div>`, x - 15, 660); return { r, tp, cp, w: W[j] }; }));
     const grupos = [['NEGÓCIOS', 110], ['TECNOLOGIA', 700]].map(([s, x]) => E(olho(s), x, 150, { width: '440px', borderTop: `3px solid ${TI}`, paddingTop: '8px' }));
     const SG = ['M-12 18 L-12 -20 M-12 -20 L16 -12 L-12 -2', 'M-18 -6 Q-18 -20 0 -20 Q18 -20 18 -6 Q18 6 0 8 L0 14 M0 22 L0 23', 'M-20 0 a8 8 0 0 1 8 -8 L4 -8 M20 0 a8 8 0 0 1 -8 8 L-4 8 M-8 0 L8 0', 'M-18 2 L-6 14 L18 -14'];
     const selos = SG.map((d, k) => { const g = no('g', {}); no('circle', { r: 46, fill: SOL, stroke: '#E5A823', 'stroke-width': 6 }, g); no('path', { d, fill: 'none', stroke: TI, 'stroke-width': 6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g); return g; });
-    const ficha = (o, a, b, x) => E(`<div style="width:420px;background:#FFFFFF;border-radius:16px;padding:20px 26px;box-shadow:0 1px 2px #0D1B2A14,0 8px 24px #0D1B2A1f">${olho(o)}<div style="font:800 54px/60px var(--fc);margin-top:10px">${a}</div><div style="font:600 32px/40px var(--f);color:${SE}">${b}</div></div>`, x, 250);
-    const fV2 = ficha('CASE V2 · AULA 7', int(N.v2p) + ' pagantes', 'churn de ' + pct(N.v2c), 130), fOk = ficha('ENUNCIADO + DADOS', int(N.p) + ' pagantes', 'churn de ' + pct(N.c) + ' em 2026', 660);
-    const carimbo = E(`<div style="border:5px solid ${CT};color:${CT};border-radius:10px;padding:6px 16px;font:800 30px/36px var(--f);transform:rotate(-8deg)">não se reproduz com os dados</div>`, 150, 470), usado = E(`<div style="color:${VT};font:800 34px/40px var(--f)">usado no trabalho</div>`, 700, 480);
     const cofre = E(`<svg viewBox="0 0 170 170" width="170" height="170"><rect x="6" y="6" width="158" height="158" rx="18" fill="#4A5A68" stroke="${TI}" stroke-width="6"/><circle cx="85" cy="85" r="40" fill="none" stroke="#F5F8F6" stroke-width="8"/><path d="M85 52 L85 64 M85 106 L85 118 M52 85 L64 85 M106 85 L118 85" stroke="#F5F8F6" stroke-width="7"/></svg>`, 1010, 600);
     return {
       id: 'mesa', prova: 'O trabalho é um pedido de decisão ao Conselho, com regra de avaliação.', passos, cam: () => ({ alvo: [0, 0, 0], elev: 30, azim: 0, dist: 400, fov: 30 }),
@@ -96,8 +93,7 @@
           o.tp.setAttribute('y', (630 - h).toFixed(1)); o.tp.setAttribute('opacity', (sD * k * apag).toFixed(2)); op(o.cp, sD * apag * cl(u(t, a ? 'rubrica.3' : 'rubrica.2', 'linear') * 3 - j * 0.5)); })); void kb;
         grupos.forEach((e) => op(e, sD * apag));
         selos.forEach((g, k) => { const s = ch(cl(u(t, 'rubrica.4', 'linear') * 2.4 - k * 0.35)), y = lerp(-120, 92, s); g.setAttribute('transform', `translate(${250 + k * 240} ${y.toFixed(1)}) rotate(${(Math.sin(tp + k) * 4).toFixed(1)})`); g.setAttribute('opacity', (sD * cl(s * 3) * (1 - 0.92 * kfi)).toFixed(2)); });
-        op(fV2, sD * ch(cl(u(t, 'rubrica.5', 'linear') * 2.5)), 30); op(fOk, sD * ch(cl(u(t, 'rubrica.5', 'linear') * 2.5 - 0.4)), 30); op(carimbo, sD * ch(cl(u(t, 'rubrica.5', 'linear') * 2.5 - 1.2)), -40); op(usado, sD * cl(u(t, 'rubrica.5', 'linear') * 2.5 - 1.5));
-        const kc = V(u(t, 'rubrica.6')); op(cofre, sD * cl(kc * 3), 0); cofre.style.top = lerp(-220, 610, kc).toFixed(1) + 'px';
+        const kc = V(u(t, 'rubrica.5')); op(cofre, sD * cl(kc * 3), 0); cofre.style.top = lerp(-220, 610, kc).toFixed(1) + 'px';
       },
     };
   };

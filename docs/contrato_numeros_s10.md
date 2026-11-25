@@ -18,8 +18,8 @@
    holdout ÷ 14.753 ativos, ou ÷ público operado); a regra de percentil do cupom é outra coisa (`percentil_operacao_P1`).
 3. **Origem.** Toda premissa tem `fonte`; hipótese leva `[H]`. Toda estimativa com incerteza traz `*_ic` (IC95% salvo
    indicação: `ic90` quando for faixa de simulação).
-4. **Versão dos números.** Base = enunciado + dados (14.753 pagantes; CAC R$ 118). "Case v2" (A7) só em
-   `roi_v2.sensibilidade_v2`.
+4. **Base dos números.** Só o enunciado + dados (14.753 pagantes; CAC R$ 118 em `roi_v2.kpi_cac_brl`); nenhuma
+   outra versão de números é citada.
 5. **v1 continua gravada** (`politica`, `experimentos`, `roi`) para rastrear "mudanças desde o Artefato 1"; os
    entregáveis da S10 usam as seções v2 abaixo.
 
@@ -98,7 +98,7 @@
 | `experimentos_v2.e4.*` | e-mail de religamento no R ativo (50/50): gate de segurança e medida da fadiga | idem | Plano |
 | `experimentos_v2.holdout.*` | holdout 10%: MDE e poder por ciclo | idem | Plano, Deck s5 |
 | `experimentos_v2.gates` | tabela de gates (adotar / abandonar / continuar, ponto de reavaliação) | linhas | Plano, Deck s5–s6 |
-| `experimentos_v2.antes_depois` | v1 × v2 (o que tinha poder e o que passa a ter) | linhas | Deck anexo F |
+| `experimentos_v2.antes_depois` | v1 × v2 (o que tinha poder e o que passa a ter) | linhas | Deck anexo E |
 | `experimentos_v2.cronograma` | semanas de cada leitura nas 10 primeiras semanas | lista | Deck s4 (marcos) |
 
 ### `roi_v2` · conta canônica (o Excel C2 é a camada de apresentação)
@@ -115,7 +115,7 @@
 | `roi_v2.fluxo_caixa.<cenário>` | caixa por mês (1..23) | R$ | Excel |
 | `roi_v2.bootstrap.*` | P(lucro > 0) e IC90 (só uplift; e integrado com [H]) | fração; R$ | Deck s5–s6 |
 | `roi_v2.sensibilidade` | tornado: φ, resgate, uplifts, fadiga, k, IA | R$ | Excel, Deck anexo |
-| `roi_v2.sensibilidade_v2.*` | LTV R$ 287 e CAC R$ 142 onde a fórmula usa; o que não se reproduz | dict | Deck anexo E |
+| `roi_v2.kpi_cac_brl` | CAC do enunciado, régua do KPI "custo por retido < CAC" | R$ | Plano, Excel |
 | `roi_v2.kpis` | retenção, uplift, payback, custo por retido < CAC, precisão acima de t*, resgate: valor esperado, meta, gatilho | linhas | Deck s5–s6, Plano, app |
 | `roi_v2.dimensionamento.*` | saídas/mês e em 60 dias, MRR perdido, saídas evitadas e retidos por ciclo, % do churn devolvido (mesma janela) | n; R$; fração | Deck s1/s5 |
 | `roi_v2.orcamento.*` | uso do R$ 40 mil por mês em regime (reservado, esperado, folga) | R$/mês; fração | Deck s5 |
@@ -153,7 +153,7 @@
 | Chave | O que é (citar só esta; variantes com o nome) | Consumidores |
 |---|---|---|
 | `segmentos.quadrante_canonico` | quadrante A7 de cada segmento: risco = lift (alto se ≥ 1), valor = R$ em risco por pessoa (alto se ≥ o da carteira); "Não acordar" substitui o quadrante se ≥ 50% parados; marcador "a validar" se < 400 pagantes; lift, R$ em risco total e por pessoa, contatados e não perturbe da v2; frase "R$ em risco acompanha o risco?" | Deck s2, Plano, app |
-| `canonicos.ltv` | LTV de manchete (mensal, mix da base, 12 meses) e LTV/CAC; variantes nomeadas (canal, carteira, anual, churn de 2025, case v2) | Deck s1/s5, Plano, Excel |
+| `canonicos.ltv` | LTV de manchete (mensal, mix da base, 12 meses) e LTV/CAC; variantes nomeadas (canal, carteira, anual, churn de 2025) | Deck s1/s5, Plano, Excel |
 | `canonicos.vies_calibracao` | viés de manchete (Platt k → k+1, 01/06 → 01/08) e variantes nomeadas (Platt do treino no backtest, mensal) + frase | Deck s6, model card |
 | `canonicos.travas_genai` | nº de checagens da mensagem (determinísticas + verificador), lista e frase | Deck, model card, app |
 | `canonicos.custo_reposicao` | R$/mês para repor quem sai = saídas/mês (média jan–set/2026) × CAC; variante ativos × churn × CAC | Deck s1, Plano |
@@ -255,7 +255,7 @@ roi_v2.kpis_regra
 roi_v2.fluxo_caixa
 roi_v2.bootstrap
 roi_v2.sensibilidade
-roi_v2.sensibilidade_v2
+roi_v2.kpi_cac_brl
 roi_v2.kpis
 roi_v2.dimensionamento
 roi_v2.orcamento

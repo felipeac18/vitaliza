@@ -9,7 +9,7 @@
   const VTZ = window.VTZ, T = window.THREE, AV = VTZ.av;
   VTZ.cenasAula.conta = function (ctx) {
     const base = VTZ.cenas.conta(ctx), bp = base.passos, B = {}; bp.forEach((p) => (B[p.id] = p));
-    const ex = [...Array(11).keys()].map((k) => ['cenarios@3.6.' + (k + 1), 2400]).concat([...Array(5).keys()].map((k) => ['kpis@4.5.' + (k + 1), 2400]));
+    const ex = [...Array(11).keys()].map((k) => ['cenarios@3.6.' + (k + 1), 2400]).concat([...Array(4).keys()].map((k) => ['kpis@4.5.' + (k + 1), 2400]));
     let t0 = bp[bp.length - 1].fim; const exs = ex.map(([id, dur]) => { const p = { id, dur, ini: t0 }; t0 += dur; p.fim = t0; return p; });
     const passos = bp.concat(exs), pp = {}; passos.forEach((p) => (pp[p.id] = p)); const u = VTZ.passos(passos);
     const em = (id, t) => t >= pp[id].ini && t < pp[id].fim, k = (id, t) => (t < pp[id].ini ? 0 : t >= pp[id].fim ? 1 : u(t, id));
@@ -41,16 +41,15 @@
     const cvP = no('path', { fill: 'none', stroke: '#FF7563', 'stroke-width': 5 }, gT), pino = no('circle', { r: 12, fill: '#FFD25E' }, gT), band = txt('⚑', { x: XM(6), y: YC(-N.imp) - 20, 'font-size': 48, fill: '#FF7563' }, gT);
     const path = (pts, a) => { const n = Math.max(1, Math.round(a * (pts.length - 1))), ok = pts.findIndex(([, y]) => y < 80); return pts.slice(0, Math.min(n + 1, ok < 0 ? 99 : ok + 1)).map(([x, y], j) => (j ? 'L' : 'M') + x.toFixed(1) + ' ' + Math.max(80, Math.min(780, y)).toFixed(1)).join(' '); };
     const gS = no('g', {}), cen = [['pessimista', N.pes, '#FF7563'], ['base', N.bas, '#4F6BFF'], ['otimista', N.oti, '#1FD69B']].map(([nm, v, cor], j) => { const r = bar(300 + j * 220, 140, cor, gS); txt(nm, { x: 370 + j * 220, y: 740, 'text-anchor': 'middle', fill: '#A9B8C4' }, gS); return { r, v }; });
-    // 4.5: abas de anexo A–F; duas fichas
-    const abas = ['A', 'B', 'C', 'D', 'E', 'F'].map((a, j) => D.el(`<b>Anexo ${a}</b><small></small>`, { left: 60 + j * 190 + 'px', top: '300px', width: '170px' }, 'a2d-card'));
-    const fichas = [['enunciado e dados', ''], ['case v2', 'não se reproduz']].map(([a, s], j) => D.el(`<b style="font:800 34px/40px var(--f)">${a}</b>` + (s ? `<div style="margin-top:12px;display:inline-block;background:#FF7563;color:#07111C;padding:4px 12px;border-radius:8px;font:800 26px/30px var(--f);rotate:-4deg">${s}</div>` : ''), { left: 200 + j * 440 + 'px', top: '260px', width: '380px', height: '200px' }, 'a2d-card'));
+    // 4.5: abas de anexo A–E
+    const abas = ['A', 'B', 'C', 'D', 'E'].map((a, j) => D.el(`<b>Anexo ${a}</b><small></small>`, { left: 60 + j * 190 + 'px', top: '300px', width: '170px' }, 'a2d-card'));
     const c0 = { alvo: [0, 0, 0], elev: 30, azim: -4, dist: 700, fov: 30 };
     return {
       id: 'conta', prova: base.prova, passos, entrada: base.entrada, saida: base.saida,
       cam: (t) => (t < exs[0].ini ? base.cam(t) : c0), caixa: base.caixa ? (t) => (t < exs[0].ini ? base.caixa(t) : null) : undefined,
       seek(t) {
         const A = (e, a) => e.setAttribute('opacity', VTZ.clamp(a).toFixed(3));
-        [gB, gC, gT, gS].forEach((e) => A(e, 0)); abas.forEach((e) => D.mostra(e, 0)); fichas.forEach((e) => D.mostra(e, 0));
+        [gB, gC, gT, gS].forEach((e) => A(e, 0)); abas.forEach((e) => D.mostra(e, 0));
         if (t < exs[0].ini) { base.seek(t); return; }
         base.seek(B.conta ? B.conta.fim - 1 : 0); for (const p in ctx.P) ctx.P[p].alfa(0); VTZ.sol.alfa(ctx.grupo, 0);
         const c = (n) => k('cenarios@3.6.' + n, t), e = (n) => em('cenarios@3.6.' + n, t);
@@ -71,11 +70,10 @@
         } else {
           const q = (n) => k('kpis@4.5.' + n, t), eq_ = (n) => em('kpis@4.5.' + n, t);
           if (eq_(1)) { base.seek(B.kpis ? B.kpis.fim - 1 : 0); for (const p in ctx.P) ctx.P[p].alfa(1); VTZ.sol.alfa(ctx.grupo, 1); }
-          if (t >= pp['kpis@4.5.2'].ini && t < pp['kpis@4.5.5'].ini) abas.forEach((e, j) => { D.mostra(e, j === 0 ? q(2) * 2 : VTZ.clamp(q(4) * 6 - (j - 1))); e.style.translate = '0px ' + (j === 0 && eq_(3) ? -80 * q(3) : 0) + 'px'; });
+          if (t >= pp['kpis@4.5.2'].ini) abas.forEach((e, j) => { D.mostra(e, j === 0 ? q(2) * 2 : VTZ.clamp(q(4) * 5 - (j - 1))); e.style.translate = '0px ' + (j === 0 && eq_(3) ? -80 * q(3) : 0) + 'px'; });
           // aba A: linha do tempo de pinos datados que se acendem ao longo da fala; um fica coral (decisão mudada)
           if (eq_(3)) { const kq = u(t, 'kpis@4.5.3', 'linear'); abas[0].querySelector('small').innerHTML = [...Array(6).keys()].map((j) => `<i style="display:inline-block;width:14px;height:14px;margin:6px 4px 0 0;border-radius:7px;background:${kq * 7 > j + 1 ? (j === 3 ? '#FF7563' : '#1FD69B') : '#24364A'}"></i>`).join('') + (kq > 0.65 ? '<br><span style="color:#FF7563">decisão mudada</span>' : ''); }
-          const tau = ctx.mundo.tempo.value / 1000; abas.forEach((e, j) => { e.style.rotate = (Math.sin(tau * 0.9 + j) * 1.2).toFixed(2) + 'deg'; }); fichas.forEach((e, j) => { e.style.rotate = (Math.sin(tau * 0.8 + j * 2) * 1.5).toFixed(2) + 'deg'; });
-          if (eq_(5)) fichas.forEach((e, j) => D.mostra(e, VTZ.clamp(q(5) * 3 - j)));
+          const tau = ctx.mundo.tempo.value / 1000; abas.forEach((e, j) => { e.style.rotate = (Math.sin(tau * 0.9 + j) * 1.2).toFixed(2) + 'deg'; });
         }
       },
       ancoras: base.ancoras,

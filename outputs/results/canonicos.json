@@ -39,14 +39,9 @@
       "mensal_com_churn_de_2025": {
         "ltv_brl": 277.602348026893,
         "ltv_cac": 2.3525622714143477
-      },
-      "case_v2": {
-        "ltv_brl": 287.0,
-        "cac_brl": 142.0,
-        "ltv_cac": 2.0211267605633805
       }
     },
-    "frase": "LTV de 12 meses do mensal: R$ 259; contra o CAC de R$ 118, LTV/CAC = 2,2. No case v2 da Aula 7, R$ 287 ÷ R$ 142 = 2,0.",
+    "frase": "LTV de 12 meses do mensal: R$ 259; contra o CAC de R$ 118, LTV/CAC = 2,2.",
     "nota": "R$ 274 não é uma variante desta conta (a mais próxima é o mensal com o churn de 2025); não usar"
   },
   "vies_calibracao": {

@@ -380,15 +380,11 @@ pr("Descadastro por envio · meta", "desc_meta", [x for x in R["roi_v2"]["kpis"]
 pr("Descadastro por envio · gatilho", "desc_gat", [x for x in R["roi_v2"]["kpis"] if x["kpi"].startswith("Descadastro")][0]["gatilho"], "fração", "[H] gatilho: acima disso em um dia, pausar o envio", "[H]", PCT2)
 pr("Linha de GenAI do orçamento (reserva conservadora)", "genai_linha", P("genai_mes"), "R$/mês", "premissas.json (genai_mes): 1,25% do orçamento; o P&L usa a linha cheia", "[H]", BRL)
 
-pr_sec("6 · Dimensionamento, experimentos e referência 'case v2' (Aula 7)")
+pr_sec("6 · Dimensionamento e experimentos")
 pr("Saídas por mês em 2026", "saidas_mes", R["roi_v2"]["dimensionamento"]["saidas_mes_2026"], "assinantes/mês", "Dado: results.json churn.serie_mensal (média de jan a set/2026)", "Dado", N1)
 pr("Parcela mensal das saídas", "mix_saidas_m", R["roi_v2"]["dimensionamento"]["mix_saidas_mensal"], "fração", "Dado: results.json churn.composicao_por_plano_n (2026)", "Dado", PCT1)
 pr("Nível de significância α", "alfa", R["experimentos_v2"]["convencoes"]["alfa"], "", "results.json experimentos_v2.convencoes (teste z bicaudal)", "Dado", N2)
 pr("Poder", "poder", R["experimentos_v2"]["convencoes"]["poder"], "", "results.json experimentos_v2.convencoes", "Dado", N2)
-pr("LTV do 'case v2'", "ltv_v2", 287.0, "R$", "Aula 7, slide 17 (régua do case v2; não bate com os dados entregues; ver decisoes.md)", "Dado", BRL)
-pr("CAC do 'case v2'", "cac_v2", 142.0, "R$", "Aula 7, slide 17", "Dado", BRL)
-pr("Assinantes do 'case v2'", "n_v2", 27901, "assinantes", "Aula 7, slide 4 (ilustrativo; não se reproduz com os dados)", "Dado", N0)
-pr("Churn mensal do 'case v2'", "churn_v2", 0.102, "fração/mês", "Aula 7, slide 4 (ilustrativo)", "Dado", PCT1)
 
 # ---- LTV (definido uma vez)
 r0 = LINHA_PR[0] + 2
@@ -1359,7 +1355,7 @@ imprimir(ws, "6:6")
 # ======================================================================================================================
 ws = ws_cn
 titulo(ws, "Cenários e sensibilidade", "Três cenários mudam SÓ a reversão (uplifts no IC95% da campanha); custos e decisão ficam no Base. "
-       "Tornado e case v2 sempre centrados no Base (independem do seletor). Tudo por ciclo de 60 dias, salvo o mês em regime.", 12)
+       "Tornado sempre centrado no Base (independem do seletor). Tudo por ciclo de 60 dias, salvo o mês em regime.", 12)
 larguras(ws, {"A": 56, "B": 15, "C": 15, "D": 15, "E": 15, "F": 15, "G": 15, "H": 15, "I": 15, "J": 15, "K": 16, "L": 14, "M": 14, "N": 14})
 r = 5
 secao(ws, r, "1 · Três cenários de reversão", 12)
@@ -1544,34 +1540,6 @@ tc.x_axis.delete = False
 tc.y_axis.delete = False
 tc.legend.position = "b"
 ws.add_chart(tc, f"A{TCF + 1}")
-r = TCF + 23
-# ---- case v2
-secao(ws, r, "3 · Sensibilidade 'case v2' (Aula 7: LTV R$ 287, CAC R$ 142 só onde a fórmula usa) e o t* resultante", 12)
-r += 1
-cab(ws, r, ["Conta", "Valor", "Leitura"], h=22)
-V2 = [
-    ("v2_esc", "Escala do LTV = LTV do case v2 ÷ nosso LTV mensal (mix)", "=ltv_v2/ltv_m_mix", N3, "nosso LTV mensal (mix) vem da aba Premissas"),
-    ("v2_v", "V do case v2 = φ × LTV v2", "=phi*ltv_v2", BRL, ""),
-    ("v2_t", "t* resultante = r × R$ 35,91 ÷ (Δu × V v2)", "=fpcup/(du_b*v2_v)", N3, "compare com t* do Base na aba Cortes"),
-    ("v2_tb", "t* do Base", "=tstar", N3, ""),
-    ("v2_faixa", "t* v2 dentro da faixa (lucro ≥ 90% do máximo)?", '=IF(AND(v2_t>=faixa_lo,v2_t<=faixa_hi),"SIM","NÃO")', None, "a decisão não muda se SIM"),
-    ("v2_pcob", "p* da cobertura P1 no case v2", "=fpcob/(u_d_b*v2_v)", PCT2, ""),
-    ("v2_bm", "Benefício mensal do Base (D1 + C1)", f"=fator_janela*phi*(INDEX(u_D_3,2)*{SPLB['D1']}+INDEX(u_C_3,2)*{SPLB['C1']})", BRL, "só a parte que escala com o LTV mensal"),
-    ("v2_luc", "Lucro econômico do ciclo no case v2 = lucro Base + (escala − 1) × benefício mensal", f"=C{CNR['lucro']}+(v2_esc-1)*v2_bm", BRL, ""),
-    ("v2_cpr", "Custo por retido (Base, só caixa)", f"=C{CNR['cpr']}", BRL, ""),
-    ("v2_cac1", "CAC do enunciado", "=cac_brl", BRL, "gatilho do KPI: reter ≥ CAC não vale"),
-    ("v2_cac2", "CAC do case v2", "=cac_v2", BRL, ""),
-    ("v2_kpi", "Custo por retido abaixo dos dois CAC?", '=IF(AND(v2_cpr<v2_cac1,v2_cpr<v2_cac2),"SIM","NÃO")', None, ""),
-    ("v2_fn1", "Perda por FN (Aula 7) · cobertura, com os números do case v2", f"=MAX(0,n_v2*churn_v2*(1-Cortes!H{CT_0})*ltv_v2)", BRL0, "N=27.901 × churn 10,2% × (1 − recall) × R$ 287; ilustrativo"),
-    ("v2_fn2", "Perda por FN (Aula 7) · corte no t*, case v2", f"=MAX(0,n_v2*churn_v2*(1-Cortes!H{CT_0 + 5})*ltv_v2)", BRL0, "idem; N e churn do case v2 não se reproduzem com os dados"),
-    ("v2_muda", "A decisão muda com o case v2?", '=IF(v2_faixa="SIM","NÃO","SIM")', None, "não reproduz: 27.901 assinantes, churn 10,2%, MRR R$ 113,5 mil, orçamento R$ 600 mil"),
-]
-for i, (k, rot, f, fmt, leit) in enumerate(V2):
-    rr_ = r + 1 + i
-    put(ws, f"A{rr_}", rot, f_bold if k in ("v2_t", "v2_muda") else f_base)
-    calc(ws[f"B{rr_}"], fmt, k in ("v2_t",)).value = f
-    put(ws, f"C{rr_}", leit, f_note)
-    nome(k, ws, f"B{rr_}")
 ws.freeze_panes = "B5"
 imprimir(ws)
 
@@ -1958,7 +1926,7 @@ ws.row_dimensions[r].height = 21
 GUIA = [("Premissas", "Cada premissa numa célula nomeada, com valor, unidade, fonte e tipo; LTV definido uma vez."),
         ("Cortes", "Um score, três cortes: break-evens, tabela por corte, perda por falso negativo, t* em fórmula viva, matriz de confusão e tese do score."),
         ("P&L", "P&L do ciclo por público, oferta e canal; custo de IA (tokens + infraestrutura); visão mensal em regime; tetos e orçamento."),
-        ("Cenários", "Três cenários só de reversão, tornado (φ, resgate, uplift, janela, fadiga) e sensibilidade 'case v2'."),
+        ("Cenários", "Três cenários só de reversão, tornado (φ, resgate, uplift, janela, fadiga)."),
         ("Payoff", "Matriz cortes × 27 estados; Maximin, Laplace, Maximax e minimax regret."),
         ("KPIs e gates", "KPIs com meta, gatilho e ação; experimentos (E1 a E5 e holdout) com MDE e ciclos necessários."),
         ("Fluxo de caixa", "Caixa mensal de um ciclo (23 meses, sem fadiga), payback do ciclo e do projeto, gráficos por cenário."),
@@ -2079,13 +2047,6 @@ for i, row in enumerate(RV["sensibilidade"]):
     ck("Cenários", f"Tornado · {row['premissa']} · desfavorável", f"='Cenários'!D{TO0 + i}", row["lucro_baixo_brl"], fmt=BRL0)
     ck("Cenários", f"Tornado · {row['premissa']} · favorável", f"='Cenários'!E{TO0 + i}", row["lucro_alto_brl"], fmt=BRL0)
 # a ordem do tornado do Python é por amplitude; a nossa é a mesma, conferida abaixo pelo nome
-sv = RV["sensibilidade_v2"]
-ck("Cenários", "Case v2 · t* resultante", "=v2_t", sv["t_star_v2"], fmt=N3)
-ck("Cenários", "Case v2 · p* da cobertura P1", "=v2_pcob", sv["p_star_cob_P1_v2"], fmt=PCT2)
-ck("Cenários", "Case v2 · lucro do ciclo", "=v2_luc", sv["lucro_ciclo_v2_brl"], fmt=BRL0)
-ck("Cenários", "Case v2 · perda por FN (Aula 7) no t*", "=v2_fn2", sv["perda_fn_aula7_v2"]["corte_no_t_star_brl"], fmt=BRL0)
-ck("Cenários", "Case v2 · perda por FN (Aula 7) na cobertura", "=v2_fn1", sv["perda_fn_aula7_v2"]["cobertura_brl"], fmt=BRL0)
-ck("Cenários", "Case v2 · a decisão muda? (0 = não)", '=IF(v2_muda="SIM",1,0)', 1.0 if sv["decisao_muda"] else 0.0, ab=0, fmt=N0)
 # P&L (só Base)
 O = RV["ciclo"]
 for nm_, py, fmt in [("ciclo_n", O["n_contatados"], N0), ("ciclo_benef", O["beneficio_incremental_brl"], BRL), ("ciclo_c_email", O["custos_caixa_brl"]["email_push"], BRL),

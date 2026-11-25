@@ -48,7 +48,7 @@
     // pinos numerados: os nomes dos limites ficam na coluna de texto (rótulos do roteiro), sem repetir no palco
     const pins = [...Array(6).keys()].map((j) => { const x = 160 + j * 170, y = 640 - j * 46; return D.el(`<svg width="40" height="70"><line x1="20" y1="30" x2="20" y2="68" stroke="#EEF3F1" stroke-width="4"/><circle cx="20" cy="18" r="16" fill="#A9B8C4"/></svg><b style="display:block;width:40px;text-align:center;font:800 30px/34px var(--fc)">${j + 1}</b>`, { left: x + 'px', top: y - 120 + 'px' }); });
     const nev = D.el('', { left: '-80px', top: '-150px', width: '1400px', height: '1000px', background: 'radial-gradient(ellipse at 70% 50%, rgba(169,184,196,.32), rgba(169,184,196,.05) 70%)', pointerEvents: 'none' });
-    const prancheta = D.el('📋 conferir rótulos da extração<br>❓ versão dos números: tutoria', { left: '40px', top: '40px', width: '520px', font: '600 26px/34px var(--f)' }, 'a2d-card');
+    const prancheta = D.el('📋 conferir rótulos da extração', { left: '40px', top: '40px', width: '520px', font: '600 26px/34px var(--f)' }, 'a2d-card');
     return {
       id: 'neblina', prova: 'Cada limite tem um teste que o resolve.', passos, cam: () => ({ alvo: [0, 0, 0], elev: 30, azim: -4, dist: 700, fov: 30 }),
       seek(t) {

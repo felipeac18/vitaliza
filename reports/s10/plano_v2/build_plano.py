@@ -563,7 +563,7 @@ def secao(sid: str, num: str, curto: str, eyebrow: str, titulo: str, edai: str, 
 
 
 def capa() -> str:
-    r = "roi_v2.sensibilidade_v2"
+    r = "roi_v2"
     c = "experimentos_v2.cronograma"
     fim = V(f"{c}[7].semana") or 40
     # a rota da marca é o calendário: pino coral na largada, anel na decisão final; cada marco na sua semana real
@@ -604,7 +604,7 @@ def capa() -> str:
   <div class="sv">{rota}</div>
   <div class="cv-map"><div><b>{LK("board")}</b>decide: a tese, a objeção e o pedido</div><div class="on"><b>Este Plano</b>executa: quem recebe o quê, quando e como medimos</div><div><b>{LK("excel", "Modelo de ROI")}</b>faz a conta: fórmulas vivas, cenários e checks (Excel)</div></div>
   <div class="cv-meta"><b>Grupo 12</b> · Felipe Cordeiro · Luca Gatti · João Henrique Leão · Allan Serapião · MBA em IA e Dados, Inteli · dez/2026 · carteira de 30/09/2026, {RN("politica_v2.carteira.resumo.n")} pagantes</div>
-  <p class="cv-ver">Versão dos números: enunciado + dados entregues (CAC de {RB(r + ".kpi_cac_base")}; CRM de {RB("roi_v2.orcamento.orcamento_mes_brl")} por mês). Com a régua do “case v2” da Aula 7 (LTV de {RB(r + ".ltv_v2_brl")}, CAC de {RB(r + ".kpi_cac_v2")}), o corte do cupom iria a {RD(r + ".t_star_v2")}, dentro da faixa: a decisão não muda. Passe o mouse num número para ver a chave no results.json; <span class="h">H</span> marca hipótese do grupo.</p>
+  <p class="cv-ver">Números do enunciado e dos dados entregues (CAC de {RB(r + ".kpi_cac_brl")}; CRM de {RB("roi_v2.orcamento.orcamento_mes_brl")} por mês). Passe o mouse num número para ver a chave no results.json; <span class="h">H</span> marca hipótese do grupo.</p>
 </header>"""
 
 
@@ -615,7 +615,7 @@ def s1():
         (RN("threshold.cupom.clientes_ciclo"), f"acima de t* = {RD('threshold.cupom.t_operacional')} entram no teste do cupom", f"{RN(r + '.cupons')} recebem o cupom (E1, 50/50)"),
         (RN("politica_v2.silencio.canonico"), "anuais parados ficam em silêncio", "o contato faz esse grupo sair mais"),
         (RB("roi_v2.lucro_mes_liquido_revisao_mlops_brl", True), "de lucro por mês em regime, depois da equipe", f"{RB('roi_v2.regime.lucro_mes_brl', True)} antes − {der(lambda a, b: a + b, ["roi_v2.payback_projeto.premissas.revisao_humana_mes_brl", "roi_v2.payback_projeto.premissas.mlops_mes_brl"], lambda v: brl_txt(v, True))} de equipe · ROI do ciclo {RX('roi_v2.regime.roi_lucro_sobre_custo_total')}"),
-        (RB("roi_v2.ciclo.custo_por_retido_caixa_brl", False, 0), "de custo de caixa por retido", f"CAC: {RB('roi_v2.sensibilidade_v2.kpi_cac_base')}"),
+        (RB("roi_v2.ciclo.custo_por_retido_caixa_brl", False, 0), "de custo de caixa por retido", f"CAC: {RB('roi_v2.kpi_cac_brl')}"),
     ]
     cls = ["v", "", "c", "s", ""]
     th = "".join(f'<div class="tile {k}"><div class="te">{b}</div><div class="tn">{"<mark>" + a + "</mark>" if k == "s" else a}</div><div class="ts">{c}</div></div>'
@@ -1044,7 +1044,7 @@ def s7():
  <tr><td>Lucro por mês em regime, antes da equipe</td>{cl("lucro_mes_regime_brl", lambda k: RB(k, True))}</tr>
  <tr class="hl"><td><b>Lucro por mês depois da equipe</b> <small>(− {der(lambda a, b: a + b, ["roi_v2.payback_projeto.premissas.revisao_humana_mes_brl", "roi_v2.payback_projeto.premissas.mlops_mes_brl"], lambda v: brl_txt(v, True))}/mês de revisão humana e MLOps {H(True)})</small></td>{cl("lucro_mes_regime_brl", lambda k: der(lambda a, b, c: a - b - c, [k, "roi_v2.payback_projeto.premissas.revisao_humana_mes_brl", "roi_v2.payback_projeto.premissas.mlops_mes_brl"], lambda v: brl_txt(v, True)))}</tr>
  <tr><td>ROI do ciclo (lucro ÷ custo total, com IA e fadiga)</td>{cl("roi_lucro_sobre_custo_total", lambda k: RX(k, 1))}</tr>
- <tr><td>Custo de caixa por retido (CAC {RB("roi_v2.sensibilidade_v2.kpi_cac_base")})</td>{cl("custo_por_retido_caixa_brl", lambda k: RB(k, False, 0))}</tr>
+ <tr><td>Custo de caixa por retido (CAC {RB("roi_v2.kpi_cac_brl")})</td>{cl("custo_por_retido_caixa_brl", lambda k: RB(k, False, 0))}</tr>
  <tr><td>Payback do ciclo (sem implantação)</td>{cl("payback_ciclo_meses", lambda k: _fmt(k, lambda v: f"mês {fnum(v)}"))}</tr>
  <tr><td>Payback do projeto (implantação + revisão humana + MLOps {H(True)})</td><td class='r'>{pb_proj("pessimista_com_custos")}</td><td class='r'>{pb_proj("com_implantacao_revisao_mlops")}</td><td class='r'>—</td></tr>
 </tbody></table>

@@ -38,7 +38,7 @@ Versão de capa (8 palavras): *Agir antes, gastar onde se paga, calar quem acord
 
 ---
 
-## 2. Board Deck (capa + 6 slides + apêndice A–F)
+## 2. Board Deck (capa + 6 slides + apêndice A–E)
 
 Palco 16:9 (1920×1080), PDF primário. Por slide: no máximo 1 visual principal + 1 bloco lateral + rodapé. Corpo ≥ 22 px no palco. Jargão proibido no corpo (π, φ, Holm, IPW, Platt, SHAP): vai para nota ou apêndice.
 
@@ -69,7 +69,7 @@ Palco 16:9 (1920×1080), PDF primário. Por slide: no máximo 1 visual principal
   - Por que agora: Strava lançou personalização (Athlete Intelligence, out/2024) e comprou o Runna (abr/2025) (enunciado p.2)
 - **Pergunta que fecha o slide:** *Onde gastar os R$ 40 mil/mês do CRM: reagir no cancelamento (A) ou prever e agir antes (B)?*
 - **Rodapé (fonte):** Dados da Vitaliza, corte 30/09/2026 · `results.json`: base.*, churn.*, mercado.* · nb 03_churn ({{nb.s1}}).
-- **Rodapé de versão (obrigatório):** *Versão dos números: enunciado + dados entregues (14.753 pagantes em 30/09/2026; churn 6,6%; CAC R$ 118; CRM R$ 40 mil/mês). A régua da Aula 7 cita o "case v2" (≈ 28 mil; 10,2%; CAC R$ 142; LTV R$ 287), que não se reproduz com os dados; {{sens_v2.frase}} (Anexo E). results.json de {{versao.data}}.* (A frase "a decisão não muda" só entra depois do cálculo de `sens_v2`; ressalva Fable 1.)
+- **Rodapé de base (obrigatório):** *Base: enunciado + dados entregues (14.753 pagantes em 30/09/2026; churn 6,6%; CAC R$ 118; CRM R$ 40 mil/mês). results.json de {{versao.data}}.*
 - **Nota do apresentador:** "O churn subiu um ponto em 2026, puxado pelo mensal. Repor cada saída custa R$ 118; reter custa centavos. O problema é onde a saída acontece: 2 em cada 3 pela loja, onde a Vitaliza só recebe o aviso depois. Esta é a pergunta do deck."
 - **Checklist:** N10 (slide 1), N12 (nota de versão v2), N13 (KPIs visuais, pouco texto), T4 (número com origem).
 
@@ -133,7 +133,7 @@ Palco 16:9 (1920×1080), PDF primário. Por slide: no máximo 1 visual principal
 - **Layout (pedido no topo; régua e critério no meio; marcos embaixo):**
   1. **Faixa do pedido (topo, caixa de destaque):**
      > **O Conselho aprova:** (1) até **R$ {{pedido.teto_mes_brl}}/mês** do orçamento de CRM de R$ 40 mil (custo esperado **R$ {{pedido.custo_esperado_mes_brl}}**; IA incluída), por **10 semanas**, no máximo R$ {{pedido.teto_10sem_brl}}; (2) o **silêncio deliberado** para {{cortes.fora.n_quietos}} (549) anuais parados e **10% de holdout permanente** (custo de oportunidade {{roi_s10.custo_holdout_brl}} (4,4 mil): o preço de medir); (3) a **regra do gate da semana 10**: *escalar* se o grupo tratado sair menos que o holdout com IC80% unilateral > 0 e custo por retido < CAC; *ajustar* (subir o corte do cupom) se o resgate passar de {{kpis_s10.r_gatilho}}; *parar* o desafio no estrato se o efeito for ≤ 0.
-     Referência: hoje a reserva é R$ 39,98 mil (`politica.carteira_30_09.estresse_caixa_brl`), quase toda para cupons com resgate de 100%. Com cupom só acima do corte, a reserva cai para ≈ R$ 9 mil e o custo esperado para ≈ R$ 5 mil por mês †. **O pedido real fica em ~1/4 do CRM.** Se o gate passar, o ano custa no máximo {{pedido.ano_brl}} (≤ 12 × teto; contraponto aos "R$ 600 mil" do case v2).
+     Referência: hoje a reserva é R$ 39,98 mil (`politica.carteira_30_09.estresse_caixa_brl`), quase toda para cupons com resgate de 100%. Com cupom só acima do corte, a reserva cai para ≈ R$ 9 mil e o custo esperado para ≈ R$ 5 mil por mês †. **O pedido real fica em ~1/4 do CRM.** Se o gate passar, o ano custa no máximo {{pedido.ano_brl}} (≤ 12 × teto).
   2. **Faixa central esquerda · "Um score, três cortes" (visual principal):** régua horizontal do score 0 → 1 (SVG), com 3 marcadores e, abaixo de cada um, clientes/mês, precisão, recall e custo do erro:
 
 | Corte | Regra | Clientes | Precisão / recall | Custo do falso positivo | Qual erro pesa |
@@ -207,16 +207,15 @@ Palco 16:9 (1920×1080), PDF primário. Por slide: no máximo 1 visual principal
 
 ---
 
-### Apêndice (A–F)
+### Apêndice (A–E)
 
 | Anexo | Título-conclusão | Conteúdo | Fonte / dono | Checklist |
 |---|---|---|---|---|
-| **A · Diário de decisões** | Oito decisões, uma mudada depois da Aula 7 | 5–8 entradas datadas: decisão, alternativas descartadas, **quem defendeu cada uma ({{diario.quem}}: preencher pelo grupo, não inventar)**, evidência. Sugestão: (1) **24/11: corte no pico → "um score, três cortes"** (mudada após a Aula 7); (2) desafio como padrão no mensal mesmo sem significância após correção (decisão 29); (3) silêncio para o anual parado (decisão 30); (4) LightGBM em vez de LLM zero-shot para o score (36); (5) holdout 10% permanente; (6) números do enunciado × case v2 (D-S10-1); (7) gerador de texto com guardrails e verificador (44–46); (8) CS como teste, não camada (D-S10-3) | `decisoes.md`, PLANO_S10 | N12 |
+| **A · Diário de decisões** | Sete decisões, uma mudada depois da Aula 7 | 5–7 entradas datadas: decisão, alternativas descartadas, **quem defendeu cada uma ({{diario.quem}}: preencher pelo grupo, não inventar)**, evidência. Sugestão: (1) **24/11: corte no pico → "um score, três cortes"** (mudada após a Aula 7); (2) desafio como padrão no mensal mesmo sem significância após correção (decisão 29); (3) silêncio para o anual parado (decisão 30); (4) LightGBM em vez de LLM zero-shot para o score (36); (5) holdout 10% permanente; (6) gerador de texto com guardrails e verificador (44–46); (7) CS como teste, não camada (D-S10-3) | `decisoes.md`, PLANO_S10 | N12 |
 | **B · Registro de uso de IA** | A IA redigiu e comparou; o grupo decidiu segmento, corte e premissas | Por uso: ferramenta, para quê, trecho proposto, mantido/mudado/descartado e motivo (Claude: código, análise, revisão; GPT-6 Luna: mensagens; Jev: verificação; Gemini: juiz cego; LLMs do torneio: perderam para o LightGBM) | `outputs/custos_api.jsonl`, `decisoes.md` | N12 |
 | **C · Três clientes reais** | O mesmo score leva a três decisões diferentes | Cartão por cliente: ID, plano, persona/segmento, score e percentil, top-3 fatores (em linguagem de negócio), corte (dentro/fora), ação, canal, mensagem. C1 u_0ef1b183 (0,589; cupom/E1) · C2 u_003a5b4f (0,245; só desafio) · C3 u_0055bddd (0,44; silêncio) · nota: u_0f288fdf (0,016; abaixo da cobertura) | {{clientes.*}} (1.1b) | N10, N12 |
 | **D · A mensagem do app** | O prompt carrega segmento, score e variáveis; a mensagem não cita nenhum deles | Captura da Ficha (C1): prompt montado + texto + guardrails aprovados + custo | {{app.captura_c1}} (1.8) | N7, N12 |
-| **E · Versão dos números** | Com os números do case v2, {{sens_v2.frase}} | Tabela enunciado × v2 (pagantes, churn, LTV, CAC, LTV/CAC); efeito de cada um sobre t*, valor da onda e custo por retido × CAC; o que não se reproduz (27.901; 10,2%) | {{sens_v2.*}} (1.1a) | N12 |
-| **F · Mudanças desde o Artefato 1** | Do retrato ao plano: cinco mudanças | (1) churn histórico do grupo → risco atual do modelo; (2) 4 personas → 4 personas × fase de tempo de casa, somando a base; (3) corte no pico → 3 cortes; (4) CS como camada → teste; (5) rótulos unificados com o app (Rotina firme 10.805; anual parado 609 = universo, 549 = fora do holdout) | `plano_s10.*`, S5 | N12 |
+| **E · Mudanças desde o Artefato 1** | Do retrato ao plano: cinco mudanças | (1) churn histórico do grupo → risco atual do modelo; (2) 4 personas → 4 personas × fase de tempo de casa, somando a base; (3) corte no pico → 3 cortes; (4) CS como camada → teste; (5) rótulos unificados com o app (Rotina firme 10.805; anual parado 609 = universo, 549 = fora do holdout) | `plano_s10.*`, S5 | N12 |
 
 ---
 
@@ -382,8 +381,7 @@ Regra: **repete-se o número, nunca a explicação.** "Explica" = único lugar c
 | Governança de dados, LGPD, ética | Plano p.10 + Model card | Deck s.6 ("por que esses quatro") |
 | Cronograma de 10 semanas | Plano p.11 | Deck s.4 (4 marcos) |
 | Arquitetura e escala | Tecnologia T7 | README |
-| Versão dos números (enunciado × v2) | Deck Anexo E | Deck s.1 (rodapé); LEIA-ME |
-| Mudanças desde o Artefato 1 | Deck Anexo F | Deck s.2 (1 linha) |
+| Mudanças desde o Artefato 1 | Deck Anexo E | Deck s.2 (1 linha) |
 
 ---
 
@@ -411,7 +409,6 @@ Regra: **repete-se o número, nunca a explicação.** "Explica" = único lugar c
 | `pedido.{teto_mes_brl,custo_esperado_mes_brl,teto_10sem_brl,ano_brl}` | o pedido em R$ | reserva ≈ 9 mil †; esperado ≈ 5 mil † (hoje 39,98 mil / 9,7 mil) |
 | `kpis_s10.{saidas_evitadas,custo_por_retido_brl,r_meta,r_gatilho}` | metas e gatilhos | 398; 49 †; 16,4%; — |
 | `exp_s10.e1.{n_por_braco_onda,mde_pp_onda,ondas_80pct,ic_resgate_pp}`, E2, E3, holdout | poder e ondas | ≈ 148 †; ≈ 15,5 p.p. †; ≈ 9 †; ± 6 p.p. †; E2 3,5; E3 9,9; holdout P1 3,7 p.p. |
-| `sens_v2.{t_star,valor_onda_brl,custo_por_retido_vs_cac,decisao_muda,frase}` | sensibilidade com LTV 287 / CAC 142 / churn 10,2% (só onde a fórmula usa) | — |
 | `seg_board.{perdendo,rotina,chegando,companhia,pausa}.{n,pct,p_P1,p_P2,valor_em_risco,quadrante}`, `seg_board.p_base` | cartões MECE do Slide 2 (soma 14.753), um só universo | 863 / 10.805 / ≤ 5.138 / 777 / 2.308; p̂ base ≈ 12% † |
 
 **1.1b · Validação e leitura crítica**

@@ -99,17 +99,14 @@ variantes = {"mensal_por_canal": {k: {"ltv_brl": v, "ltv_cac": v / cac} for k, v
              "mensal_ponderado_carteira_P1": {"ltv_brl": float(d.loc[d["publico"].eq("P1"), "LTV"].mean())},
              "carteira_P1_P2_mix_de_planos": {"ltv_brl": float(d.loc[d["publico"].isin(["P1", "P2"]), "LTV"].mean())},
              "anual_mix": {"ltv_brl": TH["ltv"]["anual_mix_brl"]},
-             "mensal_com_churn_de_2025": {"ltv_brl": float(pv.ltv(["mensal"], [None], dict(c, churn_pos_retencao_k=K_2025))[0])},
-             "case_v2": {"ltv_brl": R["roi_v2"]["sensibilidade_v2"]["ltv_v2_brl"], "cac_brl": R["roi_v2"]["sensibilidade_v2"]["cac_v2_brl"]}}
+             "mensal_com_churn_de_2025": {"ltv_brl": float(pv.ltv(["mensal"], [None], dict(c, churn_pos_retencao_k=K_2025))[0])}}
 for k, v in variantes.items():
     if "ltv_brl" in v:
         v["ltv_cac"] = v["ltv_brl"] / v.get("cac_brl", cac)
 ltv = {"manchete_brl": ltv_man, "cac_brl": cac, "ltv_cac": ltv_man / cac,
        "definicao": "LTV de 12 meses do mensal, mix de canais da base, líquido de taxa e de R$ 4,20/mês, sem φ",
        "variantes": variantes,
-       "frase": (f"LTV de 12 meses do mensal: {brl(ltv_man)}; contra o CAC de {brl(cac)}, LTV/CAC = {sc(ltv_man / cac, 1)}. "
-                 f"No case v2 da Aula 7, {brl(variantes['case_v2']['ltv_brl'])} ÷ {brl(variantes['case_v2']['cac_brl'])} = "
-                 f"{sc(variantes['case_v2']['ltv_cac'], 1)}."),
+       "frase": f"LTV de 12 meses do mensal: {brl(ltv_man)}; contra o CAC de {brl(cac)}, LTV/CAC = {sc(ltv_man / cac, 1)}.",
        "nota": "R$ 274 não é uma variante desta conta (a mais próxima é o mensal com o churn de 2025); não usar"}
 print(ltv["frase"], {k: round(v["ltv_brl"], 1) for k, v in variantes.items() if "ltv_brl" in v})
 
