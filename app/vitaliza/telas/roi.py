@@ -110,14 +110,16 @@ def vista(D):
     roi, P = R["roi_v2"], R["politica_v2"]
     onda, dim, orc, ia = roi["ciclo"], roi["dimensionamento"], roi["orcamento"], roi["ia"]
     rg = roi.get("regime") or {}
+    pp = roi["payback_projeto"]
     cen = roi["cenarios"]["base"]
     cus = R["genai"]["custo"]
     kp = grade_kpis(
         kpi("Lucro por mês, em regime", brl_mil(rg["lucro_mes_brl"]), f'cenário base; o ciclo de 60 dias (carteira inteira) rende {brl_mil(onda["lucro_ciclo_brl"])}; pessimista {brl_mil(roi["cenarios"]["pessimista"]["lucro_ciclo_brl"])} por ciclo', True) if "lucro_mes_brl" in rg
         else kpi("Lucro do ciclo de 60 dias", brl_mil(onda["lucro_ciclo_brl"]), f'depois de {brl_mil(onda["custo_total_brl"])} de custo total', True),
         kpi("ROI", f'{dec(onda["roi_lucro_sobre_custo_total"], 1)}×', "lucro ÷ custo total (caixa + IA + fadiga), uma base só"),
-        kpi("Payback do ciclo", pl(roi["payback_ciclo_meses"], "mês", "meses"), f'no pessimista: {pl(roi["cenarios"]["pessimista"]["payback_ciclo_meses"], "mês", "meses")}'),
-        kpi("Custo por retido", brl(onda["custo_por_retido_caixa_brl"], 2), f'contra o CAC de {brl(next(k["gatilho"] for k in roi["kpis"] if k["kpi"].startswith("Custo por retido")))}: reter custa uma fração de adquirir'))
+        kpi("Payback do projeto", pl(pp["com_implantacao_revisao_mlops"]["payback_meses"], "mês", "meses") if pp["com_implantacao_revisao_mlops"]["payback_meses"] else "não se paga",
+            f'com implantação, revisão humana e MLOps; sem esses custos, {pl(pp["sem_custos_extras"]["payback_meses"], "mês", "meses")}. O ciclo sozinho se paga em {pl(roi["payback_ciclo_meses"], "mês", "meses")}'),
+        kpi("Custo por retido", brl(onda["custo_por_retido_caixa_brl"], 2), f'só caixa; com a fadiga, {brl(onda["custo_por_retido_total_brl"], 2)}. O CAC é {brl(next(k["gatilho"] for k in roi["kpis"] if k["kpi"].startswith("Custo por retido")))}: reter custa uma fração de adquirir'))
     linhas = [[G.humanizar(x["kpi"]), _fmt_kpi(x["valor_esperado"], x["unidade"]), _fmt_kpi(x["meta"], x["unidade"]), _fmt_kpi(x["gatilho"], x["unidade"]), x["frequencia"], G.humanizar(x["gatilho_regra"])] for x in roi["kpis"]]
     tab = tabela(["KPI", "Esperado", "Meta", "Gatilho", "Quando se lê", "O que fazer se cruzar o gatilho"], linhas, ["", "num", "num", "num", "", ""])
     g2 = R.get("genai_v2")

@@ -72,6 +72,13 @@ def vista(D, painel):
     itens = [("Cadência:", regra["cadencia"]), ("Cobertura:", regra["cobertura"]), ("Cupom:", regra["cupom"]), ("Canais escassos:", regra["canais"]),
              ("Renovação desligada:", regra["R"]), ("Sem contato:", fora)]
     regras = "".join(f'<li><b>{t}</b> {G.humanizar(v)}</li>' for t, v in itens)
+    e5, lesao = R["experimentos_v2"]["e5"], R["politica_v2"]["oferta_pausa_lesao"]
+    res_e5 = res.get("e5", {})
+    extras = (cartao("O texto também é testado", f'<p class="vz-lead">{G.humanizar(e5["hipotese"][0].upper() + e5["hipotese"][1:])}. Metade da cobertura recebe o texto da IA '
+                     f'({num(res_e5.get("E5-IA", 0))}) e metade o texto-padrão ({num(res_e5.get("E5-template", 0))}); decide a adesão ao desafio em 14 dias, com a saída em 60 dias como guarda '
+                     f'(efeito de referência {e5["efeito_referencia"]}).</p>', "vz-bloco", rotulo="Teste E5 · conteúdo da mensagem")
+              + cartao("Pausa da assinatura (opção de autoatendimento)", f'<p class="vz-lead">Para quem pede a pausa e declara o motivo, no topo do mensal ({num(lesao["n_ciclo_referencia"])} clientes por ciclo). '
+                       f'O post sobre lesão <b>não</b> é usado para escolher quem recebe nada: saiu do score. {G.humanizar(lesao["status"][0].upper() + lesao["status"][1:])}.</p>', "vz-bloco", rotulo="Fora do ROI até haver teste"))
     return mo.vstack([
         mo.Html(pergunta(1, "Quem recebe o quê neste ciclo?",
                          f'Um score por assinante e três cortes decidem {num(k["n"])} pessoas: quem recebe o desafio, quem entra no teste do cupom e quem fica em silêncio. '
@@ -81,6 +88,7 @@ def vista(D, painel):
                 + cartao("Tetos e orçamento do ciclo", medidores, "vz-bloco",
                          rotulo=f'{res["unidade"]} · reserva {pct(res["fracao_orcamento_reservada_mes"], 0)} do orçamento mensal; o orçamento é teto, não meta')
                 + cartao("Cada público tem uma decisão e um motivo", tab, "vz-bloco", rotulo="Quem recebe o quê")
+                + extras
                 + cartao("A regra em seis linhas", f'<ul class="vz-regras">{regras}</ul>', "vz-bloco", rotulo="Política v2")
                 + fonte("Fonte: política v2 sobre o score de produção de 30/09 (notebook 17; chaves politica_v2.* e threshold.*). "
                         "Passe o mouse nos termos sublinhados para ver o nome técnico. Os testes têm leitura aos 60 dias.")),

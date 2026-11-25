@@ -33,8 +33,8 @@ Sem `OPENROUTER_API_KEY` o botão "Gerar ao vivo" roda em **modo demo**: não ch
 US$ 0,50 por dia (log em `app/custos_app.jsonl`). Docker (igual ao Space): `docker build -t vitaliza-app . && docker run -p 7860:7860 vitaliza-app`.
 
 ## Dados (`app/data/`, gerados por `tools/export_app_data.py`; nenhum número é digitado no app)
-**Reprodutibilidade:** `app/data/` soma 5,7 MB (3,8 MB de parquet, 0,7 MB do widget 3D) e fica **versionado** (o `.gitignore` abre exceção para `app/data/`), então quem clonar roda
-`marimo run app/app.py` e os testes do app sem o data room (eles rodam no CI; `marimo` e `anywidget` estão no `requirements.txt` da raiz). `VITALIZA_2D=1` força o painel 2D no lugar da régua 3D.
+**Reprodutibilidade:** `app/data/` (5,7 MB; 3,8 MB de parquet, 0,7 MB do widget 3D) são dados derivados do case e ficam **fora do git**: quem clonar roda `python tools/export_app_data.py`
+(precisa do `outputs/`), e o Space recebe a pasta por upload. Sem `app/data/`, os testes do app são pulados. `VITALIZA_2D=1` força o painel 2D no lugar da régua 3D.
 
 `results_app.json` (recorte do `outputs/results.json`: politica_v2, threshold, validacao, clientes, roi_v2, genai...), `grade_cortes.json` (grade
 do slider, calculada da dobra de 31/07 com as funções do notebook 17 e conferida contra `threshold.matriz_confusao_t_star`), `carteira_app.parquet`
