@@ -734,31 +734,34 @@
       "kpi": "Uplift da política",
       "definicao": "saída em 60 dias do holdout elegível − da cobertura (P1 + P2)",
       "valor_esperado": 0.035177896481507216,
-      "meta": 0.035177896481507216,
-      "gatilho": 0.025715881324413867,
+      "meta": 0.025721391230964785,
+      "gatilho": 0.008573797076988262,
       "unidade": "fração (p.p./100)",
+      "criterio_meta": "valor do KPI no cenário em que o ciclo ainda rende ROI ≥ 2× (uplift a 73% do esperado)",
       "frequencia": "a cada ciclo (leitura aos 60 dias)",
       "fonte": "experimentos_v2.holdout",
-      "gatilho_regra": "abaixo do MDE de um ciclo por 2 leituras seguidas → rever oferta e canal"
+      "gatilho_regra": "abaixo do uplift que zera o lucro do ciclo por 2 leituras → parar e rever oferta e canal"
     },
     {
       "kpi": "Retenção em 60 dias da cobertura",
       "definicao": "1 − saída dos contatados em 60 dias",
       "valor_esperado": 0.923168973106554,
-      "meta": 0.923168973106554,
-      "gatilho": 0.8894269709594618,
+      "meta": 0.9140984642819138,
+      "gatilho": 0.8976508020669458,
       "unidade": "fração",
+      "criterio_meta": "valor do KPI no cenário em que o ciclo ainda rende ROI ≥ 2× (uplift a 73% do esperado)",
       "frequencia": "a cada ciclo",
       "fonte": "roi_v2.ciclo",
-      "gatilho_regra": "igual ou pior que sem contato (holdout) → parar e rever"
+      "gatilho_regra": "na retenção que zera o lucro do ciclo → parar e rever"
     },
     {
       "kpi": "Payback do ciclo",
       "definicao": "primeiro mês com o caixa acumulado de UM ciclo ≥ 0 (sem implantação nem MLOps)",
       "valor_esperado": 1,
-      "meta": 1,
+      "meta": 2,
       "gatilho": 4,
       "unidade": "meses",
+      "criterio_meta": "valor do KPI no cenário em que o ciclo ainda rende ROI ≥ 2× (uplift a 73% do esperado); no mínimo 1 mês de folga sobre o esperado",
       "frequencia": "mensal (caixa realizado)",
       "fonte": "roi_v2.cenarios",
       "gatilho_regra": "no payback do pessimista ou pior → rever custo de canal e cupom"
@@ -767,9 +770,10 @@
       "kpi": "Payback do projeto",
       "definicao": "meses até o caixa em regime pagar implantação, revisão e MLOps [H]",
       "valor_esperado": 8,
-      "meta": 8,
+      "meta": 11,
       "gatilho": 12,
       "unidade": "meses",
+      "criterio_meta": "valor do KPI no cenário em que o ciclo ainda rende ROI ≥ 2× (uplift a 73% do esperado)",
       "frequencia": "mensal",
       "fonte": "roi_v2.payback_projeto; gatilho [H]",
       "gatilho_regra": "sem payback em 12 meses → rever escopo da implantação (no pessimista o projeto não se paga em 36)"
@@ -778,9 +782,10 @@
       "kpi": "Custo por retido incremental (caixa)",
       "definicao": "custo de CAIXA do ciclo ÷ retidos persistentes (saídas evitadas × φ)",
       "valor_esperado": 25.199117777710622,
-      "meta": 25.199117777710622,
+      "meta": 34.46360846696559,
       "gatilho": 118.0,
       "unidade": "R$",
+      "criterio_meta": "valor do KPI no cenário em que o ciclo ainda rende ROI ≥ 2× (uplift a 73% do esperado)",
       "frequencia": "a cada leitura do holdout",
       "fonte": "roi_v2.ciclo; enunciado (CAC R$ 118)",
       "gatilho_regra": "≥ CAC: reter custaria mais que adquirir → cortar o canal mais caro"
@@ -789,9 +794,10 @@
       "kpi": "Custo por retido incremental (com fadiga)",
       "definicao": "custo de caixa + fadiga [H] ÷ retidos persistentes",
       "valor_esperado": 57.173382640689326,
-      "meta": 57.173382640689326,
+      "meta": 78.19325626564606,
       "gatilho": 118.0,
       "unidade": "R$",
+      "criterio_meta": "valor do KPI no cenário em que o ciclo ainda rende ROI ≥ 2× (uplift a 73% do esperado)",
       "frequencia": "a cada leitura do holdout",
       "fonte": "roi_v2.ciclo",
       "gatilho_regra": "≥ CAC → reduzir a frequência de contato"
@@ -800,9 +806,10 @@
       "kpi": "Precisão do cupom (topo do mensal acima de t*)",
       "definicao": "saída em 60 dias do braço A do E1 ÷ (1 − u do desafio)",
       "valor_esperado": 0.4369853738678963,
-      "meta": 0.4369853738678963,
+      "meta": 0.45429324443310004,
       "gatilho": 0.3028621629554,
       "unidade": "fração",
+      "criterio_meta": "precisão em que o cupom paga o resgate com 50% de folga (1,5 × break-even): só aí o cupom escala",
       "frequencia": "a cada ciclo",
       "fonte": "threshold.cupom.precisoes; validacao.precisao_cupom (manchete)",
       "gatilho_regra": "abaixo do break-even por 2 ciclos → subir o percentil do cupom ou recalibrar"
@@ -811,9 +818,10 @@
       "kpi": "Resgate do cupom r̂",
       "definicao": "cupons usados na 1ª cobrança ÷ cupons enviados (E1-B)",
       "valor_esperado": 0.1644585253456221,
-      "meta": 0.1644585253456221,
+      "meta": 0.1581929096779749,
       "gatilho": 0.3289170506912442,
       "unidade": "fração",
+      "criterio_meta": "resgate máximo em que o cupom, na precisão esperada, ainda paga o resgate com 50% de folga",
       "frequencia": "primeira metade e depois mensal",
       "fonte": "premissas.resgate_r",
       "gatilho_regra": "acima de 2 × clique → recalcular t*"
@@ -825,17 +833,31 @@
       "meta": 0.002,
       "gatilho": 0.005,
       "unidade": "fração",
+      "criterio_meta": "[H] sem linha de base: a primeira metade do ciclo 1 calibra o alvo",
       "frequencia": "diário",
       "fonte": "[H] alvo e gatilho até haver linha de base; E4 e guardrails medem",
       "gatilho_regra": "acima do gatilho em um dia → pausar o envio e rever texto e frequência"
     },
     {
+      "kpi": "Mensagens que caem no template seguro",
+      "definicao": "mensagens do lote que reprovam duas vezes nos guardrails ÷ mensagens do lote",
+      "valor_esperado": 0.17325581395348838,
+      "meta": 0.1,
+      "gatilho": 0.25,
+      "unidade": "fração",
+      "criterio_meta": "[H] alvo para estender a GenAI a toda a cobertura (E5): no máximo 1 em 10 mensagens no template",
+      "frequencia": "a cada lote",
+      "fonte": "genai_v2.taxa_template",
+      "gatilho_regra": "acima do gatilho → pausar o lote e rever briefing, gancho e guardrails"
+    },
+    {
       "kpi": "Uso do orçamento",
       "definicao": "reserva do mês em regime ÷ R$ 40 mil",
       "valor_esperado": 0.11338449999999999,
-      "meta": 0.11338449999999999,
+      "meta": 0.17712474999999997,
       "gatilho": 1.0,
       "unidade": "fração",
+      "criterio_meta": "uso do orçamento se o cupom escalar para todo o topo do mensal (E1 adotado)",
       "frequencia": "mensal",
       "fonte": "roi_v2.orcamento",
       "gatilho_regra": "reserva acima do teto: o braço cupom encolhe antes do sorteio"
@@ -3969,5 +3991,13 @@
     },
     "leitura": "payback do PROJETO em regime (metade da carteira por mês), com e sem implantação, revisão e MLOps"
   },
-  "lucro_mes_liquido_revisao_mlops_brl": 12978.702530487513
+  "lucro_mes_liquido_revisao_mlops_brl": 12978.702530487513,
+  "kpis_regra": {
+    "meta": "alvo para ESCALAR, com critério escrito em cada linha (em geral: ROI do ciclo ≥ 2×)",
+    "esperado": "valor do cenário base",
+    "gatilho": "valor que dispara a ação escrita em gatilho_regra",
+    "roi_escala": 2.0,
+    "fracao_do_uplift_na_meta": 0.7311804798927175,
+    "fracao_do_uplift_que_zera_o_lucro": 0.24372682663090586
+  }
 }

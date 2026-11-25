@@ -73,7 +73,7 @@ python tools/gerar_model_card.py           # docs/MODEL_CARD.md
 python tools/exportar_notebooks_html.py    # reports/s10/notebooks_html/
 python tools/gerar_readme.py               # este arquivo
 marimo run app/app.py                      # app local (sem chave de API, entra em modo demo)
-PYTHONPATH=src python -m pytest -q tests   # 338 testes
+PYTHONPATH=src python -m pytest -q tests   # 339 testes
 ```
 
 Sem o data room, os testes que leem dados brutos são pulados e o restante roda (a CI do GitHub faz exatamente isso). As chamadas de LLM usam a chave do OpenRouter lida por `src/vitaliza/llm.py`; sem chave, os notebooks leem as respostas em cache e não gastam.
@@ -84,7 +84,7 @@ Sem o data room, os testes que leem dados brutos são pulados e o restante roda 
 |---|---|
 | `src/vitaliza/` | Pacote: leitura e limpeza, status as-of, features, modelo, validação, política v2, ROI, mensagens e guardrails |
 | `notebooks/` | Notebooks de análise (`.py` com células `# %%` e `.ipynb` executado); 17 a 19 são o núcleo de decisão da entrega final |
-| `tests/` | 338 testes: vazamento, política, ROI, validação, guardrails, app e model card |
+| `tests/` | 339 testes: vazamento, política, ROI, validação, guardrails, app e model card |
 | `tools/` | Geradores (model card, README, Excel, premissas, export do app) e utilitários |
 | `app/` | App Marimo (Docker, Hugging Face Space) com `app/data/` só de agregados |
 | `palco/` | Board Deck e apresentação de Tecnologia (HTML autocontido, números lidos do `results.json`) |
@@ -95,7 +95,7 @@ Sem o data room, os testes que leem dados brutos são pulados e o restante roda 
 
 ## Decisões
 
-Cada escolha de método, premissa ou escopo está registrada com motivo em [`decisoes.md`](decisoes.md) (115 decisões). As mais recentes tratam da cadência de 60 dias, da tese honesta da v2 (o score soma pouco sobre a regra de estrato), da retirada da lesão do score por LGPD e do desafiante que não entrou.
+Cada escolha de método, premissa ou escopo está registrada com motivo em [`decisoes.md`](decisoes.md) (117 decisões). As mais recentes tratam da cadência de 60 dias, da tese honesta da v2 (o score soma pouco sobre a regra de estrato), da retirada da lesão do score por LGPD e do desafiante que não entrou.
 
 ## Privacidade, LGPD e uso de IA
 

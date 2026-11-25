@@ -146,6 +146,7 @@
 | `validacao.custo_lgpd_sem_lesao` | ΔAUC de tirar a lesão do score | model card |
 | `drivers.*` | drivers testáveis hoje (Estúdio, Ciclista, Corredor de prova): teste, efeito, IC, veredito, natureza | Plano |
 | `genai_v2.regeracao_gancho` | regeração dirigida pelo guardrail do gancho do segmento | model card, app |
+| `roi_v2.kpis[*].criterio_meta`, `roi_v2.kpis_regra` | meta = alvo para ESCALAR com critério escrito (em geral ROI do ciclo ≥ 2×), distinta do esperado e do gatilho; inclui o KPI de mensagens que caem no template (pausa o lote) | Deck s5–s6, Plano, app |
 
 ## Chaves obrigatórias (conferidas pelo teste)
 ```chaves-obrigatorias
@@ -239,6 +240,7 @@ roi_v2.payback_ciclo_meses
 roi_v2.janela_51_60
 roi_v2.phi_anual
 roi_v2.payback_projeto
+roi_v2.kpis_regra
 roi_v2.fluxo_caixa
 roi_v2.bootstrap
 roi_v2.sensibilidade
@@ -255,7 +257,7 @@ roi_v2.carteira_agregada
   `perda_fn_liquida_brl`, `custo_fp_brl`, `lucro_esperado_brl`, `risco`.
 - `payoff.matriz[*]`: `corte`, `estado`, `payoff_brl`.
 - `experimentos_v2.gates[*]`: `teste`, `decisao`, `adotar_se`, `abandonar_se`, `reavaliacao`, `ciclos_para_concluir`, `semana_conclusao`.
-- `roi_v2.kpis[*]`: `kpi`, `definicao`, `valor_esperado`, `meta`, `gatilho`, `unidade`, `frequencia`, `fonte`.
+- `roi_v2.kpis[*]`: `kpi`, `definicao`, `valor_esperado`, `meta` (alvo para escalar), `criterio_meta`, `gatilho`, `gatilho_regra`, `unidade`, `frequencia`, `fonte`.
 
 ## Ressalvas que todo consumidor repete (sem reexplicar)
 - **Calibração:** o Platt de produção foi ajustado no mesmo controle de 31/07 que serve de dobra; a precisão acima de

@@ -239,7 +239,9 @@ def test_contexto_modelo_so_comportamento_e_jargao_bloqueado():
              "fator2_var": "tendencia", "direcao2": "aumenta risco",
              "fator3_var": "recusas_pagto_90d", "direcao3": "aumenta risco"}
     ctx = M.contexto_modelo(linha)
-    assert [f["fator"] for f in ctx["fatores_comportamento"]] == ["tendência de treino"]
+    assert [f["fator"] for f in ctx["fatores_comportamento_e_momento"]] == ["tendência de treino"]
+    assert "fatores_comportamento" not in ctx  # rótulo honesto (decisão 116): o bloco inclui o momento da assinatura
+    assert M.FATORES_COMPORTAMENTO is M.FATORES_COMPORTAMENTO_E_MOMENTO and "tempo_casa_meses" in M.FATORES_COMPORTAMENTO_E_MOMENTO
     assert ctx["faixa_risco"] == "alta" and "NUNCA" in ctx["uso"]
     for frase in ["{nome}, sua faixa de risco é alta. Desafio do mês!", "{nome}, você está no tercil alto: desafio!",
                   "{nome}, os fatores de tendência pedem o desafio do mês."]:

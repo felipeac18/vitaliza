@@ -12,7 +12,7 @@ Fluxo por cliente (a regra π já decidiu SE contatar, a OFERTA e o CANAL; aqui 
 6. Duas versões por cliente (`gerar_versoes`): canal da π e canal alternativo (e-mail ↔ WhatsApp).
 7. Ligação do CS (`ligacao_cs`): roteiro em JSON (abertura, 3 pontos, fechamento), até 600 caracteres, sem emoji.
 8. Contexto do modelo preditivo no prompt (`contexto_modelo`): segmento, persona, faixa de risco (tercil de p no
-   público) e os 2–3 fatores SHAP de comportamento, marcados "NUNCA citar no texto"; o guardrail de jargão bloqueia.
+   público) e os 2–3 fatores SHAP de comportamento e do momento da assinatura, marcados "NUNCA citar no texto"; o guardrail de jargão bloqueia.
 
 Emojis (pedido do Felipe, 02/11): até 2 no push, no WhatsApp e no corpo do e-mail; 0 no assunto e no roteiro de CS;
 só os da lista de permitidos (movimento e conquista). O README da marca proíbe ícones em emoji no DESIGN GRÁFICO
@@ -227,13 +227,16 @@ def fatos(linha) -> dict:
 
 
 # Contexto do modelo preditivo: entra no prompt para orientar o tom, NUNCA no texto (guardrail de jargão bloqueia).
-FATORES_COMPORTAMENTO = {
+# Rótulo honesto (banca de Tecnologia, decisão 116): o bloco junta comportamento E o momento da assinatura (tempo de casa
+# e meses como assinante são calendário, não comportamento). O conteúdo não mudou; o nome antigo fica como apelido.
+FATORES_COMPORTAMENTO_E_MOMENTO = {
     "dias_ativos_mes": "dias ativos por mês", "dias_ult_mes_taxa": "dias ativos no último mês",
     "tendencia": "tendência de treino", "minutos_mes": "minutos de treino por mês", "treinos_3m": "treinos em 3 meses",
     "pct_ar_livre": "parcela de treinos ao ar livre", "pct_companhia": "parcela de treinos em companhia",
     "treinos_companhia_3m": "treinos em companhia", "zero_treino_2m": "sem treino em 2 meses",
     "sessoes_app_mes": "sessões no app por mês", "conexoes": "amigos conectados", "posts_3m": "posts na rede",
     "tempo_casa_meses": "tempo de casa", "meses_assinante_3m": "meses como assinante"}
+FATORES_COMPORTAMENTO = FATORES_COMPORTAMENTO_E_MOMENTO  # apelido (app e versões anteriores)
 
 
 def faixas_risco(df: pd.DataFrame, col_p: str = "p_churn", col_grupo: str = "publico") -> pd.Series:
@@ -289,7 +292,8 @@ def _segmento_v3(linha) -> tuple[str | None, str | None]:
 
 
 def contexto_modelo(linha) -> dict:
-    """Payload do preditivo que vai ao LLM (e é mostrado no app). Só fatores de comportamento: pagamento, lesão,
+    """Payload do preditivo que vai ao LLM (e é mostrado no app). Só fatores de comportamento e do momento da assinatura
+    (tempo de casa, meses como assinante): pagamento, lesão,
     evento pessoal e canal de cobrança ficam de fora. Com a segmentação v3 (decisões 78 e 82), leva também o
     segmento do cliente e o gancho do segmento, como contexto que nunca pode ser citado.
     A chave `segmento` continua sendo a fila (P1, P2, R), como nas mensagens pré-geradas."""
@@ -307,10 +311,10 @@ def contexto_modelo(linha) -> dict:
     fatores = []
     for i in (1, 2, 3):
         var = _get(linha, f"fator{i}_var") or _get(linha, f"fator{i}")
-        if var in FATORES_COMPORTAMENTO:
-            fatores.append({"fator": FATORES_COMPORTAMENTO[var], "direcao": _get(linha, f"direcao{i}")})
+        if var in FATORES_COMPORTAMENTO_E_MOMENTO:
+            fatores.append({"fator": FATORES_COMPORTAMENTO_E_MOMENTO[var], "direcao": _get(linha, f"direcao{i}")})
     return {"segmento": _get(linha, "fila") or _get(linha, "publico"), "persona": _get(linha, "persona"),
-            **extra, "faixa_risco": _get(linha, "faixa_risco"), "fatores_comportamento": fatores[:3],
+            **extra, "faixa_risco": _get(linha, "faixa_risco"), "fatores_comportamento_e_momento": fatores[:3],
             "uso": ("contexto para escolher o foco e o tom: NUNCA citar no texto (nem risco, nem faixa, nem fatores, "
                     "nem o nome do segmento, nem o nome da fase de tempo de casa)" if extra else
                     "contexto para escolher o foco e o tom: NUNCA citar no texto (nem risco, nem faixa, nem fatores)")}

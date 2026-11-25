@@ -30,8 +30,11 @@ def termo(chave: str, rotulo: str | None = None) -> str:
 
 
 def humanizar(texto: str) -> str:
-    """Troca cada termo técnico do texto por uma palavra simples com tooltip. Não mexe em texto que já é HTML de atributo."""
-    return _PADRAO.sub(lambda m: termo(m.group(1)), texto)
+    """Troca cada termo técnico do texto por uma palavra simples com tooltip (uma passada só: não aninha dicas)."""
+    texto = re.sub(r"\(t\* da fórmula\)", "(o da fórmula)", texto)
+    texto = _PADRAO.sub(lambda m: termo(m.group(1)), texto)
+    # "acima de t*" virou "acima de corte do cupom": concorda a preposição
+    return re.sub(r"\b(acima|abaixo) de (<abbr[^>]*>corte do cupom</abbr>)", r"\1 do \2", texto)
 
 
 EXPERIMENTOS = {

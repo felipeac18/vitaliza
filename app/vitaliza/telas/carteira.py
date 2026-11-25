@@ -22,7 +22,7 @@ def _decisoes(D):
     g = c.assign(sub_=sub).groupby(["fila", "acao", "sub_"], observed=True).size().reset_index(name="n")
     ctx = {"cobertura": G.termo("p*_cob"), "t": G.termo("t*"), "h": G.termo("holdout"), "e4": G.termo("E4"), "d30": G.termo("decisão 30")}
     rot = {
-        ("contatar", ""): ("Contatar", "ok", "desafio por e-mail e push; no mensal, quem passa do {t} entra no teste do cupom"),
+        ("contatar", ""): ("Contatar", "ok", "desafio por e-mail e push; quem passa do {t} entra no teste do cupom"),
         ("holdout", ""): ("Grupo de comparação", "", "10% fica sem contato de propósito: é com ele que se mede o efeito da política ({h})"),
         ("não contatar", "parado"): ("Sem contato", "warn", "mensal parado (sem treinar há 2 meses): o contato não o move ({d30})"),
         ("não contatar", "abaixo"): ("Sem contato", "warn", "score abaixo do {cobertura}: errar custa mais do que acertar"),
@@ -37,6 +37,8 @@ def _decisoes(D):
             rot_, tom = "Contatar", "ok"
         else:
             rot_, tom, txt = rot[(r.acao, r.sub_)]
+        if r.fila == "P2" and r.acao == "contatar":  # o anual não entra no teste do cupom
+            txt = "desafio por e-mail e push (o desafio reduziu o desligamento do anual em agosto)"
         out.append([_FILA.get(r.fila, r.fila) if r.fila != "deixar quieto" else _FILA["deixar quieto"], chip(rot_, tom), f"<b>{num(r.n)}</b>", pct(r.n / len(c), 1), txt.format(**ctx)])
     return out
 
@@ -78,7 +80,7 @@ def vista(D, painel):
                      f'({num(res_e5.get("E5-IA", 0))}) e metade o texto-padrão ({num(res_e5.get("E5-template", 0))}); decide a adesão ao desafio em 14 dias, com a saída em 60 dias como guarda '
                      f'(efeito de referência {e5["efeito_referencia"]}).</p>', "vz-bloco", rotulo="Teste E5 · conteúdo da mensagem")
               + cartao("Pausa da assinatura (opção de autoatendimento)", f'<p class="vz-lead">Para quem pede a pausa e declara o motivo, no topo do mensal ({num(lesao["n_ciclo_referencia"])} clientes por ciclo). '
-                       f'O post sobre lesão <b>não</b> é usado para escolher quem recebe nada: saiu do score. {G.humanizar(lesao["status"][0].upper() + lesao["status"][1:])}.</p>', "vz-bloco", rotulo="Fora do ROI até haver teste"))
+                       f'{G.humanizar(lesao["status"][0].upper() + lesao["status"][1:])}.</p>', "vz-bloco", rotulo="Fora do ROI até haver teste"))
     return mo.vstack([
         mo.Html(pergunta(1, "Quem recebe o quê neste ciclo?",
                          f'Um score por assinante e três cortes decidem {num(k["n"])} pessoas: quem recebe o desafio, quem entra no teste do cupom e quem fica em silêncio. '

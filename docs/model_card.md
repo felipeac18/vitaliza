@@ -218,16 +218,17 @@ A taxa de saída foi de 16,4% para 11,9% em quatro meses. O score de 30/09 é um
 
 | KPI | Meta | Gatilho | O que fazer no gatilho |
 | --- | --- | --- | --- |
-| Uplift da política | 3,5% | 2,6% | abaixo do MDE de um ciclo por 2 leituras seguidas → rever oferta e canal |
-| Retenção em 60 dias da cobertura | 92,3% | 88,9% | igual ou pior que sem contato (holdout) → parar e rever |
-| Payback do ciclo | 1 meses | 4 meses | no payback do pessimista ou pior → rever custo de canal e cupom |
-| Payback do projeto | 8 meses | 12 meses | sem payback em 12 meses → rever escopo da implantação (no pessimista o projeto não se paga em 36) |
-| Custo por retido incremental (caixa) | R$ 25 | R$ 118 | ≥ CAC: reter custaria mais que adquirir → cortar o canal mais caro |
-| Custo por retido incremental (com fadiga) | R$ 57 | R$ 118 | ≥ CAC → reduzir a frequência de contato |
-| Precisão do cupom (topo do mensal acima de t*) | 43,7% | 30,3% | abaixo do break-even por 2 ciclos → subir o percentil do cupom ou recalibrar |
-| Resgate do cupom r̂ | 16,4% | 32,9% | acima de 2 × clique → recalcular t* |
+| Uplift da política | 2,6% | 0,86% | abaixo do uplift que zera o lucro do ciclo por 2 leituras → parar e rever oferta e canal |
+| Retenção em 60 dias da cobertura | 91,4% | 89,8% | na retenção que zera o lucro do ciclo → parar e rever |
+| Payback do ciclo | 2 meses | 4 meses | no payback do pessimista ou pior → rever custo de canal e cupom |
+| Payback do projeto | 11 meses | 12 meses | sem payback em 12 meses → rever escopo da implantação (no pessimista o projeto não se paga em 36) |
+| Custo por retido incremental (caixa) | R$ 34 | R$ 118 | ≥ CAC: reter custaria mais que adquirir → cortar o canal mais caro |
+| Custo por retido incremental (com fadiga) | R$ 78 | R$ 118 | ≥ CAC → reduzir a frequência de contato |
+| Precisão do cupom (topo do mensal acima de t*) | 45,4% | 30,3% | abaixo do break-even por 2 ciclos → subir o percentil do cupom ou recalibrar |
+| Resgate do cupom r̂ | 15,8% | 32,9% | acima de 2 × clique → recalcular t* |
 | Descadastro por envio (fadiga) | 0,20% | 0,50% | acima do gatilho em um dia → pausar o envio e rever texto e frequência |
-| Uso do orçamento | 11,3% | 100,0% | reserva acima do teto: o braço cupom encolhe antes do sorteio |
+| Mensagens que caem no template seguro | 10,0% | 25,0% | acima do gatilho → pausar o lote e rever briefing, gancho e guardrails |
+| Uso do orçamento | 17,7% | 100,0% | reserva acima do teto: o braço cupom encolhe antes do sorteio |
 
 Também: AUC no holdout a cada 2 meses (abaixo de 0,653, retreinar [H]); calibração (viés acima de 2,0 p.p. ou deriva acima de 3,0 p.p., refazer o Platt); PSI > 0,2 no top-10 SHAP [H].
 
@@ -235,4 +236,4 @@ Também: AUC no holdout a cada 2 meses (abaixo de 0,653, retreinar [H]); calibra
 
 ## Rastreabilidade
 
-Gerado em 25/11/2026 por `tools/gerar_model_card.py` a partir de 194 chaves de `outputs/results.json` (`validacao` 82; `threshold` 27; `genai_v2` 18; `desafiante` 11; `roi_v2` 11; `experimentos_v2` 8; `politica_v2` 7; `backtest` 6; `base` 5; `drivers` 4; `torneio_risco` 4; `campanha` 3; `extracao_torneio` 3; `treino_final` 3; `genai` 1; `texto` 1). Lista completa em `docs/MODEL_CARD_chaves.json`.
+Gerado em 25/11/2026 por `tools/gerar_model_card.py` a partir de 195 chaves de `outputs/results.json` (`validacao` 82; `threshold` 27; `genai_v2` 18; `roi_v2` 12; `desafiante` 11; `experimentos_v2` 8; `politica_v2` 7; `backtest` 6; `base` 5; `drivers` 4; `torneio_risco` 4; `campanha` 3; `extracao_torneio` 3; `treino_final` 3; `genai` 1; `texto` 1). Lista completa em `docs/MODEL_CARD_chaves.json`.

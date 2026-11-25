@@ -2,7 +2,7 @@
 import marimo as mo
 
 from vitaliza import glossario as G
-from vitaliza.componentes import cartao, fonte, frase_precisao, pergunta, tabela
+from vitaliza.componentes import cartao, fonte, pergunta, tabela
 from vitaliza.formatos import brl, dec, num, pct
 
 _CRITERIOS = [("Laplace", "laplace", "média entre todos os cenários: escolhe o corte com melhor resultado médio"),
@@ -29,12 +29,8 @@ def vista(D, painel):
                  ["", "num", "num", "num", "num", "num", "num", "num"]).replace('class="vz-t"', 'class="vz-t compacta"')
     crit = pay["criterios"]
     chips = "".join(f'<span class="vz-chip {"ok" if abs(crit[k]["escolha"] - cup["t_operacional"]) < 1e-9 else ""}" title="{dica}">{n}: {dec(crit[k]["escolha"])}</span>' for n, k, dica in _CRITERIOS)
-    fp, ganho, be = cup["custo_falso_positivo_brl"], cup["ganho_extra_acerto_brl"], cup["precisao_break_even"]
-    explica = (f'<p class="vz-lead">O desafio por e-mail e push custa centavos, então cobrir quase todo mundo compensa. O cupom é diferente: o resgate de <b>{brl(fp, 2)}</b> é pago em '
-               f'<b>todo</b> cupom, inclusive no de quem acerta, e o acerto só rende <b>{brl(ganho, 2)}</b> a mais que o desafio. Por isso há um corte interior.</p>'
-               f'<div class="vz-callout"><b>Ponto de equilíbrio de {pct(be)}:</b> o cupom só se paga se pelo menos {pct(be, 0)} de quem o recebe sairia de verdade '
-               f'(resgate {brl(fp, 2)} ÷ ganho extra {brl(ganho, 2)} ≈ {pct(fp / ganho, 0)}, ajustado pelo valor de reter de cada cliente). A fórmula dá o corte {G.termo("t*", "t*")} = {dec(cup["t_star_formula"], 3)}; '
-               f'operamos em {dec(cup["t_operacional"])}.</div><p class="vz-lead" style="margin-top:10px">{frase_precisao(R)}</p>')
+    explica = (f'<p class="vz-lead">O desafio por e-mail e push custa centavos, então cobrir quase todo mundo compensa. O cupom custa mais e precisa de um corte alto: '
+               f'a fórmula dá o corte {G.termo("t*", "t*")} = {dec(cup["t_star_formula"], 3)} e operamos em {dec(cup["t_operacional"])}.</p>')
     return mo.vstack([
         mo.Html(pergunta(3, "Onde cortar o cupom?", "Mova o corte e veja o trade-off: mais precisão e menos cobertura de quem sairia, ou o contrário. O lucro mostra onde parar.")),
         painel,

@@ -329,6 +329,9 @@ def test_revisao_da_banca_gravada():
     oa = th["oferta_anual"]  # oferta anual: efeito extra negativo, sem break-even, excluída
     assert oa["du_rel_extra_sobre_desafio"] < 0 and oa["break_even_p"] is None and oa["decisao"] == "excluída"
     assert all(k["meta"] != k["gatilho"] for k in r2["kpis"]), "meta e gatilho não podem ser iguais"
+    assert all(k["meta"] != k["valor_esperado"] for k in r2["kpis"] if k["valor_esperado"] is not None), "meta = alvo de escala"
+    assert all(k.get("criterio_meta") for k in r2["kpis"]) and "roi_escala" in r2["kpis_regra"]
+    assert any("template" in k["kpi"] for k in r2["kpis"])
     si = pv2["silencio"]
     assert si["canonico"] + si["no_holdout"] == si["com_holdout"] == RES["politica_v2"]["carteira"]["resumo"]["deixar_quieto"] + si["no_holdout"]
     assert {"teste_01_08_controle", "esperada_carteira_30_09"} <= set(th["cupom"]["precisoes"])

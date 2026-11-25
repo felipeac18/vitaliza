@@ -1275,48 +1275,78 @@ print(f"Payback do projeto: {pp['sem_custos_extras']['payback_meses']} mês(es) 
       f"({brl(REVISAO_MES)}/mês) e MLOps ({brl(MLOPS_MES)}/mês); pessimista {pp['pessimista_com_custos']['payback_meses']}.")
 PREC_ESPERADA = float(P1.loc[acima_op, "p"].mean())
 DESC_META, DESC_GAT = 0.002, 0.005                           # [H] descadastro por envio: alvo e ação
+# meta = alvo para ESCALAR (decisão 117): o valor do KPI no cenário em que o ciclo ainda rende ROI ≥ 2× (benefício
+# reduzido até lá); esperado = base; gatilho = ação (lucro do ciclo zerado, CAC, break-even ou teto)
+ROI_ESCALA = 2.0
+B_, C_ = ciclo["beneficio_incremental_brl"], ciclo["custo_total_brl"]
+F_ESCALA, F_ZERO = (ROI_ESCALA + 1) * C_ / B_, C_ / B_
+c_esc = dict(c, fator_janela=F_ESCALA)
+ciclo_esc = roi.pnl_v2(g, c_esc, ia["total_brl"])
+assert abs(ciclo_esc["roi_lucro_sobre_custo_total"] - ROI_ESCALA) < 1e-6
+pb_esc = roi.payback_v2(g, c_esc, ia["total_brl"])
+pp_esc = roi.payback_projeto(roi.fluxo_caixa_v2(g, c_esc, ia["total_brl"])["caixa"].to_numpy(), IMPLANTACAO, REVISAO_MES + MLOPS_MES)
+reten = lambda f: 1 - (ciclo["saidas_sem_contato_60d"] - f * ciclo["saidas_evitadas_60d"]) / ciclo["n_contatados"]  # noqa: E731
+n_braco_a = int(cart["e1"].eq("E1-A").sum())
+uso_escala = (res_cart["custo_reservado_mes_brl"] + n_braco_a * c["custo_cupom_mensal"] / MPC) / c["orcamento_crm_mes"]
+_rr = json.loads((io.REPO / "outputs" / "results.json").read_text(encoding="utf-8"))
+tx_template = _rr.get("genai_v2", {}).get("taxa_template")
+TPL_META, TPL_GAT = 0.10, 0.25                                # [H] mensagens que caem no template seguro: alvo e pausa
+CRIT_ROI = f"valor do KPI no cenário em que o ciclo ainda rende ROI ≥ {sc(ROI_ESCALA, 0)}× (uplift a {pct(F_ESCALA, 0)} do esperado)"
 kpis = [
     {"kpi": "Uplift da política", "definicao": "saída em 60 dias do holdout elegível − da cobertura (P1 + P2)",
-     "valor_esperado": delta_h, "meta": delta_h, "gatilho": hold["mde_pp_1_ciclo"] / 100, "unidade": "fração (p.p./100)",
-     "frequencia": "a cada ciclo (leitura aos 60 dias)", "fonte": "experimentos_v2.holdout",
-     "gatilho_regra": "abaixo do MDE de um ciclo por 2 leituras seguidas → rever oferta e canal"},
+     "valor_esperado": delta_h, "meta": F_ESCALA * delta_h, "gatilho": F_ZERO * delta_h, "unidade": "fração (p.p./100)",
+     "criterio_meta": CRIT_ROI, "frequencia": "a cada ciclo (leitura aos 60 dias)", "fonte": "experimentos_v2.holdout",
+     "gatilho_regra": "abaixo do uplift que zera o lucro do ciclo por 2 leituras → parar e rever oferta e canal"},
     {"kpi": "Retenção em 60 dias da cobertura", "definicao": "1 − saída dos contatados em 60 dias",
-     "valor_esperado": 1 - (ciclo["saidas_sem_contato_60d"] - ciclo["saidas_evitadas_60d"]) / ciclo["n_contatados"],
-     "meta": 1 - (ciclo["saidas_sem_contato_60d"] - ciclo["saidas_evitadas_60d"]) / ciclo["n_contatados"],
-     "gatilho": 1 - ciclo["saidas_sem_contato_60d"] / ciclo["n_contatados"], "unidade": "fração",
-     "frequencia": "a cada ciclo", "fonte": "roi_v2.ciclo", "gatilho_regra": "igual ou pior que sem contato (holdout) → parar e rever"},
+     "valor_esperado": reten(1.0), "meta": reten(F_ESCALA), "gatilho": reten(F_ZERO), "unidade": "fração",
+     "criterio_meta": CRIT_ROI, "frequencia": "a cada ciclo", "fonte": "roi_v2.ciclo",
+     "gatilho_regra": "na retenção que zera o lucro do ciclo → parar e rever"},
     {"kpi": "Payback do ciclo", "definicao": "primeiro mês com o caixa acumulado de UM ciclo ≥ 0 (sem implantação nem MLOps)",
-     "valor_esperado": cen["base"]["payback_ciclo_meses"], "meta": cen["base"]["payback_ciclo_meses"],
-     "gatilho": cen["pessimista"]["payback_ciclo_meses"], "unidade": "meses", "frequencia": "mensal (caixa realizado)",
-     "fonte": "roi_v2.cenarios", "gatilho_regra": "no payback do pessimista ou pior → rever custo de canal e cupom"},
+     "valor_esperado": cen["base"]["payback_ciclo_meses"], "meta": max(pb_esc, cen["base"]["payback_ciclo_meses"] + 1),
+     "gatilho": cen["pessimista"]["payback_ciclo_meses"], "unidade": "meses",
+     "criterio_meta": CRIT_ROI + "; no mínimo 1 mês de folga sobre o esperado",
+     "frequencia": "mensal (caixa realizado)", "fonte": "roi_v2.cenarios", "gatilho_regra": "no payback do pessimista ou pior → rever custo de canal e cupom"},
     {"kpi": "Payback do projeto", "definicao": "meses até o caixa em regime pagar implantação, revisão e MLOps [H]",
-     "valor_esperado": pp["com_implantacao_revisao_mlops"]["payback_meses"],
-     "meta": pp["com_implantacao_revisao_mlops"]["payback_meses"], "gatilho": 12,
-     "unidade": "meses", "frequencia": "mensal", "fonte": "roi_v2.payback_projeto; gatilho [H]",
+     "valor_esperado": pp["com_implantacao_revisao_mlops"]["payback_meses"], "meta": pp_esc["payback_meses"], "gatilho": 12,
+     "unidade": "meses", "criterio_meta": CRIT_ROI, "frequencia": "mensal", "fonte": "roi_v2.payback_projeto; gatilho [H]",
      "gatilho_regra": "sem payback em 12 meses → rever escopo da implantação (no pessimista o projeto não se paga em 36)"},
     {"kpi": "Custo por retido incremental (caixa)", "definicao": "custo de CAIXA do ciclo ÷ retidos persistentes (saídas evitadas × φ)",
-     "valor_esperado": ciclo["custo_por_retido_caixa_brl"], "meta": ciclo["custo_por_retido_caixa_brl"], "gatilho": c["cac"],
-     "unidade": "R$", "frequencia": "a cada leitura do holdout", "fonte": "roi_v2.ciclo; enunciado (CAC R$ 118)",
+     "valor_esperado": ciclo["custo_por_retido_caixa_brl"], "meta": ciclo_esc["custo_por_retido_caixa_brl"], "gatilho": c["cac"],
+     "unidade": "R$", "criterio_meta": CRIT_ROI, "frequencia": "a cada leitura do holdout", "fonte": "roi_v2.ciclo; enunciado (CAC R$ 118)",
      "gatilho_regra": "≥ CAC: reter custaria mais que adquirir → cortar o canal mais caro"},
     {"kpi": "Custo por retido incremental (com fadiga)", "definicao": "custo de caixa + fadiga [H] ÷ retidos persistentes",
-     "valor_esperado": ciclo["custo_por_retido_total_brl"], "meta": ciclo["custo_por_retido_total_brl"], "gatilho": c["cac"],
-     "unidade": "R$", "frequencia": "a cada leitura do holdout", "fonte": "roi_v2.ciclo",
+     "valor_esperado": ciclo["custo_por_retido_total_brl"], "meta": ciclo_esc["custo_por_retido_total_brl"], "gatilho": c["cac"],
+     "unidade": "R$", "criterio_meta": CRIT_ROI, "frequencia": "a cada leitura do holdout", "fonte": "roi_v2.ciclo",
      "gatilho_regra": "≥ CAC → reduzir a frequência de contato"},
     {"kpi": "Precisão do cupom (topo do mensal acima de t*)", "definicao": "saída em 60 dias do braço A do E1 ÷ (1 − u do desafio)",
-     "valor_esperado": PREC_ESPERADA, "meta": PREC_ESPERADA, "gatilho": PREC_BE, "unidade": "fração",
+     "valor_esperado": PREC_ESPERADA, "meta": 1.5 * PREC_BE, "gatilho": PREC_BE, "unidade": "fração",
+     "criterio_meta": "precisão em que o cupom paga o resgate com 50% de folga (1,5 × break-even): só aí o cupom escala",
      "frequencia": "a cada ciclo", "fonte": "threshold.cupom.precisoes; validacao.precisao_cupom (manchete)",
      "gatilho_regra": "abaixo do break-even por 2 ciclos → subir o percentil do cupom ou recalibrar"},
     {"kpi": "Resgate do cupom r̂", "definicao": "cupons usados na 1ª cobrança ÷ cupons enviados (E1-B)",
-     "valor_esperado": c["resgate_r"], "meta": c["resgate_r"], "gatilho": 2 * c["resgate_r"], "unidade": "fração",
+     "valor_esperado": c["resgate_r"], "meta": PREC_ESPERADA * DU * V_ACIMA / (1.5 * c["custo_cupom_mensal"]),
+     "gatilho": 2 * c["resgate_r"], "unidade": "fração",
+     "criterio_meta": "resgate máximo em que o cupom, na precisão esperada, ainda paga o resgate com 50% de folga",
      "frequencia": "primeira metade e depois mensal", "fonte": "premissas.resgate_r", "gatilho_regra": "acima de 2 × clique → recalcular t*"},
     {"kpi": "Descadastro por envio (fadiga)", "definicao": "descadastros ÷ e-mails enviados (cobertura e E4)",
      "valor_esperado": None, "meta": DESC_META, "gatilho": DESC_GAT, "unidade": "fração",
+     "criterio_meta": "[H] sem linha de base: a primeira metade do ciclo 1 calibra o alvo",
      "frequencia": "diário", "fonte": "[H] alvo e gatilho até haver linha de base; E4 e guardrails medem",
      "gatilho_regra": "acima do gatilho em um dia → pausar o envio e rever texto e frequência"},
+    {"kpi": "Mensagens que caem no template seguro", "definicao": "mensagens do lote que reprovam duas vezes nos guardrails ÷ mensagens do lote",
+     "valor_esperado": tx_template, "meta": TPL_META, "gatilho": TPL_GAT, "unidade": "fração",
+     "criterio_meta": "[H] alvo para estender a GenAI a toda a cobertura (E5): no máximo 1 em 10 mensagens no template",
+     "frequencia": "a cada lote", "fonte": "genai_v2.taxa_template",
+     "gatilho_regra": "acima do gatilho → pausar o lote e rever briefing, gancho e guardrails"},
     {"kpi": "Uso do orçamento", "definicao": "reserva do mês em regime ÷ R$ 40 mil", "valor_esperado": orc["fracao_reservada_mes"],
-     "meta": orc["fracao_reservada_mes"], "gatilho": 1.0, "unidade": "fração", "frequencia": "mensal",
-     "fonte": "roi_v2.orcamento", "gatilho_regra": "reserva acima do teto: o braço cupom encolhe antes do sorteio"}]
+     "meta": uso_escala, "gatilho": 1.0, "unidade": "fração",
+     "criterio_meta": "uso do orçamento se o cupom escalar para todo o topo do mensal (E1 adotado)",
+     "frequencia": "mensal", "fonte": "roi_v2.orcamento", "gatilho_regra": "reserva acima do teto: o braço cupom encolhe antes do sorteio"}]
 assert all(k["meta"] != k["gatilho"] for k in kpis), "meta e gatilho iguais"
+assert all(k["meta"] != k["valor_esperado"] for k in kpis if k["valor_esperado"] is not None), "meta igual ao esperado"
+kpis_regra = {"meta": "alvo para ESCALAR, com critério escrito em cada linha (em geral: ROI do ciclo ≥ 2×)",
+              "esperado": "valor do cenário base", "gatilho": "valor que dispara a ação escrita em gatilho_regra",
+              "roi_escala": ROI_ESCALA, "fracao_do_uplift_na_meta": F_ESCALA, "fracao_do_uplift_que_zera_o_lucro": F_ZERO}
 print(f"Problema: {num(saidas_mes)} saídas/mês ({num(saidas_60d)} em 60 dias). Um ciclo evita {num(ciclo['saidas_evitadas_60d'])} "
       f"saídas em 60 dias e retém {num(ciclo['retidos_persistentes'])} de forma persistente: {pct(dim['pct_churn_devolvido_60d'])} "
       f"das saídas de 60 dias da base. Orçamento: {pct(orc['fracao_reservada_mes'], 0)} reservado por mês.")
@@ -1458,7 +1488,7 @@ viz.record("roi_v2", {
     "fluxo_caixa_nota": "caixa sem a fadiga [H]; soma = lucro de caixa do ciclo",
     "bootstrap": boot, "sensibilidade": tornado, "janela_51_60": janela, "phi_anual": phi_anual,
     "sensibilidade_v2": sens_v2, "kpis": kpis, "dimensionamento": dim, "orcamento": orc,
-    "payback_projeto": payback_projeto, "lucro_mes_liquido_revisao_mlops_brl": lucro_mes_liquido,
+    "payback_projeto": payback_projeto, "lucro_mes_liquido_revisao_mlops_brl": lucro_mes_liquido, "kpis_regra": kpis_regra,
     "carteira_agregada": g.to_dict(orient="records"),
     "figuras": ["outputs/figures/17_tornado.svg", "outputs/figures/17_fluxo_caixa.svg"],
 })

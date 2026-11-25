@@ -39,7 +39,7 @@
   "custo_total_usd": 1.1341016000000002,
   "custo_por_mil_usd": 0.4395742635658915,
   "custo_por_mil_brl": 2.417658449612403,
-  "gasto_log_usd": 2.1277452950000106,
+  "gasto_log_usd": 2.165461195000011,
   "lat_p50_s": 4.5535,
   "guardrails_final": {
     "tamanho": 1.0,
@@ -105,5 +105,12 @@
     "pausa": 0.16901408450704225,
     "pedal": 0.0029069767441860465,
     "perdendo": 0.028985507246376812
+  },
+  "regeracao_pausa_nb16": {
+    "refeitas": 71,
+    "viraram_ia": 59,
+    "custo_usd": 0.0377,
+    "restam_com_gancho_velho": 0,
+    "teto_usd": 0.15
   }
 }

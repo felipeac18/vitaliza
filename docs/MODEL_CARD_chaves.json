@@ -2,7 +2,7 @@
  "gerado_por": "tools/gerar_model_card.py",
  "template": "docs/model_card_template.md",
  "fonte": "outputs/results.json",
- "n_chaves": 194,
+ "n_chaves": 195,
  "chaves": [
   "backtest.lgbm_n_arvores",
   "backtest.n_treino",
@@ -73,6 +73,7 @@
   "roi_v2.kpis",
   "roi_v2.kpis.0",
   "roi_v2.kpis.1",
+  "roi_v2.kpis.10",
   "roi_v2.kpis.2",
   "roi_v2.kpis.3",
   "roi_v2.kpis.4",

@@ -705,7 +705,7 @@ const W3 = (function () {
         ['rc', CORES.apagado, (x) => x & BIT.rc], ['r', CORES.apagado, (x) => x & BIT.r && !(x & BIT.rc)], ['pnc', CORES.apagado, (x) => x & BIT.pnc], ['nao', CORES.apagado, (x) => x & BIT.nao && !(x & BIT.pnc)]],
     };
     const hex = (c) => '#' + c.map((v) => Math.round(v * 255).toString(16).padStart(2, '0')).join('');
-    const legHTML = {}; for (const id in LEG) legHTML[id] = LEG[id].map(([g, c, p]) => `<div class="vzp-it"><i class="${g === 'silencio' ? 'anel' : ''}" style="--c:${hex(c)}"></i><span>${((TX.grupos_por_passo || {})[id] || {})[g] || (TX.grupos || {})[g] || g}</span><b>${fmt(conta(p))}</b></div>`).join('');
+    const legHTML = {}; for (const id in LEG) legHTML[id] = LEG[id].map(([g, c, p]) => `<div class="vzp-it"><i class="${g === 'silencio' ? 'anel' : ''}" style="--c:${hex(c)}"></i><span>${(['r', 'rc', 'pnc', 'nao'].includes(g) ? null : ((TX.grupos_por_passo || {})[id] || {})[g]) || (TX.grupos || {})[g] || g}</span><b>${fmt(conta(p))}</b></div>`).join('');
     const ancoras = [['mensal', X0 + 0.5 * ESC, 2, Z[0] + 10], ['anual', X0 + 0.5 * ESC, 2, Z[1] - 8], ['sem score', X0 - 50, 36, 0], ['score →', X0 + 0.62 * ESC, -2, Z[0] + 20]];
     lab.innerHTML = ancoras.map((a) => `<div class="vzp-rot on" data-a="${a[0]}">${a[0]}</div>`).join('');
     function rotular() {

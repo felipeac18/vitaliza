@@ -287,18 +287,19 @@ def fig_quadrante() -> str:
     ordem = sorted(range(len(lst)), key=lambda i: lst[i]["lift"])
     g = []
     fx = V("segmentos.regras.faixa_alto_lift") or 1.15
-    xm, ym = sx(fx), sy(media)
-    g.append(f'<rect x="{xm}" y="{mt}" width="{W - mr - xm}" height="{ym - mt}" fill="#FFF6DB"/>')
+    xm, ym, x1m = sx(fx), sy(media), sx(1.0)
+    g.append(f'<rect x="{xm}" y="{mt}" width="{W - mr - xm}" height="{Hh - mb - mt}" fill="#FDEEEA"/>')
     g.append(f'<rect x="{ml}" y="{mt}" width="{xm - ml}" height="{ym - mt}" fill="#EAF6F1"/>')
-    g.append(f'<rect x="{xm}" y="{ym}" width="{W - mr - xm}" height="{Hh - mb - ym}" fill="#FDEEEA"/>')
-    g.append(f'<rect x="{ml}" y="{ym}" width="{xm - ml}" height="{Hh - mb - ym}" fill="#F3F5F4"/>')
+    g.append(f'<rect x="{x1m}" y="{ym}" width="{xm - x1m}" height="{Hh - mb - ym}" fill="#FFF6DB"/>')
+    g.append(f'<rect x="{ml}" y="{ym}" width="{x1m - ml}" height="{Hh - mb - ym}" fill="#F3F5F4"/>')
+    g.append(f'<line x1="{x1m}" x2="{x1m}" y1="{ym}" y2="{Hh - mb}" stroke="{COR["muted"]}" stroke-dasharray="3 4"/>')
     ocup = []   # caixas ocupadas (x0, y0, x1, y1)
-    for txt, x, y, a in [("PRIORIZAR · intervir já", W - mr - 10, mt + 22, "end"),
-                         ("MANTER · desafio barato", ml + 10, ym - 10, "start"),
-                         ("PROTEGER · intervir", W - mr - 10, Hh - mb - 12, "end"),
-                         ("MONITORAR · desafio leve", ml + 10, Hh - mb - 12, "start")]:
+    for txt, x, y, a in [("PRIORIZAR · faixa alta: intervir já", W - mr - 10, mt + 22, "end"),
+                         ("PROTEGER · valor alto", ml + 10, ym - 10, "start"),
+                         ("MANTER", (x1m + xm) / 2 + 30, Hh - mb - 12, "middle"),
+                         ("MONITORAR", ml + 10, Hh - mb - 12, "start")]:
         w = len(txt) * 8.6
-        bx = x - w if a == "end" else x
+        bx = x - w if a == "end" else x - w / 2 if a == "middle" else x
         ocup.append((bx, y - 14, bx + w, y + 3))
         g.append(f'<text x="{x}" y="{y}" text-anchor="{a}" class="ql">{txt}</text>')
     for t in [0.8, 1.0, 1.2, 1.4, 1.6, 1.8]:
@@ -553,9 +554,9 @@ SEGS = ["perdendo", "corrida_prova", "corrida_longa", "pedal", "corrida_10k", "c
 
 # Quadrantes no vocabulário da Aula 7, coerentes com a decisão da célula. Risco "alto" = faixa alta do modelo
 # (lift ≥ segmentos.regras.faixa_alto_lift); valor "alto" = acima do valor médio por segmento.
-QUAD = {"Priorizar": ("Intervir já: desafio de retomada; cupom só acima de t*; topo da fila nos testes de canal", "#E3A400", "q-priorizar", "Intervir já"),
-        "Proteger": ("Intervir: desafio com o gancho do segmento; cupom só acima de t*", COR["risco"], "q-proteger", "Intervir"),
-        "Manter": ("Desafio barato por e-mail + push; vigiar fadiga no holdout", COR["ret"], "q-manter", "Desafio barato"),
+QUAD = {"Priorizar": ("Intervir já: desafio de retomada; cupom só acima de t*; topo da fila nos testes de canal", COR["risco"], "q-priorizar", "Intervir já"),
+        "Proteger": ("Proteger o valor: desafio com o gancho do segmento; cupom só acima de t*; vigiar fadiga", COR["ret"], "q-proteger", "Intervir barato"),
+        "Manter": ("Desafio padrão por e-mail + push", "#E3A400", "q-manter", "Desafio padrão"),
         "Monitorar": ("Desafio leve; observar no holdout antes de gastar mais", COR["neutro"], "q-monitorar", "Desafio leve"),
         "Não acordar": ("Silêncio para o anual parado; os ativos do segmento seguem a regra comum", COR["pulso"], "q-naoacordar", "Silêncio nos parados"),
         "A validar": ("Teste E4 no R ativo; deixar ir o R parado", COR["valor"], "q-validar", "Teste E4")}
@@ -566,13 +567,39 @@ def quadrante_de(sid):
         return "Não acordar"
     s = D["segmentos"]["lista"][seg_idx(sid)]
     media = D["segmentos"]["valor_em_risco_total_brl"] / D["segmentos"]["n_segmentos"]
-    alto_r = s["lift"] >= D["segmentos"]["regras"]["faixa_alto_lift"]
-    alto_v = s["valor_em_risco_brl"] >= media
-    return ("Priorizar" if alto_r and alto_v else "Proteger" if alto_r else "Manter" if alto_v else "Monitorar")
+    # risco manda: a faixa alta do modelo é Priorizar qualquer que seja o valor; abaixo dela, o valor separa
+    # Proteger (valor alto) de Manter (risco ≥ média) e Monitorar (risco abaixo da média)
+    if s["lift"] >= D["segmentos"]["regras"]["faixa_alto_lift"]:
+        return "Priorizar"
+    if s["valor_em_risco_brl"] >= media:
+        return "Proteger"
+    return "Manter" if s["lift"] >= 1 else "Monitorar"
 
 
 def chip(q):
     return f"<span class='q {QUAD[q][2]}'>{q}</span>"
+
+
+def tabela_quadrantes() -> str:
+    lst = D["segmentos"]["lista"]
+    tot = V("segmentos.valor_em_risco_total_brl") or 1
+    grupos = {}
+    for sid in SEGS:
+        grupos.setdefault(quadrante_de(sid), []).append(sid)
+    linhas = []
+    for q in ["Priorizar", "Proteger", "Manter", "Monitorar", "Não acordar"]:
+        sids = grupos.get(q, [])
+        if not sids:
+            continue
+        ks_n = [SK(x, "n") for x in sids]
+        ks_v = [SK(x, "valor_em_risco_brl") for x in sids]
+        nomes = ", ".join(RT(SK(x, "segmento")) for x in sids)
+        n = der(lambda *a: sum(a), ks_n, fnum)
+        v = der(lambda *a: sum(a), ks_v, lambda x: brl_txt(x, True))
+        pv = der(lambda *a: sum(a) / tot, ks_v, lambda x: fnum(x * 100, 1) + "%")
+        linhas.append(f"<tr><td>{chip(q)}</td><td>{nomes}</td><td class='r'>{n}</td><td class='r'><b>{v}</b><br><small>{pv}</small></td><td>{QUAD[q][0]}</td></tr>")
+    return ("<table class='t sm'><thead><tr><th>Quadrante</th><th>Segmentos</th><th class='r'>Pagantes</th><th class='r'>R$ em risco<br>(% do total)</th><th>Decisão</th></tr></thead>"
+            f"<tbody>{''.join(linhas)}</tbody></table>")
 
 
 def s2():
@@ -596,6 +623,7 @@ def s2():
 {fig_quadrante()}
 
 
+{tabela_quadrantes()}
 <p class="note">Públicos: <b>P1</b> mensal ativo; <b>P2</b> anual com renovação ligada; <b>parado</b> = anual sem treino há 2 meses; <b>R</b> = renovação já desligada ({der(lambda a, b, c: a + b + c, ['politica_v2.carteira.resumo.por_fila_acao.R | contatar', 'politica_v2.carteira.resumo.por_fila_acao.R | deixar ir', 'politica_v2.carteira.resumo.por_fila_acao.R | holdout'], fnum)}; fora da matriz, {chip("A validar")} pelo E4). A oferta segue o público porque foi ele que reagiu diferente em agosto: desafio −{RPP("campanha.mensal_desafio.efeito")} no mensal, −{RPP("campanha.anual_ligado_ativo_desafio.efeito")} no anual ativo e <b>+{RPP("campanha.anual_ligado_parado_qualquer.efeito")}</b> no anual parado.</p>
 <p class="note"><b>Tempo de casa, o segundo eixo (muda o tom, nunca o incentivo):</b> {" · ".join(fases)}</p>"""
     secao("s2", "2", "Quem é alvo", "QUEM É ALVO",
@@ -1066,11 +1094,11 @@ table.t{width:100%;border-collapse:collapse;margin:8px 0 10px;font-size:14px;lin
 .t tr.hl td{background:#FFF6DA}.t.kpi .r{white-space:normal}.t.sm{font-size:14px}.t.sm td{padding:5px 7px}
 .t small{font-size:14px}
 .q{display:inline-block;font:700 14px/1 var(--sans);letter-spacing:.04em;text-transform:uppercase;padding:6px 9px;border-radius:999px;white-space:nowrap}
-.q-priorizar{background:#FFE7A3;color:#6B4A00}.q-proteger{background:#FBD6CC;color:#8A2A0E}.q-manter{background:#CFF3E5;color:#00573E}.q-monitorar{background:#E6EAED;color:#3A4955}.q-naoacordar{background:#FFE2DC;color:#9A1F0B;border:1.5px dashed #FF5A47}.q-validar{background:#DDE4FB;color:#23379A}
+.q-priorizar{background:#FBD6CC;color:#8A2A0E}.q-proteger{background:#CFF3E5;color:#00573E}.q-manter{background:#FFE7A3;color:#6B4A00}.q-monitorar{background:#E6EAED;color:#3A4955}.q-naoacordar{background:#FFE2DC;color:#9A1F0B;border:1.5px dashed #FF5A47}.q-validar{background:#DDE4FB;color:#23379A}
 /* cartões */
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
 .card{border:1px solid var(--line);border-radius:14px;padding:10px 12px 8px;background:#fff;border-top:5px solid var(--neutro)}
-.card.c-q-priorizar{border-top-color:#E3A400}.card.c-q-proteger{border-top-color:var(--risco)}.card.c-q-manter{border-top-color:var(--ret)}.card.c-q-naoacordar{border-top-color:var(--pulso)}.card.c-q-validar{border-top-color:var(--valor)}
+.card.c-q-priorizar{border-top-color:var(--risco)}.card.c-q-proteger{border-top-color:var(--ret)}.card.c-q-manter{border-top-color:#E3A400}.card.c-q-naoacordar{border-top-color:var(--pulso)}.card.c-q-validar{border-top-color:var(--valor)}
 .mail.pend{background:#FFF8E3;border-style:dashed}.res-ref{font-weight:700;color:var(--risco)}.res-inc{font-weight:700;color:#6B4A00}
 .card header{display:flex;justify-content:space-between;align-items:center;gap:10px}.card h3{margin:0;font-size:17px}
 .card .who{font-size:15.5px;color:var(--muted);margin:8px 0 6px;line-height:1.45}

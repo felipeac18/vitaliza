@@ -98,10 +98,7 @@ def textos_pelotao(D) -> dict:
 def pelotao(D, autoplay=False) -> anywidget.AnyWidget:
     """Painel da aba 1: usa o widget 3D do palco se `data/widget_carteira.mjs` existir; senão o 2D animado."""
     from vitaliza import palco
-    textos = textos_pelotao(D)
-    if palco.tem_3d():
-        # a régua 3D agrupa "renovação desligada" e "não contatar" num bloco só (1.312 = 442 + 795 + 56 + 19): o rótulo diz o que há nele
-        textos["grupos"]["r"] = "sem contato por outras regras (R parado ou controle, mensais parados, abaixo do corte)"
+    textos = textos_pelotao(D)  # a régua 3D e o painel 2D usam os mesmos grupos exclusivos e os mesmos rótulos
     return palco.carteira(D, Pelotao, Palco3D, autoplay=autoplay, dados=estado_pelotao(D.CART), textos=textos)
 
 
