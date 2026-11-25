@@ -11,7 +11,7 @@ pinned: false
 
 Aplicativo web preditivo-generativo do case Vitaliza (MBA Inteli, Módulo 2): **(1)** roda o modelo de churn de produção em Python e mostra o
 risco, os fatores e a decisão de cada cliente; **(2)** monta um prompt dinâmico (segmento + score + variáveis do cliente + oferta + guardrails),
-mostra-o na tela e chama uma API de GenAI para o texto de retenção (modo demo sem chave). Visual novo, na direção de arte `DIRECAO_DE_ARTE.md` §5.
+mostra-o na tela e chama uma API de GenAI para o texto de retenção (modo demo sem chave).
 
 Cinco abas, cada uma com uma pergunta:
 | Aba | Pergunta | O que mostra |
@@ -69,7 +69,5 @@ prompt dinâmico (segmento + score + percentil + variáveis + oferta permitida +
 (segmento × fase) da cobertura; quem está nos braços de WhatsApp ou ligação ganha também o texto desse canal. Grava `outputs/cache/mensagens_30_09_v2.parquet` e a seção
 `genai_v2` do results.json; depois, `python tools/export_app_data.py`. Os demais clientes veem, na ficha, o "modelo de mensagem do segmento" (texto-padrão seguro por oferta × canal).
 
-## Pendências conhecidas
-- O verificador de culpa e voz da pré-geração é um LLM barato (Gemini Flash Lite), porque o Jev (`TYPESAFE_API_KEY`) não estava disponível; o tom foi por rodízio entre as variantes
-  compatíveis. Refazer com o Jev quando a chave existir muda só o verificador (`verificar` e `tom_de` no script).
-- Marimo do Docker está pinado em 0.25.2 e o app foi testado em 0.26; validar o build no Space (anywidget).
+## Verificação das mensagens
+- As mensagens pré-geradas passam por guardrails determinísticos e por um verificador de culpa e voz (LLM de outra família, Gemini Flash Lite); o tom varia entre variantes compatíveis com o segmento.
