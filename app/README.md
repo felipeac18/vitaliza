@@ -30,7 +30,7 @@ marimo run app.py                        # http://localhost:2718   (ou: marimo e
 python ../tools/qa_app.py                # QA com Playwright: 5 abas, slider, troca de cliente, modo demo, tempos, erros de console
 ```
 Sem `OPENROUTER_API_KEY` o botão "Gerar ao vivo" roda em **modo demo**: não chama nada e não gasta nada. Com chave: 5 gerações por sessão e
-US$ 0,50 por dia (log em `app/custos_app.jsonl`). Docker (igual ao Space): `docker build -t vitaliza-app . && docker run -p 7860:7860 vitaliza-app`.
+teto de R$ 2,75 por dia (US$ 0,50; câmbio de `genai.custo.cambio`) (log em `app/custos_app.jsonl`). Docker (igual ao Space): `docker build -t vitaliza-app . && docker run -p 7860:7860 vitaliza-app`.
 
 ## Dados (`app/data/`, gerados por `tools/export_app_data.py`; nenhum número é digitado no app)
 **Reprodutibilidade:** `app/data/` (5,7 MB; 3,8 MB de parquet, 0,7 MB do widget 3D) são dados derivados do case e ficam **fora do git**: quem clonar roda `python tools/export_app_data.py`
@@ -64,7 +64,7 @@ o painel 2D já separa R parado, controle do religamento, mensais parados e abai
 `PYTHONPATH=src pytest -q tests` (o do app: `tests/test_app_modulos.py`, inclui conferência da grade contra o contrato, prompt dinâmico, geração ao vivo com mock e slot 3D).
 
 ## Mensagens pré-geradas
-`python tools/pregerar_mensagens_v2.py` gera (com `OPENROUTER_API_KEY`, teto total de US$ 2,00, log em `outputs/custos_genai_v2.jsonl`) as mensagens da política v2 com o
+`python tools/pregerar_mensagens_v2.py` gera (com `OPENROUTER_API_KEY`, teto total de R$ 11,00 (US$ 2,00), log em `outputs/custos_genai_v2.jsonl`) as mensagens da política v2 com o
 prompt dinâmico (segmento + score + percentil + variáveis + oferta permitida + guardrails): todo o teste do cupom, os testes de CS e WhatsApp e uma amostra estratificada
 (segmento × fase) da cobertura; quem está nos braços de WhatsApp ou ligação ganha também o texto desse canal. Grava `outputs/cache/mensagens_30_09_v2.parquet` e a seção
 `genai_v2` do results.json; depois, `python tools/export_app_data.py`. Os demais clientes veem, na ficha, o "modelo de mensagem do segmento" (texto-padrão seguro por oferta × canal).

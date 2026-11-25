@@ -3,13 +3,15 @@ import marimo as mo
 
 from vitaliza import glossario as G
 from vitaliza.componentes import barra_h, cartao, dobra_rot, fonte, frase_precisao, grade_kpis, kpi, pergunta, precisao_variantes, tabela
-from vitaliza.formatos import brl, dec, num, pct
+from vitaliza.formatos import brl, dec, num, pct, texto
 from vitaliza.tema import C
 
-MODELOS = [("lgbm", "LightGBM (produção)", "#0D1B2A"), ("logistica", "Regressão logística", "#3A5BD9"), ("calendario", "Só calendário", "#8A939C")]
-GRUPOS = {"calendário": ("Calendário", "tempo de casa, dias até a cobrança, plano", "#8A939C"),
-          "comportamento": ("Comportamento", "treinos, dias ativos, tendência, social", "#00876A"),
-          "texto": ("Texto", "eventos e posts", "#6A4BC9"), "pagamento": ("Pagamento", "recusas, canal de cobrança", "#3A5BD9")}
+LGBM = "#3A5BD9"  # LightGBM é sempre azul (SISTEMA §3)
+MODELOS = [("lgbm", "LightGBM (produção)", LGBM), ("logistica", "Regressão logística", "#0D1B2A"), ("calendario", "Só calendário", "#8A939C")]
+# grupos do SHAP: tinta, azul, azul suave e tinta suave (sem verde, coral ou cinza, que têm outra função); texto da barra na cor de contraste
+GRUPOS = {"calendário": ("Calendário", "tempo de casa, dias até a cobrança, plano", "#0D1B2A", "#FFFFFF"),
+          "comportamento": ("Comportamento", "treinos, dias ativos, tendência, social", "#3A5BD9", "#FFFFFF"),
+          "texto": ("Texto", "eventos e posts", "#A9B8F0", "#0D1B2A"), "pagamento": ("Pagamento", "recusas, canal de cobrança", "#4A5A68", "#FFFFFF")}
 VAR_ROT = {"tempo_casa_meses": "Tempo de casa", "dias_ate_renovacao": "Dias até a cobrança", "posts_3m": "Posts no feed", "pct_ar_livre": "Treino ao ar livre",
            "canal_app_store": "Cobrança App Store", "dias_ult_mes_taxa": "Dias com treino no último mês", "dias_ate_evento": "Dias até o evento-alvo",
            "evento_futuro": "Evento-alvo marcado", "publico_P2": "Plano anual", "tendencia": "Tendência de uso"}
@@ -53,7 +55,7 @@ def _roc(V):
             svg.append(f'<line class="g" x1="{l}" x2="{l + pw}" y1="{y:.1f}" y2="{y:.1f}"/><text x="{l - 6}" y="{y + 3:.1f}" text-anchor="end">{dec(v, 2)}</text>'
                        f'<text x="{x:.1f}" y="{t + ph + 14}" text-anchor="middle">{dec(v, 2)}</text>')
         svg.append(f'<line class="dg" x1="{l}" y1="{t + ph}" x2="{l + pw}" y2="{t}"/>')
-        for k, (m, cor) in enumerate([("calendario", "#8A939C"), ("lgbm", "#0D1B2A")]):
+        for k, (m, cor) in enumerate([("calendario", "#8A939C"), ("lgbm", LGBM)]):
             r = por.get((cod, m))
             if not r:
                 continue
@@ -63,7 +65,7 @@ def _roc(V):
                    f'<text transform="translate(9 {t + ph / 2}) rotate(-90)" text-anchor="middle" class="tit">saídas pegas (recall)</text></svg>')
         a_l, a_c = por.get((cod, "lgbm"), {}).get("auc"), por.get((cod, "calendario"), {}).get("auc")
         out.append(f'<figure><figcaption>{dobra_rot(V, cod).capitalize()}<small>AUC {dec(a_l, 3) if a_l else "—"} · só calendário {dec(a_c, 3) if a_c else "—"}</small></figcaption>{"".join(svg)}</figure>')
-    leg = ('<div class="vz-leg"><span class="vz-leg-i"><i style="background:#0D1B2A"></i>LightGBM (produção)</span><span class="vz-leg-i"><i style="background:#8A939C"></i>só calendário</span>'
+    leg = ('<div class="vz-leg"><span class="vz-leg-i"><i style="background:#3A5BD9"></i>LightGBM (produção)</span><span class="vz-leg-i"><i style="background:#8A939C"></i>só calendário</span>'
            '<span class="vz-leg-i"><i style="background:#C43B15"></i>acaso (diagonal)</span></div>')
     return f'<div class="vz-roc">{"".join(out)}</div>{leg}'
 
@@ -101,18 +103,18 @@ def _calibracao(R):
 def _shap(V):
     sh = V["shap_agrupado"]
     part = sh["participacao"]["carteira_30_09"]
-    bar = "".join(f'<div style="--w:{v * 100:.1f}%;background:{GRUPOS[k][2]};--d:{0.12 * i:.2f}s" title="{GRUPOS[k][0]} {pct(v, 0)}"><span>{pct(v, 0)}</span></div>'
+    bar = "".join(f'<div style="--w:{v * 100:.1f}%;background:{GRUPOS[k][2]};color:{GRUPOS[k][3]};--d:{0.12 * i:.2f}s" title="{GRUPOS[k][0]} {pct(v, 0)}"><span>{pct(v, 0)}</span></div>'
                   for i, (k, v) in enumerate(sorted(part.items(), key=lambda kv: -kv[1])))
     leg = "".join(f'<span class="vz-leg-i"><i style="background:{GRUPOS[k][2]}"></i><b>{GRUPOS[k][0]}</b> {pct(part[k], 0)} <small>{GRUPOS[k][1]}</small></span>'
                   for k in sorted(part, key=lambda k: -part[k]))
     top = sh["top10_variaveis_30_09"]
     mx = max(top.values())
-    barras = "".join(barra_h(VAR_ROT.get(k, k), v, mx, dec(v, 2), "#0D1B2A", 0.06 * i) for i, (k, v) in enumerate(top.items()))
-    return (f'<div class="vz-stack">{bar}</div><div class="vz-leg col">{leg}</div><p class="vz-lead">{G.humanizar(V["shap_agrupado"]["leitura"])}</p>'
-            f'<div class="vz-lbl" style="margin-top:12px">As dez variáveis que mais pesam (|SHAP| médio na carteira de 30/09)</div><div class="vz-bhs">{barras}</div>')
+    barras = "".join(barra_h(VAR_ROT.get(k, k), v, mx, dec(v, 2), LGBM, 0.06 * i) for i, (k, v) in enumerate(top.items()))
+    return (f'<div class="vz-stack">{bar}</div><div class="vz-leg col">{leg}</div><p class="vz-lead">{G.humanizar(V["shap_agrupado"]["leitura"].replace("|SHAP|", "SHAP"))}</p>'
+            f'<div class="vz-lbl" style="margin-top:12px">As dez variáveis que mais pesam (SHAP médio, em valor absoluto, na carteira de 30/09)</div><div class="vz-bhs">{barras}</div>')
 
 
-def _erros(V):
+def _erros(V, t_star):
     e = V["erros"]
     pm = e["cupom"]["perfil_medio"]
     rot = {"tempo_casa_meses": "Tempo de casa (meses)", "dias_ate_renovacao": "Dias até a cobrança", "dias_ativos_mes": "Dias ativos por mês", "tendencia": "Tendência de uso",
@@ -122,8 +124,8 @@ def _erros(V):
     fase = e["cupom"]["por_fase"]
     bars = "".join(barra_h(f'{k} ({pct(f["pct_dos_fn"], 0)} dos que escapam)', f["taxa_escape"] if f["taxa_escape"] else 0, 1, pct(f["taxa_escape"], 0) if f["taxa_escape"] is not None else "—",
                            "#C43B15", 0.1 * i) for i, (k, f) in enumerate(fase.items()))
-    faz = "".join(f'<li><b>{k.replace("_", " ").replace("FN", "Quem escapa").replace("FP", "Alarme falso")}:</b> {v}</li>' for k, v in e["o_que_a_politica_faz"].items())
-    return (f'<p class="vz-lead">{G.humanizar(e["leitura"])}</p>{tab}<div class="vz-lbl" style="margin-top:14px">Quem escapa do cupom, por fase de tempo de casa (parcela das saídas que o corte não pega)</div>'
+    faz = "".join(f'<li><b>{k.replace("_", " ").replace("FN", "Quem escapa").replace("FP", "Alarme falso")}:</b> {G.humanizar(v)}</li>' for k, v in e["o_que_a_politica_faz"].items())
+    return (f'<p class="vz-lead">{G.humanizar(e["leitura"])}</p>{tab}<div class="vz-lbl" style="margin-top:14px">No cupom (score ≥ {dec(t_star)}): quem escapa, por fase de tempo de casa (parcela das saídas que o corte não pega)</div>'
             f'<div class="vz-bhs">{bars}</div><details class="vz-det"><summary>O que a política faz com cada tipo de erro</summary><ul class="vz-regras">{faz}</ul></details>')
 
 
@@ -137,7 +139,9 @@ def vista(D):
         kpi(G.termo("AUC", "AUC agregado (3 dobras)"), dec(ag["lgbm"]["auc"], 3), f'IC95% {dec(ag["lgbm"]["auc_ic"][0], 3)} a {dec(ag["lgbm"]["auc_ic"][1], 3)}; acaso = 0,500', True),
         kpi("Só calendário", dec(ag["calendario"]["auc"], 3), f'o comportamento acrescenta {dec(V["comportamento_acrescenta"]["dauc_agregado"], 3)} de AUC [{dec(V["comportamento_acrescenta"]["dauc_ic"][0], 3)}; {dec(V["comportamento_acrescenta"]["dauc_ic"][1], 3)}]'),
         kpi("Lift do topo 10%", f'{dec(ag["lgbm"]["lift_top10"], 2)}×', f'o topo 10% tem {dec(ag["lgbm"]["lift_top10"], 1)} vezes a taxa de saída média'),
-        kpi("Precisão acima do corte do cupom", pct(pv["canonica"], 0), f'contra {pct(pv["break_even"], 1)} de ponto de equilíbrio ({pv["fonte_canonica"]}); nas três dobras o intervalo fica acima', tom="ok"),
+        kpi("Precisão acima do corte do cupom", pct(pv["canonica"], 1),
+            (f'IC95% {pct(V["precisao_cupom"]["manchete_ic"][0], 1)} a {pct(V["precisao_cupom"]["manchete_ic"][1], 1)}; ' if V.get("precisao_cupom", {}).get("manchete_ic") else "")
+            + f'contra {pct(pv["break_even"], 1)} de ponto de equilíbrio ({pv["fonte_canonica"]})', tom="ok"),
     )
     ca = V["comportamento_acrescenta"]
     c_pos = V["cupom_dobras"]["por_dobra"][-1]["positivos"]
@@ -146,7 +150,7 @@ def vista(D):
         f'O calendário sozinho já entrega {pct(ca["fracao_do_ganho_sobre_acaso"], 0)} do ganho sobre o acaso (quando a pessoa pode sair); o comportamento acrescenta {dec(ca["dauc_agregado"], 2)} de AUC e é a parte que o CRM move.',
         f"A dobra 01/08 (controle) tem só {num(c_pos)} saídas no topo operado, e a calibração de produção foi ajustada nesta mesma dobra: por isso o corte opera por percentil e tem gatilho de recalibração.",
         "O score diz <b>quando</b> e <b>quem</b>, não <b>por quê</b>: o efeito de cada oferta só o teste E1 mede. Não há uplift por pessoa.",
-        f'Modelo desafiante testado e não adotado: {R["desafiante"]["veredito"].split(". ")[0].replace("MANTÉM", "mantém")}.'])
+        f'Modelo desafiante testado e não adotado: {texto(R["desafiante"]["veredito"].split(". ")[0].replace("MANTÉM", "mantém"))}.'])
     return mo.vstack([
         mo.Html(pergunta(4, "O modelo é confiável?", "Validado no tempo, sem vazamento, contra baselines honestos. Confiável para ordenar e escolher o momento; menos para prometer o nível exato de cada risco.")),
         mo.Html(kp
@@ -156,10 +160,10 @@ def vista(D):
                 + cartao("Matriz de confusão do cupom por dobra, e da cobertura", f'<div class="vz-scroll">{_confusao(V, R)}</div>'
                          f'<p class="vz-lead">{frase_precisao(R)}</p><p class="vz-lead">{G.humanizar(V["frase_precisao_recall"])}</p><p class="vz-lead">Mova o corte e veja a matriz mudar na aba <b>3 · O corte</b>.</p>',
                          "vz-bloco", rotulo="Trade-off precisão × recall")
-                + cartao("O que o score entrega", f'<div class="vz-callout">{V["tese_score"]}</div><p class="vz-lead">O ganho maior vem da regra econômica (não dar cupom a todos); o score soma ao escolher quem recebe o cupom.</p>', "vz-bloco", rotulo="Valor do modelo, sem exagero")
+                + cartao("O que o score entrega", f'<div class="vz-callout">{G.humanizar(V["tese_score"])}</div><p class="vz-lead">O ganho maior vem da regra econômica (não dar cupom a todos); o score soma ao escolher quem recebe o cupom.</p>', "vz-bloco", rotulo="Valor do modelo, sem exagero")
                 + cartao("Calibração: o nível do risco", _calibracao(R), "vz-bloco", rotulo="Viés do risco previsto, em pontos percentuais")
                 + cartao("O que o modelo olha", _shap(V), "vz-bloco", rotulo="Importância de variáveis (SHAP), em quatro grupos")
-                + cartao("Onde o modelo erra", _erros(V), "vz-bloco", rotulo="Análise de erros")
+                + cartao("Onde o modelo erra", _erros(V, R["threshold"]["cupom"]["t_operacional"]), "vz-bloco", rotulo="Análise de erros")
                 + cartao("O que dizer com honestidade", f'<ul class="vz-regras">{honesto}</ul>', "vz-bloco vz-honesto", rotulo="Limites")
                 + fonte("Fonte: validacao.* e backtest.calibracao_producao (notebook 18; src/vitaliza/validacao.py). Dobras: 01/05, 01/06 e 01/08 (controle: só o braço controle da campanha, com peso amostral); "
                         "pré-registro das regras gravado antes de rodar.")),

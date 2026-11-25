@@ -5,7 +5,7 @@
 
 const nf = (v, c = 0) => new Intl.NumberFormat("pt-BR", { minimumFractionDigits: c, maximumFractionDigits: c }).format(v);
 const pc = (v, c = 0) => nf(v * 100, c) + "%";
-const brl = (v, c = 0) => (v < 0 ? "−" : "") + "R$ " + nf(Math.abs(v), c);
+const brl = (v, c = 0) => (v < 0 ? "−" : "") + "R$\u00a0" + nf(Math.abs(v), c);
 const dec = (v) => nf(v, 2);
 
 function render({ model, el }) {
@@ -93,10 +93,13 @@ function render({ model, el }) {
     <line class="be" x1="${M.l}" x2="${W - M.r}" y1="${prY(D.break_even)}" y2="${prY(D.break_even)}"/>
     <text class="be-t" x="${W - M.r}" y="${prY(D.break_even) - 5}" text-anchor="end">${T.break_even} ${pc(D.break_even)}</text>
     <path class="curva" d="${linha(G.map((r) => r.recall), G.map((r) => r.precisao), { x: prX, y: prY })}"/>
-    ${D.pontos.map((p) => `<g class="pt"><circle cx="${prX(p.recall)}" cy="${prY(p.precisao)}" r="5"/><text x="${prX(p.recall) + (p.recall > 0.8 ? -9 : 9)}" y="${prY(p.precisao) + (p.recall > 0.8 ? 16 : -7)}" text-anchor="${p.recall > 0.8 ? "end" : "start"}">${p.nome}</text></g>`).join("")}
+    ${D.pontos.map((p) => { // rótulo colado ao próprio marcador, do lado livre da curva (a curva desce da esquerda para a direita)
+      const L = p.lado || (p.recall > 0.8 ? "baixo" : "dir"), x = prX(p.recall), y = prY(p.precisao);
+      const [dx, dy, anc] = L === "esq" ? [-9, 14, "end"] : L === "baixo" ? [-9, 16, "end"] : [9, -7, "start"];
+      return `<g class="pt"><circle cx="${x}" cy="${y}" r="5"/><text x="${x + dx}" y="${y + dy}" text-anchor="${anc}">${p.nome}</text></g>`; }).join("")}
     <g class="mk"><circle r="7"/></g>`);
   const lu = $(".vzc-lu");
-  const ticksL = []; for (let v = lcLo; v <= lcHi; v += 2000) ticksL.push({ y: luY(v), l: nf(v / 1000) + " mil" });
+  const ticksL = []; for (let v = lcLo; v <= lcHi; v += 2000) ticksL.push({ y: luY(v), l: (v < 0 ? "−" : "") + nf(Math.abs(v) / 1000) });
   lu.innerHTML = svg(`
     <rect class="faixa" x="${luX(D.faixa.lo)}" y="${M.t}" width="${luX(D.faixa.hi) - luX(D.faixa.lo)}" height="${ph}"/>
     ${eixos([0.1, 0.2, 0.3, 0.4, 0.5, 0.6].map((t) => ({ x: luX(t), l: dec(t) })), ticksL, T.eixo_corte, "")}
@@ -115,7 +118,7 @@ function render({ model, el }) {
     const ok = r.precisao >= D.break_even;
     const k = (n) => $(`.vzc-k[data-k="${n}"]`);
     k("precisao").querySelector("b").textContent = pc(r.precisao, 1);
-    k("precisao").querySelector("small").textContent = (ok ? "▲ " : "▼ ") + T.k_precisao_sub.replace("{be}", pc(D.break_even));
+    k("precisao").querySelector("small").textContent = (ok ? "▲ " : "▼ ") + T.k_precisao_sub.replace("{be}", pc(D.break_even, 1));
     k("precisao").classList.toggle("bad", !ok); k("precisao").classList.toggle("good", ok);
     k("recall").querySelector("b").textContent = pc(r.recall, 1);
     k("recall").querySelector("small").textContent = T.k_recall_sub.replace("{n}", nf(Math.round(r.n_vp + r.n_fn)));

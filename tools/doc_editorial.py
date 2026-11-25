@@ -103,6 +103,11 @@ footer{margin-top:80px;padding-top:14px;border-top:1px solid var(--fio);font:400
  h2{margin-top:52px}
  body{font-size:16.5px}
 }
+@media (max-width:640px){
+ .tw table{min-width:600px;font-size:14px}
+ .tw{background:linear-gradient(90deg,var(--fundo) 30%,rgba(245,248,246,0)) left/36px 100% no-repeat local,linear-gradient(270deg,var(--fundo) 30%,rgba(245,248,246,0)) right/36px 100% no-repeat local,radial-gradient(farthest-side at 0 50%,rgba(13,27,42,.22),transparent) left/14px 100% no-repeat scroll,radial-gradient(farthest-side at 100% 50%,rgba(13,27,42,.22),transparent) right/14px 100% no-repeat scroll}
+ tbody tr:hover td{background:transparent}
+}
 @media print{.folio,nav.toc{display:none}.wrap{display:block}}
 """
 

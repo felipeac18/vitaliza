@@ -1,4 +1,4 @@
-// Pelotão 2D · "Quem recebe o quê nesta onda?"
+// Pelotão 2D · "Quem recebe o quê neste ciclo?"
 // Cada ponto é um assinante real da carteira de 30/09. Um painel, cinco passos: o movimento é a explicação
 // (os mesmos pontos trocam de grupo conforme a regra da política v2 vai sendo aplicada).
 // Contrato de dados (o mesmo do widget 3D do palco): model.dados = {n, score[], flags[], publico[]}, model.textos, model.passo.

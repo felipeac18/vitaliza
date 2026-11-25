@@ -44,8 +44,8 @@ function render({ model, el }) {
     const total = Math.max(1, Math.ceil(achados.length / PAG));
     pag = Math.min(pag, total - 1);
     const fatia = achados.slice(pag * PAG, pag * PAG + PAG);
-    lista.innerHTML = `<table><thead><tr><th>Cliente</th><th>Segmento</th><th>Persona</th><th>Canal</th><th>Oferta</th><th class="n">Risco</th><th>Mensagem</th></tr></thead><tbody>${
-      fatia.map((l) => `<tr data-id="${esc(l[0])}" tabindex="0" class="${sel === l[0] ? "on" : ""}"><td class="id">${esc(l[0])}</td><td>${esc(l[1])}</td><td>${esc(l[2])}</td><td>${esc(l[3])}</td><td>${esc(l[4])}</td><td class="n">${l[6] == null ? "sem score" : l[6] + "%"}</td><td>${l[7] ? "pré-gerada" : "modelo do segmento"}</td></tr>`).join("") ||
+    lista.innerHTML = `<table><thead><tr><th>Cliente</th><th>Segmento</th><th>Persona</th><th>Canal</th><th>Oferta</th><th class="n">Score</th><th>Mensagem</th></tr></thead><tbody>${
+      fatia.map((l) => `<tr data-id="${esc(l[0])}" tabindex="0" class="${sel === l[0] ? "on" : ""}"><td class="id">${esc(l[0])}</td><td>${esc(l[1])}</td><td>${esc(l[2])}</td><td>${esc(l[3])}</td><td>${esc(l[4])}</td><td class="n">${l[6] == null ? "sem score" : l[6].toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td><td>${l[7] ? "pré-gerada" : "modelo do segmento"}</td></tr>`).join("") ||
       `<tr><td colspan="7" class="vazio">Nenhum cliente com “${esc(busca)}”. Se for um id inteiro, aperte “Usar este id”.</td></tr>`}</tbody></table>`;
     lista.querySelectorAll("tr[data-id]").forEach((tr) => { const f = () => escolher(tr.dataset.id, true); tr.onclick = f; tr.onkeydown = (e) => { if (e.key === "Enter") f(); }; });
     pagEl.innerHTML = `<span>${achados.length.toLocaleString("pt-BR")} clientes · página ${pag + 1} de ${total.toLocaleString("pt-BR")}</span><span><button type="button" data-d="-1" ${pag === 0 ? "disabled" : ""}>‹ Anterior</button><button type="button" data-d="1" ${pag >= total - 1 ? "disabled" : ""}>Próxima ›</button></span>`;

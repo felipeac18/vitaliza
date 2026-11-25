@@ -187,6 +187,29 @@ def copiar_nucleo_e_marca():
         shutil.copy(MARCA / "logos" / f, OUT / f)
 
 
+_ANCORAS_ANTES = ("const ancoras = [['mensal', X0 + 0.5 * ESC, 2, Z[0] + 10], ['anual', X0 + 0.5 * ESC, 2, Z[1] - 8], ['sem score', X0 - 50, 36, 0], ['score →', X0 + 0.62 * ESC, -2, Z[0] + 20]];\n"
+                   "    lab.innerHTML = ancoras.map((a) => `<div class=\"vzp-rot on\" data-a=\"${a[0]}\">${a[0]}</div>`).join('');")
+_ANCORAS_DEPOIS = ("const RG = TX.regua, ancoras = [['mensal', X0 - 7, 2, Z[0], 'mensal', 'fileira'], ['anual', X0 - 7, 2, Z[1], 'anual', 'fileira'], ['sem score', X0 - 50, 36, 0, 'sem score', ''],\n"
+                   "      ['score', X0 + 0.45 * ESC, -1, Z[0] + 18, 'score →', 'eixo']].concat(RG ? [['tcob', X0 + RG.cob * ESC, -1, Z[0] + 9, RG.cob_txt + ' · desafio', 'marca cob'], ['tcup', X0 + RG.cup * ESC, -1, Z[0] + 9, RG.cup_txt + ' · cupom', 'marca cup']] : []);\n"
+                   "    lab.innerHTML = ancoras.map((a) => `<div class=\"vzp-rot on ${a[5]}\" data-a=\"${a[0]}\">${a[4]}</div>`).join('');")
+
+
+def ajustar_widget3d():
+    """Rótulos da régua 3D (app/data/widget_carteira.mjs, gerado pelo palco): "mensal" e "anual" presos ao início da própria fileira, fora dos pontos,
+    e o chão com as marcas 0, corte do desafio e corte do cupom (lidos de `textos.regua`). Idempotente; a mesma troca vale para palco/app_widget/widget3d.js."""
+    mjs = OUT / "widget_carteira.mjs"
+    if not mjs.exists():
+        return
+    s = mjs.read_text(encoding="utf-8")
+    if _ANCORAS_DEPOIS in s:
+        log("  widget_carteira.mjs: rótulos da régua já ajustados")
+    elif _ANCORAS_ANTES in s:
+        mjs.write_text(s.replace(_ANCORAS_ANTES, _ANCORAS_DEPOIS), encoding="utf-8")
+        log("  widget_carteira.mjs: rótulos da régua ajustados (fileiras e cortes no chão)")
+    else:
+        log("  AVISO widget_carteira.mjs: âncoras da régua não reconhecidas; confira os rótulos no app")
+
+
 def manifesto():
     h = hashlib.sha256((REPO / "outputs" / "results.json").read_bytes()).hexdigest()[:16]
     (OUT / "manifesto.json").write_text(json.dumps({
@@ -204,5 +227,6 @@ if __name__ == "__main__":
     exportar_mensagens(cart)
     exportar_fontes()
     copiar_nucleo_e_marca()
+    ajustar_widget3d()
     manifesto()
     log("ok:", sorted(p.name for p in OUT.iterdir()))

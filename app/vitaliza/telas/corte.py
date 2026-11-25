@@ -16,6 +16,7 @@ def vista(D, painel):
     R = D.R
     th, pay = R["threshold"], R["payoff"]
     cup = th["cupom"]
+    pc = R["validacao"].get("precisao_cupom") or {}
     linhas = []
     for r in th["tabela_cortes"]:
         if r["camada"] == "canal" or r["corte"].startswith("Cobertura cortada") or "ingênua" in r["corte"]:
@@ -25,12 +26,14 @@ def vista(D, painel):
         nome = G.humanizar(r["corte"].replace("p ≥ p*_cob", "p*_cob")).replace("(t*)", "(" + G.termo("t*", "corte do cupom") + ")")
         linhas.append([("<b>" if t_op else "") + nome + ("</b>" if t_op else ""), num(r["clientes_ciclo"]), pct(r["pct_ativos"], 1), pct(r["precisao"], 1) + ic,
                        pct(r["recall"], 0), brl(r["custo_fp_brl"] or 0), brl(r["perda_fn_liquida_brl"] or 0), brl(r["lucro_esperado_brl"]) if r.get("lucro_esperado_brl") is not None else "—"])
-    tab = tabela(["Corte", "Clientes", "% da base", "Precisão", "Recall", "Alarmes falsos (custo)", "Escapam (perda)", "Lucro esperado"], linhas,
+    tab = tabela(["Corte", "Clientes", "% da base", "Precisão (dobra 01/08)", "Recall", "Alarmes falsos (custo)", "Escapam (perda)", "Lucro esperado"], linhas,
                  ["", "num", "num", "num", "num", "num", "num", "num"]).replace('class="vz-t"', 'class="vz-t compacta"')
     crit = pay["criterios"]
     chips = "".join(f'<span class="vz-chip {"ok" if abs(crit[k]["escolha"] - cup["t_operacional"]) < 1e-9 else ""}" title="{dica}">{n}: {dec(crit[k]["escolha"])}</span>' for n, k, dica in _CRITERIOS)
     explica = (f'<p class="vz-lead">O desafio por e-mail e push custa centavos, então cobrir quase todo mundo compensa. O cupom custa mais e precisa de um corte alto: '
-               f'a fórmula dá o corte {G.termo("t*", "t*")} = {dec(cup["t_star_formula"], 3)} e operamos em {dec(cup["t_operacional"])}.</p>')
+               f'a fórmula dá o corte {G.termo("t*", "t*")} = {dec(cup["t_star_formula"], 3)} e operamos em {dec(cup["t_operacional"])}.</p>'
+               + (f'<p class="vz-lead">Nesse corte, a precisão de referência é <b>{pct(pc["manchete"], 1)}</b> (IC95% {pct(pc["manchete_ic"][0], 1)} a {pct(pc["manchete_ic"][1], 1)}), '
+                  f'a média das três dobras fora do tempo. O slider acima usa só a dobra 01/08 (controle), onde ela é {pct(pc["dobra_01_08_controle"], 1)}.</p>' if pc.get("manchete") else ""))
     return mo.vstack([
         mo.Html(pergunta(3, "Onde cortar o cupom?", "Mova o corte e veja o trade-off: mais precisão e menos cobertura de quem sairia, ou o contrário. O lucro mostra onde parar.")),
         painel,

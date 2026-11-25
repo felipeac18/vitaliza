@@ -72,7 +72,7 @@ O contrafactual é "não fazer nada"; a soma das células é o lucro realizado d
 
 O falso positivo do cupom custa {{threshold.cupom.custo_falso_positivo_brl|brl2}} de resgate mais {{threshold.cobertura.custo_falso_positivo_brl|brl2}} de e-mail e fadiga ({{threshold.matriz_confusao_t_star.fp.brl_por_cliente|brl2}} na matriz).
 
-**Cobertura (e-mail + push a todo ativo com risco acima de {{threshold.cobertura.p_star_P1|p1}}; dobra C)**
+**Cobertura (e-mail + push a todo ativo com score a partir de {{threshold.cobertura.p_star_P1|n3}}; dobra C)**
 
 {{@conf_cobertura}}
 
@@ -86,7 +86,7 @@ Na cobertura o recall é {{threshold.cobertura.recall|p0}} **por construção** 
 
 | Camada | Pesa | Preço do erro | Corte | Resultado |
 |---|---|---|---|---|
-| Cobertura (e-mail + push) | **Recall** | FN {{threshold.cobertura.custo_falso_negativo_P1_brl|brl2}}; FP {{threshold.cobertura.custo_falso_positivo_brl|brl2}} (razão {{threshold.cobertura.razao_fn_fp_P1|n0}}:1) | risco ≥ {{threshold.cobertura.p_star_P1|p1}} | recall {{threshold.cobertura.recall|p0}}, precisão {{threshold.cobertura.precisao|p1}} |
+| Cobertura (e-mail + push) | **Recall** | FN {{threshold.cobertura.custo_falso_negativo_P1_brl|brl2}}; FP {{threshold.cobertura.custo_falso_positivo_brl|brl2}} (razão {{threshold.cobertura.razao_fn_fp_P1|n0}}:1) | score ≥ {{threshold.cobertura.p_star_P1|n3}} | recall {{threshold.cobertura.recall|p0}}, precisão {{threshold.cobertura.precisao|p1}} |
 | Cupom (topo do mensal) | **Precisão** | FP {{threshold.cupom.custo_falso_positivo_brl|brl2}}; acerto rende {{threshold.cupom.ganho_extra_acerto_brl|brl2}} a mais que o desafio | score ≥ {{threshold.cupom.t_operacional|n2}} (lucro ≥ 90% do máximo entre {{threshold.cupom.faixa.lo|n2}} e {{threshold.cupom.faixa.hi|n2}}) | precisão {{validacao.precisao_cupom.manchete|p1}} nas 3 dobras, break-even {{validacao.precisao_cupom.break_even|p1}} |
 | Ligação do CS (300/mês) | **Precisão** | R$ {{threshold.canais.cs.custo_brl|n0}} por ligação | topo 300 | {{threshold.canais.cs.precisao|p1}} {{threshold.canais.cs.precisao_ic|icp1}} contra {{threshold.canais.cs.p_star_se_uplift_desafio|p1}} necessários: **não paga hoje**, vira teste |
 | WhatsApp (1.500/mês) | Precisão | R$ {{threshold.canais.whatsapp.custo_brl|n2}} por mensagem | 1.500 seguintes | {{threshold.canais.whatsapp.precisao|p1}} contra {{threshold.canais.whatsapp.p_star_se_uplift_desafio|p1}}: pagaria **se** o efeito existir; nunca medido |
@@ -100,7 +100,7 @@ O Platt ajustado na dobra k foi testado na k+1 com o mesmo modelo, contra o ajus
 {{@calibracao}}
 
 - A taxa de saída em 60 dias caiu de {{validacao.calibracao.gatilho.taxa_rotulo_por_corte_treino.2026-04-01|p1}} (corte de 01/04) para {{validacao.calibracao.gatilho.taxa_rotulo_por_corte_treino.2026-08-01|p1}} (01/08); um Platt velho superestima o risco.
-- {{canonicos.vies_calibracao.frase|txt}}
+- {{canonicos.vies_calibracao.frase|txt}} Os {{canonicos.vies_calibracao.variantes_pp.platt_do_treino_01_08_v1_backtest|n1}} p.p. são do backtest (notebook 08, modelo v1); na tabela acima, o Platt do treino do score de produção aplicado na dobra C dá {{canonicos.vies_calibracao.variantes_pp.platt_do_treino_01_06_para_01_08_v2|n1}} p.p.
 - **Gatilho pré-registrado:** refazer o Platt no último ciclo rotulado quando o viés passar de {{validacao.calibracao.gatilho.limiar_vies_pp|n1}} p.p. ou a taxa-base mudar mais de {{validacao.calibracao.gatilho.limiar_drift_pp|n1}} p.p. Nas dobras **teria disparado** ({{validacao.calibracao.gatilho.dispararia_nas_dobras|simnao}}): recalibrar a cada ciclo é rotina.
 
 ## 9. Importância das variáveis (SHAP agrupado) e leitura crítica
@@ -142,10 +142,10 @@ Um só desafiante, definido antes: o mesmo LightGBM com 3 variáveis dos tickets
 
 - **Prompt dinâmico** (`mensagens.montar_prompt`, versão {{genai.versao_prompt|txt}}): parte fixa com voz da marca e regras; parte variável em JSON por cliente com **persona** (tom), **plano**, **canal**, **oferta única**, **fatos reais do treino** (os únicos números citáveis) e `contexto_do_modelo` (**segmento**, gancho do segmento, fase de tempo de casa, faixa de risco, até 3 fatores de comportamento). O contexto só orienta foco e tom e **nunca pode ser citado**.
 - **Gerador:** {{genai_v2.modelo_texto|txt}}. **Travas:** {{canonicos.travas_genai.total_checagens|n0}} checagens por mensagem ({{canonicos.travas_genai.deterministicas|n0}} determinísticas e {{canonicos.travas_genai.verificador_llm|n0}} do verificador), todas em 100% na saída final. As determinísticas cobrem: tamanho, assunto, emojis, oferta única, canal, jargão de dados, culpa, urgência falsa, promessa de resultado, **saúde e lesão**, dados pessoais, números que conferem, CTA, JSON válido.
-- **Verificador de culpa e voz:** {{genai_v2.verificador|txt}}. O tom vem de rodízio determinístico entre variantes compatíveis.
+- **Verificador de culpa e voz:** {{genai_v2.verificador|modelo}} (o Jev não entrou nesta rodada). O tom vem de rodízio determinístico entre variantes compatíveis.
 - **Lote de 30/09 (`genai_v2`):** {{genai_v2.n_mensagens|n0}} mensagens para {{genai_v2.n_clientes|n0}} clientes. Aprovação na 1ª tentativa {{genai_v2.aprovacao_1a|p1}}; após nova tentativa {{genai_v2.aprovacao_final_llm|p1}}; {{genai_v2.n_template|n0}} ({{genai_v2.taxa_template|p1}}) caíram em template; guardrails em 100% na saída final.
-- **Regeração do gancho (decisão {{genai_v2.regeracao_gancho.decisao|txt}}):** {{genai_v2.regeracao_gancho.n_refeitas|n0}} mensagens refeitas por falha no gancho do segmento ou oferta alterada; {{genai_v2.regeracao_gancho.n_removidas|n0}} removidas (fora de escopo ou canal mudou); gancho correto em {{genai_v2.gancho_segmento_ok_llm|p0}} das saídas do LLM no lote final. Custo extra US$ {{genai_v2.regeracao_gancho.custo_usd|n2}}.
-- **Custo** (tabela do provedor): US$ {{genai_v2.custo_por_mil_usd|n2}} por mil mensagens (R$ {{genai_v2.custo_por_mil_brl|n2}}); lote de US$ {{genai_v2.custo_total_usd|n2}}, dentro do teto de US$ {{genai_v2.teto_total_usd|n1}}.
+- **Regeração do gancho (decisão {{genai_v2.regeracao_gancho.decisao|txt}}):** {{genai_v2.regeracao_gancho.n_refeitas|n0}} mensagens refeitas por falha no gancho do segmento ou oferta alterada; {{genai_v2.regeracao_gancho.n_removidas|n0}} removidas (fora de escopo ou canal mudou); gancho correto em {{genai_v2.gancho_segmento_ok_llm|p0}} das saídas do LLM no lote final.
+- {{@custo_ia}}
 - **Limite do verificador:** a confiança média é {{genai_v2.verificador_confianca_media|n2}}, quase 1,0 em tudo. Isso mostra que ele quase nunca discorda, **não** que a revisão humana seja desnecessária: um verificador que não discrimina não prova ausência de culpa ou de tom errado. Amostragem humana antes do envio continua recomendada.
 - **E5, o teste da personalização:** {{experimentos_v2.e5.hipotese|txt}}. Sorteio {{experimentos_v2.e5.alocacao|txt}}; desfecho primário: {{experimentos_v2.e5.desfecho_primario|txt}}; guarda: {{experimentos_v2.e5.desfecho_guarda|txt}}. Com {{experimentos_v2.e5.n_t_por_ciclo|n0}} contra {{experimentos_v2.e5.n_c_por_ciclo|n0}} por ciclo, o efeito mínimo detectável é de {{experimentos_v2.e5.mde_pp_1_ciclo|n1}} p.p. de adesão. A referência de {{experimentos_v2.e5.efeito_referencia|txt}} é hipótese.
 
@@ -170,7 +170,7 @@ O domínio do calendário (seção 9) e a deriva de calibração (seção 8) sã
 
 ## 15. Monitoramento: "modelo é foto, não filme"
 
-A taxa de saída foi de {{validacao.calibracao.gatilho.taxa_rotulo_por_corte_treino.2026-04-01|p1}} para {{validacao.calibracao.gatilho.taxa_rotulo_por_corte_treino.2026-08-01|p1}} em quatro meses. O score de 30/09 é uma foto; o holdout permanente de {{politica_v2.quem_fica_de_fora.holdout|n0}} clientes dá o rótulo limpo a cada ciclo. Metas e gatilhos (a meta é o valor esperado; o gatilho é o pior aceitável):
+A taxa de saída foi de {{validacao.calibracao.gatilho.taxa_rotulo_por_corte_treino.2026-04-01|p1}} para {{validacao.calibracao.gatilho.taxa_rotulo_por_corte_treino.2026-08-01|p1}} em quatro meses. O score de 30/09 é uma foto; o holdout permanente de {{politica_v2.quem_fica_de_fora.holdout|n0}} clientes dá o rótulo limpo a cada ciclo. Para cada KPI: o **esperado** é o valor do cenário base; a **meta para escalar** é o valor com que o ciclo ainda rende ROI ≥ {{roi_v2.kpis_regra.roi_escala|n0}}×; o **gatilho** é o pior aceitável, que dispara a ação da última coluna:
 
 {{@kpis}}
 

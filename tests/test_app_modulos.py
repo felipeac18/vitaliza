@@ -67,7 +67,7 @@ def _ctx(app, uid):
 
 def test_formatos(app):
     f = app.formatos
-    assert f.brl(1234.5, 2) == "R$ 1.234,50" and f.pct(0.1234) == "12,3%" and f.brl_mil(-31300) == "−R$ 31,3 mil"
+    assert f.brl(1234.5, 2) == "R$ 1.234,50" and f.pct(0.1234) == "12,3%" and f.brl_mil(-31300) == "−R$ 31,3 mil"  # R$ com espaço inseparável
     assert f.pp(0.034) == "+3,4 p.p." and f.dec(0.3) == "0,30" and f.num(14753) == "14.753"
 
 
@@ -117,9 +117,9 @@ def test_telas_estaticas(app):
 
 def test_roi_le_o_regime_quando_o_nucleo_publica(app):
     assert app.roi._regime({}) == ""
-    h = app.roi._regime({"regime": {"lucro_mensal_brl": 12345.0, "leitura": "mensal em regime"}})
+    h = app.roi._regime({"regime": {"lucro_mensal_brl": 12345.0, "leitura": "mensal em regime"}}).replace(" ", " ")
     assert "R$ 12.345" in h and "mensal em regime" in h
-    real = app.roi._regime(app.D.R["roi_v2"])  # formato publicado pelo núcleo (decisão 100+)
+    real = app.roi._regime(app.D.R["roi_v2"]).replace(" ", " ")  # formato publicado pelo núcleo (decisão 100+)
     lucro_mes = f'{app.D.R["roi_v2"]["regime"]["lucro_mes_brl"]:,.0f}'.replace(",", ".")  # lido do núcleo, não fixo
     assert "Lucro do mês" in real and f"R$ {lucro_mes}" in real
 

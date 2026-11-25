@@ -52,7 +52,7 @@ def clientes(D, n_linhas: int = 3500) -> Clientes:
     c = D.CART.assign(tem_msg=D.CART["user_id"].isin(set(D.MSG)))
     c = c.sort_values(["tem_msg", "p_churn"], ascending=[False, False]).head(n_linhas)
     linhas = [[r.user_id, r.segmento_nome, r.persona, CANAL_ROT.get(r.canal, r.canal), str(r.oferta).replace("nenhuma", "—"), r.acao,
-               None if r.p_churn != r.p_churn else int(round(r.p_churn * 100)), int(r.tem_msg)] for r in c.itertuples()]
+               None if r.p_churn != r.p_churn else round(float(r.p_churn), 2), int(r.tem_msg)] for r in c.itertuples()]
     return Clientes(dados={"fio": fio, "linhas": linhas}, selecionado=D.FIO[0]["user_id"])
 
 
@@ -111,6 +111,8 @@ def textos_pelotao(D) -> dict:
                    "teste": "testes de WhatsApp e ligação", "padrao": "desafio padrão", "r4": "e-mail de religamento (teste E4)", "holdout": "grupo de comparação (holdout)",
                    "silencio": "silêncio (anual parado)", "rc": "controle do teste de religamento", "r": "renovação desligada e parada",
                    "pnc": "mensais parados (regra do parado)", "nao": "abaixo do corte de cobertura"},
+        # régua do score no chão do 3D: os dois cortes marcados (SISTEMA §3.5), lidos das mesmas chaves das frases
+        "regua": {"cob": th["cobertura"]["p_star_P1"], "cob_txt": dec(th["cobertura"]["p_star_P1"], 3), "cup": t_star, "cup_txt": dec(t_star)},
         "grupos_por_passo": {"testes": {"teste": "testes de WhatsApp e ligação (inclui os do cupom)"},
                              "silencio": {"teste": f"testes de canal (os {num(k['e1'])} do cupom estão no bloco amarelo)"}},
     }
@@ -128,14 +130,14 @@ def corte(D) -> Corte:
     th, G = D.R["threshold"], D.GRADE
     cup = th["cupom"]
     pontos = [{"nome": "cobertura", "precisao": r["precisao"], "recall": r["recall"]} for r in th["tabela_cortes"] if r["corte"].startswith("Cobertura (p")]
-    pontos += [{"nome": "top 10%", "precisao": r["precisao"], "recall": r["recall"]} for r in th["tabela_cortes"] if r["corte"].startswith("Só o topo")]
+    pontos += [{"nome": "top 10%", "precisao": r["precisao"], "recall": r["recall"], "lado": "esq"} for r in th["tabela_cortes"] if r["corte"].startswith("Só o topo")]
     pontos += [{"nome": f"t* {dec(cup['t_operacional'])}", "precisao": r["precisao"], "recall": r["recall"]}
                for r in th["tabela_cortes"] if r["camada"] == "cupom" and abs(r["score_min"] - cup["t_operacional"]) < 1e-9]
     t = {
         "rotulo_corte": "Cupom só para quem tem score ≥", "atalho_tstar": f"corte da fórmula ({dec(cup['t_operacional'])})",
         "atalho_lo": f"início da faixa ({dec(cup['faixa']['lo'])})", "atalho_hi": f"fim da faixa ({dec(cup['faixa']['hi'])})",
         "atalho_todos": f"corte mínimo ({dec(G['linhas'][0]['t'])})",
-        "k_precisao": "Precisão", "k_precisao_sub": "ponto de equilíbrio {be}", "k_recall": "Recall", "k_recall_sub": "de {n} que sairiam",
+        "k_precisao": "Precisão · dobra 01/08", "k_precisao_sub": "ponto de equilíbrio {be} · média das 3 dobras em {t}: {m}", "k_recall": "Recall", "k_recall_sub": "de {n} que sairiam",
         "k_clientes": "Clientes com cupom", "k_clientes_sub": "{a} dos mensais contatados · {b} da base",
         "k_lucro": "Lucro esperado", "k_lucro_sub": "no pico: {max}",
         "frase_a": "De cada 100 cupons, {acertos} vão a quem sairia (cada acerto rende {vp} a mais que o desafio) e {erros} queimam {fp} de resgate em quem ficaria.",
@@ -150,8 +152,10 @@ def corte(D) -> Corte:
         "nota_brl": "Soma das quatro células: {l}, o lucro do mensal neste ciclo contra não fazer nada. Área proporcional ao valor; negativo = custo do contato (e-mail, fadiga ou resgate).",
         "graf_pr": "Precisão × recall: cada corte é um ponto da curva", "graf_lucro": "Lucro esperado do cupom por corte",
         "eixo_recall": "recall (quem sairia e foi coberto)", "eixo_precisao": "precisão", "break_even": "ponto de equilíbrio",
-        "eixo_corte": "corte do cupom (score mínimo)", "eixo_lucro": "lucro esperado (R$)",
+        "eixo_corte": "corte do cupom (score mínimo)", "eixo_lucro": "lucro esperado (R$ mil)",
     }
+    pc = D.R["validacao"].get("precisao_cupom") or {}
+    t["k_precisao_sub"] = t["k_precisao_sub"].replace("{t}", dec(cup["t_operacional"])).replace("{m}", pct(pc["manchete"], 1)) if pc.get("manchete") else "ponto de equilíbrio {be}"
     dados = {"grade": G["linhas"], "t_star": cup["t_operacional"], "faixa": cup["faixa"], "pico": cup["t_argmax_curva"],
              "break_even": cup["precisao_break_even"], "valores": G["valor_por_cliente_brl"], "texto_valores": G["valores_do_texto_brl"], "pontos": pontos,
              "lucro_max": cup["lucro_maximo_brl"], "t_min": G["linhas"][0]["t"], "t_max": G["linhas"][-1]["t"],

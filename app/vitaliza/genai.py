@@ -5,11 +5,20 @@ from datetime import date
 
 from vitaliza import llm
 from vitaliza import mensagens as M
-from vitaliza.dados import BASE
+from vitaliza.dados import BASE, DATA
+from vitaliza.formatos import usd_brl
 
 LIMITE_SESSAO = 5          # gerações ao vivo por sessão
 TETO_DIA_USD = 0.50        # gasto diário do app (log próprio)
 MODELO = "gpt"             # GPT-6 Luna (vencedor do torneio de modelos de texto)
+
+
+def cambio() -> float:
+    """Câmbio da chave `genai.custo.cambio` (o mesmo da conta do ROI)."""
+    try:
+        return float(json.loads((DATA / "results_app.json").read_text(encoding="utf-8"))["genai"]["custo"]["cambio"])
+    except (OSError, KeyError, ValueError):
+        return 5.5
 
 
 def chave_disponivel() -> bool:
@@ -42,7 +51,7 @@ def gerar(pr: dict, linha, n_sessao: int) -> dict:
     if n_sessao >= LIMITE_SESSAO:
         return {"status": "limite", "aviso": f"Limite de {LIMITE_SESSAO} gerações ao vivo por sessão atingido."}
     if gasto_hoje() >= TETO_DIA_USD:
-        return {"status": "teto", "aviso": f"Teto diário de US$ {TETO_DIA_USD:.2f} de geração ao vivo atingido."}
+        return {"status": "teto", "aviso": f"Teto diário de {usd_brl(TETO_DIA_USD, cambio())} de geração ao vivo atingido."}
     r = llm.chamar(MODELO, pr["mensagens"], "app_ao_vivo", json_schema=M._schema(pr["canal"], pr["oferta"]), max_tokens=M.MAX_TOKENS,
                    temperature=0.7, teto_usd=TETO_DIA_USD, extra_body=M.SEM_RACIOCINIO)
     js = r["json"]
@@ -54,4 +63,4 @@ def gerar(pr: dict, linha, n_sessao: int) -> dict:
            "modelo": r["modelo_usado"], "origem_app": "gerada agora", "revisar_humano": not all(guard.values())}
     if not all(guard.values()):
         return {"status": "reprovada", "aviso": "Reprovada pelos guardrails: " + "; ".join(motivos), "mensagem": msg}
-    return {"status": "ok", "aviso": f'Gerada agora por {msg["modelo"]} · US$ {msg["custo_usd"]:.5f}', "mensagem": msg}
+    return {"status": "ok", "aviso": f'Gerada agora por {msg["modelo"]} · custo {usd_brl(msg["custo_usd"], cambio(), 4, 5)}', "mensagem": msg}

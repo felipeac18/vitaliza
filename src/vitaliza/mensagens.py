@@ -261,7 +261,7 @@ BRIEFING_FASE = {
                "frequencia": "Padrão da regra π."},
     FASES[2]: {"gancho": "Reconhecimento e novidade, com uma meta nova.",
                "tom": "Respeito de quem conhece a pessoa: sem explicar o básico, sem insistir.",
-               "frequencia": "Um contato por onda [H]."},
+               "frequencia": "Um contato por ciclo [H]."},
 }
 
 

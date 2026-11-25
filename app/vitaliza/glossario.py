@@ -1,6 +1,8 @@
 """Glossário: termo técnico -> palavra simples + dica (tooltip). O texto fica legível para quem não é técnico e a banca ainda vê o termo original."""
 import re
 
+from vitaliza.formatos import texto as _texto
+
 # termo técnico: (palavra simples, dica)
 TERMOS = {
     "p*_cob": ("corte de cobertura", "p*_cob: score mínimo para receber o desafio por e-mail e push; abaixo dele, errar custa mais do que acertar."),
@@ -31,7 +33,7 @@ def termo(chave: str, rotulo: str | None = None) -> str:
 
 def humanizar(texto: str) -> str:
     """Troca cada termo técnico do texto por uma palavra simples com tooltip (uma passada só: não aninha dicas)."""
-    texto = re.sub(r"\(t\* da fórmula\)", "(o da fórmula)", texto)
+    texto = re.sub(r"\(t\* da fórmula\)", "(o da fórmula)", _texto(texto))
     texto = _PADRAO.sub(lambda m: termo(m.group(1)), texto)
     # "acima de t*" virou "acima de corte do cupom": concorda a preposição
     return re.sub(r"\b(acima|abaixo) de (<abbr[^>]*>corte do cupom</abbr>)", r"\1 do \2", texto)

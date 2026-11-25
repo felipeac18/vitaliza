@@ -8,7 +8,7 @@ from vitaliza import glossario as G
 from vitaliza import mensagens as M
 from vitaliza import prompt as P
 from vitaliza.componentes import ACAO_ROT, CANAL_ROT, cartao, chip, esc, fonte, icone, pergunta, selo_faixa
-from vitaliza.formatos import brl, dec, num, pct, pl
+from vitaliza.formatos import brl, dec, num, pct, pl, usd_brl
 
 # ---------------------------------------------------------------- fatores em linguagem simples
 _NOME = {"x_tempo_casa_meses": "Tempo de casa", "x_dias_ate_renovacao": "Dias até a próxima cobrança", "x_posts_3m": "Posts no feed",
@@ -167,7 +167,8 @@ def painel_mensagem(D, pr, versoes, ao_vivo=None, canal_extra=None):
             origem = ("modelo de mensagem do segmento (texto-padrão seguro por oferta × canal): este cliente está fora do escopo da pré-geração; "
                       "com chave de API, o botão acima escreve uma mensagem só para ele")
     usd = d.get("custo_usd") or 0
-    meta = (f'<div class="vz-lead">{origem} · tom: <b>{esc(d.get("tom"))}</b> · custo US$ {dec(usd, 5)} (≈ {brl(usd * 5.5, 4)}) · '
+    cambio = D.R["genai"]["custo"]["cambio"]
+    meta = (f'<div class="vz-lead">{origem} · tom: <b>{esc(d.get("tom"))}</b> · custo {brl(usd * cambio, 4)} (US$ {dec(usd, 5)}) · '
             f'{"vai para revisão humana" if d.get("revisar_humano") else "liberada"}</div>')
     ex = _extra_do_teste(versoes, canal_extra)
     extra_html = (f'<div class="vz-lbl" style="margin-top:16px">Canal do teste · {CANAL_ROT.get(ex["canal"], ex["canal"])} (braço de teste {esc(ex.get("experimento") or "")})</div>'
@@ -186,8 +187,8 @@ def _regua(p, publico, cob, t_star):
     z1, z2 = cob / teto * 100, t_star / teto * 100
     cupom = "" if publico == "P1" else f'<span class="vz-rg-nota">o cupom só vale para o mensal</span>'
     return (f'<div class="vz-rg"><div class="vz-rg-b"><i style="width:{z1:.2f}%;background:#E2E8E4"></i><i style="width:{z2 - z1:.2f}%;background:#BFE9D8"></i>'
-            f'<i style="width:{100 - z2:.2f}%;background:#FFE08A"></i><div class="vz-rg-pin" style="--x:{x:.2f}%"><b>{pct(p, 0)}</b><s></s></div></div>'
-            f'<div class="vz-rg-l"><span class="ini" style="left:0">cobertura {pct(cob, 1)}</span><span style="left:{z2:.2f}%">cupom {pct(t_star, 0)}</span></div>{cupom}</div>')
+            f'<i style="width:{100 - z2:.2f}%;background:#FFE08A"></i><div class="vz-rg-pin" style="--x:{x:.2f}%"><b>{dec(p, 2)}</b><s></s></div></div>'
+            f'<div class="vz-rg-l"><span class="ini" style="left:0">cobertura {dec(cob, 3)}</span><span style="left:{z2:.2f}%">cupom {dec(t_star, 2)}</span></div>{cupom}</div>')
 
 
 def _ganho(r):
@@ -203,10 +204,12 @@ def _ganho(r):
         partes.append(("Canais dos testes (ligação ou WhatsApp)", resto))
     linhas = "".join(f'<div class="vz-gl"><span>{n}</span><b class="{"neg" if v < 0 else "pos"}">{brl(v, 2)}</b></div>' for n, v in partes)
     teste = r["oferta"] == "cupom" or abs(resto) >= 0.005
+    sem_teste = (f'<div class="vz-gl"><span>Sem os testes (só o desafio)</span><b class="{"neg" if r["ganho_desafio_brl"] < 0 else "pos"}">{brl(r["ganho_desafio_brl"], 2)}</b></div>'
+                 if teste else "")
     nota = ("O cupom e os canais escassos entram aqui como <b>teste</b> (E1, E2, E3): o ganho esperado de uma pessoa pode ser negativo, e quem mede se o efeito compensa é o teste, "
             "não este número. Não é lucro garantido por cliente." if teste else "Ganho esperado do contato por ciclo: efeito do desafio sobre o risco × valor de reter, menos o custo do canal.")
     return (f'<div class="vz-ganho"><div class="vz-lbl">Ganho esperado deste cliente, por ciclo</div>{linhas}'
-            f'<div class="vz-gl tot"><span>Total</span><b class="{"neg" if gt < 0 else "pos"}">{brl(gt, 2)}</b></div><p>{nota}</p></div>')
+            f'<div class="vz-gl tot"><span>Total, com os testes</span><b class="{"neg" if gt < 0 else "pos"}">{brl(gt, 2)}</b></div>{sem_teste}<p>{nota}</p></div>')
 
 
 def calcular(D, user_id, rescore, s_dias, s_posts, s_con):
@@ -245,8 +248,8 @@ def detalhe(D, ctx, aviso_busca, ao_vivo, botao, sims, n_gerado):
             for i, (n, f, c, _v) in enumerate(fatores))
         pc, faixa = P.faixa_de(p, r["publico"], D)
         pub = {"P1": "mensais", "P2": "anuais"}[r["publico"]]
-        delta = (f'<div class="vz-delta {"up" if p1 > p0 else "down"}">{"▲" if p1 > p0 else "▼"} {pct(abs(p1 - p0))} vs. o score de 30/09 ({pct(p0)})</div>' if ctx["mexeu"] else "")
-        risco = cartao("", f'<div class="vz-risco"><div class="vz-risco-n">{pct(p, 0)}</div><div><div class="vz-big">chance de sair em 60 dias</div>'
+        delta = (f'<div class="vz-delta {"up" if p1 > p0 else "down"}">{"▲" if p1 > p0 else "▼"} {dec(abs(p1 - p0), 3)} vs. o score de 30/09 ({dec(p0, 2)})</div>' if ctx["mexeu"] else "")
+        risco = cartao("", f'<div class="vz-risco"><div class="vz-risco-n">{dec(p, 2)}</div><div><div class="vz-big">score · chance de sair em 60 dias: {pct(p, 0)}</div>'
                        f'<div class="vz-lead" style="margin:2px 0 0">mais arriscado que <b>{'mais de 99%' if pc >= 0.995 else pct(pc, 0)}</b> dos {pub} ativos {selo_faixa(faixa)}</div>{delta}</div></div>'
                        + _regua(p, r["publico"], cob["p_star_P1"], cup["t_operacional"]), "vz-c-risco", rotulo="Score do modelo · calibrado")
         assoc = [f for f in fatores if f[2] > 0 and f[3] in _ASSOCIACAO]
@@ -263,13 +266,18 @@ def detalhe(D, ctx, aviso_busca, ao_vivo, botao, sims, n_gerado):
         fat = ""
 
     canal = CANAL_ROT.get(r["canal"], r["canal"])
+    ce = r.get("canal_extra")
+    titulo_canal = canal + (f' + {CANAL_ROT.get(ce, ce).lower()} (teste)' if isinstance(ce, str) and ce in ("whatsapp", "ligacao_cs") and r["acao"] == "contatar" else "")
+    cor_icone = "#C43B15" if canal == "Sem contato" else None  # "não acordar" é sempre o coral (SISTEMA §3)
+    motivo = G.humanizar(esc(r["motivo"]))
+    motivo = motivo[0].upper() + motivo[1:] if motivo[:1].islower() else motivo
     tom = {"deixar quieto": "bad", "contatar": "ok"}.get(r["acao"], "")
     extra = [e for e in (r.get("e1"), r.get("e2"), r.get("e3")) if isinstance(e, str) and e]
-    dec_html = (f'<div class="vz-dec"><div class="vz-dec-h">{icone(canal)}<div class="vz-big">{canal}</div>{chip(ACAO_ROT.get(r["acao"], r["acao"]), tom)}</div>'
+    dec_html = (f'<div class="vz-dec"><div class="vz-dec-h">{icone(canal, cor_icone)}<div class="vz-big">{titulo_canal}</div>{chip(ACAO_ROT.get(r["acao"], r["acao"]), tom)}</div>'
                 f'<div class="vz-kv"><span>Oferta</span><b>{esc(r["oferta"])}</b></div>'
                 f'<div class="vz-kv"><span>Teste</span><b>{" + ".join(G.experimento(e) for e in extra) if extra else "nenhum"}</b></div>'
                 f'{_ganho(r)}'
-                f'<p class="vz-lead" style="margin:8px 0 0">{G.humanizar(esc(r["motivo"]))}</p>'
+                f'<p class="vz-lead" style="margin:8px 0 0">{motivo}</p>'
                 + (f'<p class="vz-limite"><b>Limite:</b> {esc(fio["limite"])}</p>' if fio else "") + "</div>")
     decisao = cartao("", dec_html, "", rotulo="Decisão da regra" + (f" · cliente-fio {D.FIO.index(fio) + 1}" if fio else ""))
     seg = ""
@@ -292,7 +300,8 @@ def detalhe(D, ctx, aviso_busca, ao_vivo, botao, sims, n_gerado):
         elif not _chave():
             nota = "Modo demo (sem chave de API): o botão não chama a IA nem cobra; a mensagem abaixo é a pré-gerada (ou o modelo de mensagem do segmento)."
         else:
-            nota = f"Chave detectada: a IA escreve com este prompt (até 5 por sessão, US$ 0,50 por dia). Nesta sessão: {n_gerado}."
+            from vitaliza.genai import LIMITE_SESSAO, TETO_DIA_USD
+            nota = f"Chave detectada: a IA escreve com este prompt (até {LIMITE_SESSAO} por sessão, teto de {usd_brl(TETO_DIA_USD, D.R['genai']['custo']['cambio'])} por dia). Nesta sessão: {n_gerado}."
         acao = mo.hstack([botao, mo.Html(f'<span class="vz-lead" style="margin:0">{esc(nota)}</span>')], justify="start", wrap=True, align="center")
     else:
         r4 = r["acao"] == "contatar" and not tem_p
@@ -301,17 +310,17 @@ def detalhe(D, ctx, aviso_busca, ao_vivo, botao, sims, n_gerado):
         extra_txt = ('<p class="vz-lead">Calar também é uma decisão do modelo: para o anual parado, qualquer mensagem aumentou o desligamento.</p>' if r["acao"] == "deixar quieto"
                      else '<p class="vz-lead">Este cliente faz parte do grupo de comparação: fica sem contato de propósito, para medir o efeito real da política.</p>' if r["acao"] == "holdout"
                      else "")
-        prompt_html = cartao("", f'<div class="vz-big">Nenhum prompt: {porque}.</div><p class="vz-lead">{G.humanizar(esc(r["motivo"]))}</p>{extra_txt}',
+        prompt_html = cartao("", f'<div class="vz-big">Nenhum prompt: {porque}.</div><p class="vz-lead">{motivo}</p>{extra_txt}',
                              "vz-c-prompt", rotulo="O prompt")
         msg_html, acao = "", mo.Html("")
         if r4:  # R ativo do teste de religamento: o e-mail dele é o modelo de mensagem do segmento
             d4 = {**M.template("desafio", "email"), "canal": "email", "oferta": "religamento", "tom": "modelo do segmento", "guardrails": {}, "custo_usd": 0.0}
             msg_html = cartao("", f'<div class="vz-msgwrap">{_bolha(d4)}</div><div class="vz-lead">modelo de mensagem do segmento (texto-padrão seguro): convite para seguir no plano anual com o desafio do mês; '
-                              'sem score, não há prompt dinâmico para o religamento · custo US$ 0 · liberada</div>', "vz-c-msg", rotulo="E-mail de religamento deste cliente")
+                              'sem score, não há prompt dinâmico para o religamento · custo R$ 0 · liberada</div>', "vz-c-msg", rotulo="E-mail de religamento deste cliente")
     sim = mo.accordion({"Simule: mude o comportamento e o modelo re-pontua ao vivo (o prompt acompanha)": sims}) if tem_p else mo.Html("")
     g2 = D.R.get("genai_v2")
     lote = (f' Pré-geração v2: {num(g2["n_mensagens"])} mensagens para {num(g2["n_clientes"])} clientes (todo o teste do cupom, os testes de CS e WhatsApp e uma amostra da cobertura): '
-            f'{pct(g2["aprovacao_1a"], 0)} aprovadas na 1ª tentativa, {pct(g2["revisar_humano"], 1)} para revisão humana, US$ {dec(g2["custo_por_mil_usd"], 2)} por mil mensagens (≈ {brl(g2["custo_por_mil_brl"], 2)}). '
+            f'{pct(g2["aprovacao_1a"], 0)} aprovadas na 1ª tentativa, {pct(g2["revisar_humano"], 1)} para revisão humana, {brl(g2["custo_por_mil_brl"], 2)} por mil mensagens (US$ {dec(g2["custo_por_mil_usd"], 2)}). '
             "Os demais clientes veem o modelo de mensagem do segmento." if g2 else "")
     rodape = fonte("O score vem do LightGBM de produção rodando neste app (árvores + calibração de Platt); a regra escolhe canal e oferta; a IA só escreve. "
                    "Segmento, score e fatores orientam o tom e nunca aparecem no texto. “Ana” é só exemplo: o texto usa o placeholder {nome}." + lote)

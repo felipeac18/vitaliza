@@ -32,8 +32,8 @@ def _(D, cabecalho, dados, dec, mo):
     _logo = (dados.DATA / "vitaliza-lockup-color.svg").read_text(encoding="utf-8")
     _fontes = (dados.DATA / "fontes.css").read_text(encoding="utf-8")
     _auc = D.R["validacao"]["agregado"]["lgbm"]["auc"]
-    mo.Html(f"<style>{_fontes}</style>" + cabecalho(_logo, "quem recebe o quê, por quê e quanto rende · carteira de 30/09/2026",
-                                                    [f"Risco <b>LightGBM</b> · AUC {dec(_auc, 3)}", "Texto <b>GPT-6 Luna</b> + guardrails", "Dados <b>results.json</b>"]))
+    mo.Html(f"<style>{_fontes}</style>" + cabecalho(_logo, 'quem recebe o quê e quanto rende · <span class="vz-nw">carteira de 30/09/2026</span>',
+                                                    [f"<b>LightGBM</b> · AUC {dec(_auc, 3)}", "<b>GPT-6 Luna</b> + guardrails", "Notebooks <b>17 e 18</b>"]))
     return
 
 

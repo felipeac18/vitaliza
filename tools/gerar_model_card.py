@@ -58,6 +58,7 @@ def _sep(s: str) -> str:
 
 
 def n(x: float, d: int = 0) -> str:
+    x = 0.0 if round(x, d) == 0 else x  # nunca "−0,000"
     return _sep(f"{x:,.{d}f}").replace("-", "−")
 
 
@@ -69,9 +70,19 @@ def brl(x: float, d: int = 0) -> str:
     return ("−" if x < 0 else "") + "R$ " + n(abs(x), d)
 
 
+_TROCAS = [
+    (re.compile(r"R\$ (\d+)\.(\d{1,2})\b"), r"R$ \1,\2"),          # "R$ 5.91" -> "R$ 5,91"
+    (re.compile(r"[−-](0,0+)(?!\d)"), r"\1"),                       # "−0,00" -> "0,00" (sem zero negativo)
+    (re.compile(r"(?<![\w/])-(?=\d)"), "−"),                        # hífen antes de número -> menos tipográfico
+    (re.compile(r"acima de (\d),(\d)% de risco"), lambda m: f"com score a partir de 0,0{m.group(1)}{m.group(2)}"),  # score em decimal
+    (re.compile(r"\bPor fase: "), "Ainda no contato escasso, por fase: "),  # a frase anterior é do contato escasso (não do cupom)
+]
+
+
 def corrigir_texto(s: str) -> str:
-    """Textos prontos do results.json trazem 'R$ 5.91'; o card usa vírgula decimal."""
-    s = re.sub(r"R\$ (\d+)\.(\d{1,2})\b", r"R$ \1,\2", s)
+    """Textos prontos do results.json: vírgula decimal ('R$ 5.91'), menos tipográfico, sem '−0,00', score em decimal."""
+    for padrao, troca in _TROCAS:
+        s = padrao.sub(troca, s)
     return s.strip()
 
 
@@ -83,6 +94,8 @@ def fmt(valor, f: str) -> str:
         return f"{m.group(1)} a {m.group(2)}"
     if f == "txt2":  # "baixo: o lucro..." -> "baixo, porque o lucro..."
         return corrigir_texto(str(valor)).replace(": ", ", porque ", 1)
+    if f == "modelo":  # nome do modelo sem nota de ambiente entre parênteses
+        return str(valor).split(" (")[0]
     if f == "len":
         return str(len(valor))
     if f == "simnao":
@@ -157,15 +170,16 @@ def bloco_kpis(R: Resultados) -> str:
         if x is None:
             return "·"
         if u == "R$":
-            return brl(x)
+            return brl(x, 2)
         if u == "meses":
-            return n(x, 0) + " meses"
+            return n(x, 0) + (" mês" if round(x) == 1 else " meses")
         return pct(x, 2 if abs(x) < 0.01 else 1)
     lin = []
     for i, k in enumerate(R.get("roi_v2.kpis")):
         R.get(f"roi_v2.kpis.{i}")
-        lin.append([k["kpi"], f(k["meta"], k["unidade"]), f(k["gatilho"], k["unidade"]), k["gatilho_regra"]])
-    return tabela(["KPI", "Meta", "Gatilho", "O que fazer no gatilho"], lin, alinha_dir=False)
+        lin.append([k["kpi"], f(k["valor_esperado"], k["unidade"]), f(k["meta"], k["unidade"]), f(k["gatilho"], k["unidade"]),
+                    corrigir_texto(k["gatilho_regra"])])
+    return tabela(["KPI", "Esperado", "Meta para escalar", "Gatilho", "O que fazer no gatilho"], lin, alinha_dir=False)
 
 
 def bloco_drivers(R: Resultados) -> str:
@@ -173,9 +187,14 @@ def bloco_drivers(R: Resultados) -> str:
     lin = []
     for k, nome in nomes.items():
         v = R.get(f"drivers.por_segmento.{k}")
-        ef = "·" if v.get("efeito_pp") is None else f"{n(v['efeito_pp'], 1)} p.p. [{n(v['ic_pp'][0], 1)}; {n(v['ic_pp'][1], 1)}]"
+        if v.get("efeito_pp") is not None:
+            ef = f"{n(v['efeito_pp'], 1)} p.p. [{n(v['ic_pp'][0], 1)}; {n(v['ic_pp'][1], 1)}] (DiD)"
+        elif v.get("odds_ratio_ajustado") is not None:
+            ef = f"razão de chances {n(v['odds_ratio_ajustado'], 2)} [{n(v['odds_ratio_ic'][0], 2)}; {n(v['odds_ratio_ic'][1], 2)}] (logística)"
+        else:
+            ef = "sem estimativa (n insuficiente)"
         lin.append([nome, v["hipotese"].split(":")[0], ef, f"**{v['veredito']}**"])
-    return tabela(["Segmento", "Hipótese de driver [H]", "Efeito (DiD) [IC95%]", "Veredito"], lin, alinha_dir=False)
+    return tabela(["Segmento", "Hipótese de driver [H]", "Efeito [IC95%]", "Veredito"], lin, alinha_dir=False)
 
 
 def bloco_grupos(R: Resultados) -> str:
@@ -321,10 +340,22 @@ def bloco_desafiante(R: Resultados) -> str:
         lin.append([k, n(a["producao"], 3), n(a["desafiante"], 3), brl(l["producao"]["politica_v2"]), brl(l["desafiante"]["politica_v2"])])
     m = R.get("desafiante.metricas")
     lg = R.get("desafiante.lucro.agregado")
-    lin.append(["**Agregado**", n(m["auc_agregado_producao"], 3), n(m["auc_agregado_desafiante"], 3),
-                f"Δ {brl(lg['delta_politica_v2_brl'])}", f"IC95% {fmt(lg['delta_politica_v2_ic'], 'icbrl')}"])
-    lin.append(["**Δ AUC agregado**", f"{n(m['delta_auc_agregado'], 3)}", fmt(m["delta_auc_ic"], "ic3"), "", ""])
-    return tabela(["Dobra", "AUC produção", "AUC desafiante", "Lucro v2 produção", "Lucro v2 desafiante"], lin)
+    lin.append(["**Agregado**", n(m["auc_agregado_producao"], 3), n(m["auc_agregado_desafiante"], 3), "·", "·"])
+    t1 = tabela(["Dobra", "AUC produção", "AUC desafiante", "Lucro v2 produção", "Lucro v2 desafiante"], lin)
+    dif = [["AUC agregado", n(m["delta_auc_agregado"], 3), fmt(m["delta_auc_ic"], "ic3")],
+           ["Lucro da política v2 por ciclo", brl(lg["delta_politica_v2_brl"]), f"[{fmt(lg['delta_politica_v2_ic'], 'icbrl')}]"]]
+    t2 = tabela(["Δ desafiante − produção", "Estimativa", "IC95%"], dif)
+    return (t1 + "\n\nNo agregado, o lucro de dobras de tamanhos diferentes não se soma: a comparação agregada é a diferença abaixo.\n\n" + t2)
+
+
+def bloco_custo_ia(R: Resultados) -> str:
+    """Custo de IA em R$ por mil mensagens (a mesma chave do Board); US$ só entre parênteses, pelo câmbio de `genai.custo.cambio`."""
+    c = R.get("genai.custo.cambio")
+    g = lambda k: R.get(f"genai_v2.{k}")  # noqa: E731
+    rr = lambda usd: f"{brl(usd * c, 2)} (US$ {n(usd, 2)})"  # noqa: E731
+    return (f"**Custo** (tabela do provedor, câmbio de {brl(c, 2)} por dólar): **{brl(g('custo_por_mil_brl'), 2)} por mil mensagens** "
+            f"(US$ {n(g('custo_por_mil_usd'), 2)}); lote de {rr(g('custo_total_usd'))}, dentro do teto de {rr(g('teto_total_usd'))}; "
+            f"a regeração do gancho custou mais {rr(g('regeracao_gancho.custo_usd'))}.")
 
 
 BLOCOS = {k[len("bloco_"):]: v for k, v in globals().items() if k.startswith("bloco_")}
@@ -370,6 +401,7 @@ def gerar() -> tuple[str, dict]:
     usadas = sorted(R.usadas)
     texto = (texto.replace("@@data@@", date.today().strftime("%d/%m/%Y")).replace("@@n_chaves@@", str(len(usadas)))
              .replace("@@chaves@@", lista_chaves(R.usadas)))
+    texto = texto.replace("R$ ", "R$\u00a0")  # espaço inseparável: "−R$" nunca fica longe do número
     return texto, {"gerado_por": "tools/gerar_model_card.py", "template": "docs/model_card_template.md",
                    "fonte": "outputs/results.json", "n_chaves": len(usadas), "chaves": usadas}
 

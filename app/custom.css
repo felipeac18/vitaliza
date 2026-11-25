@@ -197,3 +197,10 @@ abbr.vz-ab { text-decoration: underline dotted #8A939C; text-underline-offset: 3
 .vz-t.compacta td { font-size: 14px; }
 .vz-top { gap: 20px; flex-wrap: nowrap; } .vz-top-t span { letter-spacing: .03em; font-size: 11.5px; } .vz-pills { gap: 8px; } .vz-pill { letter-spacing: .02em; padding: 7px 10px; }
 @media (max-width: 1200px) { .vz-top { flex-wrap: wrap; } }
+/* ---------- rodada final (25/11): ROI com o orçamento na grade de IA, cabeçalhos de tabela legíveis */
+.vz-de { font: 600 17px var(--vz-f); color: var(--vz-muted); }
+.vz-quatro .vz-bar { margin: 4px 0 8px; }
+.vz-t.compacta th, .vz-t.compacta th.num { font-size: 12px; letter-spacing: .03em; }
+.vz-pill, .vz-tag { font-size: 12.5px; }
+.vz-top-t span { font-size: 12.5px; }
+.vz-nw { white-space: nowrap; }

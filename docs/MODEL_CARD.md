@@ -8,7 +8,7 @@
 
 1. **O que é.** Um LightGBM dá a cada assinante com renovação ligada a chance de sair nos próximos 60 dias. A chance ordena a fila de contato e escolhe quem recebe o cupom. Não decide preço, crédito nem o texto da mensagem.
 2. **Quanto vale.** Em 3 dobras fora do tempo, o AUC agregado é 0,663 [0,653; 0,671], contra 0,598 só com calendário e 0,633 da logística. No decil de maior risco a saída é 2,2 vezes a média. Ordena o bastante para agir; não é um oráculo.
-3. **Onde paga.** A precisão do cupom é 48,8% [44,6%; 52,4%], contra 30,3% de break-even. Na cobertura, pesa o recall (100%). O ganho do score sobre a regra de estrato é pequeno: R$ 743 por ciclo [IC90 −R$ 1.285; R$ 2.893].
+3. **Onde paga.** A precisão do cupom é 48,8% [44,6%; 52,4%], contra 30,3% de break-even. Na cobertura, pesa o recall (100%). O ganho do score sobre a regra de estrato é pequeno: R$ 743 por ciclo [IC90 −R$ 1.285; R$ 2.893].
 4. **Leitura crítica.** 41% do peso das variáveis é calendário. O score diz **quando** a pessoa pode sair, não **por quê**.
 5. **Limites.** O dado de saúde (lesão) saiu do score por LGPD; a calibração desloca +3,4 p.p. entre ciclos; o efeito por pessoa nunca foi medido. "Modelo é foto, não filme": o monitoramento (seção 15) faz parte do modelo.
 
@@ -83,40 +83,40 @@ O contrafactual é "não fazer nada"; a soma das células é o lucro realizado d
 
 | Célula | Pessoas | Lucro por cliente | Lucro no ciclo |
 | --- | ---: | ---: | ---: |
-| VP (sairia e recebeu cupom) | 144 | R$ 43,92 | R$ 6.324 |
-| FP (ficaria e recebeu cupom) | 141 | −R$ 6,42 | −R$ 905 |
-| FN (sairia e recebeu só o desafio) | 582 | R$ 30,75 | R$ 17.882 |
-| VN (ficaria e recebeu só o desafio) | 4.542 | −R$ 0,51 | −R$ 2.316 |
-| **Soma = lucro da camada** |  |  | **R$ 20.985** |
+| VP (sairia e recebeu cupom) | 144 | R$ 43,92 | R$ 6.324 |
+| FP (ficaria e recebeu cupom) | 141 | −R$ 6,42 | −R$ 905 |
+| FN (sairia e recebeu só o desafio) | 582 | R$ 30,75 | R$ 17.882 |
+| VN (ficaria e recebeu só o desafio) | 4.542 | −R$ 0,51 | −R$ 2.316 |
+| **Soma = lucro da camada** |  |  | **R$ 20.985** |
 
-O falso positivo do cupom custa R$ 5,91 de resgate mais R$ 0,51 de e-mail e fadiga (−R$ 6,42 na matriz).
+O falso positivo do cupom custa R$ 5,91 de resgate mais R$ 0,51 de e-mail e fadiga (−R$ 6,42 na matriz).
 
-**Cobertura (e-mail + push a todo ativo com risco acima de 1,7%; dobra C)**
+**Cobertura (e-mail + push a todo ativo com score a partir de 0,017; dobra C)**
 
 | Célula | Pessoas | Lucro por cliente | Lucro no ciclo |
 | --- | ---: | ---: | ---: |
-| VP (sairia e foi contatado) | 1.243 | R$ 34,94 | R$ 43.423 |
-| FP (ficaria e foi contatado) | 9.356 | −R$ 0,51 | −R$ 4.772 |
-| FN (sairia e não foi contatado) | 0 | R$ 0,00 | R$ 0 |
-| VN (ficaria e não foi contatado) | 4 | R$ 0,00 | R$ 0 |
-| **Soma = lucro da camada** |  |  | **R$ 38.651** |
+| VP (sairia e foi contatado) | 1.243 | R$ 34,94 | R$ 43.423 |
+| FP (ficaria e foi contatado) | 9.356 | −R$ 0,51 | −R$ 4.772 |
+| FN (sairia e não foi contatado) | 0 | R$ 0,00 | R$ 0 |
+| VN (ficaria e não foi contatado) | 4 | R$ 0,00 | R$ 0 |
+| **Soma = lucro da camada** |  |  | **R$ 38.651** |
 
-Na cobertura o recall é 100% **por construção** (quase todo ativo é contatado); a precisão baixa (11,8%) é aceita porque um alarme falso custa R$ 0,51.
+Na cobertura o recall é 100% **por construção** (quase todo ativo é contatado); a precisão baixa (11,8%) é aceita porque um alarme falso custa R$ 0,51.
 
 ## 7. Trade-off precisão × recall na retenção
 
-> Na cobertura, pesa o recall: deixar passar quem vai sair custa R$ 30,73 no mensal e o alarme falso, R$ 0,51; nas três dobras fora do tempo, a cobertura pegou 100,0% de quem saiu (pior das três). No cupom do mensal, pesa a precisão: cada falso positivo queima R$ 5,91 e o acerto rende R$ 19,40 a mais que o desafio, mas também paga o resgate; no topo de 5,3% do mensal, a precisão foi 46,5% em 01/05, 50,8% em 01/06, 50,5% em 01/08 (controle), contra 30,3% de break-even. Queremos verificar no E1 se o cupom reduz a saída desse grupo além do desafio o bastante para pagar o resgate.
+> Na cobertura, pesa o recall: deixar passar quem vai sair custa R$ 30,73 no mensal e o alarme falso, R$ 0,51; nas três dobras fora do tempo, a cobertura pegou 100,0% de quem saiu (pior das três). No cupom do mensal, pesa a precisão: cada falso positivo queima R$ 5,91 e o acerto rende R$ 19,40 a mais que o desafio, mas também paga o resgate; no topo de 5,3% do mensal, a precisão foi 46,5% em 01/05, 50,8% em 01/06, 50,5% em 01/08 (controle), contra 30,3% de break-even. Queremos verificar no E1 se o cupom reduz a saída desse grupo além do desafio o bastante para pagar o resgate.
 
-**Regra.** Contato barato e omissão cara: priorizar **recall**. Contato caro ou comissão cara: priorizar **precisão**. O valor de reter parte do LTV: LTV de 12 meses do mensal: R$ 259; contra o CAC de R$ 118, LTV/CAC = 2,2. No case v2 da Aula 7, R$ 287 ÷ R$ 142 = 2,0. O corte sai da conta: p\*_cob = custo do contato ÷ (uplift × valor de reter) na cobertura; t\* = (resgate × R$ 35,91) ÷ (uplift extra do cupom × valor de reter) no cupom.
+**Regra.** Contato barato e omissão cara: priorizar **recall**. Contato caro ou comissão cara: priorizar **precisão**. O valor de reter parte do LTV: LTV de 12 meses do mensal: R$ 259; contra o CAC de R$ 118, LTV/CAC = 2,2. No case v2 da Aula 7, R$ 287 ÷ R$ 142 = 2,0. O corte sai da conta: p\*_cob = custo do contato ÷ (uplift × valor de reter) na cobertura; t\* = (resgate × R$ 35,91) ÷ (uplift extra do cupom × valor de reter) no cupom.
 
 | Camada | Pesa | Preço do erro | Corte | Resultado |
 |---|---|---|---|---|
-| Cobertura (e-mail + push) | **Recall** | FN R$ 30,73; FP R$ 0,51 (razão 60:1) | risco ≥ 1,7% | recall 100%, precisão 11,8% |
-| Cupom (topo do mensal) | **Precisão** | FP R$ 5,91; acerto rende R$ 19,40 a mais que o desafio | score ≥ 0,30 (lucro ≥ 90% do máximo entre 0,26 e 0,38) | precisão 48,8% nas 3 dobras, break-even 30,3% |
-| Ligação do CS (300/mês) | **Precisão** | R$ 18 por ligação | topo 300 | 48,5% [36,7%; 59,0%] contra 55,2% necessários: **não paga hoje**, vira teste |
-| WhatsApp (1.500/mês) | Precisão | R$ 0,40 por mensagem | 1.500 seguintes | 18,1% contra 2,6%: pagaria **se** o efeito existir; nunca medido |
+| Cobertura (e-mail + push) | **Recall** | FN R$ 30,73; FP R$ 0,51 (razão 60:1) | score ≥ 0,017 | recall 100%, precisão 11,8% |
+| Cupom (topo do mensal) | **Precisão** | FP R$ 5,91; acerto rende R$ 19,40 a mais que o desafio | score ≥ 0,30 (lucro ≥ 90% do máximo entre 0,26 e 0,38) | precisão 48,8% nas 3 dobras, break-even 30,3% |
+| Ligação do CS (300/mês) | **Precisão** | R$ 18 por ligação | topo 300 | 48,5% [36,7%; 59,0%] contra 55,2% necessários: **não paga hoje**, vira teste |
+| WhatsApp (1.500/mês) | Precisão | R$ 0,40 por mensagem | 1.500 seguintes | 18,1% contra 2,6%: pagaria **se** o efeito existir; nunca medido |
 
-**Precisão canônica do cupom.** A precisão é 48,8% [44,6%; 52,4%], média das três dobras fora do tempo ponderada pelas saídas: 46,5% em 01/05, 50,8% em 01/06 e 50,5% em 01/08 (controle), todas acima do break-even de 30,3%. Na carteira de 30/09, o score calibrado **prevê** 43,7% para o mesmo topo (valor esperado); a **meta** do KPI para escalar o cupom é 45,4%. A "01/08 (controle)" é a dobra C, com só 70 linhas no topo; por isso a manchete é a média das três dobras e não a melhor delas. O cupom para todo o mensal perde R$ 16.716 por ciclo contra a regra de estrato.
+**Precisão canônica do cupom.** A precisão é 48,8% [44,6%; 52,4%], média das três dobras fora do tempo ponderada pelas saídas: 46,5% em 01/05, 50,8% em 01/06 e 50,5% em 01/08 (controle), todas acima do break-even de 30,3%. Na carteira de 30/09, o score calibrado **prevê** 43,7% para o mesmo topo (valor esperado); a **meta** do KPI para escalar o cupom é 45,4%. A "01/08 (controle)" é a dobra C, com só 70 linhas no topo; por isso a manchete é a média das três dobras e não a melhor delas. O cupom para todo o mensal perde R$ 16.716 por ciclo contra a regra de estrato.
 
 ## 8. Calibração (k → k+1) e gatilho
 
@@ -128,7 +128,7 @@ O Platt ajustado na dobra k foi testado na k+1 com o mesmo modelo, contra o ajus
 | B → C | 15,2% | 11,6% | −3,6 | 3,4 | 4,3 | 0,0 | 0,034 |
 
 - A taxa de saída em 60 dias caiu de 16,4% (corte de 01/04) para 11,9% (01/08); um Platt velho superestima o risco.
-- Recalibrado no ciclo anterior, o score superestima a saída em até +3,4 p.p. (+6,0 no mensal); sem recalibrar, o Platt do treino chegava a +3,8 p.p. no backtest. Acima de 2 p.p., o gatilho manda recalibrar.
+- Recalibrado no ciclo anterior, o score superestima a saída em até +3,4 p.p. (+6,0 no mensal); sem recalibrar, o Platt do treino chegava a +3,8 p.p. no backtest. Acima de 2 p.p., o gatilho manda recalibrar. Os 3,8 p.p. são do backtest (notebook 08, modelo v1); na tabela acima, o Platt do treino do score de produção aplicado na dobra C dá 4,3 p.p.
 - **Gatilho pré-registrado:** refazer o Platt no último ciclo rotulado quando o viés passar de 2,0 p.p. ou a taxa-base mudar mais de 3,0 p.p. Nas dobras **teria disparado** (sim): recalibrar a cada ciclo é rotina.
 
 ## 9. Importância das variáveis (SHAP agrupado) e leitura crítica
@@ -148,11 +148,11 @@ Maiores variáveis na carteira de 30/09 (|SHAP| médio): tempo de casa 0,292; di
 
 **Drivers por segmento testados (nenhum causal).** As hipóteses de "por quê" foram testadas com diferença em diferenças. Natureza: todos correlacionais (nenhum vem de sorteio nem de braço tratado); DiD = quase-experimental.
 
-| Segmento | Hipótese de driver [H] | Efeito (DiD) [IC95%] | Veredito |
+| Segmento | Hipótese de driver [H] | Efeito [IC95%] | Veredito |
 | --- | --- | --- | --- |
-| Estúdio | Conteúdo e novidade | −4,5 p.p. [−6,2; −2,9] | **refuta** |
-| Pedal | Sazonalidade e clima | 2,7 p.p. [−0,5; 5,7] | **inconclusivo** |
-| Corredor de prova | Fim do objetivo | · | **inconclusivo** |
+| Estúdio | Conteúdo e novidade | −4,5 p.p. [−6,2; −2,9] (DiD) | **refuta** |
+| Pedal | Sazonalidade e clima | 2,7 p.p. [−0,5; 5,7] (DiD) | **inconclusivo** |
+| Corredor de prova | Fim do objetivo | razão de chances 1,26 [0,94; 1,67] (logística) | **inconclusivo** |
 
 Os demais seguem [H], lidos no E1 e no E5.
 
@@ -160,7 +160,7 @@ Os demais seguem [H], lidos no E1 e no E5.
 
 FN = saiu e o corte não pegou; FP = ficou e o corte pegou. Três dobras agrupadas.
 
-**Leitura.** No mensal, o topo do cupom acerta quem chegou há pouco (4,4 meses de casa nos acertos contra 8,2 em quem escapa) e quem está perdendo ritmo (tendência -0,30 contra -0,00): quem sai com uso estável e mais tempo de casa passa batido. No contato escasso (topo de 10%), escapam 68% das saídas do mensal e 90% do anual, que decide na renovação, longe do corte. Por fase: Chegando 68%, Firmando 88%, Veterano 97%. Por persona (dobra C): Em pausa 16%, Perdendo o ritmo 25%, Rotina firme 79%, Treina em companhia 88%. O canal de cobrança quase não muda o escape (84% na App Store, 84% no Web Pix): o erro mora no tempo de casa e na tendência.
+**Leitura.** No mensal, o topo do cupom acerta quem chegou há pouco (4,4 meses de casa nos acertos contra 8,2 em quem escapa) e quem está perdendo ritmo (tendência −0,30 contra 0,00): quem sai com uso estável e mais tempo de casa passa batido. No contato escasso (topo de 10%), escapam 68% das saídas do mensal e 90% do anual, que decide na renovação, longe do corte. Ainda no contato escasso, por fase: Chegando 68%, Firmando 88%, Veterano 97%. Por persona (dobra C): Em pausa 16%, Perdendo o ritmo 25%, Rotina firme 79%, Treina em companhia 88%. O canal de cobrança quase não muda o escape (84% na App Store, 84% no Web Pix): o erro mora no tempo de casa e na tendência.
 
 **O que a política faz com os erros**
 - **FN do cupom:** saiu sem cupom, mas recebeu o desafio da cobertura: perde-se só o efeito extra do cupom (Δu × V).
@@ -173,22 +173,28 @@ Um só desafiante, definido antes: o mesmo LightGBM com 3 variáveis dos tickets
 
 | Dobra | AUC produção | AUC desafiante | Lucro v2 produção | Lucro v2 desafiante |
 | --- | ---: | ---: | ---: | ---: |
-| A | 0,649 | 0,647 | R$ 55.392 | R$ 55.343 |
-| B | 0,672 | 0,675 | R$ 53.375 | R$ 53.325 |
-| C | 0,687 | 0,682 | R$ 39.743 | R$ 39.587 |
-| **Agregado** | 0,663 | 0,663 | Δ −R$ 58 | IC95% −R$ 147; R$ 79 |
-| **Δ AUC agregado** | −0,000 | [−0,001; 0,002] |  |  |
+| A | 0,649 | 0,647 | R$ 55.392 | R$ 55.343 |
+| B | 0,672 | 0,675 | R$ 53.375 | R$ 53.325 |
+| C | 0,687 | 0,682 | R$ 39.743 | R$ 39.587 |
+| **Agregado** | 0,663 | 0,663 | · | · |
 
-**Veredito:** MANTÉM o modelo de produção: Δ lucro da política v2 −R$ 58 por ciclo [IC95% −R$ 147; R$ 79], Δ AUC agregado -0,000 [-0,001; 0,002]; no contato escasso, Δ R$ 253 [−R$ 9; R$ 565]. O ganho não passa da régua pré-registrada: os tickets cobrem poucos clientes e o ajuste de árvores não muda a ordem do topo o bastante para mudar o lucro. Só 2,1% dos clientes do primeiro corte têm ticket. Poder do critério baixo, porque o lucro do score muda só nas ~300 decisões de cupom por ciclo (topo do mensal), então o IC do Δ lucro é largo; a evidência principal contra a troca é o Δ AUC agregado, pequeno e com IC colado em zero.
+No agregado, o lucro de dobras de tamanhos diferentes não se soma: a comparação agregada é a diferença abaixo.
+
+| Δ desafiante − produção | Estimativa | IC95% |
+| --- | ---: | ---: |
+| AUC agregado | 0,000 | [−0,001; 0,002] |
+| Lucro da política v2 por ciclo | −R$ 58 | [−R$ 147; R$ 79] |
+
+**Veredito:** MANTÉM o modelo de produção: Δ lucro da política v2 −R$ 58 por ciclo [IC95% −R$ 147; R$ 79], Δ AUC agregado 0,000 [−0,001; 0,002]; no contato escasso, Δ R$ 253 [−R$ 9; R$ 565]. O ganho não passa da régua pré-registrada: os tickets cobrem poucos clientes e o ajuste de árvores não muda a ordem do topo o bastante para mudar o lucro. Só 2,1% dos clientes do primeiro corte têm ticket. Poder do critério baixo, porque o lucro do score muda só nas ~300 decisões de cupom por ciclo (topo do mensal), então o IC do Δ lucro é largo; a evidência principal contra a troca é o Δ AUC agregado, pequeno e com IC colado em zero.
 
 ## 12. GenAI: prompt dinâmico, guardrails, verificação e custo
 
 - **Prompt dinâmico** (`mensagens.montar_prompt`, versão v3): parte fixa com voz da marca e regras; parte variável em JSON por cliente com **persona** (tom), **plano**, **canal**, **oferta única**, **fatos reais do treino** (os únicos números citáveis) e `contexto_do_modelo` (**segmento**, gancho do segmento, fase de tempo de casa, faixa de risco, até 3 fatores de comportamento). O contexto só orienta foco e tom e **nunca pode ser citado**.
 - **Gerador:** openai/gpt-6-luna. **Travas:** 19 checagens por mensagem (17 determinísticas e 2 do verificador), todas em 100% na saída final. As determinísticas cobrem: tamanho, assunto, emojis, oferta única, canal, jargão de dados, culpa, urgência falsa, promessa de resultado, **saúde e lesão**, dados pessoais, números que conferem, CTA, JSON válido.
-- **Verificador de culpa e voz:** google/gemini-3.1-flash-lite (Jev indisponível: sem TYPESAFE_API_KEY neste ambiente). O tom vem de rodízio determinístico entre variantes compatíveis.
+- **Verificador de culpa e voz:** google/gemini-3.1-flash-lite (o Jev não entrou nesta rodada). O tom vem de rodízio determinístico entre variantes compatíveis.
 - **Lote de 30/09 (`genai_v2`):** 2.580 mensagens para 1.818 clientes. Aprovação na 1ª tentativa 77,0%; após nova tentativa 82,7%; 447 (17,3%) caíram em template; guardrails em 100% na saída final.
-- **Regeração do gancho (decisão 112):** 1.527 mensagens refeitas por falha no gancho do segmento ou oferta alterada; 723 removidas (fora de escopo ou canal mudou); gancho correto em 100% das saídas do LLM no lote final. Custo extra US$ 0,71.
-- **Custo** (tabela do provedor): US$ 0,44 por mil mensagens (R$ 2,42); lote de US$ 1,13, dentro do teto de US$ 2,0.
+- **Regeração do gancho (decisão 112):** 1.527 mensagens refeitas por falha no gancho do segmento ou oferta alterada; 723 removidas (fora de escopo ou canal mudou); gancho correto em 100% das saídas do LLM no lote final.
+- **Custo** (tabela do provedor, câmbio de R$ 5,50 por dólar): **R$ 2,42 por mil mensagens** (US$ 0,44); lote de R$ 6,24 (US$ 1,13), dentro do teto de R$ 11,00 (US$ 2,00); a regeração do gancho custou mais R$ 3,88 (US$ 0,71).
 - **Limite do verificador:** a confiança média é 1,00, quase 1,0 em tudo. Isso mostra que ele quase nunca discorda, **não** que a revisão humana seja desnecessária: um verificador que não discrimina não prova ausência de culpa ou de tom errado. Amostragem humana antes do envio continua recomendada.
 - **E5, o teste da personalização:** o texto da IA com o gancho do segmento aumenta a adesão ao desafio (e não piora a saída) contra o template. Sorteio 50/50 por hash (sal 'texto'); desfecho primário: adesão ao desafio em 14 dias (clique/inscrição); base = clique do desafio em agosto; guarda: saída em 60 dias. Com 5.254 contra 5.349 por ciclo, o efeito mínimo detectável é de 1,9 p.p. de adesão. A referência de [H] +15% relativos na adesão é hipótese.
 
@@ -213,21 +219,21 @@ O domínio do calendário (seção 9) e a deriva de calibração (seção 8) sã
 
 ## 15. Monitoramento: "modelo é foto, não filme"
 
-A taxa de saída foi de 16,4% para 11,9% em quatro meses. O score de 30/09 é uma foto; o holdout permanente de 1.504 clientes dá o rótulo limpo a cada ciclo. Metas e gatilhos (a meta é o valor esperado; o gatilho é o pior aceitável):
+A taxa de saída foi de 16,4% para 11,9% em quatro meses. O score de 30/09 é uma foto; o holdout permanente de 1.504 clientes dá o rótulo limpo a cada ciclo. Para cada KPI: o **esperado** é o valor do cenário base; a **meta para escalar** é o valor com que o ciclo ainda rende ROI ≥ 2×; o **gatilho** é o pior aceitável, que dispara a ação da última coluna:
 
-| KPI | Meta | Gatilho | O que fazer no gatilho |
-| --- | --- | --- | --- |
-| Uplift da política | 2,6% | 0,86% | abaixo do uplift que zera o lucro do ciclo por 2 leituras → parar e rever oferta e canal |
-| Retenção em 60 dias da cobertura | 91,4% | 89,8% | na retenção que zera o lucro do ciclo → parar e rever |
-| Payback do ciclo | 2 meses | 4 meses | no payback do pessimista ou pior → rever custo de canal e cupom |
-| Payback do projeto | 11 meses | 12 meses | sem payback em 12 meses → rever escopo da implantação (no pessimista o projeto não se paga em 36) |
-| Custo por retido incremental (caixa) | R$ 34 | R$ 118 | ≥ CAC: reter custaria mais que adquirir → cortar o canal mais caro |
-| Custo por retido incremental (com fadiga) | R$ 78 | R$ 118 | ≥ CAC → reduzir a frequência de contato |
-| Precisão do cupom (topo do mensal acima de t*) | 45,4% | 30,3% | abaixo do break-even por 2 ciclos → subir o percentil do cupom ou recalibrar |
-| Resgate do cupom r̂ | 15,8% | 32,9% | acima de 2 × clique → recalcular t* |
-| Descadastro por envio (fadiga) | 0,20% | 0,50% | acima do gatilho em um dia → pausar o envio e rever texto e frequência |
-| Mensagens que caem no template seguro | 10,0% | 25,0% | acima do gatilho → pausar o lote e rever briefing, gancho e guardrails |
-| Uso do orçamento | 17,7% | 100,0% | reserva acima do teto: o braço cupom encolhe antes do sorteio |
+| KPI | Esperado | Meta para escalar | Gatilho | O que fazer no gatilho |
+| --- | --- | --- | --- | --- |
+| Uplift da política | 3,5% | 2,6% | 0,86% | abaixo do uplift que zera o lucro do ciclo por 2 leituras → parar e rever oferta e canal |
+| Retenção em 60 dias da cobertura | 92,3% | 91,4% | 89,8% | na retenção que zera o lucro do ciclo → parar e rever |
+| Payback do ciclo | 1 mês | 2 meses | 4 meses | no payback do pessimista ou pior → rever custo de canal e cupom |
+| Payback do projeto | 8 meses | 11 meses | 12 meses | sem payback em 12 meses → rever escopo da implantação (no pessimista o projeto não se paga em 36) |
+| Custo por retido incremental (caixa) | R$ 25,20 | R$ 34,46 | R$ 118,00 | ≥ CAC: reter custaria mais que adquirir → cortar o canal mais caro |
+| Custo por retido incremental (com fadiga) | R$ 57,17 | R$ 78,19 | R$ 118,00 | ≥ CAC → reduzir a frequência de contato |
+| Precisão do cupom (topo do mensal acima de t*) | 43,7% | 45,4% | 30,3% | abaixo do break-even por 2 ciclos → subir o percentil do cupom ou recalibrar |
+| Resgate do cupom r̂ | 16,4% | 15,8% | 32,9% | acima de 2 × clique → recalcular t* |
+| Descadastro por envio (fadiga) | · | 0,20% | 0,50% | acima do gatilho em um dia → pausar o envio e rever texto e frequência |
+| Mensagens que caem no template seguro | 17,3% | 10,0% | 25,0% | acima do gatilho → pausar o lote e rever briefing, gancho e guardrails |
+| Uso do orçamento | 11,3% | 17,7% | 100,0% | reserva acima do teto: o braço cupom encolhe antes do sorteio |
 
 Também: AUC no holdout a cada 2 meses (abaixo de 0,653, retreinar [H]); calibração (viés acima de 2,0 p.p. ou deriva acima de 3,0 p.p., refazer o Platt); PSI > 0,2 no top-10 SHAP [H].
 
@@ -235,4 +241,4 @@ Também: AUC no holdout a cada 2 meses (abaixo de 0,653, retreinar [H]); calibra
 
 ## Rastreabilidade
 
-Gerado em 25/11/2026 por `tools/gerar_model_card.py` a partir de 204 chaves de `outputs/results.json` (`validacao` 84; `threshold` 27; `genai_v2` 18; `roi_v2` 13; `desafiante` 11; `experimentos_v2` 8; `politica_v2` 7; `backtest` 6; `canonicos` 6; `base` 5; `drivers` 4; `torneio_risco` 4; `campanha` 3; `extracao_torneio` 3; `treino_final` 3; `genai` 1; `texto` 1). Lista completa em `docs/MODEL_CARD_chaves.json`.
+Gerado em 25/11/2026 por `tools/gerar_model_card.py` a partir de 208 chaves de `outputs/results.json` (`validacao` 84; `threshold` 27; `genai_v2` 18; `roi_v2` 14; `desafiante` 11; `canonicos` 8; `experimentos_v2` 8; `politica_v2` 7; `backtest` 6; `base` 5; `drivers` 4; `torneio_risco` 4; `campanha` 3; `extracao_torneio` 3; `treino_final` 3; `genai` 2; `texto` 1). Lista completa em `docs/MODEL_CARD_chaves.json`.

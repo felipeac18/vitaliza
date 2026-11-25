@@ -33,3 +33,9 @@
 .vzp-grad { grid-column: 1 / -1; display: grid; gap: 6px; }
 .vzp-grad i { display: block; height: 10px; border-radius: 5px; background: linear-gradient(90deg, #3F566A, #58748B, #7F93A3, #C7A79F, #FF9E8E, #FF7563); }
 .vzp-grad span { display: flex; justify-content: space-between; font: 400 12px "JetBrains Mono", ui-monospace, monospace; color: #A9B8C4; letter-spacing: .04em; }
+/* régua 3D: rótulo de cada fileira preso ao início dela (fora dos pontos) e marcas do score no chão, com os dois cortes */
+.vz3d .vzp-rot.fileira { transform: translate(-100%, -50%); color: #EEF3F1; font-weight: 600; }
+.vz3d .vzp-rot.marca, .vz3d .vzp-rot.eixo { transform: translate(-50%, 0); font: 400 12px/1 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .02em; }
+.vz3d .vzp-rot.marca { padding-top: 8px; transform: translate(-1px, 0); }
+.vz3d .vzp-rot.marca::before { content: ""; position: absolute; left: 0; top: 0; width: 1.5px; height: 6px; background: currentColor; }
+.vz3d .vzp-rot.marca.cob { color: #1FD69B; } .vz3d .vzp-rot.marca.cup { color: #FFD25E; }

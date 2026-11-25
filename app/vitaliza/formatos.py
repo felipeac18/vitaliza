@@ -1,4 +1,5 @@
 """Formatadores de números em pt-BR (R$, %, milhares, pontos percentuais, escore)."""
+import re
 
 
 def _milhar(s: str) -> str:
@@ -6,13 +7,13 @@ def _milhar(s: str) -> str:
 
 
 def brl(v, casas=0):
-    """R$ 1.234 (sinal de menos tipográfico)."""
-    return ("−" if round(v, casas) < 0 else "") + "R$ " + _milhar(f"{abs(v):,.{casas}f}")
+    """R$ 1.234 (sinal de menos tipográfico; espaço inseparável depois de R$)."""
+    return ("−" if round(v, casas) < 0 else "") + "R$ " + _milhar(f"{abs(v):,.{casas}f}")
 
 
 def brl_mil(v):
     """R$ 31,3 mil."""
-    return ("−" if round(v / 1000, 1) < 0 else "") + "R$ " + _milhar(f"{abs(v) / 1000:,.1f}") + " mil"
+    return ("−" if round(v / 1000, 1) < 0 else "") + "R$ " + _milhar(f"{abs(v) / 1000:,.1f}") + " mil"
 
 
 def pct(v, casas=1):
@@ -35,6 +36,28 @@ def dec(v, casas=2):
     """0,30 (escore ou razão); sinal de menos tipográfico e sem zero negativo."""
     v = 0.0 if round(v, casas) == 0 else v
     return f"{v:.{casas}f}".replace(".", ",").replace("-", "−")
+
+
+def usd_brl(usd, cambio, casas=2, casas_usd=None):
+    """Custo de IA: R$ na frente e US$ entre parênteses (câmbio da chave `genai.custo.cambio`)."""
+    return f"{brl(usd * cambio, casas)} (US$ {num(usd, casas if casas_usd is None else casas_usd)})"
+
+
+_TROCAS = [
+    (re.compile(r"R\$ (\d+)\.(\d{1,2})\b"), r"R$ \1,\2"),          # "R$ 0.51" (texto pronto do results.json) -> "R$ 0,51"
+    (re.compile(r"[−-](0,0+)(?!\d)"), r"\1"),                       # "−0,00" -> "0,00" (sem zero negativo)
+    (re.compile(r"(?<![\w/])-(?=\d)"), "−"),                        # hífen antes de número -> menos tipográfico
+    (re.compile(r"acima de (\d),(\d)% de risco"), lambda m: f"com score a partir de 0,0{m.group(1)}{m.group(2)}"),  # score em decimal
+    (re.compile(r"\bPor fase: "), "Ainda no contato escasso, por fase: "),  # a frase anterior é do contato escasso (não do cupom)
+]
+
+
+def texto(s) -> str:
+    """Normaliza um texto pronto do results.json para pt-BR: vírgula decimal, menos tipográfico, sem "−0,00" e score em decimal."""
+    s = str(s)
+    for padrao, troca in _TROCAS:
+        s = padrao.sub(troca, s)
+    return s
 
 
 def pl(n, singular: str, plural: str, casas: int = 0) -> str:
