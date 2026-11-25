@@ -251,7 +251,7 @@ def fig_waffle() -> str:
     resto = alvo - sum(base)
     for i in sorted(range(len(brutos)), key=lambda i: -(brutos[i] - base[i]))[:max(resto, 0)]:
         base[i] += 1
-    cols, cel = 40, 17
+    cols, cel = 46, 15
     pts, k = [], 0
     for gi, nc in enumerate(base):
         cor, forma = grupos[gi][3], grupos[gi][4]
@@ -287,6 +287,7 @@ def CQ(sid: str, campo: str) -> str:
     return f"segmentos.quadrante_canonico.por_id.{sid}.{campo}"
 
 
+AGLOMERADO = {"estudio", "forca", "companhia"}   # três bolhas no mesmo ponto: rótulo em bloco
 # rótulos posicionados à mão (lição 5 do LEIA-ME de estilo): deslocamento do rótulo em relação ao centro da bolha
 ROT_FIG2 = {"corrida_prova": (-16, -30, "end"), "perdendo": (-27, -12, "end"), "pedal": (31, -21, "start"),
             "corrida_longa": (28, 8, "start"), "corrida_10k": (30, 52, "start"), "caminhada": (-71, -43, "end"),
@@ -296,7 +297,7 @@ ROT_FIG2 = {"corrida_prova": (-16, -30, "end"), "perdendo": (-27, -12, "end"), "
 
 def fig_quadrante() -> str:
     W, Hh, ml, mr, mt, mb = 1000, 560, 70, 20, 20, 60
-    lx0, lx1, ly0, ly1 = math.log(0.7), math.log(2.0), math.log(9), math.log(30)
+    lx0, lx1, ly0, ly1 = math.log(0.7), math.log(2.0), math.log(8), math.log(30)
     sx = lambda v: ml + (math.log(v) - lx0) / (lx1 - lx0) * (W - ml - mr)
     sy = lambda v: Hh - mb - (math.log(v) - ly0) / (ly1 - ly0) * (Hh - mt - mb)
     pid = D["segmentos"]["quadrante_canonico"]["por_id"]
@@ -305,7 +306,7 @@ def fig_quadrante() -> str:
     xm, ym = sx(1.0), sy(lim_v)
     g = [f'<rect x="{xm}" y="{mt}" width="{W - mr - xm}" height="{ym - mt}" fill="#D6F6E9" opacity=".55"/>']
     for txt, x, y, a in [("PROTEGER", ml + 14, mt + 44, "start"), ("PRIORIZAR", W - mr - 12, 205, "end"),
-                         ("MANTER", ml + 14, Hh - mb - 14, "start"), ("MONITORAR", W - mr - 12, Hh - mb - 14, "end")]:
+                         ("MANTER", sx(1.0) - 12, sy(lim_v) + 34, "end"), ("MONITORAR", W - mr - 12, Hh - mb - 14, "end")]:
         g.append(f'<text x="{x}" y="{y}" text-anchor="{a}" class="ql">{txt}</text>')
     for t in [0.7, 0.8, 1.0, 1.2, 1.4, 1.6, 1.8, 2.0]:
         g.append(f'<line x1="{sx(t)}" x2="{sx(t)}" y1="{Hh - mb}" y2="{Hh - mb + 6}" stroke="#4A5A68"/>'
@@ -322,7 +323,7 @@ def fig_quadrante() -> str:
     g.append(f'<text x="{W - mr - 8}" y="{ym + 22}" text-anchor="end" class="axs">média da carteira · {brl_txt(lim_v, False, 2)}</text>')
     ordem = sorted(ids, key=lambda k: pid[k]["lift"])
     desenho = sorted(ids, key=lambda k: -pid[k]["n_P1_P2"])
-    bolhas, rot = [], []
+    bolhas, rot, agl = [], [], []
     for sid in desenho:
         c = pid[sid]
         cx, cy = sx(c["lift"]), sy(c["valor_em_risco_por_pessoa_brl"])
@@ -336,6 +337,10 @@ def fig_quadrante() -> str:
             fill, st = ("#00C389", "#007653") if q == "Priorizar" else ("#C5CEC9", "#4A5A68")
             dash = ' stroke-dasharray="4 3"' if c.get("marcador") else ""
             bolhas.append(f'<g class="bub" {d}><circle cx="{cx:.1f}" cy="{cy:.1f}" r="{rr:.1f}" fill="{fill}" fill-opacity=".38" stroke="{st}" stroke-width="1.8"{dash}/></g>')
+        if sid in AGLOMERADO:
+            agl.append((sid, cx, cy, rr, c))
+            USADAS.update({CQ(sid, k) for k in ("lift", "valor_em_risco_por_pessoa_brl", "n_P1_P2", "valor_em_risco_brl", "quadrante_canonico")})
+            continue
         dx, dy, anc = ROT_FIG2.get(sid, (rr + 8, 0, "start"))
         tx, ty = cx + dx, cy + dy
         nome = c["segmento"] + (" · não acordar" if c.get("zona") else "")
@@ -354,10 +359,20 @@ def fig_quadrante() -> str:
         rot.append(f'<g class="pin" {d}>{lead}{marca}<text x="{tx:.1f}" y="{ty:.1f}" text-anchor="{anc}" class="bl"{cls}>{esc(nome)}</text>'
                    f'<text x="{tx:.1f}" y="{ty + 18:.1f}" text-anchor="{anc}" class="bs">{esc(sub)}</text></g>')
         USADAS.update({CQ(sid, k) for k in ("lift", "valor_em_risco_por_pessoa_brl", "n_P1_P2", "valor_em_risco_brl", "quadrante_canonico")})
+    if agl:
+        # bolhas aninhadas (mesmo ponto do gráfico): um bloco único abaixo do grupo, com um fio curto até o contorno de fora
+        big = max(agl, key=lambda a: a[3])
+        y0 = big[2] + big[3] + 22
+        linhas = []
+        for k, (sid, cx, cy, rr, c) in enumerate(sorted(agl, key=lambda a: -a[4]["n_P1_P2"])):
+            extra = ""
+            linhas.append(f'<text x="{ml + 14}" y="{y0 + 4 + k * 19:.1f}" class="bl" style="font-size:15px">{esc(c["segmento"])}'
+                          f'<tspan class="bs" dx="10">{fnum(c["n_P1_P2"])} · {fnum(c["lift"], 2)}×{extra}</tspan></text>')
+        rot.append(f'<g class="pin" style="--d:600ms"><line x1="{big[1]:.1f}" y1="{big[2] + big[3]:.1f}" x2="{big[1]:.1f}" y2="{y0 - 12:.1f}" stroke="#0D1B2A"/>{"".join(linhas)}</g>')
     g += bolhas + rot
     svg = f'<svg viewBox="0 0 {W} {Hh}" role="img" aria-label="Quadrante valor por risco dos 11 segmentos">{"".join(g)}</svg>'
-    return fig(2, "Valor × Risco dos 11 segmentos: a área é o número de pagantes; o tracejado marca “a validar” (menos de 400); o anel coral é “não acordar”",
-               "as bolhas entram em ordem crescente de risco: quanto mais à direita, mais alto o R$ em risco por pessoa; o total segue o tamanho da bolha, por isso o Estúdio tem o maior total com risco baixo.",
+    return fig(2, "Valor × Risco dos 11 segmentos (área = pagantes; tracejado = a validar, menos de 400; anel coral = não acordar)",
+               "as bolhas entram em ordem crescente de risco; a maior delas, o Estúdio, fica embaixo à esquerda: muito dinheiro em jogo, pouco por pessoa.",
                svg)
 
 
@@ -411,8 +426,8 @@ def fig_regua() -> str:
         g.append(f'<g class="pin" style="--d:{2100 + k * 250}ms">{marca}<path d="M{x} {base_y + 9} V{y - 5} H{xl + 8}" fill="none" stroke="{cor}" stroke-width="1.4"/>'
                  f'<text x="{xl}" y="{y}" text-anchor="end" class="pl" fill="{cor}">{nome} · score {fnum(sc, 2)} → {papel}</text></g>')
     svg = f'<svg viewBox="0 0 {W} {Hh}" role="img" aria-label="Régua do score com os três cortes">{"".join(g)}</svg>'
-    return fig(3, "Um score, três cortes: cada canal para no ponto em que o acerto paga o erro",
-               "cada faixa nasce no corte do seu canal; C3 tem score maior que C2 e recebe silêncio: score sem contexto engana.",
+    return fig(3, "A régua do score: onde cada canal começa e onde caem os três clientes reais",
+               "cada faixa nasce no corte do seu canal; C3 tem score maior que C2 e recebe silêncio: o estrato pesa mais que o score.",
                svg)
 
 
@@ -549,10 +564,10 @@ def capa() -> str:
                   f'<line x1="{x}" x2="{x}" y1="{Y + (-14 if cima else 14)}" y2="{Y + (-18 if cima else 24)}" stroke="#0D1B2A"/>'
                   f'<text class="cvt" x="{x}" y="{yt}" text-anchor="{anc}">S{fnum(round(sem))} · {lab}</text>'
                   f'<text class="cvs" x="{x}" y="{ys}" text-anchor="{anc}">{sub}</text></g>')
-    rota = (f'<svg class="cv-rota" viewBox="0 0 {W} 186" aria-label="O plano como rota: da largada à decisão do cupom, em semanas">'
+    rota = (f'<svg class="cv-rota" viewBox="0 0 {W} 176" aria-label="O plano como rota: da largada à decisão do cupom, em semanas">'
             f'<path class="draw" d="M{x0} {Y} L{x1} {Y}" fill="none" stroke="#00C389" stroke-width="10" stroke-linecap="round"/>'
             f'<rect x="{x0}" y="{Y + 20}" width="{sx(10) - x0}" height="3" fill="#0D1B2A" opacity=".18"/>'
-            f'<text class="cvs" x="{x0}" y="{Y + 96}">↑ as 10 semanas do pedido</text>'
+            f'<text class="cvs" x="{x0}" y="{Y + 88}">↑ as 10 semanas do pedido</text>'
             + "".join(mk) + '</svg>')
     return f"""
 <header class="capa" id="capa">
@@ -625,11 +640,11 @@ def tabela_quadrantes() -> str:
     grupos = {}
     for sid in SEGS:
         grupos.setdefault(quadrante_de(sid), []).append(sid)
-    linhas = []
+    linhas, vazios = [], []
     for q in ["Priorizar", "Proteger", "Monitorar", "Manter", "Não acordar"]:
         sids = grupos.get(q, [])
         if not sids:
-            linhas.append(f"<tr><td>{chip(q)}</td><td colspan='3'><i>nenhum segmento</i></td><td>{QUAD[q][0]}</td></tr>")
+            vazios.append(q)
             continue
         ks_n = [CQ(x, "n_P1_P2") for x in sids]
         ks_v = [CQ(x, "valor_em_risco_brl") for x in sids]
@@ -639,7 +654,8 @@ def tabela_quadrantes() -> str:
         pv = der(lambda *a: sum(a) / tot, ks_v, lambda x: fnum(x * 100, 1) + "%")
         linhas.append(f"<tr><td>{chip(q)}</td><td>{nomes}</td><td class='r'>{n}</td><td class='r'><b>{v}</b><br><small>{pv}</small></td><td>{QUAD[q][0]}</td></tr>")
     return ("<table class='t sm'><thead><tr><th>Quadrante</th><th>Segmentos</th><th class='r'>Pagantes<br>P1 + P2</th><th class='r'>R$ em risco<br>(% do total)</th><th>Decisão</th></tr></thead>"
-            f"<tbody>{''.join(linhas)}</tbody></table>")
+            f"<tbody>{''.join(linhas)}</tbody></table>"
+            + (f"<p class='note'>{' e '.join(vazios)} sem segmento nesta carteira; as regras valem se algum segmento migrar ({'; '.join(f'{q}: {QUAD[q][0].lower()}' for q in vazios)}).</p>" if vazios else ""))
 
 
 def s2():
@@ -655,7 +671,7 @@ def s2():
     fases = []
     for f in ["Chegando (até 6 meses)", "Firmando (6 a 24 meses)", "Veterano (2 anos ou mais)"]:
         b = f"plano_s10.segmentos.fases.por_fase.{f}"
-        fases.append(f"<b>{RT(b + '.nome')}</b> ({RT(b + '.faixa_meses')}): {RN(b + '.n')} pagantes, risco {RP(b + '.p_P1')} no mensal, {RP(b + '.pct_top_300', 0)} do topo 300; {RT(b + '.gancho')}")
+        fases.append(f"<b>{RT(b + '.nome')}</b> ({RT(b + '.faixa_meses')}): {RN(b + '.n')} pagantes, risco {RP(b + '.p_P1')} no mensal, {RP(b + '.pct_top_300', 0)} do topo 300")
     fa = "segmentos.faixas.alto"
     corpo = f"""
 <div class="box crit"><h3>Critério de valor (declarado)</h3>
@@ -664,11 +680,11 @@ def s2():
 
 
 {tabela_quadrantes()}
-<p class="note">Públicos: <b>P1</b> mensal ativo; <b>P2</b> anual com renovação ligada; <b>parado</b> = anual sem treino há 2 meses; <b>R</b> = renovação já desligada ({der(lambda a, b, c: a + b + c, ['politica_v2.carteira.resumo.por_fila_acao.R | contatar', 'politica_v2.carteira.resumo.por_fila_acao.R | deixar ir', 'politica_v2.carteira.resumo.por_fila_acao.R | holdout'], fnum)}; fora da matriz, {chip("A validar")} pelo E4). A oferta segue o público porque foi ele que reagiu diferente em agosto: desafio −{RPP("campanha.mensal_desafio.efeito")} no mensal, −{RPP("campanha.anual_ligado_ativo_desafio.efeito")} no anual ativo e <b>+{RPP("campanha.anual_ligado_parado_qualquer.efeito")}</b> no anual parado.</p>
+<p class="note">Públicos: <b>P1</b> mensal ativo; <b>P2</b> anual com renovação ligada; <b>parado</b> = anual sem treino há 2 meses; <b>R</b> = renovação já desligada ({der(lambda a, b, c: a + b + c, ['politica_v2.carteira.resumo.por_fila_acao.R | contatar', 'politica_v2.carteira.resumo.por_fila_acao.R | deixar ir', 'politica_v2.carteira.resumo.por_fila_acao.R | holdout'], fnum)}; fora da matriz, {chip("A validar")} pelo E4). A oferta segue o público porque foi o público que reagiu diferente na campanha de agosto (seção 4).</p>
 <p class="note"><b>Tempo de casa, o segundo eixo (muda o tom, nunca o incentivo):</b> {" · ".join(fases)}</p>"""
     secao("s2", "2", "Quem é alvo", "QUEM É ALVO",
-          f"Por pessoa, o R$ em risco acompanha o risco (Spearman {RD('segmentos.quadrante_canonico.spearman_lift_valor_por_pessoa')}); no total, segue o tamanho: o desafio barato cobre todos e o cupom fica no topo",
-          f"{RT('segmentos.quadrante_canonico.frase')} Cada célula tem uma decisão; o anual parado sai da matriz (Não acordar).",
+          f"Por pessoa, o R$ em risco acompanha o risco (Spearman {RD('segmentos.quadrante_canonico.spearman_lift_valor_por_pessoa')}); no total, segue o tamanho do segmento",
+          f"Então o risco decide a intensidade e o tamanho não decide nada sozinho: {der(lambda *a: sum(1 for x in a if x == 'Priorizar'), [CQ(x, 'quadrante_canonico') for x in SEGS], fnum)} segmentos vão para Priorizar; o Estúdio, com o maior total ({RB(CQ('estudio', 'valor_em_risco_brl'), True)}), fica em Manter, porque gastar mais onde o risco por pessoa é baixo não se paga. O anual parado sai da matriz.",
           corpo, 2, fonte("results.json → segmentos.lista/faixas/regras/valor_em_risco_total_brl, threshold.valor_reter, plano_s10.segmentos.fases, politica_v2.carteira.resumo, campanha.*",
                           "notebooks 16_segmentos_risco e 17_politica_v2"))
 
@@ -828,7 +844,7 @@ def s4():
  <li><b>Precisão do cupom</b> (manchete canônica): {RP("validacao.precisao_cupom.manchete")} {RIC("validacao.precisao_cupom.manchete_ic")} na média das três dobras fora do tempo; {RP("validacao.precisao_cupom.dobra_01_08_controle")} na dobra 01/08 (controle); {RP("validacao.precisao_cupom.esperada_carteira_30_09")} esperada na carteira de 30/09 (é a meta do KPI); break-even {RP("validacao.precisao_cupom.break_even")}.</li>
  <li><b>Perda por FN</b> = N × churn × (1 − recall) × LTV (Aula 7) × uplift × φ: só o que o contato teria salvo. WhatsApp e CS não têm lucro esperado: nunca testados, entram com efeito zero.</li>
  <li><b>Matriz de confusão em R$ no t*</b>: acerto {RB(m + ".vp.brl_total", True)}, falso positivo {RB(m + ".fp.brl_total", True)} ({RB(m + ".fp.brl_por_cliente", False, 2)} por pessoa), falso negativo {RB(m + ".fn.brl_total", True)} (ainda recebe o desafio), verdadeiro negativo {RB(m + ".vn.brl_total", True)}; soma {RB(m + ".soma_brl", True)} por ciclo. Detalhe no Model Card e no Excel (aba Cortes).</li>
- <li><b>Payoff</b>: Laplace escolhe {RD(pc + ".laplace.escolha")}, minimax regret {RD(pc + ".minimax_regret.escolha")}, Maximax {RD(pc + ".maximax.escolha")}, Maximin {RD(pc + ".maximin.escolha")}; com “sem cupom” na mesa, o Maximin escolhe {RT("payoff.com_sem_cupom.escolha.maximin")}: por isso o cupom entra como teste (E1). Matriz no Excel (aba Payoff) e no Board Deck.</li>
+ <li><b>Payoff</b> (Maximin, Laplace, Maximax, regret): Laplace escolhe {RD("payoff.criterios.laplace.escolha")}; a matriz está no Excel (aba Payoff) e a leitura no Board Deck.</li>
 <li><b>O silêncio também é um corte.</b> O anual parado tem o mesmo risco do anual ativo e reage ao contrário: qualquer mensagem levou a saída de {RP(pq + ".p_c")} para {RP(pq + ".p_t")} ({RPP(pq + ".efeito", 1, True)}). Calar os {RN("politica_v2.silencio.canonico")} do ciclo (mais {RN("politica_v2.silencio.no_holdout")} no holdout) evita cerca de {RB("politica.dano_evitado.dano_evitado_brl", True)} de dano. </li>
 </ul>"""
     secao("s4", "4", "Um score, três cortes", "UM SCORE, TRÊS CORTES E O SILÊNCIO",
@@ -926,12 +942,12 @@ def s6():
            + lin("holdout", "Holdout 10%", "política inteira × nada"))
     corpo = f"""
 <table class="t"><thead><tr><th>Teste</th><th class='r'>n por ciclo<br>(T × C)</th><th class='r'>Efeito<br>esperado</th><th class='r'>Break-<br>even</th><th class='r'>MDE<br>1 ciclo</th><th class='r'>Ciclos</th><th>Decide na<br>semana</th></tr></thead><tbody>{tab}</tbody></table>
-<p class="note">Gates por teste (adota/abandona, com o break-even de cada canal): Excel, aba KPIs e gates. Pré-registro: α = {RD(e + ".convencoes.alfa")}, poder {RP(e + ".convencoes.poder", 0)}; gate: {RT(e + ".convencoes.gate")}. <b>Por que IC80% nos testes e IC95% no holdout:</b> o IC80% unilateral aceita até {RP(e + ".e5.p_falsa_adocao_max", 0)} de adoção por engano quando o efeito é nulo, um risco barato de corrigir num canal; o holdout decide escalar a política inteira e por isso exige IC95% bilateral. O <b>E3</b> conclui com {RP(e + ".e3.p_adotar_na_conclusao", 0)} de chance no efeito de interesse, mas só {RP(e + ".e3.p_adotar_se_esperado_na_conclusao", 0)} no efeito esperado (abaixo do break-even): o mais provável é o CS sair em um ciclo. O E4 não tem poder para o break-even e mede o descadastro, isto é, a fadiga {H()}. O <b>E5</b> decide pela adesão em 14 dias (MDE {_fmt(e + ".e5.mde_pp_1_ciclo", lambda v: fnum(v, 1) + " p.p.")}), com a saída em 60 dias como guarda (MDE {_fmt(e + ".e5.mde_saida_pp_1_ciclo", lambda v: fnum(v, 1) + " p.p.")}).</p>
+<p class="note">Pré-registro: α = {RD(e + ".convencoes.alfa")}, poder {RP(e + ".convencoes.poder", 0)}; gates por teste no Excel (aba KPIs e gates). <b>IC80% nos testes, IC95% no holdout:</b> o IC80% unilateral aceita até {RP(e + ".e5.p_falsa_adocao_max", 0)} de adoção por engano quando o efeito é nulo, um risco barato de corrigir num canal; o holdout decide escalar a política inteira e por isso exige IC95% bilateral. O <b>E3</b> conclui com {RP(e + ".e3.p_adotar_na_conclusao", 0)} de chance no efeito de interesse, mas só {RP(e + ".e3.p_adotar_se_esperado_na_conclusao", 0)} no efeito esperado (abaixo do break-even): o mais provável é o CS sair em um ciclo. O E4 mede a fadiga {H()}; o <b>E5</b> decide pela adesão, com a saída como guarda.</p>
 {fig_poder()}
 <p class="note"><b>Regras do desenho:</b> sorteio por hash do ID com sal por teste (reprodutível); E1 balanceado dentro das células E2/E3 ({RN(e + ".e1.estratificacao.n_no_E3")} dos {RN(e + ".e1.estratificacao.n_total")} também estão no E3); reentrada: {RT(e + ".e1.reentrada")}; SRM conferido no dia do envio; futilidade: para se o limite superior do IC80% ficar abaixo do break-even.</p>"""
     secao("s6", "6", "Experimentos", "EXPERIMENTOS E APRENDIZADO",
           f"Testes com poder declarado: holdout e CS decidem na semana {RW('experimentos_v2.e3.semana_conclusao')}, o WhatsApp na {RW('experimentos_v2.e2.semana_conclusao')} e o cupom na {RW('experimentos_v2.e1.semana_conclusao')}",
-          f"Em 10 semanas nenhum teste decide valor, e o plano diz isso antes: a semana 10 só pode parar a operação por segurança ({RT('experimentos_v2.convencoes.semana_10')}). Escalar só vem com o holdout.",
+          "Em 10 semanas nenhum teste decide valor, e o plano diz isso antes: a semana 10 só pode parar a operação (descadastro, reclamação, resgate do cupom). Escalar só vem com o holdout, e o cupom é o último a ter resposta.",
           corpo, 6, fonte("results.json → experimentos_v2 (convencoes, e1–e4, holdout, gates, cronograma)", "notebook 17_politica_v2", "Excel: aba KPIs e gates"))
 
 
@@ -978,7 +994,7 @@ def s7():
  <tr><td>Payback do ciclo (sem implantação)</td>{cl("payback_ciclo_meses", lambda k: _fmt(k, lambda v: f"mês {fnum(v)}"))}</tr>
  <tr><td>Payback do projeto (implantação + revisão humana + MLOps {H()})</td><td class='r'>{pb_proj("pessimista_com_custos")}</td><td class='r'>{pb_proj("com_implantacao_revisao_mlops")}</td><td class='r'>—</td></tr>
 </tbody></table>
-<p class="note">Só entra receita de quem ficou por causa do contato, líquida de taxa e custo de servir; conversão nunca é 100% (efeito relativo ao risco; resgate do cupom de {RP("threshold.cupom.resgate_r")}). Custo por retido: {RB("roi_v2.ciclo.custo_por_retido_caixa_brl", False, 0)} só de caixa, {RB("roi_v2.ciclo.custo_por_retido_total_brl", False, 0)} com a fadiga {H()}; ambos abaixo do CAC. Sem implantação o projeto se paga no mês {RN("roi_v2.payback_projeto.sem_custos_extras.payback_meses")}; com implantação ({RB("roi_v2.payback_projeto.premissas.implantacao_brl", True)}), revisão humana e MLOps, no mês {RN("roi_v2.payback_projeto.com_implantacao_revisao_mlops.payback_meses")}. IA (tokens + infra + reserva): {RB("roi_v2.ciclo.custos_caixa_brl.ia")} por ciclo, já no custo. Com a incerteza das premissas {H()}, o lucro é positivo em {RP("roi_v2.bootstrap.integrado.p_lucro_positivo", 0)} das simulações; a premissa que mais pesa é a persistência φ. Devolve {RP("roi_v2.dimensionamento.pct_churn_devolvido_60d")} do churn da janela; repor quem sai custa {RB("canonicos.custo_reposicao.manchete_brl_mes")} por mês em CAC.</p>
+<p class="note">Só entra receita incremental, líquida de taxa e custo de servir; conversão nunca é 100% (resgate do cupom de {RP("threshold.cupom.resgate_r")}). Custo por retido: {RB("roi_v2.ciclo.custo_por_retido_caixa_brl", False, 0)} só de caixa, {RB("roi_v2.ciclo.custo_por_retido_total_brl", False, 0)} com a fadiga {H()}; ambos abaixo do CAC. Sem implantação o projeto se paga no mês {RN("roi_v2.payback_projeto.sem_custos_extras.payback_meses")}; com implantação ({RB("roi_v2.payback_projeto.premissas.implantacao_brl", True)}), revisão humana e MLOps, no mês {RN("roi_v2.payback_projeto.com_implantacao_revisao_mlops.payback_meses")}. Com a incerteza das premissas {H()}, o lucro é positivo em {RP("roi_v2.bootstrap.integrado.p_lucro_positivo", 0)} das simulações. Devolve {RP("roi_v2.dimensionamento.pct_churn_devolvido_60d")} do churn da janela; repor quem sai custa {RB("canonicos.custo_reposicao.manchete_brl_mes")} por mês em CAC.</p>
 <h3 class="sub">KPIs com meta e gatilho</h3>
 <p class="note"><span class="kfam" style="--kc:var(--vital)">retenção</span> <span class="kfam" style="--kc:var(--sol)">dinheiro e cupom</span> <span class="kfam" style="--kc:var(--pulso)">fadiga e qualidade da mensagem</span></p>
 <table class="t sm kpi"><thead><tr><th>KPI</th><th class='r'>Esperado<br>(base)</th><th class='r'>Meta<br>(escalar)</th><th class='r'>Gatilho</th><th>Se disparar</th></tr></thead><tbody>{"".join(kp)}</tbody></table>
@@ -1050,7 +1066,7 @@ def s9():
     tr = "".join(f"<tr><td class='r'><b>{a}</b></td><td>{b} → <i>{d}</i></td><td>{c}</td></tr>" for a, b, c, d in lin)
     corpo = f"""
 <table class="t sm"><thead><tr><th class='r'>Semana</th><th>O que acontece → entregável</th><th>Quem (R = responsável, A = aprova)</th></tr></thead><tbody>{tr}</tbody></table>
-<p class="note">LGPD, consentimento e retenção de dados: Jurídico/DPO em todas as etapas. Semanas derivadas da cadência de 60 dias (K ciclos = 2K meses de envios; leitura 60 dias + 1 semana depois do último envio).</p>"""
+<p class="note">Jurídico/DPO acompanha todas as etapas (LGPD e consentimento).</p>"""
     secao("s9", "9", "Cronograma", "CRONOGRAMA DE 10 SEMANAS E RESPONSÁVEIS",
           "Dez semanas de operação, um gate de segurança e três datas de decisão de valor já marcadas",
           "O Conselho sabe desde o início quando cada pergunta será respondida e por quem. Nada escala antes do holdout; nada para antes da semana 10, a menos que a segurança dispare.",
@@ -1065,8 +1081,6 @@ def anexo():
           ("Uplift", "saída do tratado − saída do controle sorteado; só ele entra na receita."),
           ("p* / t*", "break-even da cobertura / do cupom."),
           ("Holdout", "10% sorteados sem contato; régua da política."),
-          ("MDE", "menor efeito detectável com o n disponível."),
-          ("Fadiga", "custo de incomodar por contato [H]; fora do caixa."),
           ("[H]", "hipótese ou premissa do grupo, ainda não medida.")]
     g = "".join(f"<dt>{esc(a)}</dt><dd>{esc(b)}</dd>" for a, b in gl)
     falt = ("" if not FALTANTES else
@@ -1076,7 +1090,7 @@ def anexo():
 <dl class="gloss g2">{g}</dl>
 <div class="grid2"><div><p>Todo número é inserido pelo <code>build_plano.py</code> a partir de chaves do <code>outputs/results.json</code> (contrato em <code>docs/contrato_numeros_s10.md</code>); passe o mouse sobre um número para ver a chave. Chaves lidas: <b>{{N_USADAS}}</b>.</p>
 </div><div>{falt}
-<h3>Arquivos da entrega</h3><p><code>Vitaliza_Board_Deck.html</code> · <code>Vitaliza_Plano_de_Intervencao.html</code> · <code>Vitaliza_Modelo_de_ROI.xlsx</code> · <code>Vitaliza_Apresentacao_Tecnologia.html</code> · <code>Vitaliza_Model_Card.html</code></p>
+<p>Demais arquivos: <code>Vitaliza_Apresentacao_Tecnologia.html</code> e <code>Vitaliza_Model_Card.html</code>.</p>
 </div></div>
 </section>"""
 
@@ -1091,7 +1105,7 @@ CSS = r"""
 --valor:#3A5BD9;--f:"Archivo","Helvetica Neue",Arial,sans-serif;--fc:"Archivo Cond","Archivo",sans-serif;--fm:"JetBrains Mono",ui-monospace,Consolas,monospace;
 --gut:clamp(16px,5.2vw,96px);color-scheme:light}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17.5px/1.58 var(--f);-webkit-font-smoothing:antialiased;font-feature-settings:"kern","liga","lnum"}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.52 var(--f);-webkit-font-smoothing:antialiased;font-feature-settings:"kern","liga","lnum"}
 a{color:inherit}
 code{font:400 .9em var(--fm);background:none;padding:0;color:var(--ink);overflow-wrap:anywhere}
 small{font-size:14px;color:var(--muted)}
@@ -1105,12 +1119,12 @@ small{font-size:14px;color:var(--muted)}
 .topo nav a.on{color:var(--ink);border-bottom-color:var(--vital)}
 .topo .ctx{white-space:nowrap}
 /* capa */
-.capa{padding:56px 0 40px;border-bottom:2px solid var(--regra)}
+.capa{padding:40px 0 28px;border-bottom:2px solid var(--regra)}
 .capa .olho{margin-bottom:26px}
-.capa h1{margin:0;font:italic 800 clamp(46px,7.4vw,120px)/.92 var(--f);letter-spacing:-.045em;max-width:1240px}
-.capa .sub{margin:24px 0 0;font:400 clamp(18px,1.7vw,24px)/1.45 var(--f);color:var(--muted);max-width:1020px}
+.capa h1{margin:0;font:italic 800 clamp(44px,6.2vw,96px)/.92 var(--f);letter-spacing:-.045em;max-width:1240px}
+.capa .sub{margin:16px 0 0;font:400 clamp(18px,1.7vw,24px)/1.45 var(--f);color:var(--muted);max-width:1020px}
 .capa .sub b{color:var(--ink);font-weight:600}
-.cv-rota{display:block;width:100%;height:auto;margin:30px 0 10px;overflow:visible}
+.cv-rota{display:block;width:100%;height:auto;max-width:1180px;margin:22px 0 4px;overflow:visible}
 .cvt{font:400 15px var(--fm);letter-spacing:.06em;fill:var(--ink)}.cvs{font:400 14px var(--fm);fill:var(--muted)}
 .cvm{opacity:0;transition:opacity .5s ease}.cvm.on{opacity:1}
 .cv-map{display:grid;grid-template-columns:repeat(3,1fr);column-gap:40px;margin-top:26px}
@@ -1121,17 +1135,17 @@ small{font-size:14px;color:var(--muted)}
 .cv-ver{margin:14px 0 0;font-size:15px;color:var(--muted);max-width:1100px}
 /* abertura de seção */
 .sec{padding-top:8px}
-.abre{display:grid;grid-template-columns:232px 1fr;column-gap:40px;padding:64px 0 36px;align-items:start}
-.abre .num{font:800 190px/.78 var(--fc);letter-spacing:-.02em;color:var(--ink)}
+.abre{display:grid;grid-template-columns:150px 1fr;column-gap:36px;padding:34px 0 14px;align-items:start}
+.abre .num{font:800 128px/.78 var(--fc);letter-spacing:-.02em;color:var(--ink)}
 .abre .num small{display:block;font:400 13px/1.5 var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:22px}
-.olho{font:400 14px/1.2 var(--fm);letter-spacing:.16em;text-transform:uppercase;color:var(--vt);display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.olho{font:400 14px/1.2 var(--fm);letter-spacing:.16em;text-transform:uppercase;color:var(--vt);display:flex;align-items:center;gap:14px;margin-bottom:16px}
 .olho i{width:44px;height:2px;background:var(--vt);flex:none}
-h2{margin:0;font:800 clamp(30px,3.2vw,50px)/1.06 var(--f);letter-spacing:-.028em;max-width:1160px;text-wrap:balance}
+h2{margin:0;font:800 clamp(28px,2.8vw,42px)/1.07 var(--f);letter-spacing:-.028em;max-width:1200px;text-wrap:balance}
 h2 mark,.edai mark{background:var(--sol);color:var(--ink);padding:0 .12em;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.edai{margin:24px 0 0;font:400 clamp(18px,1.6vw,23px)/1.45 var(--f);color:var(--muted);max-width:1000px}
+.edai{margin:12px 0 0;font:400 clamp(17px,1.3vw,19px)/1.45 var(--f);color:var(--muted);max-width:1120px}
 .edai b{color:var(--ink);font-weight:600}
 h3{margin:0 0 10px;font:700 22px/1.2 var(--f);letter-spacing:-.01em}
-h3.sub{font:800 30px/1.1 var(--f);letter-spacing:-.02em;margin:46px 0 14px;padding-top:18px;border-top:2px solid var(--regra)}
+h3.sub{font:800 26px/1.1 var(--f);letter-spacing:-.02em;margin:30px 0 10px;padding-top:18px;border-top:2px solid var(--regra)}
 h4{margin:0 0 10px;font:400 13px/1.4 var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 p{margin:0 0 14px}.prose{max-width:960px}
 .note{font-size:16px;line-height:1.55;color:var(--muted);max-width:1180px}.note b{color:var(--ink);font-weight:600}
@@ -1141,9 +1155,9 @@ p{margin:0 0 14px}.prose{max-width:960px}
 .h{display:inline-block;font:400 12.5px/1 var(--fm);border:1px solid var(--line2);color:var(--muted);border-radius:4px;padding:3px 5px;margin-right:6px;vertical-align:1px;background:var(--raised)}
 .rhat{position:relative;display:inline-block}.rhat::after{content:"^";position:absolute;left:.04em;top:-.42em;font-size:.78em;line-height:1}
 /* números anotados (sem caixas) */
-.tiles{display:grid;grid-template-columns:repeat(5,1fr);column-gap:32px;border-top:2px solid var(--regra);margin:0 0 8px}
-.tile{padding:18px 0 4px;border-bottom:1px solid var(--line)}
-.tile .te{font:400 12.5px/1.4 var(--fm);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);min-height:36px}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);column-gap:32px;border-top:2px solid var(--regra);margin:0 0 4px}
+.tile{padding:12px 0 4px;border-bottom:1px solid var(--line)}
+.tile .te{font:400 12.5px/1.4 var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);min-height:36px}
 .tn{font:800 clamp(38px,3.6vw,56px)/.95 var(--fc);letter-spacing:-.005em;margin-top:10px;font-feature-settings:"tnum"}
 .tn .k{border-bottom:none}
 .tile.v .tn{color:var(--vt)}.tile.s .tn mark{background:var(--sol);padding:0 .1em;border-radius:6px}.tile.c .tn{color:var(--pt)}
@@ -1152,7 +1166,7 @@ p{margin:0 0 14px}.prose{max-width:960px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;align-items:start}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);column-gap:40px}
 .grid2>*,.grid3>*,.cards>*,.waffle-wrap>*,.cm>*{min-width:0}
-.box{border-top:2px solid var(--regra);padding:18px 0 4px;margin:30px 0 10px}
+.box{border-top:2px solid var(--regra);padding:14px 0 2px;margin:20px 0 8px}
 .box h3{display:flex;align-items:center;gap:10px}
 .box h3::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--vital);flex:none}
 .box.honest h3::before{background:none;border:3px solid var(--sol)}
@@ -1163,9 +1177,9 @@ p{margin:0 0 14px}.prose{max-width:960px}
 .box.ptr{border-top:1px solid var(--line2);font-size:16px}.box.ptr::before{display:none}
 ul.cols2{columns:2;column-gap:40px}ul.cols2 li{break-inside:avoid}ul.tight li{margin:5px 0}
 /* tabelas */
-table.t{width:100%;border-collapse:collapse;margin:10px 0 14px;font-size:16px;line-height:1.4}
+table.t{width:100%;border-collapse:collapse;margin:8px 0 10px;font-size:15.5px;line-height:1.38}
 .t th{white-space:nowrap;font:400 12.5px/1.3 var(--fm);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;padding:12px 14px 10px 0;border-bottom:1px solid var(--regra);vertical-align:bottom}
-.t td{padding:11px 14px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.t td{padding:8px 14px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .t .r{text-align:right;font-feature-settings:"tnum"}
 .t td.r{font:800 20px/1.15 var(--fc);letter-spacing:.01em;white-space:nowrap}.t td.r small{display:block;font:400 13px/1.3 var(--fm);letter-spacing:.04em;margin-top:3px}
 .t td.r i{font:400 15px/1.3 var(--f)}
@@ -1179,26 +1193,28 @@ table.t{width:100%;border-collapse:collapse;margin:10px 0 14px;font-size:16px;li
 .q-proteger{border-color:var(--ink);color:var(--ink)}.q-monitorar{border-color:#B98A00;color:#7A5A00}
 .q-naoacordar{border-color:var(--pulso);color:var(--pt)}.q-validar{border-style:dashed;border-color:var(--line2);color:var(--muted)}
 /* cartões de segmento */
-.cards{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;row-gap:12px;margin-top:20px}
-.card{border-top:2px solid var(--regra);padding:20px 0 14px}
+.cards{display:grid;grid-template-columns:1fr 1fr;column-gap:48px;row-gap:12px;margin-top:20px}
+@media (min-width:1300px){.cards{grid-template-columns:repeat(3,1fr);column-gap:36px}.card dl{grid-template-columns:1fr}.card dt{padding:6px 0 0;border-bottom:none}.card dd{padding:0 0 6px}
+.card .nums b{font-size:23px}.card .nums{font-size:11.5px;letter-spacing:.06em}}
+.card{border-top:2px solid var(--regra);padding:14px 0 8px}
 .card header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.card h3{margin:0;font:800 30px/1.05 var(--f);letter-spacing:-.022em}
-.card .nums{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;column-gap:14px;margin:16px 0 4px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font:400 12.5px/1.3 var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.card .nums b{display:block;font:800 30px/.95 var(--fc);letter-spacing:0;text-transform:none;color:var(--ink);margin-bottom:6px;font-feature-settings:"tnum"}
+.card h3{margin:0;font:800 24px/1.05 var(--f);letter-spacing:-.022em}
+.card .nums{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;column-gap:14px;margin:10px 0 2px;padding:8px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font:400 12.5px/1.3 var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.card .nums b{display:block;font:800 26px/.95 var(--fc);letter-spacing:0;text-transform:none;color:var(--ink);margin-bottom:6px;font-feature-settings:"tnum"}
 .card .nums b .k{border-bottom:none}.card .nums .dest b{color:var(--vt)}
 .card dl{margin:0;display:grid;grid-template-columns:118px 1fr}
-.card dt{font:400 12.5px/1.5 var(--fm);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:12px 8px 12px 0;border-bottom:1px solid var(--line);white-space:nowrap}
-.card dd{margin:0;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.5}
-.card dd i{display:block;margin-top:8px;padding:10px 14px;border-left:4px solid var(--vital);background:var(--raised);font:italic 400 17px/1.4 var(--f);border-radius:0 8px 8px 0;box-shadow:0 1px 2px #0D1B2A14,0 4px 12px #0D1B2A0F}
+.card dt{font:400 12.5px/1.5 var(--fm);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:8px 8px 8px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+.card dd{margin:0;padding:6px 0;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.42}
+.card dd i{font-style:italic;color:var(--ink)}
 .res-ref,.res-inc{display:inline-block;font:400 13.5px/1.4 var(--fm);padding:3px 8px;border-radius:5px}
 .res-ref{color:#A3290C;background:var(--psoft)}.res-inc{color:#7A5A00;background:var(--solsoft)}
 .opt{margin-top:10px;font-size:15px;line-height:1.45;border-left:4px solid var(--sol);padding:6px 12px;color:var(--muted)}
 /* figuras */
-.fig{margin:34px 0 20px;padding:0;border-top:2px solid var(--regra)}
+.fig{margin:24px 0 14px;padding:0;border-top:2px solid var(--regra)}
 .fig figcaption{font:700 21px/1.25 var(--f);letter-spacing:-.01em;padding-top:16px;margin-bottom:12px;max-width:1180px}
 .fig .fn{display:block;font:400 13px/1.3 var(--fm);letter-spacing:.16em;text-transform:uppercase;color:var(--vt);margin-bottom:8px}
 .fig .why{display:block;font:400 16px/1.45 var(--f);color:var(--muted);margin-top:6px}
-.fig .sv,.capa .sv{overflow-x:auto}
+.fig .sv,.capa .sv{overflow-x:auto}.fig .sv svg{max-width:980px}
 .fig svg{width:100%;height:auto;display:block;overflow:visible}
 .fig .k{border-bottom:none}
 svg text{font-family:var(--f)}
@@ -1211,8 +1227,8 @@ svg text{font-family:var(--f)}
 /* waffle */
 .waffle-wrap{display:grid;grid-template-columns:1.15fr 1fr;column-gap:48px;align-items:center}
 .legend{list-style:none;margin:0;padding:0;font-size:16px}
-.legend li{display:grid;grid-template-columns:22px 1fr auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
-.legend b{font:800 22px var(--fc);font-feature-settings:"tnum"}
+.legend li{display:grid;grid-template-columns:22px 1fr auto;gap:12px;align-items:center;padding:4px 0;border-bottom:1px solid var(--line)}
+.legend b{font:800 20px var(--fc);font-feature-settings:"tnum"}
 .sw{width:16px;height:16px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font:700 14px/1 var(--f);font-style:normal}
 .sw.ring{background:transparent;border:3.5px solid}.sw.hold{box-shadow:0 0 0 2px var(--ink) inset}
 /* prompt e mensagem */
@@ -1232,7 +1248,7 @@ pre.mono .b1{color:#FFC83D}pre.mono .b2{color:#7FE8C4}pre.mono .b3{color:#9DB2FF
 .gloss.g2{grid-template-columns:120px 1fr 120px 1fr;column-gap:24px}
 .gloss dt{font:400 13px/1.5 var(--fm);letter-spacing:.08em;color:var(--ink);padding:10px 0;border-bottom:1px solid var(--line)}
 .gloss dd{margin:0;color:var(--muted);padding:9px 0;border-bottom:1px solid var(--line)}
-.src{overflow-wrap:anywhere;margin-top:26px;padding-top:10px;border-top:1px solid var(--line2);display:flex;justify-content:space-between;gap:40px;font:400 13px/1.6 var(--fm);color:var(--muted)}
+.src{overflow-wrap:anywhere;margin-top:16px;padding-top:10px;border-top:1px solid var(--line2);display:flex;justify-content:space-between;gap:40px;font:400 13px/1.6 var(--fm);color:var(--muted)}
 .src b{font-weight:400;color:var(--ink)}
 /* movimento: só com propósito e sempre função do rolar */
 .w{opacity:0;transform:scale(.3);transform-box:fill-box;transform-origin:center;transition:opacity .35s ease var(--d),transform .45s cubic-bezier(.16,1,.3,1) var(--d)}

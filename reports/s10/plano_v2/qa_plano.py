@@ -64,11 +64,15 @@ with sync_playwright() as p:
         pg.add_style_tag(content=".topo{position:static!important}")
         if w == 1440:
             ids = pg.evaluate("() => [...document.querySelectorAll('.capa,.sec')].map(e=>e.id)")
-            for i, sid in enumerate(ids):
-                pg.locator(f"#{sid}").screenshot(path=str(QA / f"{i:02d}_{sid}.png"))
+            for i, sid in enumerate(ids):   # recorte com a página inteira na largura: as margens aparecem na captura
+                bb = pg.locator(f"#{sid}").bounding_box()
+                y = pg.evaluate("window.scrollY")
+                pg.screenshot(path=str(QA / f"{i:02d}_{sid}.png"), full_page=True, clip={"x": 0, "y": bb["y"] + y, "width": w, "height": bb["height"]})
         if w in (1024, 390):
             for sid in ("capa", "s2", "s3", "s5"):
-                pg.locator(f"#{sid}").screenshot(path=str(QA / f"w{w}_{sid}.png"))
+                bb = pg.locator(f"#{sid}").bounding_box()
+                y = pg.evaluate("window.scrollY")
+                pg.screenshot(path=str(QA / f"w{w}_{sid}.png"), full_page=True, clip={"x": 0, "y": bb["y"] + y, "width": w, "height": bb["height"]})
         pg.close()
     b.close()
 (QA / "qa_report.txt").write_text("\n".join(relatorio), encoding="utf-8")
