@@ -15,7 +15,7 @@ Case do MBA em IA e Dados (Inteli, Módulo 2). Este repositório guarda:
 | Camada | O que decide | Onde |
 |---|---|---|
 | **Estrato** (campanha de 10/08) | **Se** contatar e **qual** oferta. O desafio é o padrão no mensal (P1) e no anual ativo (P2 ativo); o anual parado fica quieto ("não perturbe") | `notebooks/05`, decisões 28–30 |
-| **Risco** (LightGBM do backtest + Platt de produção) | **A ordem** da fila e o ganho esperado (p em nível, [H]); horizonte de 60 dias | `notebooks/08` e `11`, decisão 51, `docs/model_card.md` |
+| **Risco** (LightGBM do backtest + Platt de produção) | **A ordem** da fila e o ganho esperado (p em nível, [H]); horizonte de 60 dias | `notebooks/08` e `11`, decisão 51, `docs/MODEL_CARD.md` |
 | **Canal** (regra π) | P1 e P2: e-mail no dia 0 e push no dia 3. R: WhatsApp (E2) ou ligação do CS (E3), dentro dos tetos | `notebooks/12`, decisão 59 |
 | **Segmento** (4 personas → modalidade → tipo de corredor; 11 segmentos, v3) | **Onde o risco mora e como falar**: faixa de risco do segmento, gancho do desafio, tom do briefing da GenAI e hipótese de driver [H]. Não muda a oferta nem entra no score | `notebooks/04` e `16`, `src/vitaliza/segmentos.py`, decisões 78–82 |
 | **Fase de tempo de casa** (Chegando até 6 meses, Firmando 6 a 24, Veterano 2 anos ou mais) | **Segundo eixo do risco**: há quanto tempo a pessoa é assinante. Muda a leitura, a prioridade dentro do segmento e o tom [H]; não muda a π, porque o tempo de casa já é o fator de maior peso do score | `notebooks/16` (seção 8), `mensagens.BRIEFING_FASE`, decisão 84 |
@@ -200,7 +200,7 @@ python -c "import pandas as pd; d=pd.read_json('outputs/custos_api.jsonl', lines
 
 ## Documentação e links
 
-- **Model card:** [`docs/model_card.md`](docs/model_card.md). Uso, dados (com a deduplicação app × relógio), rótulo, backtest, métricas com IC, matriz de confusão e trade-off precisão × recall em R$, calibração, erros, torneio em AUC e em R$, GenAI, segmentos e risco (seção 9b), limitações, LGPD e monitoramento.
+- **Model card:** [`docs/MODEL_CARD.md`](docs/MODEL_CARD.md), gerado por `tools/gerar_model_card.py` a partir de `outputs/results.json` (padrão Mitchell et al.). Uso e fora de escopo, dados e janela, validação temporal em 3 dobras, matriz de confusão em pessoas e R$, trade-off precisão × recall, calibração k → k+1, SHAP agrupado, análise de erros, desafiante, GenAI, LGPD, limitações e monitoramento. A versão anterior está em `docs/arquivo/model_card_v1.md`.
 - **Decisões de execução:** [`decisoes.md`](decisoes.md). Da 1 à 84, cada escolha com o motivo. As mais recentes: 78 (segmentação v3, persona e risco na mesma árvore), 79 (modalidade principal; Estúdio), 80 (tipo de corredor), 81 (variáveis de esporte fora do score), 82 (mensagens pré-geradas mantidas; segmento no prompt ao vivo e na ficha do app) 83 (Plano da S10 reorganizado em 20 páginas com os 11 segmentos) e 84 (tempo de casa como segundo eixo dos segmentos de risco).
 - **Pendências do Felipe:** [`NOTAS_REVISAO_FELIPE.md`](NOTAS_REVISAO_FELIPE.md).
 - **Plano de Intervenção e Excel de ROI:** `reports/s10/` (`Plano_Intervencao_S10.pdf`/`.html`, 20 páginas + capa; `Vitaliza_ROI_S10.xlsx`, com a aba "Segmentos").

@@ -19,6 +19,7 @@ import pandas as pd
 from lightgbm import early_stopping
 from sklearn.metrics import roc_auc_score
 from vitaliza import io, modelo as M, politica as pl, politica_v2 as pv, validacao as V, viz
+from IPython.display import display
 
 CACHE = io.REPO / "outputs" / "cache"
 RES = io.REPO / "outputs" / "results"
@@ -80,7 +81,11 @@ for k, (tr, te) in D.items():
         AJUSTE["participacao_tickets_shap_C"] = float(imp[V.VARS_TICKETS].sum() / imp.sum())
 assert abs(roc_auc_score(D["C"][1]["rotulo"], PRED[("C", "producao")], sample_weight=D["C"][1]["w"])
            - VAL["metricas"]["lgbm"]["C"]["auc"]) < 1e-9
-AJUSTE
+_aj = pd.DataFrame({k: {"Validação interna (corte)": v["validacao_interna"], "Cortes de treino interno": ", ".join(v["treino_interno"]),
+                        "Melhor iteração": v["melhor_iteracao"], "Árvores usadas": v["n_arvores"]}
+                    for k, v in AJUSTE.items() if k in D}).T.rename_axis("Dobra")
+display(_aj)
+print(f"Parte do SHAP da dobra C que vai para as três variáveis de tickets: {AJUSTE['participacao_tickets_shap_C'] * 100:.1f}%".replace(".", ","))
 
 # %% [markdown]
 # ## A régua: lucro realizado da política v2 em cada dobra (e o AUC, como condição)

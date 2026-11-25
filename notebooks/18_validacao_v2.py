@@ -26,6 +26,7 @@ import pandas as pd
 from sklearn.metrics import average_precision_score, brier_score_loss, roc_auc_score, roc_curve
 from vitaliza import io, modelo as M, politica as pl, politica_v2 as pv, validacao as V, viz
 from vitaliza.viz import DATA, INK, MUTED
+from IPython.display import display
 
 CACHE = io.REPO / "outputs" / "cache"
 RES = io.REPO / "outputs" / "results"
@@ -206,7 +207,11 @@ gatilho = {"regra": "refazer o Platt na última onda rotulada (controle/holdout)
            "taxa_rotulo_por_corte_treino": drift_cortes,
            "leitura": ("o percentil protege o volume e o orçamento; o viés move o valor esperado e o p*_cob, por isso o gatilho "
                        "olha a primeira leitura do holdout (semana 10) contra o p médio previsto da carteira")}
-print(transf[["de", "para", "drift_taxa_base_pp", "vies_pp_platt_k", "ece_platt_k", "vies_pp_platt_treino", "vies_pp_in_sample"]].round(2))
+display(transf[["de", "para", "drift_taxa_base_pp", "vies_pp_platt_k", "ece_platt_k", "vies_pp_platt_treino", "vies_pp_in_sample"]].round(2)
+        .rename(columns={"de": "Calibra em", "para": "Testa em", "drift_taxa_base_pp": "Deriva da taxa-base (p.p.)",
+                         "vies_pp_platt_k": "Viés, Platt da dobra k (p.p.)", "ece_platt_k": "ECE, Platt da dobra k",
+                         "vies_pp_platt_treino": "Viés, Platt do treino (p.p.)", "vies_pp_in_sample": "Viés in-sample (p.p.)"})
+        .set_index(["Calibra em", "Testa em"]))
 print(f"Gatilho: |viés| k→k+1 máximo {sc(max_vies, 1)} p.p. (limiar {sc(LIM_VIES, 1)}); drift máximo {sc(max_drift, 1)} p.p. "
       f"(limiar {sc(LIM_DRIFT, 1)}); dispararia? {gatilho['dispararia_nas_dobras']}")
 
@@ -291,8 +296,16 @@ pos_cup = {d["dobra"]: d["positivos"] for d in cupom_dobras}
 cupom_agregado = {"precisao": V.agregar({d["dobra"]: d["precisao"] for d in cupom_dobras}, POS),
                   "break_even": BE, "todas_acima_do_be": bool(all(p > BE for p in prs_all)),
                   "ic_inferior_acima_do_be": [d["dobra"] for d in cupom_dobras if d["precisao_ic"][0] > BE]}
-print(pd.DataFrame(cupom_dobras)[["nome", "precisao", "precisao_ic", "recall_no_P1", "p_acima_be", "positivos"]].round(3))
-print({k: {kk: round(v) for kk, v in d.items()} for k, d in lucro_dobras.items()})
+_t = pd.DataFrame(cupom_dobras)
+_t["IC95% da precisão"] = [f"{pct(a)} a {pct(b)}" for a, b in _t["precisao_ic"]]
+_t["precisao"] = _t["precisao"].map(pct)
+_t["recall_no_P1"] = _t["recall_no_P1"].map(pct)
+_t["p_acima_be"] = _t["p_acima_be"].map(lambda x: pct(x, 0))
+display(_t[["nome", "precisao", "IC95% da precisão", "recall_no_P1", "p_acima_be", "positivos"]].rename(columns={
+    "nome": "Dobra", "precisao": "Precisão no topo do cupom", "recall_no_P1": "Recall no P1",
+    "p_acima_be": "P(precisão > break-even)", "positivos": "Saídas no topo"}).set_index("Dobra"))
+display(pd.DataFrame(lucro_dobras).T.round(0).rename(columns={"cobertura": "Cobertura", "cupom": "Cupom", "escasso": "Contato escasso",
+        "politica_v2": "Política v2 (cobertura + cupom)"}).rename_axis("Lucro realizado (R$ por ciclo)"))
 
 # %%
 roc_pts, linhas_roc = [], []
@@ -494,8 +507,11 @@ criterio = ("um cliente por decisão da política v2: cupom (E1-B, sem dado de s
             "rascunho do Board Deck); dados só do arquivo. Fator de saúde (lesão) aparece marcado em fatores_sensiveis e "
             "não é citado na mensagem")
 for cl in clientes:
-    print(cl["papel"], cl["user_id"], cl["publico"], cl["segmento"], f"p={cl['score']:.3f}", f"pct={cl['percentil_publico']:.3f}",
-          cl["decisao"], [t_["fator"] for t_ in cl["top3_shap"]])
+    _d = cl["decisao"]
+    print(f"[{cl['papel']}] {cl['user_id']} · {cl['publico']} · {cl['segmento']} · score {sc(cl['score'], 3)} "
+          f"(percentil {pct(cl['percentil_publico'], 0)} do público)\n"
+          f"    decisão: {_d['acao']}, oferta {_d['oferta']}, canal {_d['canal']}; experimentos {', '.join(_d['experimentos']) or 'nenhum'}\n"
+          f"    top-3 SHAP: {'; '.join(t_['fator'] for t_ in cl['top3_shap'])}")
 
 # %% [markdown]
 # ## 8. Registro em `results.json`

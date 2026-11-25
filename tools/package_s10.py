@@ -60,7 +60,7 @@ notebooks_pdf.main(TEC / "Vitaliza_S10_Notebooks.pdf", nbs,
                     "Notebooks executados da Semana 10 (Grupo 12 · MBA em IA e Dados · Inteli · Módulo 2): backtest, torneio de motores, "
                     "score de produção, regra π, GenAI, experimentos, ROI e a segmentação unificada (persona e risco na mesma árvore). Todo número do Plano de Intervenção, do Excel e do "
                     "app vem de outputs/results.json, gravado por estes notebooks."))
-copia(REPO / "docs" / "model_card.md", TEC / "Vitaliza_S10_Model_Card.md")
+copia(REPO / "docs" / "MODEL_CARD.md", TEC / "Vitaliza_S10_Model_Card.md")
 # sem outputs/piloto: as 50 respostas de onboarding são texto bruto do data room (ficam só no repositório privado)
 CODIGO = ["README.md", "decisoes.md", "premissas.json", "requirements.txt", "pytest.ini", ".gitignore", ".github", "src",
           "notebooks", "tests", "tools", "docs", "app", "reports/s10/build.py", "reports/s10/graficos.py",

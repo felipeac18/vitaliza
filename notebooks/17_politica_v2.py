@@ -122,8 +122,9 @@ arena["LTV"] = pv.ltv(arena["plano"], arena["canal_cobranca"], c)
 A12 = arena[~arena["parado"]].reset_index(drop=True)            # P1 + P2 ativos
 A1 = A12[A12["publico"].eq("P1")].reset_index(drop=True)          # P1 ativo: a dobra do cupom
 print(origem_base)
-print({"carteira": len(d), "P1": cont["P1"], "P2": cont["P2"], "R": cont["R"], "arena_P1_P2_ativos": len(A12),
-       "arena_P1_ativos": len(A1), "positivos_P1": int(A1["rotulo"].sum())})
+print(f"Carteira de 30/09: {num(len(d))} clientes (P1 {num(cont['P1'])} · P2 {num(cont['P2'])} · R {num(cont['R'])}). "
+      f"Arena de validação (controle de 31/07): {num(len(A12))} ativos em P1 + P2, dos quais {num(len(A1))} no P1 ativo "
+      f"(a dobra do cupom), com {num(int(A1['rotulo'].sum()))} saídas.")
 
 # %% [markdown]
 # ## 2. Quanto vale um assinante e quanto vale reter um (definidos uma vez)
@@ -704,10 +705,11 @@ if sc30 is not None:
                         "LGPD art. 11), nunca citada na mensagem; fora do score e do ROI até haver teste")}
 else:
     pausa = {"status": "score_30_09.parquet ausente: rode tools/regerar_score_30_09.py"}
-print({k: res_cart[k] for k in ["contatados", "cupons", "whatsapp", "cs", "e4", "custo_reservado_mes_brl",
-                                 "lucro_esperado_ciclo_brl"]})
+print(f"Carteira do ciclo: {num(res_cart['contatados'])} contatados (e-mail + push), {num(res_cart['cupons'])} cupons, "
+      f"{num(res_cart['whatsapp'])} WhatsApp, {num(res_cart['cs'])} ligações do CS, {num(sum(res_cart['e4'].values()))} no teste E4 do R; "
+      f"custo reservado {brl(res_cart['custo_reservado_mes_brl'])} por mês; lucro esperado {brl(res_cart['lucro_esperado_ciclo_brl'])} por ciclo.")
 print(fora["R_evidencia"]["leitura"])
-print(tab_estr)
+tab_estr
 
 # %% [markdown]
 # ## 10. Experimentos com poder: quantos ciclos até decidir, e em que semana
@@ -950,7 +952,8 @@ print(f"Ciclo de 60 dias: benefício {brl(ciclo['beneficio_incremental_brl'])} �
       f"{brl(ciclo['lucro_ciclo_brl'])}; ROI {sc(ciclo['roi_lucro_sobre_custo_total'], 1)}×; payback do ciclo "
       f"{cen['base']['payback_ciclo_meses']} meses; custo por retido {brl(ciclo['custo_por_retido_caixa_brl'])} (caixa).")
 print(f"Regime mensal: lucro {brl(regime['lucro_mes_brl'])} por mês, custo de caixa {brl(regime['custo_caixa_mes_brl'])} por mês.")
-print({n: (round(v["lucro_ciclo_brl"]), v["payback_ciclo_meses"]) for n, v in cen.items()})
+print("Cenários (só a reversão muda): " + "; ".join(
+    f"{n} {brl(v['lucro_ciclo_brl'])} por ciclo, payback de {v['payback_ciclo_meses']} mês(es)" for n, v in cen.items()) + ".")
 lin_pl.round(0)
 
 # %% [markdown]
