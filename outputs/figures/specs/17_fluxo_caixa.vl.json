@@ -1,0 +1,616 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+  "config": {
+    "axis": {
+      "domainColor": "#DCE3DF",
+      "gridColor": "#DCE3DF",
+      "labelColor": "#4A5A68",
+      "labelFont": "Archivo",
+      "labelFontSize": 12,
+      "tickColor": "#DCE3DF",
+      "titleColor": "#4A5A68",
+      "titleFont": "Archivo",
+      "titleFontSize": 12,
+      "titleFontWeight": 600
+    },
+    "background": "#FFFFFF",
+    "font": "Archivo",
+    "header": {
+      "labelColor": "#0D1B2A",
+      "labelFont": "Archivo",
+      "labelFontSize": 13,
+      "titleFontSize": 13
+    },
+    "legend": {
+      "labelColor": "#0D1B2A",
+      "labelFont": "Archivo",
+      "labelFontSize": 12,
+      "titleColor": "#4A5A68",
+      "titleFont": "Archivo",
+      "titleFontSize": 12
+    },
+    "range": {
+      "category": [
+        "#00876A",
+        "#C43B15",
+        "#3A5BD9",
+        "#8A939C"
+      ]
+    },
+    "text": {
+      "color": "#0D1B2A",
+      "font": "Archivo",
+      "fontSize": 12
+    },
+    "title": {
+      "anchor": "start",
+      "color": "#0D1B2A",
+      "font": "Archivo",
+      "fontSize": 18,
+      "fontWeight": 700,
+      "subtitleColor": "#4A5A68",
+      "subtitleFontSize": 13
+    },
+    "view": {
+      "stroke": null
+    }
+  },
+  "datasets": {
+    "data-a0a55d106695e8d630baff0f16eee66d": [
+      {
+        "y": 0
+      }
+    ],
+    "data-f75d9c2012d172f9f9202d94328856e5": [
+      {
+        "acum_mil": -7.89392335955841,
+        "acumulado": -7893.92335955841,
+        "caixa": -7893.92335955841,
+        "cenario": "pessimista",
+        "mes": 1
+      },
+      {
+        "acum_mil": -6.516123881367953,
+        "acumulado": -6516.123881367953,
+        "caixa": 1377.7994781904572,
+        "cenario": "pessimista",
+        "mes": 2
+      },
+      {
+        "acum_mil": -5.373404573350956,
+        "acumulado": -5373.404573350956,
+        "caixa": 1142.7193080169968,
+        "cenario": "pessimista",
+        "mes": 3
+      },
+      {
+        "acum_mil": -3.7094102994704787,
+        "acumulado": -3709.4102994704785,
+        "caixa": 1663.994273880477,
+        "cenario": "pessimista",
+        "mes": 4
+      },
+      {
+        "acum_mil": -2.2880260263361922,
+        "acumulado": -2288.0260263361924,
+        "caixa": 1421.3842731342863,
+        "cenario": "pessimista",
+        "mes": 5
+      },
+      {
+        "acum_mil": -1.0764600371922093,
+        "acumulado": -1076.4600371922093,
+        "caixa": 1211.5659891439832,
+        "cenario": "pessimista",
+        "mes": 6
+      },
+      {
+        "acum_mil": 0.12261063296381917,
+        "acumulado": 122.61063296381917,
+        "caixa": 1199.0706701560284,
+        "cenario": "pessimista",
+        "mes": 7
+      },
+      {
+        "acum_mil": 1.3824926475215813,
+        "acumulado": 1382.4926475215814,
+        "caixa": 1259.8820145577622,
+        "cenario": "pessimista",
+        "mes": 8
+      },
+      {
+        "acum_mil": 2.5390147634893303,
+        "acumulado": 2539.01476348933,
+        "caixa": 1156.5221159677487,
+        "cenario": "pessimista",
+        "mes": 9
+      },
+      {
+        "acum_mil": 3.943152654605038,
+        "acumulado": 3943.152654605038,
+        "caixa": 1404.1378911157083,
+        "cenario": "pessimista",
+        "mes": 10
+      },
+      {
+        "acum_mil": 5.407554790263172,
+        "acumulado": 5407.554790263172,
+        "caixa": 1464.402135658134,
+        "cenario": "pessimista",
+        "mes": 11
+      },
+      {
+        "acum_mil": 6.814930111089093,
+        "acumulado": 6814.930111089093,
+        "caixa": 1407.3753208259204,
+        "cenario": "pessimista",
+        "mes": 12
+      },
+      {
+        "acum_mil": 6.656922001903842,
+        "acumulado": 6656.922001903842,
+        "caixa": -158.00810918525033,
+        "cenario": "pessimista",
+        "mes": 13
+      },
+      {
+        "acum_mil": 6.512852756197365,
+        "acumulado": 6512.852756197365,
+        "caixa": -144.069245706477,
+        "cenario": "pessimista",
+        "mes": 14
+      },
+      {
+        "acum_mil": 6.380029262999364,
+        "acumulado": 6380.029262999364,
+        "caixa": -132.82349319800133,
+        "cenario": "pessimista",
+        "mes": 15
+      },
+      {
+        "acum_mil": 6.2634844307514745,
+        "acumulado": 6263.484430751475,
+        "caixa": -116.54483224788866,
+        "cenario": "pessimista",
+        "mes": 16
+      },
+      {
+        "acum_mil": 6.160280291975641,
+        "acumulado": 6160.280291975641,
+        "caixa": -103.20413877583364,
+        "cenario": "pessimista",
+        "mes": 17
+      },
+      {
+        "acum_mil": 6.068012513494016,
+        "acumulado": 6068.012513494015,
+        "caixa": -92.26777848162646,
+        "cenario": "pessimista",
+        "mes": 18
+      },
+      {
+        "acum_mil": 5.987440560148028,
+        "acumulado": 5987.4405601480275,
+        "caixa": -80.57195334598816,
+        "cenario": "pessimista",
+        "mes": 19
+      },
+      {
+        "acum_mil": 5.920193660315228,
+        "acumulado": 5920.193660315228,
+        "caixa": -67.24689983279985,
+        "cenario": "pessimista",
+        "mes": 20
+      },
+      {
+        "acum_mil": 5.8653728323708645,
+        "acumulado": 5865.372832370865,
+        "caixa": -54.820827944363295,
+        "cenario": "pessimista",
+        "mes": 21
+      },
+      {
+        "acum_mil": 5.8276906650474425,
+        "acumulado": 5827.690665047442,
+        "caixa": -37.682167323423016,
+        "cenario": "pessimista",
+        "mes": 22
+      },
+      {
+        "acum_mil": 5.808907579280066,
+        "acumulado": 5808.907579280066,
+        "caixa": -18.78308576737582,
+        "cenario": "pessimista",
+        "mes": 23
+      },
+      {
+        "acum_mil": -4.7660685238426925,
+        "acumulado": -4766.068523842692,
+        "caixa": -4766.068523842692,
+        "cenario": "base",
+        "mes": 1
+      },
+      {
+        "acum_mil": -0.2492598705798755,
+        "acumulado": -249.2598705798755,
+        "caixa": 4516.808653262817,
+        "cenario": "base",
+        "mes": 2
+      },
+      {
+        "acum_mil": 3.6600695292402863,
+        "acumulado": 3660.069529240286,
+        "caixa": 3909.3293998201616,
+        "cenario": "base",
+        "mes": 3
+      },
+      {
+        "acum_mil": 8.339358107741937,
+        "acumulado": 8339.358107741937,
+        "caixa": 4679.288578501651,
+        "cenario": "base",
+        "mes": 4
+      },
+      {
+        "acum_mil": 12.40356076062893,
+        "acumulado": 12403.560760628929,
+        "caixa": 4064.2026528869915,
+        "cenario": "base",
+        "mes": 5
+      },
+      {
+        "acum_mil": 15.931786200984547,
+        "acumulado": 15931.786200984547,
+        "caixa": 3528.225440355618,
+        "cenario": "base",
+        "mes": 6
+      },
+      {
+        "acum_mil": 19.378234085743774,
+        "acumulado": 19378.234085743774,
+        "caixa": 3446.4478847592272,
+        "cenario": "base",
+        "mes": 7
+      },
+      {
+        "acum_mil": 22.91387330071093,
+        "acumulado": 22913.87330071093,
+        "caixa": 3535.639214967155,
+        "cenario": "base",
+        "mes": 8
+      },
+      {
+        "acum_mil": 26.167590327608853,
+        "acumulado": 26167.590327608854,
+        "caixa": 3253.7170268979253,
+        "cenario": "base",
+        "mes": 9
+      },
+      {
+        "acum_mil": 29.943376518313865,
+        "acumulado": 29943.376518313864,
+        "caixa": 3775.7861907050087,
+        "cenario": "base",
+        "mes": 10
+      },
+      {
+        "acum_mil": 33.81676574830302,
+        "acumulado": 33816.76574830302,
+        "caixa": 3873.3892299891545,
+        "cenario": "base",
+        "mes": 11
+      },
+      {
+        "acum_mil": 37.52293153707719,
+        "acumulado": 37522.931537077195,
+        "caixa": 3706.1657887741776,
+        "cenario": "base",
+        "mes": 12
+      },
+      {
+        "acum_mil": 37.16242434607472,
+        "acumulado": 37162.424346074724,
+        "caixa": -360.5071910024682,
+        "cenario": "base",
+        "mes": 13
+      },
+      {
+        "acum_mil": 36.833719703336456,
+        "acumulado": 36833.71970333646,
+        "caixa": -328.70464273826474,
+        "cenario": "base",
+        "mes": 14
+      },
+      {
+        "acum_mil": 36.530673076939536,
+        "acumulado": 36530.673076939536,
+        "caixa": -303.0466263969237,
+        "cenario": "base",
+        "mes": 15
+      },
+      {
+        "acum_mil": 36.264767419842656,
+        "acumulado": 36264.767419842654,
+        "caixa": -265.9056570968844,
+        "cenario": "base",
+        "mes": 16
+      },
+      {
+        "acum_mil": 36.0292995418853,
+        "acumulado": 36029.2995418853,
+        "caixa": -235.46787795735366,
+        "cenario": "base",
+        "mes": 17
+      },
+      {
+        "acum_mil": 35.818783779042704,
+        "acumulado": 35818.78377904271,
+        "caixa": -210.51576284259602,
+        "cenario": "base",
+        "mes": 18
+      },
+      {
+        "acum_mil": 35.634952906538,
+        "acumulado": 35634.952906538,
+        "caixa": -183.83087250471056,
+        "cenario": "base",
+        "mes": 19
+      },
+      {
+        "acum_mil": 35.481524129449575,
+        "acumulado": 35481.52412944957,
+        "caixa": -153.42877708842346,
+        "cenario": "base",
+        "mes": 20
+      },
+      {
+        "acum_mil": 35.35644635469131,
+        "acumulado": 35356.44635469131,
+        "caixa": -125.0777747582646,
+        "cenario": "base",
+        "mes": 21
+      },
+      {
+        "acum_mil": 35.270471702107336,
+        "acumulado": 35270.47170210734,
+        "caixa": -85.97465258397209,
+        "cenario": "base",
+        "mes": 22
+      },
+      {
+        "acum_mil": 35.227616702302136,
+        "acumulado": 35227.61670230213,
+        "caixa": -42.85499980520744,
+        "cenario": "base",
+        "mes": 23
+      },
+      {
+        "acum_mil": -1.6382136881269742,
+        "acumulado": -1638.2136881269741,
+        "caixa": -1638.2136881269741,
+        "cenario": "otimista",
+        "mes": 1
+      },
+      {
+        "acum_mil": 6.017604140208203,
+        "acumulado": 6017.604140208203,
+        "caixa": 7655.817828335177,
+        "cenario": "otimista",
+        "mes": 2
+      },
+      {
+        "acum_mil": 12.693543631831528,
+        "acumulado": 12693.543631831528,
+        "caixa": 6675.939491623325,
+        "cenario": "otimista",
+        "mes": 3
+      },
+      {
+        "acum_mil": 20.388126514954354,
+        "acumulado": 20388.126514954354,
+        "caixa": 7694.5828831228255,
+        "cenario": "otimista",
+        "mes": 4
+      },
+      {
+        "acum_mil": 27.095147547594046,
+        "acumulado": 27095.147547594046,
+        "caixa": 6707.021032639694,
+        "cenario": "otimista",
+        "mes": 5
+      },
+      {
+        "acum_mil": 32.94003243916129,
+        "acumulado": 32940.032439161296,
+        "caixa": 5844.884891567251,
+        "cenario": "otimista",
+        "mes": 6
+      },
+      {
+        "acum_mil": 38.63385753852372,
+        "acumulado": 38633.85753852372,
+        "caixa": 5693.825099362422,
+        "cenario": "otimista",
+        "mes": 7
+      },
+      {
+        "acum_mil": 44.44525395390026,
+        "acumulado": 44445.25395390026,
+        "caixa": 5811.396415376545,
+        "cenario": "otimista",
+        "mes": 8
+      },
+      {
+        "acum_mil": 49.79616589172836,
+        "acumulado": 49796.16589172836,
+        "caixa": 5350.9119378280975,
+        "cenario": "otimista",
+        "mes": 9
+      },
+      {
+        "acum_mil": 55.94360038202266,
+        "acumulado": 55943.60038202266,
+        "caixa": 6147.434490294302,
+        "cenario": "otimista",
+        "mes": 10
+      },
+      {
+        "acum_mil": 62.225976706342834,
+        "acumulado": 62225.97670634284,
+        "caixa": 6282.376324320173,
+        "cenario": "otimista",
+        "mes": 11
+      },
+      {
+        "acum_mil": 68.23093296306527,
+        "acumulado": 68230.93296306526,
+        "caixa": 6004.956256722432,
+        "cenario": "otimista",
+        "mes": 12
+      },
+      {
+        "acum_mil": 67.66792669024558,
+        "acumulado": 67667.92669024559,
+        "caixa": -563.0062728196857,
+        "cenario": "otimista",
+        "mes": 13
+      },
+      {
+        "acum_mil": 67.15458665047554,
+        "acumulado": 67154.58665047554,
+        "caixa": -513.3400397700525,
+        "cenario": "otimista",
+        "mes": 14
+      },
+      {
+        "acum_mil": 66.6813168908797,
+        "acumulado": 66681.3168908797,
+        "caixa": -473.2697595958463,
+        "cenario": "otimista",
+        "mes": 15
+      },
+      {
+        "acum_mil": 66.26605040893382,
+        "acumulado": 66266.05040893382,
+        "caixa": -415.26648194587995,
+        "cenario": "otimista",
+        "mes": 16
+      },
+      {
+        "acum_mil": 65.89831879179495,
+        "acumulado": 65898.31879179495,
+        "caixa": -367.73161713887345,
+        "cenario": "otimista",
+        "mes": 17
+      },
+      {
+        "acum_mil": 65.56955504459138,
+        "acumulado": 65569.55504459138,
+        "caixa": -328.7637472035654,
+        "cenario": "otimista",
+        "mes": 18
+      },
+      {
+        "acum_mil": 65.28246525292795,
+        "acumulado": 65282.46525292795,
+        "caixa": -287.0897916634329,
+        "cenario": "otimista",
+        "mes": 19
+      },
+      {
+        "acum_mil": 65.0428545985839,
+        "acumulado": 65042.8545985839,
+        "caixa": -239.61065434404694,
+        "cenario": "otimista",
+        "mes": 20
+      },
+      {
+        "acum_mil": 64.84751987701173,
+        "acumulado": 64847.519877011735,
+        "caixa": -195.33472157216596,
+        "cenario": "otimista",
+        "mes": 21
+      },
+      {
+        "acum_mil": 64.71325273916722,
+        "acumulado": 64713.25273916721,
+        "caixa": -134.2671378445212,
+        "cenario": "otimista",
+        "mes": 22
+      },
+      {
+        "acum_mil": 64.64632582532417,
+        "acumulado": 64646.32582532417,
+        "caixa": -66.92691384303906,
+        "cenario": "otimista",
+        "mes": 23
+      }
+    ]
+  },
+  "height": 240,
+  "layer": [
+    {
+      "data": {
+        "name": "data-a0a55d106695e8d630baff0f16eee66d"
+      },
+      "encoding": {
+        "y": {
+          "field": "y",
+          "type": "quantitative"
+        }
+      },
+      "mark": {
+        "color": "#4A5A68",
+        "type": "rule"
+      }
+    },
+    {
+      "data": {
+        "name": "data-f75d9c2012d172f9f9202d94328856e5"
+      },
+      "encoding": {
+        "color": {
+          "field": "cenario",
+          "legend": {
+            "orient": "top",
+            "title": "Reversão (uplift)"
+          },
+          "scale": {
+            "domain": [
+              "pessimista",
+              "base",
+              "otimista"
+            ],
+            "range": [
+              "#C43B15",
+              "#3A5BD9",
+              "#00876A"
+            ]
+          },
+          "type": "nominal"
+        },
+        "x": {
+          "field": "mes",
+          "title": "Mês depois da onda (1 = outubro)",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "acum_mil",
+          "title": "Caixa acumulado (R$ mil)",
+          "type": "quantitative"
+        }
+      },
+      "mark": {
+        "strokeWidth": 2.5,
+        "type": "line"
+      }
+    }
+  ],
+  "title": {
+    "subtitle": [
+      "Só o uplift muda entre os cenários; a decisão fica fixa"
+    ],
+    "text": "Payback de uma onda nos três cenários de reversão"
+  },
+  "width": 560
+}

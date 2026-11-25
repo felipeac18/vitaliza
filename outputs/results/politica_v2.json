@@ -1,0 +1,260 @@
+{
+  "fonte": "notebooks/17_politica_v2.py; politica_v2.decidir_v2",
+  "base": "outputs/cache/carteira_30_09.parquet (score de produção, notebook 12) + asof.status_em e modelo.extras_em em 01/10 (data room)",
+  "regra": {
+    "cobertura": "P1 e P2 ativos com p ≥ p*_cob: desafio por e-mail no dia 0 + 1 push no dia 3",
+    "cupom": "P1 com score ≥ t* (topo do P1 por percentil): E1 50/50 cupom × desafio; cupom vira padrão se o E1 passar",
+    "canais": "topo 300 da cobertura: E3 (ligação do CS × só e-mail); 1.500 seguintes: E2 (WhatsApp × só e-mail)",
+    "fora": "fora do contato: holdout (mede), P2 parado (contato faz sair), P1 parado e R (o contato não move), e quem fica abaixo do break-even de cobertura",
+    "ganho": "u × p × V − custo do canal − fadiga [H] (− r × R$ 35,91 no cupom); p em nível [H]",
+    "persona": "só o tom do briefing; sem efeito no ganho"
+  },
+  "carteira": {
+    "resumo": {
+      "n": 14753,
+      "por_acao": {
+        "contatar": 10606,
+        "deixar ir": 2019,
+        "deixar quieto": 549,
+        "holdout": 1504,
+        "não contatar": 75
+      },
+      "por_fila_acao": {
+        "P1 | contatar": 5409,
+        "P1 | holdout": 641,
+        "P1 | não contatar": 57,
+        "P2 | contatar": 5197,
+        "P2 | holdout": 572,
+        "P2 | não contatar": 18,
+        "R | deixar ir": 2019,
+        "R | holdout": 231,
+        "deixar quieto | deixar quieto": 549,
+        "deixar quieto | holdout": 60
+      },
+      "contatados": 10606,
+      "contatados_pct_ativos": 0.7189046295668677,
+      "cobertura": {
+        "P1": 5409,
+        "P2": 5197
+      },
+      "e1": {
+        "E1-A": 154,
+        "E1-B": 140
+      },
+      "e2": {
+        "E2-WhatsApp": 762,
+        "E2-controle": 738
+      },
+      "e3": {
+        "E3-controle": 159,
+        "E3-ligação": 141
+      },
+      "holdout": 1504,
+      "deixar_quieto": 549,
+      "deixar_ir_R": 2019,
+      "cupons": 140,
+      "whatsapp": 762,
+      "teto_whatsapp": 1500,
+      "cs": 141,
+      "teto_cs": 300,
+      "emails": 10606,
+      "push_max_por_cliente": 1,
+      "custo_esperado_brl": 4275.658790322582,
+      "custo_reservado_brl": 8476.259999999998,
+      "orcamento_brl": 40000.0,
+      "fracao_orcamento_reservada": 0.21190649999999997,
+      "fracao_e1_efetiva": 0.5,
+      "lucro_esperado_brl": 35227.616702302126
+    },
+    "arquivo": "outputs/cache/carteira_v2_30_09.parquet",
+    "colunas": [
+      "user_id",
+      "publico",
+      "plano",
+      "canal_cobranca",
+      "persona",
+      "p_churn",
+      "percentil_publico",
+      "parado",
+      "holdout",
+      "camada",
+      "acao",
+      "oferta",
+      "canal",
+      "canal_extra",
+      "e1",
+      "e2",
+      "e3",
+      "rank_score",
+      "motivo",
+      "valor_retencao_brl",
+      "ganho_desafio_brl",
+      "ganho_cupom_extra_brl",
+      "ganho_esperado_brl",
+      "custo_brl",
+      "custo_reservado_brl",
+      "fracao_e1_efetiva",
+      "fila",
+      "acima_t_cupom",
+      "briefing",
+      "segmento",
+      "segmento_nome"
+    ]
+  },
+  "quem_fica_de_fora": {
+    "holdout": 1504,
+    "nao_perturbe_P2_parado": 549,
+    "P1_parado": 56,
+    "R_deixar_ir": 2019,
+    "abaixo_p_star_cobertura": 19,
+    "regra": "fora do contato: holdout (mede), P2 parado (contato faz sair), P1 parado e R (o contato não move), e quem fica abaixo do break-even de cobertura",
+    "R_evidencia": {
+      "efeito_religamento_email_agosto": 0.0022627726812286877,
+      "ic": [
+        -0.024061975800284824,
+        0.0285875211627422
+      ],
+      "fonte": "campanha.religamento_desligados_desafio",
+      "break_even_email": 0.004820589069140278,
+      "valor_reter_R_brl": 105.79619890540792,
+      "leitura": "o efeito pontual do e-mail no religamento fica abaixo do break-even e o IC cruza zero; o score não cobre o R. Sobra do teto de WhatsApp fica sem uso por decisão"
+    },
+    "whatsapp_sem_uso": 738
+  },
+  "comparacao": {
+    "carteira": {
+      "populacao": "P1 ativo na cobertura, fora do holdout",
+      "n": 5409,
+      "n_cupom_v2": 294,
+      "so_estrato_brl": 21355.754501785617,
+      "ingenua_cupom_todos_brl": 4637.501164588579,
+      "politica_v2_brl": 22247.38490347025,
+      "v2_menos_ingenua_brl": 17609.883738881672,
+      "v2_menos_so_estrato_brl": 891.6304016846334,
+      "ingenua_menos_so_estrato_brl": -16718.25333719704,
+      "ic90": {
+        "so_estrato": [
+          7601.600703312408,
+          33083.779216657545
+        ],
+        "ingenua": [
+          -7227.3369932910155,
+          14845.287695636101
+        ],
+        "v2": [
+          9845.606479463255,
+          32724.954141538554
+        ],
+        "v2_menos_ingenua": [
+          6386.787333137176,
+          28190.948416109175
+        ],
+        "v2_menos_so_estrato": [
+          -1315.5852742918169,
+          3232.7742350710664
+        ],
+        "ingenua_menos_so_estrato": [
+          -29506.533690400996,
+          -3154.0130980661165
+        ]
+      },
+      "p_v2_maior_que_ingenua": 0.9942,
+      "p_v2_maior_que_so_estrato": 0.744,
+      "fonte_ic": "uplifts sorteados das taxas da campanha (politica_v2.sortear_uplifts), B = 10.000"
+    },
+    "arena": {
+      "dobra": "arena: controle da coorte de 31/07, rótulo de 60 dias, peso IPW (P1 ativo)",
+      "escala": "somas ponderadas reescaladas para o P1 operado",
+      "so_estrato_brl": 19866.554369044155,
+      "ingenua_cupom_todos_brl": 2208.0255408897965,
+      "politica_v2_brl": 20748.840969760036,
+      "v2_menos_ingenua_brl": 18540.81542887024,
+      "v2_menos_so_estrato_brl": 882.2866007158809,
+      "ic95": {
+        "so_estrato": [
+          4020.9928458514196,
+          33008.0844514889
+        ],
+        "ingenua": [
+          -11815.721772604253,
+          15638.627444403543
+        ],
+        "v2": [
+          6404.372024172444,
+          32817.855783086474
+        ],
+        "v2_menos_ingenua": [
+          5739.33577205239,
+          30189.85188460827
+        ],
+        "v2_menos_so_estrato": [
+          -1726.1095950982153,
+          3588.38234962881
+        ]
+      },
+      "B": 2000
+    },
+    "orcamento_ingenua": {
+      "n_cupons": 5409,
+      "reserva_100pct_brl": 194237.18999999997,
+      "esperado_brl": 31943.96183467741,
+      "orcamento_brl": 40000.0,
+      "fracao_orcamento_esperada": 0.7985990458669353,
+      "fracao_orcamento_reserva": 4.85592975
+    },
+    "figura": "outputs/figures/17_politicas.svg"
+  },
+  "onde_o_modelo_paga": {
+    "fonte": "politica.onde_o_modelo_paga (notebook 12, v1; a ordem do score não mudou)",
+    "10pct": {
+      "pi_brl": 11489.488203418676,
+      "so_risco_brl": 6657.953939846988,
+      "so_estrato_sem_modelo_brl": 4442.887414882145,
+      "modelo_sobre_estrato_brl": 7046.600788536531
+    },
+    "20pct": {
+      "pi_brl": 17670.887254762325,
+      "so_risco_brl": 9899.568364226452,
+      "so_estrato_sem_modelo_brl": 8067.928484727498,
+      "modelo_sobre_estrato_brl": 9602.958770034827
+    },
+    "pico": {
+      "pi_brl": 39984.72316484943,
+      "so_estrato_sem_modelo_brl": 39963.94576690767,
+      "modelo_sobre_estrato_brl": 20.777397941754316
+    },
+    "escasso": {
+      "fracao": 0.10167423574866129,
+      "pi_brl": 12676.57360416833,
+      "so_estrato_sem_modelo_brl": 3879.138471295918,
+      "modelo_sobre_estrato_brl": 8797.435132872411,
+      "nota": "amostra da arena (2.000; peso_ipw × peso_amostra)"
+    },
+    "fadiga": [
+      {
+        "cenario": "pessimista",
+        "custo_fadiga_brl": 2.0,
+        "corte_frac_ganho_esperado_pos": 0.8108753443583058,
+        "pico_frac": 0.8472365486608849,
+        "pico_lucro_brl": 24419.64113933171
+      },
+      {
+        "cenario": "base",
+        "custo_fadiga_brl": 0.5,
+        "corte_frac_ganho_esperado_pos": 0.9388285639969408,
+        "pico_frac": 0.9355207257617134,
+        "pico_lucro_brl": 39984.72316484943
+      },
+      {
+        "cenario": "otimista",
+        "custo_fadiga_brl": 0.0,
+        "corte_frac_ganho_esperado_pos": 0.9407915783179128,
+        "pico_frac": 0.9355207257617134,
+        "pico_lucro_brl": 45426.64722660511
+      }
+    ],
+    "leitura": "no pico, o ganho vem do estrato; o modelo paga quando o contato é escasso ou quando a fadiga encurta a fila",
+    "figura_fadiga": "outputs/figures/12_fadiga_corte.svg"
+  },
+  "tese": "O modelo evita prejuízo: cupom para todo o mensal rende R$ 16.718 a menos por onda que o desafio (e reserva R$ 194.237 contra R$ 40 mil); com o corte 0,30, o cupom vai a 5,5% do mensal e a política fica R$ 17.610 acima da ingênua. Quando o contato é escasso (10% da base), o score vale R$ 7.047 por onda sobre o estrato sozinho."
+}

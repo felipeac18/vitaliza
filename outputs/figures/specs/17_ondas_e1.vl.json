@@ -1,0 +1,335 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+  "config": {
+    "axis": {
+      "domainColor": "#DCE3DF",
+      "gridColor": "#DCE3DF",
+      "labelColor": "#4A5A68",
+      "labelFont": "Archivo",
+      "labelFontSize": 12,
+      "tickColor": "#DCE3DF",
+      "titleColor": "#4A5A68",
+      "titleFont": "Archivo",
+      "titleFontSize": 12,
+      "titleFontWeight": 600
+    },
+    "background": "#FFFFFF",
+    "font": "Archivo",
+    "header": {
+      "labelColor": "#0D1B2A",
+      "labelFont": "Archivo",
+      "labelFontSize": 13,
+      "titleFontSize": 13
+    },
+    "legend": {
+      "labelColor": "#0D1B2A",
+      "labelFont": "Archivo",
+      "labelFontSize": 12,
+      "titleColor": "#4A5A68",
+      "titleFont": "Archivo",
+      "titleFontSize": 12
+    },
+    "range": {
+      "category": [
+        "#00876A",
+        "#C43B15",
+        "#3A5BD9",
+        "#8A939C"
+      ]
+    },
+    "text": {
+      "color": "#0D1B2A",
+      "font": "Archivo",
+      "fontSize": 12
+    },
+    "title": {
+      "anchor": "start",
+      "color": "#0D1B2A",
+      "font": "Archivo",
+      "fontSize": 18,
+      "fontWeight": 700,
+      "subtitleColor": "#4A5A68",
+      "subtitleFontSize": 13
+    },
+    "view": {
+      "stroke": null
+    }
+  },
+  "datasets": {
+    "data-140656aae6f9f976c6dbeee268dc4cda": [
+      {
+        "ondas": 1,
+        "porta": "Adotar, se o efeito for o esperado",
+        "prob": 0.6651510242000104
+      },
+      {
+        "ondas": 2,
+        "porta": "Adotar, se o efeito for o esperado",
+        "prob": 0.7284160689212472
+      },
+      {
+        "ondas": 3,
+        "porta": "Adotar, se o efeito for o esperado",
+        "prob": 0.7717677355379038
+      },
+      {
+        "ondas": 4,
+        "porta": "Adotar, se o efeito for o esperado",
+        "prob": 0.8050734128828907
+      },
+      {
+        "ondas": 5,
+        "porta": "Adotar, se o efeito for o esperado",
+        "prob": 0.8318192213314919
+      },
+      {
+        "ondas": 6,
+        "porta": "Adotar, se o efeito for o esperado",
+        "prob": 0.8538611501734643
+      },
+      {
+        "ondas": 7,
+        "porta": "Adotar, se o efeito for o esperado",
+        "prob": 0.8723393414689466
+      },
+      {
+        "ondas": 8,
+        "porta": "Adotar, se o efeito for o esperado",
+        "prob": 0.8880188029215003
+      },
+      {
+        "ondas": 9,
+        "porta": "Adotar, se o efeito for o esperado",
+        "prob": 0.9014443733134684
+      },
+      {
+        "ondas": 10,
+        "porta": "Adotar, se o efeito for o esperado",
+        "prob": 0.9130210107410708
+      },
+      {
+        "ondas": 11,
+        "porta": "Adotar, se o efeito for o esperado",
+        "prob": 0.923059440702072
+      },
+      {
+        "ondas": 12,
+        "porta": "Adotar, se o efeito for o esperado",
+        "prob": 0.9318039909669231
+      },
+      {
+        "ondas": 1,
+        "porta": "Parar cedo, se o efeito for nulo",
+        "prob": 0.48873522607310216
+      },
+      {
+        "ondas": 2,
+        "porta": "Parar cedo, se o efeito for nulo",
+        "prob": 0.6212148720977584
+      },
+      {
+        "ondas": 3,
+        "porta": "Parar cedo, se o efeito for nulo",
+        "prob": 0.7147094110998794
+      },
+      {
+        "ondas": 4,
+        "porta": "Parar cedo, se o efeito for nulo",
+        "prob": 0.7838144092715249
+      },
+      {
+        "ondas": 5,
+        "porta": "Parar cedo, se o efeito for nulo",
+        "prob": 0.8357534682306609
+      },
+      {
+        "ondas": 6,
+        "porta": "Parar cedo, se o efeito for nulo",
+        "prob": 0.8750818095819907
+      },
+      {
+        "ondas": 7,
+        "porta": "Parar cedo, se o efeito for nulo",
+        "prob": 0.904966729930863
+      },
+      {
+        "ondas": 8,
+        "porta": "Parar cedo, se o efeito for nulo",
+        "prob": 0.927712947165668
+      },
+      {
+        "ondas": 9,
+        "porta": "Parar cedo, se o efeito for nulo",
+        "prob": 0.9450365072052594
+      },
+      {
+        "ondas": 10,
+        "porta": "Parar cedo, se o efeito for nulo",
+        "prob": 0.9582308438105993
+      },
+      {
+        "ondas": 11,
+        "porta": "Parar cedo, se o efeito for nulo",
+        "prob": 0.9682773511173256
+      },
+      {
+        "ondas": 12,
+        "porta": "Parar cedo, se o efeito for nulo",
+        "prob": 0.9759233353854312
+      },
+      {
+        "ondas": 1,
+        "porta": "Adotar por engano, se o efeito for nulo",
+        "prob": 0.19999999999999996
+      },
+      {
+        "ondas": 2,
+        "porta": "Adotar por engano, se o efeito for nulo",
+        "prob": 0.12501134478753384
+      },
+      {
+        "ondas": 3,
+        "porta": "Adotar por engano, se o efeito for nulo",
+        "prob": 0.0794446421513757
+      },
+      {
+        "ondas": 4,
+        "porta": "Adotar por engano, se o efeito for nulo",
+        "prob": 0.051893853176438576
+      },
+      {
+        "ondas": 5,
+        "porta": "Adotar por engano, se o efeito for nulo",
+        "prob": 0.03447288670937243
+      },
+      {
+        "ondas": 6,
+        "porta": "Adotar por engano, se o efeito for nulo",
+        "prob": 0.023165341205923173
+      },
+      {
+        "ondas": 7,
+        "porta": "Adotar por engano, se o efeito for nulo",
+        "prob": 0.015698538236785464
+      },
+      {
+        "ondas": 8,
+        "porta": "Adotar por engano, se o efeito for nulo",
+        "prob": 0.010707449641163325
+      },
+      {
+        "ondas": 9,
+        "porta": "Adotar por engano, se o efeito for nulo",
+        "prob": 0.007340731854150961
+      },
+      {
+        "ondas": 10,
+        "porta": "Adotar por engano, se o efeito for nulo",
+        "prob": 0.005053656238866
+      },
+      {
+        "ondas": 11,
+        "porta": "Adotar por engano, se o efeito for nulo",
+        "prob": 0.003491234734621096
+      },
+      {
+        "ondas": 12,
+        "porta": "Adotar por engano, se o efeito for nulo",
+        "prob": 0.002418945990352195
+      }
+    ],
+    "data-37393106e0989c370651b17f8c8873d1": [
+      {
+        "y": 0.8
+      }
+    ]
+  },
+  "height": 240,
+  "layer": [
+    {
+      "data": {
+        "name": "data-37393106e0989c370651b17f8c8873d1"
+      },
+      "encoding": {
+        "y": {
+          "field": "y",
+          "type": "quantitative"
+        }
+      },
+      "mark": {
+        "color": "#4A5A68",
+        "strokeDash": [
+          4,
+          3
+        ],
+        "type": "rule"
+      }
+    },
+    {
+      "data": {
+        "name": "data-140656aae6f9f976c6dbeee268dc4cda"
+      },
+      "encoding": {
+        "color": {
+          "field": "porta",
+          "legend": {
+            "columns": 2,
+            "labelLimit": 320,
+            "orient": "top",
+            "title": null
+          },
+          "scale": {
+            "domain": [
+              "Adotar, se o efeito for o esperado",
+              "Parar cedo, se o efeito for nulo",
+              "Adotar por engano, se o efeito for nulo"
+            ],
+            "range": [
+              "#00876A",
+              "#3A5BD9",
+              "#C43B15"
+            ]
+          },
+          "type": "nominal"
+        },
+        "x": {
+          "field": "ondas",
+          "scale": {
+            "domain": [
+              1,
+              12
+            ]
+          },
+          "title": "Ondas mensais do E1",
+          "type": "quantitative"
+        },
+        "y": {
+          "axis": {
+            "format": "%"
+          },
+          "field": "prob",
+          "scale": {
+            "domain": [
+              0,
+              1
+            ]
+          },
+          "title": "Probabilidade de o gate decidir",
+          "type": "quantitative"
+        }
+      },
+      "mark": {
+        "point": true,
+        "strokeWidth": 2.5,
+        "type": "line"
+      }
+    }
+  ],
+  "title": {
+    "subtitle": [
+      "Gate de valor esperado com horizonte fixo · linha tracejada: 80%"
+    ],
+    "text": "E1: quantas ondas até o teste do cupom decidir (corte 0,30)"
+  },
+  "width": 560
+}

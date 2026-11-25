@@ -1,0 +1,904 @@
+{
+  "fonte": "notebooks/17_politica_v2.py; politica_v2.matriz_payoff e criterios_decisao",
+  "unidade": "R$ por onda: lucro do cupom sobre o desafio na carteira operada (P1 fora do holdout)",
+  "acoes": [
+    {
+      "corte": 0.2,
+      "clientes": 845,
+      "pct_P1": 0.1564929693961952
+    },
+    {
+      "corte": 0.25,
+      "clientes": 461,
+      "pct_P1": 0.08552522746071133
+    },
+    {
+      "corte": 0.3,
+      "clientes": 294,
+      "pct_P1": 0.05475599669148056
+    },
+    {
+      "corte": 0.4,
+      "clientes": 182,
+      "pct_P1": 0.033085194375516956
+    }
+  ],
+  "estados": [
+    {
+      "resgate_r": 0.08222926267281105,
+      "phi": 0.25,
+      "du_rel": 0.0,
+      "origem_r": "½ clique [H]: nem todo clique resgata",
+      "origem_phi": "premissas.persistencia_phi pessimista [H]",
+      "origem_du": "limite do IC95% mais perto de zero (campanha.mensal_cupom_vs_desafio)",
+      "estado": "r baixo · φ 0,25 · Δu ≈ 0"
+    },
+    {
+      "resgate_r": 0.08222926267281105,
+      "phi": 0.25,
+      "du_rel": 0.14967165631149526,
+      "origem_r": "½ clique [H]: nem todo clique resgata",
+      "origem_phi": "premissas.persistencia_phi pessimista [H]",
+      "origem_du": "ponto (campanha.mensal_cupom_vs_desafio)",
+      "estado": "r baixo · φ 0,25 · Δu ponto"
+    },
+    {
+      "resgate_r": 0.08222926267281105,
+      "phi": 0.25,
+      "du_rel": 0.30009486958390996,
+      "origem_r": "½ clique [H]: nem todo clique resgata",
+      "origem_phi": "premissas.persistencia_phi pessimista [H]",
+      "origem_du": "limite do IC95% mais longe de zero (campanha.mensal_cupom_vs_desafio)",
+      "estado": "r baixo · φ 0,25 · Δu alto"
+    },
+    {
+      "resgate_r": 0.08222926267281105,
+      "phi": 0.5,
+      "du_rel": 0.0,
+      "origem_r": "½ clique [H]: nem todo clique resgata",
+      "origem_phi": "premissas.persistencia_phi base [H]",
+      "origem_du": "limite do IC95% mais perto de zero (campanha.mensal_cupom_vs_desafio)",
+      "estado": "r baixo · φ 0,5 · Δu ≈ 0"
+    },
+    {
+      "resgate_r": 0.08222926267281105,
+      "phi": 0.5,
+      "du_rel": 0.14967165631149526,
+      "origem_r": "½ clique [H]: nem todo clique resgata",
+      "origem_phi": "premissas.persistencia_phi base [H]",
+      "origem_du": "ponto (campanha.mensal_cupom_vs_desafio)",
+      "estado": "r baixo · φ 0,5 · Δu ponto"
+    },
+    {
+      "resgate_r": 0.08222926267281105,
+      "phi": 0.5,
+      "du_rel": 0.30009486958390996,
+      "origem_r": "½ clique [H]: nem todo clique resgata",
+      "origem_phi": "premissas.persistencia_phi base [H]",
+      "origem_du": "limite do IC95% mais longe de zero (campanha.mensal_cupom_vs_desafio)",
+      "estado": "r baixo · φ 0,5 · Δu alto"
+    },
+    {
+      "resgate_r": 0.08222926267281105,
+      "phi": 1.0,
+      "du_rel": 0.0,
+      "origem_r": "½ clique [H]: nem todo clique resgata",
+      "origem_phi": "premissas.persistencia_phi otimista [H]",
+      "origem_du": "limite do IC95% mais perto de zero (campanha.mensal_cupom_vs_desafio)",
+      "estado": "r baixo · φ 1 · Δu ≈ 0"
+    },
+    {
+      "resgate_r": 0.08222926267281105,
+      "phi": 1.0,
+      "du_rel": 0.14967165631149526,
+      "origem_r": "½ clique [H]: nem todo clique resgata",
+      "origem_phi": "premissas.persistencia_phi otimista [H]",
+      "origem_du": "ponto (campanha.mensal_cupom_vs_desafio)",
+      "estado": "r baixo · φ 1 · Δu ponto"
+    },
+    {
+      "resgate_r": 0.08222926267281105,
+      "phi": 1.0,
+      "du_rel": 0.30009486958390996,
+      "origem_r": "½ clique [H]: nem todo clique resgata",
+      "origem_phi": "premissas.persistencia_phi otimista [H]",
+      "origem_du": "limite do IC95% mais longe de zero (campanha.mensal_cupom_vs_desafio)",
+      "estado": "r baixo · φ 1 · Δu alto"
+    },
+    {
+      "resgate_r": 0.1644585253456221,
+      "phi": 0.25,
+      "du_rel": 0.0,
+      "origem_r": "clique observado (campanha.taxa_clique_cupom)",
+      "origem_phi": "premissas.persistencia_phi pessimista [H]",
+      "origem_du": "limite do IC95% mais perto de zero (campanha.mensal_cupom_vs_desafio)",
+      "estado": "r clique · φ 0,25 · Δu ≈ 0"
+    },
+    {
+      "resgate_r": 0.1644585253456221,
+      "phi": 0.25,
+      "du_rel": 0.14967165631149526,
+      "origem_r": "clique observado (campanha.taxa_clique_cupom)",
+      "origem_phi": "premissas.persistencia_phi pessimista [H]",
+      "origem_du": "ponto (campanha.mensal_cupom_vs_desafio)",
+      "estado": "r clique · φ 0,25 · Δu ponto"
+    },
+    {
+      "resgate_r": 0.1644585253456221,
+      "phi": 0.25,
+      "du_rel": 0.30009486958390996,
+      "origem_r": "clique observado (campanha.taxa_clique_cupom)",
+      "origem_phi": "premissas.persistencia_phi pessimista [H]",
+      "origem_du": "limite do IC95% mais longe de zero (campanha.mensal_cupom_vs_desafio)",
+      "estado": "r clique · φ 0,25 · Δu alto"
+    },
+    {
+      "resgate_r": 0.1644585253456221,
+      "phi": 0.5,
+      "du_rel": 0.0,
+      "origem_r": "clique observado (campanha.taxa_clique_cupom)",
+      "origem_phi": "premissas.persistencia_phi base [H]",
+      "origem_du": "limite do IC95% mais perto de zero (campanha.mensal_cupom_vs_desafio)",
+      "estado": "r clique · φ 0,5 · Δu ≈ 0"
+    },
+    {
+      "resgate_r": 0.1644585253456221,
+      "phi": 0.5,
+      "du_rel": 0.14967165631149526,
+      "origem_r": "clique observado (campanha.taxa_clique_cupom)",
+      "origem_phi": "premissas.persistencia_phi base [H]",
+      "origem_du": "ponto (campanha.mensal_cupom_vs_desafio)",
+      "estado": "r clique · φ 0,5 · Δu ponto"
+    },
+    {
+      "resgate_r": 0.1644585253456221,
+      "phi": 0.5,
+      "du_rel": 0.30009486958390996,
+      "origem_r": "clique observado (campanha.taxa_clique_cupom)",
+      "origem_phi": "premissas.persistencia_phi base [H]",
+      "origem_du": "limite do IC95% mais longe de zero (campanha.mensal_cupom_vs_desafio)",
+      "estado": "r clique · φ 0,5 · Δu alto"
+    },
+    {
+      "resgate_r": 0.1644585253456221,
+      "phi": 1.0,
+      "du_rel": 0.0,
+      "origem_r": "clique observado (campanha.taxa_clique_cupom)",
+      "origem_phi": "premissas.persistencia_phi otimista [H]",
+      "origem_du": "limite do IC95% mais perto de zero (campanha.mensal_cupom_vs_desafio)",
+      "estado": "r clique · φ 1 · Δu ≈ 0"
+    },
+    {
+      "resgate_r": 0.1644585253456221,
+      "phi": 1.0,
+      "du_rel": 0.14967165631149526,
+      "origem_r": "clique observado (campanha.taxa_clique_cupom)",
+      "origem_phi": "premissas.persistencia_phi otimista [H]",
+      "origem_du": "ponto (campanha.mensal_cupom_vs_desafio)",
+      "estado": "r clique · φ 1 · Δu ponto"
+    },
+    {
+      "resgate_r": 0.1644585253456221,
+      "phi": 1.0,
+      "du_rel": 0.30009486958390996,
+      "origem_r": "clique observado (campanha.taxa_clique_cupom)",
+      "origem_phi": "premissas.persistencia_phi otimista [H]",
+      "origem_du": "limite do IC95% mais longe de zero (campanha.mensal_cupom_vs_desafio)",
+      "estado": "r clique · φ 1 · Δu alto"
+    },
+    {
+      "resgate_r": 0.3289170506912442,
+      "phi": 0.25,
+      "du_rel": 0.0,
+      "origem_r": "2 × clique [H] (premissas.resgate_r pessimista)",
+      "origem_phi": "premissas.persistencia_phi pessimista [H]",
+      "origem_du": "limite do IC95% mais perto de zero (campanha.mensal_cupom_vs_desafio)",
+      "estado": "r alto · φ 0,25 · Δu ≈ 0"
+    },
+    {
+      "resgate_r": 0.3289170506912442,
+      "phi": 0.25,
+      "du_rel": 0.14967165631149526,
+      "origem_r": "2 × clique [H] (premissas.resgate_r pessimista)",
+      "origem_phi": "premissas.persistencia_phi pessimista [H]",
+      "origem_du": "ponto (campanha.mensal_cupom_vs_desafio)",
+      "estado": "r alto · φ 0,25 · Δu ponto"
+    },
+    {
+      "resgate_r": 0.3289170506912442,
+      "phi": 0.25,
+      "du_rel": 0.30009486958390996,
+      "origem_r": "2 × clique [H] (premissas.resgate_r pessimista)",
+      "origem_phi": "premissas.persistencia_phi pessimista [H]",
+      "origem_du": "limite do IC95% mais longe de zero (campanha.mensal_cupom_vs_desafio)",
+      "estado": "r alto · φ 0,25 · Δu alto"
+    },
+    {
+      "resgate_r": 0.3289170506912442,
+      "phi": 0.5,
+      "du_rel": 0.0,
+      "origem_r": "2 × clique [H] (premissas.resgate_r pessimista)",
+      "origem_phi": "premissas.persistencia_phi base [H]",
+      "origem_du": "limite do IC95% mais perto de zero (campanha.mensal_cupom_vs_desafio)",
+      "estado": "r alto · φ 0,5 · Δu ≈ 0"
+    },
+    {
+      "resgate_r": 0.3289170506912442,
+      "phi": 0.5,
+      "du_rel": 0.14967165631149526,
+      "origem_r": "2 × clique [H] (premissas.resgate_r pessimista)",
+      "origem_phi": "premissas.persistencia_phi base [H]",
+      "origem_du": "ponto (campanha.mensal_cupom_vs_desafio)",
+      "estado": "r alto · φ 0,5 · Δu ponto"
+    },
+    {
+      "resgate_r": 0.3289170506912442,
+      "phi": 0.5,
+      "du_rel": 0.30009486958390996,
+      "origem_r": "2 × clique [H] (premissas.resgate_r pessimista)",
+      "origem_phi": "premissas.persistencia_phi base [H]",
+      "origem_du": "limite do IC95% mais longe de zero (campanha.mensal_cupom_vs_desafio)",
+      "estado": "r alto · φ 0,5 · Δu alto"
+    },
+    {
+      "resgate_r": 0.3289170506912442,
+      "phi": 1.0,
+      "du_rel": 0.0,
+      "origem_r": "2 × clique [H] (premissas.resgate_r pessimista)",
+      "origem_phi": "premissas.persistencia_phi otimista [H]",
+      "origem_du": "limite do IC95% mais perto de zero (campanha.mensal_cupom_vs_desafio)",
+      "estado": "r alto · φ 1 · Δu ≈ 0"
+    },
+    {
+      "resgate_r": 0.3289170506912442,
+      "phi": 1.0,
+      "du_rel": 0.14967165631149526,
+      "origem_r": "2 × clique [H] (premissas.resgate_r pessimista)",
+      "origem_phi": "premissas.persistencia_phi otimista [H]",
+      "origem_du": "ponto (campanha.mensal_cupom_vs_desafio)",
+      "estado": "r alto · φ 1 · Δu ponto"
+    },
+    {
+      "resgate_r": 0.3289170506912442,
+      "phi": 1.0,
+      "du_rel": 0.30009486958390996,
+      "origem_r": "2 × clique [H] (premissas.resgate_r pessimista)",
+      "origem_phi": "premissas.persistencia_phi otimista [H]",
+      "origem_du": "limite do IC95% mais longe de zero (campanha.mensal_cupom_vs_desafio)",
+      "estado": "r alto · φ 1 · Δu alto"
+    }
+  ],
+  "matriz": [
+    {
+      "corte": 0.2,
+      "estado": "r baixo · φ 0,25 · Δu ≈ 0",
+      "payoff_brl": -2495.1606350806446
+    },
+    {
+      "corte": 0.2,
+      "estado": "r baixo · φ 0,25 · Δu ponto",
+      "payoff_brl": 116.68040236031175
+    },
+    {
+      "corte": 0.2,
+      "estado": "r baixo · φ 0,25 · Δu alto",
+      "payoff_brl": 2741.6364634528977
+    },
+    {
+      "corte": 0.2,
+      "estado": "r baixo · φ 0,5 · Δu ≈ 0",
+      "payoff_brl": -2495.1606350806446
+    },
+    {
+      "corte": 0.2,
+      "estado": "r baixo · φ 0,5 · Δu ponto",
+      "payoff_brl": 2728.521439801268
+    },
+    {
+      "corte": 0.2,
+      "estado": "r baixo · φ 0,5 · Δu alto",
+      "payoff_brl": 7978.43356198644
+    },
+    {
+      "corte": 0.2,
+      "estado": "r baixo · φ 1 · Δu ≈ 0",
+      "payoff_brl": -2495.1606350806446
+    },
+    {
+      "corte": 0.2,
+      "estado": "r baixo · φ 1 · Δu ponto",
+      "payoff_brl": 7952.20351468318
+    },
+    {
+      "corte": 0.2,
+      "estado": "r baixo · φ 1 · Δu alto",
+      "payoff_brl": 18452.027759053526
+    },
+    {
+      "corte": 0.2,
+      "estado": "r clique · φ 0,25 · Δu ≈ 0",
+      "payoff_brl": -4990.321270161289
+    },
+    {
+      "corte": 0.2,
+      "estado": "r clique · φ 0,25 · Δu ponto",
+      "payoff_brl": -2378.480232720333
+    },
+    {
+      "corte": 0.2,
+      "estado": "r clique · φ 0,25 · Δu alto",
+      "payoff_brl": 246.4758283722531
+    },
+    {
+      "corte": 0.2,
+      "estado": "r clique · φ 0,5 · Δu ≈ 0",
+      "payoff_brl": -4990.321270161289
+    },
+    {
+      "corte": 0.2,
+      "estado": "r clique · φ 0,5 · Δu ponto",
+      "payoff_brl": 233.3608047206235
+    },
+    {
+      "corte": 0.2,
+      "estado": "r clique · φ 0,5 · Δu alto",
+      "payoff_brl": 5483.272926905795
+    },
+    {
+      "corte": 0.2,
+      "estado": "r clique · φ 1 · Δu ≈ 0",
+      "payoff_brl": -4990.321270161289
+    },
+    {
+      "corte": 0.2,
+      "estado": "r clique · φ 1 · Δu ponto",
+      "payoff_brl": 5457.042879602536
+    },
+    {
+      "corte": 0.2,
+      "estado": "r clique · φ 1 · Δu alto",
+      "payoff_brl": 15956.86712397288
+    },
+    {
+      "corte": 0.2,
+      "estado": "r alto · φ 0,25 · Δu ≈ 0",
+      "payoff_brl": -9980.642540322578
+    },
+    {
+      "corte": 0.2,
+      "estado": "r alto · φ 0,25 · Δu ponto",
+      "payoff_brl": -7368.801502881623
+    },
+    {
+      "corte": 0.2,
+      "estado": "r alto · φ 0,25 · Δu alto",
+      "payoff_brl": -4743.845441789036
+    },
+    {
+      "corte": 0.2,
+      "estado": "r alto · φ 0,5 · Δu ≈ 0",
+      "payoff_brl": -9980.642540322578
+    },
+    {
+      "corte": 0.2,
+      "estado": "r alto · φ 0,5 · Δu ponto",
+      "payoff_brl": -4756.960465440666
+    },
+    {
+      "corte": 0.2,
+      "estado": "r alto · φ 0,5 · Δu alto",
+      "payoff_brl": 492.9516567445062
+    },
+    {
+      "corte": 0.2,
+      "estado": "r alto · φ 1 · Δu ≈ 0",
+      "payoff_brl": -9980.642540322578
+    },
+    {
+      "corte": 0.2,
+      "estado": "r alto · φ 1 · Δu ponto",
+      "payoff_brl": 466.721609441247
+    },
+    {
+      "corte": 0.2,
+      "estado": "r alto · φ 1 · Δu alto",
+      "payoff_brl": 10966.54585381159
+    },
+    {
+      "corte": 0.25,
+      "estado": "r baixo · φ 0,25 · Δu ≈ 0",
+      "payoff_brl": -1361.265151209677
+    },
+    {
+      "corte": 0.25,
+      "estado": "r baixo · φ 0,25 · Δu ponto",
+      "payoff_brl": 398.14455300667964
+    },
+    {
+      "corte": 0.25,
+      "estado": "r baixo · φ 0,25 · Δu alto",
+      "payoff_brl": 2166.3889066342854
+    },
+    {
+      "corte": 0.25,
+      "estado": "r baixo · φ 0,5 · Δu ≈ 0",
+      "payoff_brl": -1361.265151209677
+    },
+    {
+      "corte": 0.25,
+      "estado": "r baixo · φ 0,5 · Δu ponto",
+      "payoff_brl": 2157.554257223036
+    },
+    {
+      "corte": 0.25,
+      "estado": "r baixo · φ 0,5 · Δu alto",
+      "payoff_brl": 5694.042964478248
+    },
+    {
+      "corte": 0.25,
+      "estado": "r baixo · φ 1 · Δu ≈ 0",
+      "payoff_brl": -1361.265151209677
+    },
+    {
+      "corte": 0.25,
+      "estado": "r baixo · φ 1 · Δu ponto",
+      "payoff_brl": 5676.373665655749
+    },
+    {
+      "corte": 0.25,
+      "estado": "r baixo · φ 1 · Δu alto",
+      "payoff_brl": 12749.351080166174
+    },
+    {
+      "corte": 0.25,
+      "estado": "r clique · φ 0,25 · Δu ≈ 0",
+      "payoff_brl": -2722.530302419354
+    },
+    {
+      "corte": 0.25,
+      "estado": "r clique · φ 0,25 · Δu ponto",
+      "payoff_brl": -963.1205982029974
+    },
+    {
+      "corte": 0.25,
+      "estado": "r clique · φ 0,25 · Δu alto",
+      "payoff_brl": 805.1237554246086
+    },
+    {
+      "corte": 0.25,
+      "estado": "r clique · φ 0,5 · Δu ≈ 0",
+      "payoff_brl": -2722.530302419354
+    },
+    {
+      "corte": 0.25,
+      "estado": "r clique · φ 0,5 · Δu ponto",
+      "payoff_brl": 796.2891060133593
+    },
+    {
+      "corte": 0.25,
+      "estado": "r clique · φ 0,5 · Δu alto",
+      "payoff_brl": 4332.777813268571
+    },
+    {
+      "corte": 0.25,
+      "estado": "r clique · φ 1 · Δu ≈ 0",
+      "payoff_brl": -2722.530302419354
+    },
+    {
+      "corte": 0.25,
+      "estado": "r clique · φ 1 · Δu ponto",
+      "payoff_brl": 4315.108514446072
+    },
+    {
+      "corte": 0.25,
+      "estado": "r clique · φ 1 · Δu alto",
+      "payoff_brl": 11388.085928956496
+    },
+    {
+      "corte": 0.25,
+      "estado": "r alto · φ 0,25 · Δu ≈ 0",
+      "payoff_brl": -5445.060604838708
+    },
+    {
+      "corte": 0.25,
+      "estado": "r alto · φ 0,25 · Δu ponto",
+      "payoff_brl": -3685.6509006223514
+    },
+    {
+      "corte": 0.25,
+      "estado": "r alto · φ 0,25 · Δu alto",
+      "payoff_brl": -1917.4065469947454
+    },
+    {
+      "corte": 0.25,
+      "estado": "r alto · φ 0,5 · Δu ≈ 0",
+      "payoff_brl": -5445.060604838708
+    },
+    {
+      "corte": 0.25,
+      "estado": "r alto · φ 0,5 · Δu ponto",
+      "payoff_brl": -1926.2411964059947
+    },
+    {
+      "corte": 0.25,
+      "estado": "r alto · φ 0,5 · Δu alto",
+      "payoff_brl": 1610.2475108492172
+    },
+    {
+      "corte": 0.25,
+      "estado": "r alto · φ 1 · Δu ≈ 0",
+      "payoff_brl": -5445.060604838708
+    },
+    {
+      "corte": 0.25,
+      "estado": "r alto · φ 1 · Δu ponto",
+      "payoff_brl": 1592.5782120267186
+    },
+    {
+      "corte": 0.25,
+      "estado": "r alto · φ 1 · Δu alto",
+      "payoff_brl": 8665.555626537142
+    },
+    {
+      "corte": 0.3,
+      "estado": "r baixo · φ 0,25 · Δu ≈ 0",
+      "payoff_brl": -868.1387298387095
+    },
+    {
+      "corte": 0.3,
+      "estado": "r baixo · φ 0,25 · Δu ponto",
+      "payoff_brl": 445.8152008423157
+    },
+    {
+      "corte": 0.3,
+      "estado": "r baixo · φ 0,25 · Δu alto",
+      "payoff_brl": 1766.3669820934956
+    },
+    {
+      "corte": 0.3,
+      "estado": "r baixo · φ 0,5 · Δu ≈ 0",
+      "payoff_brl": -868.1387298387095
+    },
+    {
+      "corte": 0.3,
+      "estado": "r baixo · φ 0,5 · Δu ponto",
+      "payoff_brl": 1759.769131523341
+    },
+    {
+      "corte": 0.3,
+      "estado": "r baixo · φ 0,5 · Δu alto",
+      "payoff_brl": 4400.8726940257
+    },
+    {
+      "corte": 0.3,
+      "estado": "r baixo · φ 1 · Δu ≈ 0",
+      "payoff_brl": -868.1387298387095
+    },
+    {
+      "corte": 0.3,
+      "estado": "r baixo · φ 1 · Δu ponto",
+      "payoff_brl": 4387.676992885391
+    },
+    {
+      "corte": 0.3,
+      "estado": "r baixo · φ 1 · Δu alto",
+      "payoff_brl": 9669.884117890111
+    },
+    {
+      "corte": 0.3,
+      "estado": "r clique · φ 0,25 · Δu ≈ 0",
+      "payoff_brl": -1736.277459677419
+    },
+    {
+      "corte": 0.3,
+      "estado": "r clique · φ 0,25 · Δu ponto",
+      "payoff_brl": -422.32352899639386
+    },
+    {
+      "corte": 0.3,
+      "estado": "r clique · φ 0,25 · Δu alto",
+      "payoff_brl": 898.228252254786
+    },
+    {
+      "corte": 0.3,
+      "estado": "r clique · φ 0,5 · Δu ≈ 0",
+      "payoff_brl": -1736.277459677419
+    },
+    {
+      "corte": 0.3,
+      "estado": "r clique · φ 0,5 · Δu ponto",
+      "payoff_brl": 891.6304016846314
+    },
+    {
+      "corte": 0.3,
+      "estado": "r clique · φ 0,5 · Δu alto",
+      "payoff_brl": 3532.733964186991
+    },
+    {
+      "corte": 0.3,
+      "estado": "r clique · φ 1 · Δu ≈ 0",
+      "payoff_brl": -1736.277459677419
+    },
+    {
+      "corte": 0.3,
+      "estado": "r clique · φ 1 · Δu ponto",
+      "payoff_brl": 3519.538263046682
+    },
+    {
+      "corte": 0.3,
+      "estado": "r clique · φ 1 · Δu alto",
+      "payoff_brl": 8801.7453880514
+    },
+    {
+      "corte": 0.3,
+      "estado": "r alto · φ 0,25 · Δu ≈ 0",
+      "payoff_brl": -3472.554919354838
+    },
+    {
+      "corte": 0.3,
+      "estado": "r alto · φ 0,25 · Δu ponto",
+      "payoff_brl": -2158.600988673813
+    },
+    {
+      "corte": 0.3,
+      "estado": "r alto · φ 0,25 · Δu alto",
+      "payoff_brl": -838.0492074226331
+    },
+    {
+      "corte": 0.3,
+      "estado": "r alto · φ 0,5 · Δu ≈ 0",
+      "payoff_brl": -3472.554919354838
+    },
+    {
+      "corte": 0.3,
+      "estado": "r alto · φ 0,5 · Δu ponto",
+      "payoff_brl": -844.6470579927877
+    },
+    {
+      "corte": 0.3,
+      "estado": "r alto · φ 0,5 · Δu alto",
+      "payoff_brl": 1796.456504509572
+    },
+    {
+      "corte": 0.3,
+      "estado": "r alto · φ 1 · Δu ≈ 0",
+      "payoff_brl": -3472.554919354838
+    },
+    {
+      "corte": 0.3,
+      "estado": "r alto · φ 1 · Δu ponto",
+      "payoff_brl": 1783.2608033692627
+    },
+    {
+      "corte": 0.3,
+      "estado": "r alto · φ 1 · Δu alto",
+      "payoff_brl": 7065.467928373982
+    },
+    {
+      "corte": 0.4,
+      "estado": "r baixo · φ 0,25 · Δu ≈ 0",
+      "payoff_brl": -537.4192137096773
+    },
+    {
+      "corte": 0.4,
+      "estado": "r baixo · φ 0,25 · Δu ponto",
+      "payoff_brl": 396.51889886558376
+    },
+    {
+      "corte": 0.4,
+      "estado": "r baixo · φ 0,25 · Δu alto",
+      "payoff_brl": 1335.1466614846252
+    },
+    {
+      "corte": 0.4,
+      "estado": "r baixo · φ 0,5 · Δu ≈ 0",
+      "payoff_brl": -537.4192137096773
+    },
+    {
+      "corte": 0.4,
+      "estado": "r baixo · φ 0,5 · Δu ponto",
+      "payoff_brl": 1330.4570114408448
+    },
+    {
+      "corte": 0.4,
+      "estado": "r baixo · φ 0,5 · Δu alto",
+      "payoff_brl": 3207.712536678928
+    },
+    {
+      "corte": 0.4,
+      "estado": "r baixo · φ 1 · Δu ≈ 0",
+      "payoff_brl": -537.4192137096773
+    },
+    {
+      "corte": 0.4,
+      "estado": "r baixo · φ 1 · Δu ponto",
+      "payoff_brl": 3198.3332365913666
+    },
+    {
+      "corte": 0.4,
+      "estado": "r baixo · φ 1 · Δu alto",
+      "payoff_brl": 6952.844287067533
+    },
+    {
+      "corte": 0.4,
+      "estado": "r clique · φ 0,25 · Δu ≈ 0",
+      "payoff_brl": -1074.8384274193545
+    },
+    {
+      "corte": 0.4,
+      "estado": "r clique · φ 0,25 · Δu ponto",
+      "payoff_brl": -140.9003148440935
+    },
+    {
+      "corte": 0.4,
+      "estado": "r clique · φ 0,25 · Δu alto",
+      "payoff_brl": 797.7274477749479
+    },
+    {
+      "corte": 0.4,
+      "estado": "r clique · φ 0,5 · Δu ≈ 0",
+      "payoff_brl": -1074.8384274193545
+    },
+    {
+      "corte": 0.4,
+      "estado": "r clique · φ 0,5 · Δu ponto",
+      "payoff_brl": 793.0377977311675
+    },
+    {
+      "corte": 0.4,
+      "estado": "r clique · φ 0,5 · Δu alto",
+      "payoff_brl": 2670.2933229692503
+    },
+    {
+      "corte": 0.4,
+      "estado": "r clique · φ 1 · Δu ≈ 0",
+      "payoff_brl": -1074.8384274193545
+    },
+    {
+      "corte": 0.4,
+      "estado": "r clique · φ 1 · Δu ponto",
+      "payoff_brl": 2660.9140228816896
+    },
+    {
+      "corte": 0.4,
+      "estado": "r clique · φ 1 · Δu alto",
+      "payoff_brl": 6415.425073357856
+    },
+    {
+      "corte": 0.4,
+      "estado": "r alto · φ 0,25 · Δu ≈ 0",
+      "payoff_brl": -2149.676854838709
+    },
+    {
+      "corte": 0.4,
+      "estado": "r alto · φ 0,25 · Δu ponto",
+      "payoff_brl": -1215.7387422634479
+    },
+    {
+      "corte": 0.4,
+      "estado": "r alto · φ 0,25 · Δu alto",
+      "payoff_brl": -277.1109796444066
+    },
+    {
+      "corte": 0.4,
+      "estado": "r alto · φ 0,5 · Δu ≈ 0",
+      "payoff_brl": -2149.676854838709
+    },
+    {
+      "corte": 0.4,
+      "estado": "r alto · φ 0,5 · Δu ponto",
+      "payoff_brl": -281.800629688187
+    },
+    {
+      "corte": 0.4,
+      "estado": "r alto · φ 0,5 · Δu alto",
+      "payoff_brl": 1595.4548955498958
+    },
+    {
+      "corte": 0.4,
+      "estado": "r alto · φ 1 · Δu ≈ 0",
+      "payoff_brl": -2149.676854838709
+    },
+    {
+      "corte": 0.4,
+      "estado": "r alto · φ 1 · Δu ponto",
+      "payoff_brl": 1586.075595462335
+    },
+    {
+      "corte": 0.4,
+      "estado": "r alto · φ 1 · Δu alto",
+      "payoff_brl": 5340.586645938501
+    }
+  ],
+  "criterios": {
+    "maximin": {
+      "escolha": 0.4,
+      "valor": -2149.676854838709,
+      "valores_por_corte": {
+        "0.2": -9980.642540322578,
+        "0.25": -5445.060604838708,
+        "0.3": -3472.554919354838,
+        "0.4": -2149.676854838709
+      }
+    },
+    "laplace": {
+      "escolha": 0.3,
+      "valor": 1045.3671301866345,
+      "valores_por_corte": {
+        "0.2": 282.4548461253282,
+        "0.25": 935.8753510021129,
+        "0.3": 1045.3671301866345,
+        "0.4": 928.8582696093025
+      }
+    },
+    "maximax": {
+      "escolha": 0.2,
+      "valor": 18452.027759053526,
+      "valores_por_corte": {
+        "0.2": 18452.027759053526,
+        "0.25": 12749.351080166174,
+        "0.3": 9669.884117890111,
+        "0.4": 6952.844287067533
+      }
+    },
+    "minimax_regret": {
+      "escolha": 0.25,
+      "valor": 5702.676678887352,
+      "valores_por_corte": {
+        "0.2": 7830.9656854838695,
+        "0.25": 5702.676678887352,
+        "0.3": 8782.143641163415,
+        "0.4": 11499.183471985994
+      }
+    }
+  },
+  "regret_max_por_corte": {
+    "0.2": 7830.9656854838695,
+    "0.25": 5702.676678887352,
+    "0.3": 8782.143641163415,
+    "0.4": 11499.183471985994
+  },
+  "com_sem_cupom": {
+    "escolha": {
+      "maximin": "sem cupom",
+      "laplace": 0.3,
+      "maximax": 0.2,
+      "minimax_regret": 0.25
+    },
+    "valores": {
+      "maximin": {
+        "sem cupom": 0.0,
+        "0.2": -9980.642540322578,
+        "0.25": -5445.060604838708,
+        "0.3": -3472.554919354838,
+        "0.4": -2149.676854838709
+      },
+      "laplace": {
+        "sem cupom": 0.0,
+        "0.2": 282.4548461253282,
+        "0.25": 935.8753510021129,
+        "0.3": 1045.3671301866345,
+        "0.4": 928.8582696093025
+      },
+      "maximax": {
+        "sem cupom": 0.0,
+        "0.2": 18452.027759053526,
+        "0.25": 12749.351080166174,
+        "0.3": 9669.884117890111,
+        "0.4": 6952.844287067533
+      },
+      "minimax_regret": {
+        "sem cupom": 18452.027759053526,
+        "0.2": 9980.642540322578,
+        "0.25": 5702.676678887352,
+        "0.3": 8782.143641163415,
+        "0.4": 11499.183471985994
+      }
+    }
+  },
+  "recomendacao": {
+    "corte": 0.3,
+    "texto": "Corte 0,30 (t* da fórmula). Laplace escolhe 0,30 e o minimax regret escolhe 0,25; Maximin (0,40) e Maximax (0,20) ficam nas pontas, como esperado. Com a ação 'sem cupom' na mesa, o Maximin escolhe sem cupom: no estado em que o cupom não acrescenta nada (Δu ≈ 0), todo cupom é prejuízo. Por isso o cupom acima de t* entra como teste (E1, 50/50) e não em escala; o arrependimento máximo de operar em 0,30 é R$ 8.782 por onda, pequeno contra os R$ 16.718 que a ingênua destrói."
+  },
+  "figura": "outputs/figures/17_payoff.svg"
+}

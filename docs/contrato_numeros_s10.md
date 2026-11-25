@@ -1,0 +1,222 @@
+# Contrato de números da S10 · núcleo de decisão v2 (tarefa 1.1a)
+
+> Versão 1 · 24/11/2026 · dono: cientista de dados (1.1a). Gravado por `notebooks/17_politica_v2.py` em
+> `outputs/results.json` (via `outputs/results/<seção>.json` + `viz.merge_results`). Conta em `src/vitaliza/politica_v2.py`
+> e `src/vitaliza/roi.py` (bloco "v2"). Teste: `tests/test_politica_v2.py::test_contrato_chaves` confere que toda chave
+> do bloco `chaves-obrigatorias` abaixo existe no `results.json`.
+
+## Regras do contrato
+1. **Nenhum consumidor digita número.** Board Deck, Plano de Intervenção, Excel (C2), app e model card leem estas chaves.
+   Texto pronto com número (ex.: `threshold.frase_precisao_recall`) também é gerado pelo notebook.
+2. **Unidades.** R$ sem centavos nos textos; frações em 0–1 (o consumidor formata em %); "p.p." = fração × 100.
+   "Por onda" = 1 mês de contato, desfecho em 60 dias, valor em 12 meses (convenção da v1).
+3. **Origem.** Toda premissa tem `fonte`; hipótese leva `[H]`. Toda estimativa com incerteza traz `*_ic` (IC95% salvo
+   indicação: `ic90` quando for faixa de simulação).
+4. **Versão dos números.** Base = enunciado + dados (14.753 pagantes; CAC R$ 118). "Case v2" (A7) só em
+   `roi_v2.sensibilidade_v2`.
+5. **v1 continua gravada** (`politica`, `experimentos`, `roi`) para rastrear "mudanças desde o Artefato 1"; os
+   entregáveis da S10 usam as seções v2 abaixo.
+
+## Definições (uma vez)
+| Termo | Definição | Chave |
+|---|---|---|
+| **LTV (12 meses)** | Valor de um assinante em 12 meses, líquido da taxa do canal e do custo de servir (R$ 4,20/mês), sem desconto temporal. Mensal: margem × Σ_{t<12}(1 − k)^t, k = churn mensal do retido. Anual: margem do ciclo × (1 − religamento). | `threshold.ltv` |
+| **Valor de reter (V)** | Valor de UMA saída evitada = φ × LTV (φ = fração do efeito de 51 dias que vira retenção real, [H]). | `threshold.valor_reter` |
+| **Ganho do contato** | u × p × V − custo (u = uplift relativo do estrato na campanha de 10/08; p = score calibrado; "p em nível" [H]). Só conta quem fica POR CAUSA do contato. | `politica_v2.regra.ganho` |
+| **p\*_cob** | Break-even da cobertura: (e-mail + push + fadiga [H]) ÷ (u × V). | `threshold.cobertura.p_star_*` |
+| **t\*** | Break-even do cupom: r × R$ 35,91 ÷ (Δu relativo extra do cupom sobre o desafio × V). Fórmula, não argmax. | `threshold.cupom.t_star_formula` |
+| **Percentil no público** | Operação do corte: o topo X% do P1 por score (robusto a deriva de calibração). | `threshold.cupom.pct_P1` |
+| **Perda por FN bruta (Aula 7)** | N × churn × (1 − recall) × LTV = Σp (carteira) × (1 − recall da dobra) × LTV médio. | `threshold.tabela_cortes[*].perda_fn_bruta_brl` |
+| **Perda por FN líquida** | Bruta × uplift × φ: a parte que o contato teria salvo (cobertura: u; cupom: Δu extra). | `threshold.tabela_cortes[*].perda_fn_liquida_brl` |
+| **Lucro da onda** | Benefício incremental − e-mail − WhatsApp − CS − cupom − IA − fadiga [H]. | `roi_v2.onda.lucro_onda_brl` |
+| **ROI** | Lucro da onda ÷ custo total da mesma onda (caixa + IA + fadiga). Uma base só. | `roi_v2.onda.roi_lucro_sobre_custo_total` |
+| **Custo por retido incremental** | Custo de caixa da onda ÷ retidos persistentes (saídas evitadas × φ). KPI contra o CAC. | `roi_v2.onda.custo_por_retido_caixa_brl` |
+| **Dobra de validação** | Hoje: arena = controle da coorte de 31/07, peso IPW (a mesma onde o Platt foi ajustado; ver ressalva). A 1.1b acrescenta 01/05, 01/06 e 01/08. | `threshold.cupom.validacao_arena` |
+
+## Chaves por seção (o que cada consumidor usa)
+
+### `threshold` · cortes, break-evens e preço do erro
+| Chave | Definição | Unidade | Consumidores |
+|---|---|---|---|
+| `threshold.ltv.mensal_mix_brl`, `.mensal_por_canal_brl.<canal>`, `.anual_mix_brl`, `.formula` | LTV de 12 meses (sem φ) | R$ | Deck s5, Plano, Excel, vídeos |
+| `threshold.valor_reter.P1_mix_brl`, `.P2_mix_brl`, `.phi` | V = φ × LTV | R$ | Excel, Plano |
+| `threshold.cobertura.p_star_P1`, `.p_star_P2` | break-even de cobertura | fração | Deck s4, Plano, model card |
+| `threshold.cobertura.custo_falso_positivo_brl`, `.custo_falso_negativo_P1_brl` | preço do erro na cobertura | R$/cliente | Deck s4 (frase) |
+| `threshold.cobertura.clientes_mes`, `.pct_ativos`, `.precisao`, `.recall` | volume e métricas da cobertura | n; fração | Deck s4, app |
+| `threshold.cupom.t_star_formula`, `.t_star_por_canal.<canal>` | t* pela fórmula (mix e por canal) | score | Deck s4, Plano, Excel, app |
+| `threshold.cupom.t_operacional` | corte em uso (t* arredondado) | score | todos |
+| `threshold.cupom.faixa.lo`, `.faixa.hi`, `.faixa.criterio` | faixa de cortes com lucro ≥ 90% do máximo | score | Deck s4, model card |
+| `threshold.cupom.pct_P1`, `.pct_ativos`, `.clientes_mes` | % do P1 e da base acima de t*; clientes fora do holdout | fração; n | Deck s4, app |
+| `threshold.cupom.custo_falso_positivo_brl`, `.ganho_extra_acerto_brl`, `.precisao_break_even` | preço do erro no cupom | R$; fração | Deck s4 (frase), model card |
+| `threshold.cupom.validacao_arena.precisao`, `.precisao_ic`, `.passa` | precisão observada acima de t* vs break-even | fração | model card, Deck s6 |
+| `threshold.cupom.lucro_no_t_star_brl`, `.lucro_maximo_brl`, `.curva` | curva chata do cupom (carteira, esperado) | R$/onda | Deck anexo, app (slider) |
+| `threshold.canais.whatsapp.*`, `threshold.canais.cs.*` | precisão do top-N com IC; break-even de precisão; uplift mínimo | fração | Plano, Deck s4 |
+| `threshold.tabela_cortes` | tabela única por corte (camada, score, clientes/mês, % ativos, precisão, recall, custo, perda FN bruta e líquida, risco) | linhas | Deck s4, Plano, app, model card |
+| `threshold.matriz_confusao_t_star` | matriz de confusão em R$ no t* (VP/FP/FN/VN: n, R$/cliente, R$ total) | n; R$ | model card, app, Deck anexo |
+| `threshold.frase_precisao_recall` | frase do grupo (texto com números) | texto | Deck s4, model card |
+
+### `politica_v2` · a regra por cliente e o valor do modelo
+| Chave | Definição | Unidade | Consumidores |
+|---|---|---|---|
+| `politica_v2.regra.*` | regra em texto (cobertura, cupom, canais, quem fica de fora, ganho) | texto | Plano, app |
+| `politica_v2.carteira.resumo.*` | contagens por ação, cobertura, E1/E2/E3, holdout, cupons, WhatsApp, CS, orçamento | n; R$ | Deck s4–s5, app, Excel |
+| `politica_v2.carteira.arquivo` | `outputs/cache/carteira_v2_30_09.parquet` (1 linha por cliente) | caminho | app, 1.1b |
+| `politica_v2.quem_fica_de_fora.*` | holdout, não perturbe, P1 parado, R, abaixo de p*_cob | n | Deck s4 ("quem fica de fora") |
+| `politica_v2.comparacao.carteira.*` | lucro P1 só-estrato × ingênua (cupom a todo o mensal) × v2, diferenças e IC90 (incerteza dos uplifts) | R$/onda | Deck s3–s4, Plano |
+| `politica_v2.comparacao.arena.*` | as mesmas três políticas realizadas na dobra, IC95% (linhas + uplifts) | R$/onda | model card, Deck anexo |
+| `politica_v2.comparacao.orcamento_ingenua.*` | reserva e gasto esperado da ingênua contra R$ 40 mil | R$ | Deck s3 |
+| `politica_v2.onde_o_modelo_paga.*` | contato escasso (10%): π × só estrato (da v1, `politica.onde_o_modelo_paga`) | R$/onda | Deck s4 |
+| `politica_v2.tese` | "o modelo evita prejuízo" com os números | texto | Deck s1/s4 |
+
+### `payoff` · decisão sob incerteza (Aula 7)
+| Chave | Definição | Unidade | Consumidores |
+|---|---|---|---|
+| `payoff.acoes` | cortes do cupom avaliados (score, clientes) | lista | Deck s4, Plano |
+| `payoff.estados` | 27 estados = resgate × φ × Δu extra, cada valor com origem | lista | Deck anexo |
+| `payoff.matriz` | payoff (R$/onda) de cada corte em cada estado | R$ | Excel, Deck anexo |
+| `payoff.criterios.<maximin/laplace/maximax/minimax_regret>.escolha`, `.valor` | corte escolhido por critério | score; R$ | Deck s4 |
+| `payoff.com_sem_cupom` | os mesmos critérios incluindo a ação "sem cupom" | dict | Deck s4 (objeção) |
+| `payoff.recomendacao` | corte recomendado e porquê | texto | Deck s4 |
+
+### `experimentos_v2` · testes com poder
+| Chave | Definição | Unidade | Consumidores |
+|---|---|---|---|
+| `experimentos_v2.convencoes` | α, poder, gate (valor esperado, IC80% unilateral), janela | dict | Plano |
+| `experimentos_v2.e1.*` | cupom × desafio 50/50 acima de t*: n/onda, p0, Δ esperado, break-even, MDE/onda, P(adotar), P(abandonar), ondas para concluir, cortes alternativos | n; p.p.; ondas | Plano, Deck s5 |
+| `experimentos_v2.e2.*`, `.e3.*` | WhatsApp e CS (top-N, 50/50): idem | idem | Plano |
+| `experimentos_v2.holdout.*` | holdout 10%: MDE e poder por onda | idem | Plano, Deck s5 |
+| `experimentos_v2.gates` | tabela de gates (adotar / abandonar / continuar, ponto de reavaliação) | linhas | Plano, Deck s5–s6 |
+| `experimentos_v2.antes_depois` | v1 × v2 (o que tinha poder e o que passa a ter) | linhas | Deck anexo F |
+| `experimentos_v2.cronograma` | semanas de cada leitura nas 10 primeiras semanas | lista | Deck s4 (marcos) |
+
+### `roi_v2` · conta canônica (o Excel C2 é a camada de apresentação)
+| Chave | Definição | Unidade | Consumidores |
+|---|---|---|---|
+| `roi_v2.premissas` | premissas novas da v2 com fonte | lista | Excel |
+| `roi_v2.ia.*` | custo de IA: tokens, inferência, infraestrutura, reserva, total | R$/mês | Excel, Deck s5 |
+| `roi_v2.onda.*` | P&L da onda (benefício, custos por linha, lucro, alvo, aprendizado, saídas evitadas, retidos, custo por retido, ROI) | R$; n | Deck s5, Excel, app |
+| `roi_v2.linhas` | P&L por linha (para tabela) | linhas | Excel, Deck s5 |
+| `roi_v2.cenarios.<pessimista/base/otimista>.*` | 3 cenários mudando SÓ a reversão (uplift no IC95%) | R$; meses | Deck s5, Excel |
+| `roi_v2.payback_meses` | payback do base | meses | Deck s5 |
+| `roi_v2.fluxo_caixa.<cenário>` | caixa por mês (1..23) | R$ | Excel |
+| `roi_v2.bootstrap.*` | P(lucro > 0) e IC90 (só uplift; e integrado com [H]) | fração; R$ | Deck s5–s6 |
+| `roi_v2.sensibilidade` | tornado: φ, resgate, uplifts, fadiga, k, IA | R$ | Excel, Deck anexo |
+| `roi_v2.sensibilidade_v2.*` | LTV R$ 287 e CAC R$ 142 onde a fórmula usa; o que não se reproduz | dict | Deck anexo E |
+| `roi_v2.kpis` | retenção, uplift, payback, custo por retido < CAC, precisão acima de t*, resgate: valor esperado, meta, gatilho | linhas | Deck s5–s6, Plano, app |
+| `roi_v2.dimensionamento.*` | saídas/mês, MRR perdido/mês, saídas evitadas por onda, % do churn devolvido | n; R$; fração | Deck s1/s5 |
+| `roi_v2.orcamento.*` | uso do R$ 40 mil (reservado, esperado, folga) | R$; fração | Deck s5 |
+| `roi_v2.carteira_agregada` | carteira v2 agregada (bloco × canal extra × acima de t* × plano × canal × mês) | linhas | Excel (fórmulas vivas) |
+
+## Chaves obrigatórias (conferidas pelo teste)
+```chaves-obrigatorias
+threshold.ltv.mensal_mix_brl
+threshold.ltv.anual_mix_brl
+threshold.ltv.mensal_por_canal_brl
+threshold.ltv.formula
+threshold.valor_reter.P1_mix_brl
+threshold.valor_reter.P2_mix_brl
+threshold.valor_reter.phi
+threshold.cobertura.p_star_P1
+threshold.cobertura.p_star_P2
+threshold.cobertura.custo_falso_positivo_brl
+threshold.cobertura.custo_falso_negativo_P1_brl
+threshold.cobertura.clientes_mes
+threshold.cobertura.pct_ativos
+threshold.cobertura.precisao
+threshold.cobertura.recall
+threshold.cupom.t_star_formula
+threshold.cupom.t_star_por_canal
+threshold.cupom.t_operacional
+threshold.cupom.faixa.lo
+threshold.cupom.faixa.hi
+threshold.cupom.faixa.criterio
+threshold.cupom.pct_P1
+threshold.cupom.pct_ativos
+threshold.cupom.clientes_mes
+threshold.cupom.custo_falso_positivo_brl
+threshold.cupom.ganho_extra_acerto_brl
+threshold.cupom.precisao_break_even
+threshold.cupom.validacao_arena.precisao
+threshold.cupom.validacao_arena.precisao_ic
+threshold.cupom.validacao_arena.passa
+threshold.cupom.lucro_no_t_star_brl
+threshold.cupom.lucro_maximo_brl
+threshold.cupom.curva
+threshold.canais.whatsapp.precisao
+threshold.canais.whatsapp.precisao_ic
+threshold.canais.whatsapp.p_star_se_uplift_desafio
+threshold.canais.whatsapp.uplift_rel_minimo
+threshold.canais.cs.precisao
+threshold.canais.cs.precisao_ic
+threshold.canais.cs.p_star_se_uplift_desafio
+threshold.canais.cs.uplift_rel_minimo
+threshold.tabela_cortes
+threshold.matriz_confusao_t_star
+threshold.frase_precisao_recall
+politica_v2.regra
+politica_v2.carteira.resumo
+politica_v2.carteira.arquivo
+politica_v2.quem_fica_de_fora
+politica_v2.comparacao.carteira
+politica_v2.comparacao.arena
+politica_v2.comparacao.orcamento_ingenua
+politica_v2.onde_o_modelo_paga
+politica_v2.tese
+payoff.acoes
+payoff.estados
+payoff.matriz
+payoff.criterios.maximin.escolha
+payoff.criterios.laplace.escolha
+payoff.criterios.maximax.escolha
+payoff.criterios.minimax_regret.escolha
+payoff.com_sem_cupom
+payoff.recomendacao
+experimentos_v2.convencoes
+experimentos_v2.e1
+experimentos_v2.e2
+experimentos_v2.e3
+experimentos_v2.holdout
+experimentos_v2.gates
+experimentos_v2.antes_depois
+experimentos_v2.cronograma
+roi_v2.premissas
+roi_v2.ia
+roi_v2.onda
+roi_v2.linhas
+roi_v2.cenarios.pessimista
+roi_v2.cenarios.base
+roi_v2.cenarios.otimista
+roi_v2.payback_meses
+roi_v2.fluxo_caixa
+roi_v2.bootstrap
+roi_v2.sensibilidade
+roi_v2.sensibilidade_v2
+roi_v2.kpis
+roi_v2.dimensionamento
+roi_v2.orcamento
+roi_v2.carteira_agregada
+```
+
+## Formato das linhas de tabela
+- `threshold.tabela_cortes[*]`: `camada` (cobertura | cupom | canal), `corte` (nome), `score_min`, `pct_publico`,
+  `pct_ativos`, `clientes_mes`, `precisao`, `precisao_ic`, `recall`, `custo_brl`, `perda_fn_bruta_brl`,
+  `perda_fn_liquida_brl`, `custo_fp_brl`, `lucro_esperado_brl`, `risco`.
+- `payoff.matriz[*]`: `corte`, `estado`, `payoff_brl`.
+- `experimentos_v2.gates[*]`: `teste`, `decisao`, `adotar_se`, `abandonar_se`, `reavaliacao`, `ondas_para_concluir`.
+- `roi_v2.kpis[*]`: `kpi`, `definicao`, `valor_esperado`, `meta`, `gatilho`, `unidade`, `frequencia`, `fonte`.
+
+## Ressalvas que todo consumidor repete (sem reexplicar)
+- **Calibração:** o Platt de produção foi ajustado no mesmo controle de 31/07 que serve de dobra; a precisão acima de
+  t* é observada, mas o mapa score → p é in-sample. Por isso o corte opera por percentil e tem gatilho de precisão
+  (`roi_v2.kpis`). A 1.1b refaz a validação em dobras temporais com calibração k → k+1.
+- **Uplift por pessoa não existe:** "p em nível" é [H]; a interação cupom × tercil de risco foi exploratória
+  (p = 0,021 sem correção). O E1 é que confirma.
+- **WhatsApp e CS** nunca foram testados: uplift zero no base, custo integral como aprendizado.
+
+## Gancho para a 1.1b (chaves previstas, ainda não gravadas)
+- `threshold.cupom.validacao_dobras` (lista por dobra 01/05, 01/06, 01/08-controle): mesma estrutura de
+  `validacao_arena`, com o Platt ajustado na dobra k e testado na k+1. Funções prontas para qualquer dobra
+  (y, score, peso): `politica_v2.topo`, `metricas`, `bootstrap_topo`, `ganho_cupom_extra`, `matriz_payoff`.
+- `threshold.cupom.gatilho_recalibracao`: precisão do topo do P1 < `precisao_break_even` por 2 ondas (já em `roi_v2.kpis`).
+- Se a 1.1b mudar o score (desafiante da 1.1c), basta regravar `base_v2_30_09.parquet`/`score_30_09.parquet` e rodar o
+  notebook 17: todas as chaves acima se refazem; `tests/test_politica_v2.py` confere que continuam batendo.

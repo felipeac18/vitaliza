@@ -1,0 +1,177 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+  "config": {
+    "axis": {
+      "domainColor": "#DCE3DF",
+      "gridColor": "#DCE3DF",
+      "labelColor": "#4A5A68",
+      "labelFont": "Archivo",
+      "labelFontSize": 12,
+      "tickColor": "#DCE3DF",
+      "titleColor": "#4A5A68",
+      "titleFont": "Archivo",
+      "titleFontSize": 12,
+      "titleFontWeight": 600
+    },
+    "background": "#FFFFFF",
+    "font": "Archivo",
+    "header": {
+      "labelColor": "#0D1B2A",
+      "labelFont": "Archivo",
+      "labelFontSize": 13,
+      "titleFontSize": 13
+    },
+    "legend": {
+      "labelColor": "#0D1B2A",
+      "labelFont": "Archivo",
+      "labelFontSize": 12,
+      "titleColor": "#4A5A68",
+      "titleFont": "Archivo",
+      "titleFontSize": 12
+    },
+    "range": {
+      "category": [
+        "#00876A",
+        "#C43B15",
+        "#3A5BD9",
+        "#8A939C"
+      ]
+    },
+    "text": {
+      "color": "#0D1B2A",
+      "font": "Archivo",
+      "fontSize": 12
+    },
+    "title": {
+      "anchor": "start",
+      "color": "#0D1B2A",
+      "font": "Archivo",
+      "fontSize": 18,
+      "fontWeight": 700,
+      "subtitleColor": "#4A5A68",
+      "subtitleFontSize": 13
+    },
+    "view": {
+      "stroke": null
+    }
+  },
+  "data": {
+    "name": "data-afc005dac0b5654d17fb36688af85462"
+  },
+  "datasets": {
+    "data-afc005dac0b5654d17fb36688af85462": [
+      {
+        "Política": "Só estrato (desafio a todos)",
+        "cor": "neutro",
+        "hi": 33.08377921665755,
+        "lo": 7.601600703312408,
+        "v": 21.35575450178562
+      },
+      {
+        "Política": "Ingênua (cupom a todo o mensal)",
+        "cor": "risco",
+        "hi": 14.8452876956361,
+        "lo": -7.227336993291016,
+        "v": 4.637501164588579
+      },
+      {
+        "Política": "v2 (cupom acima de 0,30)",
+        "cor": "retencao",
+        "hi": 32.724954141538554,
+        "lo": 9.845606479463255,
+        "v": 22.24738490347025
+      }
+    ]
+  },
+  "height": 150,
+  "layer": [
+    {
+      "encoding": {
+        "color": {
+          "field": "cor",
+          "legend": null,
+          "scale": {
+            "domain": [
+              "neutro",
+              "risco",
+              "retencao"
+            ],
+            "range": [
+              "#8A939C",
+              "#C43B15",
+              "#00876A"
+            ]
+          },
+          "type": "nominal"
+        },
+        "x": {
+          "field": "v",
+          "title": "Lucro no mensal (R$ mil por onda, contra não contatar)",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "Política",
+          "sort": null,
+          "title": null,
+          "type": "nominal"
+        }
+      },
+      "mark": {
+        "size": 34,
+        "type": "bar"
+      }
+    },
+    {
+      "encoding": {
+        "x": {
+          "field": "lo",
+          "type": "quantitative"
+        },
+        "x2": {
+          "field": "hi"
+        },
+        "y": {
+          "field": "Política",
+          "sort": null,
+          "type": "nominal"
+        }
+      },
+      "mark": {
+        "color": "#0D1B2A",
+        "type": "rule"
+      }
+    },
+    {
+      "encoding": {
+        "text": {
+          "field": "v",
+          "format": ",.1f",
+          "type": "quantitative"
+        },
+        "x": {
+          "field": "hi",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "Política",
+          "sort": null,
+          "type": "nominal"
+        }
+      },
+      "mark": {
+        "align": "left",
+        "color": "#0D1B2A",
+        "dx": 8,
+        "fontWeight": 600,
+        "type": "text"
+      }
+    }
+  ],
+  "title": {
+    "subtitle": [
+      "Carteira de 30/09, P1 ativo fora do holdout · barra de erro: IC90 dos uplifts da campanha"
+    ],
+    "text": "O modelo evita prejuízo: o cupom a todo o mensal destrói valor"
+  },
+  "width": 560
+}

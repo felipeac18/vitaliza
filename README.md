@@ -123,6 +123,7 @@ marimo run app/app.py                                      # app local
 | 14 | `14_experimentos` | E1 (cupom × desafio no P1), E2 (WhatsApp no R), E3 (ligação do CS) e holdout de 10%: MDE, poder, gates, critério | `experimentos` |
 | 15 | `15_roi_bootstrap` | ROI: valor de uma onda, fluxo de caixa, payback e bootstrap de P(lucro > 0) por cenário | `roi` |
 | 16 | `16_segmentos_risco` | Segmentação v3: persona → modalidade → tipo de corredor; faixa de risco, churn observado com IC, previsto × observado, segmentos como modelo ingênuo × LightGBM, teste das variáveis de esporte, ficha de intervenção por segmento | `segmentos` |
+| 17 | `17_politica_v2` | **S10, após a Aula 7:** "um score, três cortes" (cobertura por break-even, cupom pela fórmula t\*, WhatsApp e CS como testes top-N), validação na dobra, política ingênua × v2, matriz de payoff (Maximin, Laplace, Maximax, regret), experimentos com poder e ondas, ROI canônico (IA, cenários de reversão, sensibilidade, case v2, KPIs). Contrato das chaves: `docs/contrato_numeros_s10.md` | `threshold`, `politica_v2`, `payoff`, `experimentos_v2`, `roi_v2` |
 
 `tools/resultados_s10.py` não é notebook, mas grava a seção `plano_s10` (filas, KPIs e `plano_s10.segmentos`: oferta, E1 e holdout por segmento, ponta da fila).
 
@@ -137,6 +138,7 @@ marimo run app/app.py                                      # app local
 | `src/vitaliza/treino_final.py`, `heatmaps.py` | Modelo do plano para robustez; features de pixels dos mapas de calor |
 | `src/vitaliza/politica.py` | Regra π: ganho, corte no pico, canal, braços dos experimentos por hash, orçamento |
 | `src/vitaliza/roi.py` | P&L em dois blocos (política − aprendizado), fluxo de caixa e bootstrap |
+| `src/vitaliza/politica_v2.py` | Política v2 da S10: LTV e valor de reter, break-evens (p\*_cob, t\*, canais), cortes por percentil e métricas por dobra, matriz de payoff e critérios, poder/MDE/gate e ondas, regra por cliente (`decidir_v2`); o bloco "v2" de `roi.py` é a conta canônica do ROI |
 | `src/vitaliza/mensagens.py` | Prompt (com o segmento e o gancho como contexto que nunca se cita), guardrails determinísticos (inclusive nomes de segmento), Jev verificador, fallback de template, pré-geração |
 | `src/vitaliza/campaign.py` | Efeito contra o controle com IC95%, teste z e correção de Holm |
 | `src/vitaliza/segmentos.py` | Segmentação v3: modalidade principal e perfil de corrida por corte (`esporte_em`), regra de atribuição (`atribuir`), ficha de intervenção por segmento (`FICHA`) |
