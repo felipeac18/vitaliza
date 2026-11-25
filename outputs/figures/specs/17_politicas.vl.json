@@ -106,7 +106,7 @@
         },
         "x": {
           "field": "v",
-          "title": "Lucro no mensal (R$ mil por onda, contra não contatar)",
+          "title": "Lucro no mensal (R$ mil por ciclo de 60 dias, contra não contatar)",
           "type": "quantitative"
         },
         "y": {

@@ -94,6 +94,9 @@ def test_validacao_gravada_coerente():
         assert d["break_even"] == pytest.approx(RES["threshold"]["cupom"]["precisao_break_even"])
     for k, m in v["confusao"]["cupom"].items():
         assert sum(m[q]["n"] for q in ["vp", "fp", "fn", "vn"]) == pytest.approx(RES["politica_v2"]["comparacao"]["carteira"]["n"])
+        assert sum(m[q]["brl_total"] for q in ["vp", "fp", "fn", "vn"]) == pytest.approx(m["soma_brl"])
+    for k, m in v["confusao"]["cobertura"].items():
+        assert m["fn"]["brl_total"] == 0 and m["vn"]["brl_total"] == 0  # "não fazer nada" fora da cobertura
     assert RES["threshold"]["cupom"]["t_operacional"] and "break-even" in v["frase_precisao_recall"]
 
 
@@ -106,6 +109,7 @@ def test_clientes_tres_papeis_e_decisao_da_carteira():
     assert cup["decisao"]["oferta"] == "cupom" and cup["score"] >= t
     assert des["decisao"]["oferta"] == "desafio" and des["score"] < t
     assert sil["decisao"]["acao"] == "deixar quieto"
+    assert cup["top3_shap"][0]["variavel"] != "lesao_posts_90d", "fator nº 1 do cliente-fio não pode ser dado de saúde"
     for x in cl:
         assert len(x["top3_shap"]) == 3 and x["limite"]
     arq = CACHE / "carteira_v2_30_09.parquet"

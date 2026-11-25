@@ -28,7 +28,9 @@ from vitaliza import politica as pl
 
 ALFA, PODER = 0.05, 0.80
 Z80_UNI = float(norm.ppf(0.80))  # IC80% unilateral (regra dos gates de valor esperado, experimentos.gates.regra)
-SAIS = {"holdout": "controle", "e1": "cupom", "e2": "whatsapp", "e3": "cs"}  # mesmos sais da v1
+SAIS = {"holdout": "controle", "e1": "cupom", "e2": "whatsapp", "e3": "cs", "e4": "religamento"}  # sais da v1 + E4
+CADENCIA_DIAS = 60  # cada cliente elegível recebe o ciclo uma vez a cada 60 dias (decisão 100)
+MESES_POR_CICLO = 2  # a carteira roda em duas metades por hash, uma por mês
 
 
 # ============================================================================================ valor (LTV)
@@ -49,10 +51,16 @@ def ltv(plano, canal, c: dict) -> np.ndarray:
                     margem * meses_mensal(c))
 
 
+def phi_do_plano(plano, c: dict) -> np.ndarray:
+    """φ por plano: mensal = persistencia_phi; anual = persistencia_phi_anual (se definido) [H]."""
+    return np.where(np.asarray(plano) == "anual", c.get("persistencia_phi_anual", c["persistencia_phi"]),
+                    c["persistencia_phi"])
+
+
 def valor_reter(plano, canal, c: dict) -> np.ndarray:
-    """Valor de UMA saída evitada = φ × LTV (= politica.valor_retencao). φ: fração do efeito de 51 dias que vira
-    retenção real [H]."""
-    return c["persistencia_phi"] * ltv(plano, canal, c)
+    """Valor de UMA saída evitada = φ × LTV (= politica.valor_retencao), com φ do plano. φ: fração do efeito medido
+    em 51 dias que vira retenção real [H]."""
+    return phi_do_plano(plano, c) * ltv(plano, canal, c)
 
 
 def uplift_rel(c: dict, chave: str) -> float:
@@ -201,7 +209,9 @@ def sortear_uplifts(camp: dict, B: int, rng: np.random.Generator) -> pd.DataFram
     pc_m = taxa("mensal_desafio", "c")
     pt_d, pt_c = taxa("mensal_desafio", "t"), taxa("mensal_cupom", "t")
     pc_a, pt_a = taxa("anual_ligado_ativo_desafio", "c"), taxa("anual_ligado_ativo_desafio", "t")
-    return pd.DataFrame({"u_d": (pc_m - pt_d) / pc_m, "u_c": (pc_m - pt_c) / pc_m, "u_a": (pc_a - pt_a) / pc_a})
+    pc_r, pt_r = taxa("religamento_desligados_desafio", "c"), taxa("religamento_desligados_desafio", "t")
+    return pd.DataFrame({"u_d": (pc_m - pt_d) / pc_m, "u_c": (pc_m - pt_c) / pc_m, "u_a": (pc_a - pt_a) / pc_a,
+                         "ef_r": pt_r - pc_r})
 
 
 # ============================================================================================ matriz de payoff
@@ -290,11 +300,31 @@ def prob_gate(p0: float, delta: float, be: float, n_t: float, n_c: float) -> dic
 
 
 def ondas_para(fn, max_ondas: int = 24) -> int | None:
-    """Menor número de ondas k (1..max) com fn(k) verdadeiro."""
+    """Menor número de ciclos k (1..max) com fn(k) verdadeiro (nome antigo mantido por compatibilidade)."""
     for k in range(1, max_ondas + 1):
         if fn(k):
             return k
     return None
+
+
+def semana_conclusao(ciclos: int, janela_dias: int = 61, fechamento_dias: int = 7) -> float:
+    """Semana (desde o 1º envio) em que um teste com `ciclos` ciclos de n fecha, na cadência de 60 dias por cliente:
+    cada ciclo inscreve metade da carteira por mês (2 meses por ciclo); o último envio é no início do mês
+    2 × ciclos e a leitura vem depois da janela de 60 dias + 1 semana de fechamento."""
+    ultimo_envio = (ciclos * MESES_POR_CICLO - 1) * 30.44 / 7
+    return float(ultimo_envio + (janela_dias + fechamento_dias) / 7)
+
+
+def _bracos_estratificados(pop, estrato, u, frac):
+    """Sorteio estratificado: dentro de cada estrato, ordena pelo hash e marca o braço B na proporção `frac`
+    (contagem tipo Bresenham), o que deixa cada célula E2/E3 balanceada no E1."""
+    b = np.zeros(len(pop), bool)
+    for s in np.unique(estrato[pop]):
+        idx = np.where(pop & (estrato == s))[0]
+        idx = idx[np.argsort(u[idx], kind="stable")]
+        r = np.arange(len(idx))
+        b[idx] = np.floor((r + 1) * frac + 1e-9) > np.floor(r * frac + 1e-9)
+    return b
 
 
 # ============================================================================================ regra v2 por cliente
@@ -310,8 +340,11 @@ def decidir_v2(carteira: pd.DataFrame, c: dict, t_cupom: float, n_topo_cs: int =
     4. E1 (oferta): P1 da cobertura com p ≥ t_cupom → 50/50 cupom × desafio (braço cupom reservado a 100% de resgate;
        se não couber no saldo, a fração cai ANTES do sorteio);
     5. E3 (high touch): topo `n_topo_cs` da cobertura por score → 50/50 ligação do CS (+ e-mail) × só e-mail;
-    6. E2 (mid touch): os `n_topo_wa` seguintes → 50/50 WhatsApp (+ e-mail) × só e-mail.
-    O ganho de WhatsApp e CS é zero no base [H] (canais não testados): entram como custo do aprendizado."""
+    6. E2 (mid touch): os `n_topo_wa` seguintes → 50/50 WhatsApp (+ e-mail) × só e-mail;
+    7. E4 (R ativo, fora do holdout): 50/50 e-mail de religamento × nada (ganho = efeito absoluto de agosto × V − custo).
+    O ganho de WhatsApp e CS é zero no base [H] (canais não testados): entram como custo do aprendizado.
+    Unidade: UM ciclo de 60 dias da carteira inteira (cada cliente recebe o ciclo uma vez a cada 60 dias; a operação
+    roda metade da carteira por mês). Tetos e orçamento mensais ficam folgados: em regime, metade por mês."""
     orcamento = float(c["orcamento_crm_mes"] if orcamento is None else orcamento)
     d = pl.preparar(carteira, c)
     n = len(d)
@@ -344,12 +377,21 @@ def decidir_v2(carteira: pd.DataFrame, c: dict, t_cupom: float, n_topo_cs: int =
     motivo[m] = "P1 parado: zero atividade em 2 meses; fora do contato (decisão 30)"
     m = (pub == "R") & ~holdout
     acao[m] = "deixar ir"
-    motivo[m] = ("R (renovação desligada): o e-mail de agosto não moveu o religamento e o score não cobre o R; "
-                 "sem contato ativo, monitorado pelo holdout")
+    motivo[m] = ("R (renovação desligada): o score não cobre o R e o e-mail de agosto não moveu o religamento de forma "
+                 "mensurável; fica sem contato, salvo o teste E4")
     m = ativo & ~cobertura & ~holdout
     motivo[m] = "abaixo do break-even de cobertura (p < p*_cob): o e-mail não se paga"
     acao[contato], camada[contato], oferta[contato], canal[contato] = "contatar", "cobertura", "desafio", "e-mail"
-    motivo[contato] = "cobertura: desafio por e-mail no dia 0 + 1 push no dia 3 (p ≥ p*_cob; pesa o recall)"
+    motivo[contato] = ("cobertura: desafio por e-mail no dia 0 + 1 push no dia 3, uma vez a cada 60 dias "
+                       "(p ≥ p*_cob; pesa o recall)")
+    # E4 · teste barato no R ativo: e-mail de religamento × nada (a decisão "deixar ir" depende da fadiga [H])
+    e4 = np.full(n, "", dtype=object)
+    pop_e4 = (pub == "R") & ~parado & ~holdout
+    b4 = pop_e4 & (u["e4"] < frac_teste)
+    e4[pop_e4] = np.where(b4[pop_e4], "E4-e-mail", "E4-controle")
+    acao[b4], camada[b4], oferta[b4], canal[b4] = "contatar", "teste R", "religamento", "e-mail"
+    motivo[b4] = "R ativo: e-mail de religamento (E4, 50/50 por hash); testa se a decisão 'deixar ir' se sustenta"
+    motivo[pop_e4 & ~b4] = "R ativo: controle do E4 (deixar ir)"
 
     # 4. E1 — oferta (cupom × desafio) acima de t*
     pop_e1 = contato & (pub == "P1") & (p >= t_cupom)
@@ -368,18 +410,21 @@ def decidir_v2(carteira: pd.DataFrame, c: dict, t_cupom: float, n_topo_cs: int =
     canal_extra[cs], canal_extra[wa] = "ligacao_cs", "whatsapp"
 
     custo_email = float(pl.custo_canal(["e-mail"], c)[0])
-    saldo = (orcamento - c["genai_mes"] - custo_email * contato.sum() - c["custo_cs"] * cs.sum()
-             - c["custo_whatsapp"] * wa.sum())
+    # o ciclo de 60 dias se espalha por 2 meses: o teto do ciclo é 2 × (orçamento mensal − IA)
+    saldo = (MESES_POR_CICLO * (orcamento - c["genai_mes"]) - custo_email * (contato.sum() + b4.sum())
+             - c["custo_cs"] * cs.sum() - c["custo_whatsapp"] * wa.sum())
     reserva = c["resgate_reserva_orcamento"] * c["custo_cupom_mensal"]
     n_e1 = int(pop_e1.sum())
     f_max = saldo / (n_e1 * reserva) if (n_e1 and reserva > 0) else 1.0
     f_eff = float(max(0.0, min(frac_teste, f_max)))
-    braco_b = pop_e1 & (u["e1"] < f_eff)
+    estrato = np.char.add(e2.astype(str), np.char.add("|", e3.astype(str)))
+    braco_b = _bracos_estratificados(pop_e1, estrato, u["e1"], f_eff)
     e1[pop_e1] = np.where(braco_b[pop_e1], "E1-B", "E1-A")
     oferta[braco_b] = "cupom"
-    motivo[braco_b] = "acima de t* no P1: cupom de 30% por 3 meses no lugar do desafio (E1, braço B, 50/50 por hash)"
+    motivo[braco_b] = ("acima de t* no P1: cupom de 30% por 3 meses no lugar do desafio (E1, braço B, 50/50 por hash, "
+                       "estratificado por E2/E3; cupom no máximo 1 vez a cada 12 meses)")
     m = pop_e1 & ~braco_b
-    motivo[m] = "acima de t* no P1: desafio (E1, braço A, 50/50 por hash)"
+    motivo[m] = "acima de t* no P1: desafio (E1, braço A, 50/50 por hash, estratificado por E2/E3)"
     saldo -= reserva * braco_b.sum()
     assert saldo >= -1e-6, "orçamento estourado"
 
@@ -388,7 +433,10 @@ def decidir_v2(carteira: pd.DataFrame, c: dict, t_cupom: float, n_topo_cs: int =
                                                                                   c["custo_whatsapp"], 0.0))
     fadiga_extra = np.where(canal_extra != "nenhum", c.get("custo_fadiga_contato", 0.0), 0.0)
     ganho = ganho - custo_extra - fadiga_extra  # uplift do canal extra = 0 no base [H]
-    custo = (np.where(contato, custo_email, 0.0) + custo_extra
+    g_r4 = c.get("uplift_email_R", 0.0) * V - custo_contato_padrao(c)  # religamento: efeito absoluto × V
+    ganho = np.where(b4, g_r4, ganho)
+    contato_total = contato | b4
+    custo = (np.where(contato_total, custo_email, 0.0) + custo_extra
              + np.where(oferta == "cupom", c["resgate_r"] * c["custo_cupom_mensal"], 0.0))
     reservado = custo + np.where(oferta == "cupom", (reserva - c["resgate_r"] * c["custo_cupom_mensal"]), 0.0)
     pct = d.groupby("publico")["p_churn"].rank(pct=True, method="average").to_numpy()
@@ -397,15 +445,15 @@ def decidir_v2(carteira: pd.DataFrame, c: dict, t_cupom: float, n_topo_cs: int =
         "user_id": d["user_id"], "publico": pub, "plano": d["plano"], "canal_cobranca": d["canal_cobranca"],
         "persona": d.get("persona", pd.Series([None] * n)), "p_churn": d["p_churn"], "percentil_publico": pct,
         "parado": parado, "holdout": holdout, "camada": camada, "acao": acao, "oferta": oferta, "canal": canal,
-        "canal_extra": canal_extra, "e1": e1, "e2": e2, "e3": e3, "rank_score": rank, "motivo": motivo,
+        "canal_extra": canal_extra, "e1": e1, "e2": e2, "e3": e3, "e4": e4, "rank_score": rank, "motivo": motivo,
         "valor_retencao_brl": V, "ganho_desafio_brl": np.where(ativo, g_des, np.nan),
         "ganho_cupom_extra_brl": g_cup_extra,
-        "ganho_esperado_brl": np.where(contato, ganho, 0.0), "custo_brl": custo, "custo_reservado_brl": reservado,
+        "ganho_esperado_brl": np.where(contato_total, ganho, 0.0), "custo_brl": custo, "custo_reservado_brl": reservado,
         "fracao_e1_efetiva": f_eff,
     })
     out["fila"] = np.where((pub == "P2") & parado, "deixar quieto", pub)
     out["acima_t_cupom"] = pop_e1 | (holdout & ativo & (pub == "P1") & (p >= t_cupom) & cobertura)
-    out["briefing"] = np.where(contato, out["persona"].map(pl.BRIEFING_PERSONA).fillna("Tom da marca.") + " "
+    out["briefing"] = np.where(contato_total, out["persona"].map(pl.BRIEFING_PERSONA).fillna("Tom da marca.") + " "
                                + pl.NUNCA_DIZER, "")
     return out
 
@@ -414,7 +462,9 @@ def resumo_v2(s: pd.DataFrame, c: dict) -> dict:
     """Contagens, uso dos tetos e do orçamento da carteira v2."""
     ct = s["acao"].eq("contatar")
     n_cupom = int(s["oferta"].eq("cupom").sum())
-    reservado = float(s["custo_reservado_brl"].sum() + c["genai_mes"])
+    ia_ciclo = c["genai_mes"] * MESES_POR_CICLO
+    reservado = float(s["custo_reservado_brl"].sum() + ia_ciclo)
+    reservado_mes = reservado / MESES_POR_CICLO
     return {
         "n": int(len(s)),
         "por_acao": s.groupby("acao").size().to_dict(),
@@ -425,17 +475,21 @@ def resumo_v2(s: pd.DataFrame, c: dict) -> dict:
         "e1": s[s.e1.ne("")].groupby("e1").size().to_dict(),
         "e2": s[s.e2.ne("")].groupby("e2").size().to_dict(),
         "e3": s[s.e3.ne("")].groupby("e3").size().to_dict(),
+        "e4": s[s.e4.ne("")].groupby("e4").size().to_dict(),
         "holdout": int(s["holdout"].sum()),
         "deixar_quieto": int(s["acao"].eq("deixar quieto").sum()),
         "deixar_ir_R": int(s["acao"].eq("deixar ir").sum()),
+        "cadencia_dias": CADENCIA_DIAS, "unidade": "um ciclo de 60 dias (a carteira inteira; metade por mês)",
         "cupons": n_cupom,
         "whatsapp": int(s["canal_extra"].eq("whatsapp").sum()), "teto_whatsapp": int(c["teto_whatsapp_mes"]),
         "cs": int(s["canal_extra"].eq("ligacao_cs").sum()), "teto_cs": int(c["teto_cs_mes"]),
         "emails": int(s["canal"].eq("e-mail").sum()), "push_max_por_cliente": 1,
-        "custo_esperado_brl": float(s["custo_brl"].sum() + c["genai_mes"]),
-        "custo_reservado_brl": reservado,
-        "orcamento_brl": float(c["orcamento_crm_mes"]),
-        "fracao_orcamento_reservada": reservado / float(c["orcamento_crm_mes"]),
+        "custo_esperado_ciclo_brl": float(s["custo_brl"].sum() + ia_ciclo),
+        "custo_reservado_ciclo_brl": reservado,
+        "custo_esperado_mes_brl": float(s["custo_brl"].sum() + ia_ciclo) / MESES_POR_CICLO,
+        "custo_reservado_mes_brl": reservado_mes,
+        "orcamento_mes_brl": float(c["orcamento_crm_mes"]),
+        "fracao_orcamento_reservada_mes": reservado_mes / float(c["orcamento_crm_mes"]),
         "fracao_e1_efetiva": float(s["fracao_e1_efetiva"].iloc[0]) if len(s) else None,
-        "lucro_esperado_brl": float(s["ganho_esperado_brl"].sum() - c["genai_mes"]),
+        "lucro_esperado_ciclo_brl": float(s["ganho_esperado_brl"].sum() - ia_ciclo),
     }

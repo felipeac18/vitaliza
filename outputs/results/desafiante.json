@@ -194,9 +194,10 @@
         ]
       }
     },
-    "escala": "R$ por onda, reescalado para a carteira operada de 30/09"
+    "escala": "R$ por ciclo de 60 dias, reescalado para a carteira operada de 30/09"
   },
   "regra": "adota se Δ lucro da política v2 agregado tiver IC95% > 0 e o AUC agregado não piorar (pré-registrada)",
   "adota": false,
-  "veredito": "MANTÉM o modelo de produção: Δ lucro da política v2 −R$ 33 por onda [IC95% −R$ 133; R$ 87], Δ AUC agregado 0,002 [0,000; 0,003]; no contato escasso, Δ R$ 113 [−R$ 155; R$ 423]. O ganho não passa da régua pré-registrada: os tickets cobrem poucos clientes e o ajuste de árvores não muda a ordem do topo o bastante para mudar o lucro."
+  "veredito": "MANTÉM o modelo de produção: Δ lucro da política v2 −R$ 33 por ciclo [IC95% −R$ 133; R$ 87], Δ AUC agregado 0,002 [0,000; 0,003]; no contato escasso, Δ R$ 113 [−R$ 155; R$ 423]. O ganho não passa da régua pré-registrada: os tickets cobrem poucos clientes e o ajuste de árvores não muda a ordem do topo o bastante para mudar o lucro.",
+  "poder_do_criterio": "baixo: o lucro do score muda só nas ~300 decisões de cupom por ciclo (topo do mensal), então o IC do Δ lucro é largo; a evidência principal contra a troca é o Δ AUC agregado, pequeno e com IC colado em zero"
 }

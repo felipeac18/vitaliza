@@ -15,9 +15,10 @@
   },
   "valor_reter": {
     "phi": 0.5,
+    "phi_anual": 0.5,
     "P1_mix_brl": 129.64915789107422,
     "P2_mix_brl": 103.67818680679385,
-    "formula": "V = φ × LTV (φ [H])"
+    "formula": "V = φ do plano × LTV (φ [H])"
   },
   "cobertura": {
     "p_star_P1": 0.016594453744543002,
@@ -27,10 +28,11 @@
     "custo_falso_negativo_P1_brl": 30.73315987684806,
     "custo_falso_negativo_P2_brl": 40.708819869761086,
     "razao_fn_fp_P1": 60.26109779774129,
-    "clientes_mes": 10606,
-    "clientes_com_holdout": 11811,
-    "pct_ativos": 0.800582932284959,
-    "pct_P1_P2_ativos": 0.9982251521298174,
+    "clientes_ciclo": 10606,
+    "pct_ativos": 0.7189046295668677,
+    "base_pct": "clientes do ciclo (fora do holdout) ÷ 14.753 ativos",
+    "acima_do_corte_com_holdout": 11811,
+    "pct_ativos_acima_do_corte_com_holdout": 0.800582932284959,
     "abaixo_p_star": 21,
     "precisao": 0.1174580671829061,
     "recall": 1.0000000000000002,
@@ -56,10 +58,12 @@
       "hi": 0.39,
       "criterio": "cortes com lucro esperado ≥ 90% do máximo (carteira de 30/09)"
     },
-    "pct_P1": 0.05475599669148056,
-    "pct_ativos": 0.022436114688537925,
-    "clientes_mes": 294,
-    "operacao": "topo pct_P1 do P1 ativo por score, todo mês",
+    "percentil_operacao_P1": 0.05475599669148056,
+    "operacao": "regra: o topo percentil_operacao_P1 do P1 ativo por score, a cada ciclo (com ou sem holdout)",
+    "clientes_ciclo": 294,
+    "pct_P1_operado": 0.05435385468663339,
+    "pct_ativos": 0.019928150206737612,
+    "base_pct": "clientes do ciclo fora do holdout ÷ P1 operado e ÷ 14.753 ativos",
     "custo_falso_positivo_brl": 5.905705645161289,
     "ganho_extra_acerto_brl": 19.40480420094765,
     "precisao_break_even": 0.30252729322370897,
@@ -72,11 +76,11 @@
       "frac_P1": 0.05475599669148056,
       "precisao": 0.45088473495469905,
       "precisao_ic": [
-        0.3207788741811135,
-        0.5500319718513157
+        0.32017987641329554,
+        0.5528579984595132
       ],
       "precisao_break_even": 0.30252729322370897,
-      "p_bootstrap_precisao_acima_be": 0.9875,
+      "p_bootstrap_precisao_acima_be": 0.988,
       "passa": true,
       "ic_inferior_acima_be": true,
       "n_linhas": 72,
@@ -88,19 +92,19 @@
           "frac_P1": 0.1564929693961952,
           "precisao": 0.3360613878203364,
           "precisao_ic": [
-            0.2682051820588728,
-            0.40660196464201315
+            0.26737064866698734,
+            0.4054944577780816
           ],
-          "p_precisao_acima_be": 0.8325,
+          "p_precisao_acima_be": 0.836,
           "recall": 0.39047874658907344,
           "recall_ic": [
-            0.3270021804519907,
-            0.45487101856514317
+            0.3275987044388664,
+            0.4549073772821505
           ],
           "lucro_cupom_arena_brl": 647.3355835686319,
           "lucro_cupom_arena_ic": [
-            -4979.732670300573,
-            6795.275630098126
+            -4975.771658088459,
+            6682.093341348965
           ],
           "lucro_cupom_carteira_brl": 233.3608047206248,
           "n_linhas": 208,
@@ -111,19 +115,19 @@
           "frac_P1": 0.08552522746071133,
           "precisao": 0.43508670913622605,
           "precisao_ic": [
-            0.3408578445375314,
-            0.5288477651744206
+            0.3414435662660507,
+            0.5260964959024705
           ],
           "p_precisao_acima_be": 0.997,
           "recall": 0.2771524239270053,
           "recall_ic": [
-            0.22251742170556024,
-            0.3317337474381033
+            0.22344126308861964,
+            0.3316236365634278
           ],
           "lucro_cupom_arena_brl": 1260.2824237214568,
           "lucro_cupom_arena_ic": [
-            -2708.660442463963,
-            5513.836924246857
+            -2707.6301700188883,
+            5602.7516846545695
           ],
           "lucro_cupom_carteira_brl": 796.2891060133594,
           "n_linhas": 113,
@@ -134,19 +138,19 @@
           "frac_P1": 0.05475599669148056,
           "precisao": 0.45088473495469905,
           "precisao_ic": [
-            0.3207788741811135,
-            0.5500319718513157
+            0.32017987641329554,
+            0.5528579984595132
           ],
-          "p_precisao_acima_be": 0.9875,
+          "p_precisao_acima_be": 0.988,
           "recall": 0.18205379346765763,
           "recall_ic": [
-            0.13070430593810803,
-            0.2220338086282312
+            0.13001318532290387,
+            0.22294480141849063
           ],
           "lucro_cupom_arena_brl": 882.2866007158782,
           "lucro_cupom_arena_ic": [
-            -1726.1095950982135,
-            3588.3823496288114
+            -1734.5505471729211,
+            3781.883858052465
           ],
           "lucro_cupom_carteira_brl": 891.6304016846316,
           "n_linhas": 72,
@@ -157,19 +161,19 @@
           "frac_P1": 0.04317617866004963,
           "precisao": 0.4461313604084923,
           "precisao_ic": [
-            0.30163680053960573,
-            0.568384118410717
+            0.30342381534927293,
+            0.570882834843903
           ],
-          "p_precisao_acima_be": 0.9745,
+          "p_precisao_acima_be": 0.976,
           "recall": 0.14177498238473274,
           "recall_ic": [
-            0.09858565290176177,
-            0.17913517809960539
+            0.0982625817685957,
+            0.17898544978884534
           ],
           "lucro_cupom_arena_brl": 648.8659271811365,
           "lucro_cupom_arena_ic": [
-            -1363.7300957805783,
-            2832.308268361653
+            -1352.2456693706856,
+            2955.939975336214
           ],
           "lucro_cupom_carteira_brl": 868.5275626765126,
           "n_linhas": 57,
@@ -180,19 +184,19 @@
           "frac_P1": 0.033085194375516956,
           "precisao": 0.4175194227233116,
           "precisao_ic": [
-            0.2798229288881453,
-            0.5911091544334862
+            0.28096350332746717,
+            0.5881966265051783
           ],
-          "p_precisao_acima_be": 0.947,
+          "p_precisao_acima_be": 0.9465,
           "recall": 0.10172709524375645,
           "recall_ic": [
-            0.06845280543399664,
-            0.14244260013041435
+            0.06869626646317188,
+            0.14235594507337498
           ],
           "lucro_cupom_arena_brl": 389.16392263916356,
           "lucro_cupom_arena_ic": [
-            -1038.0012893878688,
-            2139.1824045468875
+            -1039.5000190754613,
+            2254.8889959463295
           ],
           "lucro_cupom_carteira_brl": 793.0377977311678,
           "n_linhas": 44,
@@ -865,9 +869,9 @@
       "camada": "cobertura",
       "corte": "Cobertura (p ≥ p*_cob ≈ 0,017)",
       "score_min": 0.011194971338901726,
-      "pct_publico": 0.9982251521298174,
-      "pct_ativos": 0.800582932284959,
-      "clientes_mes": 10606,
+      "pct_publico": 0.9982117647058824,
+      "pct_ativos": 0.7189046295668677,
+      "clientes_ciclo": 10606,
       "precisao": 0.1174580671829061,
       "precisao_ic": null,
       "recall": 1.0000000000000002,
@@ -876,16 +880,17 @@
       "perda_fn_liquida_brl": 0.0,
       "custo_fp_brl": 4773.72226712363,
       "lucro_esperado_brl": 38602.33704412455,
-      "risco": "fadiga e descadastro [H]; o e-mail de agosto não testou o efeito de ondas seguidas",
+      "risco": "fadiga e descadastro [H]; o e-mail de agosto não testou o efeito de ciclos seguidos",
+      "percentil_regra_P1": null,
       "custo_reserva_100pct_brl": null
     },
     {
       "camada": "cobertura",
       "corte": "Só o topo de 10% da base (contato escasso)",
       "score_min": 0.18855662369332615,
-      "pct_publico": 0.12466193373901284,
-      "pct_ativos": 0.09997966515285027,
-      "clientes_mes": 1326,
+      "pct_publico": 0.1248,
+      "pct_ativos": 0.08988002440181658,
+      "clientes_ciclo": 1326,
       "precisao": 0.2889656778791429,
       "precisao_ic": null,
       "recall": 0.30698825766937443,
@@ -895,15 +900,16 @@
       "custo_fp_brl": 480.8440706774508,
       "lucro_esperado_brl": 12224.454368954499,
       "risco": "deixa passar a maioria das saídas que o desafio evitaria a centavos",
+      "percentil_regra_P1": null,
       "custo_reserva_100pct_brl": null
     },
     {
       "camada": "cobertura",
       "corte": "Cobertura cortada no t* do cupom (0,30)",
       "score_min": 0.30005346158991764,
-      "pct_publico": 0.03625760649087221,
-      "pct_ativos": 0.02907883142411713,
-      "clientes_mes": 379,
+      "pct_publico": 0.03567058823529412,
+      "pct_ativos": 0.025689690232495087,
+      "clientes_ciclo": 379,
       "precisao": 0.4248176988094999,
       "precisao_ic": null,
       "recall": 0.10848997729620204,
@@ -913,19 +919,20 @@
       "custo_fp_brl": 111.17698699711177,
       "lucro_esperado_brl": 5303.523770403576,
       "risco": "usar o corte de um canal caro num canal barato: perde quase todo o recall",
+      "percentil_regra_P1": null,
       "custo_reserva_100pct_brl": null
     },
     {
       "camada": "cupom",
       "corte": "Cupom com score ≥ 0,20",
       "score_min": 0.2,
-      "pct_publico": 0.1564929693961952,
-      "pct_ativos": 0.06412255134548905,
-      "clientes_mes": 845,
+      "pct_publico": 0.15622111295988167,
+      "pct_ativos": 0.057276486138412526,
+      "clientes_ciclo": 845,
       "precisao": 0.3360613878203364,
       "precisao_ic": [
-        0.2682051820588728,
-        0.40660196464201315
+        0.26737064866698734,
+        0.4054944577780816
       ],
       "recall": 0.39047874658907344,
       "custo_brl": 4990.321270161289,
@@ -934,19 +941,20 @@
       "custo_fp_brl": 3305.886793199141,
       "lucro_esperado_brl": 233.3608047206248,
       "risco": "abaixo da faixa: precisão perto do break-even, cupom queimado em quem fica",
+      "percentil_regra_P1": 0.1564929693961952,
       "custo_reserva_100pct_brl": 30343.949999999997
     },
     {
       "camada": "cupom",
       "corte": "Cupom com score ≥ 0,25",
       "score_min": 0.25,
-      "pct_publico": 0.08552522746071133,
-      "pct_ativos": 0.035043719921371924,
-      "clientes_mes": 461,
+      "pct_publico": 0.08522832316509521,
+      "pct_ativos": 0.031247881786755236,
+      "clientes_ciclo": 461,
       "precisao": 0.43508670913622605,
       "precisao_ic": [
-        0.3408578445375314,
-        0.5288477651744206
+        0.3414435662660507,
+        0.5260964959024705
       ],
       "recall": 0.2771524239270053,
       "custo_brl": 2722.530302419354,
@@ -955,19 +963,20 @@
       "custo_fp_brl": 1542.0765185208586,
       "lucro_esperado_brl": 796.2891060133594,
       "risco": "abaixo da faixa: precisão perto do break-even, cupom queimado em quem fica",
+      "percentil_regra_P1": 0.08552522746071133,
       "custo_reserva_100pct_brl": 16554.51
     },
     {
       "camada": "cupom",
       "corte": "Cupom com score ≥ 0,30 (t*)",
       "score_min": 0.3,
-      "pct_publico": 0.05475599669148056,
-      "pct_ativos": 0.022436114688537925,
-      "clientes_mes": 294,
+      "pct_publico": 0.05435385468663339,
+      "pct_ativos": 0.019928150206737612,
+      "clientes_ciclo": 294,
       "precisao": 0.45088473495469905,
       "precisao_ic": [
-        0.3207788741811135,
-        0.5500319718513157
+        0.32017987641329554,
+        0.5528579984595132
       ],
       "recall": 0.18205379346765763,
       "custo_brl": 1736.277459677419,
@@ -976,19 +985,20 @@
       "custo_fp_brl": 950.1211477906497,
       "lucro_esperado_brl": 891.6304016846316,
       "risco": "o corte da fórmula; o E1 confirma o Δu",
+      "percentil_regra_P1": 0.05475599669148056,
       "custo_reserva_100pct_brl": 10557.539999999999
     },
     {
       "camada": "cupom",
       "corte": "Cupom com score ≥ 0,35",
       "score_min": 0.35,
-      "pct_publico": 0.04317617866004963,
-      "pct_ativos": 0.017691317020267064,
-      "clientes_mes": 237,
+      "pct_publico": 0.043815862451469775,
+      "pct_ativos": 0.016064529248288485,
+      "clientes_ciclo": 237,
       "precisao": 0.4461313604084923,
       "precisao_ic": [
-        0.30163680053960573,
-        0.568384118410717
+        0.30342381534927293,
+        0.570882834843903
       ],
       "recall": 0.14177498238473274,
       "custo_brl": 1399.6522379032256,
@@ -997,19 +1007,20 @@
       "custo_fp_brl": 754.2666266016472,
       "lucro_esperado_brl": 868.5275626765126,
       "risco": "dentro da faixa: lucro ≥ 90% do máximo",
+      "percentil_regra_P1": 0.04317617866004963,
       "custo_reserva_100pct_brl": 8510.67
     },
     {
       "camada": "cupom",
       "corte": "Cupom com score ≥ 0,40",
       "score_min": 0.4,
-      "pct_publico": 0.033085194375516956,
-      "pct_ativos": 0.013556564766488172,
-      "clientes_mes": 182,
+      "pct_publico": 0.03364762432982067,
+      "pct_ativos": 0.012336473937504236,
+      "clientes_ciclo": 182,
       "precisao": 0.4175194227233116,
       "precisao_ic": [
-        0.2798229288881453,
-        0.5911091544334862
+        0.28096350332746717,
+        0.5881966265051783
       ],
       "recall": 0.10172709524375645,
       "custo_brl": 1074.8384274193545,
@@ -1018,6 +1029,7 @@
       "custo_fp_brl": 608.1667547437512,
       "lucro_esperado_brl": 793.0377977311678,
       "risco": "conservador: deixa ganho na mesa",
+      "percentil_regra_P1": 0.033085194375516956,
       "custo_reserva_100pct_brl": 6535.619999999999
     },
     {
@@ -1025,8 +1037,8 @@
       "corte": "Cupom para todo o mensal (ingênua)",
       "score_min": 0.0,
       "pct_publico": 1.0,
-      "pct_ativos": 0.409747170067105,
-      "clientes_mes": 5409,
+      "pct_ativos": 0.3666372941096726,
+      "clientes_ciclo": 5409,
       "precisao": 0.13415055965833564,
       "precisao_ic": null,
       "recall": 1.0,
@@ -1036,15 +1048,16 @@
       "custo_fp_brl": 27658.66147685092,
       "lucro_esperado_brl": -16718.253337197035,
       "risco": "estoura o orçamento se o resgate for alto",
+      "percentil_regra_P1": null,
       "custo_reserva_100pct_brl": 194237.18999999997
     },
     {
       "camada": "canal",
       "corte": "Ligação do CS · topo 300",
       "score_min": 0.3403815300493797,
-      "pct_publico": 0.02535496957403651,
+      "pct_publico": 0.028285875919290968,
       "pct_ativos": 0.020334847149732257,
-      "clientes_mes": 300,
+      "clientes_ciclo": 300,
       "precisao": 0.4265070184643853,
       "precisao_ic": [
         0.31608859956966545,
@@ -1057,15 +1070,16 @@
       "custo_fp_brl": null,
       "lucro_esperado_brl": null,
       "risco": "canal não testado: teste 50/50, uplift zero no base [H]",
+      "percentil_regra_P1": null,
       "custo_reserva_100pct_brl": null
     },
     {
       "camada": "canal",
       "corte": "WhatsApp · 1.500 seguintes",
       "score_min": 0.16717169842178892,
-      "pct_publico": 0.12677484787018256,
+      "pct_publico": 0.14142937959645482,
       "pct_ativos": 0.10167423574866129,
-      "clientes_mes": 1500,
+      "clientes_ciclo": 1500,
       "precisao": 0.20142573686769377,
       "precisao_ic": [
         0.15933587332075635,
@@ -1078,36 +1092,38 @@
       "custo_fp_brl": null,
       "lucro_esperado_brl": null,
       "risco": "canal não testado: teste 50/50, uplift zero no base [H]",
+      "percentil_regra_P1": null,
       "custo_reserva_100pct_brl": null
     }
   ],
   "matriz_confusao_t_star": {
-    "base": "decisão do cupom (no lugar do desafio) no corte 0,30; dobra de 31/07 reescalada para os 5.409 P1 operados",
+    "base": "contrafactual único 'não fazer nada' para as 4 células, no corte 0,30 do P1; dobra de 31/07 reescalada para os 5.409 P1 operados; a soma das células = lucro realizado do P1 na v2, por ciclo",
     "vp": {
       "n": 132.10194228522482,
-      "brl_por_cliente": 13.49909855578636,
-      "leitura": "sairia e recebeu cupom: Δu × V − r × R$ 35,91",
-      "brl_total": 1783.2571383190514
+      "brl_total": 5902.790178546196,
+      "brl_por_cliente": 44.68359871500848,
+      "leitura": "sairia e recebeu cupom: u do cupom × V − e-mail/fadiga − resgate"
     },
     "fp": {
-      "n": 160.88190046673097,
-      "brl_por_cliente": -5.905705645161289,
-      "leitura": "ficaria e recebeu cupom: resgate queimado",
-      "brl_total": -950.1211477906497
+      "n": 160.88190046673094,
+      "brl_total": -1032.1709170286822,
+      "brl_por_cliente": -6.415705645161288,
+      "leitura": "ficaria e recebeu cupom: e-mail/fadiga + resgate queimados"
     },
     "fn": {
-      "n": 593.5184349067127,
-      "brl_por_cliente": -13.49909855578636,
-      "leitura": "sairia e ficou só com o desafio: ganho extra que se perde",
-      "brl_total": -8011.963847481787
+      "n": 593.5184349067126,
+      "brl_total": 18184.695546636605,
+      "brl_por_cliente": 30.638804925233398,
+      "leitura": "sairia e recebeu só o desafio: u do desafio × V − e-mail/fadiga"
     },
     "vn": {
-      "n": 4522.497722341332,
-      "brl_por_cliente": 5.905705645161289,
-      "leitura": "ficaria e não recebeu cupom: resgate economizado (contra a ingênua)",
-      "brl_total": 26708.540329060274
+      "n": 4522.497722341331,
+      "brl_total": -2306.473838394079,
+      "brl_por_cliente": -0.51,
+      "leitura": "ficaria e recebeu o desafio: só o custo do e-mail/fadiga"
     },
-    "lucro_da_decisao_brl": 833.1359905284016
+    "soma_brl": 20748.84096976004
   },
-  "frase_precisao_recall": "Na cobertura (desafio por e-mail + push), pesa o recall: deixar passar quem vai sair custa R$ 30,73 no mensal e o alarme falso custa R$ 0,51, por isso entra todo ativo acima de 1,7% de risco. No cupom do mensal, pesa a precisão: cada falso positivo queima R$ 5,91 de resgate e o acerto só rende R$ 19,40 a mais que o desafio, então o cupom vai só a quem tem score ≥ 0,30 (topo 5,5% do mensal), onde a precisão observada é 45,1% contra 30,3% de break-even. Queremos verificar no E1 se o cupom reduz a saída nesse grupo pelo menos 4,5 p.p. além do desafio."
+  "frase_precisao_recall": "Na cobertura (desafio por e-mail + push), pesa o recall: deixar passar quem vai sair custa R$ 30,73 no mensal e o alarme falso custa R$ 0,51, por isso entra todo ativo acima de 1,7% de risco. No cupom do mensal, pesa a precisão: cada falso positivo queima R$ 5,91 de resgate e o acerto só rende R$ 19,40 a mais que o desafio, então o cupom vai só a quem tem score ≥ 0,30 (regra: topo 5,5% do mensal por score), onde a precisão observada é 45,1% contra 30,3% de break-even. Queremos verificar no E1 se o cupom reduz a saída nesse grupo pelo menos 4,5 p.p. além do desafio.",
+  "unidade": "ciclo de 60 dias (carteira inteira)"
 }

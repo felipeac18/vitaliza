@@ -26,7 +26,7 @@ SEMENTE, B, N_ARVORES = 42, 1000, 470
 TH = json.loads((RES / "threshold.json").read_text(encoding="utf-8"))
 VAL = json.loads((RES / "validacao.json").read_text(encoding="utf-8"))
 c = pl.cenario(pl.carregar_premissas(), "base")
-FRAC, N_COB_OP = TH["cupom"]["pct_P1"], TH["cobertura"]["clientes_mes"]
+FRAC, N_COB_OP = TH["cupom"]["percentil_operacao_P1"], TH["cobertura"]["clientes_ciclo"]
 
 
 def sc(x, d=3):
@@ -137,13 +137,13 @@ lucro = {"agregado": {"delta_politica_v2_brl": d_pt["politica_v2"], "delta_polit
                       "delta_escasso_brl": d_pt["escasso"], "delta_escasso_ic": ic(bd["escasso"])},
          "por_dobra": {k: {"producao": pt[k]["producao"], "desafiante": pt[k]["desafiante"],
                            "delta_politica_v2_ic": ic(bd_k[k]["politica_v2"]), "delta_escasso_ic": ic(bd_k[k]["escasso"])} for k in D},
-         "escala": "R$ por onda, reescalado para a carteira operada de 30/09"}
+         "escala": "R$ por ciclo de 60 dias, reescalado para a carteira operada de 30/09"}
 metricas = {"auc_por_dobra": auc, "delta_auc_agregado": d_auc, "delta_auc_ic": ic(bd["auc"]),
             "auc_agregado_producao": V.agregar({k: auc[k]["producao"] for k in D}, POS),
             "auc_agregado_desafiante": V.agregar({k: auc[k]["desafiante"] for k in D}, POS)}
 adota = bool(lucro["agregado"]["delta_politica_v2_ic"][0] > 0 and d_auc >= 0)
 veredito = (("ADOTA: " if adota else "MANTÉM o modelo de produção: ")
-            + f"Δ lucro da política v2 {brl(d_pt['politica_v2'])} por onda [IC95% {brl(lucro['agregado']['delta_politica_v2_ic'][0])}; "
+            + f"Δ lucro da política v2 {brl(d_pt['politica_v2'])} por ciclo [IC95% {brl(lucro['agregado']['delta_politica_v2_ic'][0])}; "
               f"{brl(lucro['agregado']['delta_politica_v2_ic'][1])}], Δ AUC agregado {sc(d_auc)} [{sc(metricas['delta_auc_ic'][0])}; "
               f"{sc(metricas['delta_auc_ic'][1])}]; no contato escasso, Δ {brl(d_pt['escasso'])} [{brl(lucro['agregado']['delta_escasso_ic'][0])}; "
               f"{brl(lucro['agregado']['delta_escasso_ic'][1])}]. "
@@ -165,6 +165,8 @@ viz.record("desafiante", {
     "ajuste": AJUSTE, "metricas": metricas, "lucro": lucro,
     "regra": "adota se Δ lucro da política v2 agregado tiver IC95% > 0 e o AUC agregado não piorar (pré-registrada)",
     "adota": adota, "veredito": veredito,
+    "poder_do_criterio": ("baixo: o lucro do score muda só nas ~300 decisões de cupom por ciclo (topo do mensal), então o IC do "
+                          "Δ lucro é largo; a evidência principal contra a troca é o Δ AUC agregado, pequeno e com IC colado em zero"),
 })
 viz.merge_results()
 print("gravado: desafiante")

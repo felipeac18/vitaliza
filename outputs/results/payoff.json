@@ -1,26 +1,26 @@
 {
   "fonte": "notebooks/17_politica_v2.py; politica_v2.matriz_payoff e criterios_decisao",
-  "unidade": "R$ por onda: lucro do cupom sobre o desafio na carteira operada (P1 fora do holdout)",
+  "unidade": "R$ por ciclo de 60 dias: lucro do cupom sobre o desafio na carteira operada (P1 fora do holdout)",
   "acoes": [
     {
       "corte": 0.2,
       "clientes": 845,
-      "pct_P1": 0.1564929693961952
+      "percentil_regra_P1": 0.1564929693961952
     },
     {
       "corte": 0.25,
       "clientes": 461,
-      "pct_P1": 0.08552522746071133
+      "percentil_regra_P1": 0.08552522746071133
     },
     {
       "corte": 0.3,
       "clientes": 294,
-      "pct_P1": 0.05475599669148056
+      "percentil_regra_P1": 0.05475599669148056
     },
     {
       "corte": 0.4,
       "clientes": 182,
-      "pct_P1": 0.033085194375516956
+      "percentil_regra_P1": 0.033085194375516956
     }
   ],
   "estados": [
@@ -898,7 +898,7 @@
   },
   "recomendacao": {
     "corte": 0.3,
-    "texto": "Corte 0,30 (t* da fórmula). Laplace escolhe 0,30 e o minimax regret escolhe 0,25; Maximin (0,40) e Maximax (0,20) ficam nas pontas, como esperado. Com a ação 'sem cupom' na mesa, o Maximin escolhe sem cupom: no estado em que o cupom não acrescenta nada (Δu ≈ 0), todo cupom é prejuízo. Por isso o cupom acima de t* entra como teste (E1, 50/50) e não em escala; o arrependimento máximo de operar em 0,30 é R$ 8.782 por onda, pequeno contra os R$ 16.718 que a ingênua destrói."
+    "texto": "Corte 0,30 (t* da fórmula). Laplace escolhe 0,30 e o minimax regret escolhe 0,25; Maximin (0,40) e Maximax (0,20) ficam nas pontas, como esperado. Com a ação 'sem cupom' na mesa, o Maximin escolhe sem cupom: no estado em que o cupom não acrescenta nada (Δu ≈ 0), todo cupom é prejuízo. Por isso o cupom acima de t* entra como teste (E1, 50/50) e não em escala; o arrependimento máximo de operar em 0,30 é R$ 8.782 por ciclo, pequeno contra os R$ 16.718 que a ingênua destrói."
   },
   "figura": "outputs/figures/17_payoff.svg"
 }

@@ -79,14 +79,17 @@ def test_cobertura_e_quem_tem_ganho_positivo(saida, cart, c):
     ativo = d["publico"].isin(["P1", "P2"]) & ~d["parado"]
     g = pv.ganho_desafio(d["publico"], d["p_churn"].fillna(0), d["valor_retencao_brl"], c)
     esperado = ativo & (g > 0) & ~saida["holdout"]
-    assert (saida["acao"].eq("contatar") == esperado).all()
+    assert (saida["camada"].eq("cobertura") == esperado).all()
     assert saida.loc[saida.acao.eq("contatar"), "canal"].eq("e-mail").all()
 
 
-def test_ninguem_parado_nem_R_contatado(saida):
+def test_ninguem_parado_contatado_e_R_so_no_E4(saida):
     ct = saida["acao"].eq("contatar")
     assert not (ct & saida["parado"]).any()
-    assert not (ct & saida["publico"].eq("R")).any()
+    assert saida.loc[ct & saida["publico"].eq("R"), "e4"].eq("E4-e-mail").all()
+    e4 = saida[saida.e4.ne("")]
+    assert e4["publico"].eq("R").all() and not e4["holdout"].any() and not e4["parado"].any()
+    assert 0.4 < e4["e4"].eq("E4-e-mail").mean() < 0.6
     assert saida.loc[saida.publico.eq("P2") & saida.parado & ~saida.holdout, "acao"].eq("deixar quieto").all()
 
 
@@ -117,17 +120,18 @@ def test_holdout_e_o_mesmo_da_v1(cart, c, saida):
 
 def test_orcamento_reservado_cabe(saida, c):
     r = pv.resumo_v2(saida, c)
-    assert r["custo_reservado_brl"] <= c["orcamento_crm_mes"] + 1e-6
+    assert r["custo_reservado_mes_brl"] <= c["orcamento_crm_mes"] + 1e-6
+    assert r["custo_reservado_mes_brl"] == pytest.approx(r["custo_reservado_ciclo_brl"] / pv.MESES_POR_CICLO)
 
 
 def test_orcamento_apertado_encolhe_so_o_braco_cupom(cart, c, t_star, saida):
     fixo = (c["custo_email"] * saida.acao.eq("contatar").sum() + c["custo_cs"] * saida.canal_extra.eq("ligacao_cs").sum()
             + c["custo_whatsapp"] * saida.canal_extra.eq("whatsapp").sum())
     reserva_b = c["custo_cupom_mensal"] * saida.oferta.eq("cupom").sum()
-    orc = c["genai_mes"] + fixo + 0.4 * reserva_b
+    orc = c["genai_mes"] + (fixo + 0.4 * reserva_b) / pv.MESES_POR_CICLO  # o ciclo usa 2 meses de orçamento
     s = pv.decidir_v2(cart, c, t_star, orcamento=orc)
     assert s["fracao_e1_efetiva"].iloc[0] < 0.5
-    assert pv.resumo_v2(s, c)["custo_reservado_brl"] <= orc + 1e-6
+    assert pv.resumo_v2(s, dict(c, orcamento_crm_mes=orc))["custo_reservado_mes_brl"] <= orc + 1e-6
     assert (s["acao"] == saida["acao"]).all(), "ninguém da cobertura perde o contato por orçamento"
 
 
@@ -136,7 +140,7 @@ def test_deterministica_e_sem_rotulo(cart, c, t_star, saida):
     rng = np.random.default_rng(3)
     com_rotulo = cart.assign(rotulo=rng.integers(0, 2, len(cart)), saiu=rng.integers(0, 2, len(cart)))
     s2 = pv.decidir_v2(com_rotulo, c, t_star)
-    cols = ["acao", "oferta", "canal", "canal_extra", "e1", "e2", "e3", "ganho_esperado_brl"]
+    cols = ["acao", "oferta", "canal", "canal_extra", "e1", "e2", "e3", "e4", "ganho_esperado_brl"]
     pd.testing.assert_frame_equal(s2[cols], saida[cols])
 
 
@@ -149,10 +153,15 @@ def test_persona_nao_muda_ganho(cart, c, t_star, saida):
 def test_pnl_v2_bate_com_a_carteira_e_o_caixa_soma_o_lucro(saida, cart, c):
     g = roi.agregar_v2(saida, cart)
     pn = roi.pnl_v2(g, c)
-    assert pn["lucro_onda_brl"] == pytest.approx(saida["ganho_esperado_brl"].sum() - c["genai_mes"], abs=0.01)
-    assert roi.fluxo_caixa_v2(g, c)["caixa"].sum() == pytest.approx(pn["lucro_onda_brl"], abs=0.01)
+    assert pn["lucro_ciclo_brl"] == pytest.approx(saida["ganho_esperado_brl"].sum() - 2 * c["genai_mes"], abs=0.01)
+    # o fluxo de caixa não leva a fadiga (não é caixa): soma = lucro de caixa
+    assert roi.fluxo_caixa_v2(g, c)["caixa"].sum() == pytest.approx(pn["lucro_caixa_ciclo_brl"], abs=0.01)
+    assert pn["lucro_caixa_ciclo_brl"] - pn["custo_fadiga_brl"] == pytest.approx(pn["lucro_ciclo_brl"])
+    rg = roi.regime_v2(pn)
+    assert rg["lucro_mes_brl"] == pytest.approx(pn["lucro_ciclo_brl"] / 2)
+    assert rg["roi_lucro_sobre_custo_total"] == pytest.approx(pn["roi_lucro_sobre_custo_total"])
     ap = pn["custo_aprendizado_brl"]
-    assert pn["lucro_alvo_brl"] == pytest.approx(pn["lucro_onda_brl"] + ap["total"], abs=0.01)
+    assert pn["lucro_alvo_brl"] == pytest.approx(pn["lucro_ciclo_brl"] + ap["total"], abs=0.01)
     assert pn["custo_caixa_total_brl"] == pytest.approx(sum(pn["custos_caixa_brl"].values()))
 
 
@@ -196,6 +205,18 @@ def test_payoff_no_estado_base_e_o_lucro_do_cupom(c):
     assert M.loc[0.3].iloc[i] == pytest.approx(esperado)
 
 
+def test_calendario_da_cadencia_de_60_dias():
+    assert pv.semana_conclusao(1) == pytest.approx(30.44 / 7 + 68 / 7)
+    assert pv.semana_conclusao(4) > pv.semana_conclusao(2) > pv.semana_conclusao(1)
+
+
+def test_e1_estratificado_por_e2_e3(saida):
+    e1 = saida[saida.e1.ne("")]
+    cel = e1["e2"] + "|" + e1["e3"]
+    tab = e1.groupby([cel, "e1"]).size().unstack(fill_value=0)
+    assert (tab.max(axis=1) - tab.min(axis=1)).le(1).all()
+
+
 def test_mde_tem_80pct_de_poder_e_gate_limita_falsa_adocao():
     p0, n = 0.3, 400
     m = pv.mde(p0, n, n)
@@ -228,16 +249,31 @@ def test_contrato_chaves(chave):
 def test_numeros_batem_entre_secoes():
     th, pv2, r2, ex = RES["threshold"], RES["politica_v2"], RES["roi_v2"], RES["experimentos_v2"]
     res = pv2["carteira"]["resumo"]
-    assert res["contatados"] == th["cobertura"]["clientes_mes"]
-    assert r2["onda"]["lucro_onda_brl"] == pytest.approx(res["lucro_esperado_brl"], abs=1.0)
+    n_at = RES["base"]["ativos_30_09"]
+    assert res["cobertura"]["P1"] + res["cobertura"]["P2"] == th["cobertura"]["clientes_ciclo"]
+    assert res["contatados"] == th["cobertura"]["clientes_ciclo"] + res["e4"]["E4-e-mail"]
+    assert r2["ciclo"]["lucro_ciclo_brl"] == pytest.approx(res["lucro_esperado_ciclo_brl"], abs=1.0)
+    assert r2["regime"]["lucro_mes_brl"] == pytest.approx(r2["ciclo"]["lucro_ciclo_brl"] / 2)
     assert th["cupom"]["faixa"]["lo"] <= th["cupom"]["t_operacional"] <= th["cupom"]["faixa"]["hi"]
-    assert sum(res["e1"].values()) == th["cupom"]["clientes_mes"]
-    assert res["custo_reservado_brl"] <= res["orcamento_brl"]
-    assert r2["orcamento"]["reservado_brl"] == pytest.approx(res["custo_reservado_brl"])
+    assert sum(res["e1"].values()) == th["cupom"]["clientes_ciclo"]
+    # bases de %: o % que acompanha um número usa a mesma base do número
+    assert th["cobertura"]["pct_ativos"] == pytest.approx(th["cobertura"]["clientes_ciclo"] / n_at)
+    assert th["cupom"]["pct_ativos"] == pytest.approx(th["cupom"]["clientes_ciclo"] / n_at)
+    for linha in th["tabela_cortes"]:
+        assert linha["pct_ativos"] == pytest.approx(linha["clientes_ciclo"] / n_at), linha["corte"]
+    assert res["custo_reservado_mes_brl"] <= res["orcamento_mes_brl"]
+    assert r2["orcamento"]["reservado_mes_brl"] == pytest.approx(res["custo_reservado_mes_brl"])
     assert RES["payoff"]["recomendacao"]["corte"] == th["cupom"]["t_operacional"]
-    assert ex["e1"]["n_t_por_onda"] == res["e1"]["E1-B"]
-    assert r2["cenarios"]["pessimista"]["lucro_onda_brl"] < r2["cenarios"]["base"]["lucro_onda_brl"] \
-        < r2["cenarios"]["otimista"]["lucro_onda_brl"]
+    assert ex["e1"]["n_t_por_ciclo"] == res["e1"]["E1-B"]
+    assert r2["cenarios"]["pessimista"]["lucro_ciclo_brl"] < r2["cenarios"]["base"]["lucro_ciclo_brl"] \
+        < r2["cenarios"]["otimista"]["lucro_ciclo_brl"]
+    dm = r2["dimensionamento"]  # % do churn devolvido na MESMA janela (60 dias)
+    assert dm["pct_churn_devolvido_60d"] == pytest.approx(dm["retidos_persistentes_ciclo"] / dm["saidas_60d_base"])
+    mc = th["matriz_confusao_t_star"]  # matriz de confusão em R$ fecha com o lucro realizado
+    assert sum(mc[k]["brl_total"] for k in ["vp", "fp", "fn", "vn"]) == pytest.approx(
+        pv2["comparacao"]["arena"]["politica_v2_brl"], abs=1.0)
+    assert "7.047" not in pv2["tese"]  # a tese não usa o número da v1
+    assert f"{pv2['comparacao']['carteira']['v2_menos_so_estrato_brl']:,.0f}".replace(",", ".") in pv2["tese"]
     # a frase do grupo usa os números gravados (nada digitado à mão)
     assert f"{th['cupom']['t_operacional']:.2f}".replace(".", ",") in th["frase_precisao_recall"]
 
@@ -246,10 +282,14 @@ def test_numeros_batem_entre_secoes():
 def test_roi_v2_refeito_da_carteira_agregada(cen):
     """O Excel (C2) refaz a conta da tabela agregada: Python sobre a tabela = número gravado."""
     g = pd.DataFrame(RES["roi_v2"]["carteira_agregada"])
-    c = roi.cenario_reversao(pl.carregar_premissas(), cen)
+    pm = {x["nome"]: x for x in RES["roi_v2"]["premissas"]}
+    extra = {"persistencia_phi_anual": pm["persistencia_phi_anual"]["valor"],
+             "uplift_email_R": dict(zip(pl.CENARIOS, [pm["uplift_email_R"]["faixa"][0], pm["uplift_email_R"]["valor"],
+                                                      pm["uplift_email_R"]["faixa"][1]]))}
+    c = roi.cenario_reversao(pl.carregar_premissas(), cen, extra)
     ia = RES["roi_v2"]["ia"]["total_brl"]
-    assert roi.pnl_v2(g, c, ia)["lucro_onda_brl"] == pytest.approx(RES["roi_v2"]["cenarios"][cen]["lucro_onda_brl"], abs=1.0)
-    assert roi.payback_v2(g, c, ia) == RES["roi_v2"]["cenarios"][cen]["payback_meses"]
+    assert roi.pnl_v2(g, c, ia)["lucro_ciclo_brl"] == pytest.approx(RES["roi_v2"]["cenarios"][cen]["lucro_ciclo_brl"], abs=1.0)
+    assert roi.payback_v2(g, c, ia) == RES["roi_v2"]["cenarios"][cen]["payback_ciclo_meses"]
 
 
 def test_carteira_v2_gravada_bate_com_a_regra():
@@ -260,6 +300,6 @@ def test_carteira_v2_gravada_bate_com_a_regra():
     t = RES["threshold"]["cupom"]["t_operacional"]
     s = pv.decidir_v2(pd.read_parquet(base), c, t)
     gravada = pd.read_parquet(arq)
-    for col in ["acao", "oferta", "canal_extra", "e1", "e2", "e3"]:
+    for col in ["acao", "oferta", "canal_extra", "e1", "e2", "e3", "e4"]:
         assert (s[col].to_numpy() == gravada[col].to_numpy()).all(), col
     assert len(gravada) == RES["base"]["ativos_30_09"]

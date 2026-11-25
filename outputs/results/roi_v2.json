@@ -2,6 +2,16 @@
   "fonte": "notebooks/17_politica_v2.py; src/vitaliza/roi.py (bloco v2)",
   "premissas": [
     {
+      "nome": "cadencia_dias",
+      "valor": 60,
+      "fonte": "decisão 100: casa com a janela do rótulo e do uplift"
+    },
+    {
+      "nome": "meses_por_ciclo",
+      "valor": 2,
+      "fonte": "operação em duas metades mensais por hash"
+    },
+    {
       "nome": "t_operacional",
       "valor": 0.3,
       "fonte": "threshold.cupom.t_star_formula (arredondado)"
@@ -20,6 +30,24 @@
       "nome": "fracao_teste",
       "valor": 0.5,
       "fonte": "desenho 50/50 (poder máximo para n fixo)"
+    },
+    {
+      "nome": "persistencia_phi_anual",
+      "valor": 0.5,
+      "faixa": [
+        0.15151515151515152,
+        1.0
+      ],
+      "fonte": "[H] base = φ do mensal (sem dado para diferenciar); pessimista = φ × 60 ÷ dias até a renovação mediana"
+    },
+    {
+      "nome": "uplift_email_R",
+      "valor": 0.0022627726812286877,
+      "faixa": [
+        -0.024061975800284824,
+        0.0285875211627422
+      ],
+      "fonte": "campanha.religamento_desligados_desafio (efeito e IC95%; n.s.)"
     },
     {
       "nome": "mensagens_por_contato",
@@ -58,13 +86,14 @@
     }
   ],
   "ia": {
-    "n_mensagens": 22115.0,
-    "tokens_brl": 29.918072156456407,
+    "meses": 2,
+    "n_mensagens": 23679.0,
+    "tokens_brl": 32.033915016628136,
     "inferencia_score_brl": 0.0,
-    "infraestrutura_brl": 120.44999999999999,
-    "calculado_brl": 150.3680721564564,
-    "reserva_brl": 349.6319278435436,
-    "total_brl": 500.0
+    "infraestrutura_brl": 240.89999999999998,
+    "calculado_brl": 272.93391501662813,
+    "reserva_brl": 727.0660849833719,
+    "total_brl": 1000.0
   },
   "onda": {
     "n_contatados": 10606.0,
@@ -98,74 +127,74 @@
   "linhas": [
     {
       "linha": "P1 · desafio (cobertura) + ligação do CS (E3)",
-      "n": 65,
-      "beneficio": 993.3016705754903,
-      "email_push": 0.65,
+      "n": 58,
+      "beneficio": 878.3872160373357,
+      "email_push": 0.58,
       "whatsapp": 0.0,
-      "ligacao_cs": 1170.0,
+      "ligacao_cs": 1044.0,
       "cupom": 0.0,
-      "fadiga": 65.0,
-      "lucro": -242.34832942450967,
+      "fadiga": 58.0,
+      "lucro": -224.1927839626643,
       "ia": 0.0
     },
     {
       "linha": "P1 · desafio (cobertura)",
-      "n": 4676,
-      "beneficio": 17607.5922746141,
-      "email_push": 46.760000000000005,
+      "n": 4679,
+      "beneficio": 17652.23688057423,
+      "email_push": 46.79,
       "whatsapp": 0.0,
       "ligacao_cs": 0.0,
       "cupom": 0.0,
-      "fadiga": 2338.0,
-      "lucro": 15222.832274614102,
+      "fadiga": 2339.5,
+      "lucro": 15265.946880574233,
       "ia": 0.0
     },
     {
       "linha": "P1 · desafio (cobertura) + WhatsApp (E2)",
-      "n": 528,
-      "beneficio": 3539.4472258671067,
-      "email_push": 5.279999999999999,
-      "whatsapp": 211.20000000000002,
+      "n": 526,
+      "beneficio": 3525.183658400598,
+      "email_push": 5.26,
+      "whatsapp": 210.40000000000003,
       "ligacao_cs": 0.0,
       "cupom": 0.0,
-      "fadiga": 528.0,
-      "lucro": 2794.967225867106,
+      "fadiga": 526.0,
+      "lucro": 2783.523658400597,
       "ia": 0.0
     },
     {
       "linha": "P1 · cupom (E1-B, acima de t*) + ligação do CS (E3)",
-      "n": 51,
-      "beneficio": 1243.0791201592783,
-      "email_push": 0.51,
+      "n": 58,
+      "beneficio": 1430.55013897872,
+      "email_push": 0.5800000000000001,
       "whatsapp": 0.0,
-      "ligacao_cs": 918.0,
-      "cupom": 301.19098790322573,
-      "fadiga": 51.0,
-      "lucro": -27.62186774394742,
+      "ligacao_cs": 1044.0,
+      "cupom": 342.53092741935484,
+      "fadiga": 58.0,
+      "lucro": -14.56078844063481,
       "ia": 0.0
     },
     {
       "linha": "P1 · cupom (E1-B, acima de t*)",
-      "n": 77,
-      "beneficio": 1779.8758380935017,
-      "email_push": 0.77,
+      "n": 74,
+      "beneficio": 1707.0427920004267,
+      "email_push": 0.74,
       "whatsapp": 0.0,
       "ligacao_cs": 0.0,
-      "cupom": 454.7393346774193,
-      "fadiga": 38.5,
-      "lucro": 1285.8665034160824,
+      "cupom": 437.0222177419354,
+      "fadiga": 37.0,
+      "lucro": 1232.2805742584912,
       "ia": 0.0
     },
     {
       "linha": "P1 · cupom (E1-B, acima de t*) + WhatsApp (E2)",
-      "n": 12,
-      "beneficio": 197.42682097629978,
-      "email_push": 0.12,
-      "whatsapp": 4.800000000000001,
+      "n": 14,
+      "beneficio": 220.6963525221193,
+      "email_push": 0.14,
+      "whatsapp": 5.6,
       "ligacao_cs": 0.0,
-      "cupom": 70.86846774193548,
-      "fadiga": 12.0,
-      "lucro": 109.6383532343643,
+      "cupom": 82.67987903225804,
+      "fadiga": 14.0,
+      "lucro": 118.27647348986125,
       "ia": 0.0
     },
     {
@@ -205,7 +234,19 @@
       "ia": 0.0
     },
     {
-      "linha": "IA · tokens",
+      "linha": "R ativo · e-mail de religamento (E4)",
+      "n": 782,
+      "beneficio": 188.32782390758246,
+      "email_push": 7.820000000000001,
+      "whatsapp": 0.0,
+      "ligacao_cs": 0.0,
+      "cupom": 0.0,
+      "fadiga": 391.0,
+      "lucro": -210.49217609241754,
+      "ia": 0.0
+    },
+    {
+      "linha": "IA · tokens (2 meses)",
       "n": 0,
       "beneficio": 0.0,
       "email_push": 0.0,
@@ -213,11 +254,11 @@
       "ligacao_cs": 0.0,
       "cupom": 0.0,
       "fadiga": 0.0,
-      "lucro": -29.918072156456407,
-      "ia": 29.918072156456407
+      "lucro": -32.033915016628136,
+      "ia": 32.033915016628136
     },
     {
-      "linha": "IA · infraestrutura",
+      "linha": "IA · infraestrutura (2 meses)",
       "n": 0,
       "beneficio": 0.0,
       "email_push": 0.0,
@@ -225,11 +266,11 @@
       "ligacao_cs": 0.0,
       "cupom": 0.0,
       "fadiga": 0.0,
-      "lucro": -120.44999999999999,
-      "ia": 120.44999999999999
+      "lucro": -240.89999999999998,
+      "ia": 240.89999999999998
     },
     {
-      "linha": "IA · inferência do score",
+      "linha": "IA · inferência do score (2 meses)",
       "n": 0,
       "beneficio": 0.0,
       "email_push": 0.0,
@@ -241,7 +282,7 @@
       "ia": 0.0
     },
     {
-      "linha": "IA · reserva da linha",
+      "linha": "IA · reserva da linha (2 meses)",
       "n": 0,
       "beneficio": 0.0,
       "email_push": 0.0,
@@ -249,8 +290,8 @@
       "ligacao_cs": 0.0,
       "cupom": 0.0,
       "fadiga": 0.0,
-      "lucro": -349.6319278435436,
-      "ia": 349.6319278435436
+      "lucro": -727.0660849833719,
+      "ia": 727.0660849833719
     }
   ],
   "cenarios": {
@@ -258,52 +299,61 @@
       "uplifts": {
         "uplift_mensal_desafio": -0.0102135655228245,
         "uplift_mensal_cupom": -0.010103963466023748,
-        "uplift_anual_ativo_desafio": -0.0149921122545702
+        "uplift_anual_ativo_desafio": -0.0149921122545702,
+        "uplift_email_R": -0.024061975800284824
       },
-      "lucro_onda_brl": 5808.907579280069,
-      "lucro_alvo_brl": 8186.791737767595,
-      "beneficio_incremental_brl": 15839.06636960265,
-      "custo_total_brl": 10030.15879032258,
-      "roi_lucro_sobre_custo_total": 0.5791441292918202,
-      "payback_meses": 7,
-      "saidas_evitadas_60d": 138.553765841107,
-      "retidos_persistentes": 69.2768829205535,
-      "custo_por_retido_caixa_brl": 61.71840605510343,
-      "caixa_12m_brl": 6814.930111089092
+      "lucro_ciclo_brl": 2871.736292710015,
+      "lucro_caixa_ciclo_brl": 9017.236292710015,
+      "lucro_mes_regime_brl": 1435.8681463550074,
+      "lucro_alvo_brl": 7686.791737767593,
+      "beneficio_incremental_brl": 13836.149316903564,
+      "custo_total_brl": 10964.413024193549,
+      "roi_lucro_sobre_custo_total": 0.26191427542663515,
+      "payback_ciclo_meses": 4,
+      "saidas_evitadas_60d": 119.73562737743283,
+      "retidos_persistentes": 59.86781368871642,
+      "custo_por_retido_caixa_brl": 80.49255062577627,
+      "caixa_12m_brl": 9881.384648276855
     },
     "base": {
       "uplifts": {
         "uplift_mensal_desafio": -0.034569597069597086,
         "uplift_mensal_cupom": -0.05639671361502348,
-        "uplift_anual_ativo_desafio": -0.034205613268570814
+        "uplift_anual_ativo_desafio": -0.034205613268570814,
+        "uplift_email_R": 0.0022627726812286877
       },
-      "lucro_onda_brl": 35227.616702302126,
-      "lucro_alvo_brl": 38993.96744580918,
-      "beneficio_incremental_brl": 45257.77549262471,
-      "custo_total_brl": 10030.15879032258,
-      "roi_lucro_sobre_custo_total": 3.5121693922025305,
-      "payback_meses": 3,
-      "saidas_evitadas_60d": 386.0734323616349,
-      "retidos_persistentes": 193.03671618081745,
-      "custo_por_retido_caixa_brl": 22.149458791650662,
-      "caixa_12m_brl": 37522.931537077195
+      "lucro_ciclo_brl": 34535.064380566386,
+      "lucro_caixa_ciclo_brl": 40680.564380566386,
+      "lucro_mes_regime_brl": 17267.532190283193,
+      "lucro_alvo_brl": 38493.967445809176,
+      "beneficio_incremental_brl": 45499.477404759935,
+      "custo_total_brl": 10964.413024193549,
+      "roi_lucro_sobre_custo_total": 3.149741286137522,
+      "payback_ciclo_meses": 1,
+      "saidas_evitadas_60d": 388.1761737573315,
+      "retidos_persistentes": 194.08808687866576,
+      "custo_por_retido_caixa_brl": 24.82848433250874,
+      "caixa_12m_brl": 42989.220971348404
     },
     "otimista": {
       "uplifts": {
         "uplift_mensal_desafio": -0.05892562861636967,
         "uplift_mensal_cupom": -0.10268946376402321,
-        "uplift_anual_ativo_desafio": -0.05341911428257143
+        "uplift_anual_ativo_desafio": -0.05341911428257143,
+        "uplift_email_R": 0.0285875211627422
       },
-      "lucro_onda_brl": 64646.325825324195,
-      "lucro_alvo_brl": 69801.14315385077,
-      "beneficio_incremental_brl": 74676.48461564677,
-      "custo_total_brl": 10030.15879032258,
-      "roi_lucro_sobre_custo_total": 6.445194655113242,
-      "payback_meses": 2,
-      "saidas_evitadas_60d": 633.5930988821628,
-      "retidos_persistentes": 316.7965494410814,
-      "custo_por_retido_caixa_brl": 13.496544699953489,
-      "caixa_12m_brl": 68230.93296306528
+      "lucro_ciclo_brl": 66198.39246842277,
+      "lucro_caixa_ciclo_brl": 72343.89246842277,
+      "lucro_mes_regime_brl": 33099.196234211384,
+      "lucro_alvo_brl": 69301.14315385076,
+      "beneficio_incremental_brl": 77162.80549261632,
+      "custo_total_brl": 10964.413024193549,
+      "roi_lucro_sobre_custo_total": 6.03756829684841,
+      "payback_ciclo_meses": 1,
+      "saidas_evitadas_60d": 656.6167201372302,
+      "retidos_persistentes": 328.3083600686151,
+      "custo_por_retido_caixa_brl": 14.678008879172053,
+      "caixa_12m_brl": 76097.05729441995
     }
   },
   "payback_meses": 3,
@@ -335,54 +385,54 @@
         23
       ],
       "caixa": [
-        -7893.92335955841,
-        1377.7994781904572,
-        1142.7193080169968,
-        1663.994273880477,
-        1421.3842731342863,
-        1211.5659891439832,
-        1199.0706701560284,
-        1259.8820145577622,
-        1156.5221159677487,
-        1404.1378911157083,
-        1464.402135658134,
-        1407.3753208259204,
-        -158.00810918525033,
-        -144.069245706477,
-        -132.82349319800133,
-        -116.54483224788866,
-        -103.20413877583364,
-        -92.26777848162646,
-        -80.57195334598816,
-        -67.24689983279985,
-        -54.820827944363295,
-        -37.682167323423016,
-        -18.78308576737582
+        -2924.2361871243256,
+        1113.3155044383884,
+        954.9004191205431,
+        1309.5400638074602,
+        1149.7197465875463,
+        926.5340169971809,
+        1014.2736745448013,
+        1132.271250120261,
+        1048.3770753059882,
+        1320.713677360012,
+        1418.488947069926,
+        1417.486460049073,
+        -127.3286694289717,
+        -117.08495241846653,
+        -108.36745801985846,
+        -97.63151677214793,
+        -88.56941394756124,
+        -82.20336639042253,
+        -73.57062319558543,
+        -62.43348535439797,
+        -51.952227396628835,
+        -36.41803826848919,
+        -18.588604374309078
       ],
       "acumulado": [
-        -7893.92335955841,
-        -6516.123881367953,
-        -5373.404573350956,
-        -3709.4102994704785,
-        -2288.0260263361924,
-        -1076.4600371922093,
-        122.61063296381917,
-        1382.4926475215814,
-        2539.01476348933,
-        3943.152654605038,
-        5407.554790263172,
-        6814.930111089093,
-        6656.922001903842,
-        6512.852756197365,
-        6380.029262999364,
-        6263.484430751475,
-        6160.280291975641,
-        6068.012513494015,
-        5987.4405601480275,
-        5920.193660315228,
-        5865.372832370865,
-        5827.690665047442,
-        5808.907579280066
+        -2924.2361871243256,
+        -1810.9206826859372,
+        -856.0202635653941,
+        453.51980024206614,
+        1603.2395468296124,
+        2529.773563826793,
+        3544.0472383715946,
+        4676.3184884918555,
+        5724.6955637978435,
+        7045.409241157856,
+        8463.898188227782,
+        9881.384648276855,
+        9754.055978847884,
+        9636.971026429417,
+        9528.603568409559,
+        9430.972051637411,
+        9342.40263768985,
+        9260.199271299427,
+        9186.628648103842,
+        9124.195162749444,
+        9072.242935352815,
+        9035.824897084325,
+        9017.236292710017
       ]
     },
     "base": {
@@ -412,54 +462,54 @@
         23
       ],
       "caixa": [
-        -4766.068523842692,
-        4516.808653262817,
-        3909.3293998201616,
-        4679.288578501651,
-        4064.2026528869915,
-        3528.225440355618,
-        3446.4478847592272,
-        3535.639214967155,
-        3253.7170268979253,
-        3775.7861907050087,
-        3873.3892299891545,
-        3706.1657887741776,
-        -360.5071910024682,
-        -328.70464273826474,
-        -303.0466263969237,
-        -265.9056570968844,
-        -235.46787795735366,
-        -210.51576284259602,
-        -183.83087250471056,
-        -153.42877708842346,
-        -125.0777747582646,
-        -85.97465258397209,
-        -42.85499980520744
+        500.15194348878987,
+        4534.725533558293,
+        3919.620669217382,
+        4717.785211141316,
+        4094.553722620811,
+        3559.49860884369,
+        3467.9834101029282,
+        3551.507101391214,
+        3267.484699517705,
+        3786.978266539183,
+        3880.820419439175,
+        3708.111385487925,
+        -363.392265725014,
+        -331.2422282707734,
+        -305.34645616782797,
+        -267.6842530827328,
+        -236.8441180389484,
+        -211.462213662829,
+        -184.4892730753074,
+        -153.8814274807088,
+        -125.3475361031619,
+        -86.09353046477429,
+        -42.87328870994624
       ],
       "acumulado": [
-        -4766.068523842692,
-        -249.2598705798755,
-        3660.069529240286,
-        8339.358107741937,
-        12403.560760628929,
-        15931.786200984547,
-        19378.234085743774,
-        22913.87330071093,
-        26167.590327608854,
-        29943.376518313864,
-        33816.76574830302,
-        37522.931537077195,
-        37162.424346074724,
-        36833.71970333646,
-        36530.673076939536,
-        36264.767419842654,
-        36029.2995418853,
-        35818.78377904271,
-        35634.952906538,
-        35481.52412944957,
-        35356.44635469131,
-        35270.47170210734,
-        35227.61670230213
+        500.15194348878987,
+        5034.877477047083,
+        8954.498146264465,
+        13672.28335740578,
+        17766.83708002659,
+        21326.33568887028,
+        24794.31909897321,
+        28345.826200364423,
+        31613.310899882126,
+        35400.28916642131,
+        39281.10958586048,
+        42989.220971348404,
+        42625.82870562339,
+        42294.58647735262,
+        41989.24002118479,
+        41721.55576810206,
+        41484.71165006311,
+        41273.24943640028,
+        41088.76016332497,
+        40934.878735844264,
+        40809.531199741105,
+        40723.43766927633,
+        40680.564380566386
       ]
     },
     "otimista": {
@@ -489,54 +539,54 @@
         23
       ],
       "caixa": [
-        -1638.2136881269741,
-        7655.817828335177,
-        6675.939491623325,
-        7694.5828831228255,
-        6707.021032639694,
-        5844.884891567251,
-        5693.825099362422,
-        5811.396415376545,
-        5350.9119378280975,
-        6147.434490294302,
-        6282.376324320173,
-        6004.956256722432,
-        -563.0062728196857,
-        -513.3400397700525,
-        -473.2697595958463,
-        -415.26648194587995,
-        -367.73161713887345,
-        -328.7637472035654,
-        -287.0897916634329,
-        -239.61065434404694,
-        -195.33472157216596,
-        -134.2671378445212,
-        -66.92691384303906
+        3924.540074101903,
+        7956.135562678194,
+        6884.340919314219,
+        8126.030358475172,
+        7039.387698654076,
+        6192.463200690199,
+        5921.693145661053,
+        5970.742952662167,
+        5486.592323729421,
+        6253.242855718352,
+        6343.151891808426,
+        5998.736310926778,
+        -599.455862021056,
+        -545.3995041230801,
+        -502.32545431579746,
+        -437.7369893933173,
+        -385.1188221303352,
+        -340.7210609352351,
+        -295.4079229550292,
+        -245.3293696070194,
+        -198.74284480969501,
+        -135.76902266105938,
+        -67.15797304558339
       ],
       "acumulado": [
-        -1638.2136881269741,
-        6017.604140208203,
-        12693.543631831528,
-        20388.126514954354,
-        27095.147547594046,
-        32940.032439161296,
-        38633.85753852372,
-        44445.25395390026,
-        49796.16589172836,
-        55943.60038202266,
-        62225.97670634284,
-        68230.93296306526,
-        67667.92669024559,
-        67154.58665047554,
-        66681.3168908797,
-        66266.05040893382,
-        65898.31879179495,
-        65569.55504459138,
-        65282.46525292795,
-        65042.8545985839,
-        64847.519877011735,
-        64713.25273916721,
-        64646.32582532417
+        3924.540074101903,
+        11880.675636780097,
+        18765.016556094317,
+        26891.046914569488,
+        33930.434613223566,
+        40122.89781391376,
+        46044.590959574816,
+        52015.33391223698,
+        57501.9262359664,
+        63755.16909168475,
+        70098.32098349318,
+        76097.05729441995,
+        75497.6014323989,
+        74952.20192827581,
+        74449.87647396002,
+        74012.1394845667,
+        73627.02066243636,
+        73286.29960150113,
+        72990.8916785461,
+        72745.56230893909,
+        72546.8194641294,
+        72411.05044146834,
+        72343.89246842275
       ]
     }
   },
@@ -544,87 +594,112 @@
     "so_uplift": {
       "B": 10000,
       "p_lucro_positivo": 0.9999,
-      "media_brl": 34547.88787273523,
+      "media_brl": 33867.12409068557,
       "ic90_brl": [
-        19932.379447253308,
-        48292.05961570391
+        19097.290950917613,
+        47584.29030526005
       ]
     },
     "integrado": {
       "B": 2000,
-      "p_lucro_positivo": 0.9015,
-      "media_brl": 36251.85602438974,
+      "p_lucro_positivo": 0.9105,
+      "media_brl": 34105.67438830326,
       "ic90_brl": [
-        -6305.749712025848,
-        93629.59863706208
+        -6464.7366382368145,
+        80486.15802978352
       ],
-      "premissas_sorteadas": "φ, k e fadiga nos 3 níveis de premissas.json; resgate em ½, 1 e 2 × clique"
-    }
+      "premissas_sorteadas": "φ do mensal, k e fadiga nos 3 níveis de premissas.json; φ do anual em {pessimista, base, 1}; resgate em ½, 1 e 2 × clique"
+    },
+    "unidade": "lucro econômico de um ciclo de 60 dias"
   },
   "sensibilidade": [
     {
-      "premissa": "Persistência φ [H]",
+      "premissa": "Persistência φ do mensal [H]",
       "baixo": 0.25,
       "alto": 1.0,
-      "lucro_baixo_brl": 12598.728955989773,
-      "lucro_alto_brl": 80485.39219492683,
-      "amplitude_brl": 67886.66323893705
+      "lucro_baixo_brl": 21817.15369441313,
+      "lucro_alto_brl": 59970.88575287293,
+      "amplitude_brl": 38153.7320584598
+    },
+    {
+      "premissa": "Persistência φ do anual [H]",
+      "baixo": 0.15151515151515152,
+      "alto": 1.0,
+      "lucro_baixo_brl": 20551.304115523104,
+      "lucro_alto_brl": 54598.72041301981,
+      "amplitude_brl": 34047.416297496704
     },
     {
       "premissa": "Uplift do desafio no mensal (IC95%)",
       "baixo": -0.0102135655228245,
       "alto": -0.05892562861636967,
-      "lucro_baixo_brl": 18237.839985125072,
-      "lucro_alto_brl": 52217.39341947918,
-      "amplitude_brl": 33979.55343435411
+      "lucro_baixo_brl": 17545.28766338934,
+      "lucro_alto_brl": 51524.841097743454,
+      "amplitude_brl": 33979.553434354115
     },
     {
       "premissa": "Fadiga por contato [H]",
       "baixo": 2.0,
       "alto": 0.0,
-      "lucro_baixo_brl": 17964.116702302126,
-      "lucro_alto_brl": 40982.116702302126,
-      "amplitude_brl": 23018.0
+      "lucro_baixo_brl": 16098.564380566386,
+      "lucro_alto_brl": 40680.564380566386,
+      "amplitude_brl": 24582.0
     },
     {
       "premissa": "Uplift do desafio no anual ativo (IC95%)",
       "baixo": -0.0149921122545702,
       "alto": -0.05341911428257143,
-      "lucro_baixo_brl": 24051.321273939953,
-      "lucro_alto_brl": 46403.9121306643,
-      "amplitude_brl": 22352.590856724346
+      "lucro_baixo_brl": 23358.768952204213,
+      "lucro_alto_brl": 45711.359808928566,
+      "amplitude_brl": 22352.590856724353
+    },
+    {
+      "premissa": "Janela do uplift: 51 × 60 dias",
+      "baixo": 0.85,
+      "alto": 1.1764705882352942,
+      "lucro_baixo_brl": 27710.1427698524,
+      "lucro_alto_brl": 42564.38392258285,
+      "amplitude_brl": 14854.24115273045
     },
     {
       "premissa": "Churn do retido k",
       "baixo": 0.1394559860561062,
       "alto": 0.05622263425763091,
-      "lucro_baixo_brl": 28126.09545197159,
-      "lucro_alto_brl": 37017.84618849003,
-      "amplitude_brl": 8891.750736518443
+      "lucro_baixo_brl": 27412.51403572257,
+      "lucro_alto_brl": 36330.59511190141,
+      "amplitude_brl": 8918.081076178845
+    },
+    {
+      "premissa": "Religamento do R por e-mail (IC95%)",
+      "baixo": -0.024061975800284824,
+      "alto": 0.0285875211627422,
+      "lucro_baixo_brl": 32344.087515075043,
+      "lucro_alto_brl": 36726.04124605773,
+      "amplitude_brl": 4381.953730982685
     },
     {
       "premissa": "Δu extra do cupom (IC95%)",
       "baixo": 0.00010960205680075191,
       "alto": -0.043763835147653536,
-      "lucro_baixo_brl": 33974.97972481929,
-      "lucro_alto_brl": 36480.25367978495,
-      "amplitude_brl": 2505.2739549656617
+      "lucro_baixo_brl": 33228.78530374059,
+      "lucro_alto_brl": 35841.3434573922,
+      "amplitude_brl": 2612.558153651611
+    },
+    {
+      "premissa": "Custo de IA (linha × 2 / só o calculado)",
+      "baixo": 2000.0,
+      "alto": 272.93391501662813,
+      "lucro_baixo_brl": 33535.064380566386,
+      "lucro_alto_brl": 35262.13046554976,
+      "amplitude_brl": 1727.066084983373
     },
     {
       "premissa": "Resgate do cupom r",
       "baixo": 0.3289170506912442,
       "alto": 0.08222926267281105,
-      "lucro_baixo_brl": 34400.817911979546,
-      "lucro_alto_brl": 35641.01609746342,
-      "amplitude_brl": 1240.198185483874
-    },
-    {
-      "premissa": "Custo de IA (linha × 2 / só o calculado)",
-      "baixo": 1000.0,
-      "alto": 150.3680721564564,
-      "lucro_baixo_brl": 34727.616702302126,
-      "lucro_alto_brl": 35577.24863014567,
-      "amplitude_brl": 849.6319278435403
+      "lucro_baixo_brl": 33672.83135637284,
+      "lucro_alto_brl": 34966.180892663164,
+      "amplitude_brl": 1293.3495362903268
     }
   ],
   "sensibilidade_v2": {
@@ -637,8 +712,8 @@
     "t_star_base": 0.3043424496328017,
     "t_star_v2_dentro_da_faixa": true,
     "p_star_cob_P1_v2": 0.014992731384267481,
-    "lucro_onda_v2_brl": 37936.98539444387,
-    "custo_por_retido_caixa_brl": 22.149458791650662,
+    "lucro_ciclo_v2_brl": 37250.135200518096,
+    "custo_por_retido_caixa_brl": 24.82848433250874,
     "kpi_cac_base": 118.0,
     "kpi_cac_v2": 142.0,
     "perda_fn_aula7_v2": {
@@ -657,32 +732,32 @@
   "kpis": [
     {
       "kpi": "Uplift da política",
-      "definicao": "saída em 60 dias do holdout elegível − dos contatados (P1 + P2)",
+      "definicao": "saída em 60 dias do holdout elegível − da cobertura (P1 + P2)",
       "valor_esperado": 0.035497033243904526,
       "meta": 0.035497033243904526,
       "gatilho": 0.02577764758185304,
       "unidade": "fração (p.p./100)",
-      "frequencia": "a cada onda (leitura aos 60 dias)",
+      "frequencia": "a cada ciclo (leitura aos 60 dias)",
       "fonte": "experimentos_v2.holdout",
-      "gatilho_regra": "abaixo do MDE de uma onda por 2 leituras seguidas → rever oferta e canal"
+      "gatilho_regra": "abaixo do MDE de um ciclo por 2 leituras seguidas → rever oferta e canal"
     },
     {
-      "kpi": "Retenção em 60 dias dos contatados",
+      "kpi": "Retenção em 60 dias da cobertura",
       "definicao": "1 − saída dos contatados em 60 dias",
-      "valor_esperado": 0.9168575338497058,
-      "meta": 0.9168575338497058,
-      "gatilho": 0.8804561165046525,
+      "valor_esperado": 0.9227514704430696,
+      "meta": 0.9227514704430696,
+      "gatilho": 0.8886650484411964,
       "unidade": "fração",
-      "frequencia": "a cada onda",
-      "fonte": "roi_v2.onda",
+      "frequencia": "a cada ciclo",
+      "fonte": "roi_v2.ciclo",
       "gatilho_regra": "igual ou pior que sem contato (holdout)"
     },
     {
-      "kpi": "Payback",
-      "definicao": "primeiro mês com caixa acumulado da onda ≥ 0",
-      "valor_esperado": 3,
-      "meta": 3,
-      "gatilho": 7,
+      "kpi": "Payback do ciclo",
+      "definicao": "primeiro mês com o caixa acumulado de UM ciclo ≥ 0 (sem implantação nem MLOps)",
+      "valor_esperado": 1,
+      "meta": 1,
+      "gatilho": 4,
       "unidade": "meses",
       "frequencia": "mensal (caixa realizado)",
       "fonte": "roi_v2.cenarios",
@@ -690,13 +765,13 @@
     },
     {
       "kpi": "Custo por retido incremental",
-      "definicao": "custo de caixa da onda ÷ retidos persistentes (saídas evitadas × φ)",
-      "valor_esperado": 22.149458791650662,
-      "meta": 22.149458791650662,
+      "definicao": "custo de CAIXA do ciclo ÷ retidos persistentes (saídas evitadas × φ)",
+      "valor_esperado": 24.82848433250874,
+      "meta": 24.82848433250874,
       "gatilho": 118.0,
       "unidade": "R$",
       "frequencia": "a cada leitura do holdout",
-      "fonte": "roi_v2.onda; enunciado (CAC R$ 118)",
+      "fonte": "roi_v2.ciclo; enunciado (CAC R$ 118)",
       "gatilho_regra": "≥ CAC: reter custaria mais que adquirir"
     },
     {
@@ -706,9 +781,9 @@
       "meta": 0.30252729322370897,
       "gatilho": 0.30252729322370897,
       "unidade": "fração",
-      "frequencia": "a cada onda",
+      "frequencia": "a cada ciclo",
       "fonte": "threshold.cupom",
-      "gatilho_regra": "abaixo do break-even por 2 ondas → subir o percentil ou recalibrar"
+      "gatilho_regra": "abaixo do break-even por 2 ciclos → subir o percentil ou recalibrar"
     },
     {
       "kpi": "Resgate do cupom r̂",
@@ -717,15 +792,26 @@
       "meta": 0.1644585253456221,
       "gatilho": 0.3289170506912442,
       "unidade": "fração",
-      "frequencia": "onda 1 e depois mensal",
+      "frequencia": "primeira metade e depois mensal",
       "fonte": "premissas.resgate_r",
       "gatilho_regra": "acima de 2 × clique → recalcular t*"
     },
     {
+      "kpi": "Descadastro por contato (fadiga)",
+      "definicao": "descadastros ÷ e-mails enviados (cobertura e E4)",
+      "valor_esperado": null,
+      "meta": null,
+      "gatilho": null,
+      "unidade": "fração",
+      "frequencia": "diário",
+      "fonte": "E4 e guardrails",
+      "gatilho_regra": "[H] sem linha de base: a primeira metade do ciclo 1 define a meta"
+    },
+    {
       "kpi": "Uso do orçamento",
-      "definicao": "reserva da onda ÷ R$ 40 mil",
-      "valor_esperado": 0.21190649999999997,
-      "meta": 0.21190649999999997,
+      "definicao": "reserva do mês em regime ÷ R$ 40 mil",
+      "valor_esperado": 0.11499424999999999,
+      "meta": 0.11499424999999999,
       "gatilho": 1.0,
       "unidade": "fração",
       "frequencia": "mensal",
@@ -735,27 +821,31 @@
   ],
   "dimensionamento": {
     "saidas_mes_2026": 924.4444444444445,
+    "saidas_60d_base": 1848.888888888889,
     "fonte_saidas": "churn.serie_mensal (média jan–set/2026)",
     "receita_liquida_media_por_saida_brl": 31.6367981454527,
     "mix_saidas_mensal": 0.7170673076923076,
     "mrr_perdido_mes_brl": 29246.462285574053,
     "mrr_perdido_mes_preco_cheio_brl": 32985.97592592592,
     "saidas_esperadas_contatados_60d": 1267.882428351655,
-    "saidas_evitadas_onda_60d": 386.0734323616349,
-    "retidos_persistentes_onda": 193.03671618081745,
-    "pct_saidas_dos_contatados_evitadas": 0.30450254986462755,
-    "pct_um_mes_de_churn_devolvido_persistente": 0.20881375548405734,
-    "mrr_devolvido_persistente_brl": 6107.063624473565,
-    "leitura": "uma onda evita parte das saídas da janela de 60 dias dos contatados; ondas seguidas não somam [H]"
+    "saidas_evitadas_ciclo_60d": 388.1761737573315,
+    "retidos_persistentes_ciclo": 194.08808687866576,
+    "pct_churn_devolvido_60d": 0.10497552775889374,
+    "pct_saidas_evitadas_sobre_saidas_60d": 0.20995105551778748,
+    "pct_saidas_dos_contatados_evitadas": 0.3061610170447669,
+    "retidos_persistentes_mes_regime": 97.04404343933288,
+    "mrr_devolvido_mes_regime_brl": 3070.162813508718,
+    "leitura": "mesma janela: retidos persistentes de um ciclo (60 dias) ÷ saídas da base em 60 dias (≈ 2 × saídas/mês)"
   },
   "orcamento": {
-    "orcamento_brl": 40000.0,
-    "reservado_brl": 8476.259999999998,
-    "esperado_brl": 4275.658790322582,
-    "folga_brl": 31523.74,
-    "fracao_reservada": 0.21190649999999997,
-    "fracao_esperada": 0.10689146975806454,
-    "leitura": "o orçamento é teto, não meta: gastar mais (cupom a todos) destrói valor"
+    "orcamento_mes_brl": 40000.0,
+    "reservado_mes_brl": 4599.7699999999995,
+    "esperado_mes_brl": 2409.4565120967745,
+    "custo_caixa_mes_regime_brl": 2409.456512096774,
+    "folga_mes_brl": 35400.23,
+    "fracao_reservada_mes": 0.11499424999999999,
+    "fracao_esperada_mes": 0.06023641280241936,
+    "leitura": "orçamento mensal = custo em regime (metade de um ciclo + IA do mês); é teto, não meta"
   },
   "carteira_agregada": [
     {
@@ -765,8 +855,8 @@
       "plano": "mensal",
       "canal": "app_store",
       "mes_renov": 0,
-      "n": 17,
-      "soma_p": 7.110745305855049
+      "n": 21,
+      "soma_p": 9.751428029406187
     },
     {
       "bloco": "D1",
@@ -775,8 +865,8 @@
       "plano": "mensal",
       "canal": "google_play",
       "mes_renov": 0,
-      "n": 24,
-      "soma_p": 12.457534713378944
+      "n": 19,
+      "soma_p": 9.610708281673055
     },
     {
       "bloco": "D1",
@@ -785,8 +875,8 @@
       "plano": "mensal",
       "canal": "web_cartao",
       "mes_renov": 0,
-      "n": 13,
-      "soma_p": 6.459875758558048
+      "n": 9,
+      "soma_p": 4.224690323562373
     },
     {
       "bloco": "D1",
@@ -795,8 +885,8 @@
       "plano": "mensal",
       "canal": "web_pix",
       "mes_renov": 0,
-      "n": 11,
-      "soma_p": 5.794310598163096
+      "n": 9,
+      "soma_p": 4.837717070414392
     },
     {
       "bloco": "D1",
@@ -845,8 +935,8 @@
       "plano": "mensal",
       "canal": "app_store",
       "mes_renov": 0,
-      "n": 19,
-      "soma_p": 8.345182980840827
+      "n": 25,
+      "soma_p": 10.874971663108768
     },
     {
       "bloco": "D1",
@@ -856,7 +946,7 @@
       "canal": "google_play",
       "mes_renov": 0,
       "n": 29,
-      "soma_p": 13.826625186457267
+      "soma_p": 14.357784125501027
     },
     {
       "bloco": "D1",
@@ -865,8 +955,8 @@
       "plano": "mensal",
       "canal": "web_cartao",
       "mes_renov": 0,
-      "n": 17,
-      "soma_p": 7.801212447806698
+      "n": 16,
+      "soma_p": 7.821009660847174
     },
     {
       "bloco": "D1",
@@ -875,8 +965,8 @@
       "plano": "mensal",
       "canal": "web_pix",
       "mes_renov": 0,
-      "n": 8,
-      "soma_p": 3.629313809527706
+      "n": 6,
+      "soma_p": 2.316572854025652
     },
     {
       "bloco": "D1",
@@ -925,18 +1015,8 @@
       "plano": "mensal",
       "canal": "app_store",
       "mes_renov": 0,
-      "n": 6,
-      "soma_p": 1.8587712125539604
-    },
-    {
-      "bloco": "D1",
-      "canal_extra": "whatsapp",
-      "acima_t": true,
-      "plano": "mensal",
-      "canal": "google_play",
-      "mes_renov": 0,
-      "n": 5,
-      "soma_p": 1.600264216182647
+      "n": 7,
+      "soma_p": 2.2242486835645883
     },
     {
       "bloco": "D1",
@@ -945,8 +1025,18 @@
       "plano": "mensal",
       "canal": "web_cartao",
       "mes_renov": 0,
-      "n": 5,
-      "soma_p": 1.5925952027060986
+      "n": 6,
+      "soma_p": 1.899518911661451
+    },
+    {
+      "bloco": "D1",
+      "canal_extra": "whatsapp",
+      "acima_t": true,
+      "plano": "mensal",
+      "canal": "web_pix",
+      "mes_renov": 0,
+      "n": 1,
+      "soma_p": 0.33122025215629186
     },
     {
       "bloco": "C1",
@@ -955,8 +1045,8 @@
       "plano": "mensal",
       "canal": "app_store",
       "mes_renov": 0,
-      "n": 19,
-      "soma_p": 8.845093364615353
+      "n": 15,
+      "soma_p": 6.204410641064216
     },
     {
       "bloco": "C1",
@@ -965,8 +1055,8 @@
       "plano": "mensal",
       "canal": "google_play",
       "mes_renov": 0,
-      "n": 14,
-      "soma_p": 6.558247885679494
+      "n": 19,
+      "soma_p": 9.405074317385383
     },
     {
       "bloco": "C1",
@@ -975,8 +1065,8 @@
       "plano": "mensal",
       "canal": "web_cartao",
       "mes_renov": 0,
-      "n": 10,
-      "soma_p": 5.090712228606856
+      "n": 14,
+      "soma_p": 7.325897663602531
     },
     {
       "bloco": "C1",
@@ -985,8 +1075,8 @@
       "plano": "mensal",
       "canal": "web_pix",
       "mes_renov": 0,
-      "n": 8,
-      "soma_p": 3.983257756603106
+      "n": 10,
+      "soma_p": 4.9398512843518105
     },
     {
       "bloco": "C1",
@@ -995,8 +1085,8 @@
       "plano": "mensal",
       "canal": "app_store",
       "mes_renov": 0,
-      "n": 30,
-      "soma_p": 13.134194821102616
+      "n": 24,
+      "soma_p": 10.604406138834674
     },
     {
       "bloco": "C1",
@@ -1006,7 +1096,7 @@
       "canal": "google_play",
       "mes_renov": 0,
       "n": 27,
-      "soma_p": 13.781196990156593
+      "soma_p": 13.250038051112833
     },
     {
       "bloco": "C1",
@@ -1015,8 +1105,8 @@
       "plano": "mensal",
       "canal": "web_cartao",
       "mes_renov": 0,
-      "n": 13,
-      "soma_p": 6.082178646662987
+      "n": 14,
+      "soma_p": 6.062381433622511
     },
     {
       "bloco": "C1",
@@ -1025,8 +1115,8 @@
       "plano": "mensal",
       "canal": "web_pix",
       "mes_renov": 0,
-      "n": 7,
-      "soma_p": 2.785077752212815
+      "n": 9,
+      "soma_p": 4.09781870771487
     },
     {
       "bloco": "C1",
@@ -1035,8 +1125,18 @@
       "plano": "mensal",
       "canal": "app_store",
       "mes_renov": 0,
-      "n": 6,
-      "soma_p": 1.9230695716234718
+      "n": 5,
+      "soma_p": 1.557592100612844
+    },
+    {
+      "bloco": "C1",
+      "canal_extra": "whatsapp",
+      "acima_t": true,
+      "plano": "mensal",
+      "canal": "google_play",
+      "mes_renov": 0,
+      "n": 5,
+      "soma_p": 1.600264216182647
     },
     {
       "bloco": "C1",
@@ -1045,18 +1145,8 @@
       "plano": "mensal",
       "canal": "web_cartao",
       "mes_renov": 0,
-      "n": 5,
-      "soma_p": 1.5720180517687457
-    },
-    {
-      "bloco": "C1",
-      "canal_extra": "whatsapp",
-      "acima_t": true,
-      "plano": "mensal",
-      "canal": "web_pix",
-      "mes_renov": 0,
-      "n": 1,
-      "soma_p": 0.33122025215629186
+      "n": 4,
+      "soma_p": 1.2650943428133932
     },
     {
       "bloco": "D2",
@@ -2129,6 +2219,506 @@
       "soma_p": 0.9838493292888482
     },
     {
+      "bloco": "R4",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "app_store",
+      "mes_renov": 1,
+      "n": 29,
+      "soma_p": 0.0
+    },
+    {
+      "bloco": "R4",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "app_store",
+      "mes_renov": 2,
+      "n": 21,
+      "soma_p": 0.0
+    },
+    {
+      "bloco": "R4",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "app_store",
+      "mes_renov": 3,
+      "n": 20,
+      "soma_p": 0.0
+    },
+    {
+      "bloco": "R4",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "app_store",
+      "mes_renov": 4,
+      "n": 38,
+      "soma_p": 0.0
+    },
+    {
+      "bloco": "R4",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "app_store",
+      "mes_renov": 5,
+      "n": 32,
+      "soma_p": 0.0
+    },
+    {
+      "bloco": "R4",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "app_store",
+      "mes_renov": 6,
+      "n": 26,
+      "soma_p": 0.0
+    },
+    {
+      "bloco": "R4",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "app_store",
+      "mes_renov": 7,
+      "n": 23,
+      "soma_p": 0.0
+    },
+    {
+      "bloco": "R4",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "app_store",
+      "mes_renov": 8,
+      "n": 11,
+      "soma_p": 0.0
+    },
+    {
+      "bloco": "R4",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "app_store",
+      "mes_renov": 9,
+      "n": 12,
+      "soma_p": 0.0
+    },
+    {
+      "bloco": "R4",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "app_store",
+      "mes_renov": 10,
+      "n": 15,
+      "soma_p": 0.0
+    },
+    {
+      "bloco": "R4",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "app_store",
+      "mes_renov": 11,
+      "n": 9,
+      "soma_p": 0.0
+    },
+    {
+      "bloco": "R4",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "app_store",
+      "mes_renov": 12,
+      "n": 3,
+      "soma_p": 0.0
+    },
+    {
+      "bloco": "R4",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 1,
+      "n": 23,
+      "soma_p": 0.0
+    },
+    {
+      "bloco": "R4",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 2,
+      "n": 31,
+      "soma_p": 0.0
+    },
+    {
+      "bloco": "R4",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 3,
+      "n": 12,
+      "soma_p": 0.0
+    },
+    {
+      "bloco": "R4",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 4,
+      "n": 49,
+      "soma_p": 0.0
+    },
+    {
+      "bloco": "R4",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 5,
+      "n": 30,
+      "soma_p": 0.0
+    },
+    {
+      "bloco": "R4",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 6,
+      "n": 38,
+      "soma_p": 0.0
+    },
+    {
+      "bloco": "R4",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 7,
+      "n": 20,
+      "soma_p": 0.0
+    },
+    {
+      "bloco": "R4",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 8,
+      "n": 16,
+      "soma_p": 0.0
+    },
+    {
+      "bloco": "R4",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 9,
+      "n": 14,
+      "soma_p": 0.0
+    },
+    {
+      "bloco": "R4",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 10,
+      "n": 7,
+      "soma_p": 0.0
+    },
+    {
+      "bloco": "R4",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 11,
+      "n": 9,
+      "soma_p": 0.0
+    },
+    {
+      "bloco": "R4",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "google_play",
+      "mes_renov": 12,
+      "n": 1,
+      "soma_p": 0.0
+    },
+    {
+      "bloco": "R4",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_cartao",
+      "mes_renov": 1,
+      "n": 19,
+      "soma_p": 0.0
+    },
+    {
+      "bloco": "R4",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_cartao",
+      "mes_renov": 2,
+      "n": 19,
+      "soma_p": 0.0
+    },
+    {
+      "bloco": "R4",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_cartao",
+      "mes_renov": 3,
+      "n": 14,
+      "soma_p": 0.0
+    },
+    {
+      "bloco": "R4",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_cartao",
+      "mes_renov": 4,
+      "n": 22,
+      "soma_p": 0.0
+    },
+    {
+      "bloco": "R4",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_cartao",
+      "mes_renov": 5,
+      "n": 19,
+      "soma_p": 0.0
+    },
+    {
+      "bloco": "R4",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_cartao",
+      "mes_renov": 6,
+      "n": 22,
+      "soma_p": 0.0
+    },
+    {
+      "bloco": "R4",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_cartao",
+      "mes_renov": 7,
+      "n": 16,
+      "soma_p": 0.0
+    },
+    {
+      "bloco": "R4",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_cartao",
+      "mes_renov": 8,
+      "n": 12,
+      "soma_p": 0.0
+    },
+    {
+      "bloco": "R4",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_cartao",
+      "mes_renov": 9,
+      "n": 8,
+      "soma_p": 0.0
+    },
+    {
+      "bloco": "R4",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_cartao",
+      "mes_renov": 10,
+      "n": 7,
+      "soma_p": 0.0
+    },
+    {
+      "bloco": "R4",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_cartao",
+      "mes_renov": 11,
+      "n": 2,
+      "soma_p": 0.0
+    },
+    {
+      "bloco": "R4",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_pix",
+      "mes_renov": 1,
+      "n": 7,
+      "soma_p": 0.0
+    },
+    {
+      "bloco": "R4",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_pix",
+      "mes_renov": 2,
+      "n": 5,
+      "soma_p": 0.0
+    },
+    {
+      "bloco": "R4",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_pix",
+      "mes_renov": 3,
+      "n": 6,
+      "soma_p": 0.0
+    },
+    {
+      "bloco": "R4",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_pix",
+      "mes_renov": 4,
+      "n": 5,
+      "soma_p": 0.0
+    },
+    {
+      "bloco": "R4",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_pix",
+      "mes_renov": 5,
+      "n": 7,
+      "soma_p": 0.0
+    },
+    {
+      "bloco": "R4",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_pix",
+      "mes_renov": 6,
+      "n": 8,
+      "soma_p": 0.0
+    },
+    {
+      "bloco": "R4",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_pix",
+      "mes_renov": 7,
+      "n": 4,
+      "soma_p": 0.0
+    },
+    {
+      "bloco": "R4",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_pix",
+      "mes_renov": 8,
+      "n": 6,
+      "soma_p": 0.0
+    },
+    {
+      "bloco": "R4",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_pix",
+      "mes_renov": 9,
+      "n": 6,
+      "soma_p": 0.0
+    },
+    {
+      "bloco": "R4",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_pix",
+      "mes_renov": 10,
+      "n": 4,
+      "soma_p": 0.0
+    },
+    {
+      "bloco": "R4",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "anual",
+      "canal": "web_pix",
+      "mes_renov": 11,
+      "n": 2,
+      "soma_p": 0.0
+    },
+    {
+      "bloco": "R4",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "mensal",
+      "canal": "app_store",
+      "mes_renov": 0,
+      "n": 25,
+      "soma_p": 0.0
+    },
+    {
+      "bloco": "R4",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "mensal",
+      "canal": "google_play",
+      "mes_renov": 0,
+      "n": 20,
+      "soma_p": 0.0
+    },
+    {
+      "bloco": "R4",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "mensal",
+      "canal": "web_cartao",
+      "mes_renov": 0,
+      "n": 17,
+      "soma_p": 0.0
+    },
+    {
+      "bloco": "R4",
+      "canal_extra": "nenhum",
+      "acima_t": false,
+      "plano": "mensal",
+      "canal": "web_pix",
+      "mes_renov": 0,
+      "n": 11,
+      "soma_p": 0.0
+    },
+    {
       "bloco": "H1",
       "canal_extra": "nenhum",
       "acima_t": false,
@@ -3172,5 +3762,94 @@
   "figuras": [
     "outputs/figures/17_tornado.svg",
     "outputs/figures/17_fluxo_caixa.svg"
-  ]
+  ],
+  "unidade": "ciclo de 60 dias (carteira inteira); regime mensal = ciclo ÷ 2",
+  "ciclo": {
+    "unidade": "um ciclo de 60 dias (carteira inteira); regime mensal = ciclo ÷ 2",
+    "fator_janela": 1.0,
+    "n_contatados": 11388.0,
+    "beneficio_incremental_brl": 45499.477404759935,
+    "custos_caixa_brl": {
+      "email_push": 113.88000000000001,
+      "whatsapp": 304.8,
+      "ligacao_cs": 2538.0,
+      "cupom": 862.2330241935483,
+      "ia": 1000.0
+    },
+    "custo_caixa_total_brl": 4818.913024193548,
+    "custo_fadiga_brl": 6145.5,
+    "custo_total_brl": 10964.413024193549,
+    "lucro_caixa_ciclo_brl": 40680.564380566386,
+    "lucro_ciclo_brl": 34535.064380566386,
+    "lucro_alvo_brl": 38493.967445809176,
+    "custo_aprendizado_brl": {
+      "E1_braco_desafio_acima_t": 454.11088915036885,
+      "E2_whatsapp": 685.8,
+      "E3_ligacao_cs": 2608.5,
+      "E4_religamento_R": 210.49217609241757,
+      "total": 3958.9030652427864
+    },
+    "holdout_oportunidade_brl": 4355.292317396019,
+    "saidas_evitadas_60d": 388.1761737573315,
+    "retidos_persistentes": 194.08808687866576,
+    "saidas_sem_contato_60d": 1267.882428351655,
+    "beneficio_por_bloco_brl": {
+      "D1": 22055.807755012167,
+      "C1": 3358.2892835012663,
+      "D2": 19897.052542338923,
+      "R4": 188.32782390758248
+    },
+    "custo_por_retido_caixa_brl": 24.82848433250874,
+    "custo_por_retido_total_brl": 56.49194239854585,
+    "roi_lucro_sobre_custo_total": 3.149741286137522,
+    "bases": {
+      "roi": "lucro econômico (com fadiga) ÷ custo total (caixa + fadiga)",
+      "custo_por_retido": "custo de caixa ÷ retidos persistentes (saídas evitadas × φ do plano)",
+      "lucro_caixa": "benefício − custos de caixa (sem fadiga): é o que o fluxo de caixa soma"
+    }
+  },
+  "regime": {
+    "fator": 0.5,
+    "regra": "mês em regime = ciclo de 60 dias ÷ 2 (metade da carteira por mês)",
+    "beneficio_mes_brl": 22749.738702379967,
+    "custo_caixa_mes_brl": 2409.456512096774,
+    "custos_caixa_mes_brl": {
+      "email_push": 56.940000000000005,
+      "whatsapp": 152.4,
+      "ligacao_cs": 1269.0,
+      "cupom": 431.11651209677416,
+      "ia": 500.0
+    },
+    "custo_fadiga_mes_brl": 3072.75,
+    "lucro_caixa_mes_brl": 20340.282190283193,
+    "lucro_mes_brl": 17267.532190283193,
+    "contatados_mes": 5694.0,
+    "saidas_evitadas_mes": 194.08808687866576,
+    "retidos_persistentes_mes": 97.04404343933288,
+    "roi_lucro_sobre_custo_total": 3.149741286137522,
+    "custo_por_retido_caixa_brl": 24.82848433250874
+  },
+  "payback_ciclo_meses": 1,
+  "payback_nota": "payback DO CICLO: meses até o caixa de um ciclo se pagar; sem implantação (dados, app, MLOps) nem time",
+  "fluxo_caixa_nota": "caixa sem a fadiga [H]; soma = lucro de caixa do ciclo",
+  "janela_51_60": {
+    "declaracao": "o uplift foi medido em 51 dias (10/08 a 30/09) e é aplicado ao risco de 60 dias como efeito relativo",
+    "impacto_beneficio": {
+      "se_o_efeito_nao_crescer_apos_51_dias": -0.15000000000000002,
+      "se_crescer_proporcional": 0.17647058823529416
+    },
+    "lucro_ciclo_brl": {
+      "51_60": 27710.1427698524,
+      "base": 34535.064380566386,
+      "60_51": 42564.38392258285
+    }
+  },
+  "phi_anual": {
+    "base": 0.5,
+    "pessimista": 0.15151515151515152,
+    "otimista": 1.0,
+    "mediana_dias_ate_renovacao_P2": 198.0,
+    "parcela_do_beneficio_P2": 0.4373028807635797,
+    "fonte": "[H] base = φ do mensal (sem dado para diferenciar); pessimista = φ × 60 ÷ dias até a renovação mediana"
+  }
 }

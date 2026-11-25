@@ -56,191 +56,191 @@
     }
   },
   "datasets": {
-    "data-140656aae6f9f976c6dbeee268dc4cda": [
+    "data-37393106e0989c370651b17f8c8873d1": [
       {
-        "ondas": 1,
+        "y": 0.8
+      }
+    ],
+    "data-a37933c70187ee7cf383562c074a5e8a": [
+      {
+        "ciclos": 1,
         "porta": "Adotar, se o efeito for o esperado",
-        "prob": 0.6651510242000104
+        "prob": 0.6651068388991825
       },
       {
-        "ondas": 2,
+        "ciclos": 2,
         "porta": "Adotar, se o efeito for o esperado",
-        "prob": 0.7284160689212472
+        "prob": 0.7283967826357446
       },
       {
-        "ondas": 3,
+        "ciclos": 3,
         "porta": "Adotar, se o efeito for o esperado",
-        "prob": 0.7717677355379038
+        "prob": 0.7717461998674249
       },
       {
-        "ondas": 4,
+        "ciclos": 4,
         "porta": "Adotar, se o efeito for o esperado",
-        "prob": 0.8050734128828907
+        "prob": 0.8050507407727852
       },
       {
-        "ondas": 5,
+        "ciclos": 5,
         "porta": "Adotar, se o efeito for o esperado",
-        "prob": 0.8318192213314919
+        "prob": 0.8317961107365969
       },
       {
-        "ondas": 6,
+        "ciclos": 6,
         "porta": "Adotar, se o efeito for o esperado",
-        "prob": 0.8538611501734643
+        "prob": 0.8538380685727318
       },
       {
-        "ondas": 7,
+        "ciclos": 7,
         "porta": "Adotar, se o efeito for o esperado",
-        "prob": 0.8723393414689466
+        "prob": 0.8723166112564664
       },
       {
-        "ondas": 8,
+        "ciclos": 8,
         "porta": "Adotar, se o efeito for o esperado",
-        "prob": 0.8880188029215003
+        "prob": 0.8879966483351667
       },
       {
-        "ondas": 9,
+        "ciclos": 9,
         "porta": "Adotar, se o efeito for o esperado",
-        "prob": 0.9014443733134684
+        "prob": 0.9014229491396595
       },
       {
-        "ondas": 10,
+        "ciclos": 10,
         "porta": "Adotar, se o efeito for o esperado",
-        "prob": 0.9130210107410708
+        "prob": 0.9130004211839684
       },
       {
-        "ondas": 11,
+        "ciclos": 11,
         "porta": "Adotar, se o efeito for o esperado",
-        "prob": 0.923059440702072
+        "prob": 0.9230397524335604
       },
       {
-        "ondas": 12,
+        "ciclos": 12,
         "porta": "Adotar, se o efeito for o esperado",
-        "prob": 0.9318039909669231
+        "prob": 0.9317852424905162
       },
       {
-        "ondas": 1,
+        "ciclos": 1,
         "porta": "Parar cedo, se o efeito for nulo",
-        "prob": 0.48873522607310216
+        "prob": 0.48909610149163596
       },
       {
-        "ondas": 2,
+        "ciclos": 2,
         "porta": "Parar cedo, se o efeito for nulo",
-        "prob": 0.6212148720977584
+        "prob": 0.6217015756437931
       },
       {
-        "ondas": 3,
+        "ciclos": 3,
         "porta": "Parar cedo, se o efeito for nulo",
-        "prob": 0.7147094110998794
+        "prob": 0.7152415606995908
       },
       {
-        "ondas": 4,
+        "ciclos": 4,
         "porta": "Parar cedo, se o efeito for nulo",
-        "prob": 0.7838144092715249
+        "prob": 0.7843445446021551
       },
       {
-        "ondas": 5,
+        "ciclos": 5,
         "porta": "Parar cedo, se o efeito for nulo",
-        "prob": 0.8357534682306609
+        "prob": 0.8362537813010793
       },
       {
-        "ondas": 6,
+        "ciclos": 6,
         "porta": "Parar cedo, se o efeito for nulo",
-        "prob": 0.8750818095819907
+        "prob": 0.8755373176917172
       },
       {
-        "ondas": 7,
+        "ciclos": 7,
         "porta": "Parar cedo, se o efeito for nulo",
-        "prob": 0.904966729930863
+        "prob": 0.9053708669168562
       },
       {
-        "ondas": 8,
+        "ciclos": 8,
         "porta": "Parar cedo, se o efeito for nulo",
-        "prob": 0.927712947165668
+        "prob": 0.9280645419171997
       },
       {
-        "ondas": 9,
+        "ciclos": 9,
         "porta": "Parar cedo, se o efeito for nulo",
-        "prob": 0.9450365072052594
+        "prob": 0.945337692476952
       },
       {
-        "ondas": 10,
+        "ciclos": 10,
         "porta": "Parar cedo, se o efeito for nulo",
-        "prob": 0.9582308438105993
+        "prob": 0.9584856221902498
       },
       {
-        "ondas": 11,
+        "ciclos": 11,
         "porta": "Parar cedo, se o efeito for nulo",
-        "prob": 0.9682773511173256
+        "prob": 0.9684906310356127
       },
       {
-        "ondas": 12,
+        "ciclos": 12,
         "porta": "Parar cedo, se o efeito for nulo",
-        "prob": 0.9759233353854312
+        "prob": 0.976100302118995
       },
       {
-        "ondas": 1,
+        "ciclos": 1,
         "porta": "Adotar por engano, se o efeito for nulo",
         "prob": 0.19999999999999996
       },
       {
-        "ondas": 2,
+        "ciclos": 2,
         "porta": "Adotar por engano, se o efeito for nulo",
-        "prob": 0.12501134478753384
+        "prob": 0.12474807802740973
       },
       {
-        "ondas": 3,
+        "ciclos": 3,
         "porta": "Adotar por engano, se o efeito for nulo",
-        "prob": 0.0794446421513757
+        "prob": 0.0792131055209353
       },
       {
-        "ondas": 4,
+        "ciclos": 4,
         "porta": "Adotar por engano, se o efeito for nulo",
-        "prob": 0.051893853176438576
+        "prob": 0.05170186824326384
       },
       {
-        "ondas": 5,
+        "ciclos": 5,
         "porta": "Adotar por engano, se o efeito for nulo",
-        "prob": 0.03447288670937243
+        "prob": 0.03431875207269963
       },
       {
-        "ondas": 6,
+        "ciclos": 6,
         "porta": "Adotar por engano, se o efeito for nulo",
-        "prob": 0.023165341205923173
+        "prob": 0.0230440947716668
       },
       {
-        "ondas": 7,
+        "ciclos": 7,
         "porta": "Adotar por engano, se o efeito for nulo",
-        "prob": 0.015698538236785464
+        "prob": 0.015604496530804646
       },
       {
-        "ondas": 8,
+        "ciclos": 8,
         "porta": "Adotar por engano, se o efeito for nulo",
-        "prob": 0.010707449641163325
+        "prob": 0.010635256719048303
       },
       {
-        "ondas": 9,
+        "ciclos": 9,
         "porta": "Adotar por engano, se o efeito for nulo",
-        "prob": 0.007340731854150961
+        "prob": 0.007285746243796409
       },
       {
-        "ondas": 10,
+        "ciclos": 10,
         "porta": "Adotar por engano, se o efeito for nulo",
-        "prob": 0.005053656238866
+        "prob": 0.005012035864411013
       },
       {
-        "ondas": 11,
+        "ciclos": 11,
         "porta": "Adotar por engano, se o efeito for nulo",
-        "prob": 0.003491234734621096
+        "prob": 0.0034598888498237335
       },
       {
-        "ondas": 12,
+        "ciclos": 12,
         "porta": "Adotar por engano, se o efeito for nulo",
-        "prob": 0.002418945990352195
-      }
-    ],
-    "data-37393106e0989c370651b17f8c8873d1": [
-      {
-        "y": 0.8
+        "prob": 0.0023954359680793402
       }
     ]
   },
@@ -267,7 +267,7 @@
     },
     {
       "data": {
-        "name": "data-140656aae6f9f976c6dbeee268dc4cda"
+        "name": "data-a37933c70187ee7cf383562c074a5e8a"
       },
       "encoding": {
         "color": {
@@ -293,14 +293,14 @@
           "type": "nominal"
         },
         "x": {
-          "field": "ondas",
+          "field": "ciclos",
           "scale": {
             "domain": [
               1,
               12
             ]
           },
-          "title": "Ondas mensais do E1",
+          "title": "Ciclos de 60 dias do E1 (2 meses de envios cada)",
           "type": "quantitative"
         },
         "y": {
@@ -327,9 +327,9 @@
   ],
   "title": {
     "subtitle": [
-      "Gate de valor esperado com horizonte fixo · linha tracejada: 80%"
+      "Gate de valor esperado com horizonte fixo · decide na semana 40 · tracejado: 80%"
     ],
-    "text": "E1: quantas ondas até o teste do cupom decidir (corte 0,30)"
+    "text": "E1: quantos ciclos até o teste do cupom decidir (corte 0,30)"
   },
   "width": 560
 }

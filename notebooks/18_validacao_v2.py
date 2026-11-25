@@ -213,18 +213,19 @@ print(f"Gatilho: |viés| k→k+1 máximo {sc(max_vies, 1)} p.p. (limiar {sc(LIM_
 # %% [markdown]
 # ## 4. O score na política: cupom e cobertura em cada dobra
 # - **Cupom:** o topo do P1 ativo no **mesmo percentil** do t\* (notebook 17). Precisão observada contra o break-even.
+# - Valores em R$ por ciclo de 60 dias, reescalados para a carteira operada de 30/09.
 # - **Cobertura:** quem tem p ≥ p\*_cob (probabilidade do Platt do treino).
 # - Matriz de confusão em pessoas e em R$, reescalada para a carteira operada de 30/09.
 # - **Lucro realizado da política v2** por dobra (é a régua do desafiante na 1.1c).
 
 # %%
-FRAC = TH["cupom"]["pct_P1"]
+FRAC = TH["cupom"]["percentil_operacao_P1"]
 BE = TH["cupom"]["precisao_break_even"]
 DU = pv.uplift_rel_extra_cupom(c)
 R_CUP = c["resgate_r"] * c["custo_cupom_mensal"]
 CC = pv.custo_contato_padrao(c)
 N_P1_OP = R["politica_v2"]["comparacao"]["carteira"]["n"]
-N_COB_OP = TH["cobertura"]["clientes_mes"]
+N_COB_OP = TH["cobertura"]["clientes_ciclo"]
 
 
 def politica_na_dobra(k, p, w_override=None):
@@ -258,12 +259,14 @@ for k in D:
                          "n_linhas": int(sel.sum()), "positivos": int(y[sel].sum())})
     # matriz do cupom (P1 ativo), reescalada para o P1 operado
     e1 = N_P1_OP / w[p1].sum()
-    Vb = float(np.average(Vv[p1], weights=w[p1]))
-    g_vp = DU * Vb - R_CUP
+    u_c = pv.uplift_rel(c, "uplift_mensal_cupom")
+    real1 = np.where(sel, u_c * y * Vv - CC - R_CUP, pv.uplift_rel(c, "uplift_mensal_desafio") * y * Vv - CC)
     q = {"vp": (sel & (y == 1)), "fp": (sel & (y == 0)), "fn": (p1 & ~sel & (y == 1)), "vn": (p1 & ~sel & (y == 0))}
-    brl_cli = {"vp": g_vp, "fp": -R_CUP, "fn": -g_vp, "vn": R_CUP}
-    conf_cup[k] = {kk: {"n": float(w[m].sum() * e1), "brl_por_cliente": brl_cli[kk], "brl_total": float(w[m].sum() * e1 * brl_cli[kk])}
-                   for kk, m in q.items()}
+    conf_cup[k] = {}
+    for kk, m in q.items():
+        n_, tot = float(w[m].sum() * e1), float((w * real1)[m].sum() * e1)
+        conf_cup[k][kk] = {"n": n_, "brl_total": tot, "brl_por_cliente": tot / n_ if n_ else 0.0}
+    conf_cup[k]["soma_brl"] = float(sum(conf_cup[k][kk]["brl_total"] for kk in q))
     conf_cup[k]["precisao"], conf_cup[k]["recall"] = prec, rec
     # matriz da cobertura (P1 + P2 ativos)
     cob = lp["sel_cobertura"]
@@ -271,9 +274,12 @@ for k in D:
     u = np.where(p1, pv.uplift_rel(c, "uplift_mensal_desafio"), pv.uplift_rel(c, "uplift_anual_ativo_desafio"))
     uV = float(np.average(u * Vv, weights=w))
     q2 = {"vp": cob & (y == 1), "fp": cob & (y == 0), "fn": ~cob & (y == 1), "vn": ~cob & (y == 0)}
-    b2 = {"vp": uV - CC, "fp": -CC, "fn": -uV, "vn": CC}
-    conf_cob[k] = {kk: {"n": float(w[m].sum() * e2), "brl_por_cliente": b2[kk], "brl_total": float(w[m].sum() * e2 * b2[kk])}
-                   for kk, m in q2.items()}
+    real2 = np.where(cob, u * y * Vv - CC, 0.0)
+    conf_cob[k] = {}
+    for kk, m in q2.items():
+        n_, tot = float(w[m].sum() * e2), float((w * real2)[m].sum() * e2)
+        conf_cob[k][kk] = {"n": n_, "brl_total": tot, "brl_por_cliente": tot / n_ if n_ else 0.0}
+    conf_cob[k]["soma_brl"] = float(sum(conf_cob[k][kk]["brl_total"] for kk in q2))
     conf_cob[k]["precisao"] = float((w * y)[cob].sum() / w[cob].sum())
     conf_cob[k]["recall"] = float((w * y)[cob].sum() / (w * y).sum())
     esc = N_COB_OP / w.sum()
@@ -456,7 +462,13 @@ pd.DataFrame(erros["escasso"]["por_fase"]).T.round(3)
 cart = pd.read_parquet(CACHE / "carteira_v2_30_09.parquet").set_index("user_id")
 score = pd.read_parquet(CACHE / "score_30_09.parquet").set_index("user_id")
 seg = pd.read_parquet(CACHE / "segmentos_0930.parquet").set_index("user_id")
-PAPEIS = {"u_0ef1b183": "cupom", "u_003a5b4f": "só desafio", "u_0055bddd": "silêncio"}
+SAUDE = {"lesao_posts_90d"}  # dado de saúde (LGPD art. 11): não pode ser o fator nº 1 do cliente-fio
+cand = cart[cart["e1"].eq("E1-B")].join(score[["fator1_var", "fator2_var", "fator3_var"]])
+cand = cand[~cand[["fator1_var", "fator2_var", "fator3_var"]].isin(SAUDE).any(axis=1)]
+med = cand["p_churn"].median()
+u_cupom = (cand.assign(dist=(cand["p_churn"] - med).abs()).reset_index().sort_values(["dist", "user_id"]).iloc[0]["user_id"])
+PAPEIS = {u_cupom: "cupom", "u_003a5b4f": "só desafio", "u_0055bddd": "silêncio"}
+assert score.loc[u_cupom, "fator1_var"] not in SAUDE
 clientes = []
 for u, papel in PAPEIS.items():
     a, s = cart.loc[u], score.loc[u]
@@ -474,10 +486,13 @@ for u, papel in PAPEIS.items():
         "acima_t_cupom": bool(a["p_churn"] >= TH["cupom"]["t_operacional"]), "top3_shap": top3,
         "decisao": {"acao": a["acao"], "oferta": a["oferta"], "canal": a["canal"], "canal_extra": a["canal_extra"],
                     "experimentos": exps, "camada": a["camada"]},
+        "fatores_sensiveis": [t_["fator"] for t_ in top3 if t_["variavel"] in SAUDE],
         "motivo": a["motivo"], "ganho_esperado_brl": float(a["ganho_esperado_brl"]),
         "valor_reter_brl": float(a["valor_retencao_brl"]), "limite": limite})
-criterio = ("um cliente por decisão da política v2 (cupom acima de t*, só desafio logo abaixo de t*, silêncio do 'não perturbe' com "
-            "risco alto), escolhidos no rascunho do Board Deck e conferidos na carteira v2; dados só do arquivo")
+criterio = ("um cliente por decisão da política v2: cupom (E1-B, sem dado de saúde no top-3 SHAP, o mais perto da mediana do "
+            "score do braço), só desafio logo abaixo de t* e silêncio do 'não perturbe' com risco alto (os dois últimos do "
+            "rascunho do Board Deck); dados só do arquivo. Fator de saúde (lesão) aparece marcado em fatores_sensiveis e "
+            "não é citado na mensagem")
 for cl in clientes:
     print(cl["papel"], cl["user_id"], cl["publico"], cl["segmento"], f"p={cl['score']:.3f}", f"pct={cl['percentil_publico']:.3f}",
           cl["decisao"], [t_["fator"] for t_ in cl["top3_shap"]])
@@ -500,11 +515,18 @@ viz.record("validacao", {
     "calibracao": {"transferencias": transf.to_dict(orient="records"), "gatilho": gatilho},
     "cupom_dobras": {"por_dobra": cupom_dobras, "agregado": cupom_agregado},
     "confusao": {"cupom": conf_cup, "cobertura": conf_cob,
-                 "escala": "pessoas da dobra (IPW na C) reescaladas para a carteira operada de 30/09 (P1 no cupom; cobertura toda)"},
+                 "base": "contrafactual único 'não fazer nada' em todas as células; a soma das células = lucro realizado da "
+                         "camada (cupom: P1 com cupom acima de t* e desafio abaixo; cobertura: desafio para quem passa p*_cob)",
+                 "escala": "pessoas da dobra (IPW na C) reescaladas para a carteira operada de 30/09, por ciclo de 60 dias"},
     "roc": roc_pts, "trade_off": tro.to_dict(orient="records"), "frase_precisao_recall": frase,
     "shap_agrupado": shap_agr, "erros": erros, "lucro_dobras": lucro_dobras,
     "figuras": ["outputs/figures/18_roc_dobras.svg", "outputs/figures/18_precisao_recall_dobras.svg"],
 })
+tese_score = (f"O score escolhe quem recebe o cupom: no topo de {pct(FRAC)} do mensal, a precisão foi "
+              + ", ".join(f"{pct(d_['precisao'])} ({d_['nome']})" for d_ in cupom_dobras)
+              + f", sempre acima dos {pct(BE)} de break-even; o lucro da camada do cupom por dobra foi "
+              + ", ".join(f"{brl(lucro_dobras[k_]['cupom'])} ({V.DOBRAS[k_]['nome']})" for k_ in D) + " por ciclo.")
+viz.record("validacao", {"tese_score": tese_score})
 viz.record("clientes", {"fonte": "notebooks/18_validacao_v2.py (carteira_v2_30_09, score_30_09, segmentos_0930)",
                         "criterio": criterio, "lista": clientes})
 viz.merge_results()

@@ -56,195 +56,239 @@
     }
   },
   "datasets": {
-    "data-93388f61e26bdac282a7ccbebf674f1a": [
+    "data-0f399c3d64d6183e4ec67bfbd4526dce": [
       {
         "alto": 1.0,
-        "amplitude_brl": 67886.66323893705,
+        "amplitude_brl": 38153.7320584598,
         "baixo": 0.25,
         "lado": "limite desfavorável",
-        "lucro_alto_brl": 80485.39219492683,
-        "lucro_baixo_brl": 12598.728955989773,
-        "ordem": 0,
-        "premissa": "Persistência φ [H]",
-        "v": 12.598728955989772
-      },
-      {
-        "alto": -0.05892562861636967,
-        "amplitude_brl": 33979.55343435411,
-        "baixo": -0.0102135655228245,
-        "lado": "limite desfavorável",
-        "lucro_alto_brl": 52217.39341947918,
-        "lucro_baixo_brl": 18237.839985125072,
-        "ordem": 1,
-        "premissa": "Uplift do desafio no mensal (IC95%)",
-        "v": 18.237839985125074
-      },
-      {
-        "alto": 0.0,
-        "amplitude_brl": 23018.0,
-        "baixo": 2.0,
-        "lado": "limite desfavorável",
-        "lucro_alto_brl": 40982.116702302126,
-        "lucro_baixo_brl": 17964.116702302126,
-        "ordem": 2,
-        "premissa": "Fadiga por contato [H]",
-        "v": 17.964116702302125
-      },
-      {
-        "alto": -0.05341911428257143,
-        "amplitude_brl": 22352.590856724346,
-        "baixo": -0.0149921122545702,
-        "lado": "limite desfavorável",
-        "lucro_alto_brl": 46403.9121306643,
-        "lucro_baixo_brl": 24051.321273939953,
-        "ordem": 3,
-        "premissa": "Uplift do desafio no anual ativo (IC95%)",
-        "v": 24.051321273939955
-      },
-      {
-        "alto": 0.05622263425763091,
-        "amplitude_brl": 8891.750736518443,
-        "baixo": 0.1394559860561062,
-        "lado": "limite desfavorável",
-        "lucro_alto_brl": 37017.84618849003,
-        "lucro_baixo_brl": 28126.09545197159,
-        "ordem": 4,
-        "premissa": "Churn do retido k",
-        "v": 28.12609545197159
-      },
-      {
-        "alto": -0.043763835147653536,
-        "amplitude_brl": 2505.2739549656617,
-        "baixo": 0.00010960205680075191,
-        "lado": "limite desfavorável",
-        "lucro_alto_brl": 36480.25367978495,
-        "lucro_baixo_brl": 33974.97972481929,
-        "ordem": 5,
-        "premissa": "Δu extra do cupom (IC95%)",
-        "v": 33.97497972481929
-      },
-      {
-        "alto": 0.08222926267281105,
-        "amplitude_brl": 1240.198185483874,
-        "baixo": 0.3289170506912442,
-        "lado": "limite desfavorável",
-        "lucro_alto_brl": 35641.01609746342,
-        "lucro_baixo_brl": 34400.817911979546,
-        "ordem": 6,
-        "premissa": "Resgate do cupom r",
-        "v": 34.400817911979544
-      },
-      {
-        "alto": 150.3680721564564,
-        "amplitude_brl": 849.6319278435403,
-        "baixo": 1000.0,
-        "lado": "limite desfavorável",
-        "lucro_alto_brl": 35577.24863014567,
-        "lucro_baixo_brl": 34727.616702302126,
-        "ordem": 7,
-        "premissa": "Custo de IA (linha × 2 / só o calculado)",
-        "v": 34.72761670230213
+        "lucro_alto_brl": 59970.88575287293,
+        "lucro_baixo_brl": 21817.15369441313,
+        "premissa": "Persistência φ do mensal [H]",
+        "v": 21.81715369441313
       },
       {
         "alto": 1.0,
-        "amplitude_brl": 67886.66323893705,
-        "baixo": 0.25,
-        "lado": "limite favorável",
-        "lucro_alto_brl": 80485.39219492683,
-        "lucro_baixo_brl": 12598.728955989773,
-        "ordem": 0,
-        "premissa": "Persistência φ [H]",
-        "v": 80.48539219492683
+        "amplitude_brl": 34047.416297496704,
+        "baixo": 0.15151515151515152,
+        "lado": "limite desfavorável",
+        "lucro_alto_brl": 54598.72041301981,
+        "lucro_baixo_brl": 20551.304115523104,
+        "premissa": "Persistência φ do anual [H]",
+        "v": 20.551304115523102
       },
       {
         "alto": -0.05892562861636967,
-        "amplitude_brl": 33979.55343435411,
+        "amplitude_brl": 33979.553434354115,
         "baixo": -0.0102135655228245,
-        "lado": "limite favorável",
-        "lucro_alto_brl": 52217.39341947918,
-        "lucro_baixo_brl": 18237.839985125072,
-        "ordem": 1,
+        "lado": "limite desfavorável",
+        "lucro_alto_brl": 51524.841097743454,
+        "lucro_baixo_brl": 17545.28766338934,
         "premissa": "Uplift do desafio no mensal (IC95%)",
-        "v": 52.21739341947918
+        "v": 17.545287663389338
       },
       {
         "alto": 0.0,
-        "amplitude_brl": 23018.0,
+        "amplitude_brl": 24582.0,
         "baixo": 2.0,
-        "lado": "limite favorável",
-        "lucro_alto_brl": 40982.116702302126,
-        "lucro_baixo_brl": 17964.116702302126,
-        "ordem": 2,
+        "lado": "limite desfavorável",
+        "lucro_alto_brl": 40680.564380566386,
+        "lucro_baixo_brl": 16098.564380566386,
         "premissa": "Fadiga por contato [H]",
-        "v": 40.98211670230213
+        "v": 16.098564380566387
       },
       {
         "alto": -0.05341911428257143,
-        "amplitude_brl": 22352.590856724346,
+        "amplitude_brl": 22352.590856724353,
         "baixo": -0.0149921122545702,
-        "lado": "limite favorável",
-        "lucro_alto_brl": 46403.9121306643,
-        "lucro_baixo_brl": 24051.321273939953,
-        "ordem": 3,
+        "lado": "limite desfavorável",
+        "lucro_alto_brl": 45711.359808928566,
+        "lucro_baixo_brl": 23358.768952204213,
         "premissa": "Uplift do desafio no anual ativo (IC95%)",
-        "v": 46.4039121306643
+        "v": 23.358768952204212
+      },
+      {
+        "alto": 1.1764705882352942,
+        "amplitude_brl": 14854.24115273045,
+        "baixo": 0.85,
+        "lado": "limite desfavorável",
+        "lucro_alto_brl": 42564.38392258285,
+        "lucro_baixo_brl": 27710.1427698524,
+        "premissa": "Janela do uplift: 51 × 60 dias",
+        "v": 27.7101427698524
       },
       {
         "alto": 0.05622263425763091,
-        "amplitude_brl": 8891.750736518443,
+        "amplitude_brl": 8918.081076178845,
         "baixo": 0.1394559860561062,
-        "lado": "limite favorável",
-        "lucro_alto_brl": 37017.84618849003,
-        "lucro_baixo_brl": 28126.09545197159,
-        "ordem": 4,
+        "lado": "limite desfavorável",
+        "lucro_alto_brl": 36330.59511190141,
+        "lucro_baixo_brl": 27412.51403572257,
         "premissa": "Churn do retido k",
-        "v": 37.01784618849003
+        "v": 27.41251403572257
+      },
+      {
+        "alto": 0.0285875211627422,
+        "amplitude_brl": 4381.953730982685,
+        "baixo": -0.024061975800284824,
+        "lado": "limite desfavorável",
+        "lucro_alto_brl": 36726.04124605773,
+        "lucro_baixo_brl": 32344.087515075043,
+        "premissa": "Religamento do R por e-mail (IC95%)",
+        "v": 32.344087515075046
       },
       {
         "alto": -0.043763835147653536,
-        "amplitude_brl": 2505.2739549656617,
+        "amplitude_brl": 2612.558153651611,
         "baixo": 0.00010960205680075191,
-        "lado": "limite favorável",
-        "lucro_alto_brl": 36480.25367978495,
-        "lucro_baixo_brl": 33974.97972481929,
-        "ordem": 5,
+        "lado": "limite desfavorável",
+        "lucro_alto_brl": 35841.3434573922,
+        "lucro_baixo_brl": 33228.78530374059,
         "premissa": "Δu extra do cupom (IC95%)",
-        "v": 36.48025367978495
+        "v": 33.22878530374059
+      },
+      {
+        "alto": 272.93391501662813,
+        "amplitude_brl": 1727.066084983373,
+        "baixo": 2000.0,
+        "lado": "limite desfavorável",
+        "lucro_alto_brl": 35262.13046554976,
+        "lucro_baixo_brl": 33535.064380566386,
+        "premissa": "Custo de IA (linha × 2 / só o calculado)",
+        "v": 33.53506438056639
       },
       {
         "alto": 0.08222926267281105,
-        "amplitude_brl": 1240.198185483874,
+        "amplitude_brl": 1293.3495362903268,
         "baixo": 0.3289170506912442,
-        "lado": "limite favorável",
-        "lucro_alto_brl": 35641.01609746342,
-        "lucro_baixo_brl": 34400.817911979546,
-        "ordem": 6,
+        "lado": "limite desfavorável",
+        "lucro_alto_brl": 34966.180892663164,
+        "lucro_baixo_brl": 33672.83135637284,
         "premissa": "Resgate do cupom r",
-        "v": 35.64101609746342
+        "v": 33.67283135637284
       },
       {
-        "alto": 150.3680721564564,
-        "amplitude_brl": 849.6319278435403,
-        "baixo": 1000.0,
+        "alto": 1.0,
+        "amplitude_brl": 38153.7320584598,
+        "baixo": 0.25,
         "lado": "limite favorável",
-        "lucro_alto_brl": 35577.24863014567,
-        "lucro_baixo_brl": 34727.616702302126,
-        "ordem": 7,
+        "lucro_alto_brl": 59970.88575287293,
+        "lucro_baixo_brl": 21817.15369441313,
+        "premissa": "Persistência φ do mensal [H]",
+        "v": 59.97088575287293
+      },
+      {
+        "alto": 1.0,
+        "amplitude_brl": 34047.416297496704,
+        "baixo": 0.15151515151515152,
+        "lado": "limite favorável",
+        "lucro_alto_brl": 54598.72041301981,
+        "lucro_baixo_brl": 20551.304115523104,
+        "premissa": "Persistência φ do anual [H]",
+        "v": 54.598720413019805
+      },
+      {
+        "alto": -0.05892562861636967,
+        "amplitude_brl": 33979.553434354115,
+        "baixo": -0.0102135655228245,
+        "lado": "limite favorável",
+        "lucro_alto_brl": 51524.841097743454,
+        "lucro_baixo_brl": 17545.28766338934,
+        "premissa": "Uplift do desafio no mensal (IC95%)",
+        "v": 51.524841097743455
+      },
+      {
+        "alto": 0.0,
+        "amplitude_brl": 24582.0,
+        "baixo": 2.0,
+        "lado": "limite favorável",
+        "lucro_alto_brl": 40680.564380566386,
+        "lucro_baixo_brl": 16098.564380566386,
+        "premissa": "Fadiga por contato [H]",
+        "v": 40.68056438056639
+      },
+      {
+        "alto": -0.05341911428257143,
+        "amplitude_brl": 22352.590856724353,
+        "baixo": -0.0149921122545702,
+        "lado": "limite favorável",
+        "lucro_alto_brl": 45711.359808928566,
+        "lucro_baixo_brl": 23358.768952204213,
+        "premissa": "Uplift do desafio no anual ativo (IC95%)",
+        "v": 45.71135980892856
+      },
+      {
+        "alto": 1.1764705882352942,
+        "amplitude_brl": 14854.24115273045,
+        "baixo": 0.85,
+        "lado": "limite favorável",
+        "lucro_alto_brl": 42564.38392258285,
+        "lucro_baixo_brl": 27710.1427698524,
+        "premissa": "Janela do uplift: 51 × 60 dias",
+        "v": 42.56438392258285
+      },
+      {
+        "alto": 0.05622263425763091,
+        "amplitude_brl": 8918.081076178845,
+        "baixo": 0.1394559860561062,
+        "lado": "limite favorável",
+        "lucro_alto_brl": 36330.59511190141,
+        "lucro_baixo_brl": 27412.51403572257,
+        "premissa": "Churn do retido k",
+        "v": 36.33059511190142
+      },
+      {
+        "alto": 0.0285875211627422,
+        "amplitude_brl": 4381.953730982685,
+        "baixo": -0.024061975800284824,
+        "lado": "limite favorável",
+        "lucro_alto_brl": 36726.04124605773,
+        "lucro_baixo_brl": 32344.087515075043,
+        "premissa": "Religamento do R por e-mail (IC95%)",
+        "v": 36.726041246057726
+      },
+      {
+        "alto": -0.043763835147653536,
+        "amplitude_brl": 2612.558153651611,
+        "baixo": 0.00010960205680075191,
+        "lado": "limite favorável",
+        "lucro_alto_brl": 35841.3434573922,
+        "lucro_baixo_brl": 33228.78530374059,
+        "premissa": "Δu extra do cupom (IC95%)",
+        "v": 35.8413434573922
+      },
+      {
+        "alto": 272.93391501662813,
+        "amplitude_brl": 1727.066084983373,
+        "baixo": 2000.0,
+        "lado": "limite favorável",
+        "lucro_alto_brl": 35262.13046554976,
+        "lucro_baixo_brl": 33535.064380566386,
         "premissa": "Custo de IA (linha × 2 / só o calculado)",
-        "v": 35.57724863014567
+        "v": 35.26213046554976
+      },
+      {
+        "alto": 0.08222926267281105,
+        "amplitude_brl": 1293.3495362903268,
+        "baixo": 0.3289170506912442,
+        "lado": "limite favorável",
+        "lucro_alto_brl": 34966.180892663164,
+        "lucro_baixo_brl": 33672.83135637284,
+        "premissa": "Resgate do cupom r",
+        "v": 34.96618089266316
       }
     ],
-    "data-9bccc08b14c7d2dd4e1d6f87211ab57f": [
+    "data-6334b790d414aa3f157e5fb1c72f638e": [
       {
-        "x": 35.22761670230213
+        "x": 34.53506438056639
       }
     ]
   },
-  "height": 230,
+  "height": 270,
   "layer": [
     {
       "data": {
-        "name": "data-93388f61e26bdac282a7ccbebf674f1a"
+        "name": "data-0f399c3d64d6183e4ec67bfbd4526dce"
       },
       "encoding": {
         "color": {
@@ -267,7 +311,7 @@
         },
         "x": {
           "field": "v",
-          "title": "Lucro da onda (R$ mil)",
+          "title": "Lucro do ciclo de 60 dias (R$ mil)",
           "type": "quantitative"
         },
         "x2": {
@@ -279,14 +323,17 @@
           },
           "field": "premissa",
           "sort": [
-            "Persistência φ [H]",
+            "Persistência φ do mensal [H]",
+            "Persistência φ do anual [H]",
             "Uplift do desafio no mensal (IC95%)",
             "Fadiga por contato [H]",
             "Uplift do desafio no anual ativo (IC95%)",
+            "Janela do uplift: 51 × 60 dias",
             "Churn do retido k",
+            "Religamento do R por e-mail (IC95%)",
             "Δu extra do cupom (IC95%)",
-            "Resgate do cupom r",
-            "Custo de IA (linha × 2 / só o calculado)"
+            "Custo de IA (linha × 2 / só o calculado)",
+            "Resgate do cupom r"
           ],
           "title": null,
           "type": "nominal"
@@ -299,13 +346,13 @@
       "transform": [
         {
           "as": "base",
-          "calculate": "35.22761670230213"
+          "calculate": "34.53506438056639"
         }
       ]
     },
     {
       "data": {
-        "name": "data-9bccc08b14c7d2dd4e1d6f87211ab57f"
+        "name": "data-6334b790d414aa3f157e5fb1c72f638e"
       },
       "encoding": {
         "x": {
@@ -321,7 +368,7 @@
   ],
   "title": {
     "subtitle": [
-      "Lucro da onda no base: R$ 35,2 mil · cada barra move uma premissa"
+      "Lucro do ciclo no base: R$ 34,5 mil · cada barra move uma premissa"
     ],
     "text": "O lucro depende mais da persistência e do uplift do desafio que do cupom"
   },

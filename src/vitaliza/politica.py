@@ -95,15 +95,16 @@ def valor_retencao(plano, receita_mes, c: dict) -> np.ndarray:
     plano = np.asarray(plano)
     margem = np.asarray(receita_mes, float) - c["custo_servir_mes"]
     H, k, phi = int(c["horizonte_meses"]), c["churn_pos_retencao_k"], c["persistencia_phi"]
+    phi_a = c.get("persistencia_phi_anual", phi)  # φ próprio do anual (S10, decisão 102); ausente = mesmo φ (v1)
     meses_mensal = (1 - (1 - k) ** H) / k if k > 0 else H
     v_mensal = phi * margem * meses_mensal
-    v_anual = phi * (1 - c["religamento_anual"]) * margem * min(H, 12)
+    v_anual = phi_a * (1 - c["religamento_anual"]) * margem * min(H, 12)
     return np.where(plano == "anual", v_anual, v_mensal)
 
 
 def valor_dano(valor_retencao_brl, c: dict) -> np.ndarray:
     """Valor de um desligamento induzido no P2 parado: o mesmo ciclo anual, com φ próprio do dano (φ_dano)."""
-    phi = c["persistencia_phi"]
+    phi = c.get("persistencia_phi_anual", c["persistencia_phi"])  # o dano é do anual parado
     v = np.asarray(valor_retencao_brl, float)
     return v / phi * c["persistencia_phi_dano"] if phi > 0 else np.zeros_like(v)
 

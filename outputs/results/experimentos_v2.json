@@ -1,162 +1,188 @@
 {
-  "fonte": "notebooks/17_politica_v2.py; politica_v2.poder, mde e prob_gate",
+  "fonte": "notebooks/17_politica_v2.py; politica_v2.poder, mde, prob_gate e semana_conclusao",
   "convencoes": {
     "alfa": 0.05,
     "poder": 0.8,
     "teste": "z bicaudal para diferença de proporções (MDE)",
     "gate": "adota: estimativa ≥ break-even e IC80% unilateral > 0; abandona: limite superior do IC80% unilateral < break-even; senão continua",
-    "concluir": "P(adotar | efeito esperado) ≥ 80% e P(abandonar | efeito nulo) ≥ 80%",
-    "onda": "1 envio por mês, desfecho em 60 dias + 1 semana de fechamento",
-    "ondas_independentes": "[H] cada onda traz um grupo novo (o score do mensal gira com o dia da cobrança); a análise oficial agrupa por pessoa",
+    "concluir": "P(adotar | efeito de interesse) ≥ 80% (horizonte fixo); P(adotar | efeito nulo) ≤ 20%",
+    "ciclo": "cada cliente recebe o ciclo uma vez a cada 60 dias; a carteira roda em duas metades mensais",
+    "calendario": "K ciclos = 2K meses de envios; leitura 60 dias + 1 semana depois do último envio",
+    "semana_10": "só leitura parcial e gate de segurança (descadastro, reclamação, r̂)",
     "holdout": 0.1,
-    "max_ondas": 12
+    "max_ciclos": 12
   },
   "e1": {
-    "n_t_por_onda": 140.0,
-    "n_c_por_onda": 154.0,
+    "n_t_por_ciclo": 146.0,
+    "n_c_por_ciclo": 148.0,
     "p0": 0.34919996793037233,
     "delta_esperado": 0.0685041564630579,
     "delta_interesse": 0.0685041564630579,
     "break_even_reducao": 0.04527976105622592,
-    "mde_pp_1_onda": 14.591485802432851,
-    "poder_1_onda": 0.24173972437643496,
-    "ondas_para_concluir": 4,
-    "ondas_para_futilidade_se_nulo": 5,
-    "p_adotar_na_conclusao": 0.8050734128828907,
+    "mde_pp_1_ciclo": 14.559328117314582,
+    "poder_1_ciclo": 0.24318618247533738,
+    "ciclos_para_concluir": 4,
+    "ciclos_para_futilidade_se_nulo": 5,
+    "semana_conclusao": 40.15428571428571,
+    "p_adotar_na_conclusao": 0.8050507407727852,
     "p_falsa_adocao_max": 0.19999999999999996,
-    "por_onda": [
+    "por_ciclo": [
       {
-        "ondas": 1,
-        "mde_pp": 14.591485802432851,
-        "poder_superioridade": 0.24173972437643496,
-        "p_adotar_se_interesse": 0.6651510242000104,
-        "p_adotar_se_referencia": 0.6651510242000104,
+        "ciclos": 1,
+        "mde_pp": 14.559328117314582,
+        "poder_superioridade": 0.24318618247533738,
+        "p_adotar_se_interesse": 0.6651068388991825,
+        "p_adotar_se_referencia": 0.6651068388991825,
         "p_adotar_se_nulo": 0.19999999999999996,
-        "p_futilidade_se_nulo": 0.48873522607310216,
-        "p_futilidade_se_referencia": 0.10176420331871922
+        "p_futilidade_se_nulo": 0.48909610149163596,
+        "p_futilidade_se_referencia": 0.10177151331515816
       },
       {
-        "ondas": 2,
-        "mde_pp": 10.553500756160561,
-        "poder_superioridade": 0.4297036663020095,
-        "p_adotar_se_interesse": 0.7284160689212472,
-        "p_adotar_se_referencia": 0.7284160689212472,
-        "p_adotar_se_nulo": 0.12501134478753384,
-        "p_futilidade_se_nulo": 0.6212148720977584,
-        "p_futilidade_se_referencia": 0.07357796059166702
+        "ciclos": 2,
+        "mde_pp": 10.534172921005238,
+        "poder_superioridade": 0.43149301421540576,
+        "p_adotar_se_interesse": 0.7283967826357446,
+        "p_adotar_se_referencia": 0.7283967826357446,
+        "p_adotar_se_nulo": 0.12474807802740973,
+        "p_futilidade_se_nulo": 0.6217015756437931,
+        "p_futilidade_se_referencia": 0.07358607405623735
       },
       {
-        "ondas": 3,
-        "mde_pp": 8.696825775526024,
-        "poder_superioridade": 0.5893115466191521,
-        "p_adotar_se_interesse": 0.7717677355379038,
-        "p_adotar_se_referencia": 0.7717677355379038,
-        "p_adotar_se_nulo": 0.0794446421513757,
-        "p_futilidade_se_nulo": 0.7147094110998794,
-        "p_futilidade_se_referencia": 0.056335371886938046
+        "ciclos": 3,
+        "mde_pp": 8.682235829000229,
+        "poder_superioridade": 0.591065628807591,
+        "p_adotar_se_interesse": 0.7717461998674249,
+        "p_adotar_se_referencia": 0.7717461998674249,
+        "p_adotar_se_nulo": 0.0792131055209353,
+        "p_futilidade_se_nulo": 0.7152415606995908,
+        "p_futilidade_se_referencia": 0.0563434474133098
       },
       {
-        "ondas": 4,
-        "mde_pp": 7.571436193720547,
-        "poder_superioridade": 0.7141512440474487,
-        "p_adotar_se_interesse": 0.8050734128828907,
-        "p_adotar_se_referencia": 0.8050734128828907,
-        "p_adotar_se_nulo": 0.051893853176438576,
-        "p_futilidade_se_nulo": 0.7838144092715249,
-        "p_futilidade_se_referencia": 0.04442410945316234
+        "ciclos": 4,
+        "mde_pp": 7.559398086602384,
+        "poder_superioridade": 0.7156722561711467,
+        "p_adotar_se_interesse": 0.8050507407727852,
+        "p_adotar_se_referencia": 0.8050507407727852,
+        "p_adotar_se_nulo": 0.05170186824326384,
+        "p_futilidade_se_nulo": 0.7843445446021551,
+        "p_futilidade_se_referencia": 0.04443182556547071
       },
       {
-        "ondas": 5,
-        "mde_pp": 6.79576678122907,
-        "poder_superioridade": 0.8064597431023651,
-        "p_adotar_se_interesse": 0.8318192213314919,
-        "p_adotar_se_referencia": 0.8318192213314919,
-        "p_adotar_se_nulo": 0.03447288670937243,
-        "p_futilidade_se_nulo": 0.8357534682306609,
-        "p_futilidade_se_referencia": 0.03569407619955214
+        "ciclos": 5,
+        "mde_pp": 6.785355881718673,
+        "poder_superioridade": 0.8076788823695192,
+        "p_adotar_se_interesse": 0.8317961107365969,
+        "p_adotar_se_referencia": 0.8317961107365969,
+        "p_adotar_se_nulo": 0.03431875207269963,
+        "p_futilidade_se_nulo": 0.8362537813010793,
+        "p_futilidade_se_referencia": 0.03570129760500668
       },
       {
-        "ondas": 6,
-        "mde_pp": 6.21931190339826,
-        "poder_superioridade": 0.8719338355275201,
-        "p_adotar_se_interesse": 0.8538611501734643,
-        "p_adotar_se_referencia": 0.8538611501734643,
-        "p_adotar_se_nulo": 0.023165341205923173,
-        "p_futilidade_se_nulo": 0.8750818095819907,
-        "p_futilidade_se_referencia": 0.029062146015636735
+        "ciclos": 6,
+        "mde_pp": 6.210043894633078,
+        "poder_superioridade": 0.8728578643838776,
+        "p_adotar_se_interesse": 0.8538380685727318,
+        "p_adotar_se_referencia": 0.8538380685727318,
+        "p_adotar_se_nulo": 0.0230440947716668,
+        "p_futilidade_se_nulo": 0.8755373176917172,
+        "p_futilidade_se_referencia": 0.029068822367043626
       },
       {
-        "ondas": 7,
-        "mde_pp": 5.769064226497164,
-        "poder_superioridade": 0.916893515166152,
-        "p_adotar_se_interesse": 0.8723393414689466,
-        "p_adotar_se_referencia": 0.8723393414689466,
-        "p_adotar_se_nulo": 0.015698538236785464,
-        "p_futilidade_se_nulo": 0.904966729930863,
-        "p_futilidade_se_referencia": 0.023900100511057613
+        "ciclos": 7,
+        "mde_pp": 5.760650890196893,
+        "poder_superioridade": 0.9175648015695762,
+        "p_adotar_se_interesse": 0.8723166112564664,
+        "p_adotar_se_referencia": 0.8723166112564664,
+        "p_adotar_se_nulo": 0.015604496530804646,
+        "p_futilidade_se_nulo": 0.9053708669168562,
+        "p_futilidade_se_referencia": 0.023906224522454566
       },
       {
-        "ondas": 8,
-        "mde_pp": 5.40473636582687,
-        "poder_superioridade": 0.9469681489425371,
-        "p_adotar_se_interesse": 0.8880188029215003,
-        "p_adotar_se_referencia": 0.8880188029215003,
-        "p_adotar_se_nulo": 0.010707449641163325,
-        "p_futilidade_se_nulo": 0.927712947165668,
-        "p_futilidade_se_referencia": 0.019810412797788727
+        "ciclos": 8,
+        "mde_pp": 5.396990903010455,
+        "poder_superioridade": 0.9474397268695953,
+        "p_adotar_se_interesse": 0.8879966483351667,
+        "p_adotar_se_referencia": 0.8879966483351667,
+        "p_adotar_se_nulo": 0.010635256719048303,
+        "p_futilidade_se_nulo": 0.9280645419171997,
+        "p_futilidade_se_referencia": 0.01981599994678065
       },
       {
-        "ondas": 9,
-        "mde_pp": 5.102029692079916,
-        "poder_superioridade": 0.9666527704837575,
-        "p_adotar_se_interesse": 0.9014443733134684,
-        "p_adotar_se_referencia": 0.9014443733134684,
-        "p_adotar_se_nulo": 0.007340731854150961,
-        "p_futilidade_se_nulo": 0.9450365072052594,
-        "p_futilidade_se_referencia": 0.016526178293489974
+        "ciclos": 9,
+        "mde_pp": 5.094823392368081,
+        "poder_superioridade": 0.9669750893682211,
+        "p_adotar_se_interesse": 0.9014229491396595,
+        "p_adotar_se_referencia": 0.9014229491396595,
+        "p_adotar_se_nulo": 0.007285746243796409,
+        "p_futilidade_se_nulo": 0.945337692476952,
+        "p_futilidade_se_referencia": 0.016531256022640627
       },
       {
-        "ondas": 10,
-        "mde_pp": 4.8452998311162,
-        "poder_superioridade": 0.9793011876986735,
-        "p_adotar_se_interesse": 0.9130210107410708,
-        "p_adotar_se_referencia": 0.9130210107410708,
-        "p_adotar_se_nulo": 0.005053656238866,
-        "p_futilidade_se_nulo": 0.9582308438105993,
-        "p_futilidade_se_referencia": 0.01386034385264526
+        "ciclos": 10,
+        "mde_pp": 4.838539824749235,
+        "poder_superioridade": 0.9795164877459162,
+        "p_adotar_se_interesse": 0.9130004211839684,
+        "p_adotar_se_referencia": 0.9130004211839684,
+        "p_adotar_se_nulo": 0.005012035864411013,
+        "p_futilidade_se_nulo": 0.9584856221902498,
+        "p_futilidade_se_referencia": 0.013864945485395345
       },
       {
-        "ondas": 11,
-        "mde_pp": 4.6239565389137045,
-        "poder_superioridade": 0.9873000501318556,
-        "p_adotar_se_interesse": 0.923059440702072,
-        "p_adotar_se_referencia": 0.923059440702072,
-        "p_adotar_se_nulo": 0.003491234734621096,
-        "p_futilidade_se_nulo": 0.9682773511173256,
-        "p_futilidade_se_referencia": 0.011677501266187268
+        "ciclos": 11,
+        "mde_pp": 4.6175733613904555,
+        "poder_superioridade": 0.9874410740531664,
+        "p_adotar_se_interesse": 0.9230397524335604,
+        "p_adotar_se_referencia": 0.9230397524335604,
+        "p_adotar_se_nulo": 0.0034598888498237335,
+        "p_futilidade_se_nulo": 0.9684906310356127,
+        "p_futilidade_se_referencia": 0.011681662462345537
       },
       {
-        "ondas": 12,
-        "mde_pp": 4.430540195898844,
-        "poder_superioridade": 0.9922885574928296,
-        "p_adotar_se_interesse": 0.9318039909669231,
-        "p_adotar_se_referencia": 0.9318039909669231,
-        "p_adotar_se_nulo": 0.002418945990352195,
-        "p_futilidade_se_nulo": 0.9759233353854312,
-        "p_futilidade_se_referencia": 0.00987711675351294
+        "ciclos": 12,
+        "mde_pp": 4.424480367279402,
+        "poder_superioridade": 0.9923793749424893,
+        "p_adotar_se_interesse": 0.9317852424905162,
+        "p_adotar_se_referencia": 0.9317852424905162,
+        "p_adotar_se_nulo": 0.0023954359680793402,
+        "p_futilidade_se_nulo": 0.976100302118995,
+        "p_futilidade_se_referencia": 0.009880873414182532
       }
     ],
     "corte": 0.3,
-    "n_por_onda": 294,
+    "n_por_ciclo": 294,
     "p_medio": 0.4576962542626486,
     "valor_reter_medio_brl": 130.42704968844487,
     "hipotese": "o cupom reduz a saída do P1 acima de t* além do desafio, o bastante para pagar o resgate",
-    "populacao": "P1 ativo na cobertura, fora do holdout, score ≥ 0,30 (topo 5,5% do P1)",
+    "populacao": "P1 ativo na cobertura, fora do holdout, score ≥ 0,30 (regra: topo 5,5% do P1)",
     "bracos": {
       "A": "desafio (e-mail + push)",
       "B": "cupom de 30% por 3 meses (e-mail + push)"
     },
-    "alocacao": "50/50 por hash do user_id (sal 'cupom'; o braço B da v1 continua no B)",
+    "alocacao": "50/50 por hash do user_id (sal 'cupom'), estratificado pelas células E2/E3",
+    "estratificacao": {
+      "celulas": {
+        "E2-WhatsApp | fora do E3": {
+          "E1-A": 14,
+          "E1-B": 14
+        },
+        "E2-controle | fora do E3": {
+          "E1-A": 11,
+          "E1-B": 10
+        },
+        "fora do E2 | E3-controle": {
+          "E1-A": 65,
+          "E1-B": 64
+        },
+        "fora do E2 | E3-ligação": {
+          "E1-A": 58,
+          "E1-B": 58
+        }
+      },
+      "n_no_E3": 245,
+      "n_total": 294,
+      "analise": "regressão com braço do E1 + célula E2/E3 como estrato (fatorial)"
+    },
+    "reentrada": "entra no E1 uma vez (braço fixo pelo hash); cupom no máximo 1 vez a cada 12 meses; depois, desafio",
     "desfecho": "saiu em 60 dias após o envio (rótulo P1); resgate r̂ medido na 1ª cobrança",
     "delta_fonte": "Δu × p̄ do grupo (p em nível [H]); break-even = r × R$ 35,91 ÷ V̄ (recalculado com r̂)",
     "checagem_tercil_agosto": {
@@ -168,96 +194,101 @@
     },
     "cortes_alternativos": [
       {
-        "n_t_por_onda": 230.5,
-        "n_c_por_onda": 230.5,
+        "n_t_por_ciclo": 230.5,
+        "n_c_por_ciclo": 230.5,
         "p0": 0.2970595271875916,
         "delta_esperado": 0.05827552748618341,
         "delta_interesse": 0.06753085881603149,
         "break_even_reducao": 0.045020572544021,
-        "mde_pp_1_onda": 11.138498374979392,
-        "poder_1_onda": 0.3766079571266743,
-        "ondas_para_concluir": 3,
-        "ondas_para_futilidade_se_nulo": 3,
+        "mde_pp_1_ciclo": 11.138498374979392,
+        "poder_1_ciclo": 0.3766079571266743,
+        "ciclos_para_concluir": 3,
+        "ciclos_para_futilidade_se_nulo": 3,
+        "semana_conclusao": 31.457142857142856,
         "p_adotar_na_conclusao": 0.8297503677456048,
         "p_falsa_adocao_max": 0.14510280441513457,
         "corte": 0.25,
-        "n_por_onda": 461,
+        "n_por_ciclo": 461,
         "p_medio": 0.38935580003805736,
         "valor_reter_medio_brl": 131.17793291914947
       },
       {
-        "n_t_por_onda": 140.0,
-        "n_c_por_onda": 154.0,
+        "n_t_por_ciclo": 146.0,
+        "n_c_por_ciclo": 148.0,
         "p0": 0.34919996793037233,
         "delta_esperado": 0.0685041564630579,
         "delta_interesse": 0.0685041564630579,
         "break_even_reducao": 0.04527976105622592,
-        "mde_pp_1_onda": 14.591485802432851,
-        "poder_1_onda": 0.24173972437643496,
-        "ondas_para_concluir": 4,
-        "ondas_para_futilidade_se_nulo": 5,
-        "p_adotar_na_conclusao": 0.8050734128828907,
+        "mde_pp_1_ciclo": 14.559328117314582,
+        "poder_1_ciclo": 0.24318618247533738,
+        "ciclos_para_concluir": 4,
+        "ciclos_para_futilidade_se_nulo": 5,
+        "semana_conclusao": 40.15428571428571,
+        "p_adotar_na_conclusao": 0.8050507407727852,
         "p_falsa_adocao_max": 0.19999999999999996,
         "corte": 0.3,
-        "n_por_onda": 294,
+        "n_por_ciclo": 294,
         "p_medio": 0.4576962542626486,
         "valor_reter_medio_brl": 130.42704968844487
       },
       {
-        "n_t_por_onda": 118.5,
-        "n_c_por_onda": 118.5,
+        "n_t_por_ciclo": 118.5,
+        "n_c_por_ciclo": 118.5,
         "p0": 0.3742682245465945,
         "delta_esperado": 0.07342191113431887,
         "delta_interesse": 0.07342191113431887,
         "break_even_reducao": 0.045346718603808116,
-        "mde_pp_1_onda": 16.465652398518625,
-        "poder_1_onda": 0.22227829120726408,
-        "ondas_para_concluir": 4,
-        "ondas_para_futilidade_se_nulo": 6,
+        "mde_pp_1_ciclo": 16.465652398518625,
+        "poder_1_ciclo": 0.22227829120726408,
+        "ciclos_para_concluir": 4,
+        "ciclos_para_futilidade_se_nulo": 6,
+        "semana_conclusao": 40.15428571428571,
         "p_adotar_na_conclusao": 0.8203691368710844,
         "p_falsa_adocao_max": 0.19999999999999996,
         "corte": 0.35,
-        "n_por_onda": 237,
+        "n_por_ciclo": 237,
         "p_medio": 0.490553207893376,
         "valor_reter_medio_brl": 130.23446518278703
       },
       {
-        "n_t_por_onda": 91.0,
-        "n_c_por_onda": 91.0,
+        "n_t_por_ciclo": 91.0,
+        "n_c_por_ciclo": 91.0,
         "p0": 0.4010835961238309,
         "delta_esperado": 0.07868240534635819,
         "delta_interesse": 0.07868240534635819,
         "break_even_reducao": 0.04532192685107343,
-        "mde_pp_1_onda": 19.016170389196184,
-        "poder_1_onda": 0.19641788421735334,
-        "ondas_para_concluir": 4,
-        "ondas_para_futilidade_se_nulo": 8,
+        "mde_pp_1_ciclo": 19.016170389196184,
+        "poder_1_ciclo": 0.19641788421735334,
+        "ciclos_para_concluir": 4,
+        "ciclos_para_futilidade_se_nulo": 8,
+        "semana_conclusao": 40.15428571428571,
         "p_adotar_na_conclusao": 0.8263373462725491,
         "p_falsa_adocao_max": 0.19999999999999996,
         "corte": 0.4,
-        "n_por_onda": 182,
+        "n_por_ciclo": 182,
         "p_medio": 0.5257001043845274,
         "valor_reter_medio_brl": 130.30570532817967
       }
     ],
-    "reavaliacao": "leitura interina com 2 ondas fechadas; r̂ da onda 1 refaz o break-even; decisão final na onda indicada em ondas_para_concluir (ou antes, se um gate passar)"
+    "reavaliacao": "semana 10: só gate de segurança (descadastro, reclamação, r̂ da primeira metade); leitura interina na semana 23 (2 ciclos); decisão na semana 40"
   },
   "e2": {
-    "n_t_por_onda": 762.0,
-    "n_c_por_onda": 738.0,
+    "n_t_por_ciclo": 762.0,
+    "n_c_por_ciclo": 738.0,
     "p0": 0.1562461594380071,
     "delta_esperado": 0.02197120163157756,
     "delta_interesse": 0.02197120163157756,
     "break_even_reducao": 0.007234714440731646,
-    "mde_pp_1_onda": 4.888299138174751,
-    "poder_1_onda": 0.2269043698626881,
-    "ondas_para_concluir": 2,
-    "ondas_para_futilidade_se_nulo": null,
+    "mde_pp_1_ciclo": 4.888299138174751,
+    "poder_1_ciclo": 0.2269043698626881,
+    "ciclos_para_concluir": 2,
+    "ciclos_para_futilidade_se_nulo": null,
+    "semana_conclusao": 22.759999999999998,
     "p_adotar_na_conclusao": 0.8066897314717034,
     "p_falsa_adocao_max": 0.19999999999999996,
-    "por_onda": [
+    "por_ciclo": [
       {
-        "ondas": 1,
+        "ciclos": 1,
         "mde_pp": 4.888299138174751,
         "poder_superioridade": 0.2269043698626881,
         "p_adotar_se_interesse": 0.642698522610975,
@@ -267,7 +298,7 @@
         "p_futilidade_se_referencia": 0.0493303909279244
       },
       {
-        "ondas": 2,
+        "ciclos": 2,
         "mde_pp": 3.5324192143106425,
         "poder_superioridade": 0.40081208288019166,
         "p_adotar_se_interesse": 0.8066897314717034,
@@ -277,7 +308,7 @@
         "p_futilidade_se_referencia": 0.02347258069375711
       },
       {
-        "ondas": 3,
+        "ciclos": 3,
         "mde_pp": 2.911647493151897,
         "poder_superioridade": 0.552597412600759,
         "p_adotar_se_interesse": 0.8942566747952447,
@@ -287,7 +318,7 @@
         "p_futilidade_se_referencia": 0.012410846514569213
       },
       {
-        "ondas": 4,
+        "ciclos": 4,
         "mde_pp": 2.535716121452743,
         "poder_superioridade": 0.6756879456438599,
         "p_adotar_se_interesse": 0.9421387026757799,
@@ -297,7 +328,7 @@
         "p_futilidade_se_referencia": 0.006924796945811503
       },
       {
-        "ondas": 5,
+        "ciclos": 5,
         "mde_pp": 2.276647962294299,
         "poder_superioridade": 0.7705526588751318,
         "p_adotar_se_interesse": 0.9649046529058731,
@@ -307,7 +338,7 @@
         "p_futilidade_se_referencia": 0.003997281577156388
       },
       {
-        "ondas": 6,
+        "ciclos": 6,
         "mde_pp": 2.084100813732041,
         "poder_superioridade": 0.8409401554308726,
         "p_adotar_se_interesse": 0.9763441118686595,
@@ -317,7 +348,7 @@
         "p_futilidade_se_referencia": 0.0023631476749607825
       },
       {
-        "ondas": 7,
+        "ciclos": 7,
         "mde_pp": 1.933684607164311,
         "poder_superioridade": 0.8916359636356902,
         "p_adotar_se_interesse": 0.9839202796761615,
@@ -327,7 +358,7 @@
         "p_futilidade_se_referencia": 0.0014223271777712224
       },
       {
-        "ondas": 8,
+        "ciclos": 8,
         "mde_pp": 1.8119484393195378,
         "poder_superioridade": 0.9272787829838761,
         "p_adotar_se_interesse": 0.9889993886123339,
@@ -337,7 +368,7 @@
         "p_futilidade_se_referencia": 0.0008681939965032178
       },
       {
-        "ondas": 9,
+        "ciclos": 9,
         "mde_pp": 1.7107820996671088,
         "poder_superioridade": 0.9518397806340388,
         "p_adotar_se_interesse": 0.9924355698285099,
@@ -347,7 +378,7 @@
         "p_futilidade_se_referencia": 0.0005360274886657825
       },
       {
-        "ondas": 10,
+        "ciclos": 10,
         "mde_pp": 1.6249646519347194,
         "poder_superioridade": 0.9684777956617736,
         "p_adotar_se_interesse": 0.9947767066253946,
@@ -357,7 +388,7 @@
         "p_futilidade_se_referencia": 0.00033409794542237173
       },
       {
-        "ondas": 11,
+        "ciclos": 11,
         "mde_pp": 1.5509620056278377,
         "poder_superioridade": 0.9795835025962162,
         "p_adotar_se_interesse": 0.9963807690718504,
@@ -367,7 +398,7 @@
         "p_futilidade_se_referencia": 0.0002099176309328554
       },
       {
-        "ondas": 12,
+        "ciclos": 12,
         "mde_pp": 1.4862847588072032,
         "poder_superioridade": 0.9869012319191731,
         "p_adotar_se_interesse": 0.9974848769649172,
@@ -382,30 +413,31 @@
     "efeito_referencia": "[H] o WhatsApp acrescenta metade do efeito relativo do desafio sobre quem já recebeu o e-mail",
     "efeito_referencia_relativo": 0.1406191468040208,
     "hipotese": "[H] um WhatsApp reduz a saída dos 1.500 que seguem o topo além do e-mail",
-    "populacao": "posições 301 a 1800 da cobertura por score",
+    "populacao": "posições 301 a 1800 da cobertura por score (por ciclo)",
     "alocacao": "50/50 por hash (sal 'whatsapp'); controle = só e-mail",
     "bracos": {
       "A": "só e-mail + push",
       "B": "WhatsApp + e-mail + push"
     },
-    "reavaliacao": "leitura na onda 1; o break-even é baixo, então a pergunta é se há efeito e se há fadiga"
+    "reavaliacao": "decisão na semana 23; o break-even é baixo: a pergunta é se há efeito e se há fadiga"
   },
   "e3": {
-    "n_t_por_onda": 141.0,
-    "n_c_por_onda": 159.0,
+    "n_t_por_ciclo": 141.0,
+    "n_c_por_ciclo": 159.0,
     "p0": 0.3472817372012782,
     "delta_esperado": 0.13430090521143997,
     "delta_interesse": 0.22059352542573019,
     "break_even_reducao": 0.14706235028382011,
-    "mde_pp_1_onda": 14.442013509143331,
-    "poder_1_onda": 0.9956291436580788,
-    "ondas_para_concluir": 1,
-    "ondas_para_futilidade_se_nulo": 1,
+    "mde_pp_1_ciclo": 14.442013509143331,
+    "poder_1_ciclo": 0.9956291436580788,
+    "ciclos_para_concluir": 1,
+    "ciclos_para_futilidade_se_nulo": 1,
+    "semana_conclusao": 14.062857142857142,
     "p_adotar_na_conclusao": 0.9410946181343829,
     "p_falsa_adocao_max": 0.003790210430688945,
-    "por_onda": [
+    "por_ciclo": [
       {
-        "ondas": 1,
+        "ciclos": 1,
         "mde_pp": 14.442013509143331,
         "poder_superioridade": 0.9956291436580788,
         "p_adotar_se_interesse": 0.9410946181343829,
@@ -415,7 +447,7 @@
         "p_futilidade_se_referencia": 0.2769116837367989
       },
       {
-        "ondas": 2,
+        "ciclos": 2,
         "mde_pp": 10.443342595935668,
         "poder_superioridade": 0.9999975087047877,
         "p_adotar_se_interesse": 0.9865122098829674,
@@ -425,7 +457,7 @@
         "p_futilidade_se_referencia": 0.3125408635045983
       },
       {
-        "ondas": 3,
+        "ciclos": 3,
         "mde_pp": 8.605451383544448,
         "poder_superioridade": 0.9999999993058898,
         "p_adotar_se_interesse": 0.9966254557106552,
@@ -435,7 +467,7 @@
         "p_futilidade_se_referencia": 0.34114692275125
       },
       {
-        "ondas": 4,
+        "ciclos": 4,
         "mde_pp": 7.49161878437056,
         "poder_superioridade": 0.9999999999998704,
         "p_adotar_se_interesse": 0.9991201725895885,
@@ -445,7 +477,7 @@
         "p_futilidade_se_referencia": 0.36600234506705065
       },
       {
-        "ondas": 5,
+        "ciclos": 5,
         "mde_pp": 6.723979823370299,
         "poder_superioridade": 1.0,
         "p_adotar_se_interesse": 0.999764981583543,
@@ -455,7 +487,7 @@
         "p_futilidade_se_referencia": 0.388380662817151
       },
       {
-        "ondas": 6,
+        "ciclos": 6,
         "mde_pp": 6.153523587057296,
         "poder_superioridade": 1.0,
         "p_adotar_se_interesse": 0.9999362071623284,
@@ -465,7 +497,7 @@
         "p_futilidade_se_referencia": 0.408938593634543
       },
       {
-        "ondas": 7,
+        "ciclos": 7,
         "mde_pp": 5.707977842165786,
         "poder_superioridade": 1.0,
         "p_adotar_se_interesse": 0.9999824851019822,
@@ -475,7 +507,7 @@
         "p_futilidade_se_referencia": 0.4280687687845206
       },
       {
-        "ondas": 8,
+        "ciclos": 8,
         "mde_pp": 5.34746454992258,
         "poder_superioridade": 1.0,
         "p_adotar_se_interesse": 0.9999951497066735,
@@ -485,7 +517,7 @@
         "p_futilidade_se_referencia": 0.4460289298638838
       },
       {
-        "ondas": 9,
+        "ciclos": 9,
         "mde_pp": 5.047933575238385,
         "poder_superioridade": 1.0,
         "p_adotar_se_interesse": 0.9999986478391611,
@@ -495,7 +527,7 @@
         "p_futilidade_se_referencia": 0.46299965171113494
       },
       {
-        "ondas": 10,
+        "ciclos": 10,
         "mde_pp": 4.793901315369962,
         "poder_superioridade": 1.0,
         "p_adotar_se_interesse": 0.9999996210238017,
@@ -505,7 +537,7 @@
         "p_futilidade_se_referencia": 0.4791136989247917
       },
       {
-        "ondas": 11,
+        "ciclos": 11,
         "mde_pp": 4.574886773327224,
         "poder_superioridade": 1.0,
         "p_adotar_se_interesse": 0.9999998933160049,
@@ -515,7 +547,7 @@
         "p_futilidade_se_referencia": 0.4944723983616586
       },
       {
-        "ondas": 12,
+        "ciclos": 12,
         "mde_pp": 4.3835075174531255,
         "poder_superioridade": 1.0,
         "p_adotar_se_interesse": 0.9999999698577592,
@@ -530,7 +562,7 @@
     "efeito_referencia": "[H] a ligação repete o efeito relativo do cupom sobre quem já recebeu o e-mail",
     "efeito_referencia_relativo": 0.38672032193158956,
     "hipotese": "[H] a ligação do CS reduz a saída do topo 300 além do e-mail",
-    "populacao": "posições 1 a 300 da cobertura por score",
+    "populacao": "posições 1 a 300 da cobertura por score (por ciclo)",
     "alocacao": "50/50 por hash (sal 'cs'); controle = só e-mail",
     "bracos": {
       "A": "só e-mail + push",
@@ -538,150 +570,150 @@
     },
     "se_repetir_o_desafio": {
       "delta_esperado": 0.09222928968143315,
-      "ondas_para_futilidade_se_nulo": 1,
-      "p_futilidade_1_onda": 0.5791141767487873,
-      "p_futilidade_2_ondas": 0.7359559825901756
+      "p_futilidade_1_ciclo": 0.5791141767487873,
+      "p_futilidade_2_ciclos": 0.7359559825901756
     },
-    "reavaliacao": "futilidade na leitura da onda 1 (semana 10): sem efeito, o CS sai; o custo é aprendizado"
+    "reavaliacao": "decisão na semana 14 (1 ciclo); sem efeito, o CS sai e o custo fica como aprendizado"
   },
   "holdout": {
-    "n_t_por_onda": 10606.0,
-    "n_c_por_onda": 1205.0,
+    "n_t_por_ciclo": 10606.0,
+    "n_c_por_ciclo": 1205.0,
     "p0": 0.11931430872917749,
     "delta_esperado": 0.035497033243904526,
     "delta_interesse": 0.035497033243904526,
-    "break_even_reducao": 0.007724838099510886,
-    "mde_pp_1_onda": 2.577764758185304,
-    "poder_1_onda": 0.9726189478591073,
-    "ondas_para_concluir": 1,
-    "ondas_para_futilidade_se_nulo": 5,
+    "break_even_reducao": 0.007350182794579497,
+    "mde_pp_1_ciclo": 2.577764758185304,
+    "poder_1_ciclo": 0.9726189478591073,
+    "ciclos_para_concluir": 1,
+    "ciclos_para_futilidade_se_nulo": 6,
+    "semana_conclusao": 14.062857142857142,
     "p_adotar_na_conclusao": 0.997530860186355,
     "p_falsa_adocao_max": 0.19999999999999996,
-    "por_onda": [
+    "por_ciclo": [
       {
-        "ondas": 1,
+        "ciclos": 1,
         "mde_pp": 2.577764758185304,
         "poder_superioridade": 0.9726189478591073,
         "p_adotar_se_interesse": 0.997530860186355,
         "p_adotar_se_referencia": 0.997530860186355,
         "p_adotar_se_nulo": 0.19999999999999996,
-        "p_futilidade_se_nulo": 0.4769838927384839,
-        "p_futilidade_se_referencia": 0.00010806034634483747
+        "p_futilidade_se_nulo": 0.4618619838600815,
+        "p_futilidade_se_referencia": 9.276736296715778e-05
       },
       {
-        "ondas": 2,
+        "ciclos": 2,
         "mde_pp": 1.8607478316614685,
         "poder_superioridade": 0.9997023393441897,
-        "p_adotar_se_interesse": 0.9999734438293982,
-        "p_adotar_se_referencia": 0.9999734438293982,
-        "p_adotar_se_nulo": 0.13380206392341754,
-        "p_futilidade_se_nulo": 0.6052560411455468,
-        "p_futilidade_se_referencia": 5.22121047967664e-07
+        "p_adotar_se_interesse": 0.9999789836184094,
+        "p_adotar_se_referencia": 0.9999789836184094,
+        "p_adotar_se_nulo": 0.1457515795752624,
+        "p_futilidade_se_nulo": 0.5844178682975959,
+        "p_futilidade_se_referencia": 3.953813240330383e-07
       },
       {
-        "ondas": 3,
+        "ciclos": 3,
         "mde_pp": 1.5330312162099589,
         "poder_superioridade": 0.9999978329981462,
-        "p_adotar_se_interesse": 0.9999996285430679,
-        "p_adotar_se_referencia": 0.9999996285430679,
-        "p_adotar_se_nulo": 0.08727177703949218,
-        "p_futilidade_se_nulo": 0.6971171794408744,
-        "p_futilidade_se_referencia": 3.4897517174955458e-09
+        "p_adotar_se_interesse": 0.9999997369894739,
+        "p_adotar_se_referencia": 0.9999997369894739,
+        "p_adotar_se_nulo": 0.09819633488306256,
+        "p_futilidade_se_nulo": 0.6737443478149368,
+        "p_futilidade_se_referencia": 2.339677600961759e-09
       },
       {
-        "ondas": 4,
+        "ciclos": 4,
         "mde_pp": 1.3347314883381434,
         "poder_superioridade": 0.999999987510115,
-        "p_adotar_se_interesse": 0.9999999945319291,
-        "p_adotar_se_referencia": 0.9999999945319291,
-        "p_adotar_se_nulo": 0.058464755754842224,
-        "p_futilidade_se_nulo": 0.7661331790909511,
-        "p_futilidade_se_referencia": 2.7422348200677114e-11
+        "p_adotar_se_interesse": 0.9999999965354939,
+        "p_adotar_se_referencia": 0.9999999965354939,
+        "p_adotar_se_nulo": 0.06788173807484565,
+        "p_futilidade_se_nulo": 0.7421969776772,
+        "p_futilidade_se_referencia": 1.63070177634666e-11
       },
       {
-        "ondas": 5,
+        "ciclos": 5,
         "mde_pp": 1.1981440684068974,
         "poder_superioridade": 0.9999999999385418,
-        "p_adotar_se_interesse": 0.9999999999171433,
-        "p_adotar_se_referencia": 0.9999999999171433,
-        "p_adotar_se_nulo": 0.03981425997592758,
-        "p_futilidade_se_nulo": 0.8189114060937815,
-        "p_futilidade_se_referencia": 2.383517705257532e-13
+        "p_adotar_se_interesse": 0.9999999999530204,
+        "p_adotar_se_referencia": 0.9999999999530204,
+        "p_adotar_se_nulo": 0.04767450072219681,
+        "p_futilidade_se_nulo": 0.7956578434663131,
+        "p_futilidade_se_referencia": 1.2586070666195312e-13
       },
       {
-        "ondas": 6,
+        "ciclos": 6,
         "mde_pp": 1.0966633703494344,
         "poder_superioridade": 0.9999999999997308,
-        "p_adotar_se_interesse": 0.9999999999987208,
-        "p_adotar_se_referencia": 0.9999999999987208,
-        "p_adotar_se_nulo": 0.02741972328218034,
-        "p_futilidade_se_nulo": 0.8596002065260478,
-        "p_futilidade_se_referencia": 2.2226207265434467e-15
+        "p_adotar_se_interesse": 0.9999999999993509,
+        "p_adotar_se_referencia": 0.9999999999993509,
+        "p_adotar_se_nulo": 0.033848466950192835,
+        "p_futilidade_se_nulo": 0.8377856021997331,
+        "p_futilidade_se_referencia": 1.0429989179864603e-15
       },
       {
-        "ondas": 7,
+        "ciclos": 7,
         "mde_pp": 1.017407929808564,
         "poder_superioridade": 0.9999999999999989,
-        "p_adotar_se_interesse": 0.99999999999998,
-        "p_adotar_se_referencia": 0.99999999999998,
-        "p_adotar_se_nulo": 0.019039895097599846,
-        "p_futilidade_se_nulo": 0.8910952220020718,
-        "p_futilidade_se_referencia": 2.184259803643024e-17
+        "p_adotar_se_interesse": 0.9999999999999909,
+        "p_adotar_se_referencia": 0.9999999999999909,
+        "p_adotar_se_nulo": 0.024224667258179844,
+        "p_futilidade_se_nulo": 0.8711375147778521,
+        "p_futilidade_se_referencia": 9.114394165698e-18
       },
       {
-        "ondas": 8,
+        "ciclos": 8,
         "mde_pp": 0.9532771259179623,
         "poder_superioridade": 1.0,
-        "p_adotar_se_interesse": 0.9999999999999997,
-        "p_adotar_se_referencia": 0.9999999999999997,
-        "p_adotar_se_nulo": 0.013304927410348832,
-        "p_futilidade_se_nulo": 0.9155229890699885,
-        "p_futilidade_se_referencia": 2.2364843197919466e-19
+        "p_adotar_se_interesse": 0.9999999999999999,
+        "p_adotar_se_referencia": 0.9999999999999999,
+        "p_adotar_se_nulo": 0.017443840762327523,
+        "p_futilidade_se_nulo": 0.8976078858543948,
+        "p_futilidade_se_referencia": 8.302275354929428e-20
       },
       {
-        "ondas": 9,
+        "ciclos": 9,
         "mde_pp": 0.8999912080139407,
         "poder_superioridade": 1.0,
         "p_adotar_se_interesse": 1.0,
         "p_adotar_se_referencia": 1.0,
-        "p_adotar_se_nulo": 0.00934419391798913,
-        "p_futilidade_se_nulo": 0.9344869459150452,
-        "p_futilidade_se_referencia": 2.3672354474785413e-21
+        "p_adotar_se_nulo": 0.01262253222947729,
+        "p_futilidade_se_nulo": 0.9186443700913787,
+        "p_futilidade_se_referencia": 7.820690373374124e-22
       },
       {
-        "ondas": 10,
+        "ciclos": 10,
         "mde_pp": 0.8547958941933026,
         "poder_superioridade": 1.0,
         "p_adotar_se_interesse": 1.0,
         "p_adotar_se_referencia": 1.0,
-        "p_adotar_se_nulo": 0.006589449998624208,
-        "p_futilidade_se_nulo": 0.949213669938039,
-        "p_futilidade_se_referencia": 2.5755859542250756e-23
+        "p_adotar_se_nulo": 0.009170248809678316,
+        "p_futilidade_se_nulo": 0.9353729660184742,
+        "p_futilidade_se_referencia": 7.575113044273263e-24
       },
       {
-        "ondas": 11,
+        "ciclos": 11,
         "mde_pp": 0.8158272359454873,
         "poder_superioridade": 1.0,
         "p_adotar_se_interesse": 1.0,
         "p_adotar_se_referencia": 1.0,
-        "p_adotar_se_nulo": 0.004662680713968359,
-        "p_futilidade_se_nulo": 0.9606491156043917,
-        "p_futilidade_se_referencia": 2.868360801717975e-25
+        "p_adotar_se_nulo": 0.006684314848588335,
+        "p_futilidade_se_nulo": 0.9486785814019105,
+        "p_futilidade_se_referencia": 7.512296612352243e-26
       },
       {
-        "ondas": 12,
+        "ciclos": 12,
         "mde_pp": 0.7817725374366724,
         "poder_superioridade": 1.0,
         "p_adotar_se_interesse": 1.0,
         "p_adotar_se_referencia": 1.0,
-        "p_adotar_se_nulo": 0.0033088221113545258,
-        "p_futilidade_se_nulo": 0.9695262019970086,
-        "p_futilidade_se_referencia": 3.259119761598073e-27
+        "p_adotar_se_nulo": 0.004885995040071256,
+        "p_futilidade_se_nulo": 0.9592609653495623,
+        "p_futilidade_se_referencia": 7.602661637340998e-28
       }
     ],
     "hipotese": "a política v2 reduz a saída (e gera lucro) contra não contatar ninguém",
-    "populacao": "contatados × holdout elegível (P1 e P2 ativos na cobertura)",
-    "reavaliacao": "a cada onda (60 dias); lucro acumulado em 6 e 12 meses, IC agrupado por pessoa"
+    "populacao": "cobertura × holdout elegível (P1 e P2 ativos)",
+    "reavaliacao": "a cada ciclo (60 dias); primeira leitura completa na semana 14; lucro acumulado em 6 e 12 meses, IC agrupado por pessoa"
   },
   "gates": [
     {
@@ -689,32 +721,45 @@
       "decisao": "cupom vira padrão acima de t*",
       "adotar_se": "redução extra ≥ r̂ × R$ 35,91 ÷ V e IC80% unilateral > 0",
       "abandonar_se": "limite superior do IC80% < break-even (com r̂)",
-      "reavaliacao": "leitura interina com 2 ondas fechadas; r̂ da onda 1 refaz o break-even; decisão final na onda indicada em ondas_para_concluir (ou antes, se um gate passar)",
-      "ondas_para_concluir": 4
+      "reavaliacao": "semana 10: só gate de segurança (descadastro, reclamação, r̂ da primeira metade); leitura interina na semana 23 (2 ciclos); decisão na semana 40",
+      "ciclos_para_concluir": 4,
+      "semana_conclusao": 40.15428571428571
     },
     {
       "teste": "E2 · WhatsApp (1.500 seguintes)",
-      "decisao": "WhatsApp para os 1.500 seguintes todo mês",
+      "decisao": "WhatsApp para os 1.500 seguintes a cada ciclo",
       "adotar_se": "redução ≥ (R$ 0,40 + fadiga) ÷ V e IC80% unilateral > 0, sem alta de descadastro",
       "abandonar_se": "limite superior do IC80% < break-even ou descadastro acima do gatilho",
-      "reavaliacao": "leitura na onda 1; o break-even é baixo, então a pergunta é se há efeito e se há fadiga",
-      "ondas_para_concluir": 2
+      "reavaliacao": "decisão na semana 23; o break-even é baixo: a pergunta é se há efeito e se há fadiga",
+      "ciclos_para_concluir": 2,
+      "semana_conclusao": 22.759999999999998
     },
     {
       "teste": "E3 · ligação do CS (topo 300)",
-      "decisao": "CS liga para o topo 300 todo mês",
+      "decisao": "CS liga para o topo 300 a cada ciclo",
       "adotar_se": "redução ≥ (R$ 18 + fadiga) ÷ V e IC80% unilateral > 0",
       "abandonar_se": "limite superior do IC80% < break-even",
-      "reavaliacao": "futilidade na leitura da onda 1 (semana 10): sem efeito, o CS sai; o custo é aprendizado",
-      "ondas_para_concluir": 1
+      "reavaliacao": "decisão na semana 14 (1 ciclo); sem efeito, o CS sai e o custo fica como aprendizado",
+      "ciclos_para_concluir": 1,
+      "semana_conclusao": 14.062857142857142
+    },
+    {
+      "teste": "E4 · e-mail de religamento no R ativo",
+      "decisao": "o R ativo entra na cobertura (ou fica em 'deixar ir')",
+      "adotar_se": "aumento de religamento ≥ break-even e IC80% unilateral > 0, com descadastro abaixo do gatilho",
+      "abandonar_se": "descadastro acima do gatilho ou limite superior do IC80% < break-even",
+      "reavaliacao": "segurança na semana 10; leitura completa na semana 14",
+      "ciclos_para_concluir": null,
+      "semana_conclusao": null
     },
     {
       "teste": "Holdout 10% · política inteira",
-      "decisao": "a política segue (e escala o orçamento) ou é revista",
+      "decisao": "a política segue (e escala) ou é revista",
       "adotar_se": "uplift tratado − holdout > 0 com IC95% e lucro do IC em 6 meses acima de zero",
-      "abandonar_se": "uplift ≤ 0 por 2 ondas seguidas",
-      "reavaliacao": "a cada onda (60 dias); lucro acumulado em 6 e 12 meses, IC agrupado por pessoa",
-      "ondas_para_concluir": 1
+      "abandonar_se": "uplift ≤ 0 por 2 ciclos seguidos",
+      "reavaliacao": "a cada ciclo (60 dias); primeira leitura completa na semana 14; lucro acumulado em 6 e 12 meses, IC agrupado por pessoa",
+      "ciclos_para_concluir": 1,
+      "semana_conclusao": 14.062857142857142
     }
   ],
   "antes_depois": [
@@ -724,11 +769,12 @@
       "v1_efeito_ref_pp": 2.182712,
       "v1_break_even_pp": 4.555144,
       "v1_poder_gate_no_ref": 0.009799,
-      "v2_desenho": "cupom × desafio 50/50 só acima de t*",
+      "v2_desenho": "cupom × desafio 50/50 só acima de t*, estratificado",
       "v2_efeito_esperado_pp": 6.850415646305789,
       "v2_break_even_pp": 4.527976105622592,
-      "v2_ondas_para_concluir": 4,
-      "v2_p_adotar_na_conclusao": 0.8050734128828907
+      "v2_ciclos_para_concluir": 4,
+      "v2_semana_conclusao": 40.15428571428571,
+      "v2_p_adotar_na_conclusao": 0.8050507407727852
     },
     {
       "teste": "E2",
@@ -739,7 +785,8 @@
       "v2_desenho": "WhatsApp nos 1.500 seguintes ao topo",
       "v2_efeito_esperado_pp": 2.197120163157756,
       "v2_break_even_pp": 0.7234714440731647,
-      "v2_ondas_para_concluir": 2,
+      "v2_ciclos_para_concluir": 2,
+      "v2_semana_conclusao": 22.759999999999998,
       "v2_p_adotar_na_conclusao": 0.8066897314717034
     },
     {
@@ -751,35 +798,192 @@
       "v2_desenho": "ligação do CS no topo 300",
       "v2_efeito_esperado_pp": 13.430090521143997,
       "v2_break_even_pp": 14.706235028382011,
-      "v2_ondas_para_concluir": 1,
+      "v2_ciclos_para_concluir": 1,
+      "v2_semana_conclusao": 14.062857142857142,
       "v2_p_adotar_na_conclusao": 0.9410946181343829
     }
   ],
   "cronograma": [
     {
-      "semana": 0,
-      "marco": "sorteio por hash e onda 1: cobertura, E1, E2 e E3"
+      "semana": 0.0,
+      "marco": "metade A da carteira: ciclo 1 (cobertura, E1, E2, E3, E4); holdout sorteado"
     },
     {
-      "semana": 1,
+      "semana": 1.0,
       "marco": "ligações do CS até o dia 7; guardrails de descadastro e reclamação (diário)"
     },
     {
-      "semana": 4,
-      "marco": "onda 2; r̂ (resgate) da onda 1 na 1ª cobrança com desconto"
+      "semana": 4.348571428571429,
+      "marco": "metade B da carteira: ciclo 1; resgate r̂ da metade A na 1ª cobrança com desconto"
     },
     {
-      "semana": 8,
-      "marco": "onda 3"
+      "semana": 8.697142857142858,
+      "marco": "metade A: ciclo 2"
     },
     {
-      "semana": 10,
-      "marco": "leitura da onda 1 (60 dias + 1 semana): holdout, futilidade do E3 e do E2, break-even do E1 com r̂"
+      "semana": 9.714285714285714,
+      "marco": "leitura parcial da metade A: só gate de segurança (descadastro, reclamação, r̂); nenhum teste decide aqui"
     },
     {
-      "semana": 14,
-      "marco": "leitura interina do E1 com 2 ondas; ponto de reavaliação do Conselho"
+      "semana": 14.062857142857142,
+      "marco": "ciclo 1 completo: holdout (lucro), decisão do E3, segurança do E4; ponto de reavaliação do Conselho"
+    },
+    {
+      "semana": 22.759999999999998,
+      "marco": "decisão do E2; leitura interina do E1"
+    },
+    {
+      "semana": 40.15428571428571,
+      "marco": "decisão do E1 (4 ciclos); recalibração do t* com r̂"
     }
   ],
-  "figura": "outputs/figures/17_ondas_e1.svg"
+  "figura": "outputs/figures/17_ondas_e1.svg",
+  "e4": {
+    "n_t_por_ciclo": 782.0,
+    "n_c_por_ciclo": 795.0,
+    "p0": 0.05546218487394958,
+    "delta_esperado": 0.0022627726812286877,
+    "delta_interesse": 0.007193403641430145,
+    "break_even_reducao": 0.004795602427620097,
+    "mde_pp_1_ciclo": 2.8106243703325795,
+    "poder_1_ciclo": 0.09851238985591172,
+    "ciclos_para_concluir": null,
+    "ciclos_para_futilidade_se_nulo": null,
+    "semana_conclusao": null,
+    "p_adotar_na_conclusao": 0.7715629556795807,
+    "p_falsa_adocao_max": 0.19999999999999996,
+    "por_ciclo": [
+      {
+        "ciclos": 1,
+        "mde_pp": 2.8106243703325795,
+        "poder_superioridade": 0.09851238985591172,
+        "p_adotar_se_interesse": 0.4217983784319109,
+        "p_adotar_se_referencia": 0.2599837318965119,
+        "p_adotar_se_nulo": 0.19999999999999996,
+        "p_futilidade_se_nulo": 0.3351963911045077,
+        "p_futilidade_se_referencia": 0.26771522866360065
+      },
+      {
+        "ciclos": 2,
+        "mde_pp": 2.0707025152989615,
+        "poder_superioridade": 0.1488799808479181,
+        "p_adotar_se_interesse": 0.527741506905085,
+        "p_adotar_se_referencia": 0.2873006794185542,
+        "p_adotar_se_nulo": 0.19999999999999996,
+        "p_futilidade_se_nulo": 0.40002164094170717,
+        "p_futilidade_se_referencia": 0.29880845716797133
+      },
+      {
+        "ciclos": 3,
+        "mde_pp": 1.7216348364188228,
+        "poder_superioridade": 0.20002295778569168,
+        "p_adotar_se_interesse": 0.6081054938421201,
+        "p_adotar_se_referencia": 0.30914183771211556,
+        "p_adotar_se_nulo": 0.19999999999999996,
+        "p_futilidade_se_nulo": 0.4518190208096794,
+        "p_futilidade_se_referencia": 0.3237249234300865
+      },
+      {
+        "ciclos": 4,
+        "mde_pp": 1.507130352215681,
+        "poder_superioridade": 0.25116886757599755,
+        "p_adotar_se_interesse": 0.6662388117658644,
+        "p_adotar_se_referencia": 0.3280984936464295,
+        "p_adotar_se_nulo": 0.19999999999999996,
+        "p_futilidade_se_nulo": 0.4961715040772702,
+        "p_futilidade_se_referencia": 0.3453688058904867
+      },
+      {
+        "ciclos": 5,
+        "mde_pp": 1.357948616637561,
+        "poder_superioridade": 0.30168360037872527,
+        "p_adotar_se_interesse": 0.6844760633318238,
+        "p_adotar_se_referencia": 0.309895509226811,
+        "p_adotar_se_nulo": 0.17612558236870035,
+        "p_futilidade_se_nulo": 0.5353042300980683,
+        "p_futilidade_se_referencia": 0.3648687698761873
+      },
+      {
+        "ciclos": 6,
+        "mde_pp": 1.2463570349125148,
+        "poder_superioridade": 0.35105627436886144,
+        "p_adotar_se_interesse": 0.7005872433037648,
+        "p_adotar_se_referencia": 0.2933923429487003,
+        "p_adotar_se_nulo": 0.15409728114978172,
+        "p_futilidade_se_nulo": 0.5704015097084236,
+        "p_futilidade_se_referencia": 0.3828058196927801
+      },
+      {
+        "ciclos": 7,
+        "mde_pp": 1.1587595928855146,
+        "poder_superioridade": 0.3988846017126919,
+        "p_adotar_se_interesse": 0.7150648073572787,
+        "p_adotar_se_referencia": 0.2785855619769382,
+        "p_adotar_se_nulo": 0.1355212604424132,
+        "p_futilidade_se_nulo": 0.6021992317529997,
+        "p_futilidade_se_referencia": 0.3995265662594233
+      },
+      {
+        "ciclos": 8,
+        "mde_pp": 1.087593426011184,
+        "poder_superioridade": 0.44486100533111567,
+        "p_adotar_se_interesse": 0.7282326919563631,
+        "p_adotar_se_referencia": 0.2651391438764431,
+        "p_adotar_se_nulo": 0.11966556175758969,
+        "p_futilidade_se_nulo": 0.6312021877897064,
+        "p_futilidade_se_referencia": 0.4152579428094324
+      },
+      {
+        "ciclos": 9,
+        "mde_pp": 1.028268130112335,
+        "poder_superioridade": 0.4887596637511833,
+        "p_adotar_se_interesse": 0.7403180730607899,
+        "p_adotar_se_referencia": 0.2528172765604013,
+        "p_adotar_se_nulo": 0.10600880781038158,
+        "p_futilidade_se_nulo": 0.6577813231925018,
+        "p_futilidade_se_referencia": 0.4301584469371875
+      },
+      {
+        "ciclos": 10,
+        "mde_pp": 0.9778128297954877,
+        "poder_superioridade": 0.5304245892188851,
+        "p_adotar_se_interesse": 0.7514879555207654,
+        "p_adotar_se_referencia": 0.2414464914357528,
+        "p_adotar_se_nulo": 0.09416320099740705,
+        "p_futilidade_se_nulo": 0.6822232916204408,
+        "p_futilidade_se_referencia": 0.44434419601548114
+      },
+      {
+        "ciclos": 11,
+        "mde_pp": 0.9342076228274496,
+        "poder_superioridade": 0.5697587887328839,
+        "p_adotar_se_interesse": 0.7618696336199463,
+        "p_adotar_se_referencia": 0.23089448258794198,
+        "p_adotar_se_nulo": 0.08383081636541201,
+        "p_futilidade_se_nulo": 0.704758163823361,
+        "p_futilidade_se_referencia": 0.45790345603011406
+      },
+      {
+        "ciclos": 12,
+        "mde_pp": 0.896024377640178,
+        "poder_superioridade": 0.6067145157433341,
+        "p_adotar_se_interesse": 0.7715629556795807,
+        "p_adotar_se_referencia": 0.22105740678981844,
+        "p_adotar_se_nulo": 0.07477699432951668,
+        "p_futilidade_se_nulo": 0.7255760523385272,
+        "p_futilidade_se_referencia": 0.47090532544774377
+      }
+    ],
+    "hipotese": "o e-mail de religamento aumenta o religamento do R ativo o bastante para pagar o contato e a fadiga",
+    "populacao": "R ativo (renovação desligada, não parado), fora do holdout",
+    "alocacao": "50/50 por hash (sal 'religamento')",
+    "bracos": {
+      "A": "nada (deixar ir)",
+      "B": "e-mail de religamento + push"
+    },
+    "desfecho": "religou a renovação em 60 dias ou até a renovação; descadastro do e-mail como guardrail (mede a fadiga)",
+    "break_even_sem_fadiga": 9.403142014941367e-05,
+    "leitura": "não tem poder para o break-even com fadiga; é barato (centavos de caixa) e serve para descartar efeito grande, medir o descadastro (a fadiga [H]) e decidir o R com dado, não por premissa",
+    "reavaliacao": "segurança na semana 10; leitura completa na semana 14"
+  }
 }

@@ -462,72 +462,75 @@
       "A": {
         "vp": {
           "n": 147.85421412300684,
-          "brl_por_cliente": 13.566893510645281,
-          "brl_total": 2005.9223781069793
+          "brl_total": 6509.652843966542,
+          "brl_por_cliente": 44.02750968295606
         },
         "fp": {
           "n": 147.85421412300684,
-          "brl_por_cliente": -5.905705645161289,
-          "brl_total": -873.1834670071274
+          "brl_total": -948.589116209861,
+          "brl_por_cliente": -6.415705645161289
         },
         "fn": {
           "n": 792.3469423514982,
-          "brl_por_cliente": -13.566893510645281,
-          "brl_total": -10749.686590368172
+          "brl_total": 24150.397491564814,
+          "brl_por_cliente": 30.47957428836937
         },
         "vn": {
           "n": 4320.944629402488,
-          "brl_por_cliente": 5.905705645161289,
-          "brl_total": 25518.227090291628
+          "brl_total": -2203.6817609952686,
+          "brl_por_cliente": -0.5099999999999999
         },
+        "soma_brl": 27507.779458326226,
         "precisao": 0.5,
         "recall": 0.15725806451612903
       },
       "B": {
         "vp": {
           "n": 149.02150728759332,
-          "brl_por_cliente": 13.566725825281805,
-          "brl_total": 2021.733931441013
+          "brl_total": 6605.265917154696,
+          "brl_por_cliente": 44.32424579096048
         },
         "fp": {
           "n": 147.09864912904374,
-          "brl_por_cliente": -5.905705645161289,
-          "brl_total": -868.7213225569933
+          "brl_total": -943.7416336128055,
+          "brl_por_cliente": -6.415705645161288
         },
         "fn": {
           "n": 773.9504088162105,
-          "brl_por_cliente": -13.566725825281805,
-          "brl_total": -10499.972998774294
+          "brl_total": 23661.302097244617,
+          "brl_por_cliente": 30.572116543533543
         },
         "vn": {
           "n": 4338.929434767152,
-          "brl_por_cliente": 5.905705645161289,
-          "brl_total": 25624.44005686085
+          "brl_total": -2212.854011731247,
+          "brl_por_cliente": -0.5099999999999998
         },
+        "soma_brl": 27109.97236905526,
         "precisao": 0.5032467532467533,
         "recall": 0.16145833333333334
       },
       "C": {
         "vp": {
           "n": 127.9909804427185,
-          "brl_por_cliente": 13.544801679547648,
-          "brl_total": 1733.6124468674836
+          "brl_total": 5702.377507478936,
+          "brl_por_cliente": 44.552963714743925
         },
         "fp": {
           "n": 165.6639943358815,
-          "brl_por_cliente": -5.905705645161289,
-          "brl_total": -978.3627865493833
+          "brl_total": -1062.8514236606825,
+          "brl_por_cliente": -6.415705645161287
         },
         "fn": {
           "n": 597.6293967492189,
-          "brl_por_cliente": -13.544801679547648,
-          "brl_total": -8094.771656835868
+          "brl_total": 18321.613240177456,
+          "brl_por_cliente": 30.657148627288308
         },
         "vn": {
           "n": 4517.7156284721805,
-          "brl_por_cliente": 5.905705645161289,
-          "brl_total": 26680.298690301537
+          "brl_total": -2304.034970520812,
+          "brl_por_cliente": -0.51
         },
+        "soma_brl": 20657.104353474897,
         "precisao": 0.4358549707499995,
         "recall": 0.17638834915032023
       }
@@ -536,77 +539,81 @@
       "A": {
         "vp": {
           "n": 1690.1510261357657,
-          "brl_por_cliente": 35.23887557121733,
-          "brl_total": 59559.02170656354
+          "brl_total": 59053.77127672152,
+          "brl_por_cliente": 34.93993753430285
         },
         "fp": {
           "n": 8914.918786177865,
-          "brl_por_cliente": -0.51,
-          "brl_total": -4546.608580950711
+          "brl_total": -4546.608580950709,
+          "brl_por_cliente": -0.5099999999999998
         },
         "fn": {
           "n": 0.0,
-          "brl_por_cliente": -35.748875571217326,
-          "brl_total": -0.0
+          "brl_total": 0.0,
+          "brl_por_cliente": 0.0
         },
         "vn": {
           "n": 0.9301876863708122,
-          "brl_por_cliente": 0.51,
-          "brl_total": 0.47439572004911423
+          "brl_total": 0.0,
+          "brl_por_cliente": 0.0
         },
+        "soma_brl": 54507.16269577081,
         "precisao": 0.15937198491360408,
         "recall": 1.0
       },
       "B": {
         "vp": {
           "n": 1623.2904829545453,
-          "brl_por_cliente": 35.25918944774798,
-          "brl_total": 57235.906667220625
+          "brl_total": 56808.34705183662,
+          "brl_por_cliente": 34.99579874850246
         },
         "fp": {
           "n": 8976.118430397726,
-          "brl_por_cliente": -0.51,
-          "brl_total": -4577.820399502841
+          "brl_total": -4577.82039950284,
+          "brl_por_cliente": -0.5099999999999999
         },
         "fn": {
           "n": 0.0,
-          "brl_por_cliente": -35.769189447747976,
-          "brl_total": -0.0
+          "brl_total": 0.0,
+          "brl_por_cliente": 0.0
         },
         "vn": {
           "n": 6.5910866477272725,
-          "brl_por_cliente": 0.51,
-          "brl_total": 3.361454190340909
+          "brl_total": 0.0,
+          "brl_por_cliente": 0.0
         },
+        "soma_brl": 52230.526652333785,
         "precisao": 0.15314915163898019,
         "recall": 1.0
       },
       "C": {
         "vp": {
           "n": 1243.1458819575473,
-          "brl_por_cliente": 35.237503614308324,
-          "brl_total": 43805.35750859158
+          "brl_total": 43435.4188675163,
+          "brl_por_cliente": 34.93992096818094
         },
         "fp": {
           "n": 9355.125881440754,
-          "brl_por_cliente": -0.51,
-          "brl_total": -4771.114199534784
+          "brl_total": -4771.114199534785,
+          "brl_por_cliente": -0.5100000000000001
         },
         "fn": {
           "n": 0.0,
-          "brl_por_cliente": -35.74750361430832,
-          "brl_total": -0.0
+          "brl_total": 0.0,
+          "brl_por_cliente": 0.0
         },
         "vn": {
           "n": 7.728236601696663,
-          "brl_por_cliente": 0.51,
-          "brl_total": 3.9414006668652983
+          "brl_total": 0.0,
+          "brl_por_cliente": 0.0
         },
+        "soma_brl": 38664.304667981516,
         "precisao": 0.11729703764068573,
         "recall": 1.0000000000000002
       }
     },
-    "escala": "pessoas da dobra (IPW na C) reescaladas para a carteira operada de 30/09 (P1 no cupom; cobertura toda)"
+    "base": "contrafactual único 'não fazer nada' em todas as células; a soma das células = lucro realizado da camada (cupom: P1 com cupom acima de t* e desafio abaixo; cobertura: desafio para quem passa p*_cob)",
+    "escala": "pessoas da dobra (IPW na C) reescaladas para a carteira operada de 30/09, por ciclo de 60 dias"
   },
   "roc": [
     {
@@ -1897,5 +1904,6 @@
   "figuras": [
     "outputs/figures/18_roc_dobras.svg",
     "outputs/figures/18_precisao_recall_dobras.svg"
-  ]
+  ],
+  "tese_score": "O score escolhe quem recebe o cupom: no topo de 5,5% do mensal, a precisão foi 50,0% (01/05), 50,3% (01/06), 43,6% (01/08 (controle)), sempre acima dos 30,3% de break-even; o lucro da camada do cupom por dobra foi R$ 1.119 (01/05), R$ 1.153 (01/06), R$ 769 (01/08 (controle)) por ciclo."
 }

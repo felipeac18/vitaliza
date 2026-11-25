@@ -1,43 +1,43 @@
 {
   "fonte": "notebooks/18_validacao_v2.py (carteira_v2_30_09, score_30_09, segmentos_0930)",
-  "criterio": "um cliente por decisão da política v2 (cupom acima de t*, só desafio logo abaixo de t*, silêncio do 'não perturbe' com risco alto), escolhidos no rascunho do Board Deck e conferidos na carteira v2; dados só do arquivo",
+  "criterio": "um cliente por decisão da política v2: cupom (E1-B, sem dado de saúde no top-3 SHAP, o mais perto da mediana do score do braço), só desafio logo abaixo de t* e silêncio do 'não perturbe' com risco alto (os dois últimos do rascunho do Board Deck); dados só do arquivo. Fator de saúde (lesão) aparece marcado em fatores_sensiveis e não é citado na mensagem",
   "lista": [
     {
-      "user_id": "u_0ef1b183",
+      "user_id": "u_6c53f6cf",
       "papel": "cupom",
       "publico": "P1",
       "plano": "mensal",
       "canal_cobranca": "app_store",
-      "segmento": "Perdendo o ritmo",
-      "persona": "Perdendo o ritmo",
-      "fase": "Firmando",
-      "tempo_casa_meses": 7.227332457293035,
-      "dias_ate_renovacao": 22.0,
-      "dias_ativos_mes": 3.0,
-      "score": 0.5886241735301501,
-      "percentil_publico": 0.9924676600622236,
+      "segmento": "Corredor de prova",
+      "persona": "Rotina firme",
+      "fase": "Chegando",
+      "tempo_casa_meses": 2.463863337713535,
+      "dias_ate_renovacao": 17.0,
+      "dias_ativos_mes": 14.276315789473683,
+      "score": 0.4205983122742266,
+      "percentil_publico": 0.9705256263304405,
       "acima_t_cupom": true,
       "top3_shap": [
         {
-          "fator": "Posts sobre lesão ou pausa (90 dias)",
-          "variavel": "lesao_posts_90d",
+          "fator": "Evento-alvo passou há menos de 90 dias",
+          "variavel": "evento_passou_90d",
           "valor": 1.0,
           "direcao": "aumenta risco",
-          "shap": 1.0864418539070495
+          "shap": 0.7985091907169147
+        },
+        {
+          "fator": "Tempo de casa (meses)",
+          "variavel": "tempo_casa_meses",
+          "valor": 2.463863337713535,
+          "direcao": "aumenta risco",
+          "shap": 0.5574408571887453
         },
         {
           "fator": "Dias até a próxima cobrança",
           "variavel": "dias_ate_renovacao",
-          "valor": 22.0,
+          "valor": 17.0,
           "direcao": "aumenta risco",
-          "shap": 0.4159178526207003
-        },
-        {
-          "fator": "Tendência de treino (último mês × média)",
-          "variavel": "tendencia",
-          "valor": -0.6931471805599453,
-          "direcao": "aumenta risco",
-          "shap": 0.3628235717820139
+          "shap": 0.2458540388834964
         }
       ],
       "decisao": {
@@ -51,8 +51,9 @@
         ],
         "camada": "cobertura"
       },
-      "motivo": "acima de t* no P1: cupom de 30% por 3 meses no lugar do desafio (E1, braço B, 50/50 por hash)",
-      "ganho_esperado_brl": 3.2130717445520247,
+      "fatores_sensiveis": [],
+      "motivo": "acima de t* no P1: cupom de 30% por 3 meses no lugar do desafio (E1, braço B, 50/50 por hash, estratificado por E2/E3; cupom no máximo 1 vez a cada 12 meses)",
+      "ganho_esperado_brl": -4.816435468237691,
       "valor_reter_brl": 123.570774246112,
       "limite": "não sabemos se o cupom muda a decisão desta pessoa (só o E1 mede); o score diz quando, não por quê"
     },
@@ -104,7 +105,8 @@
         ],
         "camada": "cobertura"
       },
-      "motivo": "cobertura: desafio por e-mail no dia 0 + 1 push no dia 3 (p ≥ p*_cob; pesa o recall)",
+      "fatores_sensiveis": [],
+      "motivo": "cobertura: desafio por e-mail no dia 0 + 1 push no dia 3, uma vez a cada 60 dias (p ≥ p*_cob; pesa o recall)",
       "ganho_esperado_brl": 6.658273002131767,
       "valor_reter_brl": 123.570774246112,
       "limite": "abaixo do corte do cupom por pouco: num mês com outra calibração poderia cruzar t*; o percentil decide"
@@ -155,6 +157,9 @@
         "experimentos": [],
         "camada": "nenhuma"
       },
+      "fatores_sensiveis": [
+        "Posts sobre lesão ou pausa (90 dias)"
+      ],
       "motivo": "P2 parado: qualquer mensagem eleva o desligamento ('não perturbe')",
       "ganho_esperado_brl": 0.0,
       "valor_reter_brl": 118.60664164566927,

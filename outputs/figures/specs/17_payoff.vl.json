@@ -825,7 +825,7 @@
         "domainMid": 0,
         "scheme": "redblue"
       },
-      "title": "R$ mil/onda",
+      "title": "R$ mil/ciclo",
       "type": "quantitative"
     },
     "x": {
@@ -884,7 +884,7 @@
   },
   "title": {
     "subtitle": [
-      "Lucro do cupom sobre o desafio (R$ mil por onda) · vermelho = prejuízo"
+      "Lucro do cupom sobre o desafio (R$ mil por ciclo de 60 dias) · vermelho = prejuízo"
     ],
     "text": "Matriz de payoff: o corte importa menos que o estado do mundo"
   },
