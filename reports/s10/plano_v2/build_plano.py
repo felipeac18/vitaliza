@@ -277,55 +277,53 @@ def fig_waffle() -> str:
                corpo)
 
 
+def CQ(sid: str, campo: str) -> str:
+    return f"segmentos.quadrante_canonico.por_id.{sid}.{campo}"
+
+
 def fig_quadrante() -> str:
     W, Hh, ml, mr, mt, mb = 940, 520, 78, 16, 14, 58
-    x0, x1, y0, y1 = 0.7, 2.0, -11000, 50000
+    x0, x1, y0, y1 = 0.7, 2.0, 7, 30
     sx = lambda v: ml + (v - x0) / (x1 - x0) * (W - ml - mr)
     sy = lambda v: Hh - mb - (v - y0) / (y1 - y0) * (Hh - mt - mb)
-    lst = D["segmentos"]["lista"]
-    media = dv(lambda t, n: t / n, ["segmentos.valor_em_risco_total_brl", "segmentos.n_segmentos"]) or 0
-    ordem = sorted(range(len(lst)), key=lambda i: lst[i]["lift"])
+    pid = D["segmentos"]["quadrante_canonico"]["por_id"]
+    ids = [x["segmento_id"] for x in D["segmentos"]["quadrante_canonico"]["lista"]]
+    lim_v = V("segmentos.quadrante_canonico.criterio.valor_por_pessoa_carteira_brl") or 14
     g = []
-    fx = V("segmentos.regras.faixa_alto_lift") or 1.15
-    xm, ym, x1m = sx(fx), sy(media), sx(1.0)
-    g.append(f'<rect x="{xm}" y="{mt}" width="{W - mr - xm}" height="{Hh - mb - mt}" fill="#FDEEEA"/>')
+    xm, ym = sx(1.0), sy(lim_v)
+    g.append(f'<rect x="{xm}" y="{mt}" width="{W - mr - xm}" height="{ym - mt}" fill="#FDEEEA"/>')
     g.append(f'<rect x="{ml}" y="{mt}" width="{xm - ml}" height="{ym - mt}" fill="#EAF6F1"/>')
-    g.append(f'<rect x="{x1m}" y="{ym}" width="{xm - x1m}" height="{Hh - mb - ym}" fill="#FFF6DB"/>')
-    g.append(f'<rect x="{ml}" y="{ym}" width="{x1m - ml}" height="{Hh - mb - ym}" fill="#F3F5F4"/>')
-    g.append(f'<line x1="{x1m}" x2="{x1m}" y1="{ym}" y2="{Hh - mb}" stroke="{COR["muted"]}" stroke-dasharray="3 4"/>')
-    ocup = []   # caixas ocupadas (x0, y0, x1, y1)
-    for txt, x, y, a in [("PRIORIZAR · faixa alta: intervir já", W - mr - 10, mt + 22, "end"),
-                         ("PROTEGER · valor alto", ml + 10, ym - 10, "start"),
-                         ("MANTER", (x1m + xm) / 2 + 30, Hh - mb - 12, "middle"),
-                         ("MONITORAR", ml + 10, Hh - mb - 12, "start")]:
+    g.append(f'<rect x="{xm}" y="{ym}" width="{W - mr - xm}" height="{Hh - mb - ym}" fill="#FFF6DB"/>')
+    g.append(f'<rect x="{ml}" y="{ym}" width="{xm - ml}" height="{Hh - mb - ym}" fill="#F3F5F4"/>')
+    ocup = []
+    for txt, x, y, a in [("PRIORIZAR · risco e R$ por pessoa altos", W - mr - 10, mt + 22, "end"),
+                         ("PROTEGER", ml + 10, mt + 22, "start"),
+                         ("MONITORAR", W - mr - 10, Hh - mb - 12, "end"),
+                         ("MANTER", ml + 10, Hh - mb - 12, "start")]:
         w = len(txt) * 8.6
-        bx = x - w if a == "end" else x - w / 2 if a == "middle" else x
+        bx = x - w if a == "end" else x
         ocup.append((bx, y - 14, bx + w, y + 3))
         g.append(f'<text x="{x}" y="{y}" text-anchor="{a}" class="ql">{txt}</text>')
     for t in [0.8, 1.0, 1.2, 1.4, 1.6, 1.8]:
         g.append(f'<line x1="{sx(t)}" x2="{sx(t)}" y1="{Hh - mb}" y2="{Hh - mb + 6}" stroke="{COR["muted"]}"/>'
                  f'<text x="{sx(t)}" y="{Hh - mb + 24}" text-anchor="middle" class="ax">{fnum(t, 1)}×</text>')
-    for v in [0, 10000, 20000, 30000, 40000, 50000]:
+    for v in [10, 15, 20, 25, 30]:
         g.append(f'<line x1="{ml - 6}" x2="{W - mr}" y1="{sy(v)}" y2="{sy(v)}" stroke="#E4E9E6" stroke-width="1"/>'
-                 f'<text x="{ml - 10}" y="{sy(v) + 5}" text-anchor="end" class="ax">{fnum(v / 1000)} mil</text>')
+                 f'<text x="{ml - 10}" y="{sy(v) + 5}" text-anchor="end" class="ax">R$ {fnum(v)}</text>')
     g.append(f'<text x="{(ml + W - mr) / 2}" y="{Hh - 12}" text-anchor="middle" class="axt">Risco previsto pelo modelo, relativo à média do público (lift)</text>')
-    g.append(f'<text transform="translate(16 {(mt + Hh - mb) / 2}) rotate(-90)" text-anchor="middle" class="axt">Valor em risco do segmento (R$)</text>')
+    g.append(f'<text transform="translate(16 {(mt + Hh - mb) / 2}) rotate(-90)" text-anchor="middle" class="axt">R$ em risco por pessoa</text>')
     g.append(f'<line x1="{xm}" x2="{xm}" y1="{mt}" y2="{Hh - mb}" stroke="{COR["ink"]}" stroke-dasharray="5 4" stroke-width="1.4"/>')
     g.append(f'<line x1="{ml}" x2="{W - mr}" y1="{ym}" y2="{ym}" stroke="{COR["ink"]}" stroke-dasharray="5 4" stroke-width="1.4"/>')
-    lab_media = f"valor médio por segmento: {brl_txt(media, True)}"
-    ocup.append((W - mr - 10 - len(lab_media) * 7.6, ym - 22, W - mr - 10, ym - 4))
-    g.append(f'<text x="{W - mr - 10}" y="{ym - 8}" text-anchor="end" class="axs">{lab_media}</text>')
-    lab_fx = f"faixa alta do modelo (lift ≥ {fnum(fx, 2)})"
-    ocup.append((xm + 4, Hh - mb - 48, xm + 12 + len(lab_fx) * 7.6, Hh - mb - 30))
-    g.append(f'<text x="{xm + 6}" y="{Hh - mb - 34}" class="axs">{lab_fx}</text>')
-    # linhas de referência também são obstáculos: rótulo nenhum fica cortado por elas
-    ocup += [(xm - 3, mt, xm + 3, Hh - mb), (xm, ym - 3, W - mr, ym + 3)]
-    bolhas = []
-    for i in range(len(lst)):
-        s = lst[i]
-        cx, cy = sx(s["lift"]), sy(s["valor_em_risco_brl"])
-        rr = 6 + math.sqrt(s["n"]) * 0.45 + (7 if s["segmento_id"] == "pausa" else 0)
-        bolhas.append((cx, cy, rr))
+    lab = f"carteira: {brl_txt(lim_v, False, 2)} por pessoa"
+    ocup.append((W - mr - 10 - len(lab) * 7.6, ym - 22, W - mr - 10, ym - 4))
+    g.append(f'<text x="{W - mr - 10}" y="{ym - 8}" text-anchor="end" class="axs">{lab}</text>')
+    ocup += [(xm - 3, mt, xm + 3, Hh - mb), (ml, ym - 3, W - mr, ym + 3)]
+    bol = {}
+    for sid in ids:
+        c = pid[sid]
+        cx, cy = sx(c["lift"]), sy(c["valor_em_risco_por_pessoa_brl"])
+        rr = 6 + math.sqrt(c["n_P1_P2"]) * 0.45 + (7 if c.get("zona") else 0)
+        bol[sid] = (cx, cy, rr)
         ocup.append((cx - rr - 2, cy - rr - 2, cx + rr + 2, cy + rr + 2))
 
     def livre(b):
@@ -333,68 +331,43 @@ def fig_quadrante() -> str:
             return False
         return all(b[2] <= o[0] or b[0] >= o[2] or b[3] <= o[1] or b[1] >= o[3] for o in ocup)
 
-    rot = {}
-    for i in sorted(range(len(lst)), key=lambda i: (lst[i]["segmento_id"] not in ("pausa", "corrida_5k"), lst[i]["lift"])):  # aglomerado primeiro, depois da esquerda para a direita
-        s = lst[i]
-        cx, cy, rr = bolhas[i]
-        l1, l2 = s["segmento"], f'{fnum(s["n"])} · {brl_txt(s["valor_em_risco_brl"], True)}'
-        w = max(len(l1) * 9.7, len(l2) * 8.3)
-        escolha = None
-        for ext in (12, 20, 30, 42, 56, 72, 90, 110):
-            d = rr + ext
-            cands = [(d, 0, "start"), (-d, 0, "end"), (0, -(rr + ext + 20), "middle"), (0, rr + ext + 16, "middle"),
-                     (d * .75, -d * .75, "start"), (-d * .75, -d * .75, "end"), (d * .75, d * .75, "start"), (-d * .75, d * .75, "end"),
-                     (-rr, rr + ext + 16, "start"), (-rr, -(rr + ext + 20), "start"), (rr, -(rr + ext + 20), "end"), (rr, rr + ext + 16, "end")]
-            pref = {"pausa": [3, 7, 6], "corrida_5k": [5, 1, 2]}.get(s["segmento_id"], [])
-            cands = [cands[j] for j in pref] + [c for j, c in enumerate(cands) if j not in pref]
-            for dx, dy, anc in cands:
-                tx, ty = cx + dx, cy + dy
-                bx = tx if anc == "start" else tx - w if anc == "end" else tx - w / 2
-                box = (bx - 4, ty - 16, bx + w + 4, ty + 24)
-                if livre(box):
-                    escolha = (tx, ty, anc, box, ext)
-                    break
-            if escolha:
-                break
-        if not escolha:
-            print("  aviso: rótulo sem lugar livre na figura 2:", l1)
-            tx = cx + rr + 10
-            if tx + w > W - 4:
-                escolha = (cx - rr - 10, cy + 5, "end", (cx - rr - 12 - w, cy - 11, cx - rr - 8, cy + 27), 12)
-            else:
-                escolha = (tx, cy + 5, "start", (tx - 2, cy - 11, tx + w + 2, cy + 27), 12)
-        tx, ty, anc, box, ext = escolha
-        ocup.append(box)
-        rot[i] = (tx, ty, anc, ext, l1, l2, box)
-    for rank, i in enumerate(ordem):
-        s = lst[i]
-        cx, cy, rr = bolhas[i]
-        if s["segmento_id"] == "pausa":
+    # bolhas numeradas (ordem de risco) + legenda abaixo: no aglomerado, rótulo solto colava em outro
+    ordem = sorted(ids, key=lambda k: pid[k]["lift"])
+    num = {sid: k + 1 for k, sid in enumerate(ordem)}
+    escuro = {COR["neutro"], "#E3A400", COR["pulso"]}
+    leg = []
+    desenho = sorted(ids, key=lambda k: -pid[k]["n_P1_P2"])   # grandes embaixo, pequenas por cima
+    numeros = []
+    for sid in desenho:
+        c = pid[sid]
+        cx, cy, rr = bol[sid]
+        if c.get("zona"):
             rr -= 7
-        q = QUAD[quadrante_de(s["segmento_id"])][1]
-        tx, ty, anc, ext, l1, l2, bxx = rot[i]
-        dl = f'style="--d:{200 + rank * 140}ms"'
-        ring = (f'<circle cx="{cx}" cy="{cy}" r="{rr + 6}" fill="none" stroke="{COR["pulso"]}" stroke-width="2.4" stroke-dasharray="4 3"/>'
-                if s["segmento_id"] == "pausa" else "")
-        lead = ""
-        if ext > 12:
-            # a linha guia termina na borda da caixa do rótulo, nunca atravessa o texto
-            px = min(max(cx, bxx[0] + 4), bxx[2] - 4)
-            py = min(max(cy, bxx[1] + 4), bxx[3] - 4)
-            dx_, dy_ = px - cx, py - cy
-            dist = math.hypot(dx_, dy_) or 1
-            if dist > rr + 6:
-                lead = (f'<line x1="{cx + rr * dx_ / dist:.1f}" y1="{cy + rr * dy_ / dist:.1f}" x2="{px:.1f}" y2="{py:.1f}" '
-                        f'stroke="{COR["muted"]}" stroke-width="1"/>')
-        g.append(f'<g class="bub" {dl}>{ring}<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{rr:.1f}" fill="{q}" fill-opacity=".75" stroke="#fff" stroke-width="1.5"/>{lead}'
-                 f'<text x="{tx:.1f}" y="{ty:.1f}" text-anchor="{anc}" class="bl">{esc(l1)}</text>'
-                 f'<text x="{tx:.1f}" y="{ty + 18:.1f}" text-anchor="{anc}" class="bs">{esc(l2)}</text></g>')
-    for j in range(len(lst)):
-        USADAS.update({SK(lst[j]["segmento_id"], c) for c in ("lift", "valor_em_risco_brl", "n", "segmento")})
+        q = quadrante_de(sid)
+        cor = QUAD[q][1]
+        ring = (f'<circle cx="{cx}" cy="{cy}" r="{rr + 6}" fill="none" stroke="{COR["pulso"]}" stroke-width="2.4" stroke-dasharray="4 3"/>' if c.get("zona") else
+                f'<circle cx="{cx}" cy="{cy}" r="{rr + 5}" fill="none" stroke="{COR["valor"]}" stroke-width="2" stroke-dasharray="2 3"/>' if c.get("marcador") else "")
+        rank = num[sid] - 1
+        ny = cy + 5
+        if any(o != sid and math.hypot(bol[o][0] - cx, bol[o][1] - cy) < 24 and pid[o]["n_P1_P2"] < c["n_P1_P2"] for o in ids):
+            ny = cy - rr + 12          # a bolha menor cobre o centro: o número sobe para a borda
+        tc = COR["ink"] if cor in escuro else "#fff"
+        g.append(f'<g class="bub" style="--d:{200 + rank * 140}ms">{ring}<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{rr:.1f}" fill="{cor}" fill-opacity=".9" stroke="#fff" stroke-width="1.5"/></g>')
+        numeros.append((cx, ny, rank, tc, sid))
+        USADAS.update({CQ(sid, k) for k in ("lift", "valor_em_risco_por_pessoa_brl", "n_P1_P2", "valor_em_risco_brl", "quadrante_canonico")})
+        leg.append((rank, f'<li><b class="nb" style="background:{cor};color:{tc}">{rank + 1}</b><span><b>{esc(c["segmento"])}</b> · {chip(q)}{marcador(sid)}<br>'
+                   f'<small>lift {RX(CQ(sid, "lift"), 2)} · {RB(CQ(sid, "valor_em_risco_por_pessoa_brl"), False, 2)}/pessoa · {RB(CQ(sid, "valor_em_risco_brl"), True)} no total · {RN(CQ(sid, "n_P1_P2"))} pagantes</small></span></li>'))
+    extra = '<ol class="leg3">' + "".join(h for _, h in sorted(leg)) + "</ol>"
+    postos = []
+    for cx, ny, rank, tc, sid in numeros:     # números por cima de todas as bolhas, sem encostar um no outro
+        while any(abs(cx - px) < 16 and abs(ny - py) < 16 for px, py in postos):
+            ny += 16
+        postos.append((cx, ny))
+        g.append(f'<text x="{cx:.1f}" y="{ny:.1f}" text-anchor="middle" class="bn bub" style="--d:{200 + rank * 140}ms" fill="{tc}">{rank + 1}</text>')
     svg = f'<svg viewBox="0 0 {W} {Hh}" role="img" aria-label="Quadrante valor por risco dos 11 segmentos">{"".join(g)}</svg>'
-    return fig(2, "Valor × Risco dos 11 segmentos do modelo (bolha = pagantes; anel tracejado = Em pausa, cujos anuais parados ficam em silêncio: “Não acordar”)",
-               "as bolhas entram em ordem crescente de risco previsto; a altura mostra que o valor em risco não acompanha o risco.",
-               svg)
+    return fig(2, "Valor × Risco dos 11 segmentos (bolha = pagantes P1 + P2; anel coral = “Não acordar”; anel azul = “a validar”, menos de 400 pagantes)",
+               "as bolhas entram numeradas em ordem crescente de risco: quanto mais à direita, mais alto o R$ por pessoa; o total em risco segue o tamanho da bolha.",
+               svg, extra)
 
 
 def fig_regua() -> str:
@@ -568,26 +541,22 @@ SEGS = ["perdendo", "corrida_prova", "corrida_longa", "pedal", "corrida_10k", "c
 
 # Quadrantes no vocabulário da Aula 7, coerentes com a decisão da célula. Risco "alto" = faixa alta do modelo
 # (lift ≥ segmentos.regras.faixa_alto_lift); valor "alto" = acima do valor médio por segmento.
-QUAD = {"Priorizar": ("Intervir já: desafio de retomada; cupom só acima de t*; topo da fila nos testes de canal", COR["risco"], "q-priorizar", "Intervir já"),
-        "Proteger": ("Proteger o valor: desafio com o gancho do segmento; cupom só acima de t*; vigiar fadiga", COR["ret"], "q-proteger", "Intervir barato"),
-        "Manter": ("Desafio padrão por e-mail + push", "#E3A400", "q-manter", "Desafio padrão"),
-        "Monitorar": ("Desafio leve; observar no holdout antes de gastar mais", COR["neutro"], "q-monitorar", "Desafio leve"),
+QUAD = {"Priorizar": ("Intervir já: desafio com o gancho do segmento; cupom só acima de t*; topo da fila nos testes de canal", COR["risco"], "q-priorizar", "Intervir já"),
+        "Proteger": ("Proteger o valor: desafio com o gancho; cupom só acima de t*", COR["ret"], "q-proteger", "Proteger"),
+        "Manter": ("Manter com o desafio barato (e-mail + push); sem desconto fora do topo; vigiar fadiga no holdout", COR["neutro"], "q-manter", "Desafio barato"),
+        "Monitorar": ("Desafio leve; observar no holdout antes de gastar mais", "#E3A400", "q-monitorar", "Desafio leve"),
         "Não acordar": ("Silêncio para o anual parado; os ativos do segmento seguem a regra comum", COR["pulso"], "q-naoacordar", "Silêncio nos parados"),
-        "A validar": ("Teste E4 no R ativo; deixar ir o R parado", COR["valor"], "q-validar", "Teste E4")}
+        "A validar": ("Menos de 400 pagantes: a leitura do segmento é sinal até acumular n; no R, teste E4", COR["valor"], "q-validar", "Ler como sinal")}
 
 
 def quadrante_de(sid):
-    if sid == "pausa":
-        return "Não acordar"
-    s = D["segmentos"]["lista"][seg_idx(sid)]
-    media = D["segmentos"]["valor_em_risco_total_brl"] / D["segmentos"]["n_segmentos"]
-    # risco manda: a faixa alta do modelo é Priorizar qualquer que seja o valor; abaixo dela, o valor separa
-    # Proteger (valor alto) de Manter (risco ≥ média) e Monitorar (risco abaixo da média)
-    if s["lift"] >= D["segmentos"]["regras"]["faixa_alto_lift"]:
-        return "Priorizar"
-    if s["valor_em_risco_brl"] >= media:
-        return "Proteger"
-    return "Manter" if s["lift"] >= 1 else "Monitorar"
+    """Quadrante canônico (segmentos.quadrante_canonico, o mesmo do Board Deck)."""
+    q = V(CQ(sid, "quadrante_canonico"))
+    return q if q in QUAD else "Monitorar"
+
+
+def marcador(sid) -> str:
+    return (f" {chip('A validar')}" if OPT(CQ(sid, "marcador")) else "")
 
 
 def chip(q):
@@ -595,24 +564,24 @@ def chip(q):
 
 
 def tabela_quadrantes() -> str:
-    lst = D["segmentos"]["lista"]
-    tot = V("segmentos.valor_em_risco_total_brl") or 1
+    tot = dv(lambda *a: sum(a), [CQ(x, "valor_em_risco_brl") for x in SEGS]) or 1
     grupos = {}
     for sid in SEGS:
         grupos.setdefault(quadrante_de(sid), []).append(sid)
     linhas = []
-    for q in ["Priorizar", "Proteger", "Manter", "Monitorar", "Não acordar"]:
+    for q in ["Priorizar", "Proteger", "Monitorar", "Manter", "Não acordar"]:
         sids = grupos.get(q, [])
         if not sids:
+            linhas.append(f"<tr><td>{chip(q)}</td><td colspan='3'><i>nenhum segmento</i></td><td>{QUAD[q][0]}</td></tr>")
             continue
-        ks_n = [SK(x, "n") for x in sids]
-        ks_v = [SK(x, "valor_em_risco_brl") for x in sids]
-        nomes = ", ".join(RT(SK(x, "segmento")) for x in sids)
+        ks_n = [CQ(x, "n_P1_P2") for x in sids]
+        ks_v = [CQ(x, "valor_em_risco_brl") for x in sids]
+        nomes = ", ".join(RT(SK(x, "segmento")) + (" <small>(a validar)</small>" if OPT(CQ(x, "marcador")) else "") for x in sids)
         n = der(lambda *a: sum(a), ks_n, fnum)
         v = der(lambda *a: sum(a), ks_v, lambda x: brl_txt(x, True))
         pv = der(lambda *a: sum(a) / tot, ks_v, lambda x: fnum(x * 100, 1) + "%")
         linhas.append(f"<tr><td>{chip(q)}</td><td>{nomes}</td><td class='r'>{n}</td><td class='r'><b>{v}</b><br><small>{pv}</small></td><td>{QUAD[q][0]}</td></tr>")
-    return ("<table class='t sm'><thead><tr><th>Quadrante</th><th>Segmentos</th><th class='r'>Pagantes</th><th class='r'>R$ em risco<br>(% do total)</th><th>Decisão</th></tr></thead>"
+    return ("<table class='t sm'><thead><tr><th>Quadrante</th><th>Segmentos</th><th class='r'>Pagantes<br>P1 + P2</th><th class='r'>R$ em risco<br>(% do total)</th><th>Decisão</th></tr></thead>"
             f"<tbody>{''.join(linhas)}</tbody></table>")
 
 
@@ -633,7 +602,7 @@ def s2():
     fa = "segmentos.faixas.alto"
     corpo = f"""
 <div class="box crit"><h3>Critério de valor (declarado)</h3>
-<p><b>Valor em risco</b> = soma, cliente a cliente, de <i>risco previsto × valor de reter</i>; valor de reter = φ {H()} × LTV de 12 meses líquido de taxa e custo de servir ({RB("threshold.valor_reter.P1_mix_brl", False, 2)} no mensal, {RB("threshold.valor_reter.P2_mix_brl", False, 2)} no anual). <b>Risco alto</b> = faixa alta do modelo (lift ≥ {RD("segmentos.regras.faixa_alto_lift")}); <b>valor alto</b> = acima da média por segmento. Idade e gênero não entram.</p></div>
+<p><b>R$ em risco</b> = soma, cliente a cliente, de <i>risco previsto × valor de reter</i>; valor de reter = φ {H()} × LTV de 12 meses ({RB("canonicos.ltv.manchete_brl")} no mensal, líquido de taxa e custo de servir; LTV/CAC {RD("canonicos.ltv.ltv_cac", 1)}). <b>Risco alto</b>: {RT("segmentos.quadrante_canonico.criterio.risco")}. <b>Valor alto</b>: {RT("segmentos.quadrante_canonico.criterio.valor")} ({RB("segmentos.quadrante_canonico.criterio.valor_por_pessoa_carteira_brl", False, 2)}). {RT("segmentos.quadrante_canonico.criterio.zonas")}. Idade e gênero não entram.</p></div>
 {fig_quadrante()}
 
 
@@ -641,8 +610,8 @@ def s2():
 <p class="note">Públicos: <b>P1</b> mensal ativo; <b>P2</b> anual com renovação ligada; <b>parado</b> = anual sem treino há 2 meses; <b>R</b> = renovação já desligada ({der(lambda a, b, c: a + b + c, ['politica_v2.carteira.resumo.por_fila_acao.R | contatar', 'politica_v2.carteira.resumo.por_fila_acao.R | deixar ir', 'politica_v2.carteira.resumo.por_fila_acao.R | holdout'], fnum)}; fora da matriz, {chip("A validar")} pelo E4). A oferta segue o público porque foi ele que reagiu diferente em agosto: desafio −{RPP("campanha.mensal_desafio.efeito")} no mensal, −{RPP("campanha.anual_ligado_ativo_desafio.efeito")} no anual ativo e <b>+{RPP("campanha.anual_ligado_parado_qualquer.efeito")}</b> no anual parado.</p>
 <p class="note"><b>Tempo de casa, o segundo eixo (muda o tom, nunca o incentivo):</b> {" · ".join(fases)}</p>"""
     secao("s2", "2", "Quem é alvo", "QUEM É ALVO",
-          f"A faixa alta de risco reúne {RP(fa + '.pct_base', 0)} da base e {RP(fa + '.pct_valor_em_risco')} do valor em risco; o resto está espalhado, então a ação barata cobre quase todos",
-          "O risco previsto diz onde agir com mais força; o valor em risco mora sobretudo nos grupos grandes (Estúdio, Corredor de 10 km). Cada célula do quadrante tem uma decisão, e o anual parado sai da matriz: ele não se intervém, se deixa quieto.",
+          f"Por pessoa, o R$ em risco acompanha o risco (Spearman {RD('segmentos.quadrante_canonico.spearman_lift_valor_por_pessoa')}); no total, segue o tamanho: o desafio barato cobre todos e o cupom fica no topo",
+          f"{RT('segmentos.quadrante_canonico.frase')} Cada célula tem uma decisão; o anual parado sai da matriz (Não acordar).",
           corpo, 2, fonte("results.json → segmentos.lista/faixas/regras/valor_em_risco_total_brl, threshold.valor_reter, plano_s10.segmentos.fases, politica_v2.carteira.resumo, campanha.*",
                           "notebooks 16_segmentos_risco e 17_politica_v2"))
 
@@ -727,9 +696,8 @@ def card(sid: str) -> str:
     canal, ex, kpi = CONTEUDO[sid]
     p = f"plano_s10.segmentos.por_id.{sid}"
     fora = f"holdout {RN(p + '.holdout')}"
-    if (V(SK(sid, "nao_perturbe")) or 0) > 0:
-        fora += (f" · silêncio: os {RN('politica_v2.silencio.canonico')} anuais parados do ciclo" if sid == "pausa"
-                 else " · anuais parados do segmento entram no silêncio")
+    if (OPT(CQ(sid, "nao_perturbe_v2")) or 0) > 0:
+        fora += f" · silêncio {RN(CQ(sid, 'nao_perturbe_v2'))} (dos {RN('politica_v2.silencio.canonico')} do ciclo)"
     extra = ""
     if sid == "perdendo":
         o = "politica_v2.oferta_pausa_lesao"
@@ -739,7 +707,7 @@ def card(sid: str) -> str:
     return f"""
 <article class="card c-{QUAD[q][2]}" id="seg-{sid}">
  <header><h3>{RT(SK(sid, 'segmento'))}</h3>{chip(q)}</header>
- <p class="nums">{RN(SK(sid, 'n'))} pagantes · risco {RP(SK(sid, 'p_P1'))} mensal, {RP(SK(sid, 'p_P2'))} anual · lift {RX(SK(sid, 'lift'), 2)} · {RB(SK(sid, 'valor_em_risco_brl'), True)} em risco</p>
+ <p class="nums">{RN(SK(sid, 'n'))} pagantes · risco {RP(SK(sid, 'p_P1'))} mensal, {RP(SK(sid, 'p_P2'))} anual · lift {RX(CQ(sid, 'lift'), 2)} · {RB(CQ(sid, 'valor_em_risco_brl'), True)} em risco ({RB(CQ(sid, 'valor_em_risco_por_pessoa_brl'), False, 2)} por pessoa){marcador(sid)}</p>
  <dl>
   <dt>Driver</dt><dd>{H()} {af}</dd>
   <dt>Métrica</dt><dd>{met}</dd>
@@ -857,7 +825,7 @@ saúde, lesão, "cancelar", culpa"""
  <div><h4>Estrutura do prompt (segmento + score + variáveis)</h4><pre class="mono">{esc(prompt)}</pre></div>
  <div><h4>Exemplo real (prompt → mensagem)</h4>{exemplo}</div>
 </div>
-<p class="note"><b>Travas e custo:</b> {sum(1 for v in gf.values() if v == 1.0)} de {len(gf)} travas em 100% no lote v2, inclusive a do <b>gancho do segmento</b>; {RP(g + '.taxa_template')} caíram no texto seguro (template); revisão humana planejada de {RP("roi_v2.payback_projeto.premissas.fracao_mensagens_revisadas")} das mensagens. Custo: {RB(g + ".custo_por_mil_brl", False, 2)} por mil mensagens; linha de IA no ROI de {RB("roi_v2.regime.custos_caixa_mes_brl.ia")} por mês (detalhe no Excel). O efeito do texto contra o template é medido no E5.</p>
+<p class="note"><b>Travas e custo:</b> {RN("canonicos.travas_genai.total_checagens")} checagens ({RN("canonicos.travas_genai.deterministicas")} determinísticas + {RN("canonicos.travas_genai.verificador_llm")} do verificador) passam em 100% no lote v2, inclusive a do <b>gancho do segmento</b>; {RP(g + '.taxa_template')} caíram no texto seguro (template); revisão humana planejada de {RP("roi_v2.payback_projeto.premissas.fracao_mensagens_revisadas")} das mensagens. Custo: {RB(g + ".custo_por_mil_brl", False, 2)} por mil mensagens; linha de IA no ROI de {RB("roi_v2.regime.custos_caixa_mes_brl.ia")} por mês (detalhe no Excel). O efeito do texto contra o template é medido no E5.</p>
 <div class="box loop"><h3>Como o segmento retroalimenta o modelo (e não o substitui)</h3>
 <ul>
  <li><b>Lê o score:</b> explica {RP("segmentos.alinhamento.eta2_score.P1.segmento_11", 0)} da variação do score no mensal (AUC sozinho {RD("segmentos.alinhamento.auc_oot.segmento_11.auc", 3)} contra {RD("segmentos.alinhamento.auc_oot.lightgbm.auc", 3)} do modelo): diz <i>onde</i>; o modelo diz <i>quem</i> e <i>quando</i>.</li>
@@ -938,7 +906,7 @@ def s7():
  <tr><td>Payback do ciclo (sem implantação)</td>{cl("payback_ciclo_meses", lambda k: _fmt(k, lambda v: f"mês {fnum(v)}"))}</tr>
  <tr><td>Payback do projeto (implantação + revisão humana + MLOps {H()})</td><td class='r'>{pb_proj("pessimista_com_custos")}</td><td class='r'>{pb_proj("com_implantacao_revisao_mlops")}</td><td class='r'>—</td></tr>
 </tbody></table>
-<p class="note">Só entra receita de quem ficou por causa do contato, líquida de taxa e custo de servir; conversão nunca é 100% (efeito relativo ao risco; resgate do cupom de {RP("threshold.cupom.resgate_r")}). Custo por retido: {RB("roi_v2.ciclo.custo_por_retido_caixa_brl", False, 0)} só de caixa, {RB("roi_v2.ciclo.custo_por_retido_total_brl", False, 0)} com a fadiga {H()}; ambos abaixo do CAC. Sem implantação o projeto se paga no mês {RN("roi_v2.payback_projeto.sem_custos_extras.payback_meses")}; com implantação ({RB("roi_v2.payback_projeto.premissas.implantacao_brl", True)}), revisão humana e MLOps, no mês {RN("roi_v2.payback_projeto.com_implantacao_revisao_mlops.payback_meses")}. IA (tokens + infra + reserva): {RB("roi_v2.ciclo.custos_caixa_brl.ia")} por ciclo, já no custo. Com a incerteza das premissas {H()}, o lucro é positivo em {RP("roi_v2.bootstrap.integrado.p_lucro_positivo", 0)} das simulações; a premissa que mais pesa é a persistência φ. Devolve {RP("roi_v2.dimensionamento.pct_churn_devolvido_60d")} do churn da janela.</p>
+<p class="note">Só entra receita de quem ficou por causa do contato, líquida de taxa e custo de servir; conversão nunca é 100% (efeito relativo ao risco; resgate do cupom de {RP("threshold.cupom.resgate_r")}). Custo por retido: {RB("roi_v2.ciclo.custo_por_retido_caixa_brl", False, 0)} só de caixa, {RB("roi_v2.ciclo.custo_por_retido_total_brl", False, 0)} com a fadiga {H()}; ambos abaixo do CAC. Sem implantação o projeto se paga no mês {RN("roi_v2.payback_projeto.sem_custos_extras.payback_meses")}; com implantação ({RB("roi_v2.payback_projeto.premissas.implantacao_brl", True)}), revisão humana e MLOps, no mês {RN("roi_v2.payback_projeto.com_implantacao_revisao_mlops.payback_meses")}. IA (tokens + infra + reserva): {RB("roi_v2.ciclo.custos_caixa_brl.ia")} por ciclo, já no custo. Com a incerteza das premissas {H()}, o lucro é positivo em {RP("roi_v2.bootstrap.integrado.p_lucro_positivo", 0)} das simulações; a premissa que mais pesa é a persistência φ. Devolve {RP("roi_v2.dimensionamento.pct_churn_devolvido_60d")} do churn da janela; repor quem sai custa {RB("canonicos.custo_reposicao.manchete_brl_mes")} por mês em CAC.</p>
 <h3 class="sub">KPIs com meta e gatilho</h3>
 <table class="t sm"><thead><tr><th>KPI</th><th class='r'>Esperado<br>(base)</th><th class='r'>Meta<br>(escalar)</th><th class='r'>Gatilho</th><th>Se disparar</th></tr></thead><tbody>{"".join(kp)}</tbody></table>
 <p class="note"><b>Como ler:</b> esperado = {RT("roi_v2.kpis_regra.esperado")}; meta = {RT("roi_v2.kpis_regra.meta")} (o uplift pode cair a {RP("roi_v2.kpis_regra.fracao_do_uplift_na_meta", 0)} do esperado e o ciclo ainda rende {RX("roi_v2.kpis_regra.roi_escala", 0)}; zera o lucro a {RP("roi_v2.kpis_regra.fracao_do_uplift_que_zera_o_lucro", 0)}); gatilho = {RT("roi_v2.kpis_regra.gatilho")}. Na precisão e no resgate do cupom, a meta é uma folga sobre o break-even, com o critério escrito no Excel (aba KPIs e gates).</p>
@@ -966,7 +934,7 @@ def s8():
  <h3>IA sob conferência humana</h3>
  <p class="note">{RP("genai.pregeracao.revisar_humano")} das mensagens vão a revisão humana antes do envio; amostra semanal lida pelo CRM. A referência de extração de texto e imagem foi gerada por IA: a conferência humana de uma amostra está pendente e é condição para usá-la como verdade.</p></div>
  <div><h3>“O modelo é foto, não filme”</h3>
- <p>AUC agregado de {RD("validacao.agregado.lgbm.auc", 3)} {RIC("validacao.agregado.lgbm.auc_ic", "num", 3)} em três dobras fora do tempo: ordena bem e erra o nível quando a estação muda (viés de até {der(lambda v: v, [cg + ".vies_k_k1_max_observado_pp"], lambda v: "+" + fnum(v, 1) + " p.p.")} na troca de dobra). Por isso:</p>
+ <p>AUC agregado de {RD("validacao.agregado.lgbm.auc", 3)} {RIC("validacao.agregado.lgbm.auc_ic", "num", 3)} em três dobras fora do tempo: ordena bem e erra o nível quando a estação muda (viés de até {_fmt("canonicos.vies_calibracao.manchete_pp", lambda v: "+" + fnum(v, 1) + " p.p.")} na troca de dobra). Por isso:</p>
  <ul class="tight"><li><b>recalibrar</b> quando |viés| &gt; {RD(cg + ".limiar_vies_pp", 0)} p.p. ou a taxa-base mudar &gt; {RD(cg + ".limiar_drift_pp", 0)} p.p. entre ciclos (Platt no último ciclo rotulado);</li>
  <li><b>cupom por percentil</b>: precisão de {RP("validacao.precisao_cupom.manchete")} nas dobras contra break-even de {RP("validacao.precisao_cupom.break_even")}; abaixo dele por 2 ciclos, subir o percentil;</li>
  <li><b>re-treino trimestral</b> com o rótulo novo; adota o desafiante só se ganhar no lucro com IC.</li></ul></div>
@@ -1118,11 +1086,11 @@ table.t{width:100%;border-collapse:collapse;margin:8px 0 10px;font-size:14px;lin
 .t tr.hl td{background:#FFF6DA}.t.kpi .r{white-space:normal}.t.sm{font-size:14px}.t.sm td{padding:5px 7px}
 .t small{font-size:14px}
 .q{display:inline-block;font:700 14px/1 var(--sans);letter-spacing:.04em;text-transform:uppercase;padding:6px 9px;border-radius:999px;white-space:nowrap}
-.q-priorizar{background:#FBD6CC;color:#8A2A0E}.q-proteger{background:#CFF3E5;color:#00573E}.q-manter{background:#FFE7A3;color:#6B4A00}.q-monitorar{background:#E6EAED;color:#3A4955}.q-naoacordar{background:#FFE2DC;color:#9A1F0B;border:1.5px dashed #FF5A47}.q-validar{background:#DDE4FB;color:#23379A}
+.q-priorizar{background:#FBD6CC;color:#8A2A0E}.q-proteger{background:#CFF3E5;color:#00573E}.q-manter{background:#E6EAED;color:#3A4955}.q-monitorar{background:#FFE7A3;color:#6B4A00}.q-naoacordar{background:#FFE2DC;color:#9A1F0B;border:1.5px dashed #FF5A47}.q-validar{background:#DDE4FB;color:#23379A}
 /* cartões */
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
 .card{border:1px solid var(--line);border-radius:14px;padding:10px 12px 8px;background:#fff;border-top:5px solid var(--neutro)}
-.card.c-q-priorizar{border-top-color:var(--risco)}.card.c-q-proteger{border-top-color:var(--ret)}.card.c-q-manter{border-top-color:#E3A400}.card.c-q-naoacordar{border-top-color:var(--pulso)}.card.c-q-validar{border-top-color:var(--valor)}
+.card.c-q-priorizar{border-top-color:var(--risco)}.card.c-q-proteger{border-top-color:var(--ret)}.card.c-q-manter{border-top-color:var(--neutro)}.card.c-q-monitorar{border-top-color:#E3A400}.card.c-q-naoacordar{border-top-color:var(--pulso)}.card.c-q-validar{border-top-color:var(--valor)}
 .mail.pend{background:#FFF8E3;border-style:dashed}.res-ref{font-weight:700;color:var(--risco)}.res-inc{font-weight:700;color:#6B4A00}
 .card header{display:flex;justify-content:space-between;align-items:center;gap:10px}.card h3{margin:0;font-size:17px}
 .card .who{font-size:15.5px;color:var(--muted);margin:8px 0 6px;line-height:1.45}
@@ -1145,7 +1113,9 @@ svg text{font-family:var(--sans)}
 .zl{font-size:15.5px;font-weight:700;fill:#0D1B2A}.zs{font-size:14.5px;fill:#0D1B2A}
 .pl{font-size:15.5px;font-weight:700;fill:#0D1B2A}.bv{font-size:15px;font-weight:700;fill:#0D1B2A}
 .nt{font-size:17px;font-weight:700;fill:#0D1B2A}.ns{font-size:15px;fill:#0D1B2A}.ns2{font-size:14.5px;fill:#4A5A68;font-style:italic}
-.gl{font-size:15px;fill:#0D1B2A}.axb{font-weight:700;fill:#0D1B2A}
+.gl{font-size:15px;fill:#0D1B2A}.axb{font-weight:700;fill:#0D1B2A}.bn{font-size:14px;font-weight:800}
+.leg3{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px 14px}.leg3 li{display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.3}
+.leg3 .nb{flex:0 0 24px;height:24px;border-radius:50%;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:14px}.leg3 .q{padding:3px 6px}
 .leg2{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:4px 14px;font-size:14px}
 .leg2 li{display:flex;gap:10px;align-items:flex-start}.leg2 i{flex:0 0 12px;width:12px;height:12px;border-radius:50%;margin-top:6px}
 .leg2 span{color:var(--muted);font-size:14px}
@@ -1203,7 +1173,7 @@ pre.mono .k{border-bottom-color:#4E6A84;color:#7FE8C4}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.w,.bub,.pin,.bar,.fade,.runner,.z text,.z line{opacity:1!important;transform:none!important}
 .z rect,.bar rect,.gbar rect{transform:none!important}.draw{stroke-dashoffset:0!important}.cm-bar i{width:var(--w)!important}.runner{display:none}}
 @media (max-width:1100px){.toc{display:none}main{margin-left:0;padding:16px}.sheet,.cover{padding:28px 20px}.tiles{grid-template-columns:repeat(2,1fr)}
-.grid2,.grid3,.cards,.waffle-wrap,.cm,.leg2,.gloss,.gloss.g2{grid-template-columns:1fr}ul.cols2{columns:1}.cm-h:first-child{display:none}.cv-logo{width:150px}h2{font-size:24px}.cv-map{grid-template-columns:1fr}.cover h1{font-size:38px}table.t{display:block;overflow-x:auto}}
+.grid2,.grid3,.cards,.waffle-wrap,.cm,.leg2,.leg3,.gloss,.gloss.g2{grid-template-columns:1fr}ul.cols2{columns:1}.cm-h:first-child{display:none}.cv-logo{width:150px}h2{font-size:24px}.cv-map{grid-template-columns:1fr}.cover h1{font-size:38px}table.t{display:block;overflow-x:auto}}
 @media print{.toc{display:none}main{margin:0;padding:0}.sheet,.cover{break-before:page;box-shadow:none;border:none}.w,.bub,.pin,.bar,.fade,.z text,.z line{opacity:1!important;transform:none!important}.z rect,.bar rect,.gbar rect{transform:none!important}.draw{stroke-dashoffset:0!important}.cm-bar i{width:var(--w)!important}}
 """
 
