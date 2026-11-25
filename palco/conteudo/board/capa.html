@@ -12,7 +12,7 @@
   <div class="bloco legenda-capa" style="left:96px;top:660px;width:900px">
     <div class="leg-item" data-passo="tres" data-atraso="200"><i class="pt" style="background:var(--vital)"></i><b>{{threshold.cobertura.clientes_ciclo|int|conta}}</b> recebem o desafio grátis</div>
     <div class="leg-item" data-passo="tres" data-atraso="1000"><i class="pt grande" style="background:var(--sol)"></i><b>{{threshold.cupom.clientes_ciclo|int|conta}}</b> no topo do mensal entram no teste do cupom</div>
-    <div class="leg-item" data-passo="tres" data-atraso="1800"><i class="pt anel"></i><b>{{plano_s10.fila.quieto.n|int|conta}}</b> anuais parados ficam em silêncio</div>
+    <div class="leg-item" data-passo="tres" data-atraso="1800"><i class="pt anel"></i><b>{{politica_v2.silencio.canonico|int|conta}}</b> anuais parados ficam em silêncio</div>
     <div class="leg-nota" data-passo="tres" data-atraso="2100">Cada ponto é um dos {{base.ativos_30_09|int}} pagantes de 30/09/2026. Em cinza, quem não recebe contato: holdout, renovação já desligada e abaixo do corte.</div>
   </div>
   <div class="rodape">Recomendação ao Conselho · dez/2026 · Grupo 12 · Fonte: <code>carteira_v2_30_09</code>, <code>threshold.*</code>, <code>plano_s10.fila</code> · nb 17_politica_v2</div>

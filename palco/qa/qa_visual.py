@@ -37,7 +37,7 @@ CHECAGEM_JS = r"""
       const cor = el.closest('svg') ? (s.fill || s.color) : s.color, l1 = lum(cor), l2 = lum(fundo(el));
       if (l1 != null && l2 != null) { const cr = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05); if (cr < 4.5) res.contraste.push([t.textContent.trim().slice(0, 40), +cr.toFixed(2)]); }
       const r = el.getBoundingClientRect();
-      if (r.left < pr.left - 2 || r.right > pr.right + 2 || r.top < pr.top - 2 || r.bottom > pr.bottom + 2) res.fora.push(t.textContent.trim().slice(0, 40));
+      if ([el, el.parentElement, el.parentElement && el.parentElement.parentElement].some((x) => x && getComputedStyle(x).webkitLineClamp && getComputedStyle(x).webkitLineClamp !== 'none')) { /* texto recortado de propósito (line-clamp) */ } else if (r.left < pr.left - 2 || r.right > pr.right + 2 || r.top < pr.top - 2 || r.bottom > pr.bottom + 2) res.fora.push(t.textContent.trim().slice(0, 40));
       if (!el.closest('.rodape,.cab')) res.palavras += t.textContent.trim().split(/\s+/).length;
     }
     // rótulos presos à cena × blocos de texto

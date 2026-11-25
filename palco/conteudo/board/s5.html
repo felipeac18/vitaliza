@@ -31,14 +31,14 @@
     <div style="position:absolute;top:0;left:0;right:0">
     <div class="chips" data-passo="kpis" style="margin-bottom:14px">
       <span class="chip sol" data-chip="conta">Líquido/mês <b>{{roi_v2.regime.lucro_mes_brl|brlmil}}</b></span>
-      <span class="chip" data-chip="cenarios">Pior ciclo <b>{{roi_v2.cenarios.pessimista.lucro_ciclo_brl|brlmil}}</b></span>
+      <span class="chip">Payback do projeto <b>{{roi_v2.payback_projeto.com_implantacao_revisao_mlops.payback_meses|int}} meses</b></span>
       <span class="chip azul">IA <b>{{roi_v2.regime.custos_caixa_mes_brl.ia|brl}}</b>/mês</span>
     </div>
     <table class="tabela kpis" data-passo="kpis">
       <tr><th>KPI</th><th>Meta</th><th>Age se…</th></tr>
       <tr><td>Uplift contra holdout</td><td class="num">{{roi_v2.kpis.0.meta|pp}}</td><td>&lt; {{roi_v2.kpis.0.gatilho|pp}} 2×</td></tr>
-      <tr><td>Custo por retido</td><td class="num">{{roi_v2.kpis.3.meta|brl}}</td><td>≥ CAC {{roi_v2.kpis.3.gatilho|brl}}</td></tr>
-      <tr><td>Payback</td><td class="num">mês {{roi_v2.kpis.2.meta|int}}</td><td>&gt; mês {{roi_v2.kpis.2.gatilho|int}}</td></tr>
+      <tr><td>Custo por retido (caixa · com fadiga)</td><td class="num">{{roi_v2.kpis.4.meta|brl}} · {{roi_v2.kpis.5.meta|brl}}</td><td>≥ CAC {{roi_v2.kpis.4.gatilho|brl}}</td></tr>
+      <tr><td>Payback do projeto</td><td class="num">mês {{roi_v2.kpis.3.meta|int}}</td><td>&gt; mês {{roi_v2.kpis.3.gatilho|int}}</td></tr>
     </table>
     <div class="cartao app" data-passo="mensagem" style="margin-top:14px">
       <div class="app-slots"><span class="slot">{{msg_fio.prompt.segmento}}</span><span class="slot">risco {{msg_fio.prompt.faixa_risco}}</span><span class="slot sol">{{msg_fio.prompt.oferta}} · {{msg_fio.prompt.canal}}</span></div>
@@ -47,6 +47,6 @@
     </div>
     </div>
   </div>
-  <div class="rodape">Fonte: <code>roi_v2.ciclo</code>, <code>roi_v2.regime</code>, <code>roi_v2.cenarios</code>, <code>roi_v2.kpis</code>, <code>msg_fio</code> (mensagem real do cliente-fio, <code>mensagens_30_09_v2</code>) · nb 15, 17 · Excel Vitaliza_ROI_S10 · IA = tokens + infraestrutura + reserva</div>
-  <aside class="notas">Qualquer conselheiro refaz esta conta: alcançados, evitados, retidos, receita, custo, líquido. Só a reversão muda entre os cenários. A IA custa {{roi_v2.regime.custos_caixa_mes_brl.ia|brl}} por mês de linha, {{deriv.pct_ia_no_custo|pct0}} do custo de caixa. Acompanhamos poucos números, cada um com o gatilho que nos faz parar. Ponto de reavaliação: semana 10 (gate) e mês 6 (persistência no holdout).</aside>
+  <div class="rodape">Mensagem com o gancho do segmento; o E5 testa se o conteúdo por segmento reduz a saída · Fonte: <code>roi_v2.ciclo</code>, <code>roi_v2.regime</code>, <code>roi_v2.cenarios</code>, <code>roi_v2.kpis</code>, <code>msg_fio</code> (mensagem real do cliente-fio, <code>mensagens_30_09_v2</code>) · nb 15, 17 · Excel Vitaliza_ROI_S10 · IA = tokens + infraestrutura + reserva</div>
+  <aside class="notas">Qualquer conselheiro refaz esta conta: alcançados, evitados, retidos, receita, custo, líquido. Só a reversão muda entre os cenários. A IA custa {{roi_v2.regime.custos_caixa_mes_brl.ia|brl}} por mês de linha, {{deriv.pct_ia_no_custo|pct0}} do custo de caixa. Acompanhamos poucos números, cada um com o gatilho que nos faz parar. Payback do projeto: {{roi_v2.payback_projeto.sem_custos_extras.payback_meses|int}} mês sem implantação; {{roi_v2.payback_projeto.com_implantacao_revisao_mlops.payback_meses|int}} meses com implantação, revisão humana e MLOps. O incentivo segue público e score; o conteúdo muda por segmento e o E5 testa se isso reduz a saída.</aside>
 </section>

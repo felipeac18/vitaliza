@@ -1,7 +1,7 @@
 {
  "board": {
   "arquivo": "C:\\Users\\felip\\Documents\\MBA Inteli Case Vitaliza\\Resolução\\Suporte\\vitaliza\\palco\\saida\\Board_Deck_Vitaliza.html",
-  "mb": 2.83,
+  "mb": 2.85,
   "faltantes": [
    "diario.quem.1",
    "diario.quem.2",
@@ -12,12 +12,12 @@
    "diario.quem.7",
    "diario.quem.8"
   ],
-  "chaves": 181
+  "chaves": 189
  },
  "tec": {
   "arquivo": "C:\\Users\\felip\\Documents\\MBA Inteli Case Vitaliza\\Resolução\\Suporte\\vitaliza\\palco\\saida\\Tecnologia_Vitaliza.html",
   "mb": 2.33,
   "faltantes": [],
-  "chaves": 72
+  "chaves": 73
  }
 }

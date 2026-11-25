@@ -387,7 +387,7 @@ const t="170",e={LEFT:0,MIDDLE:1,RIGHT:2,ROTATE:0,DOLLY:1,PAN:2},n={ROTATE:0,PAN
 // Contrato de dados (o mesmo do widget 3D do palco): model.dados = {n, score[], flags[], publico[]}, model.textos, model.passo.
 // flags (bits): 1 contatar · 2 acima de t* · 4 cupom · 8 teste de canal (WhatsApp/CS) · 16 silêncio · 32 holdout · 64 R · 128 não contatar · 256 R contatado (e-mail de religamento, teste E4)
 
-const BIT = { contatar: 1, acima_t: 2, cupom: 4, teste: 8, silencio: 16, holdout: 32, r: 64, nao: 128, r4: 256 };
+const BIT = { contatar: 1, acima_t: 2, cupom: 4, teste: 8, silencio: 16, holdout: 32, r: 64, nao: 128, r4: 256, pnc: 512, rc: 1024 };
 const COR = {  // paleta do palco escuro (DIRECAO_DE_ARTE §2.2)
   fundo: "#0B1622", texto: "#EEF3F1", texto2: "#A9B8C4", vital: "#1FD69B", vitalClaro: "#9BE7D0", vitalEscuro: "#17936F", sol: "#FFD25E", solDim: "#C9A646",
   pulso: "#FF7563", neutro: "#7F93A3", apagado: "#4F6275", holdout: "#C9D6E0",
@@ -397,14 +397,14 @@ const fmt = (v) => new Intl.NumberFormat("pt-BR").format(v);
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
 // grupos de cada passo (predicados sobre os bits); a ordem define a posição, `dy` levanta (-) ou afunda (+) o bloco
-const excl = (f) => (f & BIT.silencio ? "silencio" : f & BIT.holdout ? "holdout" : f & BIT.r ? "r" : f & BIT.nao ? "nao" : f & BIT.r4 ? "r4"
+const excl = (f) => (f & BIT.silencio ? "silencio" : f & BIT.holdout ? "holdout" : f & BIT.rc ? "rc" : f & BIT.r ? "r" : f & BIT.pnc ? "pnc" : f & BIT.nao ? "nao" : f & BIT.r4 ? "r4"
   : f & BIT.acima_t ? "e1" : f & BIT.teste ? "teste" : "padrao");
 const PASSOS = {
   score: { grupos: [["todos", () => "todos", 0]] },
   cobertura: { grupos: [["contato", (f) => (f & BIT.r4 ? "r4" : f & BIT.contatar ? "contato" : "fora"), 0], ["r4", null, 0], ["fora", null, 0]] },
   cupom: { grupos: [["contato", (f) => (f & BIT.acima_t ? "e1" : f & BIT.r4 ? "r4" : f & BIT.contatar ? "contato" : "fora"), 0], ["e1", null, -16], ["r4", null, 0], ["fora", null, 0]] },
   testes: { grupos: [["contato", (f) => (f & BIT.teste ? "teste" : f & BIT.r4 ? "r4" : f & BIT.contatar ? "contato" : "fora"), 0], ["teste", null, -16], ["r4", null, 0], ["fora", null, 0]] },
-  silencio: { grupos: [["padrao", excl, 0], ["e1", null, -16], ["teste", null, -16], ["r4", null, 0], ["holdout", null, 0], ["silencio", null, 18], ["r", null, 0], ["nao", null, 0]] },
+  silencio: { grupos: [["padrao", excl, 0], ["e1", null, -16], ["teste", null, -16], ["r4", null, 0], ["holdout", null, 0], ["silencio", null, 18], ["rc", null, 0], ["r", null, 0], ["pnc", null, 0], ["nao", null, 0]] },
 };
 
 function corDe(passo, f, sc, q) {
@@ -418,6 +418,7 @@ function corDe(passo, f, sc, q) {
   if (f & BIT.silencio) return COR.pulso;
   if (f & BIT.holdout) return COR.holdout;
   if (f & BIT.r4) return COR.vitalClaro;
+  if (f & BIT.rc) return COR.neutro;
   if (f & (BIT.r | BIT.nao)) return COR.apagado;
   if (f & BIT.cupom) return COR.sol;
   if (f & BIT.acima_t) return COR.solDim;
@@ -539,7 +540,7 @@ function render({ model, el }) {
   }
 
   function rotulos(lab, id) {
-    const nomes = T.grupos;
+    const nomes = { ...T.grupos, ...((T.grupos_por_passo || {})[id] || {}) };
     labelsEl.innerHTML = "";
     const fim = [0, 0, 0]; // borda direita ocupada em cada nível (rótulos estreitos sobem para não se sobrepor)
     lab.forEach((l) => {
@@ -560,13 +561,14 @@ function render({ model, el }) {
   }
 
   function legenda(lab, id) {
+    const nomes = { ...T.grupos, ...((T.grupos_por_passo || {})[id] || {}) };
     legEl.innerHTML = "";
     lab.forEach((l) => {
       const amostra = corDe(id, l.g === "todos" ? 0 : { contato: BIT.contatar, fora: 0, e1: BIT.contatar | BIT.acima_t, teste: BIT.contatar | BIT.teste,
-        padrao: BIT.contatar, r4: BIT.contatar | BIT.r4, holdout: BIT.holdout, silencio: BIT.silencio, r: BIT.r, nao: BIT.nao }[l.g] || 0, 100, 5);
+        padrao: BIT.contatar, r4: BIT.contatar | BIT.r4, holdout: BIT.holdout, silencio: BIT.silencio, r: BIT.r, rc: BIT.r | BIT.rc, pnc: BIT.nao | BIT.pnc, nao: BIT.nao }[l.g] || 0, 100, 5);
       const it = document.createElement("div");
       it.className = "vzp-it";
-      it.innerHTML = `<i class="${l.g === "silencio" ? "anel" : ""}" style="--c:${amostra}"></i><span>${T.grupos[l.g] || l.g}</span><b>${fmt(l.n)}</b>`;
+      it.innerHTML = `<i class="${l.g === "silencio" ? "anel" : ""}" style="--c:${amostra}"></i><span>${nomes[l.g] || l.g}</span><b>${fmt(l.n)}</b>`;
       legEl.appendChild(it);
     });
   }
@@ -624,7 +626,7 @@ const __painel2d = { render };
 // Renderiza sob demanda (laço parado em repouso); se não houver WebGL, cai para o painel 2D (__painel2d).
 const W3 = (function () {
   const VTZ = window.VTZ, T = window.THREE;
-  const BIT = { contatar: 1, acima_t: 2, cupom: 4, teste: 8, silencio: 16, holdout: 32, r: 64, nao: 128, r4: 256 };
+  const BIT = { contatar: 1, acima_t: 2, cupom: 4, teste: 8, silencio: 16, holdout: 32, r: 64, nao: 128, r4: 256, pnc: 512, rc: 1024 };
   const rgb = VTZ.rgb, C = VTZ.COR;
   const mesc = (a, b, k) => [a[0] * k + b[0] * (1 - k), a[1] * k + b[1] * (1 - k), a[2] * k + b[2] * (1 - k)];
   const F = rgb(C.fundo), CORES = {
@@ -681,7 +683,7 @@ const W3 = (function () {
           if (fl & BIT.silencio) { c = CORES.pulso; fo = 1; dy = -10; t = 1.05; }
           else if (fl & BIT.holdout) { c = CORES.neutro; fo = 3; }
           else if (fl & BIT.r4) c = CORES.vitalClaro;
-          else if (fl & (BIT.r | BIT.nao)) c = CORES.apagado;
+          else if (fl & (BIT.r | BIT.nao | BIT.rc | BIT.pnc)) c = CORES.apagado;
           else if (fl & BIT.cupom) { c = CORES.sol; t = 1.15; }
           else if (fl & BIT.acima_t) c = CORES.solDim;
           else if (fl & BIT.teste) c = CORES.texto;
@@ -699,10 +701,11 @@ const W3 = (function () {
       cupom: [['e1', CORES.sol, (x) => x & BIT.acima_t], ['contato', CORES.vital, (x) => x & BIT.contatar && !(x & BIT.acima_t)], ['fora', CORES.apagado, (x) => !(x & BIT.contatar)]],
       testes: [['teste', CORES.texto, (x) => x & BIT.teste], ['contato', CORES.vital, (x) => x & BIT.contatar && !(x & BIT.teste)], ['fora', CORES.apagado, (x) => !(x & BIT.contatar)]],
       silencio: [['padrao', CORES.vital, (x) => x & BIT.contatar && !(x & (BIT.acima_t | BIT.teste | BIT.r4))], ['e1', CORES.sol, (x) => x & BIT.acima_t], ['teste', CORES.texto, (x) => x & BIT.teste && !(x & BIT.acima_t)],
-        ['r4', CORES.vitalClaro, (x) => x & BIT.r4], ['holdout', CORES.neutro, (x) => x & BIT.holdout], ['silencio', CORES.pulso, (x) => x & BIT.silencio], ['r', CORES.apagado, (x) => x & (BIT.r | BIT.nao)]],
+        ['r4', CORES.vitalClaro, (x) => x & BIT.r4], ['holdout', CORES.neutro, (x) => x & BIT.holdout], ['silencio', CORES.pulso, (x) => x & BIT.silencio],
+        ['rc', CORES.apagado, (x) => x & BIT.rc], ['r', CORES.apagado, (x) => x & BIT.r && !(x & BIT.rc)], ['pnc', CORES.apagado, (x) => x & BIT.pnc], ['nao', CORES.apagado, (x) => x & BIT.nao && !(x & BIT.pnc)]],
     };
     const hex = (c) => '#' + c.map((v) => Math.round(v * 255).toString(16).padStart(2, '0')).join('');
-    const legHTML = {}; for (const id in LEG) legHTML[id] = LEG[id].map(([g, c, p]) => `<div class="vzp-it"><i class="${g === 'silencio' ? 'anel' : ''}" style="--c:${hex(c)}"></i><span>${(TX.grupos || {})[g] || g}</span><b>${fmt(conta(p))}</b></div>`).join('');
+    const legHTML = {}; for (const id in LEG) legHTML[id] = LEG[id].map(([g, c, p]) => `<div class="vzp-it"><i class="${g === 'silencio' ? 'anel' : ''}" style="--c:${hex(c)}"></i><span>${(['r', 'rc', 'pnc', 'nao'].includes(g) ? null : ((TX.grupos_por_passo || {})[id] || {})[g]) || (TX.grupos || {})[g] || g}</span><b>${fmt(conta(p))}</b></div>`).join('');
     const ancoras = [['mensal', X0 + 0.5 * ESC, 2, Z[0] + 10], ['anual', X0 + 0.5 * ESC, 2, Z[1] - 8], ['sem score', X0 - 50, 36, 0], ['score →', X0 + 0.62 * ESC, -2, Z[0] + 20]];
     lab.innerHTML = ancoras.map((a) => `<div class="vzp-rot on" data-a="${a[0]}">${a[0]}</div>`).join('');
     function rotular() {

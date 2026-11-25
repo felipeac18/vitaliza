@@ -12,24 +12,28 @@
   <div class="raia" data-ancora="d2" data-passo="matriz" data-atraso="1300" data-ate="onda">Rotina firme · veterana</div>
   <div class="raia" data-ancora="d3" data-passo="matriz" data-atraso="1350" data-ate="onda">Treina em companhia</div>
   <div class="raia" data-ancora="d4" data-passo="matriz" data-atraso="1400" data-ate="onda">Em pausa</div>
+  <div class="quad" data-ancora="qPri" data-passo="matriz" data-atraso="1600" data-ate="onda">Priorizar</div>
+  <div class="quad" data-ancora="qPro" data-passo="matriz" data-atraso="1650" data-ate="onda">Proteger</div>
+  <div class="quad" data-ancora="qMon" data-passo="matriz" data-atraso="1700" data-ate="onda">Monitorar</div>
+  <div class="quad" data-ancora="qMan" data-passo="matriz" data-atraso="1750" data-ate="onda">Manter</div>
   <div class="eixo" data-ancora="eixoX" data-passo="matriz" data-atraso="1500" data-ate="onda">mais risco previsto →</div>
   <div class="eixo" data-ancora="eixoZ" data-passo="matriz" data-atraso="1500" data-ate="onda">↑ mais R$ em risco</div>
   <div class="placa verde" data-ancora="gA" data-passo="onda" data-atraso="500">Anual ativo, de cada 100<small>saem {{deriv.ativo_sem_contato_100|n1}} sem contato · <b class="verde">{{deriv.ativo_com_contato_100|n1}}</b> com o desafio</small></div>
-  <div class="placa coral" data-ancora="gB" data-passo="onda" data-atraso="600">Anual parado: {{plano_s10.fila.quieto.n|int}} ficam quietos<small>de cada 100, saem {{deriv.parado_sem_contato_100|n1}} sem contato · <b class="coral">{{deriv.parado_com_contato_100|n1}}</b> com mensagem</small></div>
+  <div class="placa coral" data-ancora="gB" data-passo="onda" data-atraso="600">Anual parado: {{politica_v2.silencio.canonico|int}} ficam quietos<small>de cada 100, saem {{deriv.parado_sem_contato_100|n1}} sem contato · <b class="coral">{{deriv.parado_com_contato_100|n1}}</b> com mensagem</small></div>
 
   <!-- cartões dos grupos: somam a base -->
   <div class="bloco" style="left:1170px;top:330px;width:654px" data-passo="cartoes">
     <table class="tabela grupos">
-      <tr><th>Grupo</th><th>Pessoas</th><th>Risco</th><th>Decisão</th></tr>
-      <tr data-passo="cartoes" data-atraso="0"><td>Perdendo o ritmo<small>Limite: não sabemos o motivo da quebra</small></td><td class="num">{{deriv.grupo.perdendo.n|int}}</td><td class="num coral">{{deriv.grupo.perdendo.p_medio|pct0}}</td><td>Intervir já<small>cupom só no topo</small></td></tr>
+      <tr><th>Grupo</th><th>Pessoas</th><th>Risco</th><th>Quadrante · decisão</th></tr>
+      <tr data-passo="cartoes" data-atraso="0"><td>Perdendo o ritmo<small>Limite: não sabemos o motivo da quebra</small></td><td class="num">{{deriv.grupo.perdendo.n|int}}</td><td class="num coral">{{deriv.grupo.perdendo.p_medio|pct0}}</td><td>Monitorar<small>desafio; cupom só no topo</small></td></tr>
       <tr data-passo="cartoes" data-atraso="200"><td>Rotina firme · chegando<small>Limite: hábito ainda não formado</small></td><td class="num">{{deriv.grupo.chegando.n|int}}</td><td class="num">{{deriv.grupo.chegando.p_medio|pct0}}</td><td>Priorizar<small>desafio por modalidade</small></td></tr>
       <tr data-passo="cartoes" data-atraso="400"><td>Rotina firme · veterana<small>Limite: drivers por esporte são descritivos</small></td><td class="num">{{deriv.grupo.veterana.n|int}}</td><td class="num">{{deriv.grupo.veterana.p_medio|pct0}}</td><td>Proteger<small>desafio barato</small></td></tr>
-      <tr data-passo="cartoes" data-atraso="600"><td>Treina em companhia<small>Limite: seguir ≠ treinar junto</small></td><td class="num">{{deriv.grupo.companhia.n|int}}</td><td class="num">{{deriv.grupo.companhia.p_medio|pct0}}</td><td>Monitorar<small>desafio em grupo</small></td></tr>
-      <tr data-passo="cartoes" data-atraso="800"><td>Em pausa<small>Limite: sabemos que o contato acorda, não por quê</small></td><td class="num">{{deriv.grupo.pausa.n|int}}</td><td class="num">{{deriv.grupo.pausa.p_medio|pct0}}</td><td>Deixar ir<small>parados em silêncio</small></td></tr>
+      <tr data-passo="cartoes" data-atraso="600"><td>Treina em companhia<small>Limite: seguir ≠ treinar junto</small></td><td class="num">{{deriv.grupo.companhia.n|int}}</td><td class="num">{{deriv.grupo.companhia.p_medio|pct0}}</td><td>Manter<small>desafio em grupo</small></td></tr>
+      <tr data-passo="cartoes" data-atraso="800"><td>Em pausa<small>Limite: sabemos que o contato acorda, não por quê</small></td><td class="num">{{deriv.grupo.pausa.n|int}}</td><td class="num">{{deriv.grupo.pausa.p_medio|pct0}}</td><td>Não acordar · A validar<small>parados quietos; R em teste</small></td></tr>
     </table>
   </div>
   <div class="bloco" style="left:96px;top:900px;width:1060px;font:400 24px/30px var(--f);color:var(--sec)" data-passo="regra">
-    <b style="color:var(--texto)">Valor</b> = receita líquida de 12 meses × risco previsto. <b style="color:var(--texto)">Depois do Artefato 1:</b> risco atual do modelo, tempo de casa como 2º eixo, 5 grupos que somam a base.
+    <b style="color:var(--texto)">Valor</b> = receita líquida de 12 meses × risco previsto. <b style="color:var(--texto)">Oferta:</b> o incentivo segue público e score; o conteúdo muda por segmento e é testado (E5, decide na semana {{experimentos_v2.e5.semana_conclusao|n0}}). <b style="color:var(--texto)">Drivers:</b> Estúdio {{drivers.por_segmento.estudio.veredito}}; demais inconclusivos.
   </div>
   <div class="rodape">Fonte: <code>carteira_v2_30_09</code> (grupos), <code>campanha.anual_ligado_*</code> (proporções medidas em ago/26) · nb 16, 17 · sem foto nem biografia; idade e gênero não são gatilho</div>
   <aside class="notas">Cinco grupos que somam a base inteira, com o risco do modelo. O valor por pessoa quase não muda; o que muda a decisão é o risco e como cada grupo reage ao contato. O anual parado tem o mesmo risco do ativo e reage ao contrário: com qualquer mensagem, de cada 100, {{deriv.parado_com_contato_100|n1}} saem, contra {{deriv.parado_sem_contato_100|n1}} sem contato. Por isso fica quieto, e o Conselho precisa aceitar isso.</aside>

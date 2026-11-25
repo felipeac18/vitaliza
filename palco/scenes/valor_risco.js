@@ -84,7 +84,7 @@
       },
       ancoras() {
         const o = ctx.origem, w = (x, y, z) => new T.Vector3(o.x + x, o.y + y, o.z + z);
-        const a = { gA: w(OA[0] + 44, 18, OA[2] + 6), gB: w(OB[0] + 32, 18, OB[2] + 6), eixoX: w(150, 0, 90), eixoZ: w(-175, 0, -90) };
+        const a = { qPri: w(150, 0, -95), qPro: w(-165, 0, -95), qMon: w(150, 0, 75), qMan: w(-165, 0, 75), gA: w(OA[0] + 44, 18, OA[2] + 6), gB: w(OB[0] + 32, 18, OB[2] + 6), eixoX: w(150, 0, 90), eixoZ: w(-175, 0, -90) };
         centros.forEach((c, k) => { a['d' + k] = w(c[0], 4, c[2] - Math.sqrt(grupos[k].n) * 0.66 - 4); });
         return a;
       },
