@@ -79,7 +79,7 @@ ARQ_SCORE = CACHE / "score_30_09.parquet"
 COLS = ["user_id", "publico", "plano", "canal_cobranca", "p_churn", "persona", "zero_treino_2m", "dias_ate_renovacao"]
 if ARQ_SCORE.exists():
     base = pd.read_parquet(ARQ_SCORE)[COLS]
-    origem_base = "outputs/cache/score_30_09.parquet (notebook 11)"
+    origem_base = "outputs/cache/score_30_09.parquet (notebook 11; regerável sem retreino por tools/regerar_score_30_09.py)"
 else:
     from vitaliza import asof, modelo as M
     v1 = pd.read_parquet(CACHE / "carteira_30_09.parquet")[["user_id", "publico", "p_churn", "persona", "parado"]]
