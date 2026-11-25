@@ -37,7 +37,14 @@ def _fonte(nome: str) -> str:
 
 
 def model_card_html(destino: Path) -> None:
-    md = (REPO / "docs" / "MODEL_CARD.md").read_text(encoding="utf-8")
+    md_html((REPO / "docs" / "MODEL_CARD.md"), destino / "Vitaliza_Model_Card.html",
+            "Vitaliza · Model card", "Vitaliza · Trilha de Tecnologia · S10")
+
+
+def md_html(origem: Path, alvo: Path, titulo: str, topo: str, links: dict[str, str] | None = None) -> None:
+    md = origem.read_text(encoding="utf-8")
+    for de, para in (links or {}).items():
+        md = md.replace(de, para)
     corpo = markdown.markdown(md, extensions=["tables", "fenced_code", "toc", "sane_lists"])
     css = f"""
 @font-face{{font-family:Archivo;src:url(data:font/ttf;base64,{_fonte('Archivo-Regular.ttf')});font-weight:400}}
@@ -53,10 +60,41 @@ pre{{background:var(--surface);padding:12px;overflow:auto;border-radius:8px}} bl
 .topo{{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--vital);font-weight:700;margin-bottom:12px}}
 """
     html = f"""<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>Vitaliza · Model card</title>
-<style>{css}</style></head><body><main><div class="topo">Vitaliza · Trilha de Tecnologia · S10</div>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>{titulo}</title>
+<style>{css}</style></head><body><main><div class="topo">{topo}</div>
 {corpo}</main></body></html>"""
-    (destino / "Vitaliza_Model_Card.html").write_text(html, encoding="utf-8")
+    alvo.write_text(html, encoding="utf-8")
+
+
+def leia_me_html(raiz: Path) -> None:
+    """00_LEIA-ME.md → 00_LEIA-ME.html, com os caminhos de arquivo virando links clicáveis."""
+    links = {}
+    for p in sorted(raiz.glob("Trilha de */*")):
+        rel = p.relative_to(raiz).as_posix()
+        if p.is_dir():
+            rel += "/index.html"
+        links[f"`{rel}`"] = f"[{rel}]({rel.replace(' ', '%20')})"
+    md_html(raiz / "00_LEIA-ME.md", raiz / "00_LEIA-ME.html", "Vitaliza · Entrega S10",
+            "Vitaliza · Grupo 12 · Semana 10", links)
+
+
+def publicar_space_estatico(raiz: Path, repo_id: str) -> str:
+    """Publica os HTMLs (e o Excel/notebooks) num Space estático; index = LEIA-ME."""
+    from huggingface_hub import HfApi
+    import tempfile
+    api = HfApi()
+    api.create_repo(repo_id, repo_type="space", space_sdk="static", private=True, exist_ok=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        t = Path(tmp)
+        shutil.copytree(raiz / "Trilha de Negocios", t / "Trilha de Negocios")
+        shutil.copytree(raiz / "Trilha de Tecnologia", t / "Trilha de Tecnologia",
+                        ignore=shutil.ignore_patterns("*.zip"))
+        shutil.copy2(raiz / "00_LEIA-ME.html", t / "index.html")
+        (t / "README.md").write_text("---\ntitle: Vitaliza S10 Entregaveis\nemoji: 🏃\ncolorFrom: green\n"
+                                     "colorTo: blue\nsdk: static\npinned: false\n---\n", encoding="utf-8")
+        c = api.upload_folder(folder_path=str(t), repo_id=repo_id, repo_type="space", delete_patterns=["*"],
+                              commit_message="Entregáveis S10 (HTML)")
+    return str(c)
 
 
 def codigo_zip(destino: Path) -> None:
@@ -68,6 +106,7 @@ def codigo_zip(destino: Path) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--destino", default=str(DESTINO_PADRAO))
+    ap.add_argument("--publicar", action="store_true", help="publica os HTMLs no Space estático")
     a = ap.parse_args()
     raiz = Path(a.destino)
     neg, tec = raiz / "Trilha de Negocios", raiz / "Trilha de Tecnologia"
@@ -83,6 +122,9 @@ def main() -> None:
         shutil.rmtree(nb)
     shutil.copytree(REPO / "reports" / "s10" / "notebooks_html", nb)
     codigo_zip(tec)
+    leia_me_html(raiz)
+    if a.publicar:
+        print("Space estático:", publicar_space_estatico(raiz, "FelipeCordeiro/vitaliza-s10-entregaveis"))
     for p in sorted(raiz.rglob("*")):
         if p.is_file() and "Notebooks" not in p.parts:
             print(f"{p.relative_to(raiz)}  ({p.stat().st_size/1e6:.2f} MB)")
