@@ -268,7 +268,7 @@ def detalhe(D, ctx, aviso_busca, ao_vivo, botao, sims, n_gerado):
         nota_assoc = ('<div class="vz-limite" style="margin-top:8px"><b>Mais atividade nem sempre protege.</b> O modelo só aprendeu uma associação, não uma causa: quem posta ou treina mais ao ar livre '
                       'costuma estar numa fase ou perto de um evento-alvo em que mais gente sai. Treinar mais continua sendo bom; o score apenas ordena quem tem mais chance de sair.</div>') if assoc else ""
         fora_prompt = any(f[3] not in {"x_" + k for k in M.FATORES_COMPORTAMENTO} for f in fatores)
-        nota_prompt = ('<div class="vz-lead" style="margin-top:6px">Por que esta lista pode diferir dos fatores do prompt: o prompt usa só fatores de comportamento; '
+        nota_prompt = ('<div class="vz-lead" style="margin-top:6px">Por que esta lista pode diferir dos fatores do prompt: o prompt usa só fatores de comportamento e momento da assinatura; '
                        'pagamento, lesão e eventos pessoais pesam no score, mas ficam fora da mensagem por regra.</div>') if fora_prompt else ""
         fat = cartao("", barras + '<div class="vz-lead" style="margin-top:10px">Quanto cada fator empurra o score deste cliente (' + G.termo("SHAP") + ' do modelo de produção, recalculado agora).</div>' + nota_prompt + nota_assoc,
                      "", rotulo="Por que este score · os 3 fatores que mais pesam")

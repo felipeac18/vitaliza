@@ -242,3 +242,11 @@ def test_textos_em_portugues_simples(app):
     assert k["r_parado"] == fora["R_parado_deixar_ir"] and k["p1_parado"] == fora["P1_parado"]
     assert k["abaixo"] == fora["abaixo_p_star_cobertura"] and k["r_ctrl"] == fora["R_controle_E4"]
     assert any("1.800" in p["titulo"] for p in pelo["passos"])
+
+
+def test_prompt_usa_o_rotulo_fatores_de_comportamento_e_momento(app):
+    pr = _ctx(app, app.D.FIO[0]["user_id"])["pr"]
+    enviado = json.loads(pr["mensagens"][1]["content"])["contexto_do_modelo"]
+    assert "fatores_comportamento_e_momento" in enviado and "fatores_comportamento" not in enviado
+    html = app.prompt.html_blocos(pr, {})
+    assert "fatores_comportamento_e_momento" in html and "momento da assinatura" in html

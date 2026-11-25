@@ -13,7 +13,7 @@ from vitaliza.formatos import dec, num, pct
 
 # cor de cada bloco (bate com a legenda da tela)
 BLOCOS = {"segmento": ("Briefing do segmento", "#00C389", "tom, o que valorizar, o que evitar, gancho do segmento e fase"),
-          "score": ("Score do modelo", "#FF5A47", "risco calibrado, percentil no público e fatores de comportamento"),
+          "score": ("Score do modelo", "#FF5A47", "risco calibrado, percentil no público e fatores de comportamento e momento da assinatura"),
           "variaveis": ("Variáveis do cliente", "#3A5BD9", "números reais do treino que a mensagem pode citar"),
           "oferta": ("Oferta permitida", "#FFC83D", "uma única oferta, definida pela regra, e as regras do canal"),
           "guardrails": ("Guardrails", "#0D1B2A", "o que nunca pode aparecer no texto; conferido por regras e pelo verificador")}
@@ -54,7 +54,7 @@ def montar(linha, D, p, fatores, versoes):
     ctx["score_60d"] = round(float(p), 3)
     ctx["percentil_no_publico"] = round(pc, 2) if pc is not None else None
     ctx["faixa_risco"] = faixa or ctx.get("faixa_risco")
-    ctx["fatores_comportamento"] = [{"fator": r, "direcao": d} for r, d in fatores if r] or ctx.get("fatores_comportamento", [])
+    ctx["fatores_comportamento_e_momento"] = [{"fator": r, "direcao": d} for r, d in fatores if r] or ctx.get("fatores_comportamento_e_momento", [])
     msgs = M.montar_prompt(persona, tom, oferta, canal, plano, fts, None, linha["publico"], ctx)
     u = json.loads(msgs[1]["content"])
     b = M.PERSONAS[persona]
@@ -65,7 +65,7 @@ def montar(linha, D, p, fatores, versoes):
                          "variante_de_tom": u["variante_de_tom"], "segmento": ctx.get("segmento_v3"), "gancho_do_segmento": ctx.get("gancho_do_segmento"),
                          "fase": ctx.get("fase_tempo_de_casa"), "orientacao_da_fase": ctx.get("orientacao_da_fase")},
             "score": {"score_60d": ctx["score_60d"], "percentil_no_publico": ctx["percentil_no_publico"], "faixa_risco": ctx["faixa_risco"],
-                      "fatores_comportamento": ctx["fatores_comportamento"]},
+                      "fatores_comportamento_e_momento": ctx["fatores_comportamento_e_momento"]},
             "variaveis": fts,
             "oferta": {"oferta": oferta, "descricao_da_oferta": u["descricao_da_oferta"], "canal": canal, "plano": plano,
                        "regra_do_canal": M.REGRAS_CANAL[canal]},
