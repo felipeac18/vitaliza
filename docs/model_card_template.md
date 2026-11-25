@@ -10,7 +10,7 @@
 2. **Quanto vale.** Em 3 dobras fora do tempo, o AUC agregado é {{validacao.agregado.lgbm.auc|n3}} {{validacao.agregado.lgbm.auc_ic|ic3}}, contra {{validacao.agregado.calendario.auc|n3}} só com calendário e {{validacao.agregado.logistica.auc|n3}} da logística. No decil de maior risco a saída é {{validacao.agregado.lgbm.lift_top10|n1}} vezes a média. Ordena o bastante para agir; não é um oráculo.
 3. **Onde paga.** A precisão do cupom é {{validacao.precisao_cupom.manchete|p1}} {{validacao.precisao_cupom.manchete_ic|icp1}}, contra {{validacao.precisao_cupom.break_even|p1}} de break-even. Na cobertura, pesa o recall ({{threshold.cobertura.recall|p0}}). O ganho do score sobre a regra de estrato é pequeno: {{politica_v2.onde_o_modelo_paga.cupom.delta_brl|brl}} por ciclo [IC90 {{politica_v2.onde_o_modelo_paga.cupom.ic90|icbrl}}].
 4. **Leitura crítica.** {{validacao.shap_agrupado.participacao.carteira_30_09.calendário|p0}} do peso das variáveis é calendário. O score diz **quando** a pessoa pode sair, não **por quê**.
-5. **Limites.** O dado de saúde (lesão) saiu do score por LGPD; a calibração desloca até {{validacao.calibracao.gatilho.vies_k_k1_max_observado_pp|n1}} p.p. entre ciclos; o efeito por pessoa nunca foi medido. "Modelo é foto, não filme": o monitoramento (seção 15) faz parte do modelo.
+5. **Limites.** O dado de saúde (lesão) saiu do score por LGPD; a calibração desloca +{{canonicos.vies_calibracao.manchete_pp|n1}} p.p. entre ciclos; o efeito por pessoa nunca foi medido. "Modelo é foto, não filme": o monitoramento (seção 15) faz parte do modelo.
 
 ## 1. Uso pretendido e fora de escopo
 
@@ -82,7 +82,7 @@ Na cobertura o recall é {{threshold.cobertura.recall|p0}} **por construção** 
 
 > {{validacao.frase_precisao_recall|txt}}
 
-**Regra.** Contato barato e omissão cara: priorizar **recall**. Contato caro ou comissão cara: priorizar **precisão**. O corte sai da conta: p\*_cob = custo do contato ÷ (uplift × valor de reter) na cobertura; t\* = (resgate × R$ 35,91) ÷ (uplift extra do cupom × valor de reter) no cupom.
+**Regra.** Contato barato e omissão cara: priorizar **recall**. Contato caro ou comissão cara: priorizar **precisão**. O valor de reter parte do LTV: {{canonicos.ltv.frase|txt}} O corte sai da conta: p\*_cob = custo do contato ÷ (uplift × valor de reter) na cobertura; t\* = (resgate × R$ 35,91) ÷ (uplift extra do cupom × valor de reter) no cupom.
 
 | Camada | Pesa | Preço do erro | Corte | Resultado |
 |---|---|---|---|---|
@@ -100,6 +100,7 @@ O Platt ajustado na dobra k foi testado na k+1 com o mesmo modelo, contra o ajus
 {{@calibracao}}
 
 - A taxa de saída em 60 dias caiu de {{validacao.calibracao.gatilho.taxa_rotulo_por_corte_treino.2026-04-01|p1}} (corte de 01/04) para {{validacao.calibracao.gatilho.taxa_rotulo_por_corte_treino.2026-08-01|p1}} (01/08); um Platt velho superestima o risco.
+- {{canonicos.vies_calibracao.frase|txt}}
 - **Gatilho pré-registrado:** refazer o Platt no último ciclo rotulado quando o viés passar de {{validacao.calibracao.gatilho.limiar_vies_pp|n1}} p.p. ou a taxa-base mudar mais de {{validacao.calibracao.gatilho.limiar_drift_pp|n1}} p.p. Nas dobras **teria disparado** ({{validacao.calibracao.gatilho.dispararia_nas_dobras|simnao}}): recalibrar a cada ciclo é rotina.
 
 ## 9. Importância das variáveis (SHAP agrupado) e leitura crítica
@@ -140,7 +141,7 @@ Um só desafiante, definido antes: o mesmo LightGBM com 3 variáveis dos tickets
 ## 12. GenAI: prompt dinâmico, guardrails, verificação e custo
 
 - **Prompt dinâmico** (`mensagens.montar_prompt`, versão {{genai.versao_prompt|txt}}): parte fixa com voz da marca e regras; parte variável em JSON por cliente com **persona** (tom), **plano**, **canal**, **oferta única**, **fatos reais do treino** (os únicos números citáveis) e `contexto_do_modelo` (**segmento**, gancho do segmento, fase de tempo de casa, faixa de risco, até 3 fatores de comportamento). O contexto só orienta foco e tom e **nunca pode ser citado**.
-- **Gerador:** {{genai_v2.modelo_texto|txt}}. **Guardrails determinísticos** (15 regras) em 100% das saídas: tamanho, assunto, emojis, oferta única, canal, jargão de dados, culpa, urgência falsa, promessa de resultado, **saúde e lesão**, dados pessoais, números que conferem, CTA, JSON válido.
+- **Gerador:** {{genai_v2.modelo_texto|txt}}. **Travas:** {{canonicos.travas_genai.total_checagens|n0}} checagens por mensagem ({{canonicos.travas_genai.deterministicas|n0}} determinísticas e {{canonicos.travas_genai.verificador_llm|n0}} do verificador), todas em 100% na saída final. As determinísticas cobrem: tamanho, assunto, emojis, oferta única, canal, jargão de dados, culpa, urgência falsa, promessa de resultado, **saúde e lesão**, dados pessoais, números que conferem, CTA, JSON válido.
 - **Verificador de culpa e voz:** {{genai_v2.verificador|txt}}. O tom vem de rodízio determinístico entre variantes compatíveis.
 - **Lote de 30/09 (`genai_v2`):** {{genai_v2.n_mensagens|n0}} mensagens para {{genai_v2.n_clientes|n0}} clientes. Aprovação na 1ª tentativa {{genai_v2.aprovacao_1a|p1}}; após nova tentativa {{genai_v2.aprovacao_final_llm|p1}}; {{genai_v2.n_template|n0}} ({{genai_v2.taxa_template|p1}}) caíram em template; guardrails em 100% na saída final.
 - **Regeração do gancho (decisão {{genai_v2.regeracao_gancho.decisao|txt}}):** {{genai_v2.regeracao_gancho.n_refeitas|n0}} mensagens refeitas por falha no gancho do segmento ou oferta alterada; {{genai_v2.regeracao_gancho.n_removidas|n0}} removidas (fora de escopo ou canal mudou); gancho correto em {{genai_v2.gancho_segmento_ok_llm|p0}} das saídas do LLM no lote final. Custo extra US$ {{genai_v2.regeracao_gancho.custo_usd|n2}}.

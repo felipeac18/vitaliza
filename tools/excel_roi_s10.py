@@ -324,6 +324,9 @@ ws[f"G{LINHA_PR[0]}"].value = f"=B{LINHA_PR[0]}"
 ws[f"H{LINHA_PR[0]}"].value = "=cadencia_dias/janela_medida_dias"
 for cc in "FGH":
     calc(ws[f"{cc}{LINHA_PR[0]}"], N3)
+CAN_ = R["canonicos"]
+pr("Viés de calibração do score (manchete)", "vies_calib", CAN_["vies_calibracao"]["manchete_pp"], "p.p.", "Dado: results.json canonicos.vies_calibracao (Platt do ciclo anterior aplicado no seguinte, 01/06 → 01/08)", "Dado", "0.0")
+pr("Gatilho do viés de calibração", "vies_gat", CAN_["vies_calibracao"]["gatilho_pp"], "p.p.", "[H] canonicos.vies_calibracao.gatilho_pp: acima disso, refazer o Platt", "[H]", "0.0")
 pr("Churn mensal do retido k", "k_churn", P("churn_pos_retencao_k"), "fração por mês", "[H] ancorado em backtest.taxa_base.P1.taxa_controle_ipw (2 meses → mensal)", "[H]", PCT2,
    tri=(PF("churn_pos_retencao_k", "pessimista"), None, PF("churn_pos_retencao_k", "otimista")), tri_nome="k_3")
 ws[f"G{LINHA_PR[0]}"].value = f"=B{LINHA_PR[0]}"
@@ -456,6 +459,17 @@ ws[f"J{rows_lt['taxa']}"].value = "=SUMPRODUCT(mix_vec,lt_taxa)"
 # alias práticos
 for ali, key in [("ltv_m_mix", "ltv_m"), ("v_m_mix", "v_m"), ("ltv_a_mix", "ltv_a"), ("v_a_mix", "v_a")]:
     pass  # nomes já criados como {key}_mix
+put(ws, f"A{r + 1}", "LTV de manchete = LTV mensal do mix de canais (o canônico); por canal vai de R$ 247 a R$ 294", f_bold)
+calc(ws[f"B{r + 1}"], BRL, True).value = "=ltv_m_mix"
+put(ws, f"A{r + 2}", "LTV/CAC (manchete) = LTV ÷ CAC de R$ 118", f_bold)
+calc(ws[f"B{r + 2}"], X1, True).value = "=ltv_m_mix/cac_brl"
+nome("ltv_cac", ws, f"B{r + 2}")
+put(ws, f"D{r + 2}", "Canônico: results.json canonicos.ltv (R$ 259; LTV/CAC 2,2). Os LTV por canal acima são variantes, rotuladas.", f_note)
+put(ws, f"A{r + 3}", "Custo de reposição por mês = saídas por mês × CAC", f_bold)
+calc(ws[f"B{r + 3}"], BRL0, True).value = "=saidas_mes*cac_brl"
+nome("custo_reposicao", ws, f"B{r + 3}")
+put(ws, f"D{r + 3}", "Canônico: results.json canonicos.custo_reposicao (924 saídas × R$ 118)", f_note)
+r += 4
 PR_FIM = r
 ws.freeze_panes = "B5"
 imprimir(ws, "4:4")
@@ -1791,6 +1805,9 @@ IND = [
     ("Uplift da política vs holdout", "=kpi1_esp", PCT2, "=kpi1_gat", "gatilho: MDE de um ciclo", PCT2),
     ("Custo por retido incremental (só caixa)", "=kpi5_esp", BRL, "=kpi5_gat", "CAC R$ 118 é o teto", BRL),
     ("Orçamento: reserva do mês ÷ R$ 40 mil", "=kpi11_esp", PCT1, "=kpi11_gat", "teto, não meta", PCT1),
+    ("LTV de manchete (12 meses, mensal, mix de canais, sem φ) | LTV/CAC", "=ltv_m_mix", BRL0, "=ltv_cac", "LTV/CAC: LTV ÷ CAC de R$ 118; por canal vai de 2,1 a 2,5 (Premissas)", X1),
+    ("Custo de reposição: saídas por mês × CAC", "=custo_reposicao", BRL0, "", "o que custa repor quem sai, por mês (924 × R$ 118)", None),
+    ("Viés de calibração do score (recalibrado no ciclo anterior)", "=vies_calib", '+0.0" p.p.";-0.0" p.p."', "=vies_gat", "gatilho: refazer o Platt acima de 2 p.p.", '0.0" p.p."'),
     ("P(lucro > 0) · incerteza do uplift (Python)", "=p_lucro_uplift", PCT2, "", "simulação do notebook 17", None),
 ]
 for i, (rot, f, fmt, g, leit, gfmt) in enumerate(IND):
@@ -1827,7 +1844,7 @@ GUIA = [("Premissas", "Cada premissa numa célula nomeada, com valor, unidade, f
         ("P&L", "P&L do ciclo por público, oferta e canal; custo de IA (tokens + infraestrutura); visão mensal em regime; tetos e orçamento."),
         ("Cenários", "Três cenários só de reversão, tornado (φ, resgate, uplift, janela, fadiga) e sensibilidade 'case v2'."),
         ("Payoff", "Matriz cortes × 27 estados; Maximin, Laplace, Maximax e minimax regret."),
-        ("KPIs e gates", "KPIs com meta, gatilho e ação; experimentos (E1 a E4 e holdout) com MDE e ciclos necessários."),
+        ("KPIs e gates", "KPIs com meta, gatilho e ação; experimentos (E1 a E5 e holdout) com MDE e ciclos necessários."),
         ("Fluxo de caixa", "Caixa mensal de um ciclo (23 meses, sem fadiga), payback do ciclo e gráficos por cenário."),
         ("Checks", "Cada resultado-chave contra o valor do Python (results.json), com tolerância."),
         ("Base", "Dado: grupos da carteira de 30/09 (n e Σp); a conta de cada grupo é fórmula.")]
@@ -2015,6 +2032,11 @@ ck("Cortes", "Precisão do cupom · esperada na carteira 30/09", "=pc_esperada",
 ck("Cortes", "Precisão do cupom · break-even", "=pc_be", R["validacao"]["precisao_cupom"]["break_even"], fmt=PCT1)
 ck("P&L", "Silêncio (não perturbe) · canônico, fora do holdout", "=silencio_canon", R["politica_v2"]["silencio"]["canonico"], ab=0, fmt=N0)
 ck("P&L", "Silêncio · com o holdout", "=silencio_com_hold", R["politica_v2"]["silencio"]["com_holdout"], ab=0, fmt=N0)
+CN_ = R["canonicos"]
+ck("Premissas", "LTV de manchete (canônico)", "=ltv_m_mix", CN_["ltv"]["manchete_brl"])
+ck("Premissas", "LTV/CAC de manchete (canônico)", "=ltv_cac", CN_["ltv"]["ltv_cac"], fmt=X1)
+ck("Premissas", "Custo de reposição por mês (canônico)", "=custo_reposicao", CN_["custo_reposicao"]["manchete_brl_mes"], fmt=BRL0)
+ck("Premissas", "Viés de calibração (manchete, p.p.)", "=vies_calib", CN_["vies_calibracao"]["manchete_pp"], fmt=N1)
 ck("Cortes", "Clientes do cupom por ciclo no t*", f"=Cortes!D{CT_0 + 5}", CU["clientes_ciclo"], ab=0, fmt=N0)
 for k_, (rr_, rq) in ex_r.items():
     ck("KPIs e gates", f"MDE de 1 ciclo · {k_} (iteração vs Python exato)", f"=ex_mde_{k_}", EXP[k_]["mde_pp_1_ciclo"] / 100, tol=2e-3, ab=1e-6, fmt=PCT2)

@@ -10,7 +10,7 @@
 2. **Quanto vale.** Em 3 dobras fora do tempo, o AUC agregado é 0,663 [0,653; 0,671], contra 0,598 só com calendário e 0,633 da logística. No decil de maior risco a saída é 2,2 vezes a média. Ordena o bastante para agir; não é um oráculo.
 3. **Onde paga.** A precisão do cupom é 48,8% [44,6%; 52,4%], contra 30,3% de break-even. Na cobertura, pesa o recall (100%). O ganho do score sobre a regra de estrato é pequeno: R$ 743 por ciclo [IC90 −R$ 1.285; R$ 2.893].
 4. **Leitura crítica.** 41% do peso das variáveis é calendário. O score diz **quando** a pessoa pode sair, não **por quê**.
-5. **Limites.** O dado de saúde (lesão) saiu do score por LGPD; a calibração desloca até 3,4 p.p. entre ciclos; o efeito por pessoa nunca foi medido. "Modelo é foto, não filme": o monitoramento (seção 15) faz parte do modelo.
+5. **Limites.** O dado de saúde (lesão) saiu do score por LGPD; a calibração desloca +3,4 p.p. entre ciclos; o efeito por pessoa nunca foi medido. "Modelo é foto, não filme": o monitoramento (seção 15) faz parte do modelo.
 
 ## 1. Uso pretendido e fora de escopo
 
@@ -107,7 +107,7 @@ Na cobertura o recall é 100% **por construção** (quase todo ativo é contatad
 
 > Na cobertura, pesa o recall: deixar passar quem vai sair custa R$ 30,73 no mensal e o alarme falso, R$ 0,51; nas três dobras fora do tempo, a cobertura pegou 100,0% de quem saiu (pior das três). No cupom do mensal, pesa a precisão: cada falso positivo queima R$ 5,91 e o acerto rende R$ 19,40 a mais que o desafio, mas também paga o resgate; no topo de 5,3% do mensal, a precisão foi 46,5% em 01/05, 50,8% em 01/06, 50,5% em 01/08 (controle), contra 30,3% de break-even. Queremos verificar no E1 se o cupom reduz a saída desse grupo além do desafio o bastante para pagar o resgate.
 
-**Regra.** Contato barato e omissão cara: priorizar **recall**. Contato caro ou comissão cara: priorizar **precisão**. O corte sai da conta: p\*_cob = custo do contato ÷ (uplift × valor de reter) na cobertura; t\* = (resgate × R$ 35,91) ÷ (uplift extra do cupom × valor de reter) no cupom.
+**Regra.** Contato barato e omissão cara: priorizar **recall**. Contato caro ou comissão cara: priorizar **precisão**. O valor de reter parte do LTV: LTV de 12 meses do mensal: R$ 259; contra o CAC de R$ 118, LTV/CAC = 2,2. No case v2 da Aula 7, R$ 287 ÷ R$ 142 = 2,0. O corte sai da conta: p\*_cob = custo do contato ÷ (uplift × valor de reter) na cobertura; t\* = (resgate × R$ 35,91) ÷ (uplift extra do cupom × valor de reter) no cupom.
 
 | Camada | Pesa | Preço do erro | Corte | Resultado |
 |---|---|---|---|---|
@@ -128,6 +128,7 @@ O Platt ajustado na dobra k foi testado na k+1 com o mesmo modelo, contra o ajus
 | B → C | 15,2% | 11,6% | −3,6 | 3,4 | 4,3 | 0,0 | 0,034 |
 
 - A taxa de saída em 60 dias caiu de 16,4% (corte de 01/04) para 11,9% (01/08); um Platt velho superestima o risco.
+- Recalibrado no ciclo anterior, o score superestima a saída em até +3,4 p.p. (+6,0 no mensal); sem recalibrar, o Platt do treino chegava a +3,8 p.p. no backtest. Acima de 2 p.p., o gatilho manda recalibrar.
 - **Gatilho pré-registrado:** refazer o Platt no último ciclo rotulado quando o viés passar de 2,0 p.p. ou a taxa-base mudar mais de 3,0 p.p. Nas dobras **teria disparado** (sim): recalibrar a cada ciclo é rotina.
 
 ## 9. Importância das variáveis (SHAP agrupado) e leitura crítica
@@ -183,7 +184,7 @@ Um só desafiante, definido antes: o mesmo LightGBM com 3 variáveis dos tickets
 ## 12. GenAI: prompt dinâmico, guardrails, verificação e custo
 
 - **Prompt dinâmico** (`mensagens.montar_prompt`, versão v3): parte fixa com voz da marca e regras; parte variável em JSON por cliente com **persona** (tom), **plano**, **canal**, **oferta única**, **fatos reais do treino** (os únicos números citáveis) e `contexto_do_modelo` (**segmento**, gancho do segmento, fase de tempo de casa, faixa de risco, até 3 fatores de comportamento). O contexto só orienta foco e tom e **nunca pode ser citado**.
-- **Gerador:** openai/gpt-6-luna. **Guardrails determinísticos** (15 regras) em 100% das saídas: tamanho, assunto, emojis, oferta única, canal, jargão de dados, culpa, urgência falsa, promessa de resultado, **saúde e lesão**, dados pessoais, números que conferem, CTA, JSON válido.
+- **Gerador:** openai/gpt-6-luna. **Travas:** 19 checagens por mensagem (17 determinísticas e 2 do verificador), todas em 100% na saída final. As determinísticas cobrem: tamanho, assunto, emojis, oferta única, canal, jargão de dados, culpa, urgência falsa, promessa de resultado, **saúde e lesão**, dados pessoais, números que conferem, CTA, JSON válido.
 - **Verificador de culpa e voz:** google/gemini-3.1-flash-lite (Jev indisponível: sem TYPESAFE_API_KEY neste ambiente). O tom vem de rodízio determinístico entre variantes compatíveis.
 - **Lote de 30/09 (`genai_v2`):** 2.580 mensagens para 1.818 clientes. Aprovação na 1ª tentativa 77,0%; após nova tentativa 82,7%; 447 (17,3%) caíram em template; guardrails em 100% na saída final.
 - **Regeração do gancho (decisão 112):** 1.527 mensagens refeitas por falha no gancho do segmento ou oferta alterada; 723 removidas (fora de escopo ou canal mudou); gancho correto em 100% das saídas do LLM no lote final. Custo extra US$ 0,71.
@@ -234,4 +235,4 @@ Também: AUC no holdout a cada 2 meses (abaixo de 0,653, retreinar [H]); calibra
 
 ## Rastreabilidade
 
-Gerado em 25/11/2026 por `tools/gerar_model_card.py` a partir de 199 chaves de `outputs/results.json` (`validacao` 85; `threshold` 27; `genai_v2` 18; `roi_v2` 13; `desafiante` 11; `experimentos_v2` 8; `politica_v2` 7; `backtest` 6; `base` 5; `drivers` 4; `torneio_risco` 4; `campanha` 3; `extracao_torneio` 3; `treino_final` 3; `genai` 1; `texto` 1). Lista completa em `docs/MODEL_CARD_chaves.json`.
+Gerado em 25/11/2026 por `tools/gerar_model_card.py` a partir de 204 chaves de `outputs/results.json` (`validacao` 84; `threshold` 27; `genai_v2` 18; `roi_v2` 13; `desafiante` 11; `experimentos_v2` 8; `politica_v2` 7; `backtest` 6; `canonicos` 6; `base` 5; `drivers` 4; `torneio_risco` 4; `campanha` 3; `extracao_torneio` 3; `treino_final` 3; `genai` 1; `texto` 1). Lista completa em `docs/MODEL_CARD_chaves.json`.

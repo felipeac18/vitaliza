@@ -83,7 +83,7 @@ def montar() -> str:
 
 A Vitaliza é um app de assinatura de treino com {n(ativos)} assinantes pagantes em 30/09/2026. A saída mensal média subiu de {pct(g("base.churn_medio_2025"))} em 2025 para {pct(g("base.churn_medio_2026"))} em 2026 (jan a set), cerca de {n(g("roi_v2.dimensionamento.saidas_mes_2026"))} cancelamentos por mês e {brl(g("roi_v2.dimensionamento.mrr_perdido_mes_brl"))} de receita mensal perdida.
 Falar com todo mundo não resolve: a campanha de 10/08 mostrou que a mesma mensagem segura um assinante e **acelera a saída** de outro (o anual parado, por exemplo).
-O trabalho responde a três perguntas: **quem** está em risco, **o que** dizer (e quando calar) e **quanto** isso rende contra o CAC de {brl(cac)}.
+O trabalho responde a três perguntas: **quem** está em risco, **o que** dizer (e quando calar) e **quanto** isso rende contra o CAC de {brl(cac)} (LTV de 12 meses do mensal de {brl(g("canonicos.ltv.manchete_brl"))}, LTV/CAC de {n(g("canonicos.ltv.ltv_cac"), 1)}).
 
 ## A solução
 
@@ -179,7 +179,7 @@ Cada escolha de método, premissa ou escopo está registrada com motivo em [`dec
 - **Saúde fora do score e do texto.** O dado de lesão foi retirado do modelo (LGPD, art. 11) e os guardrails impedem qualquer menção a saúde, score ou risco na mensagem. Sexo e idade não decidem nada.
 - **Sem decisão adversa.** O score nunca define preço, crédito ou elegibilidade; cupom só por opt-in.
 - **Dados.** O repositório não tem dados brutos. As fichas enviadas a LLMs são tipadas e sem identificadores; as chamadas exigem retenção zero e nenhum treino com os dados (`PROVEDOR_ZDR` em `src/vitaliza/llm.py`).
-- **Uso de IA.** LightGBM prevê o risco; um LLM ({g("genai_v2.modelo_texto")}) escreve as mensagens sob 15 guardrails determinísticos, verificadas por um segundo LLM e com revisão humana recomendada (a confiança do verificador não substitui a amostragem). A extração do onboarding por regex é conferida contra uma referência gerada por IA, com conferência humana pendente. Assistentes de código ajudaram a escrever e revisar este repositório; as decisões e a conferência dos números são do grupo.
+- **Uso de IA.** LightGBM prevê o risco; um LLM ({g("genai_v2.modelo_texto")}) escreve as mensagens sob {g("canonicos.travas_genai.total_checagens")} checagens ({g("canonicos.travas_genai.deterministicas")} determinísticas e {g("canonicos.travas_genai.verificador_llm")} de um segundo LLM verificador) e com revisão humana recomendada (a confiança do verificador não substitui a amostragem). A extração do onboarding por regex é conferida contra uma referência gerada por IA, com conferência humana pendente. Assistentes de código ajudaram a escrever e revisar este repositório; as decisões e a conferência dos números são do grupo.
 
 ## Autoria
 

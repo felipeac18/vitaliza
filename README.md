@@ -6,7 +6,7 @@
 
 A Vitaliza é um app de assinatura de treino com 14.753 assinantes pagantes em 30/09/2026. A saída mensal média subiu de 5,6% em 2025 para 6,6% em 2026 (jan a set), cerca de 924 cancelamentos por mês e R$ 29.246 de receita mensal perdida.
 Falar com todo mundo não resolve: a campanha de 10/08 mostrou que a mesma mensagem segura um assinante e **acelera a saída** de outro (o anual parado, por exemplo).
-O trabalho responde a três perguntas: **quem** está em risco, **o que** dizer (e quando calar) e **quanto** isso rende contra o CAC de R$ 118.
+O trabalho responde a três perguntas: **quem** está em risco, **o que** dizer (e quando calar) e **quanto** isso rende contra o CAC de R$ 118 (LTV de 12 meses do mensal de R$ 259, LTV/CAC de 2,2).
 
 ## A solução
 
@@ -73,7 +73,7 @@ python tools/gerar_model_card.py           # docs/MODEL_CARD.md
 python tools/exportar_notebooks_html.py    # reports/s10/notebooks_html/
 python tools/gerar_readme.py               # este arquivo
 marimo run app/app.py                      # app local (sem chave de API, entra em modo demo)
-PYTHONPATH=src python -m pytest -q tests   # 340 testes
+PYTHONPATH=src python -m pytest -q tests   # 347 testes
 ```
 
 Sem o data room, os testes que leem dados brutos são pulados e o restante roda (a CI do GitHub faz exatamente isso). As chamadas de LLM usam a chave do OpenRouter lida por `src/vitaliza/llm.py`; sem chave, os notebooks leem as respostas em cache e não gastam.
@@ -84,7 +84,7 @@ Sem o data room, os testes que leem dados brutos são pulados e o restante roda 
 |---|---|
 | `src/vitaliza/` | Pacote: leitura e limpeza, status as-of, features, modelo, validação, política v2, ROI, mensagens e guardrails |
 | `notebooks/` | Notebooks de análise (`.py` com células `# %%` e `.ipynb` executado); 17 a 19 são o núcleo de decisão da entrega final |
-| `tests/` | 340 testes: vazamento, política, ROI, validação, guardrails, app e model card |
+| `tests/` | 347 testes: vazamento, política, ROI, validação, guardrails, app e model card |
 | `tools/` | Geradores (model card, README, Excel, premissas, export do app) e utilitários |
 | `app/` | App Marimo (Docker, Hugging Face Space) com `app/data/` só de agregados |
 | `palco/` | Board Deck e apresentação de Tecnologia (HTML autocontido, números lidos do `results.json`) |
@@ -95,14 +95,14 @@ Sem o data room, os testes que leem dados brutos são pulados e o restante roda 
 
 ## Decisões
 
-Cada escolha de método, premissa ou escopo está registrada com motivo em [`decisoes.md`](decisoes.md) (117 decisões). As mais recentes tratam da cadência de 60 dias, da tese honesta da v2 (o score soma pouco sobre a regra de estrato), da retirada da lesão do score por LGPD e do desafiante que não entrou.
+Cada escolha de método, premissa ou escopo está registrada com motivo em [`decisoes.md`](decisoes.md) (123 decisões). As mais recentes tratam da cadência de 60 dias, da tese honesta da v2 (o score soma pouco sobre a regra de estrato), da retirada da lesão do score por LGPD e do desafiante que não entrou.
 
 ## Privacidade, LGPD e uso de IA
 
 - **Saúde fora do score e do texto.** O dado de lesão foi retirado do modelo (LGPD, art. 11) e os guardrails impedem qualquer menção a saúde, score ou risco na mensagem. Sexo e idade não decidem nada.
 - **Sem decisão adversa.** O score nunca define preço, crédito ou elegibilidade; cupom só por opt-in.
 - **Dados.** O repositório não tem dados brutos. As fichas enviadas a LLMs são tipadas e sem identificadores; as chamadas exigem retenção zero e nenhum treino com os dados (`PROVEDOR_ZDR` em `src/vitaliza/llm.py`).
-- **Uso de IA.** LightGBM prevê o risco; um LLM (openai/gpt-6-luna) escreve as mensagens sob 15 guardrails determinísticos, verificadas por um segundo LLM e com revisão humana recomendada (a confiança do verificador não substitui a amostragem). A extração do onboarding por regex é conferida contra uma referência gerada por IA, com conferência humana pendente. Assistentes de código ajudaram a escrever e revisar este repositório; as decisões e a conferência dos números são do grupo.
+- **Uso de IA.** LightGBM prevê o risco; um LLM (openai/gpt-6-luna) escreve as mensagens sob 19 checagens (17 determinísticas e 2 de um segundo LLM verificador) e com revisão humana recomendada (a confiança do verificador não substitui a amostragem). A extração do onboarding por regex é conferida contra uma referência gerada por IA, com conferência humana pendente. Assistentes de código ajudaram a escrever e revisar este repositório; as decisões e a conferência dos números são do grupo.
 
 ## Autoria
 
