@@ -155,9 +155,9 @@ body.com-mapa #mapa { display: flex; }
 .nota-escala { font: 600 26px/32px var(--f); color: var(--sol); }
 .kpis2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 18px; }
 .kpis2 .r { font-size: 24px; line-height: 30px; }
-.tabela.grupos td { padding: 5px 8px; font-size: 24px; line-height: 28px; }
+.tabela.grupos td { padding: 4px 8px; font-size: 22px; line-height: 26px; }
 .tabela.grupos th { padding: 4px 8px; }
-.tabela.grupos td small { display: block; font-size: 20px; line-height: 24px; color: var(--sec); }
+.tabela.grupos td small { display: block; font-size: 20px; line-height: 22px; color: var(--sec); }
 .caixa-coral { border: 3px solid var(--pulso); border-radius: 14px; padding: 14px 20px; background: rgba(255,117,99,.08); }
 .caixa-coral h3 { color: var(--pulso); }
 .cenarios { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; }
@@ -200,3 +200,8 @@ body.com-mapa #mapa { display: flex; }
 .tabela.limites td { font-size: 26px; }
 input[type=range] { accent-color: #FFD25E; }
 .quad { font: 800 30px/34px var(--fc); color: var(--sec); letter-spacing: .04em; text-transform: uppercase; transform: translate(-50%, -50%) !important; opacity: .9; }
+.fases { font: 400 22px/28px var(--f); color: var(--sec); margin-top: 10px; }
+.raia.disco { font-size: 24px; }
+.cmpAB { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+.cmpAB b { display: block; font: 800 42px/48px var(--fc); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cmpAB > div > span { display: block; font: 400 22px/28px var(--f); color: var(--sec); }

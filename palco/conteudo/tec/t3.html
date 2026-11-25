@@ -1,14 +1,18 @@
 <section class="slide" id="t3" data-cena="confusao" data-parada="3" data-tecla="3" data-rotulo="T3 · Matriz de confusão e AUC">
   <div class="veu topo" style="height:320px"></div><div class="veu dir" style="width:700px"></div>
   <div class="cab"><div class="eyebrow">T3 · Matriz de confusão e AUC</div>
-    <h1>No topo da fila, o modelo acerta {{validacao.metricas.lgbm.C.lift_top10|x}} mais que o acaso</h1>
+    <h1>No topo da fila, o modelo acerta {{validacao.agregado.lgbm.lift_top10|x}} mais que o acaso</h1>
     <p class="edai">AUC responde "o modelo presta?"; o corte responde "onde agir?". Aqui os dois, com o erro em R$.</p></div>
   <div class="raia coral" data-ancora="saiu" data-passo="regua" data-ate="matriz">saiu</div>
   <div class="raia" data-ancora="ficou" data-passo="regua" data-ate="matriz">ficou</div>
-  <div class="placa verde" data-ancora="VP" data-passo="matriz" data-atraso="900">acertou: <span data-cel="VP"></span><small>cupom que salva</small></div>
-  <div class="placa sol" data-ancora="FP" data-passo="matriz" data-atraso="1000">alarme falso: <span data-cel="FP"></span><small>cupom queimado</small></div>
-  <div class="placa coral" data-ancora="FN" data-passo="matriz" data-atraso="1100">deixou passar: <span data-cel="FN"></span><small>só o desafio</small></div>
-  <div class="placa" data-ancora="VN" data-passo="matriz" data-atraso="1200">acertou quieto: <span data-cel="VN"></span><small>economia</small></div>
+  <div class="placa verde" data-ancora="VP" data-dy="0" data-passo="matriz" data-atraso="900">acertou: <span data-cel="VP"></span><small>salva {{validacao.confusao.cupom.C.vp.brl_por_cliente|brl2}}/pessoa</small></div>
+  <div class="placa sol" data-ancora="FP" data-dy="60" data-passo="matriz" data-atraso="1000">alarme falso: <span data-cel="FP"></span><small>queima {{validacao.confusao.cupom.C.fp.brl_por_cliente|brl2}}/pessoa</small></div>
+  <div class="placa coral" data-ancora="FN" data-dy="0" data-passo="matriz" data-atraso="1100">deixou passar: <span data-cel="FN"></span><small>só o desafio</small></div>
+  <div class="eixo" data-ancora="colA" data-passo="matriz" data-atraso="800">o modelo aponta (≥ t*)</div>
+  <div class="eixo" data-ancora="colN" data-passo="matriz" data-atraso="800">não aponta</div>
+  <div class="raia coral" data-ancora="linS" data-passo="matriz" data-atraso="800" style="transform:translate(-100%,-50%)!important">saiu</div>
+  <div class="raia" data-ancora="linF" data-passo="matriz" data-atraso="800" style="transform:translate(-100%,-50%)!important">ficou</div>
+  <div class="placa" data-ancora="VN" data-dy="60" data-passo="matriz" data-atraso="1200">acertou quieto: <span data-cel="VN"></span><small>economia</small></div>
   <div class="bloco" style="left:1250px;top:330px;width:574px">
     <div class="cartao" data-passo="varre">
       <h3>Curva ROC ao vivo · corte <span data-v-corte>—</span></h3>
@@ -19,14 +23,9 @@
         <text x="220" y="414" fill="#A9B8C4" font-size="27" text-anchor="middle">quem ficou, apontado</text>
         <text x="50" y="66" fill="#A9B8C4" font-size="27">quem saiu, apontado</text>
       </svg>
-      <p>AUC (dobra 01/08) <b class="solc">{{validacao.metricas.lgbm.C.auc|dec3}}</b> · lift no topo 10% <b>{{validacao.metricas.lgbm.C.lift_top10|x}}</b></p>
+      <p>AUC nas três dobras <b class="solc">{{validacao.agregado.lgbm.auc|dec3}}</b> · lift no topo 10% <b>{{validacao.agregado.lgbm.lift_top10|x}}</b></p><p class="sec" style="font-size:22px;line-height:28px">A curva e os blocos são da dobra 01/08 (controle). Acertos do cupom contados nos pontos: <b data-cel-prec>—</b>; ponderado (IPW): {{validacao.precisao_cupom.dobra_01_08_controle|pct}}.</p>
     </div>
-    <table class="tabela" data-passo="reais" style="margin-top:12px">
-      <tr><th>No corte do cupom</th><th>R$ por pessoa</th></tr>
-      <tr><td class="verde">Acertou (salva)</td><td class="num">{{validacao.confusao.cupom.C.vp.brl_por_cliente|brl2}}</td></tr>
-      <tr><td class="solc">Alarme falso</td><td class="num">{{validacao.confusao.cupom.C.fp.brl_por_cliente|brl2}}</td></tr>
-          </table>
   </div>
   <div class="rodape">Fonte: <code>arena_teste</code> (2.949 clientes rotulados; métricas ponderadas por IPW), <code>validacao.metricas.lgbm.C</code>, <code>validacao.confusao.cupom.C</code> (R$ reescalados para a carteira) · nb 18 · 1 ponto = 1 cliente; pilares = R$ total por célula</div>
-  <aside class="notas">AUC de {{validacao.metricas.lgbm.C.auc|dec3}} não é alta, e dizemos isso; o que importa é que, no topo da fila, o acerto triplica, e o topo é onde o dinheiro caro vai. LLMs sem treino ficaram perto do acaso: AUC {{torneio_risco.placar.gpt.auc_cru|dec3}} contra {{torneio_risco.placar.lgbm.auc_cru|dec3}}.</aside>
+  <aside class="notas">AUC de {{validacao.agregado.lgbm.auc|dec3}} nas três dobras não é alta, e dizemos isso; no topo de 10% o acerto é {{validacao.agregado.lgbm.lift_top10|x}} o do acaso, e o topo é onde o dinheiro caro vai. LLMs sem treino ficaram perto do acaso: AUC {{torneio_risco.placar.gpt.auc_cru|dec3}} contra {{torneio_risco.placar.lgbm.auc_cru|dec3}}.</aside>
 </section>

@@ -7,7 +7,7 @@
       <div data-passo="slots" data-atraso="0">segmento: <span class="slot">{{msg_fio.prompt.segmento}}</span></div>
       <div data-passo="slots" data-atraso="200">fase: <span class="slot">{{msg_fio.prompt.fase}}</span></div>
       <div data-passo="slots" data-atraso="200">score: <span class="slot">{{msg_fio.prompt.score|dec2}}</span> (topo {{msg_fio.prompt.percentil|pct0}} do público) · faixa: <span class="slot">{{msg_fio.prompt.faixa_risco}}</span></div>
-      <div data-passo="slots" data-atraso="400">comportamento: <span class="slot">{{msg_fio.prompt.fator}}</span></div>
+      <div data-passo="slots" data-atraso="400">comportamento e momento da assinatura: <span class="slot">{{msg_fio.prompt.fator}}</span></div>
       <div data-passo="slots" data-atraso="600">oferta (regra): <span class="slot sol">{{msg_fio.prompt.oferta}}</span> · canal: <span class="slot sol">{{msg_fio.prompt.canal}}</span></div>
       <div data-passo="slots" data-atraso="800">tom: <span class="slot">{{msg_fio.prompt.tom}}</span></div>
       <div data-passo="slots" data-atraso="1000" class="coral">nunca citar: risco, score, saúde, renovação</div>
@@ -18,11 +18,10 @@
     <div class="chips" data-passo="checagens" style="margin-top:16px">
       <span class="chip verde">aprovadas na 1ª <b>{{genai_v2.aprovacao_1a|pct0}}</b></span>
       <span class="chip">passam nos guardrails <b>{{genai_v2.aprovacao_final_llm|pct}}</b></span>
-      <span class="chip">juiz cego (v1) <b>{{genai.juiz.notas.llm.media|dec2}}</b> × {{genai.juiz.notas.template.media|dec2}}</span>
-      <span class="chip sol">oferta igual em <b>{{genai.contrafactuais.oferta_igual|pct0}}</b> dos contrafactuais</span>
+      <span class="chip">template seguro <b>{{genai_v2.taxa_template|pct}}</b></span>
       <span class="chip azul">US$ <b>{{genai_v2.custo_por_mil_usd|dec2}}</b> por mil</span>
     </div>
   </div>
-  <div class="rodape">Fonte: <code>msg_fio</code> (<code>mensagens_30_09_v2</code>, cliente-fio do cupom) (cliente {{msg_fio.user_id}}), <code>genai.pregeracao</code>, <code>genai.juiz</code>, <code>genai.contrafactuais</code>, <code>genai.custo</code> · <code>src/vitaliza/mensagens.py</code>, <code>llm.py</code> · nb 13</div>
-  <aside class="notas">O modelo escolhe a oferta e o canal; a IA só escreve. Score e risco entram no prompt como contexto e nunca aparecem no texto. São 15 checagens antes do envio; o verificador manda para revisão humana o que fica abaixo do limiar.</aside>
+  <div class="rodape">Fonte: <code>msg_fio</code> (cliente-fio do cupom, <code>mensagens_30_09_v2</code>), <code>genai_v2.*</code> · <code>src/vitaliza/mensagens.py</code>, <code>llm.py</code> · nb 13 · revisão humana: {{genai_v2.revisar_humano|pct0}}, porque o verificador quase não reprova (confiança média {{genai_v2.verificador_confianca_media|pct0}}): ele não discrimina, e isso é limite</div>
+  <aside class="notas">O modelo escolhe a oferta e o canal; a IA só escreve. Score e risco entram no prompt como contexto e nunca aparecem no texto. As checagens automáticas barram o que foge do briefing; o verificador de culpa e voz (Gemini Flash Lite, porque o Jev ficou sem chave) quase não reprova, então não serve para mandar textos à revisão humana: a revisão fica amostral, e isso está nos limites.</aside>
 </section>

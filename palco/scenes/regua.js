@@ -69,7 +69,7 @@
         const k = u(t, 'cupom'), c = corteCupom(t);
         S.alfa(vCup, k > 0 ? 1 : 0); vCup.position.x = VTZ.xScore(c);
         P.corte(2, c, k > 0 ? 1 : 0, 0b1, VTZ.COR.sol);
-        VTZ.txt(lCob, VTZ.fmtNum(Math.round(contaCob(pstar) * uc), { dec: 0 }));
+        VTZ.txt(lCob, VTZ.fmtNum(Math.round(VTZ.num('threshold.cobertura.clientes_ciclo', contaCob(pstar)) * uc), { dec: 0 }));
         VTZ.txt(lCup, VTZ.fmtNum(contaCup(c), { dec: 0 }) + ' no topo do mensal · corte ' + VTZ.fmtNum(c, { dec: 2 }));
         const lucro = VTZ.interp(curva, 't', 'lucro_brl', c);
         VTZ.txt(lLucro, VTZ.brl(lucro) + ' por onda');
@@ -86,7 +86,7 @@
       ancoras(t) {
         const o = ctx.mundo.paradas[ctx.parada], w = (x, y, z) => new T.Vector3(o.x + x, o.y + y, o.z + z);
         const a = { cob: w(VTZ.xScore(pstar), 42, -42), cup: w(VTZ.xScore(corteCupom(t)), 42, zP1), r: w(R.X0 - 50, 22, 0),
-          mensal: w(VTZ.xScore(0.55), -3, zP1 + 9), anual: w(VTZ.xScore(0.55), 6, 0), parados: w(VTZ.xScore(0.12), -6, R.Z[3]), titulo: w(VTZ.xScore(0.3), -2, zP1 + 34) };
+          mensal: w(VTZ.xScore(0.55), -3, zP1 + 9), anual: w(VTZ.xScore(0.48), 14, 0), parados: w(VTZ.xScore(0.12), -6, R.Z[3]), titulo: w(VTZ.xScore(0.3), -2, zP1 + 34) };
         for (let s = 0; s <= 6; s += 2) a['e' + s] = w(VTZ.xScore(s / 10), -2, zP1 + 12);
         posPino.forEach((v, j) => { if (v) a['c' + (j + 1)] = w(v.x, v.y + 27, v.z); });
         return a;

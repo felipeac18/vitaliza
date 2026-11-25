@@ -12,8 +12,10 @@
     const u = VTZ.passos(passos);
     const ev = { pess: VTZ.num('roi_v2.cenarios.pessimista.saidas_evitadas_60d', 0), base: VTZ.num('roi_v2.cenarios.base.saidas_evitadas_60d', 0), otim: VTZ.num('roi_v2.cenarios.otimista.saidas_evitadas_60d', 0) };
     const ret = { pess: VTZ.num('roi_v2.cenarios.pessimista.retidos_persistentes', 0), base: VTZ.num('roi_v2.cenarios.base.retidos_persistentes', 0), otim: VTZ.num('roi_v2.cenarios.otimista.retidos_persistentes', 0) };
-    const custo = VTZ.num('roi_v2.ciclo.custo_caixa_total_brl', 0), porRet = VTZ.num('deriv.receita_por_retido_brl', 234);
-    const cont = VTZ.onde(d.n, (i) => d.acao[i] === 0), fora = VTZ.onde(d.n, (i) => d.acao[i] !== 0);
+    const custo = VTZ.num('roi_v2.regime.custo_caixa_mes_brl', 0), porRet = VTZ.num('deriv.receita_por_retido_brl', 234), fx = VTZ.num('roi_v2.regime.fator', 0.5);
+    for (const k in ev) { ev[k] *= fx; ret[k] *= fx; }
+    const contTodos = VTZ.ordenar(VTZ.onde(d.n, (i) => d.acao[i] === 0), (i) => VTZ.hash(i, 3)), nMes = Math.round(VTZ.num('roi_v2.regime.contatados_mes', contTodos.length / 2));
+    const cont = contTodos.slice(0, nMes), setC = new Set(cont), fora = VTZ.onde(d.n, (i) => !setC.has(i));
     // ordem determinística (hash) para escolher quem "dá o passo"; ilustra um valor esperado
     const sorteio = VTZ.ordenar(cont, (i) => VTZ.hash(i, 9));
     const B0 = [-100, 0, -150], GZ = 6, GX = -70;
@@ -46,7 +48,7 @@
     const hPorRet = TH / 9, pC = S.pilar(3 * TB, 3 * TB, VTZ.COR.pulso), pL = S.pilar(3 * TB, 3 * TB, 0x5a72d6);
     pC.position.set(XC, 0, ZP - TB / 2 + TB / 2); pL.position.set(XL, 0, ZP); g.add(pC, pL);
     const cams = { bloco: { alvo: [-40, 6, -60], elev: 42, azim: -10, dist: 360, fov: 32, jx: 0.32, jy: 0.62 },
-      conta: { alvo: [10, 20, -20], elev: 24, azim: -16, dist: 330, fov: 32, jx: 0.31, jy: 0.64 } };
+      conta: { alvo: [34, 20, -20], elev: 24, azim: -16, dist: 330, fov: 32, jx: 0.27, jy: 0.64 } };
     passos[1].cam = cams.conta;
     let ultRet = -1;
     return {
@@ -71,7 +73,7 @@
       },
       ancoras() {
         const o = ctx.origem, w = (x, y, z) => new T.Vector3(o.x + x, o.y + y, o.z + z);
-        return { bloco: w(B0[0] + 40, 12, B0[2]), frente: w(GX + 20, 10, GZ - 4), rec: w(XR, ret.base * hPorRet + 10, ZP), cus: w(XC + TB, 18, ZP), liq: w(XL, (ret.base - custo / porRet) * hPorRet + 10, ZP) };
+        return { bloco: w(B0[0] + 40, 12, B0[2]), frente: w(GX + 20, 10, GZ - 4), rec: w(XR, ret.base * hPorRet + 10, ZP), cus: w(XC + TB, 18, ZP), liq: w(XL, (ret.base - custo / porRet) * hPorRet + 6, ZP) };
       },
     };
   };

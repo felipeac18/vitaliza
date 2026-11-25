@@ -118,11 +118,29 @@ deriv("auc_c_lgbm", lambda: g("validacao.metricas.lgbm.C.auc"), "validacao.metri
 deriv("cupom_x_cobertura_custo", lambda: g("threshold.cupom.custo_falso_positivo_brl") / g("threshold.cobertura.custo_falso_positivo_brl"), "custo do FP no cupom ÷ na cobertura")
 deriv("ingenua_perde_brl", lambda: -g("politica_v2.comparacao.carteira.ingenua_menos_so_estrato_brl"), "−(ingênua − só estrato)")
 deriv("vies_pre_pp", lambda: g("backtest.calibracao_producao.antes.total.vies_pp"), "viés do Platt de treino (p.p.)")
-deriv("n_testes", lambda: sum(x.read_text(encoding="utf-8").count("def test_") for x in (VTZ / "tests").glob("test_*.py")), "funções de teste em tests/test_*.py (contadas no build)")
+def _n_testes():
+    import subprocess, os, re as _re, sys as _sys
+    env = dict(os.environ, PYTHONPATH=str(VTZ / "src"))
+    out = subprocess.run([_sys.executable, "-m", "pytest", "--collect-only", "-q", str(VTZ / "tests")], capture_output=True, text=True, cwd=VTZ, env=env, timeout=300).stdout
+    m = _re.search(r"(\d+) tests? collected", out)
+    return int(m.group(1)) if m else None
+deriv("n_testes", _n_testes, "pytest --collect-only em tests/ (contado no build)")
+deriv("equipe_mes_brl", lambda: g("roi_v2.payback_projeto.premissas.revisao_humana_mes_brl") + g("roi_v2.payback_projeto.premissas.mlops_mes_brl"), "revisão humana + MLOps por mês (payback_projeto.premissas)")
 deriv("n_features", lambda: len(r["backtest"]["features_modelo"]), "len(backtest.features_modelo)")
 deriv("n_arquivos", lambda: len(r["qualidade"]["inventario"]), "len(qualidade.inventario)")
 for nome, d in (("A", "A"), ("B", "B"), ("C", "C")):
     deriv(f"auc_{nome}", lambda d=d: g(f"validacao.metricas.lgbm.{d}.auc"), "")
+
+# KPIs por nome (a ordem da lista pode mudar)
+_KPI = [("uplift", "Uplift"), ("retencao", "Retenção"), ("payback_ciclo", "Payback do ciclo"), ("payback_projeto", "Payback do projeto"),
+        ("custo_caixa", "Custo por retido incremental (caixa"), ("custo_fadiga", "Custo por retido incremental (com fadiga"), ("precisao", "Precisão"),
+        ("resgate", "Resgate"), ("template", "Mensagens que caem no template"), ("orcamento", "Uso do orçamento")]
+for k in r.get("roi_v2", {}).get("kpis", []):
+    for slug, pref in _KPI:
+        if k["kpi"].startswith(pref):
+            for c in ("meta", "gatilho", "valor_esperado"):
+                if k.get(c) is not None:
+                    num[f"deriv.kpi.{slug}.{c}"] = k[c]; form[f"deriv.kpi.{slug}.{c}"] = f"roi_v2.kpis[{k['kpi']}].{c}"
 
 # tornado: veredito por ponta (regra declarada)
 sens = r.get("roi_v2", {}).get("sensibilidade", [])
@@ -155,6 +173,7 @@ campos = [cod("publico", ["P1", "P2", "R"]), cod("fila", FILA), cod("acao", ACAO
           cod("segmento_nome", SEGS), extra, cart["acima_t_cupom"].astype(np.uint8).values,
           cart["holdout"].astype(np.uint8).values]
 CAMPOS = ["publico", "fila", "acao", "persona", "plano", "e1", "parado", "chegando", "segmento", "extra", "acima_t", "holdout"]
+SEGS_ORD = SEGS
 buf = score.tobytes() + b"".join(c.tobytes() for c in campos)
 (AQUI / "carteira.bin").write_bytes(buf)
 
@@ -186,6 +205,33 @@ num["deriv.grupo.p_base"] = float(s_all["p_churn"].mean()); form["deriv.grupo.p_
 num["deriv.grupo.perdendo_x"] = num["deriv.grupo.perdendo.p_medio"] / num["deriv.grupo.p_base"]; form["deriv.grupo.perdendo_x"] = "risco médio de Perdendo o ritmo ÷ risco médio da base"
 num["deriv.n_rotina"] = int((cart["persona"] == "Rotina firme").sum())
 num["deriv.n_sem_score"] = int(cart["p_churn"].isna().sum()); form["deriv.n_sem_score"] = "público R: sem score"
+
+# ---------- Slide 2: segmentos do Plano (mesmos rótulos) ----------
+# grupos = os 4 segmentos com mais R$ em risco + Perdendo o ritmo (maior risco) + Em pausa (silêncio) + demais
+# x = risco médio previsto; y = R$ em risco por assinante com score (risco × valor de reter); área = pessoas
+s_sc = cart[cart["p_churn"].notna()].copy(); s_sc["vr"] = s_sc["p_churn"] * s_sc["valor_retencao_brl"]
+vr_seg = s_sc.groupby("segmento_nome")["vr"].sum().sort_values(ascending=False)
+top = list(vr_seg.index[:4]) + [x for x in ("Perdendo o ritmo", "Em pausa") if x not in vr_seg.index[:4]]
+cart["seg_s2"] = cart["segmento_nome"].where(cart["segmento_nome"].isin(top), "Demais segmentos")
+s_sc["seg_s2"] = cart.loc[s_sc.index, "seg_s2"]
+p_base = float(s_sc["p_churn"].mean()); vr_base = float(s_sc["vr"].mean())
+segs = []
+for nome in top + ["Demais segmentos"]:
+    d = cart[cart["seg_s2"] == nome]; ss = s_sc[s_sc["seg_s2"] == nome]
+    p_, vpp = float(ss["p_churn"].mean()), float(ss["vr"].mean())
+    quad = ("Priorizar" if vpp >= vr_base else "Monitorar") if p_ >= p_base else ("Proteger" if vpp >= vr_base else "Manter")
+    item = {"grupo": nome, "n": int(len(d)), "n_score": int(len(ss)), "p_medio": p_, "vr_total_brl": float(ss["vr"].sum()), "vr_por_pessoa_brl": vpp,
+            "quadrante": quad, "quietos": int(((d["fila"] == "deixar quieto") & (d["acao"] == "deixar quieto")).sum()), "sem_score": int(d["p_churn"].isna().sum())}
+    segs.append(item)
+    slug = {"Demais segmentos": "demais"}.get(nome, nome.lower().replace(" ", "_").replace("ú", "u").replace("ó", "o"))
+    for k, v in item.items():
+        num[f"deriv.s2.{slug}.{k}"] = v; form[f"deriv.s2.{slug}.{k}"] = "carteira_v2_30_09: grupo = segmento_nome do Plano; quadrante = risco × R$ em risco por pessoa contra a média da base"
+num["deriv.s2.p_base"] = p_base; num["deriv.s2.vr_base"] = vr_base
+num["deriv.s2.perdendo_x"] = [x for x in segs if x["grupo"] == "Perdendo o ritmo"][0]["p_medio"] / p_base
+form["deriv.s2.perdendo_x"] = "risco médio de Perdendo o ritmo ÷ risco médio da base"
+cart["fase3"] = pd.cut(cart["tempo_casa_meses"], [-1, 6, 24, 1e9], labels=["Chegando", "Firmando", "Veterano"])
+for fz, dd in cart[cart["p_churn"].notna()].groupby("fase3", observed=True):
+    num[f"deriv.fase.{fz}.p_medio"] = float(dd["p_churn"].mean()); form[f"deriv.fase.{fz}.p_medio"] = "fase = tempo de casa (até 6 m, 6–24 m, 24 m ou mais), como no Plano"
 
 # ---------- teste (dobra C, rotulada) ----------
 ar = pd.read_parquet(CACHE / "arena_teste.parquet")
@@ -229,7 +275,7 @@ def mensagem_fio():
         num["msg_fio.prompt.faixa_risco"] = str(bl["score"]["faixa_risco"])
         num["msg_fio.prompt.score"] = float(bl["score"]["score_60d"])
         num["msg_fio.prompt.percentil"] = float(bl["score"]["percentil_no_publico"] or 0)
-        fc = bl["score"]["fatores_comportamento"] or []
+        fc = bl["score"].get("fatores_comportamento") or bl["score"].get("fatores_comportamento_e_momento") or []
         num["msg_fio.prompt.fator"] = str(fc[0]["fator"]) if fc else "sem fator de comportamento no topo"
         num["msg_fio.prompt.oferta"] = str(bl["oferta"]["oferta"]); num["msg_fio.prompt.canal"] = str(bl["oferta"]["canal"])
         num["msg_fio.prompt.tom"] = str(pr["tom"])
@@ -261,6 +307,8 @@ series = {
     "kpis": r.get("roi_v2", {}).get("kpis", []),
     "tabela_cortes": r["threshold"]["tabela_cortes"],
     "grupos": grupos,
+    "segs_s2": segs,
+    "seg_s2_nomes": top + ["Demais segmentos"],
     "clientes": cli,
     "erros_persona": r.get("backtest", {}).get("erros_persona", []),
     "cupom_dobras": V.get("cupom_dobras", {}).get("por_dobra", []),

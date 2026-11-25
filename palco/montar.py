@@ -37,7 +37,7 @@ def br(v, d=0, sep=True):
 def formatar(v, fmt):
     """devolve (texto, atributos de contagem)"""
     if isinstance(v, str) or fmt == "raw":
-        return str(v), None
+        return re.sub(r"[-−]0,0+(?![0-9])", lambda m: m.group(0)[1:], str(v)), None  # "-0,000" arredondado vira "0,000"
     if isinstance(v, bool):
         return ("sim" if v else "não"), None
     f = fmt or "auto"

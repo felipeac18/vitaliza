@@ -46,9 +46,10 @@
     const $ = (s) => ctx.el.querySelector(s), path = $('#roc-path'), ponto = $('#roc-ponto'), lc = $('[data-v-corte]');
     const RX = (v) => 40 + v * 360, RY = (v) => 380 - v * 340;
     const cams = { regua: { alvo: [-20, 8, 0], elev: 20, azim: -6, dist: 300, fov: 32, jx: 0.33, jy: 0.64 },
-      matriz: { alvo: [-24, 6, -8], elev: 56, azim: -6, dist: 250, fov: 28, jx: 0.33, jy: 0.64 } };
+      matriz: { alvo: [-24, 6, -8], elev: 56, azim: -6, dist: 270, fov: 28, jx: 0.36, jy: 0.6 } };
     passos[0].cam = cams.regua; passos[2].cam = cams.matriz;
     const cont = {}; for (const k in cel) cont[k] = cel[k].length;
+    const lp = $('[data-cel-prec]'); if (lp) VTZ.txt(lp, cont.VP + ' de ' + (cont.VP + cont.FP) + ' (' + Math.round(100 * cont.VP / Math.max(1, cont.VP + cont.FP)) + '%)');
     const lab = {}; ['VP', 'FN', 'FP', 'VN'].forEach((k) => { lab[k] = $(`[data-cel="${k}"]`); if (lab[k]) VTZ.txt(lab[k], VTZ.fmtNum(cont[k], { dec: 0 })); });
     return {
       id: 'confusao', prova: 'AUC diz se o modelo presta; o corte diz onde agir, e o erro tem preço.', passos,
@@ -73,8 +74,9 @@
       },
       ancoras() {
         const o = ctx.origem, w = (x, y, z) => new T.Vector3(o.x + x, o.y + y, o.z + z), a = {};
-        for (const k in O) a[k] = w(O[k][0] + 12, 4, O[k][1] - 6);
+        for (const k in O) a[k] = w(O[k][0] + 13, 2, O[k][1] + 16);
         a.saiu = w(X0 - 12, 2, Z[1]); a.ficou = w(X0 - 12, 2, Z[0]);
+        a.colA = w(O.VP[0] + 13, 0, O.FP[1] - 10); a.colN = w(O.FN[0] + 13, 0, O.FP[1] - 10); a.linS = w(O.FN[0] - 26, 0, O.FN[1] + 10); a.linF = w(O.VN[0] - 26, 0, O.VN[1] + 10);
         return a;
       },
     };

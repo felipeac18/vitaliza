@@ -4,8 +4,8 @@
     <h1>No canal barato vale o recall; no cupom, a precisão: o corte segue o custo</h1>
     <p class="edai">Não existe um corte certo do modelo; existe um por ação, porque o erro custa diferente em cada uma.</p></div>
   <div class="placa verde" data-ancora="cob" data-passo="cortes" data-dy="60">desafio ≥ {{threshold.cobertura.p_star_P1|pct}}<small>erro custa {{threshold.cobertura.custo_falso_positivo_brl|brl2}}</small></div>
-  <div class="placa coral" data-ancora="cs" data-passo="cortes" data-atraso="700" data-dy="60">CS ≥ {{threshold.canais.cs.score_min|dec2}}<small>precisaria de {{threshold.canais.cs.p_star_se_uplift_desafio|pct0}}</small></div>
-  <div class="placa sol" data-ancora="cup" data-passo="cortes" data-atraso="1400">cupom ≥ <span data-l-c>—</span></div>
+  <div class="placa coral" data-ancora="cs" data-dx="150" data-passo="cortes" data-atraso="700" data-dy="60">CS ≥ {{threshold.canais.cs.score_min|dec2}}<small>precisaria de {{threshold.canais.cs.p_star_se_uplift_desafio|pct0}}</small></div>
+  <div class="placa sol" data-ancora="cup" data-dx="-170" data-dy="-20" data-passo="cortes" data-atraso="1400">cupom ≥ <span data-l-c>—</span></div>
   <div class="bloco" style="left:1260px;top:340px;width:564px">
     <table class="tabela" data-passo="curva">
       <tr><th>Ação</th><th>Equilíbrio de precisão</th><th>Pesa</th></tr>

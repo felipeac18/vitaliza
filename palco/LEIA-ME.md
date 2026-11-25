@@ -69,3 +69,10 @@ python qa\captura_ensaio.py       # ensaio de vídeo: 10 s da régua → qa\ensa
 - Slide 2: os quadrantes usam o vocabulário da Aula 7 (Priorizar, Proteger, Monitorar, Manter, Não acordar · A validar) na cena e na tabela. A resposta a "oferta única" ("o incentivo segue público e score; o conteúdo muda por segmento e é testado no E5") aparece no S2, no S4 (chip) e no S5 (rodapé e notas).
 - Régua 3D do app: a legenda do passo "Quem fica quieto" separa o controle do E4, os R parados, os P1 parados e os abaixo do break-even, conforme os bits novos `pnc` e `rc` do app.
 - QA: elementos com line-clamp (texto recortado de propósito) não contam como "fora do palco".
+
+## Lote 4 (25/11): 2ª rodada das bancas
+- Honestidade financeira: o S4 pede o CRM em regime, a implantação e a equipe (revisão humana + MLOps, `deriv.equipe_mes_brl`) com os gates nas semanas 10 e 14, e diz que no pessimista o projeto não se paga em 12 meses. O S5 virou mês em regime, com o líquido depois da equipe na manchete, o payback do projeto como único payback (o do ciclo fica na nota), o KPI de retenção e as metas "para escalar" (`deriv.kpi.*`, lidos por nome).
+- S3: comparação honesta (B medido no base e no pessimista × piso de A, que é externo). Recomendação escrita: não A + B em escala; a versão medível de A entra como teste (E4).
+- S2: segmentos do Plano (4 com mais R$ em risco + Perdendo o ritmo + Em pausa + demais) e fases Chegando, Firmando e Veterano. x = risco; y = R$ em risco por pessoa com score; quadrante pela média da base (`deriv.s2.*`). Anexo A: "origem da decisão" no lugar dos marcadores. Anexo F: rótulos do Plano.
+- Tecnologia: o T3 usa o agregado das dobras e a contagem crua contra a ponderada; GenAI só v2 (T1, T6, T7); o T5 mostra o perfil de quem escapa; a contagem de testes vem do `pytest --collect-only` (`deriv.n_testes`); sem ×7, sem 100 mil, sem dez/2026; "-0,000" vira "0,000".
+- Lição: ajustar rótulos presos ao 3D às cegas custou 5 rodadas de QA. Melhor olhar a captura antes de mexer em dx/dy e decidir a posição pela geometria (frente ou trás do bloco), não por tentativa.

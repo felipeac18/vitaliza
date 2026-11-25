@@ -4,16 +4,20 @@
     <h1>O calendário diz quando a pessoa pode sair; o comportamento diz por quê</h1>
     <p class="edai">Boa parte do sinal é ciclo de cobrança, que o CRM não move; por isso a mensagem usa só comportamento, e sabemos onde o modelo erra.</p></div>
   <div class="raia" data-ancora="g0" data-passo="enxame" data-atraso="900" style="transform:translate(-100%,-50%)!important">calendário</div>
-  <div class="raia verde" data-ancora="g1" data-passo="enxame" data-atraso="1000" style="transform:translate(-100%,-50%)!important">comportamento</div>
+  <div class="raia verde" data-ancora="g1" data-passo="enxame" data-atraso="1000" style="transform:translate(-100%,-50%)!important">comport. e momento</div>
   <div class="raia" data-ancora="g2" data-passo="enxame" data-atraso="1100" style="transform:translate(-100%,-50%)!important">texto</div>
   <div class="raia" data-ancora="g3" data-passo="enxame" data-atraso="1200" style="transform:translate(-100%,-50%)!important">pagamento</div>
   <div class="eixo" data-ancora="zero" data-passo="enxame" data-atraso="1200">← reduz · empurra o risco para cima →</div>
   <div class="bloco" style="left:1040px;top:330px;width:784px">
     <div class="sub-t" data-passo="calendario">Peso de cada grupo no score (carteira 30/09)</div>
     [[grafico shap_grupos calendario]]
-    <div class="sub-t" data-passo="erros" style="margin-top:6px">Antes da calibração: previsto (anel) × observado (ponto)</div>
-    [[grafico erros_persona erros]]
+    <div class="sub-t" data-passo="erros" style="margin-top:6px">Quem o topo do cupom acerta × quem escapa (mensal, três dobras)</div>
+    <table class="tabela" data-passo="erros"><tr><th></th><th>Acertos (VP)</th><th>Escapam (FN)</th></tr>
+      <tr><td>Tempo de casa (meses)</td><td class="num">{{validacao.erros.cupom.perfil_medio.VP.tempo_casa_meses|n1}}</td><td class="num">{{validacao.erros.cupom.perfil_medio.FN.tempo_casa_meses|n1}}</td></tr>
+      <tr><td>Tendência de treino</td><td class="num">{{validacao.erros.cupom.perfil_medio.VP.tendencia|dec2}}</td><td class="num">{{validacao.erros.cupom.perfil_medio.FN.tendencia|dec2}}</td></tr>
+      <tr><td>Dias ativos por mês</td><td class="num">{{validacao.erros.cupom.perfil_medio.VP.dias_ativos_mes|n1}}</td><td class="num">{{validacao.erros.cupom.perfil_medio.FN.dias_ativos_mes|n1}}</td></tr></table>
+    <p class="sec" data-passo="erros" style="font-size:22px;line-height:28px;margin-top:8px">Escapa quem sai com uso estável e mais tempo de casa. No contato escasso, escapam {{validacao.erros.escasso.por_fase.Chegando.taxa_escape|pct0}} das saídas de quem chega e {{validacao.erros.escasso.por_fase.Veterano.taxa_escape|pct0}} dos veteranos.</p>
   </div>
-  <div class="rodape">Fonte: <code>arena_teste</code> (fator nº 1 de cada cliente), <code>validacao.shap_agrupado</code>, <code>backtest.erros_persona</code> · nb 08, 18 · 1 ponto = 1 cliente do teste</div>
+  <div class="rodape">Fonte: <code>arena_teste</code> (fator nº 1 de cada cliente), <code>validacao.shap_agrupado</code>, <code>validacao.erros</code> · nb 08, 18 · 1 ponto = 1 cliente do teste</div>
   <aside class="notas">Ler o modelo é saber onde ele não serve: ele adianta o quando, não explica o porquê; o porquê vem do segmento e do teste. {{validacao.erros.leitura}}</aside>
 </section>

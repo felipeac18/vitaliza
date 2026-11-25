@@ -11,9 +11,9 @@
     <div class="seta" data-passo="decisao" data-fx="clip">→</div>
     <div class="porta" data-passo="decisao"><span class="n-ord">4</span><h3>Decisão</h3><b>3</b><p>cortes: desafio, cupom, silêncio; tetos e orçamento</p></div>
     <div class="seta" data-passo="mensagem" data-fx="clip">→</div>
-    <div class="porta sol" data-passo="mensagem"><span class="n-ord">5</span><h3>Mensagem</h3><b>{{genai.pregeracao.aprovacao_1a|pct0}}</b><p>aprovadas na 1ª tentativa, com guardrails e verificador</p></div>
+    <div class="porta sol" data-passo="mensagem"><span class="n-ord">5</span><h3>Mensagem</h3><b>{{genai_v2.aprovacao_final_llm|pct0}}</b><p>dos {{genai_v2.n_mensagens|int}} textos passam nos guardrails</p></div>
   </div>
   <div class="bloco selo" style="left:96px;top:800px" data-passo="mensagem" data-atraso="500">{{deriv.n_testes|int}} testes automatizados · inclusive vazamento temporal</div>
-  <div class="rodape">Fonte: <code>qualidade.*</code>, <code>extracao_torneio</code>, <code>validacao.agregado</code>, <code>genai.pregeracao</code> · <code>src/vitaliza/*</code>, <code>tests/*</code></div>
+  <div class="rodape">Fonte: <code>qualidade.*</code>, <code>extracao_torneio</code>, <code>validacao.agregado</code>, <code>genai_v2</code> · <code>src/vitaliza/*</code>, <code>tests/*</code></div>
   <aside class="notas">O mesmo pipeline produz o score, a decisão e a mensagem; nada é feito à mão no meio. Cada etapa só vê dados anteriores ao corte.</aside>
 </section>

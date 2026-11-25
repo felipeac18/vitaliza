@@ -22,7 +22,7 @@
       q0.c(i, c).t(i, 0.9, 0); q1.c(i, c).t(i, 0.95, 0); q2.c(i, gI === 0 ? E.apagado.c : c).t(i, gI === 0 ? 0.8 : 0.95, 0);
     }
     VTZ.noMundo(ctx, q0, q1, q2);
-    const cam = { alvo: [-20, 6, 0], elev: 34, azim: -6, dist: 330, fov: 32, jx: 0.37, jy: 0.62 };
+    const cam = { alvo: [-20, 6, 0], elev: 34, azim: -6, dist: 330, fov: 32, jx: 0.41, jy: 0.62 };
     return {
       id: 'enxame', prova: 'O calendário diz quando; o comportamento diz por quê, e é só ele que a mensagem usa.', passos,
       cam: () => cam, entrada: () => ({ teste: q0 }), saida: () => ({ teste: q2 }),

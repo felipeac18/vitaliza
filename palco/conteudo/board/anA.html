@@ -2,16 +2,16 @@
   <div class="cab"><div class="eyebrow">Anexo A · Diário de decisões</div><h1>Oito decisões, uma mudada depois da Aula 7</h1></div>
   <div class="bloco" style="left:96px;top:250px;width:1728px">
     <table class="tabela diario">
-      <tr><th>Data</th><th>Decisão</th><th>Alternativa descartada</th><th>Quem defendeu</th></tr>
-      <tr data-passo="linhas" data-atraso="0" class="forte"><td class="coral">24/11</td><td>Corte no pico → "um score, três cortes" (mudada após a Aula 7)</td><td>um corte só, no pico da curva de lucro</td><td>{{diario.quem.1}}</td></tr>
-      <tr data-passo="linhas" data-atraso="80"><td>02/11</td><td>Desafio padrão no mensal, confirmado por teste</td><td>cupom para todo o mensal</td><td>{{diario.quem.2}}</td></tr>
-      <tr data-passo="linhas" data-atraso="160"><td>02/11</td><td>Silêncio para o anual parado</td><td>contatar todos os anuais</td><td>{{diario.quem.3}}</td></tr>
-      <tr data-passo="linhas" data-atraso="240"><td>02/11</td><td>LightGBM calibrado no score; nenhum LLM zero-shot</td><td>LLM como motor de risco</td><td>{{diario.quem.4}}</td></tr>
-      <tr data-passo="linhas" data-atraso="320"><td>24/11</td><td>Holdout permanente de 10%</td><td>medir só pela campanha de agosto</td><td>{{diario.quem.5}}</td></tr>
-      <tr data-passo="linhas" data-atraso="400"><td>24/11</td><td>Números do enunciado; "case v2" só em sensibilidade</td><td>adotar 27.901 e 10,2% da Aula 7</td><td>{{diario.quem.6}}</td></tr>
-      <tr data-passo="linhas" data-atraso="480"><td>02/11</td><td>Texto por GenAI com guardrails e verificador</td><td>template fixo</td><td>{{diario.quem.7}}</td></tr>
-      <tr data-passo="linhas" data-atraso="560"><td>24/11</td><td>CS como teste, não camada</td><td>CS para o topo 300 em escala</td><td>{{diario.quem.8}}</td></tr>
+      <tr><th>Data</th><th>Decisão</th><th>Alternativa descartada</th><th>Origem da decisão</th></tr>
+      <tr data-passo="linhas" data-atraso="0" class="forte"><td class="coral">24/11</td><td>Corte no pico → "um score, três cortes" (mudada após a Aula 7)</td><td>um corte só, no pico da curva de lucro</td><td>Aula 7 (régua do threshold)</td></tr>
+      <tr data-passo="linhas" data-atraso="80"><td>02/11</td><td>Desafio padrão no mensal, confirmado por teste</td><td>cupom para todo o mensal</td><td>dados da campanha de ago/26</td></tr>
+      <tr data-passo="linhas" data-atraso="160"><td>02/11</td><td>Silêncio para o anual parado</td><td>contatar todos os anuais</td><td>dados: +22 p.p. com contato</td></tr>
+      <tr data-passo="linhas" data-atraso="240"><td>02/11</td><td>LightGBM calibrado no score; nenhum LLM zero-shot</td><td>LLM como motor de risco</td><td>torneio de modelos (dados)</td></tr>
+      <tr data-passo="linhas" data-atraso="320"><td>24/11</td><td>Holdout permanente de 10%</td><td>medir só pela campanha de agosto</td><td>Aula 7: medir antes de escalar</td></tr>
+      <tr data-passo="linhas" data-atraso="400"><td>24/11</td><td>Números do enunciado; "case v2" só em sensibilidade</td><td>adotar 27.901 e 10,2% da Aula 7</td><td>regra do case (D-S10-1)</td></tr>
+      <tr data-passo="linhas" data-atraso="480"><td>25/11</td><td>Lesão sai do score (dado de saúde)</td><td>manter posts de lesão no modelo</td><td>LGPD, art. 11</td></tr>
+      <tr data-passo="linhas" data-atraso="560"><td>24/11</td><td>CS como teste, não camada</td><td>CS para o topo 300 em escala</td><td>break-even do CS (dados)</td></tr>
     </table>
   </div>
-  <div class="rodape">Fonte: <code>decisoes.md</code> (29, 30, 36, 44–46), PLANO_S10 (D-S10-1, D-S10-3) · "quem defendeu" é preenchido pelo grupo (âmbar = pendente)</div>
+  <div class="rodape">Fonte: <code>decisoes.md</code> (29, 30, 36, 107), PLANO_S10 (D-S10-1, D-S10-3) · origem = de onde veio a evidência ou a regra que decidiu</div>
 </section>

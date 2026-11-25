@@ -3,17 +3,17 @@
   <div class="veu dir" style="width:620px"></div>
   <div class="cab">
     <div class="eyebrow">4 · Recomendação e pedido</div>
-    <h1>Aprovem B dirigido: até <span class="sol-marca">{{roi_v2.orcamento.reservado_mes_brl|brlmil}}/mês</span> do CRM, com decisão na semana {{experimentos_v2.cronograma.5.semana|n0}}</h1>
-    <p class="edai">Não pedimos dinheiro novo: a regra dá desafio barato a quase todos, cupom só onde se paga e silêncio ao parado; o score escolhe quem recebe o cupom.</p>
+    <h1>Aprovem B por 10 semanas: o CRM em regime e <span class="sol-marca">{{roi_v2.payback_projeto.premissas.implantacao_brl|brlmil}}</span> de implantação, decisão na semana {{experimentos_v2.cronograma.5.semana|n0}}</h1>
+    <p class="edai">No pessimista, o projeto não se paga em 12 meses ({{roi_v2.payback_projeto.pessimista_com_custos.acumulado_12m_brl|brlmil}}): daí os gates nas semanas {{experimentos_v2.cronograma.4.semana|n0}} e {{experimentos_v2.cronograma.5.semana|n0}}.</p>
   </div>
   <!-- o pedido: cartões no passo 'pedido', depois recolhe numa faixa fina -->
   <div class="bloco pedido" style="left:96px;top:330px;width:1728px" data-passo="pedido" data-ate="ordenar">
     <div class="ped-t">O Conselho aprova</div>
-    <div class="ped"><b>1</b><span>até <span class="solc">{{roi_v2.orcamento.reservado_mes_brl|brlmil}}/mês</span> do CRM de {{ext.crm_mes_brl.v|brlmil0}}, em regime (esperado {{roi_v2.orcamento.esperado_mes_brl|brlmil}}, IA incluída)</span></div>
-    <div class="ped"><b>2</b><span>silêncio para {{politica_v2.quem_fica_de_fora.nao_perturbe_P2_parado|int}} anuais parados e holdout de {{politica_v2.quem_fica_de_fora.holdout|int}}: o preço de medir</span></div>
-    <div class="ped"><b>3</b><span>segurança na semana {{experimentos_v2.cronograma.4.semana|n0}} e decisão na semana {{experimentos_v2.cronograma.5.semana|n0}}: escalar, ajustar o corte ou parar, contra o holdout</span></div>
+    <div class="ped"><b>1</b><span>CRM em regime: até <span class="solc">{{roi_v2.orcamento.reservado_mes_brl|brlmil}}/mês</span> de {{ext.crm_mes_brl.v|brlmil0}} (esperado {{roi_v2.regime.custo_caixa_mes_brl|brlmil}}, IA incluída)</span></div>
+    <div class="ped"><b>2</b><span>projeto: {{roi_v2.payback_projeto.premissas.implantacao_brl|brlmil}} de implantação + {{deriv.equipe_mes_brl|brlmil}}/mês de revisão humana e MLOps</span></div>
+    <div class="ped"><b>3</b><span>10 semanas com gates: segurança na S{{experimentos_v2.cronograma.4.semana|n0}}, valor na S{{experimentos_v2.cronograma.5.semana|n0}}; silêncio para os parados e holdout de 10%</span></div>
   </div>
-  <div class="bloco ped-fina" style="left:96px;top:322px;width:1200px" data-passo="ordenar" data-atraso="300">O Conselho aprova: <b>até {{roi_v2.orcamento.reservado_mes_brl|brlmil}}/mês</b> · <b>silêncio para os parados + holdout</b> · <b>decisão na semana {{experimentos_v2.cronograma.5.semana|n0}}</b></div>
+  <div class="bloco ped-fina" style="left:96px;top:322px;width:1200px" data-passo="ordenar" data-atraso="300">O Conselho aprova: <b>CRM em regime</b> · <b>{{roi_v2.payback_projeto.premissas.implantacao_brl|brlmil}} + {{deriv.equipe_mes_brl|brlmil}}/mês de equipe</b> · <b>gates S{{experimentos_v2.cronograma.4.semana|n0}} e S{{experimentos_v2.cronograma.5.semana|n0}}</b></div>
 
   <!-- rótulos presos à cena (só os do passo atual em destaque) -->
   <div class="placa verde" data-ancora="cob" data-passo="cobertura" data-esmaece="cupom" data-dy="60">desafio · score ≥ {{threshold.cobertura.p_star_P1|pct}}<small><b data-v-cob>0</b> contatados</small></div>
@@ -26,7 +26,7 @@
   <div class="raia" data-ancora="anual" data-passo="ordenar" data-atraso="1100" data-esmaece="cobertura">anual ativo</div>
   <div class="raia coral" data-ancora="parados" data-passo="fora">anuais parados</div>
   <div class="raia" data-ancora="r" data-passo="ordenar" data-atraso="1200" data-esmaece="cobertura">sem score<small style="display:block;font-size:24px;color:var(--sec)">renovação desligada</small></div>
-  <div class="pin-r" data-ancora="c1" data-dx="-150" data-dy="40" data-passo="fora" data-atraso="200">C1 · {{clientes.lista.0.score|dec2}}</div>
+  <div class="pin-r" data-ancora="c1" data-passo="fora" data-atraso="200">C1 · {{clientes.lista.0.score|dec2}}</div>
   <div class="pin-r" data-ancora="c2" data-passo="fora" data-atraso="450">C2 · {{clientes.lista.1.score|dec2}}</div>
   <div class="pin-r coral" data-ancora="c3" data-passo="fora" data-atraso="700">C3 · {{clientes.lista.2.score|dec2}} · quieto</div>
 
@@ -63,13 +63,12 @@
       <span class="chip sol" data-chip="cupom">Corte <b>{{threshold.cupom.t_operacional|dec2}}</b></span>
       <span class="chip" data-chip="porque">Acerto no topo <b>{{validacao.precisao_cupom.manchete|pct0}}</b></span>
       <span class="chip coral" data-chip="fora">De fora <b>{{deriv.fora_total|int}}</b></span>
-      <span class="chip verde">E5: conteúdo por segmento · decide S{{experimentos_v2.e5.semana_conclusao|n0}}</span>
     </div>
-    <div class="cartao objecao" data-passo="marcos" data-atraso="250" style="position:absolute;top:330px;left:0;right:0">
-      <h3>Objeção: "o modelo não decide nada"</h3>
-      <p>A regra evita <b class="coral">{{deriv.ingenua_perde_brl|brlmil}}</b> por ciclo; o score soma {{politica_v2.onde_o_modelo_paga.cupom.delta_brl|brlmil}} no cupom e até {{politica_v2.onde_o_modelo_paga.canal_escasso.delta_brl|brlmil}} se WhatsApp/CS provarem efeito.</p>
+    <div class="cartao objecao" data-passo="marcos" data-atraso="250" style="position:absolute;top:360px;left:0;right:0">
+      <h3>Objeção: "oferta única; o modelo não decide nada"</h3>
+      <p>A regra evita <b class="coral">{{deriv.ingenua_perde_brl|brlmil}}</b> por ciclo; o score escolhe quem recebe o cupom. O conteúdo muda por segmento e o E5 testa (S{{experimentos_v2.e5.semana_conclusao|n0}}).</p>
     </div>
-    <div class="marcos-v" data-passo="marcos" data-atraso="500" style="position:absolute;top:170px;left:0;right:0">
+    <div class="marcos-v" data-passo="marcos" data-atraso="500" style="position:absolute;top:200px;left:0;right:0">
       <b>S{{experimentos_v2.cronograma.0.semana|n0}}</b><span>metade A: ciclo 1</span>
       <b>S{{experimentos_v2.cronograma.2.semana|n0}}</b><span>metade B: ciclo 1</span>
       <b>S{{experimentos_v2.cronograma.4.semana|n0}}</b><span>segurança (nada decide)</span>
@@ -77,5 +76,5 @@
     </div>
   </div>
   <div class="rodape">Fonte: <code>threshold.*</code>, <code>payoff.criterios</code>, <code>politica_v2.quem_fica_de_fora</code>, <code>experimentos_v2.cronograma</code>, <code>clientes.lista</code> · nb 17, 18 · 1 ponto = 1 assinante</div>
-  <aside class="notas">Pedimos menos do que o orçamento já aprovado. A regra econômica dá três respostas: desafio quase para todos, porque errar custa centavos; cupom só no topo do mensal, porque errar queima dinheiro; silêncio para quem o contato acorda. {{politica_v2.tese}} Na semana {{experimentos_v2.cronograma.5.semana|n0}} o holdout diz se escalamos, ajustamos ou paramos.</aside>
+  <aside class="notas">Pedimos o CRM em regime, a implantação e a equipe por 10 semanas, com dois gates: segurança na semana {{experimentos_v2.cronograma.4.semana|n0}} e valor na {{experimentos_v2.cronograma.5.semana|n0}}. No pessimista o projeto não se paga em 12 meses; é para isso que os gates existem. A regra dá desafio barato a quase todos, cupom só no topo do mensal e silêncio para quem o contato acorda. {{politica_v2.tese}}</aside>
 </section>

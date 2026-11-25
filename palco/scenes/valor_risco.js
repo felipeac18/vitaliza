@@ -10,20 +10,18 @@
     const passos = [{ id: 'matriz', dur: 1800 }, { id: 'cartoes', dur: 1400 }, { id: 'onda', dur: 3000 }, { id: 'regra', dur: 700 }];
     let t0 = 0; passos.forEach((p) => { p.ini = t0; t0 += p.dur; p.fim = t0; });
     const u = VTZ.passos(passos);
-    const grupos = ctx.dados.series.grupos; // ordem: perdendo, chegando, veterana, companhia, pausa
-    const gIdx = (i) => {
-      const p = d.persona[i];
-      return p === 1 ? 0 : p === 0 ? (d.chegando[i] ? 1 : 2) : p === 2 ? 3 : 4;
-    };
-    // posição dos discos: x = risco (0,08–0,22 → −150…150), z = valor em risco (mais valor = mais perto)
-    const xr = (p) => -150 + ((p - 0.08) / 0.14) * 300, maxV = Math.max(...grupos.map((x) => x.valor_em_risco_brl));
-    const zv = (v) => 70 - (v / maxV) * 150;
-    const centros = grupos.map((x) => [xr(x.p_medio), 0, zv(x.valor_em_risco_brl)]);
+    // grupos = segmentos do Plano (mesmos rótulos): 4 com mais R$ em risco + Perdendo o ritmo + Em pausa + demais
+    const grupos = ctx.dados.series.segs_s2, nomes = ctx.dados.series.seg_s2_nomes, SEGN = ctx.dados.series.carteira.segmentos;
+    const gIdx = (i) => { const k = nomes.indexOf(SEGN[d.segmento[i]]); return k < 0 ? nomes.length - 1 : k; };
+    // x = risco médio previsto; profundidade = R$ em risco por assinante (mais R$ = mais longe, no alto da tela)
+    const xr = (p) => -150 + ((p - 0.08) / 0.14) * 300, vmin = 8, vmax = 26;
+    const zv = (v) => 80 - ((v - vmin) / (vmax - vmin)) * 190;
+    const centros = grupos.map((x) => [xr(x.p_medio), 0, zv(x.vr_por_pessoa_brl)]);
     // discos não se sobrepõem: afasta no eixo x (o rótulo traz o número exato)
     const raio = grupos.map((x) => 1.15 * 0.56 * Math.sqrt(x.n) + 3);
     for (let it = 0; it < 60; it++) for (let a = 0; a < centros.length; a++) for (let b = a + 1; b < centros.length; b++) {
       const dx = centros[b][0] - centros[a][0], dz = centros[b][2] - centros[a][2], dd = Math.hypot(dx, dz), m = raio[a] + raio[b];
-      if (dd < m) { const s = (m - dd) / 2 * (dx >= 0 ? 1 : -1); centros[a][0] -= s; centros[b][0] += s; }
+      if (dd < m) { const k = (m - dd) / 2 / Math.max(dd, 0.01); centros[a][0] -= dx * k; centros[b][0] += dx * k; centros[a][2] -= dz * k; centros[b][2] += dz * k; }
     }
     const por = grupos.map(() => []); for (let i = 0; i < d.n; i++) por[gIdx(i)].push(i);
     const q0 = VTZ.Q(d.n), q1 = VTZ.Q(d.n);
@@ -33,10 +31,9 @@
     const q2 = q1.copia(); for (let i = 0; i < d.n; i++) q2.c(i, E.apagado.c);
     VTZ.noMundo(ctx, q0, q1, q2);
     // linhas de média (quadrantes)
-    const pb = VTZ.num('deriv.grupo.p_base', 0.12);
-    const med = grupos.map((x) => x.valor_em_risco_brl).sort((a, b) => a - b)[2];
-    const lx = S.faixa(1.2, 240, VTZ.COR.texto, 0.5); lx.position.x = xr(pb); g.add(lx);
-    const lz = S.faixa(340, 1.2, VTZ.COR.texto, 0.5); lz.position.z = zv(med); g.add(lz);
+    const pb = VTZ.num('deriv.s2.p_base', 0.12), vb = VTZ.num('deriv.s2.vr_base', 14);
+    const lx = S.faixa(1.2, 260, VTZ.COR.texto, 0.5); lx.position.set(xr(pb), 0.1, -15); g.add(lx);
+    const lz = S.faixa(360, 1.2, VTZ.COR.texto, 0.5); lz.position.set(-10, 0.1, zv(vb)); g.add(lz);
     // 2c: grades de 100 (ativo × parado), à frente da matriz
     const A = { sem: VTZ.num('deriv.ativo_sem_contato_100', 8.7), com: VTZ.num('deriv.ativo_com_contato_100', 5.3) };
     const B = { sem: VTZ.num('deriv.parado_sem_contato_100', 8.4), com: VTZ.num('deriv.parado_com_contato_100', 30.4) };
@@ -82,10 +79,11 @@
         S.alfa(onda, uo > 0.3 && ul < 1 ? 0.9 : 0); onda.position.set(0, 0, 150 - ul * 130 - 10); onda.position.x = -40;
         S.alfa(cerca, VTZ.clamp((uo - 0.85) / 0.15));
       },
+      dom(tl, c) { c.el.querySelectorAll('.raia.disco').forEach((e) => { const k = +e.dataset.ancora.slice(1); e.textContent = grupos[k] ? grupos[k].grupo : ''; }); },
       ancoras() {
         const o = ctx.origem, w = (x, y, z) => new T.Vector3(o.x + x, o.y + y, o.z + z);
-        const a = { qPri: w(150, 0, -95), qPro: w(-165, 0, -95), qMon: w(150, 0, 75), qMan: w(-165, 0, 75), gA: w(OA[0] + 44, 18, OA[2] + 6), gB: w(OB[0] + 32, 18, OB[2] + 6), eixoX: w(150, 0, 90), eixoZ: w(-175, 0, -90) };
-        centros.forEach((c, k) => { a['d' + k] = w(c[0], 4, c[2] - Math.sqrt(grupos[k].n) * 0.66 - 4); });
+        const X = xr(pb), Zm = zv(vb); const a = { qPri: w(X + 70, 0, Zm - 70), qPro: w(X - 70, 0, Zm - 70), qMon: w(X + 70, 0, Zm + 60), qMan: w(X - 70, 0, Zm + 60), gA: w(OA[0] + 44, 18, OA[2] + 6), gB: w(OB[0] + 32, 18, OB[2] + 6), eixoX: w(150, 0, 90), eixoZ: w(-175, 0, -90) };
+        centros.forEach((c, k) => { a['d' + k] = w(c[0], 4, c[2] + Math.sqrt(grupos[k].n) * 0.66 + 10); });
         return a;
       },
     };

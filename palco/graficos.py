@@ -21,7 +21,7 @@ def dobras(N, S, passo):
     lo, hi = 0.56, 0.74
     Y = lambda v: y0 - (v - lo) / (hi - lo) * (y0 - y1)
     cats = [("A", "01/05"), ("B", "01/06"), ("C", "01/08"), ("agregado", "agregado")]
-    X = lambda i: x0 + 60 + i * (x1 - x0 - 120) / 3
+    X = lambda i: x0 + 50 + i * (x1 - x0 - 190) / 3
     mods = [("calendario", "neutro", "só calendário", -22), ("logistica", "dinheiro", "logística", 0), ("lgbm", "sol", "LightGBM", 22)]
     out, usadas = [], []
     for v in (0.6, 0.65, 0.7):
