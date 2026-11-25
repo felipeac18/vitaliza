@@ -245,7 +245,7 @@ def fig_waffle() -> str:
     resto = alvo - sum(base)
     for i in sorted(range(len(brutos)), key=lambda i: -(brutos[i] - base[i]))[:max(resto, 0)]:
         base[i] += 1
-    cols, cel = 32, 20
+    cols, cel = 40, 17
     pts, k = [], 0
     for gi, nc in enumerate(base):
         cor, forma = grupos[gi][3], grupos[gi][4]
@@ -253,13 +253,13 @@ def fig_waffle() -> str:
             x, y = 14 + (k % cols) * cel, 14 + (k // cols) * cel
             dl = f'style="--d:{k * 9}ms"'
             if forma == "ring":
-                pts.append(f'<circle class="w" {dl} cx="{x}" cy="{y}" r="7.6" fill="none" stroke="{cor}" stroke-width="2.6"/>')
+                pts.append(f'<circle class="w" {dl} cx="{x}" cy="{y}" r="6.2" fill="none" stroke="{cor}" stroke-width="2.6"/>')
             elif forma == "hold":
-                pts.append(f'<circle class="w" {dl} cx="{x}" cy="{y}" r="9" fill="{cor}" stroke="{COR["ink"]}" stroke-width="1.6"/>')
+                pts.append(f'<circle class="w" {dl} cx="{x}" cy="{y}" r="7.4" fill="{cor}" stroke="{COR["ink"]}" stroke-width="1.6"/>')
             elif forma == "x":
-                pts.append(f'<g class="w" {dl}><circle cx="{x}" cy="{y}" r="9" fill="{cor}"/><path d="M{x-3.5} {y-3.5}l7 7m0-7l-7 7" stroke="#fff" stroke-width="1.8"/></g>')
+                pts.append(f'<g class="w" {dl}><circle cx="{x}" cy="{y}" r="7.4" fill="{cor}"/><path d="M{x-3.5} {y-3.5}l7 7m0-7l-7 7" stroke="#fff" stroke-width="1.8"/></g>')
             else:
-                pts.append(f'<circle class="w" {dl} cx="{x}" cy="{y}" r="9" fill="{cor}"/>')
+                pts.append(f'<circle class="w" {dl} cx="{x}" cy="{y}" r="7.4" fill="{cor}"/>')
             k += 1
     linhas = (k + cols - 1) // cols
     hgt = 14 + linhas * cel
@@ -383,7 +383,7 @@ def fig_quadrante() -> str:
 
 
 def fig_regua() -> str:
-    W, Hh, ml, mr = 940, 360, 40, 40
+    W, Hh, ml, mr = 940, 326, 40, 40
     a, b = math.log10(0.005), math.log10(0.8)
     sx = lambda v: ml + (math.log10(v) - a) / (b - a) * (W - ml - mr)
     base_y = 170
@@ -418,7 +418,7 @@ def fig_regua() -> str:
     # clientes reais
     cl = D.get("clientes", {}).get("lista", [])
     pos = [("C1", 0, "cupom (E1-B)", COR["sold"]), ("C2", 1, "só desafio", COR["vs"]), ("C3", 2, "silêncio: anual parado", COR["risco"])]
-    ys = {1: 236, 0: 270, 2: 302}
+    ys = {1: 224, 0: 252, 2: 280}
     for nome, i, papel, cor in pos:
         if i >= len(cl):
             continue
@@ -436,40 +436,8 @@ def fig_regua() -> str:
                svg)
 
 
-def fig_loop() -> str:
-    W, Hh = 940, 345
-    nseg = V("segmentos.n_segmentos") or 0
-    nfas = len(V("plano_s10.segmentos.fases.ordem") or [])
-    ntr = len(V("genai.pregeracao.guardrails_final") or {})
-    nos = [("modelo", 120, 95, "1 · Modelo", "score + top-3 fatores", "ordena e diz QUANDO"),
-           ("seg", 470, 52, "2 · Segmento × fase", f"{nseg} segmentos × {nfas} fases", "diz ONDE mora o risco"),
-           ("brief", 820, 95, "3 · Briefing", "gancho, tom, o que não dizer", "vira o prompt"),
-           ("msg", 690, 272, "4 · Mensagem", f"GenAI + {ntr} travas + revisão", "e-mail, push, WhatsApp, CS"),
-           ("leit", 250, 272, "5 · Leitura", "holdout e E1 por segmento", "sinal, não decisão")]
-    pos = {k: (x, y) for k, x, y, *_ in nos}
-    g = []
-    caminho = "M120 95 C 260 30, 330 44, 470 52 C 610 60, 700 50, 820 95 C 900 150, 800 250, 690 272 C 560 306, 380 306, 250 272 C 120 245, 60 170, 120 95 Z"
-    g.append(f'<path id="lp" d="{caminho}" fill="none" stroke="#CFE9DF" stroke-width="16" stroke-linecap="round"/>')
-    g.append(f'<path class="draw" d="{caminho}" fill="none" stroke="{COR["vital"]}" stroke-width="3" stroke-dasharray="1 0"/>')
-    g.append(f'<path d="M300 232 C 450 192, 640 176, 790 137" fill="none" stroke="{COR["valor"]}" stroke-width="2.4" stroke-dasharray="6 5" class="fade" style="--d:1600ms"/>')
-    g.append(f'<text x="430" y="226" class="axs fade" style="--d:1700ms" fill="{COR["valor"]}">volta ao briefing: troca o gancho que não move</text>')
-    for txt, x, y, anc in [("contexto do cliente", 215, 30, "middle"), ("gancho e tom", 650, 40, "middle"), ("prompt", 884, 190, "start"),
-                           ("envio e desfecho", 470, 334, "middle"), ("recalibra o score", 150, 186, "start")]:
-        g.append(f'<text x="{x}" y="{y}" text-anchor="{anc}" class="axs fade" style="--d:1200ms">{txt}</text>')
-    g.append(f'<circle r="9" fill="{COR["pulso"]}" class="runner"><animateMotion dur="9s" repeatCount="indefinite" rotate="auto"><mpath href="#lp"/></animateMotion></circle>')
-    for k, x, y, t1, t2, t3 in nos:
-        g.append(f'<g class="node"><rect x="{x - 112}" y="{y - 40}" width="224" height="82" rx="14" fill="#fff" stroke="{COR["ink"]}" stroke-width="1.6"/>'
-                 f'<text x="{x}" y="{y - 14}" text-anchor="middle" class="nt">{t1}</text>'
-                 f'<text x="{x}" y="{y + 8}" text-anchor="middle" class="ns">{t2}</text>'
-                 f'<text x="{x}" y="{y + 28}" text-anchor="middle" class="ns2">{t3}</text></g>')
-    svg = f'<svg viewBox="0 0 {W} {Hh}" role="img" aria-label="Ciclo modelo, segmento, briefing, mensagem e leitura">{"".join(g)}</svg>'
-    return fig(4, "O segmento fecha o circuito: entra como contexto do prompt e volta como leitura do modelo e do briefing",
-               "o ponto coral faz o caminho de um cliente; a seta tracejada é a correção do briefing a cada leitura.",
-               svg)
-
-
 def fig_poder() -> str:
-    W, Hh, ml, mr, mt, mb = 940, 310, 70, 30, 20, 56
+    W, Hh, ml, mr, mt, mb = 940, 282, 70, 30, 16, 54
     x0, x1 = 1, 8
     sx = lambda v: ml + (v - x0) / (x1 - x0) * (W - ml - mr)
     sy = lambda v: Hh - mb - (v - 0.5) / 0.5 * (Hh - mt - mb)
@@ -477,13 +445,13 @@ def fig_poder() -> str:
     for v in [0.5, 0.6, 0.7, 0.8, 0.9, 1.0]:
         g.append(f'<line x1="{ml}" x2="{W - mr}" y1="{sy(v)}" y2="{sy(v)}" stroke="{"#9AA6AF" if v == 0.8 else "#E4E9E6"}" stroke-width="{1.6 if v == 0.8 else 1}" {"stroke-dasharray=" + chr(34) + "6 4" + chr(34) if v == 0.8 else ""}/>'
                  f'<text x="{ml - 10}" y="{sy(v) + 5}" text-anchor="end" class="ax">{fnum(v * 100)}%</text>')
-    g.append(f'<text x="{W - mr - 4}" y="{sy(0.8) - 8}" text-anchor="end" class="axs">80%: chance mínima de adotar quando o efeito existe</text>')
+    g.append(f'<text x="{sx(2.6)}" y="{sy(0.8) - 8}" class="axs">80%: mínimo para concluir</text>')
     for c in range(1, 9):
         g.append(f'<text x="{sx(c)}" y="{Hh - mb + 24}" text-anchor="middle" class="ax">{c}</text>')
     g.append(f'<text x="{(ml + W - mr) / 2}" y="{Hh - 12}" text-anchor="middle" class="axt">Ciclos de 60 dias acumulados no teste</text>')
     g.append(f'<text transform="translate(18 {(mt + Hh - mb) / 2}) rotate(-90)" text-anchor="middle" class="axt">P(adotar | efeito de interesse)</text>')
     series = [("e1", "E1", "cupom × desafio (mensal acima de t*)", COR["sold"]), ("e2", "E2", "WhatsApp × só e-mail", COR["valor"]),
-              ("e3", "E3", "ligação do CS × só e-mail", COR["risco"]), ("holdout", "H", "holdout: política × nada", COR["ink"])]
+              ("e3", "E3", "ligação do CS × só e-mail", COR["risco"]), ("e5", "E5", "conteúdo por segmento", COR["vs"]), ("holdout", "H", "holdout: política × nada", COR["ink"])]
     leg = []
     for j, (e, tag, nome, cor) in enumerate(series):
         pc = OPT(f"experimentos_v2.{e}.por_ciclo") or []
@@ -498,9 +466,10 @@ def fig_poder() -> str:
         else:
             vv = pad or 0
         if cc:
-            dy = {"e1": 26, "e2": 26, "e3": 24, "holdout": -12}[e]
+            dy = {"e1": 26, "e2": 26, "e3": 24, "e5": -14, "holdout": -12}[e]
+            dx = {"e5": 26}.get(e, 0)
             g.append(f'<g class="pin" style="--d:{1300 + j * 300}ms"><circle cx="{sx(cc)}" cy="{sy(vv)}" r="8" fill="{cor}"/>'
-                     f'<text x="{sx(cc)}" y="{sy(vv) + dy}" text-anchor="middle" class="pl" fill="{cor}">{tag}</text></g>')
+                     f'<text x="{sx(cc) + dx}" y="{sy(vv) + dy}" text-anchor="middle" class="pl" fill="{cor}">{tag}</text></g>')
         ciclos = RN(f"experimentos_v2.{e}.ciclos_para_concluir")
         leg.append(f'<li><i style="background:{cor}"></i><div><b>{tag}</b><br><span>{ciclos} ciclo(s) · semana {RW(f"experimentos_v2.{e}.semana_conclusao")} · P(adotar) {RP(f"experimentos_v2.{e}.p_adotar_na_conclusao", 0)}</span></div></li>')
     svg = f'<svg viewBox="0 0 {W} {Hh}" role="img" aria-label="Probabilidade de concluir cada teste por ciclo">{"".join(g)}</svg>'
@@ -559,7 +528,7 @@ def s1():
     tiles = [
         (RN("threshold.cobertura.clientes_ciclo"), "clientes por ciclo recebem o desafio grátis", f"{RP('threshold.cobertura.pct_ativos')} dos ativos"),
         (RN("threshold.cupom.clientes_ciclo"), f"acima de t* = {RD('threshold.cupom.t_operacional')} entram no teste do cupom", f"{RN(r + '.cupons')} recebem o cupom (E1, 50/50)"),
-        (RN("politica_v2.quem_fica_de_fora.nao_perturbe_P2_parado"), "anuais parados ficam em silêncio", "o contato faz esse grupo sair mais"),
+        (RN("politica_v2.silencio.canonico"), "anuais parados ficam em silêncio", "o contato faz esse grupo sair mais"),
         (RB("roi_v2.regime.lucro_mes_brl", True), "de lucro econômico por mês em regime", f"ROI de {RX('roi_v2.regime.roi_lucro_sobre_custo_total')}"),
         (RB("roi_v2.ciclo.custo_por_retido_caixa_brl", False, 2), "de custo de caixa por retido", f"CAC: {RB('roi_v2.sensibilidade_v2.kpi_cac_base')}"),
     ]
@@ -568,7 +537,7 @@ def s1():
 <div class="tiles">{th}</div>
 <div class="grid2">
  <div class="box ask"><h3>O que o Conselho aprova (Board Deck, slide 4)</h3>
-  <p>Operar a política por <b>10 semanas</b> com reserva de até {RB("roi_v2.orcamento.reservado_mes_brl")} por mês ({RP("roi_v2.orcamento.fracao_reservada_mes")} do CRM; custo esperado {RB("roi_v2.orcamento.esperado_mes_brl")}, com IA), <b>holdout permanente de 10%</b> e <b>silêncio deliberado</b> para o anual parado. Semana 10: só gate de segurança; 1ª leitura de valor na semana {RW("experimentos_v2.holdout.semana_conclusao")}.</p></div>
+  <p><b>10 semanas</b> com reserva de até {RB("roi_v2.orcamento.reservado_mes_brl")}/mês ({RP("roi_v2.orcamento.fracao_reservada_mes")} do CRM; esperado {RB("roi_v2.orcamento.esperado_mes_brl")}, com IA), <b>holdout de 10%</b> e <b>silêncio</b> para o anual parado. Semana 10: gate de segurança; valor na semana {RW("experimentos_v2.holdout.semana_conclusao")}.</p></div>
  <div class="box honest"><h3>Onde está o valor, sem exagero</h3>
   <p>A <b>regra econômica</b> evita {der(lambda v: -v, ["politica_v2.comparacao.carteira.ingenua_menos_so_estrato_brl"], lambda v: brl_txt(v, True))} por ciclo contra cupom para todo o mensal. O <b>score</b> soma {RB("politica_v2.onde_o_modelo_paga.cupom.delta_brl", False)} por ciclo (IC90 {RIC("politica_v2.onde_o_modelo_paga.cupom.ic90", "brl")}: pode ser zero) e vale até {RB("politica_v2.onde_o_modelo_paga.canal_escasso.delta_brl", True)} se o E2 ou o E3 provarem efeito. Devolve {RP("roi_v2.dimensionamento.pct_churn_devolvido_60d")} do churn da janela: alavanca, não solução.</p></div>
 </div>
@@ -625,9 +594,9 @@ def s2():
 <div class="box crit"><h3>Critério de valor (declarado)</h3>
 <p><b>Valor em risco</b> = soma, cliente a cliente, de <i>risco previsto × valor de reter</i>; valor de reter = φ {H()} × LTV de 12 meses líquido de taxa e custo de servir ({RB("threshold.valor_reter.P1_mix_brl", False, 2)} no mensal, {RB("threshold.valor_reter.P2_mix_brl", False, 2)} no anual). <b>Risco alto</b> = faixa alta do modelo (lift ≥ {RD("segmentos.regras.faixa_alto_lift")}); <b>valor alto</b> = acima da média por segmento. Idade e gênero não entram.</p></div>
 {fig_quadrante()}
-<p class="note"><b>Decisão por célula</b> (cada segmento tem o seu cartão na seção 3): {" · ".join(f"{chip(k)} {v[0]}" for k, v in QUAD.items() if k != "A validar")}. O <b>R</b> (renovação desligada, {der(lambda a, b, c: a + b + c, ['politica_v2.carteira.resumo.por_fila_acao.R | contatar', 'politica_v2.carteira.resumo.por_fila_acao.R | deixar ir', 'politica_v2.carteira.resumo.por_fila_acao.R | holdout'], fnum)} pagantes) fica fora da matriz: {chip("A validar")} pelo E4.</p>
 
-<p class="note">Públicos: <b>P1</b> mensal ativo; <b>P2</b> anual com renovação ligada; <b>parado</b> = anual sem treino há 2 meses; <b>R</b> = renovação já desligada. A oferta segue o público porque foi ele que reagiu diferente em agosto: desafio −{RPP("campanha.mensal_desafio.efeito")} no mensal, −{RPP("campanha.anual_ligado_ativo_desafio.efeito")} no anual ativo e <b>+{RPP("campanha.anual_ligado_parado_qualquer.efeito")}</b> no anual parado.</p>
+
+<p class="note">Públicos: <b>P1</b> mensal ativo; <b>P2</b> anual com renovação ligada; <b>parado</b> = anual sem treino há 2 meses; <b>R</b> = renovação já desligada ({der(lambda a, b, c: a + b + c, ['politica_v2.carteira.resumo.por_fila_acao.R | contatar', 'politica_v2.carteira.resumo.por_fila_acao.R | deixar ir', 'politica_v2.carteira.resumo.por_fila_acao.R | holdout'], fnum)}; fora da matriz, {chip("A validar")} pelo E4). A oferta segue o público porque foi ele que reagiu diferente em agosto: desafio −{RPP("campanha.mensal_desafio.efeito")} no mensal, −{RPP("campanha.anual_ligado_ativo_desafio.efeito")} no anual ativo e <b>+{RPP("campanha.anual_ligado_parado_qualquer.efeito")}</b> no anual parado.</p>
 <p class="note"><b>Tempo de casa, o segundo eixo (muda o tom, nunca o incentivo):</b> {" · ".join(fases)}</p>"""
     secao("s2", "2", "Quem é alvo", "QUEM É ALVO",
           f"A faixa alta de risco reúne {RP(fa + '.pct_base', 0)} da base e {RP(fa + '.pct_valor_em_risco')} do valor em risco; o resto está espalhado, então a ação barata cobre quase todos",
@@ -695,6 +664,21 @@ def gancho(sid: str) -> str:
     return RT(SK(sid, "gancho"))
 
 
+def resultado_driver(sid: str) -> str:
+    b = f"drivers.por_segmento.{sid}"
+    if OPT(b + ".veredito") is None:
+        return ""
+    ver = V(b + ".veredito")
+    if sid == "corrida_prova":
+        num = f"razão de chances {RD(b + '.odds_ratio_ajustado')} {RIC(b + '.odds_ratio_ic', 'num', 2)}"
+    else:
+        num = f"DiD {_fmt(b + '.efeito_pp', lambda v: ('+' if v > 0 else '') + fnum(v, 1) + ' p.p.')} {RIC(b + '.ic_pp', 'num', 1)}"
+    leitura = {"refuta": "a hipótese cai; o gancho de novidade segue só como teste no E5",
+               "inconclusivo": "segue [H]; o E5 lê o gancho"}.get(ver, "")
+    cls = "res-ref" if ver == "refuta" else "res-inc"
+    return f"<dt>Testado</dt><dd><span class='{cls}'>{esc(ver)}</span> · {num} (correlacional): {esc(leitura)}</dd>"
+
+
 def card(sid: str) -> str:
     q = quadrante_de(sid)
     af, met, ref = DRIVERS[sid]
@@ -702,12 +686,13 @@ def card(sid: str) -> str:
     p = f"plano_s10.segmentos.por_id.{sid}"
     fora = f"holdout {RN(p + '.holdout')}"
     if (V(SK(sid, "nao_perturbe")) or 0) > 0:
-        fora += f" · silêncio {RN(SK(sid, 'nao_perturbe'))} (anual parado)"
+        fora += (f" · silêncio: os {RN('politica_v2.silencio.canonico')} anuais parados do ciclo" if sid == "pausa"
+                 else " · anuais parados do segmento entram no silêncio")
     extra = ""
     if sid == "perdendo":
         o = "politica_v2.oferta_pausa_lesao"
         extra = (f'<div class="opt">{H()} Caso lesão: pausa de até 60 dias, não testada; paga se ≥ {RP(o + ".retorno_break_even", 0)} de quem sairia voltar. '
-                 f'Só por consentimento, nunca citada na mensagem, fora do ROI.</div>')
+                 f'Lesão não está no score: só a pedido e com consentimento, nunca na mensagem, fora do ROI.</div>')
     oferta = ("nenhuma (silêncio)" if sid == "pausa" else f"{gancho(sid)} Reforço: {canal}.")
     return f"""
 <article class="card c-{QUAD[q][2]}" id="seg-{sid}">
@@ -716,9 +701,9 @@ def card(sid: str) -> str:
  <dl>
   <dt>Driver</dt><dd>{H()} {af}</dd>
   <dt>Métrica</dt><dd>{met}</dd>
-  <dt>Refuta se</dt><dd>{ref}</dd>
+  <dt>Refuta se</dt><dd>{ref}</dd>{resultado_driver(sid)}
   <dt>Conteúdo</dt><dd>{oferta} <i>Ex.: {ex}</i></dd>
-  <dt>Fora · KPI</dt><dd>{fora} · KPI: {kpi}</dd>
+  <dt>Fora · KPI</dt><dd>{fora} · KPI: {kpi}; saída 60 d tratado × holdout</dd>
  </dl>{extra}
 </article>"""
 
@@ -730,10 +715,10 @@ def s3():
 <div class="box rule"><h3>A regra: o incentivo segue o público e o score; o conteúdo segue o segmento</h3>
 <ul>
  <li><b>Incentivo (igual para todo segmento):</b> P1 e P2 ativos acima do break-even ({RP("threshold.cobertura.p_star_P1")} no mensal, {RP("threshold.cobertura.p_star_P2")} no anual) recebem o desafio do mês, uma vez a cada 60 dias; no mensal acima de t* = {RD("threshold.cupom.t_operacional")}, o E1 sorteia cupom × desafio; o topo {RN("threshold.canais.cs.n")} entra no E3 (CS) e os {RN("threshold.canais.whatsapp.n")} seguintes no E2 (WhatsApp). </li>
- <li><b>KPI comum a todos:</b> saída em 60 dias, tratado × holdout do segmento (sinal, não decisão); cada cartão traz o KPI próprio do driver.</li>
- <li><b>Conteúdo (muda por segmento):</b> o gancho do desafio, o tom e o reforço de canal (formato e momento do push ou do e-mail, dentro de {RN("politica_v2.carteira.resumo.push_max_por_cliente")} push por semana). Essa personalização é uma hipótese {H()} e é <b>testada</b>: o E5 compara o desafio com o gancho do segmento contra o desafio padrão (desenho na seção 6).</li>
+ <li><b>Conteúdo (muda por segmento):</b> o gancho do desafio, o tom e o reforço de canal (formato e momento do push ou do e-mail, dentro de {RN("politica_v2.carteira.resumo.push_max_por_cliente")} push por semana). Essa personalização é uma hipótese {H()} e é <b>testada no E5</b>: {RT("experimentos_v2.e5.bracos.B")} × {RT("experimentos_v2.e5.bracos.A")}, em {RT("experimentos_v2.e5.populacao")}; decide na semana {RW("experimentos_v2.e5.semana_conclusao")} pela adesão, com a saída como guarda.</li>
+ <li><b>Oferta anual excluída, com evidência (sem E6):</b> o mês grátis no anual ativo mudou a saída em {RPP("threshold.oferta_anual.efeito_cupom_anual_ativo_pp", 1, True) if False else _fmt("threshold.oferta_anual.efeito_cupom_anual_ativo_pp", lambda v: ("+" if v > 0 else "") + fnum(v, 1) + " p.p.")} {RIC("threshold.oferta_anual.ic_pp", "num", 1)} contra {_fmt("threshold.oferta_anual.efeito_desafio_anual_ativo_pp", lambda v: fnum(v, 1) + " p.p.")} do desafio; no topo do anual renderia {RB("threshold.oferta_anual.topo_P2_mesmo_percentil.lucro_sobre_desafio_brl", True)} por ciclo contra o desafio.</li>
 </ul></div>
-<p class="note">Mensagens ilustrativas; a real é escrita pela IA com os números da pessoa (seção 5). Incentivo de cada cartão: o da regra acima.</p>
+<p class="note">Mensagens ilustrativas; a real é escrita pela IA com os números da pessoa (seção 5). Três drivers já foram testados nos cortes de fev a jun ({RT("drivers.natureza")}): Estúdio <b>{RT("drivers.resumo.estudio")}</b>, Ciclista e Corredor de prova <b>inconclusivos</b>; os demais seguem {H()} até o E1 e o E5.</p>
 <div class="cards">{cards}
 <article class="card c-q-validar" id="seg-R">
  <header><h3>R · renovação desligada</h3>{chip('A validar')}</header>
@@ -773,10 +758,11 @@ def s4():
 <div class="quote"><span class="ql2">A frase do trade-off (do grupo)</span>{RT("threshold.frase_precisao_recall")}</div>
 <table class="t"><thead><tr><th>Corte (um ciclo, fora do holdout)</th><th class='r'>Clientes</th><th class='r'>Precisão</th><th class='r'>Recall</th><th class='r'>Perda por FN<br>(líquida)</th><th class='r'>Lucro<br>esperado</th></tr></thead><tbody>{"".join(rows)}</tbody></table>
 <ul class="tight note">
+ <li><b>Precisão do cupom</b> (manchete canônica): {RP("validacao.precisao_cupom.manchete")} {RIC("validacao.precisao_cupom.manchete_ic")} na média das três dobras fora do tempo; {RP("validacao.precisao_cupom.dobra_01_08_controle")} na dobra 01/08 (controle); {RP("validacao.precisao_cupom.esperada_carteira_30_09")} esperada na carteira de 30/09 (é a meta do KPI); break-even {RP("validacao.precisao_cupom.break_even")}.</li>
  <li><b>Perda por FN</b> = N × churn × (1 − recall) × LTV (Aula 7) × uplift × φ: só o que o contato teria salvo. WhatsApp e CS não têm lucro esperado: nunca testados, entram com efeito zero.</li>
  <li><b>Matriz de confusão em R$ no t*</b>: acerto {RB(m + ".vp.brl_total", True)}, falso positivo {RB(m + ".fp.brl_total", True)} ({RB(m + ".fp.brl_por_cliente", False, 2)} por pessoa), falso negativo {RB(m + ".fn.brl_total", True)} (ainda recebe o desafio), verdadeiro negativo {RB(m + ".vn.brl_total", True)}; soma {RB(m + ".soma_brl", True)} por ciclo. Detalhe no Model Card e no Excel (aba Cortes).</li>
  <li><b>Payoff</b>: Laplace escolhe {RD(pc + ".laplace.escolha")}, minimax regret {RD(pc + ".minimax_regret.escolha")}, Maximax {RD(pc + ".maximax.escolha")}, Maximin {RD(pc + ".maximin.escolha")}; com “sem cupom” na mesa, o Maximin escolhe {RT("payoff.com_sem_cupom.escolha.maximin")}: por isso o cupom entra como teste (E1). Matriz no Excel (aba Payoff) e no Board Deck.</li>
-<li><b>O silêncio também é um corte.</b> O anual parado tem o mesmo risco do anual ativo e reage ao contrário: qualquer mensagem levou a saída de {RP(pq + ".p_c")} para {RP(pq + ".p_t")} ({RPP(pq + ".efeito", 1, True)}). Calar os {RN("politica_v2.quem_fica_de_fora.nao_perturbe_P2_parado")} evita cerca de {RB("politica.dano_evitado.dano_evitado_brl", True)} de dano. </li>
+<li><b>O silêncio também é um corte.</b> O anual parado tem o mesmo risco do anual ativo e reage ao contrário: qualquer mensagem levou a saída de {RP(pq + ".p_c")} para {RP(pq + ".p_t")} ({RPP(pq + ".efeito", 1, True)}). Calar os {RN("politica_v2.silencio.canonico")} do ciclo (mais {RN("politica_v2.silencio.no_holdout")} no holdout) evita cerca de {RB("politica.dano_evitado.dano_evitado_brl", True)} de dano. </li>
 </ul>"""
     secao("s4", "4", "Um score, três cortes", "UM SCORE, TRÊS CORTES E O SILÊNCIO",
           f"Um score, três cortes: cobre onde errar custa {RB('threshold.cobertura.custo_falso_positivo_brl', False, 2)}, filtra o cupom onde o erro queima {RB('threshold.cupom.custo_falso_positivo_brl', False, 2)}, cala quem o contato acorda",
@@ -785,24 +771,35 @@ def s4():
                           "notebooks 17 e 18", "Excel: abas Cortes e Payoff"))
 
 
-# Exemplo real de prompt + mensagem que USA o gancho do segmento: virá do núcleo (lote corrigido).
-EXEMPLO_MSG = None   # ex.: "genai.exemplo_plano" quando o núcleo publicar
+# Exemplo real: mensagem do lote v2 (regerado pelo guardrail do gancho, decisão 112) para o cliente-fio C1.
+MSGS_V2 = REPO / "outputs" / "cache" / "mensagens_30_09_v2.parquet"
+
+
+def exemplo_real() -> str:
+    c = "clientes.lista[0]"
+    uid = V(c + ".user_id")
+    try:
+        import pandas as pd
+        m = pd.read_parquet(MSGS_V2)
+        r = m[(m.user_id == uid) & (m.canal == "email") & (m.versao == "principal")].iloc[0]
+    except Exception:
+        chave = f"{MSGS_V2.name} (mensagem de {uid})"
+        if chave not in FALTANTES:
+            FALTANTES.append(chave)
+        return _miss(chave)
+    texto = esc(r["texto"]).replace("\n\n", "</p><p>")
+    cab = (f'<p class="note"><b>C1</b> <code>{RT(c + ".user_id")}</code> · {RT(c + ".segmento")} · {RT(c + ".fase")} · score {RD(c + ".score")} · oferta {esc(r["oferta"])} (E1-B). '
+           f'Gancho do segmento: <i>{RT(SK("companhia", "gancho"))}</i></p>')
+    return (cab + f'<div class="mail"><div class="mail-h"><span class="lab">Assunto</span> {esc(r["assunto"])}</div>'
+            f'<div class="mail-b"><p>{texto}</p></div><div class="mail-cta">{esc(r["cta"])}</div></div>'
+            f'<p class="note">Lote v2 de 30/09 (<code>{MSGS_V2.name}</code>), regerado quando a trava do gancho falhava ({RN("genai_v2.regeracao_gancho.n_refeitas")} refeitas). '
+            f'O texto convida a chamar a turma, sem citar risco, segmento ou score.</p>')
 
 
 def s5():
-    g = "genai.pregeracao"
+    g = "genai_v2"
     gf = V(g + ".guardrails_final") or {}
-    if EXEMPLO_MSG and OPT(EXEMPLO_MSG) is not None:
-        ex = EXEMPLO_MSG
-        texto = esc(V(ex + ".texto") or "").replace("\n\n", "</p><p>")
-        exemplo = (f'<div class="mail"><div class="mail-h"><span class="lab">Assunto</span> {RT(ex + ".assunto")}</div>'
-                   f'<div class="mail-b"><p>{texto}</p></div><div class="mail-cta">{RT(ex + ".cta")}</div></div>')
-    else:
-        chave = "genai.(exemplo com o gancho do segmento, lote corrigido)"
-        if chave not in FALTANTES:
-            FALTANTES.append(chave)
-        exemplo = (f'<div class="mail pend"><div class="mail-b"><p>{_miss(chave)}</p><p class="note">O exemplo anterior (cliente C2, Estúdio) foi retirado: a mensagem não usava o gancho do segmento. '
-                   f'Entra aqui uma mensagem do lote corrigido que use o gancho e o tom do segmento.</p></div></div>')
+    exemplo = exemplo_real()
     prompt = """persona, plano, canal, oferta  ← regra (seção 4)
 fatos_do_treino                 ← dados reais
 contexto_do_modelo {
@@ -816,21 +813,20 @@ saúde, lesão, "cancelar", culpa"""
     corpo = f"""
 <div class="grid2 prompt">
  <div><h4>Estrutura do prompt (segmento + score + variáveis)</h4><pre class="mono">{esc(prompt)}</pre></div>
- <div><h4>Exemplo real</h4>{exemplo}</div>
+ <div><h4>Exemplo real (prompt → mensagem)</h4>{exemplo}</div>
 </div>
-<p class="note"><b>Travas e custo:</b> {sum(1 for v in gf.values() if v == 1.0)} de {len(gf)} travas determinísticas em 100% no lote final; {RP(g + '.aprovacao_1a')} aprovadas na 1ª tentativa; {RP(g + '.revisar_humano')} para revisão humana. Custo de IA: {RB("genai.custo.por_mil_brl", False, 2)} por mil mensagens; a linha de IA no ROI é {RB("roi_v2.regime.custos_caixa_mes_brl.ia")} por mês (tokens + infraestrutura + reserva; detalhe no Excel). Lacuna: o texto da IA ainda não foi comparado ao template em retenção.</p>
-{fig_loop()}
+<p class="note"><b>Travas e custo:</b> {sum(1 for v in gf.values() if v == 1.0)} de {len(gf)} travas em 100% no lote v2, inclusive a do <b>gancho do segmento</b>; {RP(g + '.taxa_template')} caíram no texto seguro (template); revisão humana planejada de {RP("roi_v2.payback_projeto.premissas.fracao_mensagens_revisadas")} das mensagens. Custo: {RB(g + ".custo_por_mil_brl", False, 2)} por mil mensagens; linha de IA no ROI de {RB("roi_v2.regime.custos_caixa_mes_brl.ia")} por mês (detalhe no Excel). O efeito do texto contra o template é medido no E5.</p>
 <div class="box loop"><h3>Como o segmento retroalimenta o modelo (e não o substitui)</h3>
 <ul>
- <li><b>Lê o score:</b> explica {RP("segmentos.alinhamento.eta2_score.P1.segmento_11", 0)} da variação do score no mensal e ordena sozinho com AUC de {RD("segmentos.alinhamento.auc_oot.segmento_11.auc", 3)}, contra {RD("segmentos.alinhamento.auc_oot.lightgbm.auc", 3)} do modelo: o segmento diz <i>onde</i>; o modelo, <i>quem</i> e <i>quando</i>.</li>
+ <li><b>Lê o score:</b> explica {RP("segmentos.alinhamento.eta2_score.P1.segmento_11", 0)} da variação do score no mensal (AUC sozinho {RD("segmentos.alinhamento.auc_oot.segmento_11.auc", 3)} contra {RD("segmentos.alinhamento.auc_oot.lightgbm.auc", 3)} do modelo): diz <i>onde</i>; o modelo diz <i>quem</i> e <i>quando</i>.</li>
  <li><b>Decide o que fica fora do score:</b> o esporte no modelo mudou o AUC em {RD("segmentos.esporte_no_modelo.dif_auc", 3)} (IC {RIC("segmentos.esporte_no_modelo.dif_auc_ic", "num", 3)}): vive no briefing.</li>
  <li><b>Aponta o ponto cego:</b> calendário {RP("validacao.shap_agrupado.participacao.carteira_30_09.calendário", 0)} do SHAP, comportamento {RP("validacao.shap_agrupado.participacao.carteira_30_09.comportamento", 0)}: o Veterano estável escapa do topo e ganha gancho próprio.</li>
- <li><b>Fecha o ciclo:</b> a partir da semana {RW("experimentos_v2.holdout.semana_conclusao")}, o gancho cujo tratado não sai menos que o holdout é trocado no briefing; viés de calibração acima do gatilho volta ao modelo (seção 8).</li>
+ <li><b>Fecha o ciclo:</b> na semana {RW("experimentos_v2.e5.semana_conclusao")}, o E5 e o holdout por segmento dizem que gancho fica; viés de calibração volta ao modelo (seção 8).</li>
 </ul></div>"""
     secao("s5", "5", "Mensagem e GenAI", "DO SEGMENTO AO PROMPT",
           "O segmento escreve o briefing; o score escolhe o momento e a oferta; a IA só redige, dentro de travas que ninguém desliga",
           "Modelo, segmento e texto ficam amarrados num prompt auditável: cada mensagem sabe por que foi escrita e o que não pode dizer. O custo é de centavos; o risco é de tom e de dado sensível, e é ali que estão os controles.",
-          corpo, 5, fonte("results.json → genai.pregeracao, genai.custo, roi_v2.regime, segmentos.alinhamento, segmentos.esporte_no_modelo, validacao.shap_agrupado",
+          corpo, 5, fonte("results.json → genai_v2 (guardrails_final, regeracao_gancho, custo), clientes.lista[0], roi_v2.regime, segmentos.alinhamento, segmentos.esporte_no_modelo, validacao.shap_agrupado",
                           "src/vitaliza/mensagens.py (montar_prompt, contexto_modelo, travas)"))
 
 
@@ -848,10 +844,11 @@ def s6():
     tab = (lin("e1", "E1 · cupom × desafio", "mensal acima de t*")
            + lin("e2", "E2 · WhatsApp", f"{RN('threshold.canais.whatsapp.n')} seguintes ao topo")
            + lin("e3", "E3 · ligação do CS", f"topo {RN('threshold.canais.cs.n')}") + lin("e4", "E4 · e-mail de religamento", "R ativo")
+           + lin("e5", "E5 · conteúdo por segmento", "texto da IA com gancho × template")
            + lin("holdout", "Holdout 10%", "política inteira × nada"))
     corpo = f"""
 <table class="t"><thead><tr><th>Teste</th><th class='r'>n por ciclo<br>(T × C)</th><th class='r'>Efeito<br>esperado</th><th class='r'>Break-<br>even</th><th class='r'>MDE<br>1 ciclo</th><th class='r'>Ciclos</th><th>Decide na<br>semana</th></tr></thead><tbody>{tab}</tbody></table>
-<p class="note">Gates por teste (adota/abandona, com o break-even de cada canal): Excel, aba KPIs e gates. Pré-registro: α = {RD(e + ".convencoes.alfa")}, poder {RP(e + ".convencoes.poder", 0)}; gate: {RT(e + ".convencoes.gate")}. O E3 tem efeito esperado abaixo do break-even: sem surpresa, o CS sai em um ciclo. O E4 não tem poder para o break-even e existe para medir o descadastro, isto é, a fadiga {H()}. O E5 (conteúdo por segmento) entra com o desenho do núcleo.</p>
+<p class="note">Gates por teste (adota/abandona, com o break-even de cada canal): Excel, aba KPIs e gates. Pré-registro: α = {RD(e + ".convencoes.alfa")}, poder {RP(e + ".convencoes.poder", 0)}; gate: {RT(e + ".convencoes.gate")}. <b>Por que IC80% nos testes e IC95% no holdout:</b> o IC80% unilateral aceita até {RP(e + ".e5.p_falsa_adocao_max", 0)} de adoção por engano quando o efeito é nulo, um risco barato de corrigir num canal; o holdout decide escalar a política inteira e por isso exige IC95% bilateral. O <b>E3</b> conclui com {RP(e + ".e3.p_adotar_na_conclusao", 0)} de chance no efeito de interesse, mas só {RP(e + ".e3.p_adotar_se_esperado_na_conclusao", 0)} no efeito esperado (abaixo do break-even): o mais provável é o CS sair em um ciclo. O E4 não tem poder para o break-even e mede o descadastro, isto é, a fadiga {H()}. O <b>E5</b> decide pela adesão em 14 dias (MDE {_fmt(e + ".e5.mde_pp_1_ciclo", lambda v: fnum(v, 1) + " p.p.")}), com a saída em 60 dias como guarda (MDE {_fmt(e + ".e5.mde_saida_pp_1_ciclo", lambda v: fnum(v, 1) + " p.p.")}).</p>
 {fig_poder()}
 <p class="note"><b>Regras do desenho:</b> sorteio por hash do ID com sal por teste (reprodutível); E1 balanceado dentro das células E2/E3 ({RN(e + ".e1.estratificacao.n_no_E3")} dos {RN(e + ".e1.estratificacao.n_total")} também estão no E3); reentrada: {RT(e + ".e1.reentrada")}; SRM conferido no dia do envio; futilidade: para se o limite superior do IC80% ficar abaixo do break-even.</p>"""
     secao("s6", "6", "Experimentos", "EXPERIMENTOS E APRENDIZADO",
@@ -860,12 +857,20 @@ def s6():
           corpo, 6, fonte("results.json → experimentos_v2 (convencoes, e1–e4, holdout, gates, cronograma)", "notebook 17_politica_v2", "Excel: aba KPIs e gates"))
 
 
+def pb_proj(cen):
+    k = f"roi_v2.payback_projeto.{cen}.payback_meses"
+    v = OPT(k)
+    if v is None:
+        return "não se paga<br><small>em 36 meses</small>"
+    return _span(f"mês {fnum(v)}", k)
+
+
 def s7():
     cen = "roi_v2.cenarios"
     def cl(campo, f):
         return "".join(f"<td class='r'>{f(f'{cen}.{c}.{campo}')}</td>" for c in ["pessimista", "base", "otimista"])
     kp = []
-    for i in range(8):
+    for i in range(len(V("roi_v2.kpis") or [])):
         b = f"roi_v2.kpis[{i}]"
         un = V(b + ".unidade") or ""
         def fm(campo, b=b, un=un):
@@ -888,8 +893,9 @@ def s7():
  <tr><td>ROI (lucro ÷ custo total, com IA e fadiga)</td>{cl("roi_lucro_sobre_custo_total", lambda k: RX(k, 2))}</tr>
  <tr><td>Custo de caixa por retido (CAC {RB("roi_v2.sensibilidade_v2.kpi_cac_base")})</td>{cl("custo_por_retido_caixa_brl", lambda k: RB(k, False, 2))}</tr>
  <tr><td>Payback do ciclo (sem implantação)</td>{cl("payback_ciclo_meses", lambda k: _fmt(k, lambda v: f"mês {fnum(v)}"))}</tr>
+ <tr><td>Payback do projeto (implantação + revisão humana + MLOps {H()})</td><td class='r'>{pb_proj("pessimista_com_custos")}</td><td class='r'>{pb_proj("com_implantacao_revisao_mlops")}</td><td class='r'>—</td></tr>
 </tbody></table>
-<p class="note">Só entra receita de quem ficou por causa do contato, líquida de taxa e custo de servir; conversão nunca é 100% (efeito relativo ao risco; resgate do cupom de {RP("threshold.cupom.resgate_r")}). Custos de IA (tokens + infraestrutura + reserva): {RB("roi_v2.ciclo.custos_caixa_brl.ia")} por ciclo, já no custo. Com a incerteza das premissas {H()}, o lucro é positivo em {RP("roi_v2.bootstrap.integrado.p_lucro_positivo", 0)} das simulações; a premissa que mais pesa é a persistência φ. Devolve {RP("roi_v2.dimensionamento.pct_churn_devolvido_60d")} do churn da janela.</p>
+<p class="note">Só entra receita de quem ficou por causa do contato, líquida de taxa e custo de servir; conversão nunca é 100% (efeito relativo ao risco; resgate do cupom de {RP("threshold.cupom.resgate_r")}). Custo por retido: {RB("roi_v2.ciclo.custo_por_retido_caixa_brl", False, 0)} só de caixa, {RB("roi_v2.ciclo.custo_por_retido_total_brl", False, 0)} com a fadiga {H()}; ambos abaixo do CAC. Sem implantação o projeto se paga no mês {RN("roi_v2.payback_projeto.sem_custos_extras.payback_meses")}; com implantação ({RB("roi_v2.payback_projeto.premissas.implantacao_brl", True)}), revisão humana e MLOps, no mês {RN("roi_v2.payback_projeto.com_implantacao_revisao_mlops.payback_meses")}. IA (tokens + infra + reserva): {RB("roi_v2.ciclo.custos_caixa_brl.ia")} por ciclo, já no custo. Com a incerteza das premissas {H()}, o lucro é positivo em {RP("roi_v2.bootstrap.integrado.p_lucro_positivo", 0)} das simulações; a premissa que mais pesa é a persistência φ. Devolve {RP("roi_v2.dimensionamento.pct_churn_devolvido_60d")} do churn da janela.</p>
 <h3 class="sub">KPIs com meta e gatilho</h3>
 <table class="t sm"><thead><tr><th>KPI</th><th class='r'>Meta</th><th class='r'>Gatilho</th><th>Se disparar</th></tr></thead><tbody>{"".join(kp)}</tbody></table>
 <div class="box ptr"><b>A conta inteira está no Excel</b> <code>Vitaliza_S10_Modelo_ROI.xlsx</code>: Capa (conta de 5 linhas), Premissas, Cortes, P&amp;L, Cenários, Payoff, KPIs e gates, Fluxo de caixa, Checks.</div>"""
@@ -899,24 +905,15 @@ def s7():
           corpo, 7, fonte("results.json → roi_v2.cenarios, roi_v2.kpis, roi_v2.bootstrap, roi_v2.ciclo, roi_v2.regime, roi_v2.dimensionamento", "src/vitaliza/roi.py (bloco v2)", "Excel: Vitaliza_S10_Modelo_ROI.xlsx"))
 
 
-# Base legal do uso de lesão como feature (LGPD art. 11): decisão do núcleo, chave a publicar.
-BASE_LEGAL = None   # ex.: "governanca.base_legal_lesao"
 
 
 def s8():
     cg = "validacao.calibracao.gatilho"
-    if BASE_LEGAL and OPT(BASE_LEGAL) is not None:
-        bl = RT(BASE_LEGAL)
-    else:
-        chave = "base legal do uso de lesão como feature (LGPD art. 11), decisão do núcleo"
-        if chave not in FALTANTES:
-            FALTANTES.append(chave)
-        bl = _miss(chave)
     corpo = f"""
 <div class="grid2">
  <div><h3>Dados pessoais e LGPD</h3>
  <table class="t sm"><tbody>
- <tr><td><b>Saúde é feature, nunca texto</b></td><td>Posts sobre lesão entram no score; ficam fora do prompt e uma trava barra termos de saúde ({RP("genai.pregeracao.guardrails_final.proibido_saude_lesao", 0)} no lote final). Base legal: {bl}</td></tr>
+ <tr><td><b>Saúde fora do score e do texto</b></td><td>{RT("validacao.custo_lgpd_sem_lesao.decisao")}: custa {_fmt("validacao.custo_lgpd_sem_lesao.dauc_v2_menos_v1_agregado", lambda v: fnum(v, 4))} de AUC {RIC("validacao.custo_lgpd_sem_lesao.dauc_ic", "num", 4)}, praticamente nada. Uma trava barra termos de saúde no texto ({RP("genai_v2.guardrails_final.proibido_saude_lesao", 0)}). A pausa por lesão só existe a pedido, com consentimento.</td></tr>
  <tr><td><b>Minimização</b></td><td>Prompt só com comportamento e fatos de treino; nenhum nome, e-mail ou ID.</td></tr>
  <tr><td><b>Idade e gênero</b></td><td>Fora do modelo, do gatilho e do valor.</td></tr>
  <tr><td><b>Opt-out</b></td><td>Descadastro em todo e-mail; pausa por lesão só com consentimento.</td></tr>
@@ -927,23 +924,21 @@ def s8():
  <div><h3>“O modelo é foto, não filme”</h3>
  <p>AUC agregado de {RD("validacao.agregado.lgbm.auc", 3)} {RIC("validacao.agregado.lgbm.auc_ic", "num", 3)} em três dobras fora do tempo: ordena bem e erra o nível quando a estação muda (viés de até {der(lambda v: v, [cg + ".vies_k_k1_max_observado_pp"], lambda v: "+" + fnum(v, 1) + " p.p.")} na troca de dobra). Por isso:</p>
  <ul class="tight"><li><b>recalibrar</b> quando |viés| &gt; {RD(cg + ".limiar_vies_pp", 0)} p.p. ou a taxa-base mudar &gt; {RD(cg + ".limiar_drift_pp", 0)} p.p. entre ciclos (Platt no último ciclo rotulado);</li>
- <li><b>cupom por percentil</b>: precisão do topo de {RP("validacao.cupom_dobras.agregado.precisao")} nas dobras contra break-even de {RP("validacao.cupom_dobras.agregado.break_even")}; abaixo dele por 2 ciclos, subir o percentil;</li>
+ <li><b>cupom por percentil</b>: precisão de {RP("validacao.precisao_cupom.manchete")} nas dobras contra break-even de {RP("validacao.precisao_cupom.break_even")}; abaixo dele por 2 ciclos, subir o percentil;</li>
  <li><b>re-treino trimestral</b> com o rótulo novo; adota o desafiante só se ganhar no lucro com IC.</li></ul></div>
 </div>
 <div class="box limits"><h3>Limites: o que este plano não afirma</h3>
 <ul class="cols2">
  <li>{H()} <b>Persistência φ</b> = {RD("threshold.valor_reter.phi", 1)}: a premissa que mais move o lucro.</li>
- <li>{H()} <b>Fadiga</b>: sem linha de base; o E4 e o descadastro a medem.</li>
- <li>{H()} <b>“p em nível”</b>: o efeito relativo vale para todo risco; o E1 confirma no topo.</li>
- <li>{H()} <b>Janela 51 × 60 dias</b> do efeito.</li>
- <li><b>Uplift por segmento</b> exploratório: a leitura por segmento é sinal.</li>
- <li><b>GenAI sem teste de efeito</b> contra o template.</li>
+ <li>{H()} <b>Fadiga</b> e <b>“p em nível”</b>: medidas pelo E4, pelo descadastro e pelo E1.</li>
+ <li>{H()} <b>Janela 51 × 60 dias</b> do efeito medido em agosto.</li>
+ <li><b>Drivers</b>: correlacionais; leitura por segmento é sinal.</li>
 </ul>
 <p class="note">Riscos de negócio e plano B: Board Deck, slide 6. Limitações técnicas: Model Card. Responsáveis: seção 9.</p></div>"""
     secao("s8", "8", "Governança e limites", "GOVERNANÇA, RISCOS E LIMITES",
           "Saúde entra no score e nunca no texto; toda decisão tem dono, registro e um gatilho para quando o modelo envelhecer",
           "Os controles que importam são três: o que o prompt pode ver, quem confere o que a IA escreveu e quando recalibrar. Estão em código, em trava ou em gatilho com número, não em boa vontade.",
-          corpo, 8, fonte("results.json → genai.pregeracao, validacao.agregado, validacao.calibracao.gatilho, validacao.cupom_dobras, threshold.valor_reter.phi",
+          corpo, 8, fonte("results.json → validacao.custo_lgpd_sem_lesao, genai_v2.guardrails_final, validacao.agregado, validacao.calibracao.gatilho, validacao.precisao_cupom, threshold.valor_reter.phi",
                           "notebook 18_validacao_v2; src/vitaliza/mensagens.py", "Model Card (trilha de Tecnologia)"))
 
 
@@ -979,8 +974,6 @@ def anexo():
           ("p* / t*", "break-even da cobertura / do cupom."),
           ("Holdout", "10% sorteados sem contato; régua da política."),
           ("MDE", "menor efeito detectável com o n disponível."),
-          ("Gate", "regra pré-registrada de adotar, abandonar ou continuar."),
-          ("SRM", "desvio da proporção sorteada entre braços."),
           ("Fadiga", "custo de incomodar por contato [H]; fora do caixa."),
           ("[H]", "hipótese ou premissa do grupo, ainda não medida.")]
     g = "".join(f"<dt>{esc(a)}</dt><dd>{esc(b)}</dd>" for a, b in gl)
@@ -991,7 +984,7 @@ def anexo():
 <dl class="gloss g2">{g}</dl>
 <div class="grid2"><div><p>Todo número é inserido pelo <code>build_plano.py</code> a partir de chaves do <code>outputs/results.json</code> (contrato em <code>docs/contrato_numeros_s10.md</code>); passe o mouse sobre um número para ver a chave. Chaves lidas: <b>{{N_USADAS}}</b>.</p>
 </div><div><h3>Chaves faltantes</h3>{falt}
-<h3>Documentos irmãos</h3><p>Board Deck (decisão, tese, riscos) · Excel de ROI (conta e checks) · Model Card (validação e erros) · App (score, prompt e mensagem ao vivo).</p></div></div>
+</div></div>
 </section>"""
 
 
@@ -1023,7 +1016,7 @@ main{margin-left:276px;padding:24px 28px 60px}
 .cv-eyebrow{margin-top:18px;font:600 14px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#7FE8C4}
 .cover h1{font:italic 800 44px/1.05 var(--sans);letter-spacing:-.02em;margin:10px 0 10px;max-width:880px}
 .cv-sub{font-size:18px;line-height:1.45;color:#C9D6DE;max-width:820px;margin:0}
-.cv-rota{width:100%;height:auto;max-height:120px;margin:10px 0 4px;overflow:visible}.cvt{font:600 15px var(--sans);fill:#DCE6EC}
+.cv-rota{width:100%;height:auto;max-height:96px;margin:8px 0 2px;overflow:visible}.cvt{font:600 15px var(--sans);fill:#DCE6EC}
 .cvm{opacity:0;transition:opacity .5s ease}.cvm.on{opacity:1}
 .cv-top{display:flex;justify-content:space-between;align-items:center;gap:20px}.cv-meta{font-size:15px;color:#C9D6DE;line-height:1.5;text-align:right}.cv-meta b{color:#fff}
 .cv-map{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 12px}
@@ -1032,11 +1025,11 @@ main{margin-left:276px;padding:24px 28px 60px}
 .cv-ver{font-size:15px;color:#A9B8C4;margin:0;line-height:1.5}.cv-ver code{background:#1B2E44;color:#DCE6EC}
 .cover .k{border-bottom-color:#4E6A84}
 /* folhas */
-.sheet{max-width:1060px;margin:0 auto 24px;background:var(--raised);border:1px solid var(--line);border-radius:22px;padding:40px 44px 24px;position:relative;box-shadow:0 1px 2px rgba(13,27,42,.04)}
+.sheet{max-width:1060px;margin:0 auto 16px;background:var(--raised);border:1px solid var(--line);border-radius:22px;padding:30px 40px 18px;position:relative;box-shadow:0 1px 2px rgba(13,27,42,.04)}
 .pg{position:absolute;top:22px;right:28px;font:600 14px/1 var(--sans);color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
 .eyebrow{font:600 14px/1.3 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--vs)}
-h2{font:700 27px/1.22 var(--sans);letter-spacing:-.012em;margin:8px 0 10px;max-width:960px}
-.edai{font-size:16px;line-height:1.5;color:var(--muted);margin:0 0 18px;max-width:880px;padding-left:16px;border-left:4px solid var(--vital)}
+h2{font:700 25px/1.2 var(--sans);letter-spacing:-.012em;margin:6px 0 8px;max-width:980px}
+.edai{font-size:16px;line-height:1.45;color:var(--muted);margin:0 0 12px;max-width:880px;padding-left:16px;border-left:4px solid var(--vital)}
 .edai b{color:var(--ink)}
 h3{font:700 18px/1.3 var(--sans);margin:16px 0 8px}h3.sub{font-size:19px;margin-top:22px}
 h4{font:700 16px/1.3 var(--sans);margin:0 0 8px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}h4 code{text-transform:none;letter-spacing:0}
@@ -1075,14 +1068,14 @@ table.t{width:100%;border-collapse:collapse;margin:8px 0 10px;font-size:14px;lin
 .q{display:inline-block;font:700 14px/1 var(--sans);letter-spacing:.04em;text-transform:uppercase;padding:6px 9px;border-radius:999px;white-space:nowrap}
 .q-priorizar{background:#FFE7A3;color:#6B4A00}.q-proteger{background:#FBD6CC;color:#8A2A0E}.q-manter{background:#CFF3E5;color:#00573E}.q-monitorar{background:#E6EAED;color:#3A4955}.q-naoacordar{background:#FFE2DC;color:#9A1F0B;border:1.5px dashed #FF5A47}.q-validar{background:#DDE4FB;color:#23379A}
 /* cartões */
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
-.card{border:1px solid var(--line);border-radius:14px;padding:12px 14px 10px;background:#fff;border-top:5px solid var(--neutro)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.card{border:1px solid var(--line);border-radius:14px;padding:10px 12px 8px;background:#fff;border-top:5px solid var(--neutro)}
 .card.c-q-priorizar{border-top-color:#E3A400}.card.c-q-proteger{border-top-color:var(--risco)}.card.c-q-manter{border-top-color:var(--ret)}.card.c-q-naoacordar{border-top-color:var(--pulso)}.card.c-q-validar{border-top-color:var(--valor)}
-.mail.pend{background:#FFF8E3;border-style:dashed}
+.mail.pend{background:#FFF8E3;border-style:dashed}.res-ref{font-weight:700;color:var(--risco)}.res-inc{font-weight:700;color:#6B4A00}
 .card header{display:flex;justify-content:space-between;align-items:center;gap:10px}.card h3{margin:0;font-size:17px}
 .card .who{font-size:15.5px;color:var(--muted);margin:8px 0 6px;line-height:1.45}
 .card .nums{font:600 14px/1.35 var(--sans);margin:4px 0 6px;color:var(--ink)}
-.card dl{display:grid;grid-template-columns:86px 1fr;gap:3px 10px;margin:0;font-size:14px;line-height:1.36}
+.card dl{display:grid;grid-template-columns:80px 1fr;gap:2px 8px;margin:0;font-size:14px;line-height:1.32}
 .card dt{font:700 14px/1.38 var(--sans);text-transform:uppercase;letter-spacing:.04em;color:var(--muted);padding-top:1px}
 .card dd{margin:0}
 .opt{margin-top:6px;font-size:14px;line-height:1.38;background:var(--solsoft);border-radius:10px;padding:6px 10px}
@@ -1136,7 +1129,7 @@ pre.mono .k{border-bottom-color:#4E6A84;color:#7FE8C4}
 .quote .k{border-bottom-color:#4E6A84}
 .warn{color:var(--risco);font-weight:600;font-size:14px}
 .gloss.g2{grid-template-columns:90px 1fr 90px 1fr}.gloss{display:grid;grid-template-columns:110px 1fr;gap:4px 12px;margin:0;font-size:14.5px;line-height:1.38}.gloss dt{font-weight:700}.gloss dd{margin:0;color:var(--muted)}
-.src{margin-top:16px;padding-top:10px;border-top:1px solid var(--line);font-size:14px;line-height:1.5;color:var(--muted)}.src b{color:var(--ink)}
+.src{margin-top:10px;padding-top:8px;line-height:1.35;border-top:1px solid var(--line);font-size:14px;line-height:1.5;color:var(--muted)}.src b{color:var(--ink)}
 /* animação: só com propósito, sempre função do rolar */
 .w{opacity:0;transform:scale(.3);transform-box:fill-box;transform-origin:center;transition:opacity .35s ease var(--d),transform .45s cubic-bezier(.16,1,.3,1) var(--d)}
 .fig.in .w{opacity:1;transform:none}
