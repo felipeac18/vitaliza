@@ -120,8 +120,15 @@ def vista(D):
         kpi("Payback do projeto", pl(pp["com_implantacao_revisao_mlops"]["payback_meses"], "mês", "meses") if pp["com_implantacao_revisao_mlops"]["payback_meses"] else "não se paga",
             f'com implantação, revisão humana e MLOps; sem esses custos, {pl(pp["sem_custos_extras"]["payback_meses"], "mês", "meses")}. O ciclo sozinho se paga em {pl(roi["payback_ciclo_meses"], "mês", "meses")}'),
         kpi("Custo por retido", brl(onda["custo_por_retido_caixa_brl"], 2), f'só caixa; com a fadiga, {brl(onda["custo_por_retido_total_brl"], 2)}. O CAC é {brl(next(k["gatilho"] for k in roi["kpis"] if k["kpi"].startswith("Custo por retido")))}: reter custa uma fração de adquirir'))
-    linhas = [[G.humanizar(x["kpi"]), _fmt_kpi(x["valor_esperado"], x["unidade"]), _fmt_kpi(x["meta"], x["unidade"]), _fmt_kpi(x["gatilho"], x["unidade"]), x["frequencia"], G.humanizar(x["gatilho_regra"])] for x in roi["kpis"]]
-    tab = tabela(["KPI", "Esperado", "Meta", "Gatilho", "Quando se lê", "O que fazer se cruzar o gatilho"], linhas, ["", "num", "num", "num", "", ""])
+    kr = roi.get("kpis_regra") or {}
+    def _meta(x):  # a meta para escalar, com o critério na dica
+        v = _fmt_kpi(x["meta"], x["unidade"])
+        c = x.get("criterio_meta")
+        return f'<abbr class="vz-ab" title="{c}">{v}</abbr>' if c else v
+    linhas = [[G.humanizar(x["kpi"]), _fmt_kpi(x["valor_esperado"], x["unidade"]), _meta(x), _fmt_kpi(x["gatilho"], x["unidade"]), x["frequencia"], G.humanizar(x["gatilho_regra"])] for x in roi["kpis"]]
+    tab = tabela(["KPI", "Esperado", "Meta para escalar", "Gatilho", "Quando se lê", "O que fazer se cruzar o gatilho"], linhas, ["", "num", "num", "num", "", ""]).replace('class="vz-t"', 'class="vz-t compacta"')
+    legenda_kpi = (f'<p class="vz-lead"><b>Esperado</b>: {kr.get("esperado", "valor do cenário base")}. <b>Meta</b>: {kr.get("meta", "alvo para escalar")} (o critério de cada linha está na dica, passe o mouse). '
+                   f'<b>Gatilho</b>: {kr.get("gatilho", "valor que dispara a ação")}.</p>')
     g2 = R.get("genai_v2")
     if g2:  # custo medido na pré-geração v2 (3 mil mensagens reais) projetado para as mensagens de um ciclo
         por_ciclo = ia["n_mensagens"] / 1000 * g2["custo_por_mil_brl"]
@@ -150,7 +157,7 @@ def vista(D):
                 + cartao("Três cenários, só a reversão muda", _cenarios(roi), "vz-bloco", rotulo="Cenários")
                 + cartao("Quanta incerteza cabe nessa conta", _incerteza(roi) + f'<div class="vz-lbl" style="margin-top:14px">O que mais move o lucro (premissa de baixo a alto)</div>{_tornado(roi)}',
                          "vz-bloco", rotulo="Incerteza e sensibilidade")
-                + cartao("KPIs com meta e gatilho", f'<div class="vz-scroll">{tab}</div>', "vz-bloco", rotulo="Como acompanhar")
+                + cartao("KPIs com meta e gatilho", legenda_kpi + f'<div class="vz-scroll">{tab}</div>', "vz-bloco", rotulo="Como acompanhar")
                 + cartao("Custo de IA e orçamento", ia_html + med, "vz-bloco", rotulo="Quanto custa o texto e o teto de gasto")
                 + fonte("Fonte: roi_v2.*, politica_v2.comparacao e genai.custo (notebook 17; docs/contrato_numeros_s10.md). Ciclo de 60 dias = a carteira inteira contatada uma vez, desfecho em 60 dias, valor em 12 meses; regime mensal = ciclo ÷ 2. "
                         "Ciclos seguidos não se somam [H]. [H] = hipótese declarada.")),

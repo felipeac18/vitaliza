@@ -68,7 +68,7 @@ def main():
                 pg.wait_for_selector("text=Modo demo", timeout=10000)
                 tempos["gerar (modo demo)"] = time.perf_counter() - t1
                 inteira(pg, out / "02_ficha_gerar_demo.png")
-            if nome in (ABAS[2], ABAS[3]):  # tabelas largas: a última coluna tem de aparecer sem rolagem horizontal
+            if nome in (ABAS[2], ABAS[3], ABAS[4]):  # tabelas largas: a última coluna tem de aparecer sem rolagem horizontal
                 larg = pg.evaluate("() => [...document.querySelectorAll('.vz-scroll')].map(e => [e.scrollWidth, e.clientWidth])")
                 tempos[f"rolagem horizontal em {nome}"] = float(any(sw > cw + 1 for sw, cw in larg))
             if nome == ABAS[2]:

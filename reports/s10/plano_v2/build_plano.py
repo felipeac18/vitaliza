@@ -278,7 +278,7 @@ def fig_waffle() -> str:
 
 
 def fig_quadrante() -> str:
-    W, Hh, ml, mr, mt, mb = 940, 500, 78, 16, 14, 58
+    W, Hh, ml, mr, mt, mb = 940, 520, 78, 16, 14, 58
     x0, x1, y0, y1 = 0.7, 1.95, -11000, 50000
     sx = lambda v: ml + (v - x0) / (x1 - x0) * (W - ml - mr)
     sy = lambda v: Hh - mb - (v - y0) / (y1 - y0) * (Hh - mt - mb)
@@ -338,7 +338,7 @@ def fig_quadrante() -> str:
         l1, l2 = s["segmento"], f'{fnum(s["n"])} · {brl_txt(s["valor_em_risco_brl"], True)}'
         w = max(len(l1) * 9.7, len(l2) * 8.3)
         escolha = None
-        for ext in (6, 18, 32, 48, 66, 86, 108):
+        for ext in (6, 14, 24, 36, 48, 62, 78, 96, 116):
             d = rr + ext
             for dx, dy, anc in [(d, 0, "start"), (-d, 0, "end"), (0, -(rr + ext + 20), "middle"), (0, rr + ext + 16, "middle"),
                                 (d * .75, -d * .75, "start"), (-d * .75, -d * .75, "end"), (d * .75, d * .75, "start"), (-d * .75, d * .75, "end"),
@@ -353,7 +353,8 @@ def fig_quadrante() -> str:
                 break
         if not escolha:
             print("  aviso: rótulo sem lugar livre na figura 2:", l1)
-            escolha = (cx + rr + 6, cy, "start", (0, 0, 0, 0), 6)
+            tx = cx + rr + 6
+            escolha = (tx, cy + 5, "start", (tx - 2, cy - 9, tx + w + 2, cy + 27), 6)
         tx, ty, anc, box, ext = escolha
         ocup.append(box)
         rot[i] = (tx, ty, anc, ext, l1, l2)
@@ -913,7 +914,8 @@ def s7():
             if un == "meses":
                 return _span(f"mês {fnum(v)}", b + "." + campo)
             return _span(fnum(v, 2), b + "." + campo)
-        kp.append(f"<tr><td><b>{RT(b + '.kpi')}</b></td><td class='r'>{fm('meta')}</td><td class='r'>{fm('gatilho')}</td><td>{RT(b + '.gatilho_regra')}</td></tr>")
+        esp = fm('valor_esperado') if OPT(b + '.valor_esperado') is not None else "—"
+        kp.append(f"<tr><td><b>{RT(b + '.kpi')}</b></td><td class='r'>{esp}</td><td class='r'><b>{fm('meta')}</b></td><td class='r'>{fm('gatilho')}</td><td>{RT(b + '.gatilho_regra')}</td></tr>")
     corpo = f"""
 <table class="t"><thead><tr><th>Um ciclo de 60 dias (o mês em regime é a metade)</th><th class='r'>Pessimista</th><th class='r'>Base</th><th class='r'>Otimista</th></tr></thead><tbody>
  <tr><td>Efeito do desafio no mensal (só a reversão muda)</td>{cl("uplifts.uplift_mensal_desafio", lambda k: RPP(k, 1, True))}</tr>
@@ -925,7 +927,8 @@ def s7():
 </tbody></table>
 <p class="note">Só entra receita de quem ficou por causa do contato, líquida de taxa e custo de servir; conversão nunca é 100% (efeito relativo ao risco; resgate do cupom de {RP("threshold.cupom.resgate_r")}). Custo por retido: {RB("roi_v2.ciclo.custo_por_retido_caixa_brl", False, 0)} só de caixa, {RB("roi_v2.ciclo.custo_por_retido_total_brl", False, 0)} com a fadiga {H()}; ambos abaixo do CAC. Sem implantação o projeto se paga no mês {RN("roi_v2.payback_projeto.sem_custos_extras.payback_meses")}; com implantação ({RB("roi_v2.payback_projeto.premissas.implantacao_brl", True)}), revisão humana e MLOps, no mês {RN("roi_v2.payback_projeto.com_implantacao_revisao_mlops.payback_meses")}. IA (tokens + infra + reserva): {RB("roi_v2.ciclo.custos_caixa_brl.ia")} por ciclo, já no custo. Com a incerteza das premissas {H()}, o lucro é positivo em {RP("roi_v2.bootstrap.integrado.p_lucro_positivo", 0)} das simulações; a premissa que mais pesa é a persistência φ. Devolve {RP("roi_v2.dimensionamento.pct_churn_devolvido_60d")} do churn da janela.</p>
 <h3 class="sub">KPIs com meta e gatilho</h3>
-<table class="t sm"><thead><tr><th>KPI</th><th class='r'>Meta</th><th class='r'>Gatilho</th><th>Se disparar</th></tr></thead><tbody>{"".join(kp)}</tbody></table>
+<table class="t sm"><thead><tr><th>KPI</th><th class='r'>Esperado<br>(base)</th><th class='r'>Meta<br>(escalar)</th><th class='r'>Gatilho</th><th>Se disparar</th></tr></thead><tbody>{"".join(kp)}</tbody></table>
+<p class="note"><b>Como ler:</b> esperado = {RT("roi_v2.kpis_regra.esperado")}; meta = {RT("roi_v2.kpis_regra.meta")} (o uplift pode cair a {RP("roi_v2.kpis_regra.fracao_do_uplift_na_meta", 0)} do esperado e o ciclo ainda rende {RX("roi_v2.kpis_regra.roi_escala", 0)}; zera o lucro a {RP("roi_v2.kpis_regra.fracao_do_uplift_que_zera_o_lucro", 0)}); gatilho = {RT("roi_v2.kpis_regra.gatilho")}. Na precisão e no resgate do cupom, a meta é uma folga sobre o break-even, com o critério escrito no Excel (aba KPIs e gates).</p>
 <div class="box ptr"><b>A conta inteira está no Excel</b> <code>Vitaliza_S10_Modelo_ROI.xlsx</code>: Capa (conta de 5 linhas), Premissas, Cortes, P&amp;L, Cenários, Payoff, KPIs e gates, Fluxo de caixa, Checks.</div>"""
     secao("s7", "7", "ROI resumido", "ROI RESUMIDO",
           f"Em regime, o plano rende {RB('roi_v2.regime.lucro_mes_brl', True)} por mês com {RB('roi_v2.regime.custo_caixa_mes_brl', True)} de caixa; o retido custa um quinto do CAC e a IA cabe na linha de {RB('roi_v2.regime.custos_caixa_mes_brl.ia')}",
