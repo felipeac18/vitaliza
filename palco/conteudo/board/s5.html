@@ -10,7 +10,7 @@
   <div class="placa" data-ancora="frente" data-dx="200" data-passo="conta" data-atraso="800" data-esmaece="cenarios">saídas evitadas no mês<small>valor esperado; metade fica 12 meses</small></div>
   <div class="placa" data-ancora="rec" data-dx="-170" data-passo="conta" data-atraso="2600" style="border-color:var(--dinheiro)">receita preservada<small>1 tijolo = 1 retido = {{deriv.receita_por_retido_brl|brl}}</small></div>
   <div class="placa coral" data-ancora="cus" data-dy="70" data-passo="conta" data-atraso="3000">custo de caixa<small>{{roi_v2.regime.custo_caixa_mes_brl|brlmil}}/mês</small></div>
-  <div class="placa" data-ancora="liq" data-dx="90" data-passo="conta" data-atraso="3100" style="border-color:var(--dinheiro)">líquido<small>{{roi_v2.regime.lucro_mes_brl|brlmil}}/mês antes da equipe</small></div>
+  <div class="placa" data-ancora="liq" data-dx="-120" data-passo="conta" data-atraso="3100" style="border-color:var(--dinheiro)">líquido<small>{{roi_v2.regime.lucro_mes_brl|brlmil}}/mês antes da equipe</small></div>
 
   <div class="bloco" style="left:1140px;top:340px;width:684px">
     <div style="position:absolute;top:0;left:0;right:0"><table class="tabela conta" data-passo="conta" data-ate="kpis">
@@ -27,7 +27,6 @@
       <span class="chip coral">pessimista <b>{{roi_v2.cenarios.pessimista.lucro_mes_regime_brl|brlmil}}</b>/mês</span>
       <span class="chip sol">base <b>{{roi_v2.cenarios.base.lucro_mes_regime_brl|brlmil}}</b>/mês</span>
       <span class="chip verde">otimista <b>{{roi_v2.cenarios.otimista.lucro_mes_regime_brl|brlmil}}</b>/mês</span>
-      <p class="sec" style="font-size:22px;line-height:28px;margin-top:8px">Só a reversão muda (pontas do IC95% de ago/26), antes da equipe; implantação {{roi_v2.payback_projeto.premissas.implantacao_brl|brlmil}} à parte.</p>
     </div>
     </div>
     <div style="position:absolute;top:0;left:0;right:0">
@@ -51,6 +50,6 @@
     </div>
     </div>
   </div>
-  <div class="rodape">Mensagem com o gancho do segmento; o E5 testa se o conteúdo por segmento reduz a saída · Fonte: <code>roi_v2.regime</code>, <code>roi_v2.payback_projeto</code>, <code>roi_v2.cenarios</code>, <code>roi_v2.kpis</code>, <code>msg_fio</code> · nb 15, 17 · Vitaliza_S10_Modelo_ROI.xlsx</div>
-  <aside class="notas">Qualquer conselheiro refaz esta conta: alcançados, evitados, retidos, receita, custo, líquido. Só a reversão muda entre os cenários. A IA custa {{roi_v2.regime.custos_caixa_mes_brl.ia|brl}} por mês de linha, {{deriv.pct_ia_no_custo|pct0}} do custo de caixa. Acompanhamos poucos números, cada um com o gatilho que nos faz parar. Payback do projeto: {{roi_v2.payback_projeto.sem_custos_extras.payback_meses|int}} mês sem implantação; {{roi_v2.payback_projeto.com_implantacao_revisao_mlops.payback_meses|int}} meses com implantação, revisão humana e MLOps. O incentivo segue público e score; o conteúdo muda por segmento e o E5 testa se isso reduz a saída.</aside>
+  <div class="rodape">Mensagem com o gancho do segmento; o E5 testa se o conteúdo por segmento reduz a saída · Fonte: <code>roi_v2.regime</code>, <code>roi_v2.payback_projeto</code>, <code>roi_v2.cenarios</code>, <code>roi_v2.kpis</code>, <code>msg_fio</code> · nb 15, 17 · Vitaliza_Modelo_de_ROI.xlsx</div>
+  <aside class="notas">Nos cenários só a reversão muda (pontas do IC95% de ago/26), antes da equipe; a implantação fica à parte. Qualquer conselheiro refaz esta conta: alcançados, evitados, retidos, receita, custo, líquido. Só a reversão muda entre os cenários. A IA custa {{roi_v2.regime.custos_caixa_mes_brl.ia|brl}} por mês de linha, {{deriv.pct_ia_no_custo|pct0}} do custo de caixa. Acompanhamos poucos números, cada um com o gatilho que nos faz parar. Payback do projeto: {{roi_v2.payback_projeto.sem_custos_extras.payback_meses|int}} mês sem implantação; {{roi_v2.payback_projeto.com_implantacao_revisao_mlops.payback_meses|int}} meses com implantação, revisão humana e MLOps. O incentivo segue público e score; o conteúdo muda por segmento e o E5 testa se isso reduz a saída.</aside>
 </section>

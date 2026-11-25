@@ -22,7 +22,7 @@ r = json.loads(RES.read_text(encoding="utf-8"))
 ext = json.loads((AQUI / "externos.json").read_text(encoding="utf-8"))
 
 SECOES = ["base", "churn", "mercado", "campanha", "threshold", "politica_v2", "payoff", "roi_v2", "validacao",
-          "clientes", "genai", "genai_v2", "drivers", "qualidade", "extracao_torneio", "torneio_risco", "plano_s10", "experimentos_v2", "desafiante",
+          "clientes", "genai", "genai_v2", "drivers", "canonicos", "qualidade", "extracao_torneio", "torneio_risco", "plano_s10", "experimentos_v2", "desafiante",
           "backtest", "segmentos"]
 PULAR = {"churn.serie_mensal", "churn.serie_por_plano", "churn.serie_por_canal", "validacao.roc", "validacao.trade_off",
          "roi_v2.carteira_agregada", "roi_v2.fluxo_caixa", "churn.did", "backtest.curva_calibracao", "backtest.arena"}
@@ -126,7 +126,16 @@ def _n_testes():
     return int(m.group(1)) if m else None
 deriv("n_testes", _n_testes, "pytest --collect-only em tests/ (contado no build)")
 deriv("equipe_mes_brl", lambda: g("roi_v2.payback_projeto.premissas.revisao_humana_mes_brl") + g("roi_v2.payback_projeto.premissas.mlops_mes_brl"), "revisão humana + MLOps por mês (payback_projeto.premissas)")
-deriv("n_features", lambda: len(r["backtest"]["features_modelo"]), "len(backtest.features_modelo)")
+def _n_vars_v2():
+    import sys as _s; _s.path.insert(0, str(VTZ / "src"))
+    try:
+        from vitaliza import modelo as _m
+        return len(_m.VARS_MODELO_V2)
+    finally:  # não deixa o pacote do src no lugar do pacote do app (usado no prompt do fio)
+        _s.path.remove(str(VTZ / "src"))
+        for _k in [k for k in _s.modules if k == "vitaliza" or k.startswith("vitaliza.")]:
+            del _s.modules[_k]
+deriv("n_features", _n_vars_v2, "len(src/vitaliza/modelo.VARS_MODELO_V2): modelo de produção v2, sem lesão")
 deriv("n_arquivos", lambda: len(r["qualidade"]["inventario"]), "len(qualidade.inventario)")
 for nome, d in (("A", "A"), ("B", "B"), ("C", "C")):
     deriv(f"auc_{nome}", lambda d=d: g(f"validacao.metricas.lgbm.{d}.auc"), "")
@@ -308,6 +317,8 @@ series = {
     "tabela_cortes": r["threshold"]["tabela_cortes"],
     "grupos": grupos,
     "segs_s2": segs,
+    "segs_canon": r.get("segmentos", {}).get("quadrante_canonico", {}).get("lista", []),
+    "vpp_carteira": r.get("segmentos", {}).get("quadrante_canonico", {}).get("criterio", {}).get("valor_por_pessoa_carteira_brl"),
     "seg_s2_nomes": top + ["Demais segmentos"],
     "clientes": cli,
     "erros_persona": r.get("backtest", {}).get("erros_persona", []),

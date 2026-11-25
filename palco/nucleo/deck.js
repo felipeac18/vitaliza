@@ -62,6 +62,7 @@
       let t = 0; const ini = {};
       cena.passos.forEach((p) => { ini[p.id] = t; p.ini = t; t += p.dur; p.fim = t; });
       ctx.inicio = (id) => (ini[id] == null ? 0 : ini[id]);
+      ctx.fim = (id) => { const p = cena.passos.find((x) => x.id === id); return p ? p.fim : 0; };
       const s = { i, el, ctx, cena, dur: t, tl: VTZ.tl(), id: el.id || 's' + i, rotulo: el.dataset.rotulo || el.id };
       montarDOM(s);
       if (cena.dom) cena.dom(s.tl, ctx);
@@ -105,7 +106,8 @@
         em += +(e.dataset.contaAtraso || 0);
         const fmt = { dec: +(e.dataset.dec || 0), pre: e.dataset.pre || '', suf: e.dataset.suf || '', div: e.dataset.div ? +e.dataset.div : 0 };
         const v = +e.dataset.v; if (!isFinite(v)) return;
-        tl.de(e, 'num', e.dataset.de != null ? +e.dataset.de : 0, v, { em, dur: +(e.dataset.contaDur || 900), ease: 'contagem', fmt });
+        const passo = e.dataset.passo || (dono && dono.dataset.passo), lim = passo ? ctx.fim(passo) - em : 900;
+        tl.de(e, 'num', e.dataset.de != null ? +e.dataset.de : 0, v, { em, dur: Math.max(150, Math.min(+(e.dataset.contaDur || 900), lim)), ease: 'contagem', fmt });
       });
     }
 

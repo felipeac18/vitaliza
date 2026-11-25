@@ -1,14 +1,14 @@
 {
  "board": {
-  "arquivo": "C:\\Users\\felip\\Documents\\MBA Inteli Case Vitaliza\\Resolução\\Suporte\\vitaliza\\palco\\saida\\Board_Deck_Vitaliza.html",
-  "mb": 2.89,
+  "arquivo": "C:\\Users\\felip\\Documents\\MBA Inteli Case Vitaliza\\Resolução\\Suporte\\vitaliza\\palco\\saida\\Vitaliza_Board_Deck.html",
+  "mb": 2.91,
   "faltantes": [],
-  "chaves": 215
+  "chaves": 237
  },
  "tec": {
-  "arquivo": "C:\\Users\\felip\\Documents\\MBA Inteli Case Vitaliza\\Resolução\\Suporte\\vitaliza\\palco\\saida\\Tecnologia_Vitaliza.html",
-  "mb": 2.35,
+  "arquivo": "C:\\Users\\felip\\Documents\\MBA Inteli Case Vitaliza\\Resolução\\Suporte\\vitaliza\\palco\\saida\\Vitaliza_Apresentacao_Tecnologia.html",
+  "mb": 2.36,
   "faltantes": [],
-  "chaves": 80
+  "chaves": 81
  }
 }

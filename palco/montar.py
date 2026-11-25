@@ -18,8 +18,8 @@ SAIDA = AQUI / "saida"
 NUCLEO = ["ease.js", "tl.js", "mundo.js", "pelotao.js", "solidos.js", "deck.js", "hud.js", "queda.js"]
 
 DECKS = {
-    "board": {"cfg": "board.json", "arquivo": "Board_Deck_Vitaliza.html"},
-    "tec": {"cfg": "tecnologia.json", "arquivo": "Tecnologia_Vitaliza.html"},
+    "board": {"cfg": "board.json", "arquivo": "Vitaliza_Board_Deck.html"},
+    "tec": {"cfg": "tecnologia.json", "arquivo": "Vitaliza_Apresentacao_Tecnologia.html"},
 }
 
 # ---------------------------------------------------------------- números
@@ -48,13 +48,13 @@ def formatar(v, fmt):
         "int": (v, 0, "", "", 1), "pct": (v * 100, 1, "", "%", 1), "pct0": (v * 100, 0, "", "%", 1), "pct2": (v * 100, 2, "", "%", 1),
         "pp": (v * 100, 1, "", " p.p.", 1), "pp2": (v * 100, 2, "", " p.p.", 1), "brl": (v, 0, "R$ ", "", 1), "brl2": (v, 2, "R$ ", "", 1),
         "mil": (v / 1000, 1, "", " mil", 1000), "brlmil": (v / 1000, 1, "R$ ", " mil", 1000), "brlmil0": (v / 1000, 0, "R$ ", " mil", 1000),
-        "dec1": (v, 1, "", "", 1), "dec2": (v, 2, "", "", 1), "dec3": (v, 3, "", "", 1), "x": (v, 1, "", "×", 1),
-        "n1": (v, 1, "", "", 1), "n0": (v, 0, "", "", 1), "auto": (v, 0 if float(v).is_integer() else 2, "", "", 1),
+        "dec1": (v, 1, "", "", 1), "dec2": (v, 2, "", "", 1), "dec3": (v, 3, "", "", 1), "x": (v, 1, "", "×", 1), "x2": (v, 2, "", "×", 1),
+        "n1": (v, 1, "", "", 1), "n0": (v, 0, "", "", 1), "pctl": (v * 100, 0, "", "", 1), "auto": (v, 0 if float(v).is_integer() else 2, "", "", 1),
     }
     if f not in tab:
         f = "auto"
     x, d, pre, suf, div = tab[f]
-    txt = pre + sinal + br(x, d) + suf
+    txt = (("−" + pre + br(abs(x), d)) if (x < 0 and pre) else (pre + sinal + br(x, d))) + suf
     mult = 100 if f in ("pct", "pct0", "pct2", "pp", "pp2") else 1
     conta = {"v": v * mult / (1 if div == 1 else 1), "dec": d, "pre": pre + sinal, "suf": suf, "div": div}
     return txt, conta

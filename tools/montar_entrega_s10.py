@@ -22,12 +22,12 @@ REPO = Path(__file__).resolve().parents[1]
 DESTINO_PADRAO = REPO.parents[1] / "Entregaveis Semana 10"
 
 NEGOCIOS = {
-    "palco/saida/Board_Deck_Vitaliza.html": "Vitaliza_Board_Deck.html",
+    "palco/saida/Vitaliza_Board_Deck.html": "Vitaliza_Board_Deck.html",
     "reports/s10/plano_v2/Plano_de_Intervencao_Vitaliza.html": "Vitaliza_Plano_de_Intervencao.html",
     "reports/s10/Vitaliza_S10_Modelo_ROI.xlsx": "Vitaliza_Modelo_de_ROI.xlsx",
 }
 TECNOLOGIA = {
-    "palco/saida/Tecnologia_Vitaliza.html": "Vitaliza_Apresentacao_Tecnologia.html",
+    "palco/saida/Vitaliza_Apresentacao_Tecnologia.html": "Vitaliza_Apresentacao_Tecnologia.html",
 }
 
 

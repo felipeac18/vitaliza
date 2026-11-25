@@ -1,11 +1,11 @@
 {
  "board": {
-  "arquivo": "C:\\Users\\felip\\Documents\\MBA Inteli Case Vitaliza\\Resolução\\Suporte\\vitaliza\\palco\\saida\\Board_Deck_Vitaliza.html",
-  "mb": 2.89,
+  "arquivo": "C:\\Users\\felip\\Documents\\MBA Inteli Case Vitaliza\\Resolução\\Suporte\\vitaliza\\palco\\saida\\Vitaliza_Board_Deck.html",
+  "mb": 2.91,
   "resolucoes": {
    "1920x1080": {
     "nivel_queda": 0,
-    "primeiro_quadro_ms": 668,
+    "primeiro_quadro_ms": 477,
     "erros": [],
     "externas": [],
     "slides": {
@@ -31,7 +31,7 @@
       "fora": [],
       "sobrepoe": [],
       "faltas": 0,
-      "palavras": 124
+      "palavras": 158
      },
      "s3": {
       "fonte": [],
@@ -63,7 +63,7 @@
       "fora": [],
       "sobrepoe": [],
       "faltas": 0,
-      "palavras": 147
+      "palavras": 148
      },
      "contra": {
       "fonte": [],
@@ -71,7 +71,7 @@
       "fora": [],
       "sobrepoe": [],
       "faltas": 0,
-      "palavras": 46
+      "palavras": 48
      },
      "anA": {
       "fonte": [],
@@ -87,7 +87,7 @@
       "fora": [],
       "sobrepoe": [],
       "faltas": 0,
-      "palavras": 92
+      "palavras": 95
      },
      "anC": {
       "fonte": [],
@@ -95,7 +95,7 @@
       "fora": [],
       "sobrepoe": [],
       "faltas": 0,
-      "palavras": 76
+      "palavras": 75
      },
      "anD": {
       "fonte": [],
@@ -103,7 +103,7 @@
       "fora": [],
       "sobrepoe": [],
       "faltas": 0,
-      "palavras": 127
+      "palavras": 120
      },
      "anE": {
       "fonte": [],
@@ -132,7 +132,7 @@
    },
    "1366x768": {
     "nivel_queda": 0,
-    "primeiro_quadro_ms": 249,
+    "primeiro_quadro_ms": 280,
     "erros": [],
     "externas": [],
     "slides": {
@@ -158,7 +158,7 @@
       "fora": [],
       "sobrepoe": [],
       "faltas": 0,
-      "palavras": 124
+      "palavras": 158
      },
      "s3": {
       "fonte": [],
@@ -190,7 +190,7 @@
       "fora": [],
       "sobrepoe": [],
       "faltas": 0,
-      "palavras": 147
+      "palavras": 148
      },
      "contra": {
       "fonte": [],
@@ -198,7 +198,7 @@
       "fora": [],
       "sobrepoe": [],
       "faltas": 0,
-      "palavras": 46
+      "palavras": 48
      },
      "anA": {
       "fonte": [],
@@ -214,7 +214,7 @@
       "fora": [],
       "sobrepoe": [],
       "faltas": 0,
-      "palavras": 92
+      "palavras": 95
      },
      "anC": {
       "fonte": [],
@@ -222,7 +222,7 @@
       "fora": [],
       "sobrepoe": [],
       "faltas": 0,
-      "palavras": 76
+      "palavras": 75
      },
      "anD": {
       "fonte": [],
@@ -230,7 +230,7 @@
       "fora": [],
       "sobrepoe": [],
       "faltas": 0,
-      "palavras": 127
+      "palavras": 120
      },
      "anE": {
       "fonte": [],
@@ -254,12 +254,12 @@
   "estatico_tem_poster": 14
  },
  "tec": {
-  "arquivo": "C:\\Users\\felip\\Documents\\MBA Inteli Case Vitaliza\\Resolução\\Suporte\\vitaliza\\palco\\saida\\Tecnologia_Vitaliza.html",
-  "mb": 2.35,
+  "arquivo": "C:\\Users\\felip\\Documents\\MBA Inteli Case Vitaliza\\Resolução\\Suporte\\vitaliza\\palco\\saida\\Vitaliza_Apresentacao_Tecnologia.html",
+  "mb": 2.36,
   "resolucoes": {
    "1920x1080": {
     "nivel_queda": 0,
-    "primeiro_quadro_ms": 360,
+    "primeiro_quadro_ms": 354,
     "erros": [],
     "externas": [],
     "slides": {
@@ -293,7 +293,7 @@
       "fora": [],
       "sobrepoe": [],
       "faltas": 0,
-      "palavras": 70
+      "palavras": 68
      },
      "t4": {
       "fonte": [],
@@ -317,7 +317,7 @@
       "fora": [],
       "sobrepoe": [],
       "faltas": 0,
-      "palavras": 134
+      "palavras": 123
      },
      "t7": {
       "fonte": [],
@@ -333,7 +333,7 @@
       "fora": [],
       "sobrepoe": [],
       "faltas": 0,
-      "palavras": 155
+      "palavras": 162
      }
     },
     "determinismo": [
@@ -346,7 +346,7 @@
    },
    "1366x768": {
     "nivel_queda": 0,
-    "primeiro_quadro_ms": 180,
+    "primeiro_quadro_ms": 202,
     "erros": [],
     "externas": [],
     "slides": {
@@ -380,7 +380,7 @@
       "fora": [],
       "sobrepoe": [],
       "faltas": 0,
-      "palavras": 70
+      "palavras": 68
      },
      "t4": {
       "fonte": [],
@@ -404,7 +404,7 @@
       "fora": [],
       "sobrepoe": [],
       "faltas": 0,
-      "palavras": 134
+      "palavras": 123
      },
      "t7": {
       "fonte": [],
@@ -420,7 +420,7 @@
       "fora": [],
       "sobrepoe": [],
       "faltas": 0,
-      "palavras": 155
+      "palavras": 162
      }
     }
    }

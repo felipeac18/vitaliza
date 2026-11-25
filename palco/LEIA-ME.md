@@ -76,3 +76,10 @@ python qa\captura_ensaio.py       # ensaio de vídeo: 10 s da régua → qa\ensa
 - S2: segmentos do Plano (4 com mais R$ em risco + Perdendo o ritmo + Em pausa + demais) e fases Chegando, Firmando e Veterano. x = risco; y = R$ em risco por pessoa com score; quadrante pela média da base (`deriv.s2.*`). Anexo A: "origem da decisão" no lugar dos marcadores. Anexo F: rótulos do Plano.
 - Tecnologia: o T3 usa o agregado das dobras e a contagem crua contra a ponderada; GenAI só v2 (T1, T6, T7); o T5 mostra o perfil de quem escapa; a contagem de testes vem do `pytest --collect-only` (`deriv.n_testes`); sem ×7, sem 100 mil, sem dez/2026; "-0,000" vira "0,000".
 - Lição: ajustar rótulos presos ao 3D às cegas custou 5 rodadas de QA. Melhor olhar a captura antes de mexer em dx/dy e decidir a posição pela geometria (frente ou trás do bloco), não por tentativa.
+
+## Lote 5 (25/11): revisão final
+- Arquivos com os nomes finais: `saida/Vitaliza_Board_Deck.html` e `saida/Vitaliza_Apresentacao_Tecnologia.html`.
+- Chaves canônicas: `segmentos.quadrante_canonico` (11 segmentos: lift, R$ em risco, quadrante, "a validar", Spearman) no S2 inteiro; `canonicos.ltv`, `custo_reposicao`, `vies_calibracao`, `travas_genai` e `sensibilidade_phi` no S1, no S6 e no T4. O nº de variáveis vem de `src/vitaliza/modelo.VARS_MODELO_V2` (26) e o de testes do `pytest --collect-only`.
+- Contadores: a contagem termina dentro do passo (`ctx.fim`), então o repouso mostra o valor exato (a capa parava em 529 em vez de 549).
+- Formatos novos: `pctl` (percentil sem %), `x2`; valor negativo em R$ sai como "−R$ 56,6 mil".
+- Lição: importar `src/vitaliza` no build trocou o pacote `vitaliza` do app no meio do script e zerou o prompt do cliente-fio. Isole imports de pacotes homônimos e limpe `sys.modules`.

@@ -38,8 +38,8 @@ flowchart LR
 | Entregável | Onde | O que é |
 |---|---|---|
 | App de retenção (Marimo + GenAI) | [`app/`](app/) · Hugging Face Space privado `FelipeCordeiro/vitaliza-mod2-mba` | Carteira, ficha do cliente, decisão da política e geração de mensagem com guardrails |
-| Board Deck | [`palco/saida/Board_Deck_Vitaliza.html`](palco/saida/Board_Deck_Vitaliza.html) | Apresentação executiva (trilha de Negócios) |
-| Apresentação de Tecnologia | [`palco/saida/Tecnologia_Vitaliza.html`](palco/saida/Tecnologia_Vitaliza.html) | Modelo, validação e GenAI (trilha de Tecnologia) |
+| Board Deck | [`palco/saida/Vitaliza_Board_Deck.html`](palco/saida/Vitaliza_Board_Deck.html) | Apresentação executiva (trilha de Negócios) |
+| Apresentação de Tecnologia | [`palco/saida/Vitaliza_Apresentacao_Tecnologia.html`](palco/saida/Vitaliza_Apresentacao_Tecnologia.html) | Modelo, validação e GenAI (trilha de Tecnologia) |
 | Plano de Intervenção | [`reports/s10/plano_v2/Plano_de_Intervencao_Vitaliza.html`](reports/s10/plano_v2/Plano_de_Intervencao_Vitaliza.html) | Quem recebe o quê, quando e quanto custa |
 | Modelo de ROI (Excel) | [`reports/s10/Vitaliza_S10_Modelo_ROI.xlsx`](reports/s10/Vitaliza_S10_Modelo_ROI.xlsx) | P&L do ciclo, cenários, fluxo de caixa |
 | Model card | [`docs/MODEL_CARD.md`](docs/MODEL_CARD.md) | Evidência técnica do modelo (Mitchell et al.) |

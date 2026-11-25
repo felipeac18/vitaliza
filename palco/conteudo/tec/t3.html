@@ -23,7 +23,7 @@
         <text x="220" y="414" fill="#A9B8C4" font-size="27" text-anchor="middle">quem ficou, apontado</text>
         <text x="50" y="66" fill="#A9B8C4" font-size="27">quem saiu, apontado</text>
       </svg>
-      <p>AUC nas três dobras <b class="solc">{{validacao.agregado.lgbm.auc|dec3}}</b> · lift no topo 10% <b>{{validacao.agregado.lgbm.lift_top10|x}}</b></p><p class="sec" style="font-size:22px;line-height:28px">A curva e os blocos são da dobra 01/08 (controle). Acertos do cupom contados nos pontos: <b data-cel-prec>—</b>; ponderado (IPW): {{validacao.precisao_cupom.dobra_01_08_controle|pct}}.</p>
+      <p>AUC nas três dobras <b class="solc">{{validacao.agregado.lgbm.auc|dec3}}</b> · lift no topo 10% <b>{{validacao.agregado.lgbm.lift_top10|x}}</b></p><p class="sec" style="font-size:22px;line-height:28px">A curva e os blocos são da dobra 01/08 (controle). No topo do cupom nesta dobra: {{threshold.cupom.validacao_arena.positivos|int}} de {{threshold.cupom.validacao_arena.n_linhas|int}} saíram ({{threshold.cupom.validacao_arena.precisao|pct}}, ponderado).</p>
     </div>
   </div>
   <div class="rodape">Fonte: <code>arena_teste</code> (2.949 clientes rotulados; métricas ponderadas por IPW), <code>validacao.metricas.lgbm.C</code>, <code>validacao.confusao.cupom.C</code> (R$ reescalados para a carteira) · nb 18 · 1 ponto = 1 cliente; pilares = R$ total por célula</div>

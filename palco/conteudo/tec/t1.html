@@ -7,7 +7,7 @@
     <div class="seta" data-passo="extracao" data-fx="clip">→</div>
     <div class="porta" data-passo="extracao"><span class="n-ord">2</span><h3>Extração</h3><b>{{extracao_torneio.acerto.regex.linha_inteira|pct0}}</b><p>linha inteira certa por regex, R$ 0, empatado com a GenAI</p></div>
     <div class="seta" data-passo="previsao" data-fx="clip">→</div>
-    <div class="porta" data-passo="previsao"><span class="n-ord">3</span><h3>Previsão</h3><b>{{validacao.agregado.lgbm.auc|dec3}}</b><p>AUC fora do tempo; LightGBM calibrado, {{deriv.n_features|int}} variáveis</p></div>
+    <div class="porta" data-passo="previsao"><span class="n-ord">3</span><h3>Previsão</h3><b>{{validacao.agregado.lgbm.auc|dec3}}</b><p>AUC fora do tempo; LightGBM calibrado, {{deriv.n_features|int}} variáveis (sem lesão)</p></div>
     <div class="seta" data-passo="decisao" data-fx="clip">→</div>
     <div class="porta" data-passo="decisao"><span class="n-ord">4</span><h3>Decisão</h3><b>3</b><p>cortes: desafio, cupom, silêncio; tetos e orçamento</p></div>
     <div class="seta" data-passo="mensagem" data-fx="clip">→</div>

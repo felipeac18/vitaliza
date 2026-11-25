@@ -9,7 +9,7 @@ from PIL import Image, ImageDraw, ImageFont
 from playwright.sync_api import sync_playwright
 
 AQUI = Path(__file__).resolve().parents[1]
-DECKS = {"board": "Board_Deck_Vitaliza.html", "tec": "Tecnologia_Vitaliza.html"}
+DECKS = {"board": "Vitaliza_Board_Deck.html", "tec": "Vitaliza_Apresentacao_Tecnologia.html"}
 ap = argparse.ArgumentParser(); ap.add_argument("--deck", default="all"); ap.add_argument("--rapido", action="store_true")
 a = ap.parse_args()
 CAP = AQUI / "qa" / "capturas"

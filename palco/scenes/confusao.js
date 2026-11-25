@@ -49,8 +49,7 @@
       matriz: { alvo: [-24, 6, -8], elev: 56, azim: -6, dist: 270, fov: 28, jx: 0.36, jy: 0.6 } };
     passos[0].cam = cams.regua; passos[2].cam = cams.matriz;
     const cont = {}; for (const k in cel) cont[k] = cel[k].length;
-    const lp = $('[data-cel-prec]'); if (lp) VTZ.txt(lp, cont.VP + ' de ' + (cont.VP + cont.FP) + ' (' + Math.round(100 * cont.VP / Math.max(1, cont.VP + cont.FP)) + '%)');
-    const lab = {}; ['VP', 'FN', 'FP', 'VN'].forEach((k) => { lab[k] = $(`[data-cel="${k}"]`); if (lab[k]) VTZ.txt(lab[k], VTZ.fmtNum(cont[k], { dec: 0 })); });
+        const lab = {}; ['VP', 'FN', 'FP', 'VN'].forEach((k) => { lab[k] = $(`[data-cel="${k}"]`); if (lab[k]) VTZ.txt(lab[k], VTZ.fmtNum(cont[k], { dec: 0 })); });
     return {
       id: 'confusao', prova: 'AUC diz se o modelo presta; o corte diz onde agir, e o erro tem preço.', passos,
       cam: (t) => VTZ.camMix([cams.regua], t, passos),

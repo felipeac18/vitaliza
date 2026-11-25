@@ -72,7 +72,7 @@
         VTZ.txt(lCob, VTZ.fmtNum(Math.round(VTZ.num('threshold.cobertura.clientes_ciclo', contaCob(pstar)) * uc), { dec: 0 }));
         VTZ.txt(lCup, VTZ.fmtNum(contaCup(c), { dec: 0 }) + ' no topo do mensal · corte ' + VTZ.fmtNum(c, { dec: 2 }));
         const lucro = VTZ.interp(curva, 't', 'lucro_brl', c);
-        VTZ.txt(lLucro, VTZ.brl(lucro) + ' por onda');
+        VTZ.txt(lLucro, VTZ.brl(lucro) + ' por ciclo');
         if (lLucro) lLucro.classList.toggle('coral', lucro < 0);
         if (ponto) { ponto.setAttribute('cx', cx(c).toFixed(1)); ponto.setAttribute('cy', cy(lucro).toFixed(1)); }
         // pinos caem nos clientes reais
@@ -113,7 +113,7 @@
     passos[0].cam = vista(pos[0]); passos[1].cam = vista(pos[1]); passos[2].cam = vista(pos[2]);
     passos[3].cam = { alvo: [0, 8, 0], elev: 14, azim: -16, dist: 330, fov: 34, jx: 0.32, jy: 0.62 };
     return {
-      id: 'clientes', prova: 'O mesmo score leva a três decisões diferentes.', passos,
+      id: 'clientes', prova: 'Três clientes, três decisões: o score ordena, a regra decide.', passos,
       cam: (t) => VTZ.camMix([passos[3].cam], t, passos),
       entrada: () => ({ carteira: q }), saida: () => ({ carteira: q }),
       seek() { P.alfa(1); P.parado(q); P.u.uAditivo.value = 0; },

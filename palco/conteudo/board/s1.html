@@ -4,7 +4,7 @@
   <div class="cab">
     <div class="eyebrow">1 · Diagnóstico</div>
     <h1>O churn subiu para {{base.churn_medio_2026|pct}} ao mês, e 2 em cada 3 saídas acontecem na loja</h1>
-    <p class="edai">Repor quem sai custa {{deriv.reposicao_cac_mes_brl|brlmil0}} por mês em CAC, e a tela de cancelar só vê 1 em cada 3 saídas: para reter, é preciso agir antes.</p>
+    <p class="edai">Repor quem sai custa {{canonicos.custo_reposicao.manchete_brl_mes|brlmil0}} por mês em CAC, e a tela de cancelar só vê 1 em cada 3 saídas: para reter, é preciso agir antes.</p>
   </div>
   <!-- rótulos da cena -->
   <div class="placa" data-ancora="mult" data-passo="churn" data-ate="portas">1 pessoinha = 1 assinante<small>de cada 100 pagantes</small></div>
@@ -29,11 +29,11 @@
       <text x="20" y="206" fill="#A9B8C4" font-size="22">jan/25</text><text x="580" y="206" fill="#A9B8C4" font-size="22" text-anchor="end">set/26</text>
     </svg>
     <div class="kpis2" data-passo="custo">
-      <div class="kpi medio"><span class="v">{{deriv.reposicao_cac_mes_brl|brlmil0|conta}}</span><span class="r">por mês para repor quem sai (CAC {{mercado.cac|brl}})</span></div>
-      <div class="kpi medio"><span class="v">{{mercado.ltv_sobre_cac|dec1|conta}}</span><span class="r">LTV/CAC; referência {{ext.ltv_cac_ref.v|dec1}} <span class="ext">[ext]</span></span></div>
+      <div class="kpi medio"><span class="v">{{canonicos.custo_reposicao.manchete_brl_mes|brlmil0|conta}}</span><span class="r">por mês para repor quem sai (CAC {{mercado.cac|brl}})</span></div>
+      <div class="kpi medio"><span class="v">{{canonicos.ltv.ltv_cac|dec1|conta}}</span><span class="r">LTV/CAC; referência {{ext.ltv_cac_ref.v|dec1}} <span class="ext">[ext]</span></span></div>
     </div>
   </div>
   <div class="bloco pergunta" style="left:96px;top:906px;width:1728px" data-passo="pergunta">Onde gastar os {{ext.crm_mes_brl.v|brlmil0}}/mês do CRM: reagir no cancelamento (A) ou agir antes (B)?</div>
-  <div class="rodape">Fonte: <code>base.*</code>, <code>churn.pesquisa.*</code>, <code>mercado.*</code> · nb 03_churn · Versão dos números: enunciado + dados (14.753; CAC R$ 118); o "case v2" da Aula 7 não se reproduz; com ele, a decisão muda? {{roi_v2.sensibilidade_v2.decisao_muda}} (Anexo E)</div>
+  <div class="rodape">Repor = {{canonicos.custo_reposicao.saidas_mes|int}} saídas/mês × CAC {{canonicos.custo_reposicao.cac_brl|brl}}; LTV de 12 meses {{canonicos.ltv.manchete_brl|brl}} · Fonte: <code>base.*</code>, <code>canonicos.*</code>, <code>churn.pesquisa.*</code>, <code>mercado.*</code> · nb 03_churn · Versão dos números: enunciado + dados (14.753; CAC R$ 118); o "case v2" da Aula 7 não se reproduz; com ele, a decisão muda? {{roi_v2.sensibilidade_v2.decisao_muda}} (Anexo E)</div>
   <aside class="notas">O churn subiu um ponto em 2026, puxado pelo mensal ({{churn.media_por_plano.mensal_2026|pct}}). Repor cada saída custa {{mercado.cac|brl}}; reter custa centavos. O problema é onde a saída acontece: 2 em cada 3 pela loja, onde a Vitaliza só recebe o aviso depois. Por que agora: o Strava lançou personalização ({{ext.strava.athlete_intelligence}}) e comprou o Runna ({{ext.strava.runna}}). Esta é a pergunta do deck.</aside>
 </section>

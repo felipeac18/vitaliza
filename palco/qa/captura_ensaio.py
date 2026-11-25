@@ -7,7 +7,7 @@ from playwright.sync_api import sync_playwright
 
 AQUI = Path(__file__).resolve().parents[1]
 ap = argparse.ArgumentParser(); ap.add_argument("--seg", type=float, default=10); ap.add_argument("--headful", action="store_true")
-ap.add_argument("--slide", default="s4"); ap.add_argument("--deck", default="Board_Deck_Vitaliza.html")
+ap.add_argument("--slide", default="s4"); ap.add_argument("--deck", default="Vitaliza_Board_Deck.html")
 a = ap.parse_args()
 out = AQUI / "qa" / f"ensaio_{a.slide}.mp4"
 FPS, N = 30, int(a.seg * 30)

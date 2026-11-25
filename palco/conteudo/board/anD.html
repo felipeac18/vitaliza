@@ -4,8 +4,7 @@
     <div class="cartao mono prompt">
       <div>segmento: <span class="slot">{{msg_fio.prompt.segmento}}</span></div>
       <div>fase: <span class="slot">{{msg_fio.prompt.fase}}</span></div>
-      <div>score: <span class="slot">{{msg_fio.prompt.score|dec2}}</span> (topo {{msg_fio.prompt.percentil|pct0}} do público) · faixa: <span class="slot">{{msg_fio.prompt.faixa_risco}}</span></div>
-      <div>fator: <span class="slot">{{msg_fio.prompt.fator}}</span></div>
+      <div>score: <span class="slot">{{msg_fio.prompt.score|dec2}}</span> (percentil {{msg_fio.prompt.percentil|pctl}} do público) · faixa: <span class="slot">{{msg_fio.prompt.faixa_risco}}</span></div>
       <div>oferta (travada pela regra): <span class="slot sol">{{msg_fio.prompt.oferta}}</span></div>
       <div>canal: <span class="slot sol">{{msg_fio.prompt.canal}}</span> · tom: <span class="slot">{{msg_fio.prompt.tom}}</span></div>
       <div class="coral">nunca citar: risco, score, saúde, renovação</div>

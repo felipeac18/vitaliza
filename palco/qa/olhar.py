@@ -6,7 +6,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 AQUI = Path(__file__).resolve().parents[1]
-ARQ = {"board": "Board_Deck_Vitaliza.html", "tec": "Tecnologia_Vitaliza.html"}
+ARQ = {"board": "Vitaliza_Board_Deck.html", "tec": "Vitaliza_Apresentacao_Tecnologia.html"}
 ap = argparse.ArgumentParser(); ap.add_argument("deck"); ap.add_argument("slides", nargs="*")
 ap.add_argument("--todos-planos", action="store_true"); ap.add_argument("--w", type=int, default=1920); ap.add_argument("--h", type=int, default=1080)
 ap.add_argument("--saida", default=str(AQUI / "qa" / "_olhar")); ap.add_argument("--t", type=float, default=None)
