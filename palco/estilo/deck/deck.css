@@ -156,6 +156,8 @@ table.kpi td.n1{font-size:22px} table.kpi td,table.kpi th{padding-top:8px;paddin
 /* contracapa e anexos */
 .links div{font:400 20px/1.4 var(--f);color:var(--muted);padding:12px 0;border-top:1px solid var(--line-2);word-break:break-word}
 .links div b{display:block;font:700 22px/1.2 var(--f);color:var(--ink);margin-bottom:2px}
+.links a,.links-esc a,.pe a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.links a:hover,.links-esc a:hover{color:var(--vital-s)}
 table.t.anexo td{font-size:25px;line-height:1.28;padding:19px 24px 19px 0} table.t.anexo th{font-size:18px;padding-bottom:12px} table.t.anexo td:first-child{white-space:nowrap}
 .ficha{border-top:2px solid var(--ink);padding:14px 0 22px}
 .ficha h3{margin:0 0 6px;font:800 24px/1.15 var(--f);letter-spacing:-.01em;display:flex;justify-content:space-between;align-items:baseline}

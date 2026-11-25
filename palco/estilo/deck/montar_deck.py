@@ -39,6 +39,16 @@ def payback():
     return out
 
 
+def derivadas_comuns():
+    """Derivadas usadas pelos dois decks (mesma frase nos dois)."""
+    for k, v in list(N.items()):   # textos prontos das chaves: sinal de menos tipográfico e nunca "-0,00"
+        if isinstance(v, str) and not k.startswith("_"):
+            N[k] = re.sub(r"(?<![\w,/.])-(?=\d)", "−", re.sub(r"(?<![\w,/.])-0,0+(?![\d])", lambda m: m.group(0)[1:], v))
+    N["deriv.board.llm_nomes"] = " e ".join(N[f"torneio_risco.modelos.{m}"].split("/")[-1] for m in ("gpt", "jev"))
+    N["deriv.board.canal_fio"] = {"email": "e-mail"}.get(N["msg_fio.prompt.canal"], N["msg_fio.prompt.canal"])
+    N["deriv.tec.erros_leitura"] = re.sub(r"(?<![\w,])-(?=\d)", "−", re.sub(r"-0,00(?!\d)", "0,00", N["validacao.erros.leitura"]))
+
+
 def derivadas_board():
     """Frases e somas derivadas só de chaves (nada digitado); booleanos viram texto."""
     N["deriv.board.decisao_v2"] = "muda" if N["roi_v2.sensibilidade_v2.decisao_muda"] else "não muda"
@@ -47,6 +57,7 @@ def derivadas_board():
     assert abs(N["deriv.board.saidas_mes_jun_set"] / 3 - N["deriv.saidas_site_mes"]) < 3, "site = 1/3 das saídas de jun–set"
     N["deriv.board.churn_delta"] = N["base.churn_medio_2026"] - N["base.churn_medio_2025"]
     N["deriv.board.canal_fio"] = {"email": "e-mail"}.get(N["msg_fio.prompt.canal"], N["msg_fio.prompt.canal"])
+    derivadas_comuns()
     assert N["validacao.calibracao.gatilho.dispararia_nas_dobras"] is True, "o texto do risco 4 do s6 diz que o gatilho já dispararia"
     soma = N["threshold.cobertura.clientes_ciclo"] + N["politica_v2.quem_fica_de_fora.R_email_E4"] + N["deriv.fora_total"]
     assert soma == N["base.ativos_30_09"], ("a conta do s4 não fecha", soma)
@@ -78,6 +89,7 @@ def dados_board():
 # ---------------------------------------------------------------- Apresentação da Tecnologia
 def derivadas_tec():
     """Chaves derivadas só de outras chaves (nada digitado)."""
+    derivadas_comuns()
     m = re.search(r"(\d\d/\d\d) fora \(([^)]+)\)", N["validacao.pre_registro.dobras"])
     N["deriv.tec.dobra_fora"] = m.group(1)
     N["deriv.tec.n_guardrails"] = sum(1 for k in N if k.startswith("genai_v2.guardrails_final."))

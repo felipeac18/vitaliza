@@ -2,7 +2,7 @@
   <div class="miolo">
     [[FOLIO 5 · Plano, ROI e métricas | A conta de um mês em regime]]
     <h1 class="tit" style="font-size:52px;top:134px"><span class="linha" data-t="450" data-d="1000" data-e="expo"><span>Em regime, o plano devolve <span class="sol num" style="font-size:1.08em">{{roi_v2.lucro_mes_liquido_revisao_mlops_brl|brlmil}}/mês</span> depois da equipe;</span></span><span class="linha" data-t="590" data-d="1000" data-e="expo"><span>o projeto se paga no mês {{roi_v2.payback_projeto.com_implantacao_revisao_mlops.payback_meses|int}}</span></span></h1>
-    <p class="edai sobe" data-t="1050">No pessimista, o projeto não se paga em 12 meses <b>({{roi_v2.payback_projeto.pessimista_com_custos.acumulado_12m_brl|brlmil}})</b>. Devolve {{roi_v2.dimensionamento.pct_churn_devolvido_60d|pct0}} do churn da mesma janela: ajuda, não é bala de prata.</p>
+    <p class="edai sobe" data-t="1050">No pessimista, o projeto não se paga em 12 meses <b>({{roi_v2.payback_projeto.pessimista_com_custos.acumulado_12m_brl|brlmil}})</b> nem em 36. Devolve {{roi_v2.dimensionamento.pct_churn_devolvido_60d|pct0}} do churn da mesma janela: ajuda, não é bala de prata.</p>
     <div class="bloco funil" style="left:96px;top:356px;width:994px">
       <div class="sobe" data-p="1" data-t="300"><span class="num">{{roi_v2.regime.contatados_mes|int|conta}}</span><small>alcançados no mês</small></div><i data-p="1" data-t="700">→</i>
       <div class="sobe" data-p="1" data-t="800"><span class="num">{{roi_v2.regime.saidas_evitadas_mes|int|conta}}</span><small>saídas evitadas em 60 dias</small></div><i data-p="1" data-t="1200">→</i>
