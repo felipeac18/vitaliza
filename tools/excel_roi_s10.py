@@ -44,7 +44,7 @@ ASFALTO, VITAL, VITAL_S, VITAL_SOFT = "0D1B2A", "00C389", "007653", "D6F6E9"
 PULSO, SOL, NEVOA, LINHA, MUTED = "FF5A47", "FFC83D", "F5F8F6", "DCE3DF", "4A5A68"
 AZUL, RISCO = "3A5BD9", "C43B15"
 FONTE = "Archivo"
-BRL = '"R$" #,##0.00;[Red]-"R$" #,##0.00'
+BRL = '[>=1000]"R$" #,##0;[<=-1000]"-R$" #,##0;"R$" #,##0.00'
 BRL0 = '"R$" #,##0;[Red]-"R$" #,##0'
 PCT1, PCT2, PCT0 = "0.0%", "0.00%", "0%"
 N0, N1, N2, N3, N4 = "#,##0", "#,##0.0", "#,##0.00", "0.000", "0.0000"
@@ -624,6 +624,8 @@ ws[f"I{ia_rows['tokens']}"].value = "=ia_tokens"
 ws[f"I{ia_rows['infra']}"].value = "=ia_infra"
 ws[f"I{ia_rows['infer']}"].value = "=ia_infer"
 ws[f"I{ia_rows['reserva']}"].value = "=ia_reserva"
+for _k in ("tokens", "infra", "infer", "reserva"):
+    calc(ws[f"I{ia_rows[_k]}"], BRL)
 r = IA0 + len(iac) + 1
 secao(ws, r, "Resumo do ciclo, KPIs de custo e visão mensal em regime", 12)
 r += 1
@@ -716,6 +718,8 @@ for i, (rot, u, t, fmt) in enumerate(tetos):
 nome("tetos_status", ws, f"E{TT0}:E{TT0 + 4}")
 ws.conditional_formatting.add(f"E{TT0}:E{TT0 + 4}", CellIsRule(operator="equal", formula=['"OK"'], fill=PatternFill("solid", bgColor="C6EFCE"), font=Font(color="006100", bold=True)))
 ws.conditional_formatting.add(f"E{TT0}:E{TT0 + 4}", CellIsRule(operator="equal", formula=['"ESTOURA"'], fill=PatternFill("solid", bgColor="FFC7CE"), font=Font(color="9C0006", bold=True)))
+ws.column_dimensions["N"].hidden = True
+ws.column_dimensions["O"].hidden = True
 ws.freeze_panes = "C6"
 imprimir(ws, "5:5")
 
@@ -1063,7 +1067,7 @@ for i, (nm_, rot, v, fmt, dado, fo) in enumerate(PCR):
     c.number_format = fmt
     put(ws, f"E{rr_}", fo, f_note)
     nome(nm_, ws, f"C{rr_}")
-ws.freeze_panes = f"C{CT_H + 1}"
+ws.freeze_panes = "C5"
 imprimir(ws)
 CT_LIN = {i: CT_0 + i for i in range(n_corte)}
 
@@ -1258,6 +1262,11 @@ nome("caixa12_sel", ws, f"O{r + 3}")
 nome("caixa23_sel", ws, f"O{r + 4}")
 put(ws, f"A{r + 6}", "Meses 13 a 23: só o custo de servir dos anuais retidos (a anuidade entra na renovação). O payback usa o cenário de cada coluna, independente do seletor.", f_note)
 FX_RES = r
+for _rr in (r + 2, r + 3, r + 4):
+    ws.merge_cells(f"A{_rr}:H{_rr}")
+    ws[f"A{_rr}"].alignment = Alignment(wrap_text=True, vertical="center")
+ws.row_dimensions[r + 2].height = 40
+ws.merge_cells(f"A{r + 6}:O{r + 6}")
 ch = LineChart()
 ch.title = "Caixa acumulado de um ciclo por cenário (R$)"
 ch.height, ch.width = 9, 20
@@ -1267,6 +1276,9 @@ ch.y_axis.number_format = '#,##0'
 for col in (10, 12, 14):
     ch.add_data(Reference(ws, min_col=col, min_row=6, max_row=FX1), titles_from_data=True)
 ch.set_categories(Reference(ws, min_col=1, min_row=FX0, max_row=FX1))
+ch.x_axis.delete = False
+ch.y_axis.delete = False
+ch.legend.position = "b"
 for s, cor in zip(ch.series, [RISCO, VITAL_S, AZUL]):
     s.graphicalProperties.line.solidFill = cor
     s.graphicalProperties.line.width = 28000
@@ -1281,6 +1293,8 @@ bc.set_categories(Reference(ws, min_col=1, min_row=FX0, max_row=FX1))
 bc.series[0].graphicalProperties.solidFill = VITAL
 bc.y_axis.number_format = '#,##0'
 bc.legend = None
+bc.x_axis.delete = False
+bc.y_axis.delete = False
 ws.add_chart(bc, f"H{FX_RES + 9}")
 # ---- payback do projeto (regime), com e sem implantação, revisão humana e MLOps
 rj = FX_RES + 30
@@ -1289,7 +1303,9 @@ PJR = [("pj_impl", "Implantação (horas × hora técnica), pago uma vez no mês
        ("pj_rev", "Revisão humana por mês = mensagens do mês × fração revisada × minutos ÷ 60 × hora do revisor", "=ia_n_msg/meses_ciclo*frac_revisada*min_revisao/60*hora_revisor", BRL0),
        ("pj_extras", "Custos extras por mês = revisão humana + MLOps", "=pj_rev+mlops_mes", BRL0)]
 for i, (nm_, rot, f, fmt) in enumerate(PJR):
-    put(ws, f"A{rj + 1 + i}", rot, f_base)
+    put(ws, f"A{rj + 1 + i}", rot, f_base, al=Alignment(wrap_text=True, vertical="center"))
+    ws.merge_cells(f"A{rj + 1 + i}:G{rj + 1 + i}")
+    ws.row_dimensions[rj + 1 + i].height = 28
     calc(ws[f"H{rj + 1 + i}"], fmt, True).value = f
     nome(nm_, ws, f"H{rj + 1 + i}")
 PH0 = rj + 12
@@ -1317,11 +1333,13 @@ for i, (rot, f_s, f_c, f_p, fmt) in enumerate([
          f'=IF(MIN(K{PH0}:K{PH1})=99,"> 36",MIN(K{PH0}:K{PH1}))', N0),
         ("Caixa acumulado em 12 meses", f"=D{PH0 + 11}", f"=E{PH0 + 11}", f"=H{PH0 + 11}", BRL0),
         ("Caixa mensal em regime (estado estacionário)", f"=C{PH1}", f"=C{PH1}-pj_extras", f"=G{PH1}", BRL0)]):
-    put(ws, f"A{RR + i}", rot, f_bold)
+    put(ws, f"A{RR + i}", rot, f_bold, al=Alignment(wrap_text=True, vertical="center"))
+    ws.merge_cells(f"A{RR + i}:G{RR + i}")
     for col, f, sfx in (("H", f_s, "sem"), ("I", f_c, "com"), ("J", f_p, "pess")):
         calc(ws[f"{col}{RR + i}"], fmt, True).value = f
         nome(f"pj_{('pay', 'a12', 'cx')[i]}_{sfx}", ws, f"{col}{RR + i}")
 put(ws, f"A{RR + 3}", "Sem implantação o projeto se paga no 1º mês; com implantação, revisão humana e MLOps [H] o payback é o do KPI 'Payback do projeto'. No pessimista o caixa em regime mal cobre a revisão e o MLOps.", f_note)
+ws.merge_cells(f"A{RR + 3}:O{RR + 3}")
 ws.freeze_panes = f"B{FX0}"
 imprimir(ws, "6:6")
 
@@ -1510,6 +1528,9 @@ tc.series[0].graphicalProperties.solidFill = RISCO
 tc.series[1].graphicalProperties.solidFill = VITAL_S
 tc.y_axis.number_format = '#,##0'
 tc.x_axis.scaling.orientation = "maxMin"
+tc.x_axis.tickLblPos = "low"
+tc.x_axis.delete = False
+tc.y_axis.delete = False
 tc.legend.position = "b"
 ws.add_chart(tc, f"A{TCF + 1}")
 r = TCF + 23
@@ -1552,9 +1573,6 @@ titulo(ws, "KPIs e gates", "Cada KPI com valor esperado (fórmula viva), meta, g
 larguras(ws, {"A": 34, "B": 44, "C": 15, "D": 15, "E": 15, "F": 46, "G": 14, "H": 24, "I": 28, "J": 50})
 cab(ws, 5, ["KPI", "Definição", "Valor esperado", "Meta (alvo para escalar)", "Gatilho", "Regra do gatilho (ação)", "Unidade", "Frequência", "Fonte", "Critério da meta"], h=34)
 KR = R["roi_v2"]["kpis_regra"]
-put(ws, "H3", "Fração do uplift que zera o lucro do ciclo (Base) = custo total ÷ benefício", f_note)
-calc(ws["J3"], PCT1, True).value = "=INDEX(cn_custo,2)/INDEX(cn_benef,2)"
-nome("f_zero", ws, "J3")
 put(ws, "A4", "Meta = " + KR["meta"] + "; esperado = " + KR["esperado"] + "; gatilho = " + KR["gatilho"] + ". As três colunas são distintas.", f_note)
 K = R["roi_v2"]["kpis"]
 S60 = "(saidas_mes*meses_ciclo)"
@@ -1619,7 +1637,11 @@ for i, (kpi, defn, v, m, g, regra, un, fq, fo, fmt) in enumerate(KP):
     nome(f"kpi{i + 1}_esp", ws, f"C{rr_}")
     nome(f"kpi{i + 1}_meta", ws, f"D{rr_}")
     nome(f"kpi{i + 1}_gat", ws, f"E{rr_}")
-r = 6 + len(KP) + 1
+put(ws, f"A{6 + len(KP)}", "Fração do uplift que zera o lucro do ciclo (Base) = custo total ÷ benefício: base do gatilho do uplift e da retenção", f_note)
+calc(ws[f"C{6 + len(KP)}"], PCT1, True).value = "=INDEX(cn_custo,2)/INDEX(cn_benef,2)"
+ws.merge_cells(f"A{6 + len(KP)}:B{6 + len(KP)}")
+nome("f_zero", ws, f"C{6 + len(KP)}")
+r = 6 + len(KP) + 2
 secao(ws, r, "Experimentos com poder: ciclos necessários e MDE (teste z bicaudal; α e poder em Premissas 6)", 9)
 r += 1
 cab(ws, r, ["Teste", "Decisão que o teste libera", "n tratado/ciclo", "n controle/ciclo", "p0 (controle)", "Δ esperado", "Break-even", "MDE 1 ciclo (Excel)", "MDE 1 ciclo (Python)"], h=34)
@@ -1718,148 +1740,218 @@ imprimir(ws)
 # ======================================================================================================================
 ws = ws_capa
 ws.sheet_view.showGridLines = False
-larguras(ws, {"A": 5, "B": 54, "C": 20, "D": 24, "E": 34, "F": 62})
-put(ws, "A1", "Modelo de ROI da Retenção", f_title)
-put(ws, "A2", "Vitaliza · Entrega final S10 · trilha de Negócios · Racional Financeiro · unidade: o ciclo de 60 dias por cliente; manchete: o mês em regime (ciclo ÷ 2)", f_sub)
-ws.row_dimensions[1].height = 30
-for i in range(1, 7):
-    ws.cell(3, i).border = Border(bottom=Side(style="thick", color=VITAL))
-put(ws, "B5", "Cenário (muda só a reversão e recalcula tudo)", f_bold)
-c = put(ws, "C5", "Base", Font(name=FONTE, size=12, bold=True, color=ASFALTO), fill=fill_sol, al=al_c, border=b_box)
-nome("cen_nome", ws, "C5")
+ws.column_dimensions["A"].width = 3
+for ci in range(2, 14):
+    ws.column_dimensions[L(ci)].width = 17.5
+FT = "Bahnschrift SemiBold"
+FTC = "Bahnschrift SemiBold Condensed"
+FS = "Segoe UI"
+
+
+def merge(rng, v=None, font=None, fill=None, al=None, border=None, fmt=None):
+    ws.merge_cells(rng)
+    c = ws[rng.split(":")[0]]
+    if v is not None:
+        c.value = v
+    if font:
+        c.font = font
+    if al:
+        c.alignment = al
+    if fmt:
+        c.number_format = fmt
+    # preenche/borda em todas as células da mesclagem
+    for row in ws[rng]:
+        for cc in row:
+            if fill:
+                cc.fill = fill
+            if border:
+                cc.border = border
+    return c
+
+
+A_L = Alignment(horizontal="left", vertical="center", wrap_text=True, indent=1)
+A_R = Alignment(horizontal="right", vertical="center", indent=1)
+A_C = Alignment(horizontal="center", vertical="center", wrap_text=True)
+f_cap = Font(name=FS, size=9, bold=True, color=VITAL_S)
+f_hd = Font(name=FS, size=9, bold=True, color="FFFFFF")
+f_tx = Font(name=FS, size=10, color=ASFALTO)
+f_nt = Font(name=FS, size=9, color=MUTED)
+f_num = Font(name=FT, size=13, color=ASFALTO)
+f_hair = Border(bottom=Side(style="thin", color=LINHA))
+H = {1: 9, 2: 39, 3: 18, 4: 6, 5: 9, 6: 25.5, 7: 9, 8: 21, 9: 19.5, 10: 42, 11: 21, 12: 9, 13: 21, 14: 19.5}
+for k, v in H.items():
+    ws.row_dimensions[k].height = v
+merge("B2:K2", "Modelo de ROI da Retenção", Font(name=FT, size=26, color=ASFALTO), al=Alignment(vertical="center"))
+merge("B3:M3", "Entrega final S10 · trilha de Negócios · Racional Financeiro · unidade: o ciclo de 60 dias por cliente · manchete: o mês em regime (ciclo ÷ 2)", Font(name=FS, size=10, color=MUTED),
+      al=Alignment(vertical="center"))
+for ci in range(2, 14):
+    ws.cell(4, ci).border = Border(bottom=Side(style="thick", color=ASFALTO))
+merge("B6:D6", "Cenário (muda só a reversão)", Font(name=FS, size=10, bold=True, color=ASFALTO), al=Alignment(vertical="center"))
+sel = merge("E6:F6", "Base", Font(name=FS, size=12, bold=True, color=ASFALTO), fill=fill_sol, al=A_C, border=Border(left=fio, right=fio, top=Side(style="thin", color=ASFALTO), bottom=Side(style="thin", color=ASFALTO)))
+nome("cen_nome", ws, "E6")
 dv = DataValidation(type="list", formula1='"Pessimista,Base,Otimista"', allow_blank=False, showDropDown=False)
 dv.error = "Escolha Pessimista, Base ou Otimista"
 dv.prompt = "Escolha o cenário de reversão"
 ws.add_data_validation(dv)
-dv.add("C5")
-put(ws, "D5", '="Posição "&cen_idx&" de 3"', f_note)
-put(ws, "F5", "Pessimista/Otimista usam os limites do IC95% da campanha de 10/08; custos e decisão ficam no Base.", f_note, al=al_wrap)
-r = 7
-secao(ws, r, "Em regime: o mês típico (ciclo de 60 dias ÷ 2, metade da carteira por mês)", 6)
-cab(ws, r + 1, ["", "Indicador", "Valor", "Complemento", "", "Como ler"], h=22)
-REG = [
-    ("Lucro econômico por mês", "=reg_lucro", BRL0, "=reg_lucro_caixa", BRL0, '="Lucro econômico (com fadiga [H]) ; ao lado, o lucro de caixa por mês. ROI "&FIXED(ciclo_roi,1)&"× = lucro ÷ custo total (caixa + fadiga)."'),
-    ("Custo de caixa por mês", "=reg_caixa", BRL0, "=reg_fad", BRL0, '="E-mail, canais, cupom e IA do mês. Ao lado, a fadiga [H] por mês: custo econômico, NÃO é caixa."'),
-    ("% do orçamento de R$ 40 mil por mês", "=orc_frac_esp", PCT1, "=orc_frac", PCT1, '="Gasto esperado de caixa ÷ orçamento; ao lado, a reserva (cupom a 100% de resgate). O orçamento é teto, não meta."'),
-    ("Contatos por mês  |  retidos persistentes por mês", "=reg_n", N0, "=reg_retidos", N1, '="Contatados do mês (cobertura + E4) e retidos persistentes (saídas evitadas × φ do plano)."'),
-    ("% do churn devolvido (mesma janela de 60 dias)", "=kpi12_esp", PCT1, "", None, '="Retidos persistentes de um ciclo ÷ saídas da base em 60 dias (2 × saídas por mês em 2026)."'),
-]
-for i, (rot, f, fmt, f2, fmt2, nota) in enumerate(REG):
-    rr_ = r + 2 + i
-    put(ws, f"B{rr_}", rot, f_bold, al=al_wrap)
-    calc(ws[f"C{rr_}"], fmt, True).value = f
-    ws[f"C{rr_}"].font = Font(name=FONTE, size=14, bold=True, color=VITAL_S)
-    ws[f"C{rr_}"].alignment = al_r
-    if f2:
-        calc(ws[f"D{rr_}"], fmt2).value = f2
-        ws[f"D{rr_}"].alignment = al_r
-    put(ws, f"F{rr_}", nota, f_note, al=al_wrap)
-    ws.row_dimensions[rr_].height = 32
-r = r + 2 + len(REG) + 1
-secao(ws, r, "O ciclo de 60 dias da carteira inteira, em 5 linhas", 6)
-cab(ws, r + 1, ["#", "Passo", "Valor", "", "", "Como se calcula"], h=22)
+dv.add("E6")
+merge("G6:M6", '="Posição "&cen_idx&" de 3 · Pessimista e Otimista usam os limites do IC95% da campanha de 10/08; custos e decisão ficam no Base."', f_nt, al=A_L)
+merge("B8:M8", "EM REGIME: O MÊS TÍPICO (CICLO DE 60 DIAS ÷ 2, METADE DA CARTEIRA POR MÊS)", f_cap, al=Alignment(vertical="center"))
+CARDS = [("B", "D", VITAL, "LUCRO ECONÔMICO POR MÊS", "=reg_lucro", BRL0, '="lucro de caixa R$ "&FIXED(reg_lucro_caixa,0)&" · ROI "&FIXED(ciclo_roi,1)&"×"', VITAL_S),
+         ("E", "G", SOL, "CUSTO DE CAIXA POR MÊS", "=reg_caixa", BRL0, '=FIXED(orc_frac_esp*100,1)&"% do orçamento de R$ 40 mil (teto, não meta)"', ASFALTO),
+         ("H", "J", ASFALTO, "RETIDOS PERSISTENTES POR MÊS", "=reg_retidos", N0, '="de "&FIXED(reg_n,0)&" contatos · custo por retido R$ "&FIXED(ciclo_cpr_caixa,0)&" · CAC R$ "&FIXED(cac_brl,0)', ASFALTO),
+         ("K", "M", PULSO, "CHURN DEVOLVIDO", "=kpi12_esp", PCT1, '="das saídas da mesma janela de 60 dias"', ASFALTO)]
+for c0, c1, cor, rot, f, fmt, nota, ncor in CARDS:
+    top = Border(top=Side(style="medium", color=cor))
+    merge(f"{c0}9:{c1}9", rot, f_hd if False else Font(name=FS, size=9, bold=True, color=MUTED), fill=PatternFill("solid", fgColor="FFFFFF"), al=A_L, border=top)
+    merge(f"{c0}10:{c1}10", f, Font(name=FTC, size=34, color=ncor), fill=PatternFill("solid", fgColor="FFFFFF"), al=Alignment(horizontal="left", vertical="center", indent=1), fmt=fmt)
+    merge(f"{c0}11:{c1}11", nota, f_nt, fill=PatternFill("solid", fgColor="FFFFFF"), al=A_L)
+merge("B13:M13", "O CICLO DE 60 DIAS DA CARTEIRA INTEIRA, EM 5 LINHAS", f_cap, al=Alignment(vertical="center"))
+hd = Border(bottom=Side(style="thin", color=ASFALTO))
+for rng, v in [("B14:B14", "#"), ("C14:G14", "PASSO"), ("H14:I14", "VALOR"), ("J14:M14", "COMO SE CALCULA")]:
+    if rng.split(":")[0] == rng.split(":")[1]:
+        c = ws[rng.split(":")[0]]
+        c.value, c.font, c.fill, c.alignment = v, f_hd, fill_head, A_C
+    else:
+        merge(rng, v, f_hd, fill_head, A_C if "VALOR" not in v else A_R)
 LIN5 = [
     ("1", "Contatos no ciclo", "=ciclo_n", N0, "Clientes ativos P1 e P2 acima do break-even de cobertura (p ≥ p*), fora do holdout de 10%, mais o R ativo no teste E4."),
-    ("2", "Retidos incrementais (persistentes)", "=ciclo_retidos", N1,
+    ("2", "Retidos incrementais (persistentes)", "=ciclo_retidos", N0,
      '="Saídas evitadas em 60 dias ("&FIXED(ciclo_evit,0)&" = Σ uplift × p) × φ do plano ("&FIXED(phi,2)&" mensal, "&FIXED(phi_anual,2)&" anual). Sem contato sairiam "&FIXED(ciclo_sem_contato,0)&"."'),
-    ("3", "Receita líquida preservada (12 meses)", "=ciclo_benef", BRL0, "Retidos × valor de reter (φ × LTV: receita líquida de taxa da loja/cartão menos custo de servir R$ 4,20). Nunca 100%."),
-    ("4", "Custos: ofertas, canais, IA e fadiga", "=ciclo_custo", BRL0,
-     '="Cupom R$ "&FIXED(ciclo_c_cupom,0)&" · e-mail+push R$ "&FIXED(ciclo_c_email,0)&" · WhatsApp R$ "&FIXED(ciclo_c_wa,0)&" · CS R$ "&FIXED(ciclo_c_cs,0)&" · IA 2 meses (tokens+infra) R$ "&FIXED(ciclo_c_ia,0)&" · fadiga [H], não caixa, R$ "&FIXED(ciclo_fad,0)'),
-    ("5", "Lucro econômico  |  ROI  |  payback do ciclo", "=ciclo_lucro", BRL0, "Lucro = receita preservada − custos (caixa + fadiga). ROI = lucro econômico ÷ custo total. Payback do ciclo = 1º mês com o caixa acumulado de um ciclo ≥ 0, sem implantação/MLOps."),
+    ("3", "Receita líquida preservada (12 meses)", "=ciclo_benef", BRL0, "Retidos × valor de reter (φ × LTV, líquido de taxa da loja/cartão e do custo de servir de R$ 4,20). Nunca 100%."),
+    ("4", "Custos: ofertas, canais, IA e fadiga", "=-ciclo_custo", BRL0,
+     '="Cupom R$ "&FIXED(ciclo_c_cupom,0)&" · e-mail+push R$ "&FIXED(ciclo_c_email,0)&" · WhatsApp R$ "&FIXED(ciclo_c_wa,0)&" · CS R$ "&FIXED(ciclo_c_cs,0)&" · IA 2 meses R$ "&FIXED(ciclo_c_ia,0)&" · fadiga [H], não caixa, R$ "&FIXED(ciclo_fad,0)'),
+    ("5", '="Lucro econômico · ROI "&FIXED(ciclo_roi,1)&"× · payback do ciclo "&payback_sel&IF(payback_sel=1," mês"," meses")', "=ciclo_lucro", BRL0,
+     "Lucro = receita preservada − custos (caixa + fadiga). ROI = lucro ÷ custo total. Payback = 1º mês com o caixa de um ciclo ≥ 0, sem implantação/MLOps."),
 ]
 for i, (n_, rot, f, fmt, como) in enumerate(LIN5):
-    rr_ = r + 2 + i
-    put(ws, f"A{rr_}", n_, f_bold, al=al_c)
-    put(ws, f"B{rr_}", rot, f_bold, al=al_wrap)
-    calc(ws[f"C{rr_}"], fmt, True).value = f
-    ws[f"C{rr_}"].font = Font(name=FONTE, size=14, bold=True, color=VITAL_S)
-    ws[f"C{rr_}"].alignment = al_r
-    put(ws, f"F{rr_}", como, f_note, al=al_wrap)
-    ws.row_dimensions[rr_].height = 36
-r5 = r + 2 + 4
-calc(ws[f"D{r5}"], '"ROI "0.0"×"', True).value = "=ciclo_roi"
-calc(ws[f"E{r5}"], "@", True).value = '="payback do ciclo "&payback_sel&IF(payback_sel=1," mês"," meses")'
-for cc in (f"D{r5}", f"E{r5}"):
-    ws[cc].font = Font(name=FONTE, size=11, bold=True, color=VITAL_S)
-    ws[cc].alignment = al_r
-r = r5 + 2
-secao(ws, r, "E daí?", 6)
-put(ws, f"B{r + 1}", '="Em regime, a política gera R$ "&FIXED(reg_lucro,0)&" de lucro por mês gastando R$ "&FIXED(reg_caixa,0)&" de caixa ("&FIXED(orc_frac_esp*100,1)&"% do orçamento): cada R$ 1,00 de custo (caixa + fadiga) devolve R$ "&FIXED(ciclo_roi,2)&" de lucro; o ciclo se paga em "&payback_sel&IF(payback_sel=1," mês"," meses")&" de caixa, sem implantação/MLOps."', f_base, al=al_wrap)
-put(ws, f"B{r + 2}", '="Reter um assinante custa R$ "&FIXED(ciclo_cpr_caixa,0)&" de caixa, contra R$ "&FIXED(cac_brl,0)&" para trazer um novo ("&FIXED(cac_brl/ciclo_cpr_caixa,1)&" vezes mais barato); o cupom só vai a quem passa de t* = "&FIXED(t_op,2)&", onde o resgate se paga."', f_base, al=al_wrap)
-for rr_ in (r + 1, r + 2):
-    ws.merge_cells(f"B{rr_}:F{rr_}")
-    ws.row_dimensions[rr_].height = 34
-    ws[f"B{rr_}"].fill = fill_soft
-r += 4
-secao(ws, r, "Tese do score (por ciclo)", 6)
-put(ws, f"B{r + 1}", '="A regra econômica evita ~R$ "&FIXED(tese_regra/1000,1)&" mil (cupom só acima do break-even, em vez de todo o mensal); o score soma ~R$ "&FIXED(tese_score/1000,1)&" mil ao escolher quem recebe o cupom (IC90 de R$ "&FIXED(tese_ic_lo/1000,1)&" a "&FIXED(tese_ic_hi/1000,1)&" mil"&IF(tese_inclui_zero="SIM","; inclui 0","; exclui 0")&") e vale até ~R$ "&FIXED(tese_canal/1000,1)&" mil se o E2 ou o E3 provarem efeito."', f_base, al=al_wrap)
-ws.merge_cells(f"B{r + 1}:F{r + 1}")
-ws.row_dimensions[r + 1].height = 34
-ws[f"B{r + 1}"].fill = fill_soft
-r += 3
-secao(ws, r, "Indicadores-chave do ciclo", 6)
-cab(ws, r + 1, ["", "Indicador", "Cenário ativo", "Meta/gatilho", "Leitura", ""], h=22)
+    rr_ = 15 + i
+    ws.row_dimensions[rr_].height = 30
+    last = i == 4
+    bd = Border(top=Side(style="medium", color=ASFALTO), bottom=Side(style="medium", color=ASFALTO)) if last else f_hair
+    c = ws[f"B{rr_}"]
+    c.value, c.font, c.alignment, c.border = n_, Font(name=FT, size=13, color=ASFALTO), A_C, bd
+    merge(f"C{rr_}:G{rr_}", rot, Font(name=FS, size=10, bold=last, color=ASFALTO), al=A_L, border=bd)
+    merge(f"H{rr_}:I{rr_}", f, Font(name=FT, size=13, color=ASFALTO), fill=fill_sol if last else None, al=A_R, border=bd, fmt=fmt)
+    merge(f"J{rr_}:M{rr_}", como, f_nt, al=A_L, border=bd)
+ws["H18"].font = Font(name=FT, size=13, color=RISCO)
+for k in (20, 24, 28, 31, 35):
+    ws.row_dimensions[k].height = 9
+merge("B21:H21", "OS TRÊS CENÁRIOS, LADO A LADO (INDEPENDENTES DO SELETOR)", f_cap, al=Alignment(vertical="center"))
+merge("I21:M21", "LUCRO ECONÔMICO POR MÊS EM REGIME (R$)", f_cap, al=Alignment(vertical="center"))
+ws.row_dimensions[21].height = 21
+ws.row_dimensions[22].height = 19.5
+merge("B22:E22", "INDICADOR", f_hd, fill_head, A_L)
+for col, v in zip("FGH", ["PESSIMISTA", "BASE", "OTIMISTA"]):
+    c = ws[f"{col}22"]
+    c.value, c.font, c.fill, c.alignment = v, f_hd, PatternFill("solid", fgColor=VITAL_S if col == "G" else ASFALTO), A_R
+CEN = [("Lucro econômico do ciclo", "lucro", BRL0), ("Lucro econômico por mês em regime", "lmes", BRL0), ("ROI (lucro econômico ÷ custo com fadiga)", "roi", X1),
+       ("Payback do ciclo (meses, sem implantação)", "pay", N0), ("Custo por retido (só caixa)", "cpr", BRL0)]
+for i, (rot, key, fmt) in enumerate(CEN):
+    rr_ = 23 + i
+    ws.row_dimensions[rr_].height = 22.5
+    merge(f"B{rr_}:E{rr_}", rot, f_tx, al=A_L, border=f_hair)
+    for j, c_ in enumerate("FGH"):
+        c = ws[f"{c_}{rr_}"]
+        c.value = f"=INDEX(cn_{key},{j + 1})"
+        c.font = Font(name=FT, size=13, color=ASFALTO)
+        c.number_format = fmt
+        c.alignment = A_R
+        c.border = f_hair
+        c.fill = fill_soft if c_ == "G" else PatternFill(fill_type=None)
+bcc = BarChart()
+bcc.type = "col"
+bcc.height, bcc.width = 4.5, 16
+bcc.add_data(Reference(ws_cn, min_col=2, max_col=4, min_row=CNR["lmes"], max_row=CNR["lmes"]), from_rows=True, titles_from_data=False)
+bcc.set_categories(Reference(ws_cn, min_col=2, max_col=4, min_row=CN0 - 1, max_row=CN0 - 1))
+from openpyxl.chart.series import DataPoint
+from openpyxl.chart.label import DataLabelList
+for idx, cor in enumerate(["8A939C", VITAL, ASFALTO]):
+    pt = DataPoint(idx=idx)
+    pt.graphicalProperties.solidFill = cor
+    bcc.series[0].dPt.append(pt)
+bcc.series[0].dLbls = DataLabelList()
+bcc.series[0].dLbls.showVal = True
+bcc.series[0].dLbls.showSerName = bcc.series[0].dLbls.showCatName = bcc.series[0].dLbls.showLegendKey = False
+bcc.legend = None
+bcc.y_axis.delete = False
+bcc.x_axis.delete = False
+bcc.y_axis.majorGridlines = None
+bcc.y_axis.number_format = '#,##0'
+bcc.y_axis.delete = True
+ws.add_chart(bcc, "I22")
+# indicadores
+merge("B29:M29", "INDICADORES-CHAVE DO CICLO", f_cap, al=Alignment(vertical="center"))
+ws.row_dimensions[29].height = 21
+ws.row_dimensions[30].height = 19.5
+merge("B30:G30", "INDICADOR", f_hd, fill_head, A_L)
+merge("H30:I30", "CENÁRIO ATIVO", f_hd, fill_head, A_R)
+merge("J30:K30", "META / GATILHO", f_hd, fill_head, A_R)
+merge("L30:M30", "LEITURA", f_hd, fill_head, A_L)
 IND = [
-    ("LTV em risco dos contatados (Σp × LTV, 12 meses)", "=ciclo_ltv_risco", BRL0, "", "Receita líquida esperada que sairia sem contato", None),
+    ("LTV em risco dos contatados (Σp × LTV, 12 meses)", "=ciclo_ltv_risco", BRL0, "", "receita que sairia sem contato", None),
     ("Retenção em 60 dias dos contatados", "=kpi2_esp", PCT1, "=kpi2_gat", "gatilho: igual ao sem contato", PCT1),
-    ("Uplift da política vs holdout", "=kpi1_esp", PCT2, "=kpi1_gat", "gatilho: MDE de um ciclo", PCT2),
-    ("Custo por retido incremental (só caixa)", "=kpi5_esp", BRL, "=kpi5_gat", "CAC R$ 118 é o teto", BRL),
+    ("Uplift da política vs holdout", "=kpi1_esp", PCT2, "=kpi1_gat", "gatilho: uplift que zera o lucro", PCT2),
+    ("Custo por retido incremental (só caixa)", "=kpi5_esp", BRL0, "=kpi5_gat", "CAC é o teto", BRL0),
     ("Orçamento: reserva do mês ÷ R$ 40 mil", "=kpi11_esp", PCT1, "=kpi11_gat", "teto, não meta", PCT1),
-    ("LTV de manchete (12 meses, mensal, mix de canais, sem φ) | LTV/CAC", "=ltv_m_mix", BRL0, "=ltv_cac", "LTV/CAC: LTV ÷ CAC de R$ 118; por canal vai de 2,1 a 2,5 (Premissas)", X1),
-    ("Custo de reposição: saídas por mês × CAC", "=custo_reposicao", BRL0, "", "o que custa repor quem sai, por mês (924 × R$ 118)", None),
-    ("Viés de calibração do score (recalibrado no ciclo anterior)", "=vies_calib", '+0.0" p.p.";-0.0" p.p."', "=vies_gat", "gatilho: refazer o Platt acima de 2 p.p.", '0.0" p.p."'),
+    ("LTV de manchete (mensal, mix de canais, sem φ) | LTV/CAC", "=ltv_m_mix", BRL0, "=ltv_cac", "por canal: 2,1× a 2,5×", X1),
+    ("Custo de reposição: saídas por mês × CAC", "=custo_reposicao", BRL0, "", "924 × R$ 118 por mês", None),
+    ("Viés de calibração do score (ciclo anterior)", "=vies_calib", '+0.0" p.p.";-0.0" p.p."', "=vies_gat", "gatilho: refazer o Platt", '0.0" p.p."'),
     ("P(lucro > 0) · incerteza do uplift (Python)", "=p_lucro_uplift", PCT2, "", "simulação do notebook 17", None),
 ]
 for i, (rot, f, fmt, g, leit, gfmt) in enumerate(IND):
-    rr_ = r + 2 + i
-    put(ws, f"B{rr_}", rot)
-    calc(ws[f"C{rr_}"], fmt, True).value = f
-    if g:
-        calc(ws[f"D{rr_}"], gfmt).value = g
-    put(ws, f"E{rr_}", leit, f_note)
-    ws.merge_cells(f"E{rr_}:F{rr_}")
-r = r + 2 + len(IND) + 1
-secao(ws, r, "Os três cenários lado a lado (independentes do seletor)", 6)
-cab(ws, r + 1, ["", "", "Pessimista", "Base", "Otimista", "Leitura"], h=22)
-for i, (rot, key, fmt) in enumerate([("Lucro econômico do ciclo", "lucro", BRL0), ("Lucro econômico por mês em regime", "lmes", BRL0), ("ROI (lucro econômico ÷ custo com fadiga)", "roi", X1),
-                                     ("Payback do ciclo (meses, sem implantação)", "pay", N0), ("Custo por retido (só caixa)", "cpr", BRL)]):
-    rr_ = r + 2 + i
-    put(ws, f"B{rr_}", rot)
-    for j, c_ in enumerate("CDE"):
-        calc(ws[f"{c_}{rr_}"], fmt, True).value = f"=INDEX(cn_{key},{j + 1})"
-put(ws, f"F{r + 2}", "Mesma decisão, só a reversão muda: o lucro é positivo até no limite inferior do IC95%.", f_note, al=al_wrap)
-r = r + 8
-secao(ws, r, "Integridade do modelo", 6)
-put(ws, f"B{r + 1}", '="Checks contra o Python (results.json): "&ck_ok&" de "&ck_total&" OK"&IF(ck_skip>0," ("&ck_skip&" só valem no cenário Base)","")', f_bold)
-ws.merge_cells(f"B{r + 1}:E{r + 1}")
-put(ws, f"F{r + 1}", '=IF(ck_err=0,"TUDO OK","HÁ ERROS: veja a aba Checks")', f_bold, al=al_c)
-ws.conditional_formatting.add(f"F{r + 1}", FormulaRule(formula=['ck_err=0'], fill=PatternFill("solid", bgColor="C6EFCE"), font=Font(color="006100", bold=True)))
-ws.conditional_formatting.add(f"F{r + 1}", FormulaRule(formula=['ck_err>0'], fill=PatternFill("solid", bgColor="FFC7CE"), font=Font(color="9C0006", bold=True)))
-put(ws, f"B{r + 2}", '="Tetos do enunciado (WhatsApp 1.500, CS 300, push 1/sem, R$ 40 mil por mês): "&IF(COUNTIF(tetos_status,"OK")=ROWS(tetos_status),"todos respeitados","ESTOURO: veja o P&L")', f_base)
-ws.merge_cells(f"B{r + 2}:F{r + 2}")
-r += 4
-secao(ws, r, "Guia das abas", 6)
+    rr_ = 31 + i
+    ws.row_dimensions[rr_].height = 22.5
+    merge(f"B{rr_}:G{rr_}", rot, f_tx, al=A_L, border=f_hair)
+    merge(f"H{rr_}:I{rr_}", f, f_num, al=A_R, border=f_hair, fmt=fmt)
+    merge(f"J{rr_}:K{rr_}", g or None, f_num, al=A_R, border=f_hair, fmt=gfmt or "General")
+    merge(f"L{rr_}:M{rr_}", leit, f_nt, al=A_L, border=f_hair)
+r = 31 + len(IND) + 1
+ws.row_dimensions[r - 1].height = 9
+merge(f"B{r}:M{r}", "E DAÍ?", f_cap, al=Alignment(vertical="center"))
+ws.row_dimensions[r].height = 21
+EDAI = ['="Em regime, a política gera R$ "&FIXED(reg_lucro,0)&" de lucro por mês gastando R$ "&FIXED(reg_caixa,0)&" de caixa ("&FIXED(orc_frac_esp*100,1)&"% do orçamento): cada R$ 1,00 de custo (caixa + fadiga) devolve R$ "&FIXED(ciclo_roi,2)&" de lucro; o ciclo se paga em "&payback_sel&IF(payback_sel=1," mês"," meses")&" de caixa, sem implantação/MLOps."',
+        '="Reter um assinante custa R$ "&FIXED(ciclo_cpr_caixa,0)&" de caixa, contra R$ "&FIXED(cac_brl,0)&" para trazer um novo ("&FIXED(cac_brl/ciclo_cpr_caixa,1)&" vezes mais barato); o cupom só vai a quem passa de t* = "&FIXED(t_op,2)&", onde o resgate se paga."',
+        '="Tese do score: a regra econômica evita ~R$ "&FIXED(tese_regra/1000,1)&" mil por ciclo (cupom só acima do break-even); o score soma ~R$ "&FIXED(tese_score/1000,1)&" mil ao escolher quem recebe o cupom (IC90 de R$ "&FIXED(tese_ic_lo/1000,1)&" a "&FIXED(tese_ic_hi/1000,1)&" mil"&IF(tese_inclui_zero="SIM","; inclui 0","; exclui 0")&") e vale até ~R$ "&FIXED(tese_canal/1000,1)&" mil se o E2 ou o E3 provarem efeito."']
+for i, f in enumerate(EDAI):
+    rr_ = r + 1 + i
+    ws.row_dimensions[rr_].height = 34
+    merge(f"B{rr_}:M{rr_}", f, Font(name=FS, size=11, color=ASFALTO), fill=PatternFill("solid", fgColor="FFFFFF"), al=Alignment(horizontal="left", vertical="center", wrap_text=True, indent=1),
+          border=Border(left=Side(style="thick", color=SOL)))
+r = r + 1 + len(EDAI)
+ws.row_dimensions[r].height = 9
+r += 1
+merge(f"B{r}:M{r}", "INTEGRIDADE DO MODELO", f_cap, al=Alignment(vertical="center"))
+ws.row_dimensions[r].height = 21
+ws.row_dimensions[r + 1].height = 25.5
+merge(f"B{r + 1}:G{r + 1}", '="Checks contra o Python (results.json): "&ck_ok&" de "&ck_total&" OK"&IF(ck_skip>0," ("&ck_skip&" só valem no cenário Base)","")', Font(name=FS, size=10, bold=True, color=ASFALTO), al=A_L)
+merge(f"H{r + 1}:I{r + 1}", '=IF(ck_err=0,"TUDO OK","HÁ ERROS: veja Checks")', Font(name=FS, size=10, bold=True, color="0D1B2A"), al=A_C)
+ws.conditional_formatting.add(f"H{r + 1}", FormulaRule(formula=['ck_err=0'], fill=PatternFill("solid", bgColor="00C389"), font=Font(color="0D1B2A", bold=True)))
+ws.conditional_formatting.add(f"H{r + 1}", FormulaRule(formula=['ck_err>0'], fill=PatternFill("solid", bgColor="FFC7CE"), font=Font(color="9C0006", bold=True)))
+merge(f"J{r + 1}:M{r + 1}", '="Tetos (WhatsApp 1.500, CS 300, push 1/sem, R$ 40 mil por mês): "&IF(COUNTIF(tetos_status,"OK")=ROWS(tetos_status),"todos respeitados","ESTOURO: veja o P&L")', f_nt, al=A_L)
+r += 3
+merge(f"B{r}:M{r}", "GUIA DAS ABAS", f_cap, al=Alignment(vertical="center"))
+ws.row_dimensions[r].height = 21
 GUIA = [("Premissas", "Cada premissa numa célula nomeada, com valor, unidade, fonte e tipo; LTV definido uma vez."),
         ("Cortes", "Um score, três cortes: break-evens, tabela por corte, perda por falso negativo, t* em fórmula viva, matriz de confusão e tese do score."),
         ("P&L", "P&L do ciclo por público, oferta e canal; custo de IA (tokens + infraestrutura); visão mensal em regime; tetos e orçamento."),
         ("Cenários", "Três cenários só de reversão, tornado (φ, resgate, uplift, janela, fadiga) e sensibilidade 'case v2'."),
         ("Payoff", "Matriz cortes × 27 estados; Maximin, Laplace, Maximax e minimax regret."),
         ("KPIs e gates", "KPIs com meta, gatilho e ação; experimentos (E1 a E5 e holdout) com MDE e ciclos necessários."),
-        ("Fluxo de caixa", "Caixa mensal de um ciclo (23 meses, sem fadiga), payback do ciclo e gráficos por cenário."),
+        ("Fluxo de caixa", "Caixa mensal de um ciclo (23 meses, sem fadiga), payback do ciclo e do projeto, gráficos por cenário."),
         ("Checks", "Cada resultado-chave contra o valor do Python (results.json), com tolerância."),
         ("Base", "Dado: grupos da carteira de 30/09 (n e Σp); a conta de cada grupo é fórmula.")]
 for i, (a, d_) in enumerate(GUIA):
     rr_ = r + 1 + i
-    cc = put(ws, f"B{rr_}", a, Font(name=FONTE, size=10, bold=True, color=VITAL_S, underline="single"))
+    ws.row_dimensions[rr_].height = 18
+    cc = merge(f"B{rr_}:C{rr_}", a, Font(name=FS, size=10, bold=True, color=VITAL_S, underline="single"), al=A_L, border=f_hair)
     cc.hyperlink = Hyperlink(ref=cc.coordinate, location=f"'{a}'!A1", display=a)
-    put(ws, f"C{rr_}", d_, f_note)
-    ws.merge_cells(f"C{rr_}:F{rr_}")
+    merge(f"D{rr_}:M{rr_}", d_, f_nt, al=A_L, border=f_hair)
 r = r + len(GUIA) + 2
-put(ws, f"B{r}", "Legenda: ", f_bold)
-put(ws, f"C{r}", "dado/enunciado", f_in, fill=fill_in, al=al_c, border=b_box)
-put(ws, f"D{r}", "hipótese [H]", f_in, fill=fill_h, al=al_c, border=b_box)
-put(ws, f"E{r}", "fórmula", f_base, al=al_c, border=b_box)
-ws.freeze_panes = "A4"
+merge(f"B{r}:C{r}", "Legenda de cores", Font(name=FS, size=9, bold=True, color=MUTED), al=A_L)
+merge(f"D{r}:E{r}", "dado / enunciado", f_in, fill_in, A_C)
+merge(f"F{r}:G{r}", "hipótese [H]", f_in, fill_h, A_C)
+merge(f"H{r}:I{r}", "fórmula", f_tx, al=A_C)
+ws.freeze_panes = "A5"
 imprimir(ws, paisagem=True)
 
 # ======================================================================================================================
@@ -1868,7 +1960,7 @@ imprimir(ws, paisagem=True)
 ws = ws_ck
 titulo(ws, "Checks contra o Python", "Cada resultado-chave da planilha (fórmula) contra o valor de outputs/results.json. Tolerância relativa e piso absoluto por linha; "
        "'—' = só vale com o seletor da Capa em Base (o restante vale em qualquer cenário).", 10)
-larguras(ws, {"A": 5, "B": 18, "C": 62, "D": 17, "E": 17, "F": 11, "G": 11, "H": 14, "I": 9, "J": 8})
+larguras(ws, {"A": 5, "B": 18, "C": 80, "D": 17, "E": 17, "F": 11, "G": 11, "H": 14, "I": 9, "J": 8})
 cab(ws, 6, ["#", "Aba", "Resultado", "Excel (fórmula)", "Python (results.json)", "Tol. rel.", "Piso abs.", "Diferença", "Status", "Só Base"], h=30)
 CK = []
 
@@ -2114,19 +2206,100 @@ wb.active = 0
 SAIDA.parent.mkdir(parents=True, exist_ok=True)
 
 
-def _centralizar():
-    """Centraliza verticalmente todo o conteúdo (rótulos, valores e notas), preservando quebra e alinhamento horizontal."""
+def _estilizar():
+    """Redesign 'Papel e Rota' (editorial claro): Bahnschrift + Segoe UI, folha Névoa, blocos brancos, fios finos, centralização vertical,
+    quebra automática de rótulos cortados e alturas, recuo entre número e texto."""
+    import math
+    BAH, SEG = "Bahnschrift SemiBold", "Segoe UI"
+    nevoa = PatternFill("solid", fgColor=NEVOA)
+    branco = PatternFill("solid", fgColor="FFFFFF")
+    hair = Border(bottom=Side(style="thin", color=LINHA))
     for w in wb.worksheets:
-        for row in w.iter_rows():
+        merged_tl, merged_w = {}, {}
+        inner = set()
+        for mr in w.merged_cells.ranges:
+            tl = (mr.min_row, mr.min_col)
+            merged_tl[tl] = mr
+            merged_w[tl] = sum((w.column_dimensions[L(ci)].width or 9) for ci in range(mr.min_col, mr.max_col + 1))
+            for rr_ in range(mr.min_row, mr.max_row + 1):
+                for cc_ in range(mr.min_col, mr.max_col + 1):
+                    if (rr_, cc_) != tl:
+                        inner.add((rr_, cc_))
+        maxr, maxc = w.max_row + 1, w.max_column + 2
+        capa = w.title == "Capa"
+        for row in w.iter_rows(min_row=1, max_row=maxr, max_col=maxc):
             for c in row:
-                if c.value is None:
-                    continue
+                v = c.value
+                if not capa:
+                    # fonte
+                    f = c.font
+                    if f is not None and f.name == FONTE and v is not None:
+                        num = (isinstance(v, (int, float)) and not isinstance(v, bool)) or (isinstance(v, str) and v.startswith("=") and c.number_format not in ("General", "@"))
+                        hdr = c.fill is not None and c.fill.fgColor is not None and c.fill.fgColor.rgb in ("00" + ASFALTO, "FF" + ASFALTO) and c.fill.fill_type == "solid"
+                        if f.size and f.size >= 18:
+                            c.font = Font(name=BAH, size=26, color=ASFALTO)
+                        elif hdr:
+                            c.font = Font(name=SEG, size=9, bold=True, color="FFFFFF")
+                            if isinstance(v, str) and not v.startswith("="):
+                                c.value = v.upper()
+                        elif f.size == 11 and f.bold and f.color is not None and f.color.rgb in ("00" + VITAL_S, "FF" + VITAL_S):
+                            c.font = Font(name=SEG, size=9, bold=True, color=VITAL_S)
+                            if isinstance(v, str) and not v.startswith("="):
+                                c.value = v.upper()
+                        elif num:
+                            c.font = Font(name=BAH, size=(f.size or 10) + (1 if (f.size or 10) <= 10 else 0), color=(f.color.rgb if f.color and f.color.type == "rgb" else ASFALTO))
+                        else:
+                            c.font = Font(name=SEG, size=f.size or 10, bold=f.bold, italic=False, color=(f.color.rgb if f.color and f.color.type == "rgb" else ASFALTO), underline=f.underline)
+                    # fundo e bordas
+                    b = c.border
+                    boxed = b is not None and b.left is not None and b.left.style == "thin" and b.bottom is not None and b.bottom.style == "thin"
+                    if boxed:
+                        c.border = hair
+                    if c.fill is None or c.fill.fill_type is None:
+                        c.fill = branco if boxed else nevoa
+                # alinhamento vertical central
                 a = c.alignment
-                c.alignment = Alignment(horizontal=a.horizontal, vertical="center", wrap_text=a.wrap_text, indent=a.indent)
+                ind = a.indent
+                c.alignment = Alignment(horizontal=a.horizontal, vertical="center", wrap_text=a.wrap_text, indent=ind)
+        if capa:
+            continue
+        # recuo: texto à direita de número
+        for row in w.iter_rows(min_row=1, max_row=w.max_row, min_col=2, max_col=w.max_column):
+            for c in row:
+                if isinstance(c.value, str) and not c.value.startswith("=") and (c.row, c.column) not in inner:
+                    left = w.cell(c.row, c.column - 1).value
+                    if left is not None and (isinstance(left, (int, float)) or (isinstance(left, str) and left.startswith("="))):
+                        a = c.alignment
+                        if a.horizontal in (None, "general", "left"):
+                            c.alignment = Alignment(horizontal="left", vertical="center", wrap_text=a.wrap_text, indent=1)
+        # quebra e altura dos rótulos
+        need = {}
+        for row in w.iter_rows(min_row=1, max_row=w.max_row, max_col=w.max_column):
+            for c in row:
+                v = c.value
+                if not isinstance(v, str) or v.startswith("=") or (c.row, c.column) in inner:
+                    continue
+                width = merged_w.get((c.row, c.column), w.column_dimensions[L(c.column)].width or 9)
+                rng = merged_tl.get((c.row, c.column))
+                right = w.cell(c.row, (rng.max_col if rng else c.column) + 1).value
+                size = c.font.size or 10
+                est = len(v) * (size / 10.0) * 1.0
+                if est > width * 0.98 and (right is not None or rng or c.alignment.wrap_text):
+                    a = c.alignment
+                    c.alignment = Alignment(horizontal=a.horizontal, vertical="center", wrap_text=True, indent=a.indent)
+                    lines = math.ceil(est / (width * 0.98))
+                    need[c.row] = max(need.get(c.row, 0), lines * (size + 4.2) + 4)
+                elif c.alignment.wrap_text:
+                    lines = max(1, math.ceil(est / (width * 0.98)))
+                    need[c.row] = max(need.get(c.row, 0), lines * (size + 4.2) + 4)
+        for rr_, h in need.items():
+            cur = w.row_dimensions[rr_].height
+            if cur is None or cur < h:
+                w.row_dimensions[rr_].height = min(h, 160)
 
 
 def gerar():
-    _centralizar()
+    _estilizar()
     wb.save(SAIDA)
     nform = 0
     for w in wb.worksheets:
@@ -2226,7 +2399,7 @@ def validar():
             print("  ERRO:", base[("CHECKS", f"C{i}")], "| excel", base[("CHECKS", f"D{i}")], "| python", base[("CHECKS", f"E{i}")])
     # outros cenários: P&L tem de bater com o Python do cenário
     for cen, chave in (("Pessimista", "pessimista"), ("Otimista", "otimista")):
-        ws_capa["C5"].value = cen
+        ws_capa[NOMES["cen_nome"].split("!")[1]].value = cen
         tmp = Path(tempfile.gettempdir()) / f"roi_{chave}.xlsx"
         wb.save(tmp)
         v = _calcular(tmp)
@@ -2235,7 +2408,7 @@ def validar():
         print(f"Cenário {cen}: lucro P&L {lp:,.2f} vs Python {py['lucro_ciclo_brl']:,.2f}; "
               f"checks {v[('CHECKS', 'H4')]:.0f} OK / {v[('CHECKS', 'H5')]:.0f} ERRO / {v[('CHECKS', 'J4')]:.0f} ignorados")
         assert abs(lp - py["lucro_ciclo_brl"]) < 0.01
-    ws_capa["C5"].value = "Base"
+    ws_capa[NOMES["cen_nome"].split("!")[1]].value = "Base"
     n = _injetar_valores(SAIDA, base)
     print(f"valores calculados gravados no arquivo (cache): {n} células")
     assert err == 0 and not erros
