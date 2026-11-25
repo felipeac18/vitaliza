@@ -249,7 +249,7 @@ def detalhe(D, ctx, aviso_busca, ao_vivo, botao, sims, n_gerado):
         pc, faixa = P.faixa_de(p, r["publico"], D)
         pub = {"P1": "mensais", "P2": "anuais"}[r["publico"]]
         delta = (f'<div class="vz-delta {"up" if p1 > p0 else "down"}">{"▲" if p1 > p0 else "▼"} {dec(abs(p1 - p0), 3)} vs. o score de 30/09 ({dec(p0, 2)})</div>' if ctx["mexeu"] else "")
-        risco = cartao("", f'<div class="vz-risco"><div class="vz-risco-n">{dec(p, 2)}</div><div><div class="vz-big">score · chance de sair em 60 dias: {pct(p, 0)}</div>'
+        risco = cartao("", f'<div class="vz-risco"><div class="vz-risco-n">{dec(p, 2)}</div><div><div class="vz-big">score · chance de sair em 60 dias:&nbsp;{pct(p, 0)}</div>'
                        f'<div class="vz-lead" style="margin:2px 0 0">mais arriscado que <b>{'mais de 99%' if pc >= 0.995 else pct(pc, 0)}</b> dos {pub} ativos {selo_faixa(faixa)}</div>{delta}</div></div>'
                        + _regua(p, r["publico"], cob["p_star_P1"], cup["t_operacional"]), "vz-c-risco", rotulo="Score do modelo · calibrado")
         assoc = [f for f in fatores if f[2] > 0 and f[3] in _ASSOCIACAO]

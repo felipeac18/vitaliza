@@ -202,8 +202,9 @@ def dv(fn, keys):
     return None if any(v is None for v in vals) else fn(*vals)
 
 
-def H() -> str:
-    return '<span class="h" title="Hipótese ou premissa do grupo, ainda não medida">H</span>'
+def H(antes_de_pontuacao: bool = False) -> str:
+    estilo = ' style="margin-right:0"' if antes_de_pontuacao else ""
+    return f'<span class="h"{estilo} title="Hipótese ou premissa do grupo, ainda não medida">H</span>'
 
 
 def seg_idx(sid: str) -> int:
@@ -625,7 +626,7 @@ def s1():
  <div class="box ask"><h3>O que o Conselho aprova ({LK("board", "Board Deck, slide 4")})</h3>
   <ul class="tight">
    <li><b>CRM em regime:</b> até {RB("roi_v2.orcamento.reservado_mes_brl", True)}/mês ({RP("roi_v2.orcamento.fracao_reservada_mes")} dos {RB("roi_v2.orcamento.orcamento_mes_brl", True)}; esperado {RB("roi_v2.orcamento.esperado_mes_brl", True)}, IA incluída).</li>
-   <li><b>Projeto:</b> {RB("roi_v2.payback_projeto.premissas.implantacao_brl", True)} de implantação + {der(lambda a, b: a + b, ["roi_v2.payback_projeto.premissas.revisao_humana_mes_brl", "roi_v2.payback_projeto.premissas.mlops_mes_brl"], lambda v: brl_txt(v, True))}/mês de equipe (revisão humana e MLOps {H()}).</li>
+   <li><b>Projeto:</b> {RB("roi_v2.payback_projeto.premissas.implantacao_brl", True)} de implantação + {der(lambda a, b: a + b, ["roi_v2.payback_projeto.premissas.revisao_humana_mes_brl", "roi_v2.payback_projeto.premissas.mlops_mes_brl"], lambda v: brl_txt(v, True))}/mês de equipe (revisão humana e MLOps {H(True)}).</li>
    <li><b>10 semanas com gates:</b> segurança na semana {RW("experimentos_v2.cronograma[4].semana")}, valor na {RW("experimentos_v2.holdout.semana_conclusao")} (o cupom segue em teste até a {RW("experimentos_v2.e1.semana_conclusao")}); <b>holdout de 10%</b> e <b>silêncio</b> para o anual parado.</li>
   </ul></div>
  <div class="box honest"><h3>Onde está o valor, sem exagero</h3>
@@ -994,7 +995,7 @@ def s6():
            + lin("holdout", "Holdout 10%", "política inteira × nada"))
     corpo = f"""
 <table class="t"><thead><tr><th>Teste</th><th class='r'>n por ciclo<br>(T × C)</th><th class='r'>Efeito<br>esperado</th><th class='r'>Break-<br>even</th><th class='r'>MDE<br>1 ciclo</th><th class='r'>Ciclos</th><th>Decide na<br>semana</th></tr></thead><tbody>{tab}</tbody></table>
-<p class="note">* O break-even do E5 é praticamente zero porque trocar o template pelo texto da IA custa centavos por mensagem; o teste decide pela adesão. Pré-registro: α = {RD(e + ".convencoes.alfa")}, poder {RP(e + ".convencoes.poder", 0)}; gates por teste no Excel (aba KPIs e gates). <b>IC80% nos testes, IC95% no holdout:</b> o IC80% unilateral aceita até {RP(e + ".e5.p_falsa_adocao_max", 0)} de adoção por engano quando o efeito é nulo, um risco barato de corrigir num canal; o holdout decide escalar a política inteira e por isso exige IC95% bilateral. O <b>E3</b> conclui com {RP(e + ".e3.p_adotar_na_conclusao", 0)} de chance no efeito de interesse, mas só {RP(e + ".e3.p_adotar_se_esperado_na_conclusao", 0)} no efeito esperado (abaixo do break-even): o mais provável é o CS sair em um ciclo. O E4 mede a fadiga {H()}; o <b>E5</b> decide pela adesão, com a saída como guarda.</p>
+<p class="note">* O break-even do E5 é praticamente zero porque trocar o template pelo texto da IA custa centavos por mensagem; o teste decide pela adesão. Pré-registro: α = {RD(e + ".convencoes.alfa")}, poder {RP(e + ".convencoes.poder", 0)}; gates por teste no Excel (aba KPIs e gates). <b>IC80% nos testes, IC95% no holdout:</b> o IC80% unilateral aceita até {RP(e + ".e5.p_falsa_adocao_max", 0)} de adoção por engano quando o efeito é nulo, um risco barato de corrigir num canal; o holdout decide escalar a política inteira e por isso exige IC95% bilateral. O <b>E3</b> conclui com {RP(e + ".e3.p_adotar_na_conclusao", 0)} de chance no efeito de interesse, mas só {RP(e + ".e3.p_adotar_se_esperado_na_conclusao", 0)} no efeito esperado (abaixo do break-even): o mais provável é o CS sair em um ciclo. O E4 mede a fadiga {H(True)}; o <b>E5</b> decide pela adesão, com a saída como guarda.</p>
 {fig_poder()}
 <p class="note"><b>Regras do desenho:</b> sorteio por hash do ID com sal por teste (reprodutível); E1 balanceado dentro das células E2/E3 ({RN(e + ".e1.estratificacao.n_no_E3")} dos {RN(e + ".e1.estratificacao.n_total")} também estão no E3); reentrada: {RT(e + ".e1.reentrada")}; SRM conferido no dia do envio; futilidade: para se o limite superior do IC80% ficar abaixo do break-even.</p>"""
     secao("s6", "6", "Experimentos", "EXPERIMENTOS E APRENDIZADO",
@@ -1041,13 +1042,13 @@ def s7():
 <table class="t"><thead><tr><th>Um ciclo de 60 dias (o mês em regime é a metade)</th><th class='r'>Pessimista</th><th class='r'>Base</th><th class='r'>Otimista</th></tr></thead><tbody>
  <tr><td>Efeito do desafio no mensal (só a reversão muda)</td>{cl("uplifts.uplift_mensal_desafio", lambda k: RPP(k, 1, True))}</tr>
  <tr><td>Lucro por mês em regime, antes da equipe</td>{cl("lucro_mes_regime_brl", lambda k: RB(k, True))}</tr>
- <tr class="hl"><td><b>Lucro por mês depois da equipe</b> <small>(− {der(lambda a, b: a + b, ["roi_v2.payback_projeto.premissas.revisao_humana_mes_brl", "roi_v2.payback_projeto.premissas.mlops_mes_brl"], lambda v: brl_txt(v, True))}/mês de revisão humana e MLOps {H()})</small></td>{cl("lucro_mes_regime_brl", lambda k: der(lambda a, b, c: a - b - c, [k, "roi_v2.payback_projeto.premissas.revisao_humana_mes_brl", "roi_v2.payback_projeto.premissas.mlops_mes_brl"], lambda v: brl_txt(v, True)))}</tr>
+ <tr class="hl"><td><b>Lucro por mês depois da equipe</b> <small>(− {der(lambda a, b: a + b, ["roi_v2.payback_projeto.premissas.revisao_humana_mes_brl", "roi_v2.payback_projeto.premissas.mlops_mes_brl"], lambda v: brl_txt(v, True))}/mês de revisão humana e MLOps {H(True)})</small></td>{cl("lucro_mes_regime_brl", lambda k: der(lambda a, b, c: a - b - c, [k, "roi_v2.payback_projeto.premissas.revisao_humana_mes_brl", "roi_v2.payback_projeto.premissas.mlops_mes_brl"], lambda v: brl_txt(v, True)))}</tr>
  <tr><td>ROI do ciclo (lucro ÷ custo total, com IA e fadiga)</td>{cl("roi_lucro_sobre_custo_total", lambda k: RX(k, 1))}</tr>
  <tr><td>Custo de caixa por retido (CAC {RB("roi_v2.sensibilidade_v2.kpi_cac_base")})</td>{cl("custo_por_retido_caixa_brl", lambda k: RB(k, False, 0))}</tr>
  <tr><td>Payback do ciclo (sem implantação)</td>{cl("payback_ciclo_meses", lambda k: _fmt(k, lambda v: f"mês {fnum(v)}"))}</tr>
- <tr><td>Payback do projeto (implantação + revisão humana + MLOps {H()})</td><td class='r'>{pb_proj("pessimista_com_custos")}</td><td class='r'>{pb_proj("com_implantacao_revisao_mlops")}</td><td class='r'>—</td></tr>
+ <tr><td>Payback do projeto (implantação + revisão humana + MLOps {H(True)})</td><td class='r'>{pb_proj("pessimista_com_custos")}</td><td class='r'>{pb_proj("com_implantacao_revisao_mlops")}</td><td class='r'>—</td></tr>
 </tbody></table>
-<p class="note">Só entra receita incremental, líquida de taxa e custo de servir; conversão nunca é 100% (resgate do cupom de {RP("threshold.cupom.resgate_r")}). Custo por retido: {RB("roi_v2.ciclo.custo_por_retido_caixa_brl", False, 0)} só de caixa, {RB("roi_v2.ciclo.custo_por_retido_total_brl", False, 0)} com a fadiga {H()}; ambos abaixo do CAC. Sem implantação o projeto se paga no mês {RN("roi_v2.payback_projeto.sem_custos_extras.payback_meses")}; com implantação ({RB("roi_v2.payback_projeto.premissas.implantacao_brl", True)}), revisão humana e MLOps, no mês {RN("roi_v2.payback_projeto.com_implantacao_revisao_mlops.payback_meses")}. Com a incerteza das premissas {H()}, o lucro é positivo em {RP("roi_v2.bootstrap.integrado.p_lucro_positivo", 0)} das simulações. Devolve {RP("roi_v2.dimensionamento.pct_churn_devolvido_60d")} do churn da janela; repor quem sai custa {RB("canonicos.custo_reposicao.manchete_brl_mes")} por mês em CAC.</p>
+<p class="note">Só entra receita incremental, líquida de taxa e custo de servir; conversão nunca é 100% (resgate do cupom de {RP("threshold.cupom.resgate_r")}). Custo por retido: {RB("roi_v2.ciclo.custo_por_retido_caixa_brl", False, 0)} só de caixa, {RB("roi_v2.ciclo.custo_por_retido_total_brl", False, 0)} com a fadiga {H(True)}; ambos abaixo do CAC. Sem implantação o projeto se paga no mês {RN("roi_v2.payback_projeto.sem_custos_extras.payback_meses")}; com implantação ({RB("roi_v2.payback_projeto.premissas.implantacao_brl", True)}), revisão humana e MLOps, no mês {RN("roi_v2.payback_projeto.com_implantacao_revisao_mlops.payback_meses")}. Com a incerteza das premissas {H(True)}, o lucro é positivo em {RP("roi_v2.bootstrap.integrado.p_lucro_positivo", 0)} das simulações. Devolve {RP("roi_v2.dimensionamento.pct_churn_devolvido_60d")} do churn da janela; repor quem sai custa {RB("canonicos.custo_reposicao.manchete_brl_mes")} por mês em CAC.</p>
 <h3 class="sub">KPIs com meta e gatilho</h3>
 <p class="note"><span class="kfam" style="--kc:var(--vital)">retenção</span> <span class="kfam" style="--kc:var(--sol)">dinheiro e cupom</span> <span class="kfam" style="--kc:var(--pulso)">fadiga e qualidade da mensagem</span></p>
 <table class="t sm kpi"><thead><tr><th>KPI</th><th class='r'>Esperado<br>(base)</th><th class='r'>Meta<br>(escalar)</th><th class='r'>Gatilho</th><th>Se disparar</th></tr></thead><tbody>{"".join(kp)}</tbody></table>

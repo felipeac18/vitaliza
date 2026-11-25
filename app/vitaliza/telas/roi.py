@@ -16,7 +16,7 @@ def _fmt_kpi(v, unidade):
     if unidade == "meses":
         return pl(v, "mês", "meses")
     if unidade == "R$":
-        return brl(v, 2)
+        return brl(v, 0)
     return dec(v)
 
 
@@ -43,17 +43,17 @@ def _regime(roi):
     ben, cx, fad, luc = rg["beneficio_mes_brl"], rg["custo_caixa_mes_brl"], rg["custo_fadiga_mes_brl"], rg["lucro_mes_brl"]
     liq, pm = roi["lucro_mes_liquido_revisao_mlops_brl"], roi["payback_projeto"]["premissas"]
     eq = _equipe(roi)
-    barras = (barra_h("Receita preservada", ben, ben, brl(ben), SOL_SUAVE, 0.0) + barra_h("Custo de caixa", cx, ben, "− " + brl(cx), CUSTO, 0.15)
-              + barra_h("Custo de fadiga [H]", fad, ben, "− " + brl(fad), FADIGA, 0.3)
+    barras = (barra_h("Receita preservada", ben, ben, brl(ben), SOL_SUAVE, 0.0) + barra_h("Custo de caixa", cx, ben, "−" + brl(cx), CUSTO, 0.15)
+              + barra_h("Custo de fadiga [H]", fad, ben, "−" + brl(fad), FADIGA, 0.3)
               + barra_h("Lucro do mês, antes da equipe", luc, ben, brl(luc), SOL_SUAVE, 0.45)
-              + barra_h("Equipe: revisão humana e MLOps [H]", eq, ben, "− " + brl(eq), EQUIPE, 0.6)
+              + barra_h("Equipe: revisão humana e MLOps [H]", eq, ben, "−" + brl(eq), EQUIPE, 0.6)
               + barra_h("<b>Lucro do mês, depois da equipe</b>", liq, ben, brl(liq), SOL, 0.75))
     corpo = (f'<div class="vz-bhs">{barras}</div>'
              f'<p class="vz-lead"><b>A ponte:</b> {brl_mil(luc)} antes da equipe − {brl_mil(eq)}/mês de equipe (revisão humana {brl_mil(pm["revisao_humana_mes_brl"])} + MLOps {brl_mil(pm["mlops_mes_brl"])}) '
              f'= <b>{brl_mil(liq)} por mês</b>. O payback do projeto, no mês {num(roi["payback_projeto"]["com_implantacao_revisao_mlops"]["payback_meses"])}, é o da conta com a implantação '
              f'({brl_mil(pm["implantacao_brl"])}) e a equipe.</p>'
              f'<p class="vz-lead">{num(rg["contatados_mes"])} contatados por mês, {num(rg["saidas_evitadas_mes"])} saídas evitadas e '
-             f'{num(rg["retidos_persistentes_mes"])} retidos persistentes; ROI de {dec(rg["roi_lucro_sobre_custo_total"], 1)}× e custo por retido de {brl(rg["custo_por_retido_caixa_brl"], 2)} (antes da equipe). '
+             f'{num(rg["retidos_persistentes_mes"])} retidos persistentes; ROI de {dec(rg["roi_lucro_sobre_custo_total"], 1)}× e custo por retido de {brl(rg["custo_por_retido_caixa_brl"])} (antes da equipe). '
              f'{rg["regra"][0].upper() + rg["regra"][1:]}.</p>')
     return cartao("A conta de um mês, com a carteira em regime", corpo, "vz-bloco vz-regime", rotulo="Mês em regime: metade da carteira por mês")
 
@@ -65,8 +65,8 @@ def _conta(ciclo, dim):
     def linha(n, grande, texto, extra="", d=0.0):
         return (f'<div class="vz-conta-l" style="--d:{d:.2f}s"><div class="vz-conta-n">{n}</div><div class="vz-conta-g">{grande}</div>'
                 f'<div class="vz-conta-t">{texto}{extra}</div></div>')
-    barras = (barra_h("Receita preservada", ben, ben, brl(ben), SOL_SUAVE, 1.2) + barra_h("Custo de caixa (e-mail, WhatsApp, ligação, cupom, IA)", cx, ben, "− " + brl(cx), CUSTO, 1.4)
-              + barra_h("Custo de fadiga por contato [H]", fad, ben, "− " + brl(fad), FADIGA, 1.6) + barra_h("<b>Lucro do ciclo</b>", luc, ben, brl(luc), SOL, 1.8))
+    barras = (barra_h("Receita preservada", ben, ben, brl(ben), SOL_SUAVE, 1.2) + barra_h("Custo de caixa (e-mail, WhatsApp, ligação, cupom, IA)", cx, ben, "−" + brl(cx), CUSTO, 1.4)
+              + barra_h("Custo de fadiga por contato [H]", fad, ben, "−" + brl(fad), FADIGA, 1.6) + barra_h("<b>Lucro do ciclo</b>", luc, ben, brl(luc), SOL, 1.8))
     return (f'<div class="vz-conta">'
             + linha(1, num(ciclo["n_contatados"]), "assinantes contatados no ciclo de 60 dias (desafio, cupom, testes de canal e religamento do R)", d=0.0)
             + linha(2, f'{num(ciclo["saidas_evitadas_60d"])}<small> de {num(ciclo["saidas_sem_contato_60d"])}</small>',
@@ -85,7 +85,7 @@ def _cenarios(roi):
         cards.append(f'<div class="vz-cen {"base" if k == "base" else ""}"><div class="vz-lbl">{nome}</div><div class="vz-cen-n">{brl_mil(c["lucro_ciclo_brl"])}</div>'
                      f'<div class="vz-k-s">lucro do ciclo · ROI {dec(c["roi_lucro_sobre_custo_total"], 1)}× · payback {pl(c["payback_ciclo_meses"], "mês", "meses")}</div>'
                      f'<div class="vz-kv"><span>Saídas evitadas</span><b>{num(c["saidas_evitadas_60d"])}</b></div><div class="vz-kv"><span>Retidos</span><b>{num(c["retidos_persistentes"])}</b></div>'
-                     f'<div class="vz-kv"><span>Custo por retido</span><b>{brl(c["custo_por_retido_caixa_brl"], 2)}</b></div>'
+                     f'<div class="vz-kv"><span>Custo por retido</span><b>{brl(c["custo_por_retido_caixa_brl"])}</b></div>'
                      f'<div class="vz-kv"><span>Caixa em 12 meses</span><b>{brl_mil(c["caixa_12m_brl"])}</b></div>'
                      f'<div class="vz-kv"><span>Reversão (mensal)</span><b>{dec(-up * 100, 1)} p.p.</b></div></div>')
     return (f'<div class="vz-cens">{"".join(cards)}</div><p class="vz-lead">Os três cenários mudam <b>só a reversão</b> (o uplift de agosto no IC de 95%): decisão, custos e premissas ficam fixos.</p>')
@@ -135,7 +135,7 @@ def vista(D):
             f'com a implantação ({brl_mil(pp["premissas"]["implantacao_brl"])}) e a equipe; sem esses custos, {pl(pp["sem_custos_extras"]["payback_meses"], "mês", "meses")}. '
             + (f'No pessimista, o projeto não se paga em 12 meses ({brl_mil(pes["acumulado_12m_brl"])}) nem em 36' if pes["payback_meses"] is None else
                f'No pessimista, {pl(pes["payback_meses"], "mês", "meses")}')),
-        kpi("Custo por retido", brl(ciclo["custo_por_retido_caixa_brl"], 2), f'só caixa; com a fadiga, {brl(ciclo["custo_por_retido_total_brl"], 2)}. O CAC é {brl(next(k["gatilho"] for k in roi["kpis"] if k["kpi"].startswith("Custo por retido")))}: reter custa uma fração de adquirir'))
+        kpi("Custo por retido", brl(ciclo["custo_por_retido_caixa_brl"]), f'só caixa; com a fadiga, {brl(ciclo["custo_por_retido_total_brl"])}. O CAC é {brl(next(k["gatilho"] for k in roi["kpis"] if k["kpi"].startswith("Custo por retido")))}: reter custa uma fração de adquirir'))
     kr = roi.get("kpis_regra") or {}
     def _meta(x):  # a meta para escalar, com o critério na dica
         v = _fmt_kpi(x["meta"], x["unidade"])

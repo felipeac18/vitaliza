@@ -168,16 +168,18 @@ def bloco_n_vars(R: Resultados) -> str:
 def bloco_kpis(R: Resultados) -> str:
     def f(x, u):
         if x is None:
-            return "·"
+            return "sem linha de base [H]"
+        if u.startswith("fração (p.p."):
+            return n(x * 100, 1) + " p.p."
         if u == "R$":
-            return brl(x, 2)
+            return brl(x, 0)
         if u == "meses":
             return n(x, 0) + (" mês" if round(x) == 1 else " meses")
         return pct(x, 2 if abs(x) < 0.01 else 1)
     lin = []
     for i, k in enumerate(R.get("roi_v2.kpis")):
         R.get(f"roi_v2.kpis.{i}")
-        lin.append([k["kpi"], f(k["valor_esperado"], k["unidade"]), f(k["meta"], k["unidade"]), f(k["gatilho"], k["unidade"]),
+        lin.append([k["kpi"].replace(" r̂", " (r)"), f(k["valor_esperado"], k["unidade"]), f(k["meta"], k["unidade"]), f(k["gatilho"], k["unidade"]),
                     corrigir_texto(k["gatilho_regra"])])
     return tabela(["KPI", "Esperado", "Meta para escalar", "Gatilho", "O que fazer no gatilho"], lin, alinha_dir=False)
 

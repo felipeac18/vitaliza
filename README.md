@@ -57,7 +57,7 @@ Todos de `outputs/results.json`, a fonte única de cada número dos entregáveis
 | Qualidade do score (AUC, 3 dobras fora do tempo) | **0,663** [0,653; 0,671] | `validacao.agregado.lgbm.auc` |
 | Precisão do cupom no topo do mensal | **48,8%** [44,6%; 52,4%], break-even 30,3% | `validacao.precisao_cupom.manchete` |
 | Quem recebe contato por ciclo de 60 dias | **10.603** em cobertura (71,9% dos ativos); **283** com cupom | `threshold.cobertura`, `threshold.cupom` |
-| Lucro esperado | **R$ 13,0 mil por mês em regime, depois da equipe**: R$ 17,0 mil antes da equipe − R$ 4,1 mil por mês de equipe (revisão humana e MLOps) = R$ 13,0 mil. Por ciclo de 60 dias: R$ 34.076 | `roi_v2.lucro_mes_liquido_revisao_mlops_brl`, `roi_v2.regime`, `roi_v2.ciclo` |
+| Lucro esperado | **R$ 13,0 mil por mês em regime, depois da equipe**: R$ 17,0 mil antes da equipe − R$ 4,1 mil por mês de equipe (revisão humana e MLOps) = R$ 13,0 mil. Por ciclo de 60 dias, antes da equipe: R$ 34.076 | `roi_v2.lucro_mes_liquido_revisao_mlops_brl`, `roi_v2.regime`, `roi_v2.ciclo` |
 | Payback do projeto | **mês 8**, já com a implantação (R$ 26,4 mil) e a equipe. Pessimista: não se paga em 12 meses (−R$ 56,6 mil) nem em 36 | `roi_v2.payback_projeto` |
 | Custo por cliente retido (caixa) | **R$ 25**, contra CAC de R$ 118 | `roi_v2.ciclo` |
 | Chance de lucro positivo | **91%** com a incerteza das hipóteses [H] integrada. Só a incerteza do uplift (segunda leitura): 99,99% | `roi_v2.bootstrap` |

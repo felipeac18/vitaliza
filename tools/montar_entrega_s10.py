@@ -79,6 +79,30 @@ def md_html(origem: Path, alvo: Path, titulo: str, topo: str, links: dict[str, s
     alvo.write_text(pagina_md(md, titulo, topo, secao, kpis, olho), encoding="utf-8")
 
 
+# Tabelas do LEIA-ME viram cartões abaixo de 640 px (sem rolagem lateral) e o Sumário fica legível
+CSS_MOBILE_LEIAME = """
+@media (max-width:640px){
+ .tw{overflow:visible;background:none}
+ .tw table,.tw thead,.tw tbody,.tw tr,.tw td{display:block;min-width:0;width:100%}
+ .tw thead{display:none}
+ .tw tr{border:1px solid var(--fio);border-radius:10px;padding:10px 12px;margin:0 0 10px}
+ .tw td{border:0;padding:3px 0;overflow-wrap:anywhere;text-align:left}
+ .tw td::before{content:attr(data-l);display:block;font:400 11.5px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--sec)}
+ .tw td:first-child::before{display:none}
+ .tw td:first-child{font-weight:700}
+ nav.toc{max-height:none;overflow:visible}
+ nav.toc details{display:block}
+ nav.toc ol{display:block}
+ nav.toc li{display:block}
+}
+"""
+JS_MOBILE_LEIAME = """
+document.querySelectorAll('.tw table').forEach(function(t){var h=[].map.call(t.querySelectorAll('thead th'),function(x){return x.textContent});
+ t.querySelectorAll('tbody tr').forEach(function(r){[].forEach.call(r.children,function(c,i){c.setAttribute('data-l',h[i]||'')})})});
+var d=document.querySelector('nav.toc details');if(d&&window.matchMedia('(max-width:640px)').matches)d.open=false;
+"""
+
+
 def leia_me_html(raiz: Path) -> None:
     """00_LEIA-ME.md → 00_LEIA-ME.html, com os caminhos de arquivo virando links clicáveis."""
     links = {}
@@ -89,6 +113,10 @@ def leia_me_html(raiz: Path) -> None:
         links[f"`{rel}`"] = f"[{rel}]({rel.replace(' ', '%20')})"
     md_html(raiz / "00_LEIA-ME.md", raiz / "00_LEIA-ME.html", "Vitaliza · Entrega S10",
             "Vitaliza · Grupo 12 · Semana 10", links)
+    alvo = raiz / "00_LEIA-ME.html"
+    h = alvo.read_text(encoding="utf-8")
+    alvo.write_text(h.replace("</head>", "<style>" + CSS_MOBILE_LEIAME + "</style></head>", 1)
+                     .replace("</body>", "<script>" + JS_MOBILE_LEIAME + "</script></body>", 1), encoding="utf-8")
 
 
 def publicar_space_estatico(raiz: Path, repo_id: str) -> str:
@@ -149,18 +177,17 @@ def min_s(seg: float) -> str:
 def aulas(raiz: Path) -> tuple[str, int]:
     """Tabela das videoaulas, lida dos Aula_*.mp4 (nada digitado); devolve (markdown, total em minutos)."""
     pasta = raiz / "Videos Explicativos"
-    linhas, total = [], 0.0
+    linhas, total = [], 0
     for mp4 in sorted(pasta.glob("Aula_*.mp4")):
         seg = duracao_s(mp4)
-        total += seg
+        total += round(seg / 60)  # o total é a soma das linhas arredondadas (consistente com a tabela)
         num, _, titulo = mp4.stem[len("Aula_"):].partition("_")
         titulo = titulo.replace("_", " ")
         titulo = {"0": "O case"}.get(num, titulo)
         cap = mp4.with_name(mp4.stem + "_capitulos.txt")
-        nota = " (o case em profundidade, antes da resolução)" if num == "0" else ""
         caps = f"[capítulos]({cap.relative_to(raiz).as_posix().replace(' ', '%20')})" if cap.exists() else ""
-        linhas.append(f"| [{num} · {titulo}]({mp4.relative_to(raiz).as_posix().replace(' ', '%20')}){nota} | {round(seg / 60)} min | {caps} |")
-    return "\n".join(linhas), round(total / 60)
+        linhas.append(f"| [{num} · {titulo}]({mp4.relative_to(raiz).as_posix().replace(' ', '%20')}) | {round(seg / 60)} min | {caps} |")
+    return "\n".join(linhas), total
 
 
 def abas_excel(raiz: Path) -> list[str]:
@@ -223,9 +250,9 @@ A pasta [Videos Explicativos](Videos%20Explicativos/) reúne {n_aulas} aulas ({t
 | **Negócios · Segmentação e Estratégia (40%)** | Plano §2 (quem é alvo: valor × risco), §3 (playbook por segmento: driver [H] com métrica e critério de refutação, oferta, canal, mensagem e quem fica de fora) e §6 (experimentos E1–E5 e holdout, com poder estatístico e gates). Board Deck, slides 2 e 4. Notebook 20 (drivers testados) |
 | **Negócios · Racional Financeiro (40%)** | Excel (abas {nomes}). Plano §7. Board Deck, slide 5 (custo do projeto, payback e cenário pessimista explícitos) |
 | **Negócios · Alinhamento Ambidestro (20%)** | Plano §5 (segmento → briefing → prompt). Board Deck, anexo D (mensagem real do app). App, aba 2 |
-| **Tecnologia · Modelo Preditivo (40%)** | App, aba 4. Apresentação da Tecnologia, T2–T5 (validação temporal em 3 dobras, AUC, matriz de confusão, trade-off precisão × recall, SHAP agrupado, análise de erros). Model card. Notebooks 17–19 |
-| **Tecnologia · Integração Preditivo-Generativo (40%)** | App, aba 2 (prompt montado em blocos com segmento, score e variáveis do cliente; geração ao vivo com guardrails). Apresentação da Tecnologia, T6 |
-| **Tecnologia · Adequação ao Problema (20%)** | App (5 abas, cada uma com uma pergunta para quem não é técnico). Código modular e testado (README do repositório). Apresentação da Tecnologia, T7–T8 |
+| **Tecnologia · Modelo Preditivo (40%)** | App, aba 4. Apresentação da Tecnologia, slides 2–5 (validação temporal em 3 dobras, AUC, matriz de confusão, trade-off precisão × recall, SHAP agrupado, análise de erros). Model card. Notebooks 17–19 |
+| **Tecnologia · Integração Preditivo-Generativo (40%)** | App, aba 2 (prompt montado em blocos com segmento, score e variáveis do cliente; geração ao vivo com guardrails). Apresentação da Tecnologia, slide 6 |
+| **Tecnologia · Adequação ao Problema (20%)** | App (5 abas, cada uma com uma pergunta para quem não é técnico). Código modular e testado (README do repositório). Apresentação da Tecnologia, slides 7–8 |
 
 ## Como os números se amarram
 Todo número do Board Deck, do Plano, do Excel, do app e do model card vem de um único arquivo, `outputs/results.json`, gravado pelos notebooks (o 21 reúne os números canônicos). O Excel confere o próprio resultado contra o Python na aba Checks. Os números do enunciado e dos dados ({ncli} pagantes em 30/09, CAC de R$ 118) prevalecem sobre o "case v2" citado na Aula 7. O Anexo E do Board Deck mostra que a decisão não muda com os números do v2.

@@ -1916,7 +1916,7 @@ IND = [
     ("LTV de manchete (mensal, mix de canais, sem φ) | LTV/CAC", "=ltv_m_mix", BRL0, "=ltv_cac", "por canal: 2,1× a 2,5×", X1),
     ("Custo de reposição: saídas por mês × CAC", "=custo_reposicao", BRL0, "", "924 × R$ 118 por mês", None),
     ("Viés de calibração do score (ciclo anterior)", "=vies_calib", PP1, "=vies_gat", "gatilho: refazer o Platt", '0.0" p.p."'),
-    ("Custo de IA por mil mensagens (lote v2)", "=ia_por_mil", BRL, "=genai_linha", "ao lado: a linha de IA por mês", BRL0),
+    ("Custo de IA por mil mensagens (lote v2)", "=ia_por_mil", BRL, "", "a linha de IA do orçamento é de R$ 500 por mês (premissas)", None),
     ("P(lucro > 0) · incerteza integrada (φ, k, fadiga, resgate)", "=p_lucro_integrado", PCT0, "", "manchete (Python, 2.000 sorteios)", None),
     ("P(lucro > 0) · só a incerteza do uplift", "=p_lucro_uplift", PCT2, "", "2ª leitura: ignora φ e fadiga", None),
 ]

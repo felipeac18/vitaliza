@@ -223,15 +223,15 @@ A taxa de saída foi de 16,4% para 11,9% em quatro meses. O score de 30/09 é um
 
 | KPI | Esperado | Meta para escalar | Gatilho | O que fazer no gatilho |
 | --- | --- | --- | --- | --- |
-| Uplift da política | 3,5% | 2,6% | 0,86% | abaixo do uplift que zera o lucro do ciclo por 2 leituras → parar e rever oferta e canal |
+| Uplift da política | 3,5 p.p. | 2,6 p.p. | 0,9 p.p. | abaixo do uplift que zera o lucro do ciclo por 2 leituras → parar e rever oferta e canal |
 | Retenção em 60 dias da cobertura | 92,3% | 91,4% | 89,8% | na retenção que zera o lucro do ciclo → parar e rever |
 | Payback do ciclo | 1 mês | 2 meses | 4 meses | no payback do pessimista ou pior → rever custo de canal e cupom |
 | Payback do projeto | 8 meses | 11 meses | 12 meses | sem payback em 12 meses → rever escopo da implantação (no pessimista o projeto não se paga em 36) |
-| Custo por retido incremental (caixa) | R$ 25,20 | R$ 34,46 | R$ 118,00 | ≥ CAC: reter custaria mais que adquirir → cortar o canal mais caro |
-| Custo por retido incremental (com fadiga) | R$ 57,17 | R$ 78,19 | R$ 118,00 | ≥ CAC → reduzir a frequência de contato |
+| Custo por retido incremental (caixa) | R$ 25 | R$ 34 | R$ 118 | ≥ CAC: reter custaria mais que adquirir → cortar o canal mais caro |
+| Custo por retido incremental (com fadiga) | R$ 57 | R$ 78 | R$ 118 | ≥ CAC → reduzir a frequência de contato |
 | Precisão do cupom (topo do mensal acima de t*) | 43,7% | 45,4% | 30,3% | abaixo do break-even por 2 ciclos → subir o percentil do cupom ou recalibrar |
-| Resgate do cupom r̂ | 16,4% | 15,8% | 32,9% | acima de 2 × clique → recalcular t* |
-| Descadastro por envio (fadiga) | · | 0,20% | 0,50% | acima do gatilho em um dia → pausar o envio e rever texto e frequência |
+| Resgate do cupom (r) | 16,4% | 15,8% | 32,9% | acima de 2 × clique → recalcular t* |
+| Descadastro por envio (fadiga) | sem linha de base [H] | 0,20% | 0,50% | acima do gatilho em um dia → pausar o envio e rever texto e frequência |
 | Mensagens que caem no template seguro | 17,3% | 10,0% | 25,0% | acima do gatilho → pausar o lote e rever briefing, gancho e guardrails |
 | Uso do orçamento | 11,3% | 17,7% | 100,0% | reserva acima do teto: o braço cupom encolhe antes do sorteio |
 
