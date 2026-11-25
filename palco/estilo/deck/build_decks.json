@@ -5,5 +5,12 @@
   "bytes": 1131726,
   "motor": "estilo/deck/montar_deck.py (Papel e Palco)",
   "em": "2026-11-25T10:25:04"
+ },
+ "tec": {
+  "arquivo": "Vitaliza_Apresentacao_Tecnologia.html",
+  "sha1": "de0a7c3b6f71",
+  "bytes": 1128471,
+  "motor": "estilo/deck/montar_deck.py (Papel e Palco)",
+  "em": "2026-11-25T10:34:35"
  }
 }

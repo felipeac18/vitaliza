@@ -20,7 +20,7 @@ CENAS.t3 = (() => {
   for (const c of ['fp', 'vn', 'vp', 'fn']) { const [x0, z0, w] = celula[c]; for (let k = 0; k < cf[c]; k++) { fim.push([x0 + (k % w) + .5, z0 + Math.floor(k / w) + .5]); papel.push(c); } }
   // multidão inicial: grade quadrada embaralhada
   const L = Math.ceil(Math.sqrt(n)), ini = [], perm = [...Array(L * L).keys()].sort((a, b) => hash(a * 3.1) - hash(b * 3.1));
-  for (let i = 0; i < n; i++) { const q = perm[i]; ini.push([(q % L) - L / 2 + .5, Math.floor(q / L) - L / 2 + .5]); }
+  for (let i = 0; i < n; i++) { const q = perm[i]; ini.push([(q % L) - L / 2 + .5 + 16, Math.floor(q / L) - L / 2 + .5]); }   // a multidão fica à direita: o canto esquerdo é dos rótulos
   const slot = [...Array(n).keys()].sort((a, b) => fim[a][1] - fim[b][1]);   // de trás para a frente (o 2D pinta nessa ordem)
   const I = P3.instancias(S, P3.figura(), P3.matEmissor({roughness: .3}, .42), n, {larg: .55 * .8, alt: 1.7 * .8});
   const NEU = [.36, .41, .47], CORAL = [.95, .24, .16], VERDE = [.02, .74, .46], SOL = [1.25, .78, .1], VN = [.2, .25, .3];
@@ -30,7 +30,7 @@ CENAS.t3 = (() => {
   const A = (el, x, y, z, al) => { const v = new THREE.Vector3(x, y, z); P3.ancora(el, v, cam, 0, 0, al, OX, OY); };
   const fixo = (id, x, y) => { const e = $(id); e.style.transform = `translate(${x}px,${y}px)`; return e; };
   fixo('#l3-topo', 30, 24); fixo('#l3-saiu', 30, 64);
-  const camEm = k => { const a = lerp(-.42, 0, k), d = lerp(190, 232, k), p = lerp(.62, .93, k); cam.position.set(Math.sin(a) * d * Math.cos(p) + 3, Math.sin(p) * d, Math.cos(a) * d * Math.cos(p) + 6); cam.lookAt(3, 0, 6); cam.updateMatrixWorld(); };
+  const camEm = k => { const a = lerp(-.36, 0, k), d = lerp(300, 340, k), p = lerp(.78, 1.0, k), lx = lerp(14, 12, k), lz = lerp(4, 12, k); cam.position.set(Math.sin(a) * d * Math.cos(p) + lx, Math.sin(p) * d, Math.cos(a) * d * Math.cos(p) + lz); cam.lookAt(lx, 0, lz); cam.updateMatrixWorld(); };
   let ancorado = false;
   function quadro(t, c) {
     if (!c.ativo) return;
@@ -54,7 +54,7 @@ CENAS.t3 = (() => {
       const cx2 = x2 + W2 / 2, cx1 = x1 + W1 / 2;
       A($('#h-nao'), cx2, 0, zF - 2.5, '-50%,-100%'); A($('#h-sim'), cx1, 0, zF - 2.5, '-50%,-100%');
       A($('#r-ficou'), x2 - 2.5, 0, zF + R2 / 2, '-100%,-50%'); A($('#r-saiu'), x2 - 2.5, 0, zS + R1 / 2, '-100%,-50%');
-      A($('#c-vp'), x1 + W1 + 2.5, 0, zS + R1 / 2, '0,-50%'); A($('#c-fp'), x1 + W1 + 2.5, 0, zF + 4, '0,-50%');
+      A($('#c-vp'), x1 + W1 + 2.5, 0, zS + R1 / 2, '0,-50%'); A($('#c-fp'), x1 + W1 + 2.5, 0, zF + R1 + 10, '0,-50%');
       A($('#c-fn'), cx2, 0, zS + R1 + 2.5, '-50%,0'); A($('#c-vn'), cx2, 1.2, zF + R2 * .42, '-50%,-50%');
     }
     P3.render(S, cam, {bloom: .3, raio: .55, limiar: .9});

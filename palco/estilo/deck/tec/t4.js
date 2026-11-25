@@ -24,8 +24,8 @@ CENAS.t4 = (() => {
   const ult = pr[pr.length - 1], tP = svg(g, 'text', {class: 'rot', x: x(ult[0]) - 4, y: y(ult[1]) - 16, 'text-anchor': 'end'}, 'precisão');
   const pR = pr.find(p => p[0] >= .05), tR = svg(g, 'text', {class: 'rot', x: x(pR[0]) + 12, y: y(pR[2]) - 14, style: 'fill:#3A5BD9'}, 'recall');
   // equilíbrios (linhas horizontais) e cortes (verticais), na mesma unidade
-  const be = (v, cor, txt) => { const gg = svg(g, 'g'); svg(gg, 'path', {d: `M${PX0} ${y(v)}H${PX1}`, stroke: cor, 'stroke-width': 2, 'stroke-dasharray': '7 6'}); svg(gg, 'text', {class: 'rot-s', x: PX0 + 10, y: y(v) - 10, style: `fill:${cor === COR.sol ? '#7A5A00' : COR.coralT}`}, txt); return gg; };
-  const beC = be(K.be_cupom, COR.sol, `equilíbrio do cupom ${pct(K.be_cupom)}`), beS = be(K.be_cs, COR.coral, `equilíbrio da ligação do CS ${pct(K.be_cs)}`);
+  const be = (v, cor, txt) => { const gg = svg(g, 'g'); svg(gg, 'path', {d: `M${PX0} ${y(v)}H${PX1}`, stroke: cor, 'stroke-width': 2, 'stroke-dasharray': '7 6'}); svg(gg, 'text', {class: 'rot-s', x: x(K.desafio) + 14, y: y(v) - 10, style: `fill:${cor === COR.sol ? '#7A5A00' : COR.coralT}`}, txt); return gg; };
+  const beC = be(K.be_cupom, COR.sol, `equilíbrio do cupom ${pct(K.be_cupom)}`), beS = be(K.be_cs, COR.coral, `equilíbrio do CS ${pct(K.be_cs)}`);
   const vert = (s, cor, w) => svg(g, 'path', {d: `M${x(s)} ${PY0 - 14}V${HY1}`, stroke: cor, 'stroke-width': w});
   const vD = vert(K.desafio, COR.verde, 3), vS = vert(K.cs, COR.coral, 2);
   const tD = svg(g, 'text', {class: 'rot-s', x: x(K.desafio) + 8, y: 426, style: 'fill:#007653'}, `desafio ≥ ${pct(K.desafio, 1)}`);
@@ -36,7 +36,7 @@ CENAS.t4 = (() => {
   // precisão medida fora do tempo (dobra 01/08), com IC95%
   const gM = svg(g, 'g');
   T.medidos.forEach(m => { svg(gM, 'path', {d: `M${x(m.t)} ${y(m.lo)}V${y(m.hi)}`, stroke: COR.tinta, 'stroke-width': 2}); svg(gM, 'rect', {x: x(m.t) - 7, y: y(m.p) - 7, width: 14, height: 14, fill: COR.papel, stroke: COR.tinta, 'stroke-width': 3, transform: `rotate(45 ${x(m.t)} ${y(m.p)})`}); });
-  const mU = T.medidos[T.medidos.length - 1]; svg(gM, 'text', {class: 'rot-s', x: x(mU.t) + 18, y: y(mU.hi) + 4}, 'medido fora do tempo (01/08)');
+  const mU = T.medidos[T.medidos.length - 1]; svg(gM, 'text', {class: 'rot-s', x: x(mU.t) + 14, y: y(mU.hi) - 12}, 'medido em 01/08');
   // leitura
   const inp = $('#corte4'), el = id => $(id), curva = D.curva;
   const naCurva = s => curva.reduce((a, c) => Math.abs(c[0] - s) < Math.abs(a[0] - s) ? c : a, curva[0]);

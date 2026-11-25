@@ -12,7 +12,7 @@ CENAS.capa = (() => {
   const ordem = [...Array(N).keys()].sort((a, b) => D.score[b] - D.score[a]);
   const px = new Float32Array(N), pz = new Float32Array(N), h = new Float32Array(N), posto = new Float32Array(N), C = .62, GA = Math.PI * (3 - Math.sqrt(5));
   ordem.forEach((i, k) => { const r = C * Math.sqrt(k + .5), a = k * GA; px[i] = r * Math.cos(a); pz[i] = r * Math.sin(a); posto[i] = k / N;
-    h[i] = D.score[i] < 0 ? .12 : .25 + 30 * Math.sqrt(clamp(D.score[i] / .72)); });
+    h[i] = D.score[i] < 0 ? .12 : .25 + 44 * Math.sqrt(clamp(D.score[i] / .72)); });
   const slot = [...Array(N).keys()].sort((a, b) => pz[a] - pz[b]);   // instâncias de trás para a frente (o 2D pinta nessa ordem)
   const I = P3.instancias(S, geo, P3.matEmissor({roughness: .34}, .45), N, {larg: .5, alt: 1});
   const quietos = []; for (let i = 0; i < N; i++) if (D.cat[i] === 2) quietos.push(i);
@@ -23,13 +23,13 @@ CENAS.capa = (() => {
   const {mx, cor} = I, rnd = i => hash(i * 7 + 3);
   let estado = {anel: 0};
   function quadro(t) {
-    const kc = E.io(clamp(t / 7600)), ang = lerp(-.34, -.06, kc), dist = lerp(330, 300, kc), alt = lerp(205, 176, kc);
-    cam.position.set(Math.sin(ang) * dist, alt, Math.cos(ang) * dist); cam.lookAt(0, 4, 0); cam.updateMatrixWorld();
+    const kc = E.io(clamp(t / 7600)), ang = lerp(-.36, -.08, kc), dist = lerp(290, 262, kc), alt = lerp(150, 118, kc);
+    cam.position.set(Math.sin(ang) * dist, alt, Math.cos(ang) * dist); cam.lookAt(0, 9, 0); cam.updateMatrixWorld();
     const luz = seg(t, 100, 1400, E.io);
     for (let s = 0; s < N; s++) {
       const i = slot[s], o = s * 16, j = s * 3, ct = D.cat[i];
       const sobe = E.out5(clamp((t - 900 - posto[i] * 2600) / 900));
-      let sy = Math.max(.02, h[i] * sobe), w = clamp(h[i] / 30), r = lerp(BAIXO[0], ALTO[0], w), g = lerp(BAIXO[1], ALTO[1], w), b = lerp(BAIXO[2], ALTO[2], w), lum = .35 + .65 * luz;
+      let sy = Math.max(.02, h[i] * sobe), w = clamp(h[i] / 44), r = lerp(BAIXO[0], ALTO[0], w), g = lerp(BAIXO[1], ALTO[1], w), b = lerp(BAIXO[2], ALTO[2], w), lum = .35 + .65 * luz;
       if (D.score[i] < 0) { r = SEM[0]; g = SEM[1]; b = SEM[2]; }
       if (ct === 2) { const q = E.io(clamp((t - 4500 - rnd(i) * 900) / 900)); sy = Math.max(.02, sy * (1 - .97 * q)); r = lerp(r, PRETO[0], q); g = lerp(g, PRETO[1], q); b = lerp(b, PRETO[2], q); }
       mx[o] = 1; mx[o + 5] = sy; mx[o + 10] = 1; mx[o + 12] = px[i]; mx[o + 13] = 0; mx[o + 14] = pz[i]; mx[o + 15] = 1;

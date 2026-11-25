@@ -1,0 +1,21 @@
+<section class="slide papel" id="t8" data-passos="4400" data-rotulo="8 · Limites e próximos passos" data-tecla="8">
+  <div class="miolo">
+    [[FOLIO 8 · Limites e próximos passos | O que o modelo não faz]]
+    <h1 class="tit"><span class="linha" data-t="450" data-d="1000" data-e="expo"><span>Seis limites conhecidos, cada um com o teste</span></span><span class="linha" data-t="590" data-d="1000" data-e="expo"><span>ou a correção que o resolve</span></span></h1>
+    <p class="edai sobe" data-t="1050">Nada aqui derruba a decisão; tudo aqui define o próximo ciclo.</p>
+    <div class="bloco" style="left:96px;top:350px;width:1728px">
+      <table class="t limites8">
+        <tr data-t="1300"><th style="width:520px">Limite</th><th>Teste ou correção</th><th style="width:220px">Status</th></tr>
+        <tr data-t="1450"><td><b>Poucos positivos fora do tempo</b></td><td>três dobras e AUC agregado pré-registrado ({{validacao.agregado.lgbm.auc|dec3}})</td><td><span class="st v">feito</span></td></tr>
+        <tr data-t="1600"><td><b>Calendário domina o score</b></td><td>baseline só-calendário no model card; a mensagem usa só comportamento</td><td><span class="st v">feito</span></td></tr>
+        <tr data-t="1750"><td><b>Uplift por estrato achado a posteriori</b></td><td>E1 confirma (cupom × desafio, 50/50) na semana {{experimentos_v2.e1.semana_conclusao|n0}}; E3, E5 e holdout decidem na {{experimentos_v2.cronograma.5.semana|n0}}</td><td><span class="st s">em teste</span></td></tr>
+        <tr data-t="1900"><td><b>Rótulo da extração gerado por IA</b></td><td>conferência humana de 10 das {{extracao_torneio.n|int}} fichas</td><td><span class="st c">pendente</span></td></tr>
+        <tr data-t="2050"><td><b>IA generativa sem teste de efeito</b></td><td>E5 na política: texto com o gancho do segmento × modelo seguro</td><td><span class="st s">em teste</span></td></tr>
+        <tr data-t="2200"><td><b>O modelo é foto, não filme</b></td><td>recalibrar se o viés passar de {{validacao.calibracao.gatilho.limiar_vies_pp|n1}} p.p.; nas dobras já passaria, por isso o Platt é refeito a cada ciclo</td><td><span class="st n">gatilho ativo</span></td></tr>
+      </table>
+    </div>
+    <p class="bloco desafio8 sobe" style="left:96px;top:860px;width:1728px" data-t="2700"><b>Desafiante com tickets de suporte:</b> {{desafiante.veredito}}</p>
+    <footer class="pe" data-t="1400">Fonte: model card, <code>validacao.*</code>, <code>desafiante.veredito</code>, <code>extracao_torneio</code>, <code>experimentos_v2</code></footer>
+    <aside class="notas">Dizemos o que o modelo não faz antes que alguém pergunte. Cada limite tem um teste com data ou um gatilho que dispara sozinho.</aside>
+  </div>
+</section>

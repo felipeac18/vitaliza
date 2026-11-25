@@ -1,0 +1,30 @@
+<section class="slide papel" id="t6" data-passos="4200,5200,4200" data-rotulo="6 · Prompt dinâmico" data-tecla="6">
+  <div class="miolo">
+    [[FOLIO 6 · Prompt dinâmico | Do score ao texto]]
+    <h1 class="tit"><span class="linha" data-t="450" data-d="1000" data-e="expo"><span>Cada mensagem nasce do segmento, do score e do</span></span><span class="linha" data-t="590" data-d="1000" data-e="expo"><span>comportamento, e só sai depois de <span class="sol num" style="font-size:1.08em">{{deriv.tec.n_guardrails|int}} checagens</span></span></span></h1>
+    <p class="edai sobe" data-t="1050">A regra escolhe oferta e canal; a IA só escreve. O score entra como contexto e nunca aparece no texto; o que veio de cada bloco está sublinhado na cor dele.</p>
+    <div class="bloco cab-g sobe" style="left:96px;top:360px;width:800px" data-p="1" data-t="200"><span>O prompt, em blocos</span><span>o mesmo do app</span></div>
+    <div class="bloco prompt6" style="left:96px;top:414px;width:800px">
+      <div class="bl vd sobe" data-p="1" data-t="500"><span class="k6">segmento</span>{{msg_fio.prompt.segmento}} · fase {{msg_fio.prompt.fase}}</div>
+      <div class="bl az sobe" data-p="1" data-t="800"><span class="k6">comportamento</span>{{msg_fio.prompt.var0}}<br>{{msg_fio.prompt.var1}}<br>{{msg_fio.prompt.var2}}</div>
+      <div class="bl cz sobe" data-p="1" data-t="1100"><span class="k6">score</span>{{msg_fio.prompt.score|pct0}} · percentil {{msg_fio.prompt.percentil|pctl}} · faixa {{msg_fio.prompt.faixa_risco}} <span class="fora6" data-p="2" data-t="3600">fica fora do texto</span></div>
+      <div class="bl sl sobe" data-p="1" data-t="1400"><span class="k6">oferta e canal</span>{{msg_fio.prompt.oferta}} por {{deriv.board.canal_fio}} (regra) · tom {{msg_fio.prompt.tom}}</div>
+      <div class="bl co sobe" data-p="1" data-t="2000"><span class="k6">nunca citar</span>risco, score, saúde, renovação</div>
+    </div>
+    <div class="bloco cab-g sobe" style="left:960px;top:360px;width:864px" data-p="2" data-t="100"><span>O que o cliente recebe</span><span>{{deriv.board.canal_fio}}</span></div>
+    <div class="bloco email6 sobe" style="left:960px;top:414px;width:864px" data-p="2" data-t="300">
+      <div class="cab6"><span>Assunto</span><b>{{msg_fio.assunto}}</b></div>
+      <p class="corpo6">[[MSG_GRIFADA]]</p>
+      <span class="cta6">{{msg_fio.cta}}</span>
+    </div>
+    <div class="bloco guard6" style="left:96px;top:826px;width:1728px">[[GUARDRAILS]]</div>
+    <div class="bloco kpis6" style="left:96px;top:712px;width:800px">
+      <div class="sobe" data-p="3" data-t="1500"><span class="num">{{genai_v2.aprovacao_1a|pct0|conta}}</span><small>certas na 1ª tentativa</small></div>
+      <div class="sobe" data-p="3" data-t="1700"><span class="num">{{genai_v2.aprovacao_final_llm|pct0|conta}}</span><small>certas após refazer</small></div>
+      <div class="sobe" data-p="3" data-t="1900"><span class="num">{{genai_v2.taxa_template|pct0|conta}}</span><small>no modelo seguro</small></div>
+      <div class="sobe" data-p="3" data-t="2100"><span class="num">{{genai_v2.custo_por_mil_brl|brl2}}</span><small>por mil mensagens</small></div>
+    </div>
+    <footer class="pe" data-t="1400">Fonte: <code>msg_fio</code>, <code>genai_v2.*</code> · <code>app/vitaliza/prompt.py</code> · nb 13 · revisão humana amostral</footer>
+    <aside class="notas">O modelo escolhe a oferta e o canal; a IA só escreve. Score e risco entram no prompt como contexto e nunca aparecem no texto. As checagens automáticas barram o que foge do briefing. O verificador de culpa e voz (Gemini Flash Lite, porque o verificador original ficou sem chave de acesso) quase não reprova (confiança média {{genai_v2.verificador_confianca_media|pct0}}): não serve para mandar textos à revisão humana, que por isso fica amostral, e isso está nos limites.</aside>
+  </div>
+</section>

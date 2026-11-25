@@ -7,7 +7,7 @@ CENAS.t5 = (() => {
   const ORD = ['calendário', 'comportamento', 'pagamento', 'texto'], idx = ORD.map(nm => en.grupos.indexOf(nm));
   const cont = idx.map(k => { let c = 0; for (let i = 0; i < n; i++) if (gi[i] === k) c++; return c; });
   const X0 = 330, X1 = 1150, S0 = 0, S1 = 1.4, sx = v => X0 + (v - S0) / (S1 - S0) * (X1 - X0);
-  const alt = cont.map(c => Math.max(46, Math.round(c * .065))), Y = []; let yy = 420; alt.forEach(h => { Y.push(yy + h / 2); yy += h + 16; });
+  const alt = cont.map(c => Math.max(46, Math.round(c * .05))), Y = []; let yy = 420; alt.forEach(h => { Y.push(yy + h / 2); yy += h + 16; });
   const linhaDe = new Int8Array(n); for (let i = 0; i < n; i++) linhaDe[i] = idx.indexOf(gi[i]);
   const COL = ['#6F7A84', '#3A5BD9', '#6F7A84', '#6F7A84'];
   const FIM = Float32Array.from({length: n}, (_, i) => Y[linhaDe[i]] + js[i] / 1000 * (alt[linhaDe[i]] / 2 - 3));

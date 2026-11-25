@@ -7,4 +7,4 @@ const COR = {tinta: '#0D1B2A', sec: '#4A5A68', fio: '#DCE3DF', fio2: '#C5CEC9', 
 const b64 = (s, T_) => { const u = Uint8Array.from(atob(s), c => c.charCodeAt(0)); return new T_(u.buffer); };
 const RAIZ = .72, raiz = (s, x0, x1) => x0 + Math.sqrt(clamp(s / RAIZ)) * (x1 - x0);   // a mesma régua do score em raiz (0 a 72%) do Board e do app
 const pct = (v, d = 0) => fmt(v * 100, d) + '%';
-const brlS = v => `${v < 0 ? '−' : '+'}R$ ${Math.abs(v) >= 1000 ? fmt(Math.abs(v) / 1000, 1) + ' mil' : fmt(Math.abs(v))}`;
+const brlS = v => `${v < 0 ? "−" : "+"}R$ ${Math.abs(v) >= 1000 ? fmt(Math.abs(v) / 1000, 1) + ' mil' : fmt(Math.abs(v))}`;

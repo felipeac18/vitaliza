@@ -87,6 +87,18 @@ def derivadas_tec():
     N["deriv.tec.conf.saiu"] = N["deriv.tec.conf.vp"] + N["deriv.tec.conf.fn"]
     N["deriv.tec.conf.total"] = sum(N[f"deriv.tec.conf.{c}"] for c in ("vp", "fp", "fn", "vn"))
     N["deriv.tec.conf.fp_queima_brl"] = -N["validacao.confusao.cupom.C.fp.brl_por_cliente"]
+    N["deriv.board.canal_fio"] = {"email": "e-mail"}.get(N["msg_fio.prompt.canal"], N["msg_fio.prompt.canal"])
+
+
+def guardrails():
+    """Pílulas das checagens automáticas da mensagem, uma por chave genai_v2.guardrails_final.* (nome legível da própria chave)."""
+    nomes = []
+    for k in [k for k in N if k.startswith("genai_v2.guardrails_final.")]:
+        nm = k.rsplit(".", 1)[1].replace("proibido_", "sem ").replace("verif_", "verificador: ").replace("_", " ")
+        nm = {"pii": "sem dado pessoal", "json valido": "formato válido", "cta": "chamada para ação", "numeros conferem": "números conferem"}.get(nm, nm)
+        nomes.append(f'<span class="chk6"><i>✓</i>{nm}</span>')
+    cab = f'<div class="k sobe" data-p="3" data-t="0" style="margin-bottom:10px">{N["deriv.tec.n_guardrails"]} checagens automáticas · na versão final, todas em {round(N["deriv.tec.guardrails_min"] * 100)}% das mensagens</div>'
+    return cab + '<div class="lista6">' + "".join(nomes) + "</div>"
 
 
 def precisao_recall_carteira(D):
@@ -153,7 +165,8 @@ def dados_tec():
 def mensagem_grifada():
     """Mensagem do cliente-fio com o trecho que veio de cada bloco do prompt sublinhado na cor do bloco.
     As âncoras saem das próprias chaves do prompt (variável de comportamento, segmento, oferta, tom)."""
-    t = N["msg_fio.texto"]; esc = lambda s: s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    t = N["msg_fio.texto"]
+    esc = lambda s: re.sub(r"(\d%?) (?=\w)", "\\1" + chr(160), s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"))   # número e unidade nunca se separam
     regras = []
     num = re.search(r":\s*(\d+)", N["msg_fio.prompt.var0"]).group(1)
     regras.append(("az", rf"\b{num} treinos\b"))                                            # comportamento (var0)
@@ -197,6 +210,8 @@ def montar(chave):
         h = (cfg["pasta"] / "slides" / f"{nome}.html").read_text(encoding="utf-8")
         h = re.sub(r"\[\[FOLIO (.+?)\]\]", folio, h)
         h = h.replace("[[LOCKUP_REV]]", S.svg_limpo("vitaliza-lockup-reverse.svg")).replace("[[LOCKUP]]", S.svg_limpo("vitaliza-lockup-color.svg"))
+        if "[[GUARDRAILS]]" in h:
+            h = h.replace("[[GUARDRAILS]]", guardrails())
         if "[[MSG_GRIFADA]]" in h:
             h = h.replace("[[MSG_GRIFADA]]", mensagem_grifada())
         h = P.resolver(h)
