@@ -32,18 +32,22 @@ def legenda(pg, texto: str, espera_ms: int) -> None:
     pg.wait_for_timeout(espera_ms)
 
 
-def rolar(pg, px: int, passos: int = 6, ms: int = 450) -> None:
-    pg.mouse.move(1880, 600)  # fora do canvas 3D, que captura a roda do mouse
+def ler(pg, texto: str, ms: int, px: int = 0) -> None:
+    """Mostra a legenda e rola o conteúdo de forma contínua durante `ms` (sem tela parada)."""
+    legenda(pg, texto, 0)
+    pg.mouse.move(1880, 600)  # cursor fora do canvas 3D; a rolagem é feita no contêiner do marimo
+    passos = max(1, ms // 120)
     for _ in range(passos):
-        pg.mouse.wheel(0, px // passos)
-        pg.wait_for_timeout(ms)
+        if px:
+            pg.evaluate("d => { const e = document.querySelector('.overflow-y-auto') || document.scrollingElement; e.scrollTop += d; }", px / passos)
+        pg.wait_for_timeout(120)
 
 
 def aba(pg, nome: str) -> None:
     pg.get_by_role("tab", name=nome).click()
-    pg.wait_for_timeout(1800)
+    pg.wait_for_timeout(1500)
     pg.mouse.move(1880, 600)
-    pg.evaluate("window.scrollTo({top:0,behavior:'instant'})")
+    pg.evaluate("() => { const e = document.querySelector('.overflow-y-auto') || document.scrollingElement; e.scrollTop = 0; }")
 
 
 def main() -> None:
@@ -59,21 +63,24 @@ def main() -> None:
         pg = ctx.new_page()
         pg.goto(a.url)
         pg.wait_for_selector("text=Carteira", timeout=60000)
-        pg.wait_for_timeout(3500)
-        legenda(pg, "App Vitaliza: o modelo de churn roda em Python e a GenAI escreve a mensagem. Cinco abas, cinco perguntas.", 6500)
-        legenda(pg, "1 · Carteira: quem recebe o quê neste ciclo. Um score, três cortes, silêncio e holdout.", 6000)
-        rolar(pg, 900, 6, 700)
-        legenda(pg, "Cada ponto é um assinante. O score ordena; a regra econômica decide a ação de cada um.", 7000)
-        rolar(pg, 900, 6, 700)
+        pg.wait_for_selector(".vzp, canvas", timeout=60000)
+        pg.wait_for_timeout(1500)
+        ler(pg, "App Vitaliza: o modelo de churn roda em Python e a GenAI escreve a mensagem. Cinco abas, cinco perguntas.", 4500)
+        ler(pg, "1 · Carteira: quem recebe o quê neste ciclo. Um score, três cortes, silêncio e holdout.", 5000)
+        ler(pg, "Cada ponto é um assinante. O score ordena; a regra econômica decide a ação de cada um.", 8000, 900)
         aba(pg, "2 · Ficha do cliente")
-        legenda(pg, "2 · Ficha do cliente: o modelo roda ao vivo sobre um cliente e explica o risco em linguagem simples.", 7000)
-        rolar(pg, 700, 5, 700)
-        legenda(pg, "O prompt é montado na tela: briefing do segmento + score + variáveis do cliente + oferta + guardrails.", 8000)
-        rolar(pg, 900, 6, 700)
-        legenda(pg, "A mensagem gerada passa por checagens automáticas antes de ir ao cliente.", 7000)
-        rolar(pg, 700, 5, 600)
+        pg.locator(".vzl-b").first.wait_for(timeout=30000)
+        ler(pg, "2 · Ficha do cliente: o modelo roda ao vivo sobre um cliente real e explica o risco em linguagem simples.", 5500)
+        pg.locator(".vzl-b").nth(1).click()
+        ler(pg, "Trocar de cliente re-pontua na hora: score, motivos e decisão da regra mudam juntos.", 4500)
+        pg.locator(".vzl-b").first.click()
+        ler(pg, "O prompt é montado na tela: briefing do segmento + score + variáveis do cliente + oferta + guardrails.", 7000, 900)
+        pg.locator(".vz-msgwrap").first.scroll_into_view_if_needed()
+        pg.evaluate("() => { const e = document.querySelector('.overflow-y-auto'); const m = document.querySelector('.vz-msgwrap'); "
+                    "e.scrollTop += m.getBoundingClientRect().top - 260; }")
+        ler(pg, "A mensagem gerada para este cliente passa por checagens automáticas antes de ir ao cliente.", 9000, 350)
         aba(pg, "3 · O corte")
-        legenda(pg, "3 · O corte: mover o limiar do cupom muda precisão, recall, % de ativos acima do corte e lucro.", 6000)
+        ler(pg, "3 · O corte: mover o limiar do cupom muda precisão, recall, % de ativos acima do corte e lucro.", 4500)
         sl = pg.locator(".vzc-range").first
         if sl.count():
             caixa = sl.bounding_box()
@@ -83,17 +90,14 @@ def main() -> None:
                 pg.mouse.down()
                 for f in (0.20, 0.12, 0.25, 0.45, 0.60, 0.35, 0.30):
                     pg.mouse.move(caixa["x"] + caixa["width"] * f, y, steps=25)
-                    pg.wait_for_timeout(900)
+                    pg.wait_for_timeout(700)
                 pg.mouse.up()
-        legenda(pg, "Na cobertura (barata) pesa o recall; no cupom (caro) pesa a precisão. O corte sai do preço do erro.", 7000)
-        rolar(pg, 900, 6, 700)
+        ler(pg, "Na cobertura (barata) pesa o recall; no cupom (caro) pesa a precisão. O corte sai do preço do erro.", 6500, 900)
         aba(pg, "4 · O modelo")
-        legenda(pg, "4 · O modelo: validação em dobras fora do tempo, contra baselines, com calibração, SHAP e análise de erros.", 7000)
-        rolar(pg, 1400, 8, 700)
+        ler(pg, "4 · O modelo: validação em dobras fora do tempo, contra baselines, com calibração, SHAP e análise de erros.", 12000, 1800)
         aba(pg, "5 · ROI")
-        legenda(pg, "5 · ROI: só conta a receita incremental. Custos de oferta, canal, IA e projeto entram na conta.", 7000)
-        rolar(pg, 1400, 8, 700)
-        legenda(pg, "KPIs com meta e gatilho; experimentos com holdout decidem antes de escalar.", 6000)
+        ler(pg, "5 · ROI: só conta a receita incremental. Custos de oferta, canal, IA e projeto entram na conta.", 7000, 900)
+        ler(pg, "KPIs com meta e gatilho; experimentos com holdout decidem antes de escalar.", 8000, 1200)
         legenda(pg, "", 1200)
         video = pg.video.path()
         ctx.close()
@@ -109,7 +113,7 @@ def main() -> None:
                    "-map", "0:v", "-map", "[m]", "-shortest", "-c:v", "libx264", "-crf", "22", "-preset", "slow",
                    "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(saida)]
         else:
-            cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(bruto), "-c:v", "libx264", "-crf", "22",
+            cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(bruto), "-vf", "fps=30", "-c:v", "libx264", "-crf", "22",
                    "-preset", "slow", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(saida)]
         subprocess.run(cmd, check=True)
         print(saida, f"{saida.stat().st_size/1e6:.1f} MB")

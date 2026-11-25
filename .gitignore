@@ -22,3 +22,4 @@ palco/estilo/*.mp4
 palco/estilo/*.png
 palco/estilo/**/*.png
 palco/saida/aula*.html
+tools/*.mp4
