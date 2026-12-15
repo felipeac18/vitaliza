@@ -22,7 +22,7 @@ Todos os arquivos `.html` são **autocontidos**: abrem com duplo clique, sem int
 | Tecnologia | [Demonstração do app (vídeo)](Trilha%20de%20Tecnologia/Vitaliza_App_Demonstracao.mp4) | Gravação de 2 min 14 s do app em uso: capa, escolha do cliente, resumo, troca de canal e geração ao vivo |
 | Tecnologia | [Apresentação da Tecnologia](Trilha%20de%20Tecnologia/Vitaliza_Apresentacao_Tecnologia.html) | **Apresentação executiva da Tecnologia**: pipeline, validação, matriz de confusão, trade-off, SHAP, prompt e arquitetura |
 | Tecnologia | [Model card](Trilha%20de%20Tecnologia/Vitaliza_Model_Card.html) | **Model card**: uso, dados, validação temporal, métricas, erros, limitações e LGPD |
-| Tecnologia | [Notebooks executados (índice)](Trilha%20de%20Tecnologia/Notebooks/index.html) | Notebooks executados (01–22) em HTML, com índice |
+| Tecnologia | [Notebooks executados (índice)](Trilha%20de%20Tecnologia/Notebooks/index.html) | Notebooks executados (01–23) em HTML, com índice |
 | Tecnologia | [Repositório no GitHub](https://github.com/felipeac18/vitaliza) | Código, testes, decisões e histórico de revisão do grupo. Cópia em zip: [Código-fonte](Trilha%20de%20Tecnologia/Vitaliza_Codigo_Fonte.zip), sem dados brutos |
 
 **Se um link pedir login:** os HTMLs desta pasta funcionam sozinhos, e [Demonstração do app (vídeo)](Trilha%20de%20Tecnologia/Vitaliza_App_Demonstracao.mp4) mostra o app funcionando, com a geração ao vivo.
