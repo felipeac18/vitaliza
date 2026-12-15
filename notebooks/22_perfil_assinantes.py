@@ -7,9 +7,9 @@
 #
 # **Coorte:** assinaturas ativas em 30/09 (`asof.status_em("2026-10-01")`, contas internas fora), uma linha por pessoa.
 #
-# **O que este notebook não decide.** Três pontos de qualidade aparecem aqui medidos, mas o tratamento é decisão do grupo
-# e vai para o `decisoes.md` quando o grupo decidir: datas de nascimento padrão, cobranças duplicadas e a regra das
-# contas de teste. Enquanto isso, a idade é mostrada **sem** as datas padrão, com a contagem delas ao lado.
+# **O que o grupo decidiu sobre a qualidade** (decisões 127, 128 e 131 do `decisoes.md`): datas de nascimento-padrão
+# contam como idade ausente e as contas ficam na base; cobranças duplicadas ficam como estão e não entram em receita
+# nem em ROI, que usam o preço do plano; contas de teste seguem fora pela regra do canal "interno".
 
 # %%
 import sys; sys.path.insert(0, "../src")

@@ -102,7 +102,7 @@ Sem o data room, os testes que leem dados brutos são pulados e o restante roda 
 
 ## Decisões
 
-Cada escolha de método, premissa ou escopo está registrada com motivo em [`decisoes.md`](decisoes.md) (125 decisões). As mais recentes tratam da cadência de 60 dias, da tese honesta da v2 (o score soma pouco sobre a regra de estrato), da retirada da lesão do score por LGPD e do desafiante que não entrou.
+Cada escolha de método, premissa ou escopo está registrada com motivo em [`decisoes.md`](decisoes.md) (132 decisões). As mais recentes tratam da cadência de 60 dias, da tese honesta da v2 (o score soma pouco sobre a regra de estrato), da retirada da lesão do score por LGPD e do desafiante que não entrou.
 
 ## Privacidade, LGPD e uso de IA
 
@@ -110,6 +110,10 @@ Cada escolha de método, premissa ou escopo está registrada com motivo em [`dec
 - **Sem decisão adversa.** O score nunca define preço, crédito ou elegibilidade; cupom só por opt-in.
 - **Dados.** O repositório não tem dados brutos. As fichas enviadas a LLMs são tipadas e sem identificadores; as chamadas exigem retenção zero e nenhum treino com os dados (`PROVEDOR_ZDR` em `src/vitaliza/llm.py`).
 - **Uso de IA.** LightGBM prevê o risco; um LLM (openai/gpt-6-luna) escreve as mensagens. No app (redação v4, `src/vitaliza/redacao.py`), ele escreve dois rascunhos, regras automáticas conferem marca, oferta, números, canal, estilo e gancho do segmento, e um revisor de outra família (google/gemini-3.1-flash-lite) dá nota e veta culpa ou dado sensível; se nada passa, vai o texto-padrão seguro. O lote pré-gerado (v3) passou por 19 checagens (17 determinísticas e 2 do verificador). Revisão humana por amostra continua recomendada. O data room não traz nomes: as mensagens mostram [NOME CLIENTE] no lugar do primeiro nome. A extração do onboarding por regex é medida contra rótulos feitos por IA; a rotulagem humana está em andamento (PR #10). Assistentes de código ajudaram a escrever e revisar este repositório; as decisões e a conferência dos números são do grupo.
+
+## Revisão e aprovação
+
+A entrega final foi revisada e aprovada por Felipe Cordeiro, em nome do Grupo 12, em 15/12/2026: [`APROVACAO.md`](APROVACAO.md). As decisões do grupo fechadas na revisão são as de número 126 a 132 do [`decisoes.md`](decisoes.md).
 
 ## Autoria
 

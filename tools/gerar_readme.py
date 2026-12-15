@@ -209,6 +209,10 @@ Cada escolha de método, premissa ou escopo está registrada com motivo em [`dec
 - **Dados.** O repositório não tem dados brutos. As fichas enviadas a LLMs são tipadas e sem identificadores; as chamadas exigem retenção zero e nenhum treino com os dados (`PROVEDOR_ZDR` em `src/vitaliza/llm.py`).
 - **Uso de IA.** LightGBM prevê o risco; um LLM ({v4["redator"]}) escreve as mensagens. No app (redação v4, `src/vitaliza/redacao.py`), ele escreve dois rascunhos, regras automáticas conferem marca, oferta, números, canal, estilo e gancho do segmento, e um revisor de outra família ({v4["revisor"]}) dá nota e veta culpa ou dado sensível; se nada passa, vai o texto-padrão seguro. O lote pré-gerado (v3) passou por {g("canonicos.travas_genai.total_checagens")} checagens ({g("canonicos.travas_genai.deterministicas")} determinísticas e {g("canonicos.travas_genai.verificador_llm")} do verificador). Revisão humana por amostra continua recomendada. O data room não traz nomes: as mensagens mostram [NOME CLIENTE] no lugar do primeiro nome. A extração do onboarding por regex é medida contra rótulos feitos por IA; a rotulagem humana está em andamento (PR #10). Assistentes de código ajudaram a escrever e revisar este repositório; as decisões e a conferência dos números são do grupo.
 
+## Revisão e aprovação
+
+A entrega final foi revisada e aprovada por Felipe Cordeiro, em nome do Grupo 12, em 15/12/2026: [`APROVACAO.md`](APROVACAO.md). As decisões do grupo fechadas na revisão são as de número 126 a 132 do [`decisoes.md`](decisoes.md).
+
 ## Autoria
 
 Grupo 12 · MBA em IA e Dados · Inteli · Módulo 2. Felipe Cordeiro, Luca Gatti, João Henrique Leão e Allan Serapião.

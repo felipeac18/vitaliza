@@ -251,6 +251,12 @@ def main() -> None:
               "O data room não traz nomes: nas mensagens, [NOME CLIENTE] marca o lugar do primeiro nome."]:
         doc.add_paragraph(s, style="List Bullet")
 
+    titulo(doc, "Revisão e aprovação")
+    doc.add_paragraph("Esta entrega foi revisada e está aprovada por Felipe Cordeiro, em nome do Grupo 12, em 15/12/2026. "
+                      "As decisões do grupo fechadas na revisão (leitura das personas, datas de nascimento-padrão, cobranças "
+                      "duplicadas, relatório da parcial e contas de teste) estão no arquivo decisoes.md do repositório, "
+                      "números 126 a 132, e o termo de aprovação está em APROVACAO.md.")
+
     doc.core_properties.title = "Vitaliza · Leia-me da entrega da Semana 10"
     doc.core_properties.author = "Grupo 12"
     doc.save(SAIDA)
