@@ -145,9 +145,10 @@
       semColisao(ancs);
       if (aulaPiso) { const a = m.camAtual.alvo, r = Math.max(260, m.camAtual.dist * 1.1); aulaPiso.position.x = a.x; aulaPiso.position.z = a.z; aulaPiso.scale.set(r, r, 1); }
       // cartão do capítulo, rótulos e e-daí
-      const fc = tau < CARTAO ? 1 - VTZ.clamp((tau - CARTAO + 400) / 400) : 0;
+      const fc = tau < CARTAO ? 1 - VTZ.clamp((tau - CARTAO + 300) / 300) : 0; // fundo sai nos últimos 300 ms, depois do texto
       const eti = A.rotulo ? A.rotulo + ' · ' + cap.id.split('.')[1] + ' de ' + (A.n_caps || caps.length) : 'Aula ' + A.aula + ' · ' + cap.id; // rotulo: vídeo-resumo (aula5.json)
       elC.style.opacity = fc.toFixed(3); elC.querySelector('small').textContent = eti; elC.querySelector('b').textContent = cap.titulo;
+      const ft = tau < CARTAO ? (1 - VTZ.clamp((tau - CARTAO + 520) / 220)).toFixed(3) : 0; elC.querySelector('small').style.opacity = ft; elC.querySelector('b').style.opacity = ft; // o texto do cartão sai antes do fundo: nunca texto sobre a cena
       elT.querySelector('small').textContent = eti; elT.querySelector('b').textContent = cap.titulo; elT.style.opacity = (1 - fc).toFixed(3);
       const chave = tau >= CARTAO && tr.direcao === 'LENTO' && tr.tipo !== 'edai' && tr.tipo !== 'ponte' ? tr.entende || '' : '';
       VTZ.txt(elK, chave); elK.style.opacity = chave ? (VTZ.ease.chegada(VTZ.clamp((tl - 400) / 600)) * (1 - VTZ.clamp((tl - (tr.fim - tr.ini) + 500) / 400))).toFixed(3) : 0;

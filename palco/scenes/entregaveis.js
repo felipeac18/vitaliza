@@ -69,7 +69,8 @@
       seek(t) {
         const tr1 = u(t, 'trilhas.1', 'linear'), tr2 = u(t, 'trilhas.2', 'linear'), tr3 = u(t, 'trilhas.3', 'linear'), d1 = u(t, 'dono.1', 'linear'), d2 = u(t, 'dono.2', 'linear'), ct = u(t, 'cartoes.1', 'linear');
         const emD = t >= passos[3].ini && t < X0, emB = t >= passos[4].ini && t < X0, tp = ctx.mundo.tempo.value / 1000;
-        const sai = 1 - cl((ct - 0.12) / 0.1) * (t >= X0 ? 1 : 0); rails.forEach((r, i) => { const k = V(cl(tr1 * 2 - i * 0.7)); r.scale.x = Math.max(0.001, k); r.visible = k * sai > 0.01; }); nomes.forEach((n, i) => S.alfa(n, V(cl(tr1 * 2 - i * 0.7)) * sai));
+        const sai = 1 - cl((ct - 0.12) / 0.1) * (t >= X0 ? 1 : 0), r58 = VTZ.fala && VTZ.fala.cap === '5.8', t1 = r58 ? 1 : tr1; // resumo 5.8: as duas trilhas (= duas pastas) inteiras já no 1º segundo da fala, mais visíveis
+        rails.forEach((r, i) => { const k = V(cl(t1 * 2 - i * 0.7)); r.scale.x = Math.max(0.001, k); r.visible = k * sai > 0.01; r.material.opacity = r58 ? 0.32 : 0.13; }); nomes.forEach((n, i) => S.alfa(n, V(cl(t1 * 2 - i * 0.7)) * sai));
         cards.forEach((c, i) => {
           const k = i < 3 ? cl((tr2 - 0.12 * i) / 0.6) : cl((tr3 - 0.1 * (i - 3)) / 0.5), q = e(k), [x, z] = POS[i];
           let px = x, pz = z, a = q > 0 ? 1 : 0, esc = 1;
