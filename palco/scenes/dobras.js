@@ -9,8 +9,8 @@
   const VTZ = window.VTZ;
   VTZ.cenasAula.dobras = function (ctx) {
     const lt21 = [...Array(13).keys()].map((k) => ['linha_tempo@2.1.' + (k + 1), 2400]), ct = [1, 2, 3].map((k) => ['cortes.' + k, 2400]);
-    const lt24 = [...Array(5).keys()].map((k) => ['linha_tempo@2.4.' + (k + 1), 2400]), auc = [...Array(12).keys()].map((k) => ['auc.' + (k + 1), 2200]), a27 = [['auc@2.7.1', 2400], ['auc@2.7.2', 2400]];
-    const passos = VTZ.mkPassos(lt21.slice(0, 9).concat(ct, lt21.slice(9), lt24, auc, a27)), pp = {}; passos.forEach((p) => (pp[p.id] = p)); const u = VTZ.passos(passos);
+    const lt24 = [...Array(5).keys()].map((k) => ['linha_tempo@2.4.' + (k + 1), 2400]), auc = [...Array(12).keys()].map((k) => ['auc.' + (k + 1), 2200]), a27 = [['auc@2.7.1', 2400], ['auc@2.7.2', 2400]], a53 = [['auc@5.3.1', 2400]]; // a53: vídeo-resumo, estado do auc.8 (barras + topo 10%) sem PR-AUC nem acaso, sob o e-daí
+    const passos = VTZ.mkPassos(lt21.slice(0, 9).concat(ct, lt21.slice(9), lt24, auc, a27, a53)), pp = {}; passos.forEach((p) => (pp[p.id] = p)); const u = VTZ.passos(passos);
     const em = (id, t) => t >= pp[id].ini && t < pp[id].fim, ate = (a, z, t) => t >= pp[a].ini && t < pp[z].fim, k = (id, t) => (t < pp[id].ini ? 0 : t >= pp[id].fim ? 1 : u(t, id));
     const D = VTZ.d2(ctx), sv = D.svg(), no = (tag, at, pai) => D.no(pai || sv, tag, at), txt = (s, at, pai) => { const e = no('text', Object.assign({ fill: '#EEF3F1', 'font-size': 28, 'font-family': 'Archivo' }, at), pai); e.textContent = s; return e; };
     const X = (m) => 60 + (m / 9) * 1100, YL = 470, MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set'];
@@ -47,7 +47,7 @@
     const ipw = [...Array(16).keys()].map((j) => no('circle', { cx: X(7) + 20 + (j % 8) * 16, cy: 260 + 220 + 10 + Math.floor(j / 8) * 20, r: 4 + (j * 7 % 5) * 1.6, fill: '#7F93A3' }, g24));
     const envR = D.el('✉ <b>regras</b><small>pré-registro: média das 3 dobras</small>', { left: '0px', top: '20px', width: '300px', font: '800 40px/48px var(--f)' }, 'a2d-card');
     // ---- AUC: pinos por dobra (IC), baselines, LLMs, topo 10%, PR-AUC, acaso; desafiante
-    const g3 = no('g', {}), YA = (v) => 680 - (v - 0.4) / 0.35 * 560, XA = (j) => 160 + j * 150;
+    const g3 = no('g', {}), YA = (v) => 680 - (v - 0.4) / 0.35 * 560, XA = (j) => 130 + j * 140; // dobra C (410) não encosta no rótulo LightGBM (520)
     const eixoA = no('g', {}, g3); [0.5, 0.6, 0.7].forEach((v) => { no('line', { x1: 80, x2: 1180, y1: YA(v), y2: YA(v), stroke: '#24364A', 'stroke-width': 2 }, eixoA); txt(VTZ.fmtNum(v, { dec: 1 }), { x: 70, y: YA(v) + 9, 'text-anchor': 'end', fill: '#A9B8C4', 'font-size': 24 }, eixoA); });
     const moeda = no('line', { x1: 80, x2: 1180, y1: YA(0.5), y2: YA(0.5), stroke: '#A9B8C4', 'stroke-width': 3, 'stroke-dasharray': '10 8' }, g3); txt('moeda', { x: 1180, y: YA(0.5) - 10, 'text-anchor': 'end', fill: '#A9B8C4', 'font-size': 24 }, g3);
     const lg = [[VTZ.num('validacao.metricas.lgbm.A.auc', 0.66), VTZ.num('validacao.metricas.lgbm.A.auc_ic.0', 0.64), VTZ.num('validacao.metricas.lgbm.A.auc_ic.1', 0.68), VTZ.num('validacao.metricas.lgbm.A.pr_auc', 0.28)],
@@ -97,17 +97,17 @@
           D.mostra(envR, em(L(5), t) ? u(t, L(5)) * 2 : 0); envR.querySelector('b').textContent = em(L(5), t) && u(t, L(5)) > 0.7 ? 'aberto' : 'regras';
         }
         if (t >= pp['auc.1'].ini) {
-          const c = (n) => k('auc.' + n, t), c27 = (n) => k('auc@2.7.' + n, t), em27 = t >= pp['auc@2.7.1'].ini;
+          const c = (n) => k('auc.' + n, t), c27 = (n) => k('auc@2.7.' + n, t), em53 = t >= pp['auc@5.3.1'].ini, em27 = t >= pp['auc@2.7.1'].ini && !em53;
           pinA.forEach((e, j) => A(e, em27 ? 1 : VTZ.clamp(c(1) * 3 - j)));
           const bar = (b, a) => { const h = Math.max(0, YA(0.4) - YA(b.v)) * a; b.r.setAttribute('y', YA(0.4) - h); b.r.setAttribute('height', h); A(b.gr, a > 0 ? 1 : 0); };
           bar(bLgbm, em27 ? 0 : c(3)); bar(bLog, em27 ? 0 : c(3)); bar(bCal, em27 ? 0 : c(4));
           const d5 = em27 ? 0 : c(5); dif.setAttribute('y', YA(bLgbm.v)); dif.setAttribute('height', Math.max(0, YA(bCal.v) - YA(bLgbm.v))); A(dif, d5 * (1 - c(7)));
           const voa = c(7); llm.forEach((b, j) => { bar(b, em27 ? 0 : c(6) * (1 - voa)); b.gr.setAttribute('transform', `translate(${voa * 300},${-voa * 400})`); });
           A(moeda, em27 ? 0.4 : 1);
-          if (em('auc.8', t)) { D.mostra(top10, u(t, 'auc.8') * 2); D.txt(t10V, VTZ.fmtNum(lift * VTZ.ease.contagem(u(t, 'auc.8')), { dec: 1 }) + '×'); }
-          pr.forEach((r, j) => { const a = em27 ? 0 : c(9), v = lg[j][3]; r.setAttribute('y', YP(v * a)); r.setAttribute('height', v * a * 300); A(r, a > 0 ? 1 : 0); });
-          acaso.setAttribute('y1', YP(tb)); acaso.setAttribute('y2', YP(tb)); A(acaso, em27 ? 0 : c(10));
-          desaf.forEach((e) => A(e, em27 ? c27(1) : 0)); D.mostra(selo, t >= pp['auc@2.7.2'].ini ? u(t, 'auc@2.7.2') * 2 : 0);
+          if (em('auc.8', t)) { D.mostra(top10, u(t, 'auc.8') * 2); D.txt(t10V, VTZ.fmtNum(lift * VTZ.ease.contagem(u(t, 'auc.8')), { dec: 1 }) + '×'); } else if (em53) { D.mostra(top10, 1); D.txt(t10V, VTZ.fmtNum(lift, { dec: 1 }) + '×'); }
+          pr.forEach((r, j) => { const a = em27 || em53 ? 0 : c(9), v = lg[j][3]; r.setAttribute('y', YP(v * a)); r.setAttribute('height', v * a * 300); A(r, a > 0 ? 1 : 0); });
+          acaso.setAttribute('y1', YP(tb)); acaso.setAttribute('y2', YP(tb)); A(acaso, em27 || em53 ? 0 : c(10));
+          desaf.forEach((e) => A(e, em27 ? c27(1) : 0)); D.mostra(selo, t >= pp['auc@2.7.2'].ini && !em53 ? u(t, 'auc@2.7.2') * 2 : 0);
           A(g3, em('auc.12', t) ? 1 - u(t, 'auc.12') * 0.7 : 1);
         }
       },

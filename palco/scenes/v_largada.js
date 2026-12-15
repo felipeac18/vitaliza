@@ -8,7 +8,7 @@
   VTZ.cenasAula.largada = function (ctx) {
     const d = ctx.dados.carteira, P = ctx.P.carteira, S = VTZ.sol, g = ctx.grupo, n = d.n, E = VTZ.EST, C = VTZ.COR;
     const passos = VTZ.mkPassos([['chegada.1', 3600], ['chegada.2', 2600], ['pinos.1', 2400], ['pinos.2', 2200], ['pinos.3', 2200], ['pinos.4', 2200], ['pinos.5', 2200],
-      ['rota', 4200], ['rota@1.7', 3600], ['rota@2.7', 3600], ['rota@3.6', 3600], ['tres', 4800], ['tres@4.5.1', 1600], ['tres@4.5.2', 2600], ['relevo.1', 2600], ['relevo.2', 2600]]);
+      ['rota', 4200], ['rota@1.7', 3600], ['rota@2.7', 3600], ['rota@3.6', 3600], ['tres', 4800], ['tres@4.5.1', 1600], ['tres@4.5.2', 2600], ['relevo.1', 2600], ['relevo.2', 2600], ['chegada@5.1', 8000]]); // chegada@5.1: resumo, chegada + 1 ponto acende numa fala só
     const pp = {}; passos.forEach((p) => (pp[p.id] = p)); const u = VTZ.passos(passos);
     const todos = [...Array(n).keys()];
     const q0 = VTZ.Q(n); VTZ.formas.nuvem(q0, todos, [0, 14, 0], 190, 22, 120, 2);
@@ -48,6 +48,9 @@
       const k = VTZ.ease.viagem(VTZ.clamp((t - pp['chegada.2'].ini) / 1800)); return BX.nuvem.map((v, q) => VTZ.lerp(v, [x - 30, 0, z - 40, x + 30, 14, z + 10][q], k)); }; pp['chegada.2'].cam = cBaixo;
     pp['pinos.1'].bx = BX.nuvem; pp['pinos.1'].cam = cN; [2, 3, 4].forEach((j) => { pp['pinos.' + j].bx = perto(j - 2); pp['pinos.' + j].cam = { alvo: [0, 0, 0], elev: 28, azim: -6, dist: 300, fov: 30 }; });
     pp['pinos.5'].bx = BX.nuvem; pp['pinos.5'].cam = cN;
+    const C51 = 0.62, k51 = (t) => VTZ.clamp((t - pp['chegada@5.1'].ini) / pp['chegada@5.1'].dur), z51 = (t) => VTZ.ease.viagem(VTZ.clamp((k51(t) - C51 - 0.05) / 0.3)); // até C51: a nuvem pousa; depois: câmera desce e um ponto acende
+    pp['chegada@5.1'].cam = cN; pp['chegada@5.1'].bx = (t) => { const p = q0.pos, o = ctx.origem, x = p[i0 * 3] - o.x, z = p[i0 * 3 + 2] - o.z;
+      const k = z51(t); return BX.nuvem.map((v, q) => VTZ.lerp(v, [x - 60, 0, z - 60, x + 60, 14, z + 15][q], k)); };
     for (const id of ['rota', 'rota@1.7', 'rota@2.7', 'rota@3.6']) { pp[id].bx = BX.rota; pp[id].cam = { alvo: [0, 0, 0], elev: 48, azim: 0, dist: 700, fov: 32 }; }
     for (const id of ['tres', 'tres@4.5.1', 'tres@4.5.2', 'relevo.1']) { pp[id].bx = BX.nuvem; pp[id].cam = cN; }
     pp['tres@4.5.2'].bx = BX.rota; pp['relevo.1'].bx = [-200, 0, -140, 200, 150, 140]; pp['relevo.1'].cam = { alvo: [0, 0, 0], elev: 16, azim: -10, dist: 600, fov: 32 };
@@ -55,12 +58,13 @@
     const em = (t, id) => t >= pp[id].ini && t < pp[id].fim;
     return {
       id: 'largada', prova: 'Uma base, três clientes-fio, uma rota de quatro aulas.', passos,
-      cam: (t) => AV.cam(t, passos, cN), caixa: (t) => AV.caixa(t, passos),
+      cam: (t) => { const c = AV.cam(t, passos, cN); return em(t, 'chegada@5.1') ? { ...c, elev: VTZ.lerp(c.elev, 8, z51(t)) } : c; }, caixa: (t) => AV.caixa(t, passos),
       entrada: () => ({ carteira: q0 }), saida: (t) => ({ carteira: t >= pp.tres.ini && t < pp.relevo.ini ? q3 : q0 }),
       seek(t) {
         P.alfa(1); P.u.uSpread.value = 0.5; P.u.uAditivo.value = 0; P.ordem(P.ordemPadrao);
         const fasePin = t >= pp['pinos.1'].ini && t < pp.rota.ini, faseRota = t >= pp.rota.ini && t < pp.tres.ini;
-        if (em(t, 'chegada.1')) { P.ordem(ordemZ); const k = u(t, 'chegada.1', 'linear'); P.par(qL, q0, VTZ.ease.chegada(k), 1, 0); }
+        if (em(t, 'chegada@5.1')) { const k = k51(t); if (k < C51) { P.ordem(ordemZ); P.par(qL, q0, VTZ.ease.chegada(VTZ.clamp(k / C51)), 1, 0); } else { const k2 = (k - C51) / (1 - C51); P.par(q0, qUm, VTZ.clamp(k2 * 1.6 - 0.2), VTZ.clamp(k2 * 1.6 - 0.2), 0); } }
+        else if (em(t, 'chegada.1')) { P.ordem(ordemZ); const k = u(t, 'chegada.1', 'linear'); P.par(qL, q0, VTZ.ease.chegada(k), 1, 0); }
         else if (em(t, 'chegada.2')) { const k = u(t, 'chegada.2'); P.par(q0, qUm, VTZ.clamp(k * 1.6 - 0.4), VTZ.clamp(k * 1.6 - 0.4), 0); }
         else if (t >= pp.tres.ini && t < pp['tres@4.5.1'].ini) { const k = VTZ.clamp((t - pp.tres.ini) / pp.tres.dur) * 4; // 4 falas: base → verde → sol → silêncio
           if (k < 1) P.parado(q0); else if (k < 2) { P.ordem(ordemZ); P.par(q0, q1, k - 1, k - 1, 0); } else if (k < 3) P.par(q1, q2, k - 2, k - 2, 0); else P.par(q2, q3, k - 3, k - 3, 0); }

@@ -304,7 +304,9 @@ def montar_aula(n, so_caps=None):
     for c in caps:
         tp, origem = tempos_cap(c)
         prox = next((x for i, x in enumerate(todos) if i > 0 and todos[i - 1]["id"] == c["id"]), None)
-        cc = {"id": c["id"], "titulo": c["titulo"], "cartao_e_dai": c.get("cartao_e_dai", ""), "proximo": (prox["id"] + " · " + prox["titulo"]) if prox else "",
+        # vídeo-resumo (rotulo): "2 de 8 · título", como a etiqueta do topo; nunca o id interno 5.x da aula antiga
+        px = (f"{prox['id'].split('.')[1]} de {len(todos)}" if rot.get("rotulo") else prox["id"]) if prox else ""
+        cc = {"id": c["id"], "titulo": c["titulo"], "cartao_e_dai": c.get("cartao_e_dai", ""), "proximo": (px + " · " + prox["titulo"]) if prox else "",
               "dur_s": tp["duracao_s"], "tempos": origem, "trechos": []}
         for tr, tt in zip(c["trechos"], tp["trechos"]):
             cena = (tr.get("cena") or {}).get("id") or (cenas[-1] if cenas else "largada")

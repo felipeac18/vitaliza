@@ -131,6 +131,7 @@
         VTZ.sol.alfa(A_.ctx.grupo, 1 - VTZ.clamp((u - 0.35) * 2.5)); VTZ.sol.alfa(B.ctx.grupo, VTZ.clamp((u - 0.25) * 2.5));
         m.porCam(m.interpCam(ca, cb, VTZ.ease.viagem(VTZ.clamp((u * VIAGEM - 150) / (VIAGEM - 400))), A_.ctx.parada !== B.ctx.parada), 0);
         A_.el.style.opacity = 1 - VTZ.clamp(u * 3); m.uRota.uAlfa.value = 0.06 + 0.5 * Math.sin(Math.PI * u);
+        B.el.style.opacity = VTZ.clamp((u - 0.6) / 0.4).toFixed(3); // rótulos/2D da cena nova só quando a câmera chega (no voo, ficavam sobre a cena velha)
       } else {
         const c = rodarCena(B, tCena(tr, tl)); m.uRota.uAlfa.value = 0.06;
         m.porCam(c, 3 * Math.sin((2 * Math.PI * rel) / 47000) + 1.2 * Math.sin((2 * Math.PI * rel) / 9000)); // deriva: nunca parado > 4 s
