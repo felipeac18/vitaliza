@@ -310,7 +310,7 @@ def _passaporte(D, r, sg):
             '<div class="vz-pass-n">' + "".join(f'<div><b>{v}</b><span>{t}</span></div>' for v, t in stats) + "</div></section>")
 
 
-def detalhe(D, ctx, aviso_busca, botao, sims, n_gerado, canal_ui=None, painel3d=None):
+def detalhe(D, ctx, aviso_busca, botao, sims, n_gerado, canal_ui=None, painel=None):
     """Parte de cima da ficha: quem é, risco, motivo e decisão; depois o canal e o botão de geração."""
     r, tem_p, pr, versoes = ctx["r"], ctx["tem_p"], ctx["pr"], ctx["versoes"]
     cup, cob = D.R["threshold"]["cupom"], D.R["threshold"]["cobertura"]
@@ -357,7 +357,7 @@ def detalhe(D, ctx, aviso_busca, botao, sims, n_gerado, canal_ui=None, painel3d=
     decisao = cartao("", dec_html, "", rotulo="3 · A decisão · da regra, não da IA")
     topo = f'<div class="vz-q vz-q2"><div class="vz-q-n">Passo 2 · o resumo do cliente</div></div>{_passaporte(D, r, sg)}'
     tres = f'<div class="vz-fgrid vz-tres">{risco}{fat}{decisao}</div>'
-    p3 = painel3d if painel3d is not None else mo.Html("")
+    p3 = painel if painel is not None else mo.Html("")
     aviso = f'<div class="vz-aviso">{aviso_busca}</div>' if aviso_busca else ""
     sim = mo.accordion({"Simule: mude o comportamento e o modelo re-pontua ao vivo (o prompt acompanha)": sims}) if tem_p else mo.Html("")
     if not pr:

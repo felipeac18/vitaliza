@@ -12,13 +12,13 @@
     <div class="kpi7 sobe" style="left:680px" data-p="2" data-t="500"><span class="num">{{roi_v2.regime.custos_caixa_mes_brl.ia|brl}}</span><p>por mês de IA na conta do regime (tokens, infraestrutura e reserva)</p></div>
     <div class="kpi7 sobe" style="left:1264px" data-p="2" data-t="700"><span class="num">{{base.ativos_30_09|int}}</span><p>pagantes no lote de hoje</p></div>
     <div class="bloco abas7" style="left:96px;top:716px;width:1728px">
-      <div class="sobe" data-p="3" data-t="200">[[APP1]]<b>Capa · a carteira em 3D</b>um ponto por assinante; cor = decisão</div>
+      <div class="sobe" data-p="3" data-t="200">[[APP1]]<b>Capa · a carteira inteira</b>um quadradinho por assinante; cor = decisão</div>
       <div class="sobe" data-p="3" data-t="350">[[APP2]]<b>Cliente · escolher</b>três em destaque, busca e filtros</div>
       <div class="sobe" data-p="3" data-t="500">[[APP3]]<b>Cliente · resumo</b>risco, três fatores e a decisão</div>
       <div class="sobe" data-p="3" data-t="650">[[APP4]]<b>Cliente · mensagem e prompt</b>o texto ao lado do que a IA recebeu</div>
       <div class="sobe" data-p="3" data-t="800">[[APP5]]<b>Cliente · rastro</b>as quatro etapas da geração</div>
     </div>
     <footer class="pe" data-t="1400">Fonte: <code>genai_v4</code>, <code>genai_v2</code>, <code>roi_v2.ia</code>, <code>roi_v2.regime</code> · <code>app/*</code>, Dockerfile · app no ar: <a href="https://huggingface.co/spaces/FelipeCordeiro/vitaliza-mod2-mba">huggingface.co/spaces/FelipeCordeiro/vitaliza-mod2-mba</a></footer>
-    <aside class="notas">Em produção, o score roda à noite para a base inteira; a IA só escreve para quem entra na fila. O lote pré-gerado ({{genai_v2.n_mensagens|int}} mensagens, prompt v3) custou {{genai_v2.custo_por_mil_brl|brl2}} por mil; a redação v4 do app, com dois rascunhos e um revisor, custa {{genai_v4.custo_por_mil_brl|brl2}} por mil. O app tem duas abas: Capa (o que faz, como usar, a carteira em 3D e a cadeia dado → modelo → regra → IA → mensagem) e Cliente (escolher, resumo, canal e geração ao vivo). Validação, corte e ROI vivem nesta apresentação e no model card. Se a base crescer, muda o tamanho do lote, não a arquitetura.</aside>
+    <aside class="notas">Em produção, o score roda à noite para a base inteira; a IA só escreve para quem entra na fila. O lote pré-gerado ({{genai_v2.n_mensagens|int}} mensagens, prompt v3) custou {{genai_v2.custo_por_mil_brl|brl2}} por mil; a redação v4 do app, com dois rascunhos e um revisor, custa {{genai_v4.custo_por_mil_brl|brl2}} por mil. O app tem duas abas: Capa (o que faz, como usar, a carteira inteira num gráfico e a cadeia dado → modelo → regra → IA → mensagem) e Cliente (escolher, resumo, canal e geração ao vivo). Validação, corte e ROI vivem nesta apresentação e no model card. Se a base crescer, muda o tamanho do lote, não a arquitetura.</aside>
   </div>
 </section>

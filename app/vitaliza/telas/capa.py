@@ -9,8 +9,8 @@ REPO = "https://github.com/felipeac18/vitaliza"
 _SETA = '<svg class="vz-flux-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>'
 
 
-def vista(D, botao, painel3d=None):
-    """Capa do app. `botao`: widget que abre a aba "Cliente"; `painel3d`: a carteira em 3D."""
+def vista(D, botao, painel=None):
+    """Capa do app. `botao`: widget que abre a aba "Cliente"; `painel`: o gráfico da carteira inteira."""
     R = D.R
     res = R["politica_v2"]["carteira"]["resumo"]
     fora = R["politica_v2"]["quem_fica_de_fora"]
@@ -42,4 +42,4 @@ def vista(D, botao, painel3d=None):
             + "".join(f'<a href="{ENTREGAVEIS}" target="_blank" rel="noopener"><b>{t}</b><span>{s}</span></a>' for t, s in links)
             + f'<a href="{REPO}" target="_blank" rel="noopener"><b>Repositório</b><span>código, testes e decisões do grupo</span></a></div>'
             '<p class="vz-src">Dados fictícios do case Vitaliza (MBA Inteli, Módulo 2). O data room não traz nomes: nas mensagens, [NOME CLIENTE] marca o lugar do primeiro nome.</p></section>')
-    return mo.vstack([mo.Html(heroi), botao, mo.Html('<div style="height:26px"></div>'), painel3d if painel3d is not None else mo.Html(""), mo.Html(como + fluxo + mais)], gap=0.6)
+    return mo.vstack([mo.Html(heroi), botao, mo.Html('<div style="height:26px"></div>'), painel if painel is not None else mo.Html(""), mo.Html(como + fluxo + mais)], gap=0.6)

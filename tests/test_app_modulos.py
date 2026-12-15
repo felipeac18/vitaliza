@@ -1,4 +1,4 @@
-"""Testes do app em duas abas (app/vitaliza): dados, seletor, canal, painel 3D, prompt dinâmico, geração ao vivo (com API simulada) e telas.
+"""Testes do app em duas abas (app/vitaliza): dados, seletor, canal, gráfico da carteira, prompt dinâmico, geração ao vivo (com API simulada) e telas.
 
 O app tem um pacote próprio chamado `vitaliza`, homônimo de `src/vitaliza`. Para não sombrear o pacote dos outros testes,
 o pacote do app só existe dentro de uma fixture (por teste): ela guarda `sys.path` e os módulos `vitaliza*` já carregados,
@@ -208,7 +208,7 @@ def test_resolver_sem_escolha_nao_mostra_ninguem(app):
     assert app.ficha.resolver(app.D, W(app.D.FIO[1]["user_id"])) == (app.D.FIO[1]["user_id"], None)
 
 
-def test_seletor_canal_e_painel_3d(app):
+def test_seletor_canal_e_grafico_da_carteira(app):
     D = app.D
     w = app.widgets.clientes(D)
     assert [f["id"] for f in w.dados["fio"]] == [f["user_id"] for f in D.FIO] and w.selecionado == D.FIO[0]["user_id"]
@@ -216,7 +216,7 @@ def test_seletor_canal_e_painel_3d(app):
     assert sum(n for k, n in w.dados["total"].items() if k != "todos") == len(D.CART)
     c = app.widgets.canal(D.cliente(D.FIO[0]["user_id"]))
     assert c.canal == "email" and {"email", "whatsapp", "push"} <= {o["id"] for o in c.opcoes}
-    p3 = app.widgets.carteira3d(D, "t", "s")
+    p3 = app.widgets.carteira(D, "t", "s")
     assert len(p3.dados["s"]) == len(p3.dados["g"]) == len(D.CART) == sum(g["n"] for g in p3.grupos)
     assert [round(c["v"], 2) for c in p3.cortes][1] == D.R["threshold"]["cupom"]["t_operacional"]
     assert app.widgets.posicao(D, D.FIO[0]["user_id"]) >= 0 and app.widgets.posicao(D, "u_nao_existe") == -1

@@ -3,7 +3,7 @@
 Uso: com o app no ar (`cd app && marimo run app.py --headless --no-token --port 2719`; para a geração ao vivo, o app precisa
      ter OPENROUTER_API_KEY no ambiente, e cada geração custa cerca de US$ 0,001):
      python tools/gravar_demo_app.py [--url http://localhost:2719] [--saida tools/Vitaliza_App_Demonstracao.mp4] [--trilha <mp3>]
-Roteiro: capa -> girar a carteira em 3D -> abrir o cliente 1 -> resumo (risco, fatores, decisão) -> canal WhatsApp ->
+Roteiro: capa -> gráfico da carteira -> abrir o cliente 1 -> resumo (risco, fatores, decisão) -> canal WhatsApp ->
 "Gerar mensagem ao vivo" (uma geração) -> rastro das quatro etapas -> cliente "Fica em silêncio". Legendas na tela; 1080p30.
 A cópia entregue fica em `Entregaveis Semana 10/Trilha de Tecnologia/Vitaliza_App_Demonstracao.mp4` (use --copiar-entrega).
 """
@@ -63,18 +63,16 @@ def ler(pg, texto: str, ms: int, px: int = 0) -> None:
         pg.wait_for_timeout(60)
 
 
-def girar(pg, seletor: str = ".vz3-c") -> None:
-    """Arrasta a carteira em 3D devagar, para um lado e para o outro."""
+def girar(pg, seletor: str = ".vzc-c") -> None:
+    """Passa o mouse devagar pelo gráfico da carteira, para um lado e para o outro."""
     bx = pg.locator(seletor).first.bounding_box()
     if not bx:
         return
     y = bx["y"] + bx["height"] * 0.55
     x0 = bx["x"] + bx["width"] * 0.40
     pg.mouse.move(x0, y)
-    pg.mouse.down()
     pg.mouse.move(x0 + bx["width"] * 0.25, y - 40, steps=90)
     pg.mouse.move(x0 - bx["width"] * 0.10, y + 10, steps=110)
-    pg.mouse.up()
     pg.mouse.move(1900, 540)
 
 
@@ -92,7 +90,7 @@ def main() -> None:
         pg = ctx.new_page()
         pg.goto(a.url)
         pg.wait_for_selector(".vz-capa", timeout=60000)
-        pg.wait_for_selector(".vz3-c", timeout=60000)
+        pg.wait_for_selector(".vzc-c", timeout=60000)
         pg.mouse.move(1900, 540)
         pg.wait_for_timeout(2500)
         t_ini = pg.evaluate("performance.now()")  # o começo do vídeo (carga da página) é cortado na montagem
@@ -100,10 +98,10 @@ def main() -> None:
         # capa
         ler(pg, "App Vitaliza: o modelo de churn aponta o risco, a regra decide a ação e a IA escreve a mensagem.", 5000)
         ler(pg, "Duas abas. A Capa explica o que o app faz e como usar, em três passos.", 4000)
-        rolar_ate(pg, ".vz3", 60, 1600, "")
-        ler(pg, "A carteira inteira em 3D: um ponto por assinante; a cor é a decisão da regra, as paredes são os cortes.", 1500)
+        rolar_ate(pg, ".vzc", 60, 1600, "")
+        ler(pg, "A carteira inteira: um quadradinho por assinante; a cor é a decisão da regra, as linhas tracejadas são os cortes.", 1500)
         girar(pg)
-        ler(pg, "Arraste para girar: à direita, mais chance de sair em 60 dias.", 2500)
+        ler(pg, "Quanto mais à direita, maior a chance de sair em 60 dias.", 2500)
         ler(pg, "Por trás: dado → modelo → regra → IA → mensagem. A IA não decide nada.", 5500, 900)
 
         # cliente 1

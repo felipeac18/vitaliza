@@ -71,12 +71,12 @@
 .vzgo svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* carteira em 3D */
-.vz3 { font-family: Archivo, "Helvetica Neue", Arial, sans-serif; background: radial-gradient(120% 140% at 70% 0%, #17293A 0%, #0D1B2A 55%, #0A1520 100%); border-radius: 22px; padding: 22px 26px 18px; color: #EEF3F1; box-shadow: 0 18px 40px rgba(13,27,42,.22); }
-.vz3-t b { display: block; font: 800 22px/1.2 Archivo, sans-serif; letter-spacing: -.015em; } .vz3-t span { display: block; margin-top: 5px; font-size: 14.5px; line-height: 1.45; color: #A9B8C4; max-width: 860px; }
-.vz3-c { position: relative; margin-top: 6px; } .vz3-c canvas { display: block; cursor: grab; touch-action: pan-y; } .vz3-c canvas:active { cursor: grabbing; }
-.vz3-d { position: absolute; right: 4px; top: 8px; font: 400 11px/1 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; color: #7F93A3; transition: opacity .4s; pointer-events: none; }
-.vz3-l { display: flex; flex-wrap: wrap; gap: 6px 8px; margin-top: 8px; }
-:where(.vz3-l) button { all: unset; box-sizing: border-box; }
-.vz3-l button { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 99px; border: 1px solid #24364A; font-size: 13.5px; color: #DCE6EC; cursor: default; transition: background .15s, border-color .15s; }
-.vz3-l button:hover, .vz3-l button:focus-visible { background: #13212F; border-color: #5C7183; }
-.vz3-l i { width: 10px; height: 10px; border-radius: 3px; display: block; } .vz3-l small { font: 400 11.5px "JetBrains Mono", ui-monospace, monospace; color: #A9B8C4; }
+.vzc { font-family: Archivo, "Helvetica Neue", Arial, sans-serif; background: #fff; border: 1px solid #DCE3DF; border-radius: 22px; padding: 22px 26px 18px; color: #0D1B2A; box-shadow: 0 10px 30px rgba(13,27,42,.06); }
+.vzc-t b { display: block; font: 800 22px/1.2 Archivo, sans-serif; letter-spacing: -.015em; } .vzc-t span { display: block; margin-top: 5px; font-size: 14.5px; line-height: 1.45; color: #4A5A68; max-width: 860px; }
+.vzc-c { position: relative; margin-top: 10px; } .vzc-c canvas { display: block; }
+.vzc-dica { position: absolute; pointer-events: none; white-space: nowrap; background: #0D1B2A; color: #fff; font-size: 12.5px; padding: 6px 10px; border-radius: 8px; box-shadow: 0 6px 16px rgba(13,27,42,.18); }
+.vzc-l { display: flex; flex-wrap: wrap; gap: 6px 8px; margin-top: 10px; }
+:where(.vzc-l) button { all: unset; box-sizing: border-box; }
+.vzc-l button { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 99px; border: 1px solid #DCE3DF; font-size: 13.5px; color: #0D1B2A; cursor: default; transition: background .15s, border-color .15s; }
+.vzc-l button:hover, .vzc-l button:focus-visible { background: #F5F8F6; border-color: #4A5A68; }
+.vzc-l i { width: 10px; height: 10px; border-radius: 3px; display: block; } .vzc-l small { font: 400 11.5px "JetBrains Mono", ui-monospace, monospace; color: #4A5A68; }

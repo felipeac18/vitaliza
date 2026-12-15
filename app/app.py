@@ -43,12 +43,12 @@ def _(BASE, D, criar_rescore, mo, widgets):
     gerar = mo.ui.run_button(label="Gerar mensagem ao vivo", kind="success")
     ir = mo.ui.anywidget(widgets.Ir(rotulo="Abrir a ficha de um cliente", aba="Cliente"))
     _n = f"{len(D.CART):,}".replace(",", ".")
-    p3_capa = mo.ui.anywidget(widgets.carteira3d(D, f"A carteira inteira: {_n} assinantes, um ponto cada",
-                                                 "Quanto mais à direita, maior a chance de sair em 60 dias. A cor é o que a regra decidiu para cada pessoa; as duas paredes são os cortes do desafio e do cupom."))
-    w3_cliente = widgets.carteira3d(D, "Onde este cliente está na carteira", "O farol marca a posição dele entre todos os assinantes: o que vale é em que lado de cada corte ele cai.", 300)
-    p3_cliente = mo.ui.anywidget(w3_cliente)
+    g_capa = mo.ui.anywidget(widgets.carteira(D, f"A carteira inteira: {_n} assinantes, um quadradinho cada",
+                                                 "Quanto mais à direita, maior a chance de sair em 60 dias. A cor é o que a regra decidiu para cada pessoa; as duas linhas tracejadas são os cortes do desafio e do cupom."))
+    w_carteira = widgets.carteira(D, "Onde este cliente está na carteira", "O marcador mostra a posição dele entre todos os assinantes: o que vale é em que lado de cada corte ele cai.", 280)
+    g_cliente = mo.ui.anywidget(w_carteira)
     get_n, set_n = mo.state(0)
-    return gerar, get_n, ir, p3_capa, p3_cliente, rescore, set_n, w3_cliente
+    return gerar, get_n, ir, g_capa, g_cliente, rescore, set_n, w_carteira
 
 
 @app.cell
@@ -60,9 +60,9 @@ def _(mo):
 
 
 @app.cell
-def _(ABAS, D, aba, capa, ir, mo, p3_capa):
+def _(ABAS, D, aba, capa, ir, mo, g_capa):
     mo.stop(aba.value != ABAS[0])
-    capa.vista(D, ir, p3_capa)
+    capa.vista(D, ir, g_capa)
     return
 
 
@@ -95,11 +95,11 @@ def _(D, cliente_id, f_canal, ficha, rescore, s_con, s_dias, s_posts):
 
 
 @app.cell
-def _(ABAS, D, aba, aviso_busca, cliente_id, ctx, f_canal, ficha, gerar, get_n, mo, p3_cliente, s_con, s_dias, s_posts, w3_cliente, widgets):
+def _(ABAS, D, aba, aviso_busca, cliente_id, ctx, f_canal, ficha, gerar, get_n, mo, g_cliente, s_con, s_dias, s_posts, w_carteira, widgets):
     mo.stop(aba.value != ABAS[1])
-    w3_cliente.rotulo_destaque = "este cliente" + ("" if ctx["p"] is None else " · score " + f"{ctx['p']:.2f}".replace(".", ","))
-    w3_cliente.destaque = widgets.posicao(D, cliente_id)  # o farol do painel 3D acompanha o cliente escolhido
-    ficha.detalhe(D, ctx, aviso_busca, gerar, mo.vstack([s_dias, s_posts, s_con], gap=0.4), get_n(), f_canal, p3_cliente)
+    w_carteira.rotulo_destaque = "este cliente" + ("" if ctx["p"] is None else " · score " + f"{ctx['p']:.2f}".replace(".", ","))
+    w_carteira.destaque = widgets.posicao(D, cliente_id)  # o marcador do gráfico acompanha o cliente escolhido
+    ficha.detalhe(D, ctx, aviso_busca, gerar, mo.vstack([s_dias, s_posts, s_con], gap=0.4), get_n(), f_canal, g_cliente)
     return
 
 

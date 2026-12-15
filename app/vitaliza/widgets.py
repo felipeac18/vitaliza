@@ -54,9 +54,9 @@ class Canal(anywidget.AnyWidget):
     canal = traitlets.Unicode("email").tag(sync=True)
 
 
-class Carteira3D(anywidget.AnyWidget):
-    """A carteira em 3D (`js/carteira3d.js`): posição = score, pilha = quantos têm aquele score, cor = decisão da regra."""
-    _esm = JS / "carteira3d.js"
+class Carteira(anywidget.AnyWidget):
+    """A carteira inteira num gráfico plano (`js/carteira.js`): posição = score, altura = quantos têm aquele score, cor = decisão da regra."""
+    _esm = JS / "carteira.js"
     _css = JS / "clientes.css"
     dados = traitlets.Dict().tag(sync=True)
     grupos = traitlets.List().tag(sync=True)
@@ -127,24 +127,24 @@ def canal(r) -> Canal:
     return Canal(opcoes=canais_de(r), canal="email")
 
 
-# cor de cada decisão no painel 3D (sobre o fundo escuro; contraste conferido)
-_COR3D = {"desafio": ("desafio por e-mail", "#1FD69B"), "cupom": ("cupom por e-mail", "#FFD25E"), "whatsapp": ("teste de WhatsApp", "#7C96FF"),
-          "ligacao": ("teste de ligação", "#C9A2FF"), "religamento": ("e-mail de religamento", "#7FE3F0"), "silencio": ("silêncio", "#FF7563"),
-          "comparacao": ("grupo de comparação", "#9AAAB8"), "sem": ("sem contato", "#5C7183")}
+# cor de cada decisão no gráfico da carteira (sobre fundo branco)
+_COR_DECISAO = {"desafio": ("desafio por e-mail", "#00B37E"), "cupom": ("cupom por e-mail", "#F2B000"), "whatsapp": ("teste de WhatsApp", "#4C6FFF"),
+          "ligacao": ("teste de ligação", "#9B6BE8"), "religamento": ("e-mail de religamento", "#1AA7BD"), "silencio": ("silêncio", "#FF5A47"),
+          "comparacao": ("grupo de comparação", "#7C8B98"), "sem": ("sem contato", "#C5CEC9")}
 
 
-def carteira3d(D, titulo: str, sub: str, altura: int = 420) -> Carteira3D:
-    """Painel 3D com todos os assinantes. O índice de `destaque` é a posição do assinante em `D.CART`."""
+def carteira(D, titulo: str, sub: str, altura: int = 420) -> Carteira:
+    """Gráfico plano com todos os assinantes. O índice de `destaque` é a posição do assinante em `D.CART`."""
     from vitaliza.formatos import dec
     grupo = [decisao_curta(r)[1] for r in D.CART.to_dict("records")]
     score = [(-1 if p != p else int(round(float(p) * 1000))) for p in D.CART["p_churn"]]
-    n = {k: grupo.count(k) for k in _COR3D}
-    grupos = [{"id": k, "rotulo": rot, "cor": cor, "n": n[k]} for k, (rot, cor) in _COR3D.items() if n[k]]
+    n = {k: grupo.count(k) for k in _COR_DECISAO}
+    grupos = [{"id": k, "rotulo": rot, "cor": cor, "n": n[k]} for k, (rot, cor) in _COR_DECISAO.items() if n[k]]
     th = D.R["threshold"]
     cob, cup = th["cobertura"]["p_star_P1"], th["cupom"]["t_operacional"]
-    cortes = [{"v": cob, "rotulo": f"desafio a partir de {dec(cob, 3)}", "cor": "#1FD69B", "lado": "esq"},
-              {"v": cup, "rotulo": f"cupom a partir de {dec(cup, 2)}", "cor": "#FFD25E", "lado": "dir"}]
-    return Carteira3D(dados={"s": score, "g": grupo}, grupos=grupos, cortes=cortes, titulo=titulo, sub=sub, altura=altura)
+    cortes = [{"v": cob, "rotulo": f"desafio a partir de {dec(cob, 3)}", "cor": "#00B37E", "texto": "#007653"},
+              {"v": cup, "rotulo": f"cupom a partir de {dec(cup, 2)}", "cor": "#F2B000", "texto": "#7A5600"}]
+    return Carteira(dados={"s": score, "g": grupo}, grupos=grupos, cortes=cortes, titulo=titulo, sub=sub, altura=altura)
 
 
 def posicao(D, user_id) -> int:
