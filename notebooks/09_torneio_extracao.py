@@ -21,7 +21,11 @@ MOTORES = ["jev", "gpt", "gemini", "haiku"]
 CAMBIO = 5.50  # R$/US$, mesma premissa ilustrativa do notebook 07
 
 base = pd.read_csv(PILOTO / "onboarding_50_para_rotular.csv", dtype=str)
-rot = pd.read_csv(PILOTO / "onboarding_50_rotulos_ia.csv", dtype=str)
+# Referência: os rótulos feitos à mão pelo grupo (issue #6) quando existirem; senão, os do rotulador por IA.
+ROT_GRUPO = PILOTO / "onboarding_50_rotulos_grupo.csv"
+ROT_REF = ROT_GRUPO if ROT_GRUPO.exists() else PILOTO / "onboarding_50_rotulos_ia.csv"
+print("Rótulos de referência:", ROT_REF.name)
+rot = pd.read_csv(ROT_REF, dtype=str)
 df = base[["onboarding_id", "respondido_em", "objetivo_texto", "como_conheceu", "dias_por_semana"]
           + [f"regex_{c}" for c in ex.CAMPOS]].merge(rot, on="onboarding_id")
 len(df)

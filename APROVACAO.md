@@ -13,7 +13,7 @@ A entrega final do case foi revisada e está **aprovada** por Felipe Cordeiro, e
 | Modelo de ROI em Excel (Negócios) | `tools/excel_roi_s10.py` |
 | Apresentação de Tecnologia | `reports/s10/` · pasta "Trilha de Tecnologia" |
 | Model card | `docs/MODEL_CARD.md` |
-| 22 notebooks com índice | `notebooks/` |
+| 23 notebooks com índice | `notebooks/` |
 | App (Capa e Cliente, mensagem ao vivo) | `app/` · Hugging Face `FelipeCordeiro/vitaliza-mod2-mba` |
 | Vídeo-resumo e LEIA-ME | pasta de entrega no Drive |
 
@@ -26,8 +26,8 @@ A entrega final do case foi revisada e está **aprovada** por Felipe Cordeiro, e
 
 ## Decisões do grupo fechadas nesta revisão
 
-Registradas em `decisoes.md`, números 126 a 132: leitura das personas, datas de nascimento-padrão, cobranças duplicadas, relatório da parcial, troca de "Ana" por "[NOME CLIENTE]", contas de teste e ratificação do registro de decisões.
+Registradas em `decisoes.md`, números 126 a 133: leitura das personas, datas de nascimento-padrão, cobranças duplicadas, relatório da parcial, troca de "Ana" por "[NOME CLIENTE]", contas de teste e ratificação do registro de decisões.
 
 ## O que fica declarado como limite
 
-Os limites conhecidos estão no model card (seção de limites) e no slide "Nove limites" da apresentação de Tecnologia. O principal: o acerto da extração do onboarding é medido contra rótulos feitos por IA; a rotulagem por pessoas está em andamento (PR 10 do repositório) e não entra nos números desta entrega.
+Os limites conhecidos estão no model card (seção de limites) e no slide "Nove limites" da apresentação de Tecnologia. O principal: o acerto da extração do onboarding é medido contra rótulos feitos por IA; o protocolo de rotulagem por pessoas está pronto no repositório e roda antes do piloto; os rótulos humanos não entram nos números desta entrega.
