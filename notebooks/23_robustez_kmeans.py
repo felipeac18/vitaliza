@@ -192,23 +192,36 @@ rot.groupby("cluster")[["pct_ar_livre", "dias_ativos_mes", "minutos_mes", "relog
 #   (versão B) mantém as personas quase iguais pelo caminho do notebook 04 (ARI 0,90).
 # - **Treina em companhia depende de uma variável.** Sem a variável de companhia (versões C e D), nenhum grupo fica
 #   com média alta de treinos com companhia: as 732 pessoas se espalham pelos grupos de rotina (ARI 0,51 e 0,45).
-# - **Em pausa e Perdendo o ritmo aparecem em todas as versões** pelo caminho do notebook 04: Em pausa com 95% ou mais
-#   das pessoas no mesmo grupo; Perdendo o ritmo com 81% (versão D) a 95% (versão C).
-# - **Rotina firme.** Nas versões C e D, ela se divide em dois grupos (cerca de 57% e 19% da coorte).
-# - **Escolha do k.** A maior silhueta muda com a versão: k = 3 na atual, 2 sem companhia, 8 com uma medida de
-#   intensidade e 7 nas duas mudanças juntas. Fora a versão atual com k = 3 (0,337), as silhuetas ficam entre 0,19 e
-#   0,35, ou seja, fronteiras suaves em todas as versões.
+# - **Em pausa aparece em todas as versões**, com 95% ou mais das pessoas no mesmo grupo, inclusive quando o k sai da
+#   silhueta (2.046 pessoas juntas com k = 3 e com k = 2).
+# - **Perdendo o ritmo depende de k ≥ 5.** Pelo caminho do notebook 04 (k = 5 e Ward) ele aparece com 81% (versão D)
+#   a 95% (versão C) das pessoas juntas. Quando o k sai da silhueta, é absorvido: na versão atual com k = 3, 1.033 das
+#   1.388 pessoas (74%) vão para o grupo da Rotina firme; na versão C com k = 2, 1.043 (75%).
+# - **Rotina firme.** Nas versões C e D, ela se divide em dois grupos (cerca de 57% e 19% da coorte). Essa divisão não
+#   foi caracterizada aqui (não é o corte ar livre × indoor da versão atual, de 40% e 31%).
+# - **Escolha do k.** A maior silhueta muda com a versão: k = 3 na atual (0,337), 2 sem companhia (0,348, a maior de
+#   todas), 8 com uma medida de intensidade e 7 nas duas mudanças juntas. Nas versões B e D o "k de maior silhueta" é
+#   um empate: de k = 5 a 8 (B) e de 4 a 7 (D) a silhueta varia 0,003 a 0,005, com uma semente e amostra de 6.000.
+#   É um platô, não um vencedor. As silhuetas ficam entre 0,19 e 0,35: fronteiras suaves em todas as versões.
+# - **Limite desta análise.** As versões B, C e D não passaram pela estabilidade do notebook 04 (sementes e
+#   reamostras); os números delas valem para uma semente.
 
 # %% [markdown]
-# ## 6. O que o grupo precisa decidir
+# ## 6. O que o grupo decidiu
 #
-# Este notebook não escolhe. Com os números acima, o grupo decide e registra no `decisoes.md`:
+# Decisão 126 do `decisoes.md` (15/12), com os números acima:
 #
-# 1. Ficar com uma medida de intensidade (versão B) ou justificar as três.
-# 2. Manter ou não a variável de treinos com companhia, olhando se "Treina em companhia" aparece nas versões C e D.
-# 3. Manter a restrição k ≥ 4 ou deixar o k sair dos dados, olhando o k de maior silhueta de cada versão.
-# 4. Manter a fusão de ar livre e indoor na Rotina firme ou separá-los já no agrupamento.
-# 5. O que fazer com as caudas (log1p, teto ou nada), olhando a seção 1.
+# 1. **Intensidade:** ficam as três medidas. A versão com uma só dá quase as mesmas personas (ARI 0,90), então trocar
+#    não muda a decisão e mexeria em política, mensagens e ROI.
+# 2. **Companhia:** a variável fica. "Treina em companhia" passa a ser descrito como **regra declarada** (quem tem
+#    treino acompanhado), não como descoberta estatística, porque some quando a variável sai.
+# 3. **k ≥ 4:** mantido como restrição de negócio declarada (4 personas), não como achado dos dados.
+# 4. **Ar livre e indoor:** continuam fundidos na Rotina firme; a abertura por modalidade é feita pelos segmentos de
+#    risco (notebook 16).
+# 5. **Caudas:** log1p mantido.
+#
+# "Perdendo o ritmo" passa a ser lido como **alerta** (queda de tendência antes da saída), porque só se separa com
+# k ≥ 5. Ninguém muda de grupo e nenhum número da entrega muda.
 
 # %%
 viz.record("robustez_kmeans", {

@@ -8441,8 +8441,11 @@ Relógio fica de fora do k-means (binário, equipamento, não comportamento). Se
 <li><strong>ARI bootstrap:</strong> 20 subamostras de 80% da coorte (sem reposição); cada uma é reajustada e comparada ao ajuste
 cheio nas linhas comuns. Reporto média e percentil 10 (o p10 pega instabilidade que a média esconde).</li>
 </ul>
-<p><strong>Regra de escolha (fixada antes de olhar os grupos):</strong> entre os k estáveis (ARI entre sementes ≥ 0,95 e p10 do
-bootstrap ≥ 0,90), o de maior silhueta, com k ≥ 4 (são 4 personas; decisão 70).</p>
+<p><strong>Regra de escolha.</strong> A regra fixada antes de olhar os grupos era: entre os k estáveis (ARI entre sementes ≥ 0,95 e
+p10 do bootstrap ≥ 0,90), o de maior silhueta. A exigência de <strong>k ≥ 4</strong> entrou <strong>depois</strong> (decisão 70, 07/11),
+quando a remoção dos treinos duplicados deixou k = 3 estável e a regra original passaria a escolhê-lo. É uma
+restrição de negócio (4 personas), declarada, e não um achado dos dados (ver a leitura do cotovelo abaixo e o
+notebook 23).</p>
 </div>
 </div>
 </div>

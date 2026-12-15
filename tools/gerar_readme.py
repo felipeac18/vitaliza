@@ -143,7 +143,7 @@ Os arquivos `.html` abrem renderizados nos links abaixo (o GitHub mostraria o c�
 | Plano de Intervenção | [Abrir]({space("Trilha de Negocios/Vitaliza_Plano_de_Intervencao.html")}) · fonte `reports/s10/plano_exec/Plano_de_Intervencao_Vitaliza.html` | Executivo de três páginas: quem recebe o quê, quando e quanto custa |
 | Modelo de ROI (Excel) | [`{x}`]({x}) | P&L do ciclo, cenários, fluxo de caixa |
 | Model card | [Abrir]({space("Trilha de Tecnologia/Vitaliza_Model_Card.html")}) · texto em [`docs/MODEL_CARD.md`](docs/MODEL_CARD.md) | Evidência técnica do modelo (Mitchell et al.) |
-| Notebooks executados (01 a 22) | [Índice]({nb_idx}) · fonte `reports/s10/notebooks_html/index.html` | HTML offline com código e saídas |
+| Notebooks executados (01 a 23) | [Índice]({nb_idx}) · fonte `reports/s10/notebooks_html/index.html` | HTML offline com código e saídas |
 | Contrato de números | [`docs/contrato_numeros_s10.md`](docs/contrato_numeros_s10.md) | Cada número, sua chave e quem o consome |
 | Demonstração do app (vídeo) | `Trilha de Tecnologia/Vitaliza_App_Demonstracao.mp4` na pasta de entrega · gravada por `tools/gravar_demo_app.py` | O app em uso: capa, cliente, troca de canal, geração ao vivo e o cliente que fica em silêncio |
 | Vídeo-resumo | `Vitaliza_Video_Resumo.mp4` na raiz da pasta de entrega | O trabalho inteiro em um vídeo curto |
@@ -175,7 +175,7 @@ python tools/build_nb.py notebooks/0*.py notebooks/1*.py notebooks/2*.py   # exe
 python tools/gerar_premissas.py && python tools/gerar_excel.py             # premissas.json e o Excel de ROI
 python tools/export_app_data.py            # app/data com agregados (sem dados brutos)
 python tools/gerar_model_card.py           # docs/MODEL_CARD.md
-python tools/exportar_notebooks_html.py    # reports/s10/notebooks_html/ (notebooks 01 a 22)
+python tools/exportar_notebooks_html.py    # reports/s10/notebooks_html/ (notebooks 01 a 23)
 python tools/gerar_readme.py               # este arquivo
 marimo run app/app.py                      # app local (sem chave de API, entra em modo demo)
 PYTHONPATH=src python -m pytest -q tests   # {testes} testes
@@ -215,7 +215,7 @@ O trabalho tem duas entregas. A parcial (semana 5) descreve a base e os segmento
 ## Como o grupo trabalha
 
 - O plano da entrega final está na issue [#7](https://github.com/felipeac18/vitaliza/issues/7), com uma issue por frente.
-- Cada mudança entra por branch e pull request que referencia a sua issue, com revisão de outro integrante antes do merge.
+- Cada mudança entra por branch e pull request que referencia a sua issue, com os testes automáticos passando antes do merge.
 - As regras para quem usa assistente de código estão em [`AGENTS.md`](AGENTS.md).
 
 ## Decisões
@@ -227,11 +227,11 @@ Cada escolha de método, premissa ou escopo está registrada com motivo em [`dec
 - **Saúde fora do score e do texto.** O dado de lesão foi retirado do modelo (LGPD, art. 11) e os guardrails impedem qualquer menção a saúde, score ou risco na mensagem. Sexo e idade não decidem nada.
 - **Sem decisão adversa.** O score nunca define preço, crédito ou elegibilidade; cupom só por opt-in.
 - **Dados.** O repositório não tem dados brutos. As fichas enviadas a LLMs são tipadas e sem identificadores; as chamadas exigem retenção zero e nenhum treino com os dados (`PROVEDOR_ZDR` em `src/vitaliza/llm.py`).
-- **Uso de IA.** LightGBM prevê o risco; um LLM ({v4["redator"]}) escreve as mensagens. No app (redação v4, `src/vitaliza/redacao.py`), ele escreve dois rascunhos, regras automáticas conferem marca, oferta, números, canal, estilo e gancho do segmento, e um revisor de outra família ({v4["revisor"]}) dá nota e veta culpa ou dado sensível; se nada passa, vai o texto-padrão seguro. O lote pré-gerado (v3) passou por {g("canonicos.travas_genai.total_checagens")} checagens ({g("canonicos.travas_genai.deterministicas")} determinísticas e {g("canonicos.travas_genai.verificador_llm")} do verificador). Revisão humana por amostra continua recomendada. O data room não traz nomes: as mensagens mostram [NOME CLIENTE] no lugar do primeiro nome. A extração do onboarding por regex é medida contra rótulos feitos por IA; a rotulagem humana está em andamento (PR #10). Assistentes de código ajudaram a escrever e revisar este repositório; as decisões e a conferência dos números são do grupo.
+- **Uso de IA.** LightGBM prevê o risco; um LLM ({v4["redator"]}) escreve as mensagens. No app (redação v4, `src/vitaliza/redacao.py`), ele escreve dois rascunhos, regras automáticas conferem marca, oferta, números, canal, estilo e gancho do segmento, e um revisor de outra família ({v4["revisor"]}) dá nota e veta culpa ou dado sensível; se nada passa, vai o texto-padrão seguro. O lote pré-gerado (v3) passou por {g("canonicos.travas_genai.total_checagens")} checagens ({g("canonicos.travas_genai.deterministicas")} determinísticas e {g("canonicos.travas_genai.verificador_llm")} do verificador). Revisão humana por amostra continua recomendada. O data room não traz nomes: as mensagens mostram [NOME CLIENTE] no lugar do primeiro nome. A extração do onboarding por regex é medida contra rótulos feitos por IA; o protocolo de rotulagem por pessoas está no repositório e roda antes do piloto. Assistentes de código ajudaram a escrever e revisar este repositório; as decisões e a conferência dos números são do grupo.
 
 ## Revisão e aprovação
 
-A entrega final foi revisada e aprovada por Felipe Cordeiro, em nome do Grupo 12, em 15/12/2026: [`APROVACAO.md`](APROVACAO.md). As decisões do grupo fechadas na revisão são as de número 126 a 132 do [`decisoes.md`](decisoes.md).
+A entrega final foi revisada e aprovada por Felipe Cordeiro, em nome do Grupo 12, em 15/12/2026: [`APROVACAO.md`](APROVACAO.md). As decisões do grupo fechadas na revisão são as de número 126 a 133 do [`decisoes.md`](decisoes.md).
 
 ## Autoria
 

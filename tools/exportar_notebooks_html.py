@@ -82,6 +82,8 @@ NOTEBOOKS = [
      "Taxas de saída e diferença em diferenças do reajuste.", VIGENTE, "Base de dados (EDA da S5)"),
     ("04_clusters", "Personas de comportamento",
      "K-means, estabilidade, árvore e validação das quatro personas.", VIGENTE, "Base de dados (EDA da S5)"),
+    ("23_robustez_kmeans", "Robustez das personas (k-means)",
+     "As personas sobrevivem a outras variáveis e a outro k? Quatro versões comparadas; base da decisão 126.", VIGENTE, "Base de dados (EDA da S5)"),
     ("05_campanha", "Campanha de 10/08",
      "Efeito por estrato, com IC e correção de Holm: de onde vêm os uplifts da política.", VIGENTE, "Base de dados (EDA da S5)"),
 ]
