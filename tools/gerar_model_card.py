@@ -413,7 +413,7 @@ def main() -> int:
     if "--check" in sys.argv:
         atual = SAIDA.read_text(encoding="utf-8") if SAIDA.exists() else ""
         # a data muda a cada dia; compara sem ela
-        norm = lambda s: re.sub(r"gerado em \d\d/\d\d/\d{4}", "gerado em X", s)
+        norm = lambda s: re.sub(r"gerado em \d\d/\d\d/\d{4}", "gerado em X", s, flags=re.I)
         if norm(atual) != norm(texto):
             print("MODEL_CARD.md desatualizado: rode python tools/gerar_model_card.py")
             return 1

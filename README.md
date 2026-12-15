@@ -22,7 +22,7 @@ flowchart LR
   D --> G["Canal escasso<br/>WhatsApp e ligação do CS"]
   D --> H["Silêncio<br/>anual parado · não perturbe"]
   D --> I["Holdout<br/>não recebe contato: mede"]
-  E & F & G --> J["Mensagem<br/>GenAI + guardrails + verificador"]
+  E & F & G --> J["Mensagem<br/>prompt: segmento + score + variáveis<br/>2 rascunhos · conferência · revisor"]
   J --> K["Experimentos E1 a E5<br/>cupom · WhatsApp · CS · religamento · texto"]
   I --> K
   K --> L["Gatilhos e recalibração<br/>modelo é foto, não filme"]
@@ -39,14 +39,16 @@ Os arquivos `.html` abrem renderizados nos links abaixo (o GitHub mostraria o c�
 
 | Entregável | Onde | O que é |
 |---|---|---|
-| App de retenção (Marimo + GenAI) | [Abrir o app](https://felipecordeiro-vitaliza-mod2-mba.hf.space) (Hugging Face Space `FelipeCordeiro/vitaliza-mod2-mba`; código em [`app/`](app/)) | Carteira, ficha do cliente, decisão da política e geração de mensagem com guardrails |
+| App preditivo-generativo (Marimo + GenAI) | [Abrir o app](https://felipecordeiro-vitaliza-mod2-mba.hf.space) (Hugging Face Space `FelipeCordeiro/vitaliza-mod2-mba`; código em [`app/`](app/)) | Duas abas. **Capa:** o que o app faz, como usar, a carteira inteira em 3D e a cadeia dado → modelo → regra → IA → mensagem. **Cliente:** escolher um assinante, ver risco, três fatores e a decisão da regra, escolher o canal e gerar a mensagem ao vivo, ao lado do prompt montado (segmento + score + variáveis) e do rastro das quatro etapas |
 | Board Deck | [Abrir](https://felipecordeiro-vitaliza-s10-entregaveis.static.hf.space/Trilha%20de%20Negocios/Vitaliza_Board_Deck.html) · fonte `palco/saida/Vitaliza_Board_Deck.html` | Apresentação executiva (trilha de Negócios) |
 | Apresentação de Tecnologia | [Abrir](https://felipecordeiro-vitaliza-s10-entregaveis.static.hf.space/Trilha%20de%20Tecnologia/Vitaliza_Apresentacao_Tecnologia.html) · fonte `palco/saida/Vitaliza_Apresentacao_Tecnologia.html` | Modelo, validação e GenAI (trilha de Tecnologia) |
-| Plano de Intervenção | [Abrir](https://felipecordeiro-vitaliza-s10-entregaveis.static.hf.space/Trilha%20de%20Negocios/Vitaliza_Plano_de_Intervencao.html) · fonte `reports/s10/plano_v2/Plano_de_Intervencao_Vitaliza.html` | Quem recebe o quê, quando e quanto custa |
+| Plano de Intervenção | [Abrir](https://felipecordeiro-vitaliza-s10-entregaveis.static.hf.space/Trilha%20de%20Negocios/Vitaliza_Plano_de_Intervencao.html) · fonte `reports/s10/plano_exec/Plano_de_Intervencao_Vitaliza.html` | Executivo de três páginas: quem recebe o quê, quando e quanto custa |
 | Modelo de ROI (Excel) | [`reports/s10/Vitaliza_S10_Modelo_ROI.xlsx`](reports/s10/Vitaliza_S10_Modelo_ROI.xlsx) | P&L do ciclo, cenários, fluxo de caixa |
 | Model card | [Abrir](https://felipecordeiro-vitaliza-s10-entregaveis.static.hf.space/Trilha%20de%20Tecnologia/Vitaliza_Model_Card.html) · texto em [`docs/MODEL_CARD.md`](docs/MODEL_CARD.md) | Evidência técnica do modelo (Mitchell et al.) |
-| Notebooks executados (01 a 21) | [Índice](https://felipecordeiro-vitaliza-s10-entregaveis.static.hf.space/Trilha%20de%20Tecnologia/Notebooks/index.html) · fonte `reports/s10/notebooks_html/index.html` | HTML offline com código e saídas |
+| Notebooks executados (01 a 22) | [Índice](https://felipecordeiro-vitaliza-s10-entregaveis.static.hf.space/Trilha%20de%20Tecnologia/Notebooks/index.html) · fonte `reports/s10/notebooks_html/index.html` | HTML offline com código e saídas |
 | Contrato de números | [`docs/contrato_numeros_s10.md`](docs/contrato_numeros_s10.md) | Cada número, sua chave e quem o consome |
+| Demonstração do app (vídeo) | `Trilha de Tecnologia/Vitaliza_App_Demonstracao.mp4` na pasta de entrega · gravada por `tools/gravar_demo_app.py` | O app em uso: capa, cliente, troca de canal, geração ao vivo e o cliente que fica em silêncio |
+| Vídeo-resumo | `Vitaliza_Video_Resumo.mp4` na raiz da pasta de entrega | O trabalho inteiro em um vídeo curto |
 
 ## Números-chave
 
@@ -61,7 +63,8 @@ Todos de `outputs/results.json`, a fonte única de cada número dos entregáveis
 | Payback do projeto | **mês 8**, já com a implantação (R$ 26,4 mil) e a equipe. Pessimista: não se paga em 12 meses (−R$ 56,6 mil) nem em 36 | `roi_v2.payback_projeto` |
 | Custo por cliente retido (caixa) | **R$ 25**, contra CAC de R$ 118 | `roi_v2.ciclo` |
 | Chance de lucro positivo | **91%** com a incerteza das hipóteses [H] integrada. Só a incerteza do uplift (segunda leitura): 99,99% | `roi_v2.bootstrap` |
-| Custo de IA | **R$ 2,42 por mil mensagens** | `genai_v2.custo_por_mil_brl` |
+| Custo de IA | **R$ 4,54 por mil mensagens** ao vivo, na redação v4 do app; R$ 2,42 no lote pré-gerado (v3) | `genai_v4.custo_por_mil_brl`, `genai_v2.custo_por_mil_brl` |
+| Redação v4 (app ao vivo) contra o lote v3 | aprovação de 1ª 50% (v3: 77%); final 100% (v3: 83%); texto-padrão 0% (v3: 17%); nota do revisor 4,15 de 5; em 22 clientes, com revisor que também é IA | `genai_v4`, `genai_v2` |
 
 ## Como reproduzir
 
@@ -74,10 +77,10 @@ python tools/build_nb.py notebooks/0*.py notebooks/1*.py notebooks/2*.py   # exe
 python tools/gerar_premissas.py && python tools/gerar_excel.py             # premissas.json e o Excel de ROI
 python tools/export_app_data.py            # app/data com agregados (sem dados brutos)
 python tools/gerar_model_card.py           # docs/MODEL_CARD.md
-python tools/exportar_notebooks_html.py    # reports/s10/notebooks_html/ (notebooks 01 a 21)
+python tools/exportar_notebooks_html.py    # reports/s10/notebooks_html/ (notebooks 01 a 22)
 python tools/gerar_readme.py               # este arquivo
 marimo run app/app.py                      # app local (sem chave de API, entra em modo demo)
-PYTHONPATH=src python -m pytest -q tests   # 349 testes
+PYTHONPATH=src python -m pytest -q tests   # 352 testes
 ```
 
 Sem o data room, os testes que leem dados brutos são pulados e o restante roda (a CI do GitHub faz exatamente isso). As chamadas de LLM usam a chave do OpenRouter lida por `src/vitaliza/llm.py`; sem chave, os notebooks leem as respostas em cache e não gastam.
@@ -87,8 +90,8 @@ Sem o data room, os testes que leem dados brutos são pulados e o restante roda 
 | Pasta | Conteúdo |
 |---|---|
 | `src/vitaliza/` | Pacote: leitura e limpeza, status as-of, features, modelo, validação, política v2, ROI, mensagens e guardrails |
-| `notebooks/` | Notebooks de análise (`.py` com células `# %%` e `.ipynb` executado); 17 a 19 são o núcleo de decisão da entrega final; 20 e 21 trazem os drivers testados e os números canônicos |
-| `tests/` | 349 testes: vazamento, política, ROI, validação, guardrails, app e model card |
+| `notebooks/` | Notebooks de análise (`.py` com células `# %%` e `.ipynb` executado); 17 a 19 são o núcleo de decisão da entrega final; 20 e 21 trazem os drivers testados e os números canônicos; 22 descreve quem são os assinantes |
+| `tests/` | 352 testes: vazamento, política, ROI, validação, guardrails, app e model card |
 | `tools/` | Geradores (model card, README, Excel, premissas, export do app) e utilitários |
 | `app/` | App Marimo (Docker, Hugging Face Space) com `app/data/` só de agregados |
 | `palco/` | Board Deck e apresentação de Tecnologia (HTML autocontido, números lidos do `results.json`) |
@@ -99,14 +102,14 @@ Sem o data room, os testes que leem dados brutos são pulados e o restante roda 
 
 ## Decisões
 
-Cada escolha de método, premissa ou escopo está registrada com motivo em [`decisoes.md`](decisoes.md) (123 decisões). As mais recentes tratam da cadência de 60 dias, da tese honesta da v2 (o score soma pouco sobre a regra de estrato), da retirada da lesão do score por LGPD e do desafiante que não entrou.
+Cada escolha de método, premissa ou escopo está registrada com motivo em [`decisoes.md`](decisoes.md) (125 decisões). As mais recentes tratam da cadência de 60 dias, da tese honesta da v2 (o score soma pouco sobre a regra de estrato), da retirada da lesão do score por LGPD e do desafiante que não entrou.
 
 ## Privacidade, LGPD e uso de IA
 
 - **Saúde fora do score e do texto.** O dado de lesão foi retirado do modelo (LGPD, art. 11) e os guardrails impedem qualquer menção a saúde, score ou risco na mensagem. Sexo e idade não decidem nada.
 - **Sem decisão adversa.** O score nunca define preço, crédito ou elegibilidade; cupom só por opt-in.
 - **Dados.** O repositório não tem dados brutos. As fichas enviadas a LLMs são tipadas e sem identificadores; as chamadas exigem retenção zero e nenhum treino com os dados (`PROVEDOR_ZDR` em `src/vitaliza/llm.py`).
-- **Uso de IA.** LightGBM prevê o risco; um LLM (openai/gpt-6-luna) escreve as mensagens sob 19 checagens (17 determinísticas e 2 de um segundo LLM verificador) e com revisão humana recomendada (a confiança do verificador não substitui a amostragem). A extração do onboarding por regex é conferida contra uma referência gerada por IA, com conferência humana pendente. Assistentes de código ajudaram a escrever e revisar este repositório; as decisões e a conferência dos números são do grupo.
+- **Uso de IA.** LightGBM prevê o risco; um LLM (openai/gpt-6-luna) escreve as mensagens. No app (redação v4, `src/vitaliza/redacao.py`), ele escreve dois rascunhos, regras automáticas conferem marca, oferta, números, canal, estilo e gancho do segmento, e um revisor de outra família (google/gemini-3.1-flash-lite) dá nota e veta culpa ou dado sensível; se nada passa, vai o texto-padrão seguro. O lote pré-gerado (v3) passou por 19 checagens (17 determinísticas e 2 do verificador). Revisão humana por amostra continua recomendada. O data room não traz nomes: as mensagens mostram [NOME CLIENTE] no lugar do primeiro nome. A extração do onboarding por regex é medida contra rótulos feitos por IA; a rotulagem humana está em andamento (PR #10). Assistentes de código ajudaram a escrever e revisar este repositório; as decisões e a conferência dos números são do grupo.
 
 ## Autoria
 

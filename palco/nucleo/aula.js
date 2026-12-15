@@ -145,8 +145,9 @@
       if (aulaPiso) { const a = m.camAtual.alvo, r = Math.max(260, m.camAtual.dist * 1.1); aulaPiso.position.x = a.x; aulaPiso.position.z = a.z; aulaPiso.scale.set(r, r, 1); }
       // cartão do capítulo, rótulos e e-daí
       const fc = tau < CARTAO ? 1 - VTZ.clamp((tau - CARTAO + 400) / 400) : 0;
-      elC.style.opacity = fc.toFixed(3); elC.querySelector('small').textContent = 'Aula ' + A.aula + ' · ' + cap.id; elC.querySelector('b').textContent = cap.titulo;
-      elT.querySelector('small').textContent = 'Aula ' + A.aula + ' · ' + cap.id; elT.querySelector('b').textContent = cap.titulo; elT.style.opacity = (1 - fc).toFixed(3);
+      const eti = A.rotulo ? A.rotulo + ' · ' + cap.id.split('.')[1] + ' de ' + (A.n_caps || caps.length) : 'Aula ' + A.aula + ' · ' + cap.id; // rotulo: vídeo-resumo (aula5.json)
+      elC.style.opacity = fc.toFixed(3); elC.querySelector('small').textContent = eti; elC.querySelector('b').textContent = cap.titulo;
+      elT.querySelector('small').textContent = eti; elT.querySelector('b').textContent = cap.titulo; elT.style.opacity = (1 - fc).toFixed(3);
       const chave = tau >= CARTAO && tr.direcao === 'LENTO' && tr.tipo !== 'edai' && tr.tipo !== 'ponte' ? tr.entende || '' : '';
       VTZ.txt(elK, chave); elK.style.opacity = chave ? (VTZ.ease.chegada(VTZ.clamp((tl - 400) / 600)) * (1 - VTZ.clamp((tl - (tr.fim - tr.ini) + 500) / 400))).toFixed(3) : 0;
       let ini = k; while (ini > 0 && cap.trechos[ini - 1].cena === tr.cena) ini--;

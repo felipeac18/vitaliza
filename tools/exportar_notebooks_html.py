@@ -70,6 +70,10 @@ NOTEBOOKS = [
      SUBST + " por 17", "Versões anteriores"),
     ("15_roi_bootstrap", "ROI da v1: fluxo de caixa por ciclo",
      "Fluxo de caixa e bootstrap da v1. Substituído pelo P&L por ciclo de 60 dias da v2 (17).", SUBST + " por 17", "Versões anteriores"),
+    ("22_perfil_assinantes", "Quem são os assinantes (perfil por segmento)",
+     "Os pagantes de 30/09 descritos antes de olhar quem saiu: idade, sexo, região, canal, relógio, objetivo, plano e uso, e o que "
+     "cada segmento tem de diferente do resto. Grava perfil_segmentos, usado no slide de pessoas do Board Deck e no Plano. Autor: Luca Gatti.",
+     VIGENTE, "Base de dados (EDA da S5)"),
     ("01_qualidade", "Qualidade dos dados",
      "Inventário, fusos, formatos e contas internas.", VIGENTE, "Base de dados (EDA da S5)"),
     ("02_status_por_data", "Status por data e os três públicos",
@@ -161,7 +165,7 @@ def indice() -> str:
 <div class="olho">Entrega final · Tecnologia</div>
 <h1>Os notebooks, executados</h1>
 <p class="lead">Cada página é um notebook com o <strong>código visível e todas as saídas</strong>. Os números vêm de <code>outputs/results.json</code>; abre sem internet.</p>
-<p><strong>Por onde começar:</strong> o 18 (o modelo vale fora do tempo?), o 17 (o que fazer com o score e quanto rende) e o 19 (vale trocar o modelo?). Os marcados como substituídos ficam por rastreabilidade: os números vigentes estão nos 17 a 21. A documentação do modelo é o <a href="../Vitaliza_Model_Card.html">Model card</a>.</p>
+<p><strong>Por onde começar:</strong> o 18 (o modelo vale fora do tempo?), o 17 (o que fazer com o score e quanto rende) e o 19 (vale trocar o modelo?). Os marcados como substituídos ficam por rastreabilidade: os números vigentes estão nos 17 a 22. A documentação do modelo é o <a href="../Vitaliza_Model_Card.html">Model card</a>.</p>
 {''.join(blocos)}
 <footer>Grupo 12 · MBA em IA e Dados · Inteli · S10</footer></main></div></body></html>"""
 

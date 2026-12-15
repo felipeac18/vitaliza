@@ -181,7 +181,7 @@ def exportar_fontes():
 def copiar_nucleo_e_marca():
     pkg = APP / "vitaliza"
     pkg.mkdir(exist_ok=True)
-    for f in ["llm.py", "mensagens.py"]:
+    for f in ["llm.py", "mensagens.py", "redacao.py"]:
         shutil.copy(REPO / "src" / "vitaliza" / f, pkg / f)
     for f in ["vitaliza-lockup-reverse.svg", "vitaliza-lockup-color.svg", "vitaliza-mark-color.svg"]:
         shutil.copy(MARCA / "logos" / f, OUT / f)
@@ -223,10 +223,9 @@ if __name__ == "__main__":
     R = exportar_results()
     cart = exportar_carteira(R)
     exportar_modelo()
-    exportar_grade(R, cart)
+    # a grade do slider e o widget 3D saíram do app em 15/12 (app em 2 abas: Capa e Cliente); as funções ficam para consulta
     exportar_mensagens(cart)
     exportar_fontes()
     copiar_nucleo_e_marca()
-    ajustar_widget3d()
     manifesto()
     log("ok:", sorted(p.name for p in OUT.iterdir()))

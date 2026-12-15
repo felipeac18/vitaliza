@@ -1,6 +1,6 @@
-/* A · Slide 2 — vetor puro. Quadrante Valor × Risco com os 11 segmentos reais e, ao lado, o experimento contado em gente:
+/* Anexo F (era o slide 2) — vetor puro. Quadrante Valor × Risco com os 11 segmentos reais e, ao lado, o experimento contado em gente:
    100 anuais ativos e 100 anuais parados recebem a mesma onda de mensagem; num grupo voltam 4, no outro saem mais 22. */
-CENAS.s2 = (() => {
+CENAS.anF = (() => {
   const g = $('#g2');
   const X0 = 150, X1 = 1066, Y0 = 440, Y1 = 884, LX = [.68, 2.0], VY = [9, 29.5], lg = Math.log;
   const X = l => X0 + (lg(l) - lg(LX[0])) / (lg(LX[1]) - lg(LX[0])) * (X1 - X0), Y = v => Y1 - (lg(v) - lg(VY[0])) / (lg(VY[1]) - lg(VY[0])) * (Y1 - Y0);

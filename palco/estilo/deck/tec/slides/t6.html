@@ -2,11 +2,11 @@
   <div class="miolo">
     [[FOLIO 6 · Prompt dinâmico | Do score ao texto]]
     <h1 class="tit"><span class="linha" data-t="450" data-d="1000" data-e="expo"><span>Cada mensagem nasce do segmento, do score e do</span></span><span class="linha" data-t="590" data-d="1000" data-e="expo"><span>comportamento, e só sai depois de <span class="sol num" style="font-size:1.08em">{{deriv.tec.n_guardrails|int}} checagens</span></span></span></h1>
-    <p class="edai sobe" data-t="1050">A regra escolhe oferta e canal; a IA só escreve. O score entra como contexto e nunca aparece no texto; o que veio de cada bloco está sublinhado na cor dele.</p>
-    <div class="bloco cab-g sobe" style="left:96px;top:360px;width:800px" data-p="1" data-t="200"><span>O prompt, em blocos</span><span>o mesmo do app</span></div>
+    <p class="edai sobe" data-t="1050">O prompt é montado por cliente: <b>segmento + score + variáveis</b>, mais a oferta que a regra escolheu. A IA só escreve; o score orienta o tom e nunca aparece no texto. O que veio de cada bloco está sublinhado na cor dele.</p>
+    <div class="bloco cab-g sobe" style="left:96px;top:360px;width:800px" data-p="1" data-t="200"><span>O prompt dinâmico, em blocos</span><span>o mesmo do app, ao vivo</span></div>
     <div class="bloco prompt6" style="left:96px;top:414px;width:800px">
       <div class="bl vd sobe" data-p="1" data-t="500"><span class="k6">segmento</span>{{msg_fio.prompt.segmento}} · fase {{msg_fio.prompt.fase}}</div>
-      <div class="bl az sobe" data-p="1" data-t="800"><span class="k6">comportamento</span>{{msg_fio.prompt.var0}}<br>{{msg_fio.prompt.var1}}<br>{{msg_fio.prompt.var2}}</div>
+      <div class="bl az sobe" data-p="1" data-t="800"><span class="k6">variáveis</span>{{msg_fio.prompt.var0}}<br>{{msg_fio.prompt.var1}}<br>{{msg_fio.prompt.var2}}</div>
       <div class="bl cz sobe" data-p="1" data-t="1100"><span class="k6">score</span>{{msg_fio.prompt.score|dec2}} · percentil {{msg_fio.prompt.percentil|pctl}} · faixa {{msg_fio.prompt.faixa_risco}} <span class="fora6" data-p="2" data-t="3600">fica fora do texto</span></div>
       <div class="bl sl sobe" data-p="1" data-t="1400"><span class="k6">oferta e canal</span>{{msg_fio.prompt.oferta}} por {{deriv.board.canal_fio}} (regra) · tom {{msg_fio.prompt.tom}}</div>
       <div class="bl co sobe" data-p="1" data-t="2000"><span class="k6">nunca citar</span>risco, score, saúde, renovação</div>
@@ -19,12 +19,12 @@
     </div>
     <div class="bloco guard6" style="left:96px;top:826px;width:1728px">[[GUARDRAILS]]</div>
     <div class="bloco kpis6" style="left:96px;top:712px;width:800px">
-      <div class="sobe" data-p="3" data-t="1500"><span class="num">{{genai_v2.aprovacao_1a|pct0|conta}}</span><small>certas na 1ª tentativa</small></div>
-      <div class="sobe" data-p="3" data-t="1700"><span class="num">{{genai_v2.aprovacao_final_llm|pct0|conta}}</span><small>certas após refazer</small></div>
-      <div class="sobe" data-p="3" data-t="1900"><span class="num">{{genai_v2.taxa_template|pct0|conta}}</span><small>no modelo seguro</small></div>
-      <div class="sobe" data-p="3" data-t="2100"><span class="num">{{genai_v2.custo_por_mil_brl|brl2}}</span><small>por mil mensagens</small></div>
+      <div class="sobe" data-p="3" data-t="1500"><span class="num">{{genai_v4.aprovacao_1a|pct0|conta}}</span><small>certas de 1ª · lote v3: {{genai_v2.aprovacao_1a|pct0}}</small></div>
+      <div class="sobe" data-p="3" data-t="1700"><span class="num">{{genai_v4.aprovacao_final_llm|pct0|conta}}</span><small>após refazer · v3: {{genai_v2.aprovacao_final_llm|pct0}}</small></div>
+      <div class="sobe" data-p="3" data-t="1900"><span class="num">{{genai_v4.taxa_template|pct0|conta}}</span><small>no texto-padrão · v3: {{genai_v2.taxa_template|pct0}}</small></div>
+      <div class="sobe" data-p="3" data-t="2100"><span class="num">{{genai_v4.custo_por_mil_brl|brl2}}</span><small>por mil · v3: {{genai_v2.custo_por_mil_brl|brl2}}</small></div>
     </div>
-    <footer class="pe" data-t="1400">Fonte: <code>msg_fio</code>, <code>genai_v2.*</code> · <code>app/vitaliza/prompt.py</code> · nb 13 · revisão humana amostral</footer>
-    <aside class="notas">O modelo escolhe a oferta e o canal; a IA só escreve. Score e risco entram no prompt como contexto e nunca aparecem no texto. As checagens automáticas barram o que foge do briefing. O verificador de culpa e voz (Gemini Flash Lite, porque o verificador original ficou sem chave de acesso) quase não reprova (confiança média {{genai_v2.verificador_confianca_media|pct0}}): não serve para mandar textos à revisão humana, que por isso fica amostral, e isso está nos limites.</aside>
+    <footer class="pe" data-t="1400">Fonte: <code>msg_fio</code>, <code>genai_v4.*</code> ({{genai_v4.n_clientes|int}} clientes, ao vivo), <code>genai_v2.*</code> (lote) · <code>app/vitaliza/prompt.py</code>, <code>redacao.py</code> · rode no app: <a href="https://huggingface.co/spaces/FelipeCordeiro/vitaliza-mod2-mba">huggingface.co/spaces/FelipeCordeiro/vitaliza-mod2-mba</a></footer>
+    <aside class="notas">A integração preditivo-generativa está no prompt: o segmento do cliente, o score do LightGBM e as variáveis reais do treino entram em blocos, junto com a oferta que a regra escolheu. A IA só escreve; score e risco nunca aparecem no texto. Ao vivo, a redação v4 pede ao GPT-6 Luna dois rascunhos, confere cada um com regras automáticas (marca, oferta, números, canal, estilo e gancho do segmento) e passa ao revisor de outra família (Gemini Flash Lite), que dá nota de 1 a 5 e veta culpa ou dado sensível; vai o melhor. Os dois lados: a v4 é mais rígida (só {{genai_v4.aprovacao_1a|pct0}} passam de primeira, contra {{genai_v2.aprovacao_1a|pct0}} no lote v3), mas nenhuma cai no texto-padrão e a nota média do revisor é {{genai_v4.nota_revisor_media|dec2}}; custa {{genai_v4.custo_por_mil_brl|brl2}} por mil, contra {{genai_v2.custo_por_mil_brl|brl2}}, e leva {{genai_v4.lat_p50_s|dec1}} s. A amostra tem só {{genai_v4.n_clientes|int}} clientes e o revisor também é uma IA; as {{genai_v2.n_mensagens|int}} mensagens pré-geradas continuam sendo da v3. No texto, [NOME CLIENTE] marca o primeiro nome: o data room não traz nomes.</aside>
   </div>
 </section>

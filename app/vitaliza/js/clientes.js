@@ -1,60 +1,62 @@
-// Seletor de cliente (pt-BR): os 3 clientes-fio em destaque + busca e lista paginada dos demais.
-// model.dados = {fio: [{id, rotulo, sub}], cols: [...], linhas: [[id, segmento, persona, canal, oferta, acao, risco, msg]]}; model.selecionado (sincronizado com o Python).
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+// Seletor de cliente (pt-BR): três clientes em destaque, busca, filtros por decisão, sorteio e cartões paginados.
+// model.dados = {fio: [{id, rotulo, sub, score, decisao}], linhas: [[id, segmento, persona, plano, decisao, score, tom]], filtros: [[chave, rótulo]]}
+// model.selecionado é sincronizado com o Python (o modelo re-pontua o cliente escolhido).
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const norm = (s) => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const fmt = (v) => (v == null ? "—" : v.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+const cor = (v) => (v == null ? "#8A939C" : v >= 0.3 ? "#C43B15" : v >= 0.1 ? "#D99A00" : "#00876A");
+const barra = (v) => `<span class="vzl-bar"><i style="width:${v == null ? 0 : Math.min(v / 0.6, 1) * 100}%;background:${cor(v)}"></i></span>`;
 
 function render({ model, el }) {
   const D = model.get("dados");
-  const PAG = 6;
+  const PAG = 8;
   let sel = model.get("selecionado") || "";
-  let outro = !!model.get("outro");
-  let busca = "", pag = 0;
-  const idx = D.linhas.map((l) => norm(l.slice(0, 6).join(" ")));
-  el.innerHTML = `<div class="vzl"><div class="vzl-seg" role="group" aria-label="Escolha o cliente"></div><div class="vzl-outro" hidden>
-    <div class="vzl-busca"><input type="search" placeholder="Buscar por id, segmento ou persona" aria-label="Buscar cliente"><button type="button" class="vzl-ir">Usar este id</button></div>
-    <div class="vzl-lista"></div><div class="vzl-pag"></div></div></div>`;
+  let busca = "", filtro = "todos", pag = 0;
+  const idx = D.linhas.map((l) => norm(l.slice(0, 5).join(" ")));
+  el.innerHTML = `<div class="vzl">
+    <div class="vzl-h"><span>Clientes em destaque</span><small>três histórias que mostram as três decisões da regra</small></div>
+    <div class="vzl-fio"></div>
+    <div class="vzl-h"><span>Ou escolha qualquer assinante</span><small class="vzl-cont"></small></div>
+    <div class="vzl-tools"><div class="vzl-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input type="search" placeholder="Buscar por id, segmento ou persona" aria-label="Buscar cliente"></div>
+      <button type="button" class="vzl-dado" title="Escolhe um assinante ao acaso entre os filtrados"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2"/><circle cx="15" cy="15" r="1.2"/><circle cx="15" cy="9" r="1.2"/><circle cx="9" cy="15" r="1.2"/></svg>Sortear um cliente</button></div>
+    <div class="vzl-filtros" role="group" aria-label="Filtrar pela decisão da regra"></div>
+    <div class="vzl-grade"></div><div class="vzl-pag"></div></div>`;
   const $ = (s) => el.querySelector(s);
-  const seg = $(".vzl-seg"), caixa = $(".vzl-outro"), inp = $("input"), lista = $(".vzl-lista"), pagEl = $(".vzl-pag");
+  const fioEl = $(".vzl-fio"), filtrosEl = $(".vzl-filtros"), grade = $(".vzl-grade"), pagEl = $(".vzl-pag"), inp = $("input"), cont = $(".vzl-cont");
 
-  function escolher(id, viaOutro) {
-    sel = id; outro = !!viaOutro;
-    model.set("selecionado", id); model.set("outro", outro); model.save_changes();
+  function escolher(id) {
+    sel = id;
+    model.set("selecionado", id); model.save_changes();
     desenhar();
   }
-  function desenhar() {
-    seg.innerHTML = "";
-    D.fio.forEach((f) => {
-      const b = document.createElement("button");
-      b.type = "button"; b.className = "vzl-b" + (!outro && sel === f.id ? " on" : ""); b.setAttribute("aria-pressed", !outro && sel === f.id);
-      b.innerHTML = `${esc(f.rotulo)}<small>${esc(f.sub)}</small>`;
-      b.onclick = () => escolher(f.id, false);
-      seg.appendChild(b);
-    });
-    const o = document.createElement("button");
-    o.type = "button"; o.className = "vzl-b" + (outro ? " on" : ""); o.setAttribute("aria-pressed", outro);
-    o.innerHTML = `Outro cliente<small>buscar por id</small>`;
-    o.onclick = () => { outro = true; model.set("outro", true); model.set("selecionado", ""); model.save_changes(); sel = ""; desenhar(); setTimeout(() => inp.focus(), 50); };
-    seg.appendChild(o);
-    caixa.hidden = !outro;
-    if (outro) tabela();
-  }
-  function tabela() {
+  function achados() {
     const q = norm(busca).trim();
-    const achados = q ? D.linhas.filter((_, i) => idx[i].includes(q)) : D.linhas;
-    const total = Math.max(1, Math.ceil(achados.length / PAG));
-    pag = Math.min(pag, total - 1);
-    const fatia = achados.slice(pag * PAG, pag * PAG + PAG);
-    lista.innerHTML = `<table><thead><tr><th>Cliente</th><th>Segmento</th><th>Persona</th><th>Canal</th><th>Oferta</th><th class="n">Score</th><th>Mensagem</th></tr></thead><tbody>${
-      fatia.map((l) => `<tr data-id="${esc(l[0])}" tabindex="0" class="${sel === l[0] ? "on" : ""}"><td class="id">${esc(l[0])}</td><td>${esc(l[1])}</td><td>${esc(l[2])}</td><td>${esc(l[3])}</td><td>${esc(l[4])}</td><td class="n">${l[6] == null ? "sem score" : l[6].toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td><td>${l[7] ? "pré-gerada" : "modelo do segmento"}</td></tr>`).join("") ||
-      `<tr><td colspan="7" class="vazio">Nenhum cliente com “${esc(busca)}”. Se for um id inteiro, aperte “Usar este id”.</td></tr>`}</tbody></table>`;
-    lista.querySelectorAll("tr[data-id]").forEach((tr) => { const f = () => escolher(tr.dataset.id, true); tr.onclick = f; tr.onkeydown = (e) => { if (e.key === "Enter") f(); }; });
-    pagEl.innerHTML = `<span>${achados.length.toLocaleString("pt-BR")} clientes · página ${pag + 1} de ${total.toLocaleString("pt-BR")}</span><span><button type="button" data-d="-1" ${pag === 0 ? "disabled" : ""}>‹ Anterior</button><button type="button" data-d="1" ${pag >= total - 1 ? "disabled" : ""}>Próxima ›</button></span>`;
-    pagEl.querySelectorAll("button").forEach((b) => (b.onclick = () => { pag += parseInt(b.dataset.d, 10); tabela(); }));
+    return D.linhas.filter((l, i) => (filtro === "todos" || l[6] === filtro) && (!q || idx[i].includes(q)));
   }
-  inp.addEventListener("input", () => { busca = inp.value; pag = 0; tabela(); });
-  const usar = () => { const v = inp.value.trim(); if (v) escolher(v, true); };
-  $(".vzl-ir").onclick = usar;
-  inp.addEventListener("keydown", (e) => { if (e.key === "Enter") usar(); });
+  function desenhar() {
+    fioEl.innerHTML = D.fio.map((f) => `<button type="button" class="vzl-f${sel === f.id ? " on" : ""}" data-id="${esc(f.id)}" aria-pressed="${sel === f.id}">
+      <span class="vzl-f-k">${esc(f.rotulo)}</span><b>${esc(f.titulo)}</b><span class="vzl-f-s">${esc(f.sub)}</span>
+      <span class="vzl-f-r">${barra(f.score)}<em style="color:${cor(f.score)}">${f.score == null ? "sem score" : "score " + fmt(f.score)}</em></span></button>`).join("");
+    fioEl.querySelectorAll("button").forEach((b) => (b.onclick = () => escolher(b.dataset.id)));
+    filtrosEl.innerHTML = D.filtros.map(([k, r, n]) => `<button type="button" class="vzl-chip${filtro === k ? " on" : ""}" data-k="${k}" aria-pressed="${filtro === k}">${esc(r)}<small>${n.toLocaleString("pt-BR")}</small></button>`).join("");
+    filtrosEl.querySelectorAll("button").forEach((b) => (b.onclick = () => { filtro = b.dataset.k; pag = 0; desenhar(); }));
+    const ach = achados();
+    const total = Math.max(1, Math.ceil(ach.length / PAG));
+    pag = Math.min(pag, total - 1);
+    cont.textContent = `${ach.length.toLocaleString("pt-BR")} na lista, do maior risco ao menor`;
+    grade.innerHTML = ach.slice(pag * PAG, pag * PAG + PAG).map((l) => `<button type="button" class="vzl-c${sel === l[0] ? " on" : ""}" data-id="${esc(l[0])}" aria-pressed="${sel === l[0]}">
+      <span class="vzl-c-id">${esc(l[0])}</span><b>${esc(l[1])}</b><span class="vzl-c-s">${esc(l[2])} · ${esc(l[3])}</span>
+      <span class="vzl-c-r">${barra(l[5])}<em style="color:${cor(l[5])}">${l[5] == null ? "sem score" : fmt(l[5])}</em></span>
+      <span class="vzl-c-d t-${l[6]}">${esc(l[4])}</span></button>`).join("") ||
+      `<div class="vzl-vazio">Nenhum assinante com “${esc(busca)}” neste filtro. Se for um id completo (começa com u_), aperte Enter.</div>`;
+    grade.querySelectorAll("button").forEach((b) => (b.onclick = () => escolher(b.dataset.id)));
+    pagEl.innerHTML = `<span>página ${pag + 1} de ${total.toLocaleString("pt-BR")}</span><span><button type="button" data-d="-1" ${pag === 0 ? "disabled" : ""}>‹ Anterior</button><button type="button" data-d="1" ${pag >= total - 1 ? "disabled" : ""}>Próxima ›</button></span>`;
+    pagEl.querySelectorAll("button").forEach((b) => (b.onclick = () => { pag += parseInt(b.dataset.d, 10); desenhar(); }));
+  }
+  inp.addEventListener("input", () => { busca = inp.value; pag = 0; desenhar(); });
+  inp.addEventListener("keydown", (e) => { const v = inp.value.trim(); if (e.key === "Enter" && /^u_/.test(v)) escolher(v); });
+  $(".vzl-dado").onclick = () => { const a = achados(); if (a.length) { const i = Math.floor(Math.random() * a.length); pag = Math.floor(i / PAG); escolher(a[i][0]); } };
   desenhar();
 }
 export default { render };

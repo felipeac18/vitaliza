@@ -1,7 +1,7 @@
 """LEIA-ME da pasta do Google Drive (00_LEIA-ME.docx).
 
 O Drive não pré-visualiza HTML e não segue links relativos, então este LEIA-ME aponta para as cópias hospedadas
-(Space estático) e para o app e o repositório, e traz os capítulos das videoaulas. O Drive abre .docx direto.
+(Space estático) e para o app e o repositório, e começa pelo vídeo-resumo. O Drive abre .docx direto.
 
 Uso: py tools/gerar_leia_me_drive.py  → grava em "Entregaveis Semana 10/00_LEIA-ME.docx".
 """
@@ -122,12 +122,19 @@ def tabela(doc, cab: list[str], linhas: list[list], larguras: list[float]):
     return t
 
 
-def capitulos(nome: str) -> list[str]:
-    f = ENTREGA / "Videos Explicativos" / f"{nome}_capitulos.txt"
-    return [l.strip() for l in f.read_text(encoding="utf-8").splitlines() if l.strip()]
+def _dur(f: Path) -> str:
+    import subprocess
+    seg = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(f)],
+                               check=True, capture_output=True, text=True).stdout.strip())
+    m, s = divmod(round(seg), 60)
+    return f"{m} min {s:02d} s" if m else f"{s} s"
 
 
 def main() -> None:
+    global DUR_VIDEO, DUR_DEMO, N_NB
+    DUR_VIDEO = _dur(ENTREGA / "Vitaliza_Video_Resumo.mp4")
+    DUR_DEMO = _dur(ENTREGA / "Trilha de Tecnologia" / "Vitaliza_App_Demonstracao.mp4")
+    N_NB = len(list((ENTREGA / "Trilha de Tecnologia" / "Notebooks").glob("[0-9][0-9]_*.html")))
     doc = Document()
     sec = doc.sections[0]
     sec.page_width, sec.page_height = Cm(21), Cm(29.7)
@@ -156,10 +163,11 @@ def main() -> None:
              "o cupom só para o topo do mensal, onde a precisão paga o desconto, e quem o contato acorda fica em "
              "silêncio. Experimentos com holdout medem o efeito antes de qualquer escala.")
 
-    titulo(doc, "Comece por aqui (3 cliques)")
+    titulo(doc, "Comece por aqui (4 cliques)")
     passos = [
+        ("Vídeo-resumo: ", f"o case, a solução, o racional e o app em {DUR_VIDEO}; serve às duas trilhas", host("Vitaliza_Video_Resumo.mp4")),
         ("Board Deck (Negócios): ", "a decisão e o pedido ao Conselho", host("Trilha de Negocios/Vitaliza_Board_Deck.html")),
-        ("App no Hugging Face (Tecnologia): ", "risco do cliente, prompt dinâmico e mensagem gerada ao vivo", APP),
+        ("App no Hugging Face (Negócios e Tecnologia): ", "escolha um assinante, veja risco, motivo e decisão, e gere a mensagem ao vivo", APP),
         ("Apresentação da Tecnologia: ", "validação, métricas, SHAP, prompt e arquitetura",
          host("Trilha de Tecnologia/Vitaliza_Apresentacao_Tecnologia.html")),
     ]
@@ -178,22 +186,24 @@ def main() -> None:
              "o Drive não mostra HTML na pré-visualização, então, pelo Drive, baixe o arquivo e abra com duplo "
              "clique (funciona sem internet).", tam=9.5)
     linhas = [
+        ["As duas", ("Vídeo-resumo", host("Vitaliza_Video_Resumo.mp4")),
+         f"{DUR_VIDEO}: o case, a solução, o racional, os entregáveis e o app. Narração com voz sintética."],
         ["Negócios", ("Board Deck", host("Trilha de Negocios/Vitaliza_Board_Deck.html")),
          "Artefato 2: 6 slides + anexos. Setas avançam; M abre o mapa, N as notas e ? a origem de cada número."],
         ["Negócios", ("Plano de Intervenção", host("Trilha de Negocios/Vitaliza_Plano_de_Intervencao.html")),
-         "O “como”: segmentos, playbook, ofertas, mensagens, experimentos, ROI, governança e cronograma."],
+         "Resumo executivo de 3 páginas: pessoas e segmentos, playbook com hipótese e refutação, testes, ROI, KPIs e cronograma."],
         ["Negócios", ("Modelo de ROI (Excel)", host("Trilha de Negocios/Vitaliza_Modelo_de_ROI.xlsx")),
          "Fórmulas vivas: seletor de cenário, premissas com fonte, KPIs e checks contra o Python."],
-        ["Tecnologia", ("App (Marimo)", APP),
-         "Aplicativo preditivo-generativo: 5 abas; a aba 2 monta o prompt e gera a mensagem ao vivo."],
+        ["Negócios e Tecnologia", ("App (Marimo)", APP),
+         "Aplicativo preditivo-generativo: 2 abas (Capa e Cliente); a aba Cliente mostra risco, motivo e decisão e gera a mensagem ao vivo."],
         ["Tecnologia", ("Demonstração do app", host("Trilha de Tecnologia/Vitaliza_App_Demonstracao.mp4")),
-         "Vídeo de 1 min 45 s do app em uso (garantia caso o Space esteja acordando)."],
+         f"Vídeo de {DUR_DEMO} do app em uso (garantia caso o Space esteja acordando)."],
         ["Tecnologia", ("Apresentação da Tecnologia", host("Trilha de Tecnologia/Vitaliza_Apresentacao_Tecnologia.html")),
          "Pipeline, validação temporal, matriz de confusão, trade-off, SHAP, prompt e arquitetura."],
         ["Tecnologia", ("Model card", host("Trilha de Tecnologia/Vitaliza_Model_Card.html")),
          "Uso, dados, validação, métricas, erros, limitações e LGPD."],
         ["Tecnologia", ("Notebooks executados", host("Trilha de Tecnologia/Notebooks/index.html")),
-         "Os 21 notebooks em HTML, com índice."],
+         f"Os {N_NB} notebooks em HTML, com índice."],
         ["Tecnologia", ("Repositório no GitHub", REPO),
          "Código modular e testado, com README. Cópia em zip na pasta Trilha de Tecnologia."],
     ]
@@ -206,22 +216,22 @@ def main() -> None:
     titulo(doc, "Mapa da rubrica").paragraph_format.page_break_before = True
     rubrica = [
         ["Negócios · Segmentação e Estratégia (40%)",
-         "Plano §2 (alvo: valor × risco), §3 (playbook por segmento: driver com métrica e critério de refutação, "
-         "oferta, canal, mensagem e quem fica de fora) e §6 (experimentos E1–E5 e holdout, com poder e gates). "
+         "Plano executivo, p. 1 (pessoas e segmentos), §1 (playbook por segmento: driver com métrica e critério de refutação, "
+         "oferta, canal e quem fica de fora) e §2 (experimentos E1–E5 e holdout, com poder e gates). "
          "Board Deck, slides 2 e 4. Notebook 20."],
         ["Negócios · Racional Financeiro (40%)",
          "Excel (Capa, Premissas, Cortes, P&L, Cenários, Payoff, KPIs e gates, Fluxo de caixa, Checks e Base). "
-         "Plano §7. Board Deck, slide 5 (custo do projeto, payback e cenário pessimista)."],
+         "Plano executivo §3–§4. Board Deck, slide 5 (custo do projeto, payback e cenário pessimista)."],
         ["Negócios · Alinhamento Ambidestro (20%)",
-         "Plano §5 (segmento → briefing → prompt). Board Deck, anexo D (mensagem real do app). App, aba 2."],
+         "Plano executivo §6 (segmento → briefing → prompt → medida). Board Deck, slide 5 e anexo D. App, aba Cliente."],
         ["Tecnologia · Modelo Preditivo (40%)",
-         "App, aba 4. Apresentação da Tecnologia, slides 2⁠–⁠5 (validação temporal em 3 dobras, AUC, matriz de "
+         "App, aba Cliente. Apresentação da Tecnologia, slides 2⁠–⁠5 (validação temporal em 3 dobras, AUC, matriz de "
          "confusão, precisão × recall, SHAP agrupado, erros). Model card. Notebooks 17⁠–⁠19."],
         ["Tecnologia · Integração Preditivo-Generativo (40%)",
-         "App, aba 2 (prompt em blocos com segmento, score e variáveis do cliente; geração ao vivo com travas). "
+         "App, aba Cliente (prompt em blocos com segmento, score e variáveis do cliente; geração ao vivo com travas). "
          "Apresentação da Tecnologia, slide 6."],
         ["Tecnologia · Adequação ao Problema (20%)",
-         "App (5 abas, cada uma responde uma pergunta para quem não é técnico). Código modular e testado "
+         "App (duas abas, em linguagem para quem não é técnico). Código modular e testado "
          "(README). Apresentação da Tecnologia, slides 7⁠–⁠8."],
     ]
     tabela(doc, ["Critério (peso)", "Onde está a evidência"], rubrica, [5.2, 11.8])
@@ -237,24 +247,9 @@ def main() -> None:
               "Idade e gênero não decidem nenhuma ação.",
               "As chamadas de GenAI passam pelo OpenRouter com zero retenção de dados.",
               "O registro de uso de IA está no Anexo B do Board Deck.",
-              "As narrações das videoaulas usam voz sintética."]:
+              "A narração do vídeo-resumo usa voz sintética.",
+              "O data room não traz nomes: nas mensagens, [NOME CLIENTE] marca o lugar do primeiro nome."]:
         doc.add_paragraph(s, style="List Bullet")
-
-    titulo(doc, "Videoaulas (material de estudo, opcional)")
-    doc.add_paragraph("A pasta Videos explicativos reúne 5 aulas (102 min) que o grupo usou para estudar o trabalho "
-                      "de ponta a ponta. Não são entregável avaliado. Capítulos:")
-    aulas = [("Aula_0_O_case", "Aula 0 · O case (17 min)"), ("Aula_1_O_dado", "Aula 1 · O dado (19 min)"),
-             ("Aula_2_Prever", "Aula 2 · Prever (23 min)"), ("Aula_3_Decidir", "Aula 3 · Decidir (22 min)"),
-             ("Aula_4_Falar_e_defender", "Aula 4 · Falar e defender (21 min)")]
-    for arq, nome in aulas:
-        titulo(doc, nome, nivel=2)
-        for l in capitulos(arq):
-            p = doc.add_paragraph()
-            p.paragraph_format.space_after = Pt(0)
-            p.paragraph_format.left_indent = Cm(0.4)
-            tempo, _, resto = l.partition(" ")
-            texto(p, tempo + "  ", negrito=True, cor=VITAL, tam=9.5)
-            texto(p, resto, tam=9.5)
 
     doc.core_properties.title = "Vitaliza · Leia-me da entrega da Semana 10"
     doc.core_properties.author = "Grupo 12"

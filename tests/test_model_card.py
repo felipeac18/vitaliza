@@ -23,5 +23,5 @@ def test_model_card_gera_sem_marcador_sobrando():
 
 @pytest.mark.skipif(not G.SAIDA.exists(), reason="MODEL_CARD.md ainda não gerado")
 def test_model_card_em_dia_com_results_json():
-    norm = lambda s: re.sub(r"gerado em \d\d/\d\d/\d{4}", "gerado em X", s)
+    norm = lambda s: re.sub(r"gerado em \d\d/\d\d/\d{4}", "gerado em X", s, flags=re.I)
     assert norm(G.SAIDA.read_text(encoding="utf-8")) == norm(G.gerar()[0]), "rode python tools/gerar_model_card.py"

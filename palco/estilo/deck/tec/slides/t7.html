@@ -1,24 +1,24 @@
 <section class="slide papel" id="t7" data-passos="4600,3600,3200" data-rotulo="7 · Arquitetura e escala" data-tecla="7">
   <div class="miolo">
     [[FOLIO 7 · Arquitetura e escala | Do lote noturno ao app]]
-    <h1 class="tit"><span class="linha" data-t="450" data-d="1000" data-e="expo"><span>O app roda em CPU, custa <span class="sol num" style="font-size:1.08em">{{genai_v2.custo_por_mil_brl|brl2}}</span> a cada mil</span></span><span class="linha" data-t="590" data-d="1000" data-e="expo"><span>mensagens e escala por lote</span></span></h1>
-    <p class="edai sobe" data-t="1050">Um não técnico navega as cinco abas; se a base crescer, muda o tamanho do lote, não a arquitetura.</p>
+    <h1 class="tit"><span class="linha" data-t="450" data-d="1000" data-e="expo"><span>O app roda em CPU, escreve ao vivo por <span class="sol num" style="font-size:1.08em">{{genai_v4.custo_por_mil_brl|brl2}}</span> a cada</span></span><span class="linha" data-t="590" data-d="1000" data-e="expo"><span>mil mensagens e escala por lote</span></span></h1>
+    <p class="edai sobe" data-t="1050">Duas abas bastam a um não técnico: a capa explica, a ficha do cliente mostra risco, decisão e a mensagem gerada na hora. Se a base crescer, muda o lote, não a arquitetura.</p>
     <svg class="graf" id="g7t" viewBox="0 0 1920 1080"></svg>
     <div class="no7 sobe" style="left:96px" data-p="1" data-t="300"><span class="k">01 · Dados</span><h3>Base reprodutível</h3><p>parquets gerados por script a partir de {{deriv.n_arquivos|int}} arquivos de origem</p></div>
     <div class="no7 sobe" style="left:540px" data-p="1" data-t="700"><span class="k">02 · Lote noturno</span><h3>Score e regra, em CPU</h3><p>a base inteira por noite; inferência a {{roi_v2.ia.inferencia_score_brl|brl}}</p></div>
-    <div class="no7 sobe" style="left:984px" data-p="1" data-t="1100"><span class="k">03 · Cache</span><h3>Mensagens prontas</h3><p>{{genai_v2.n_mensagens|int}} geradas e guardadas; o app só lê</p></div>
-    <div class="no7 sobe" style="left:1428px" data-p="1" data-t="1500"><span class="k">04 · App</span><h3>Marimo no Space</h3><p>Docker no Hugging Face; IA ao vivo com teto de custo</p></div>
-        <div class="kpi7 sobe" style="left:96px" data-p="2" data-t="300"><span class="num">{{genai_v2.lat_p50_s|dec1}} s</span><p>por texto gerado (p50), fora do caminho do app</p></div>
+    <div class="no7 sobe" style="left:984px" data-p="1" data-t="1100"><span class="k">03 · Cache</span><h3>Mensagens prontas</h3><p>{{genai_v2.n_mensagens|int}} geradas em lote e guardadas; o app as mostra de saída</p></div>
+    <div class="no7 sobe" style="left:1428px" data-p="1" data-t="1500"><span class="k">04 · App</span><h3>Marimo no Space</h3><p>Docker no Hugging Face; a IA escreve ao vivo, com teto de custo por sessão e por dia</p></div>
+        <div class="kpi7 sobe" style="left:96px" data-p="2" data-t="300"><span class="num">{{genai_v4.lat_p50_s|dec1}} s</span><p>por mensagem ao vivo (p50): dois rascunhos, conferência e revisor</p></div>
     <div class="kpi7 sobe" style="left:680px" data-p="2" data-t="500"><span class="num">{{roi_v2.regime.custos_caixa_mes_brl.ia|brl}}</span><p>por mês de IA na conta do regime (tokens, infraestrutura e reserva)</p></div>
     <div class="kpi7 sobe" style="left:1264px" data-p="2" data-t="700"><span class="num">{{base.ativos_30_09|int}}</span><p>pagantes no lote de hoje</p></div>
     <div class="bloco abas7" style="left:96px;top:716px;width:1728px">
-      <div class="sobe" data-p="3" data-t="200">[[APP1]]<b>1 · Carteira</b>quem recebe o quê</div>
-      <div class="sobe" data-p="3" data-t="350">[[APP2]]<b>2 · Ficha do cliente</b>score, motivo e mensagem</div>
-      <div class="sobe" data-p="3" data-t="500">[[APP3]]<b>3 · O corte</b>slider do cupom</div>
-      <div class="sobe" data-p="3" data-t="650">[[APP4]]<b>4 · O modelo</b>validação e curvas</div>
-      <div class="sobe" data-p="3" data-t="800">[[APP5]]<b>5 · ROI</b>a conta do mês</div>
+      <div class="sobe" data-p="3" data-t="200">[[APP1]]<b>Capa · a carteira em 3D</b>um ponto por assinante; cor = decisão</div>
+      <div class="sobe" data-p="3" data-t="350">[[APP2]]<b>Cliente · escolher</b>três em destaque, busca e filtros</div>
+      <div class="sobe" data-p="3" data-t="500">[[APP3]]<b>Cliente · resumo</b>risco, três fatores e a decisão</div>
+      <div class="sobe" data-p="3" data-t="650">[[APP4]]<b>Cliente · mensagem e prompt</b>o texto ao lado do que a IA recebeu</div>
+      <div class="sobe" data-p="3" data-t="800">[[APP5]]<b>Cliente · rastro</b>as quatro etapas da geração</div>
     </div>
-    <footer class="pe" data-t="1400">Fonte: <code>genai_v2</code>, <code>roi_v2.ia</code>, <code>roi_v2.regime</code> · <code>app/*</code>, Dockerfile · telas do app no Space: <a href="https://huggingface.co/spaces/FelipeCordeiro/vitaliza-mod2-mba">huggingface.co/spaces/FelipeCordeiro/vitaliza-mod2-mba</a></footer>
-    <aside class="notas">Em produção, o score roda à noite para a base inteira; a IA só escreve para quem entra na fila, e o app lê do cache. O custo da IA é medido em reais por mil mensagens, a mesma unidade do Board Deck e do app. Se a base crescer, muda o tamanho do lote, não a arquitetura.</aside>
+    <footer class="pe" data-t="1400">Fonte: <code>genai_v4</code>, <code>genai_v2</code>, <code>roi_v2.ia</code>, <code>roi_v2.regime</code> · <code>app/*</code>, Dockerfile · app no ar: <a href="https://huggingface.co/spaces/FelipeCordeiro/vitaliza-mod2-mba">huggingface.co/spaces/FelipeCordeiro/vitaliza-mod2-mba</a></footer>
+    <aside class="notas">Em produção, o score roda à noite para a base inteira; a IA só escreve para quem entra na fila. O lote pré-gerado ({{genai_v2.n_mensagens|int}} mensagens, prompt v3) custou {{genai_v2.custo_por_mil_brl|brl2}} por mil; a redação v4 do app, com dois rascunhos e um revisor, custa {{genai_v4.custo_por_mil_brl|brl2}} por mil. O app tem duas abas: Capa (o que faz, como usar, a carteira em 3D e a cadeia dado → modelo → regra → IA → mensagem) e Cliente (escolher, resumo, canal e geração ao vivo). Validação, corte e ROI vivem nesta apresentação e no model card. Se a base crescer, muda o tamanho do lote, não a arquitetura.</aside>
   </div>
 </section>

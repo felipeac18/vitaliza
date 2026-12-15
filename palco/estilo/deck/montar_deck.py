@@ -46,6 +46,9 @@ def derivadas_comuns():
             N[k] = re.sub(r"(?<![\w,/.])-(?=\d)", "−", re.sub(r"(?<![\w,/.])-0,0+(?![\d])", lambda m: m.group(0)[1:], v))
     N["deriv.board.llm_nomes"] = " e ".join(N[f"torneio_risco.modelos.{m}"].split("/")[-1] for m in ("gpt", "jev"))
     N["deriv.board.canal_fio"] = {"email": "e-mail"}.get(N["msg_fio.prompt.canal"], N["msg_fio.prompt.canal"])
+    # mensagem de exemplo: o nome do cliente nunca aparece (pedido de professor); o marcador fica explícito
+    for k in [k for k in N if k.startswith("msg_fio.") and isinstance(N[k], str)]:
+        N[k] = N[k].replace("{nome}", "[NOME CLIENTE]")
     N["deriv.tec.erros_leitura"] = re.sub(r"(?<![\w,])-(?=\d)", "−", re.sub(r"-0,00(?!\d)", "0,00", N["validacao.erros.leitura"]))
 
 
@@ -224,12 +227,41 @@ def mensagem_grifada():
     return "".join(out)
 
 
+S2_GRUPOS = [("Rotina firme", ["estudio", "corrida_10k", "caminhada", "pedal", "corrida_5k", "corrida_longa", "forca", "corrida_prova"]),
+             ("Treina em companhia", ["companhia"]), ("Perdendo o ritmo", ["perdendo"]), ("Em pausa", ["pausa"])]
+S2_DECISAO = {"Priorizar": ("v", "Intervir"), "Manter": ("", "Manter barato"), "Não acordar": ("c", "Deixar quieto")}
+
+
+def tabela_s2():
+    """Slide 2: pessoas primeiro (quem é, como treina, uso medido), o risco entra no passo 2 e a decisão no 3.
+    Todo número e texto vem por chave (perfil_segmentos.* e segmentos.quadrante_canonico.*)."""
+    ps, qc = "perfil_segmentos.por_segmento", "segmentos.quadrante_canonico.por_id"
+    linhas, i = [], 0
+    for persona, sids in S2_GRUPOS:
+        for j, sid in enumerate(sids):
+            q = N[f"{qc}.{sid}.quadrante_canonico"]; cls, verbo = S2_DECISAO[q]
+            val = " <small>a validar</small>" if N.get(f"{qc}.{sid}.marcador") else ""
+            per = (f'<td class="per" rowspan="{len(sids)}">{persona}</td>' if j == 0 else "")
+            destaque = ' class="dest"' if sid == "perdendo" else ' class="quieto"' if sid == "pausa" else ""
+            linhas.append(
+                f'<tr{destaque} data-p="1" data-t="{350 + i * 150}">{per}'
+                f'<td class="seg">{{{{{qc}.{sid}.segmento}}}}</td><td class="nn">{{{{{ps}.{sid}.n|int}}}}</td>'
+                f'<td>{{{{{ps}.{sid}.quem_curto}}}}</td><td>{{{{{ps}.{sid}.modo}}}}</td><td class="uso">{{{{{ps}.{sid}.uso_curto}}}}</td>'
+                f'<td class="ris"><span data-p="2" data-t="{300 + i * 110}">{{{{{qc}.{sid}.lift|x2}}}} · {{{{{qc}.{sid}.valor_em_risco_por_pessoa_brl|brl2}}}}</span></td>'
+                f'<td class="dec {cls}"><span data-p="3" data-t="{200 + i * 90}" title="quadrante {q}">{verbo}{val}</span></td></tr>')
+            i += 1
+    cab = ('<tr data-t="1200"><th style="width:130px">Persona</th><th style="width:262px">Segmento</th><th class="nn" style="width:76px">n</th>'
+           '<th style="width:340px">Quem é (diferença real)</th><th style="width:220px">Como treina</th><th style="width:300px">Uso medido</th>'
+           '<th class="ris" style="width:200px"><span data-p="2" data-t="0">Leitura de risco</span></th><th class="dec" style="width:200px"><span data-p="3" data-t="0">Decisão</span></th></tr>')
+    return f'<table class="t gente">{cab}{"".join(linhas)}</table>'
+
+
 DECKS = {
     "board": {"saida": "Vitaliza_Board_Deck.html", "pasta": AQUI, "titulo": "Board Deck · Vitaliza",
               "descricao": "Recomendação ao Conselho: agir antes, gastar onde se paga, calar quem acorda.",
               "folio": "Plano de Inteligência de Retenção", "mapa": "Board Deck · mapa", "dados": dados_board, "css": [],
-              "slides": ["capa", "s1", "s2", "s3", "s4", "s5", "s6", "contra", "anA", "anB", "anC", "anD", "anE"],
-              "js": ["motor.js", "palco3d.js", "capa.js", "s1.js", "s2.js", "s3.js", "s4.js", "s5.js", "s6.js", "contra.js", "anexos.js"]},
+              "slides": ["capa", "s1", "s2", "s3", "s4", "s5", "s6", "contra", "anA", "anB", "anC", "anD", "anE", "anF"],
+              "js": ["motor.js", "palco3d.js", "capa.js", "s1.js", "s3.js", "s4.js", "s5.js", "s6.js", "contra.js", "anexos.js", "anF.js"]},
     "tec": {"saida": "Vitaliza_Apresentacao_Tecnologia.html", "pasta": AQUI / "tec", "titulo": "Tecnologia · Vitaliza",
             "descricao": "Apresentação executiva da tecnologia: do dado à mensagem, um modelo que sabe quando se calar.",
             "folio": "Apresentação executiva da Tecnologia", "mapa": "Tecnologia · mapa", "dados": dados_tec, "css": ["tec/tec.css"],
@@ -249,9 +281,11 @@ def montar(chave):
         h = h.replace("[[LOCKUP_REV]]", S.svg_limpo("vitaliza-lockup-reverse.svg")).replace("[[LOCKUP]]", S.svg_limpo("vitaliza-lockup-color.svg"))
         if "[[TOP_VARIAVEIS]]" in h:
             h = h.replace("[[TOP_VARIAVEIS]]", top_variaveis())
-        for i in range(1, 6):   # telas reais do app (Space), recortadas e otimizadas em deck/tec/app
+        for i in range(1, 6):   # telas reais do app de duas abas (tools/qa_app.py --deck grava deck/tec/app/aba1..5.jpg)
             if f"[[APP{i}]]" in h:
-                h = h.replace(f"[[APP{i}]]", f'<img alt="aba {i} do app" src="data:image/jpeg;base64,{base64.b64encode((AQUI / "tec" / "app" / f"aba{i}.jpg").read_bytes()).decode()}">')
+                h = h.replace(f"[[APP{i}]]", f'<img alt="tela {i} do app (capturada do app de duas abas por tools/qa_app.py --deck)" src="data:image/jpeg;base64,{base64.b64encode((AQUI / "tec" / "app" / f"aba{i}.jpg").read_bytes()).decode()}">')
+        if "[[S2_TABELA]]" in h:
+            h = h.replace("[[S2_TABELA]]", tabela_s2())
         if "[[GUARDRAILS]]" in h:
             h = h.replace("[[GUARDRAILS]]", guardrails())
         if "[[MSG_GRIFADA]]" in h:

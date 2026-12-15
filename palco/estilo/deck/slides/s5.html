@@ -1,17 +1,20 @@
-<section class="slide papel" id="s5" data-passos="5400,4000,3000,3000" data-rotulo="5 · Plano, ROI e métricas" data-tecla="5">
+<section class="slide papel" id="s5" data-passos="6200,4200,3000" data-rotulo="5 · Plano, ROI e métricas" data-tecla="5">
   <div class="miolo">
-    [[FOLIO 5 · Plano, ROI e métricas | A conta de um mês em regime]]
+    [[FOLIO 5 · Plano, ROI e métricas | Do dado ao resultado medido]]
     <h1 class="tit" style="font-size:52px;top:134px"><span class="linha" data-t="450" data-d="1000" data-e="expo"><span>Em regime, o plano devolve <span class="sol num" style="font-size:1.08em">{{roi_v2.lucro_mes_liquido_revisao_mlops_brl|brlmil}}/mês</span> depois da equipe;</span></span><span class="linha" data-t="590" data-d="1000" data-e="expo"><span>o projeto se paga no mês {{roi_v2.payback_projeto.com_implantacao_revisao_mlops.payback_meses|int}}</span></span></h1>
     <p class="edai sobe" data-t="1050">No pessimista, o projeto não se paga em 12 meses <b>({{roi_v2.payback_projeto.pessimista_com_custos.acumulado_12m_brl|brlmil}})</b> nem em 36. Devolve {{roi_v2.dimensionamento.pct_churn_devolvido_60d|pct0}} do churn da mesma janela: ajuda, não é bala de prata.</p>
-    <div class="bloco funil" style="left:96px;top:356px;width:994px">
-      <div class="sobe" data-p="1" data-t="300"><span class="num">{{deriv.board.contatados_mes_trunc|int|conta}}</span><small>alcançados no mês</small></div><i data-p="1" data-t="700">→</i>
-      <div class="sobe" data-p="1" data-t="800"><span class="num">{{roi_v2.regime.saidas_evitadas_mes|int|conta}}</span><small>saídas evitadas em 60 dias</small></div><i data-p="1" data-t="1200">→</i>
-      <div class="sobe" data-p="1" data-t="1300"><span class="num verde">{{roi_v2.regime.retidos_persistentes_mes|int|conta}}</span><small>retidos em 12 meses (metade fica)</small></div>
+    <div class="bloco cadeia" style="left:96px;top:346px;width:1728px">
+      <div class="elo sobe" data-p="1" data-t="300"><span class="k">1 · Dado</span><span class="num">{{base.ativos_30_09|int|conta}}</span><p>pagantes em 30/09, {{deriv.n_features_producao|int}} variáveis de uso, calendário e pagamento</p><code>carteira_v2_30_09 · nb 17</code></div>
+      <div class="elo sobe" data-p="1" data-t="1300"><span class="k">2 · Previsão</span><span class="num">AUC {{validacao.agregado.lgbm.auc|dec3}}</span><p>score de sair em 60 dias; cortes {{threshold.cobertura.p_star_P1|dec3}} (desafio) e {{threshold.cupom.t_operacional|dec2}} (cupom)</p><code>validacao · threshold · nb 18</code></div>
+      <div class="elo sobe" data-p="1" data-t="2300"><span class="k">3 · Ação</span><span class="num">{{threshold.cobertura.clientes_ciclo|int|conta}}</span><p>no desafio; {{threshold.cupom.clientes_ciclo|int}} no teste do cupom; {{politica_v2.silencio.canonico|int}} em silêncio</p><code>politica_v2 · nb 17</code></div>
+      <div class="elo ia sobe" data-p="1" data-t="3300"><span class="k">4 · Mensagem do app</span><span class="num">{{genai_v2.custo_por_mil_brl|brl2}}</span><p>por mil textos: a IA redige com o gancho do segmento, {{canonicos.travas_genai.total_checagens|int}} travas</p><code>genai_v2 · Anexo D</code></div>
+      <div class="elo fim sobe" data-p="1" data-t="4300"><span class="k">5 · Resultado medido</span><span class="num">{{deriv.kpi.uplift.valor_esperado|pp}}</span><p>menos saída que o holdout: {{roi_v2.regime.saidas_evitadas_mes|int}} saídas evitadas/mês; lido na S{{experimentos_v2.holdout.semana_conclusao|n0}}</p><code>roi_v2.kpis · experimentos_v2</code></div>
     </div>
+    <div class="bloco aovivo sobe" style="left:96px;top:588px;width:1728px" data-p="1" data-t="5000"><b>Veja ao vivo no app</b><a href="https://huggingface.co/spaces/FelipeCordeiro/vitaliza-mod2-mba">huggingface.co/spaces/FelipeCordeiro/vitaliza-mod2-mba</a><span>aba Cliente → escolha um assinante → risco, motivo e decisão → mensagem ao vivo (e-mail, WhatsApp ou push)</span></div>
     <svg class="graf" id="g5" viewBox="0 0 1920 1080"></svg>
-    <div class="bloco k sobe" style="left:96px;top:740px" data-p="2" data-t="100">Caixa acumulado do projeto, mês a mês · com implantação, revisão humana e MLOps</div>
+    <div class="bloco k sobe" style="left:96px;top:664px" data-p="2" data-t="100">A conta de um mês em regime · R$</div>
 
-    <div class="bloco" style="left:1150px;top:356px;width:674px">
+    <div class="bloco" style="left:1150px;top:660px;width:674px">
       <table class="t kpi">
         <tr data-p="3" data-t="0"><th>KPI</th><th class="n1" style="width:118px">Esperado</th><th class="n1" style="width:150px">Meta</th><th class="n1" style="width:150px">Age se</th></tr>
         <tr data-p="3" data-t="150"><td>Retenção em 60 dias</td><td class="n1">{{deriv.kpi.retencao.valor_esperado|pct0}}</td><td class="n1">{{deriv.kpi.retencao.meta|pct0}}</td><td class="n1 coral">&lt; {{deriv.kpi.retencao.gatilho|pct0}}</td></tr>
@@ -21,12 +24,7 @@
       </table>
       <p class="sobe" data-p="3" data-t="900" style="margin:12px 0 0;font:400 18px/1.36 var(--f);color:var(--muted)">Meta: o ciclo ainda rende ROI ≥ {{roi_v2.kpis_regra.roi_escala|n1}}×. Antes da equipe, o mês rende {{roi_v2.cenarios.pessimista.lucro_mes_regime_brl|brlmil}} no pessimista, <b style="color:var(--ink)">{{roi_v2.cenarios.base.lucro_mes_regime_brl|brlmil}}</b> no base e {{roi_v2.cenarios.otimista.lucro_mes_regime_brl|brlmil}} no otimista.</p>
     </div>
-    <div class="bloco msg sobe" style="left:1150px;top:660px;width:674px" data-p="4" data-t="200">
-      <div class="slots"><span class="pil v">{{msg_fio.prompt.segmento}}</span><span class="pil c">faixa de risco {{msg_fio.prompt.faixa_risco}}</span><span class="pil s">{{msg_fio.prompt.oferta}} · {{deriv.board.canal_fio}}</span></div>
-      <h4>"{{msg_fio.assunto}}"</h4>
-      <p>A mensagem inteira está no Anexo D e na aba Ficha do app.</p>
-    </div>
-    <footer class="pe" data-t="1400">Mensagem com o gancho do segmento; o E5 testa se o conteúdo por segmento reduz a saída. Fonte: <code>roi_v2.regime</code>, <code>roi_v2.payback_projeto</code>, <code>roi_v2.fluxo_caixa</code>, <code>roi_v2.kpis</code>, <code>msg_fio</code> · nb 15, 17 · Vitaliza_Modelo_de_ROI.xlsx</footer>
-    <aside class="notas">Nos cenários só a reversão muda (pontas do IC95% de ago/26), antes da equipe; a implantação fica à parte. Qualquer conselheiro refaz esta conta: alcançados, evitados, retidos, receita, custo, líquido. A IA custa {{roi_v2.regime.custos_caixa_mes_brl.ia|brl}} por mês de linha, {{deriv.pct_ia_no_custo|pct0}} do custo de caixa. Acompanhamos poucos números, cada um com o gatilho que nos faz parar. Payback do projeto: {{roi_v2.payback_projeto.sem_custos_extras.payback_meses|int}} mês sem implantação; {{roi_v2.payback_projeto.com_implantacao_revisao_mlops.payback_meses|int}} meses com implantação, revisão humana e MLOps. O incentivo segue público e score; o conteúdo muda por segmento e o E5 testa se isso reduz a saída.</aside>
+    <footer class="pe" data-t="1400" style="width:1100px">Só a reversão muda entre cenários. Fonte: <code>roi_v2.regime</code>, <code>roi_v2.payback_projeto</code>, <code>roi_v2.kpis</code>, <code>validacao.agregado</code>, <code>genai_v2</code> · nb 15, 17, 18 · Vitaliza_Modelo_de_ROI.xlsx (fluxo de caixa mês a mês)</footer>
+    <aside class="notas">A cadeia inteira em uma linha: o dado de uso vira um score; o score e a regra decidem a ação; o app escreve a mensagem com o gancho do segmento; e o resultado só conta se aparecer contra o holdout. Qualquer conselheiro refaz a conta de baixo: receita, caixa, fadiga, equipe, líquido. A IA custa {{roi_v2.regime.custos_caixa_mes_brl.ia|brl}} por mês de linha, {{deriv.pct_ia_no_custo|pct0}} do custo de caixa. Payback do projeto: {{roi_v2.payback_projeto.sem_custos_extras.payback_meses|int}} mês sem implantação; {{roi_v2.payback_projeto.com_implantacao_revisao_mlops.payback_meses|int}} meses com implantação, revisão humana e MLOps; o caixa mês a mês está no Excel. No app, a aba Cliente mostra esta cadeia para uma pessoa de verdade.</aside>
   </div>
 </section>

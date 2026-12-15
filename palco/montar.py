@@ -290,7 +290,16 @@ def montar_aula(n, so_caps=None):
     """saida/aulaN.html: o mesmo empacotamento offline dos decks; linha do tempo do roteiro + tempos (nucleo/aula.js)."""
     rot = json.loads((VIDEO / "roteiros" / f"aula{n}.json").read_text(encoding="utf-8"))
     todos = rot["capitulos"]; caps = [c for c in todos if not so_caps or c["id"] in so_caps]
-    cenas, plano = [], {"aula": n, "titulo": rot.get("titulo", ""), "caps": []}
+    cenas, plano = [], {"aula": n, "titulo": rot.get("titulo", ""), "rotulo": rot.get("rotulo", ""), "n_caps": len(todos), "caps": []}
+    if rot.get("rotulo"):  # vídeo-resumo: chaves do results.json que o numeros.json do palco não traz (ex.: genai_v4.*) entram por fallback
+        def _ach(o, p):
+            if isinstance(o, dict):
+                for k, v in o.items(): _ach(v, f"{p}.{k}" if p else str(k))
+            elif not isinstance(o, list): N.setdefault(p, o)
+        _ach(json.loads((AQUI.parent / "outputs" / "results.json").read_text(encoding="utf-8")), "")
+        usadas.update(k for k in N if k.startswith("msg_fio."))  # a cena prompt lê msg_fio.* por apelido (não embutido sozinho)
+        if isinstance(N.get("msg_fio.texto"), str):
+            N["msg_fio.texto"] = N["msg_fio.texto"].replace("{nome}", "[NOME CLIENTE]")  # como no app: o data room não tem nomes
     arq_ov = DADOS / "rotulos_aula.json"; ov = json.loads(arq_ov.read_text(encoding="utf-8")) if arq_ov.exists() else {}
     for c in caps:
         tp, origem = tempos_cap(c)

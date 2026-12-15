@@ -6,7 +6,9 @@ O que faz (idempotente; só escreve dentro de Trilha de Negocios/ e Trilha de Te
   Negócios   Board Deck (HTML), Plano de Intervenção (HTML), Modelo de ROI (xlsx)
   Tecnologia Apresentação executiva (HTML), Model card (MD → HTML autocontido),
              notebooks em HTML (pasta), código-fonte (zip do commit HEAD, sem dados)
-O 00_LEIA-ME.md é gerado aqui (durações das aulas por ffprobe, abas do Excel lidas do próprio xlsx).
+Na raiz ficam só o vídeo-resumo (Vitaliza_Video_Resumo.mp4) e o LEIA-ME. O 00_LEIA-ME.md e o .html são gerados aqui
+(duração dos vídeos por ffprobe, abas do Excel lidas do próprio xlsx) e vão para o Space estático; na pasta fica o .docx
+(tools/gerar_leia_me_drive.py), que o Drive abre direto.
 Só entregáveis entram na pasta: arquivos internos (HANDOFF, PLANO, DIREÇÃO DE ARTE) nunca são copiados nem listados.
 Rode depois dos builds.
 """
@@ -30,9 +32,11 @@ DESTINO_PADRAO = REPO.parents[1] / "Entregaveis Semana 10"
 
 NEGOCIOS = {
     "palco/saida/Vitaliza_Board_Deck.html": "Vitaliza_Board_Deck.html",
-    "reports/s10/plano_v2/Plano_de_Intervencao_Vitaliza.html": "Vitaliza_Plano_de_Intervencao.html",
+    "reports/s10/plano_exec/Plano_de_Intervencao_Vitaliza.html": "Vitaliza_Plano_de_Intervencao.html",
     "reports/s10/Vitaliza_S10_Modelo_ROI.xlsx": "Vitaliza_Modelo_de_ROI.xlsx",  # fonte do Excel entregue
 }
+VIDEO = "Vitaliza_Video_Resumo.mp4"
+VIDEO_FONTE = REPO.parents[0] / "Video_Explicativo" / "s10" / "saida" / VIDEO  # gerado pelo motor de vídeo (fora do repositório)
 TECNOLOGIA = {
     "palco/saida/Vitaliza_Apresentacao_Tecnologia.html": "Vitaliza_Apresentacao_Tecnologia.html",
 }
@@ -124,15 +128,14 @@ def publicar_space_estatico(raiz: Path, repo_id: str) -> str:
     from huggingface_hub import HfApi
     import tempfile
     api = HfApi()
-    api.create_repo(repo_id, repo_type="space", space_sdk="static", private=True, exist_ok=True)
+    api.create_repo(repo_id, repo_type="space", space_sdk="static", exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
         t = Path(tmp)
         shutil.copytree(raiz / "Trilha de Negocios", t / "Trilha de Negocios")
         shutil.copytree(raiz / "Trilha de Tecnologia", t / "Trilha de Tecnologia")
-        # as videoaulas (~1,7 GB) ficam só na pasta de entrega: no índice publicado, o título fica sem link (evita 404)
-        import re
+        if (raiz / VIDEO).exists():
+            shutil.copy2(raiz / VIDEO, t / VIDEO)
         idx = (raiz / "00_LEIA-ME.html").read_text(encoding="utf-8")
-        idx = re.sub(r'<a [^>]*href="Videos%20Explicativos/[^"]*"[^>]*>(.*?)</a>', r"<span>\1</span>", idx, flags=re.S)
         (t / "index.html").write_text(idx, encoding="utf-8")
         (t / "README.md").write_text("---\ntitle: Vitaliza S10 Entregaveis\nemoji: 🏃\ncolorFrom: green\n"
                                      "colorTo: blue\nsdk: static\npinned: false\n---\n", encoding="utf-8")
@@ -177,22 +180,6 @@ def min_s(seg: float) -> str:
     return f"{m} min {s:02d} s" if m else f"{s} s"
 
 
-def aulas(raiz: Path) -> tuple[str, int]:
-    """Tabela das videoaulas, lida dos Aula_*.mp4 (nada digitado); devolve (markdown, total em minutos)."""
-    pasta = raiz / "Videos Explicativos"
-    linhas, total = [], 0
-    for mp4 in sorted(pasta.glob("Aula_*.mp4")):
-        seg = duracao_s(mp4)
-        total += round(seg / 60)  # o total é a soma das linhas arredondadas (consistente com a tabela)
-        num, _, titulo = mp4.stem[len("Aula_"):].partition("_")
-        titulo = titulo.replace("_", " ")
-        titulo = {"0": "O case"}.get(num, titulo)
-        cap = mp4.with_name(mp4.stem + "_capitulos.txt")
-        caps = f"[capítulos]({cap.relative_to(raiz).as_posix().replace(' ', '%20')})" if cap.exists() else ""
-        linhas.append(f"| [{num} · {titulo}]({mp4.relative_to(raiz).as_posix().replace(' ', '%20')}) | {round(seg / 60)} min | {caps} |")
-    return "\n".join(linhas), total
-
-
 def abas_excel(raiz: Path) -> list[str]:
     import openpyxl
     wb = openpyxl.load_workbook(raiz / "Trilha de Negocios" / "Vitaliza_Modelo_de_ROI.xlsx", read_only=True)
@@ -200,8 +187,7 @@ def abas_excel(raiz: Path) -> list[str]:
 
 
 def leia_me_md(raiz: Path) -> None:
-    tab_aulas, total = aulas(raiz)
-    n_aulas = tab_aulas.count("\n") + 1
+    video = min_s(duracao_s(raiz / VIDEO))
     abas = abas_excel(raiz)
     nomes = ", ".join(abas[:-1]) + " e " + abas[-1]
     demo = min_s(duracao_s(raiz / "Trilha de Tecnologia" / "Vitaliza_App_Demonstracao.mp4"))
@@ -217,29 +203,27 @@ Felipe Cordeiro · Luca Gatti · João Henrique Leão · Allan Serapião
 
 > **A recomendação em uma frase:** agir antes do cancelamento com um score e três cortes. O desafio gratuito vai para quase toda a base, o cupom só para o topo do mensal, onde a precisão paga o desconto, e quem o contato acorda fica em silêncio. Experimentos com holdout medem o efeito antes de qualquer escala.
 
+## Comece pelo vídeo
+[Vídeo-resumo ({video})]({VIDEO}): o case, a solução, o racional e o app em uma passada só. Serve às duas trilhas. A narração usa voz sintética (IA).
+
+Depois, abra o **app**: [{app}]({app}). É o mesmo app para Negócios e Tecnologia: escolha um assinante, veja o risco, o motivo e a decisão, e gere a mensagem ao vivo (e-mail, WhatsApp ou push).
+
 ## Como abrir
 Todos os arquivos `.html` são **autocontidos**: abrem com duplo clique, sem internet. O Google Drive não mostra HTML na pré-visualização. **Baixe o arquivo** ou use os links hospedados.
 
 | Trilha | Arquivo | O que é |
 |---|---|---|
 | Negócios | [Board Deck](Trilha%20de%20Negocios/Vitaliza_Board_Deck.html) | **Artefato 2 · Board Deck** (6 slides + anexos A–F): a decisão e o pedido ao Conselho. Use as setas para avançar, M para o mapa, N para as notas e ? para a origem de cada número |
-| Negócios | [Plano de Intervenção](Trilha%20de%20Negocios/Vitaliza_Plano_de_Intervencao.html) | **Plano de Intervenção de Risco (Churn)**: o "como", com segmentos, playbook, ofertas, mensagens, experimentos, ROI, governança e cronograma |
+| Negócios | [Plano de Intervenção](Trilha%20de%20Negocios/Vitaliza_Plano_de_Intervencao.html) | **Plano de Intervenção de Risco (Churn)**, resumo executivo de 3 páginas: pessoas e segmentos, playbook com hipótese e refutação, testes, ROI, KPIs e cronograma |
 | Negócios | [Modelo de ROI (Excel)](Trilha%20de%20Negocios/Vitaliza_Modelo_de_ROI.xlsx) | **Modelo de ROI** com fórmulas vivas: seletor de cenário, premissas com fonte, KPIs e checks contra o Python |
-| Tecnologia | [App no Hugging Face]({app}) | **Aplicativo Web Preditivo-Generativo** (Marimo): risco do cliente, decisão, prompt dinâmico visível e mensagem gerada por GenAI |
-| Tecnologia | [Demonstração do app (vídeo)](Trilha%20de%20Tecnologia/Vitaliza_App_Demonstracao.mp4) | Gravação de {demo} do app em uso, com as 5 abas, a ficha do cliente com o prompt e o slider do corte |
+| Negócios e Tecnologia | [App no Hugging Face]({app}) | **Aplicativo Web Preditivo-Generativo** (Marimo), em duas abas: a capa explica o que ele faz; na aba Cliente você escolhe um assinante, vê risco, motivo e decisão, e gera a mensagem ao vivo com o prompt dinâmico à vista |
+| Tecnologia | [Demonstração do app (vídeo)](Trilha%20de%20Tecnologia/Vitaliza_App_Demonstracao.mp4) | Gravação de {demo} do app em uso: capa, escolha do cliente, resumo, troca de canal e geração ao vivo |
 | Tecnologia | [Apresentação da Tecnologia](Trilha%20de%20Tecnologia/Vitaliza_Apresentacao_Tecnologia.html) | **Apresentação executiva da Tecnologia**: pipeline, validação, matriz de confusão, trade-off, SHAP, prompt e arquitetura |
 | Tecnologia | [Model card](Trilha%20de%20Tecnologia/Vitaliza_Model_Card.html) | **Model card**: uso, dados, validação temporal, métricas, erros, limitações e LGPD |
 | Tecnologia | [Notebooks executados (índice)](Trilha%20de%20Tecnologia/Notebooks/index.html) | Notebooks executados ({faixa}) em HTML, com índice |
-| Tecnologia | [Código-fonte (zip)](Trilha%20de%20Tecnologia/Vitaliza_Codigo_Fonte.zip) | Código-fonte do repositório, sem dados brutos (só na pasta de entrega) |
+| Tecnologia | [Repositório no GitHub](https://github.com/felipeac18/vitaliza) | Código, testes, decisões e histórico de revisão do grupo. Cópia em zip: [Código-fonte](Trilha%20de%20Tecnologia/Vitaliza_Codigo_Fonte.zip), sem dados brutos |
 
-## Videoaulas de estudo
-A pasta [Videos Explicativos](Videos%20Explicativos/) reúne {n_aulas} aulas ({total} min no total) para o grupo estudar o trabalho de ponta a ponta, da Aula 0 (o case em profundidade, antes da resolução) à Aula 4. São **material de estudo**, não entregável avaliado, e a narração é feita por voz sintética (IA). Cada aula tem um arquivo de capítulos com os minutos.
-
-| Aula | Duração | Capítulos |
-|---|---|---|
-{tab_aulas}
-
-**Se um link pedir login:** os HTMLs desta pasta funcionam sozinhos, e [Demonstração do app (vídeo)](Trilha%20de%20Tecnologia/Vitaliza_App_Demonstracao.mp4) mostra o app funcionando, com as 5 abas e a geração ao vivo.
+**Se um link pedir login:** os HTMLs desta pasta funcionam sozinhos, e [Demonstração do app (vídeo)](Trilha%20de%20Tecnologia/Vitaliza_App_Demonstracao.mp4) mostra o app funcionando, com a geração ao vivo.
 
 **Links**
 
@@ -250,12 +234,12 @@ A pasta [Videos Explicativos](Videos%20Explicativos/) reúne {n_aulas} aulas ({t
 ## Mapa da rubrica
 | Critério (peso) | Onde está a evidência |
 |---|---|
-| **Negócios · Segmentação e Estratégia (40%)** | Plano §2 (quem é alvo: valor × risco), §3 (playbook por segmento: driver [H] com métrica e critério de refutação, oferta, canal, mensagem e quem fica de fora) e §6 (experimentos E1–E5 e holdout, com poder estatístico e gates). Board Deck, slides 2 e 4. Notebook 20 (drivers testados) |
-| **Negócios · Racional Financeiro (40%)** | Excel (abas {nomes}). Plano §7. Board Deck, slide 5 (custo do projeto, payback e cenário pessimista explícitos) |
-| **Negócios · Alinhamento Ambidestro (20%)** | Plano §5 (segmento → briefing → prompt). Board Deck, anexo D (mensagem real do app). App, aba 2 |
-| **Tecnologia · Modelo Preditivo (40%)** | App, aba 4. Apresentação da Tecnologia, slides 2–5 (validação temporal em 3 dobras, AUC, matriz de confusão, trade-off precisão × recall, SHAP agrupado, análise de erros). Model card. Notebooks 17–19 |
-| **Tecnologia · Integração Preditivo-Generativo (40%)** | App, aba 2 (prompt montado em blocos com segmento, score e variáveis do cliente; geração ao vivo com guardrails). Apresentação da Tecnologia, slide 6 |
-| **Tecnologia · Adequação ao Problema (20%)** | App (5 abas, cada uma com uma pergunta para quem não é técnico). Código modular e testado (README do repositório). Apresentação da Tecnologia, slides 7–8 |
+| **Negócios · Segmentação e Estratégia (40%)** | Plano executivo, p. 1 (pessoas e segmentos primeiro), §1 (playbook por segmento: driver [H] com métrica e critério de refutação, oferta, canal e quem fica de fora) e §2 (experimentos E1–E5 e holdout, com poder estatístico e gates). Board Deck, slides 2 e 4. Notebook 20 (drivers testados) |
+| **Negócios · Racional Financeiro (40%)** | Excel (abas {nomes}). Plano executivo §3 e §4 (ROI em linhas, cenários, KPIs com meta e gatilho). Board Deck, slide 5 (custo do projeto, payback e cenário pessimista explícitos) |
+| **Negócios · Alinhamento Ambidestro (20%)** | Plano executivo §6 (segmento → briefing → prompt → medida). Board Deck, slide 5 (cadeia dado → resultado) e anexo D. App, aba Cliente |
+| **Tecnologia · Modelo Preditivo (40%)** | App, aba Cliente. Apresentação da Tecnologia, slides 2–5 (validação temporal em 3 dobras, AUC, matriz de confusão, trade-off precisão × recall, SHAP agrupado, análise de erros). Model card. Notebooks 17–19 |
+| **Tecnologia · Integração Preditivo-Generativo (40%)** | App, aba Cliente (prompt montado em blocos com segmento, score e variáveis do cliente; geração ao vivo com guardrails). Apresentação da Tecnologia, slide 6 |
+| **Tecnologia · Adequação ao Problema (20%)** | App (duas abas, em linguagem para quem não é técnico). Código modular e testado (README do repositório). Apresentação da Tecnologia, slides 7–8 |
 
 ## Como os números se amarram
 Todo número do Board Deck, do Plano, do Excel, do app e do model card vem de um único arquivo, `outputs/results.json`, gravado pelos notebooks (o 21 reúne os números canônicos). O Excel confere o próprio resultado contra o Python na aba Checks. A base é o enunciado com os dados entregues ({ncli} pagantes em 30/09, CAC de R$ 118).
@@ -265,7 +249,8 @@ Todo número do Board Deck, do Plano, do Excel, do app e do model card vem de um
 - **Idade e gênero:** não decidem nenhuma ação.
 - **Chamadas de GenAI:** passam pelo OpenRouter com zero retenção de dados.
 - **Registro de uso de IA:** está no Anexo B do Board Deck.
-- **Narrações:** as narrações dos vídeos explicativos usam voz sintética.
+- **Narração:** o vídeo-resumo usa voz sintética.
+- **Nomes:** o data room não traz nomes; nas mensagens, [NOME CLIENTE] marca o lugar do primeiro nome.
 """
     (raiz / "00_LEIA-ME.md").write_text(md, encoding="utf-8")
 
@@ -289,10 +274,15 @@ def main() -> None:
         shutil.rmtree(nb)
     shutil.copytree(REPO / "reports" / "s10" / "notebooks_html", nb)
     codigo_zip(tec)
+    if VIDEO_FONTE.exists():
+        shutil.copy2(VIDEO_FONTE, raiz / VIDEO)
     leia_me_md(raiz)
     leia_me_html(raiz)
     if a.publicar:
         print("Space estático:", publicar_space_estatico(raiz, "FelipeCordeiro/vitaliza-s10-entregaveis"))
+    (REPO / "outputs" / "entrega_s10").mkdir(parents=True, exist_ok=True)
+    for nome in ("00_LEIA-ME.md", "00_LEIA-ME.html"):  # na pasta de entrega fica só o .docx; estes servem ao Space
+        shutil.move(str(raiz / nome), str(REPO / "outputs" / "entrega_s10" / nome))
     for p in sorted(raiz.rglob("*")):
         if p.is_file() and "Notebooks" not in p.parts and p.suffix in {".html", ".xlsx", ".zip", ".mp4", ".md", ".txt"} \
                 and p.name not in INTERNOS:
