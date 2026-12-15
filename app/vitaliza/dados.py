@@ -53,7 +53,7 @@ def carregar() -> Dados:
     CART["faixa_risco"] = _m.faixas_risco(CART)
     MOD = json.loads((DATA / "modelo_app.json").read_text(encoding="utf-8"))
     PREM = json.loads((DATA / "premissas.json").read_text(encoding="utf-8"))["premissas"]
-    GRADE = json.loads((DATA / "grade_cortes.json").read_text(encoding="utf-8"))
+    GRADE = json.loads((DATA / "grade_cortes.json").read_text(encoding="utf-8")) if (DATA / "grade_cortes.json").exists() else {}
     msg = {}
     if (DATA / "mensagens.parquet").exists():
         m = pd.read_parquet(DATA / "mensagens.parquet")

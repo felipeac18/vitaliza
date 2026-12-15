@@ -1,16 +1,20 @@
-"""Geração ao vivo da mensagem (OpenRouter) com teto de custo; sem chave, modo demo (nada é chamado, nada é cobrado)."""
+"""Geração ao vivo da mensagem (OpenRouter) com teto de custo; sem chave, modo demo (nada é chamado, nada é cobrado).
+
+Usa a redação v4 (`redacao.gerar`): dois rascunhos do redator, conferência automática (guardrails + estilo + gancho do
+segmento), revisor de outra família de modelo e entrega do melhor. O rastro de cada etapa volta para a tela.
+"""
 import json
 import os
 from datetime import date
 
 from vitaliza import llm
-from vitaliza import mensagens as M
+from vitaliza import redacao as RD
 from vitaliza.dados import BASE, DATA
 from vitaliza.formatos import usd_brl
 
-LIMITE_SESSAO = 5          # gerações ao vivo por sessão
+LIMITE_SESSAO = 8          # gerações ao vivo por sessão
 TETO_DIA_USD = 0.50        # gasto diário do app (log próprio)
-MODELO = "gpt"             # GPT-6 Luna (vencedor do torneio de modelos de texto)
+TAREFA = "app_ao_vivo"
 
 
 def cambio() -> float:
@@ -42,25 +46,30 @@ def gasto_hoje() -> float:
 
 
 def gerar(pr: dict, linha, n_sessao: int) -> dict:
-    """Uma chamada ao vivo com o prompt montado na tela. Devolve {status, aviso, mensagem?}.
-    status: demo | limite | teto | erro | reprovada | ok."""
+    """Uma geração ao vivo com o prompt montado na tela. Devolve {status, aviso, mensagem?, etapas?, candidatas?}.
+    status: demo | limite | teto | erro | template | revisar | ok."""
     if pr["canal"] == "ligacao_cs":
-        return {"status": "demo", "aviso": "A ligação do time usa roteiro: gere o e-mail ou o WhatsApp ao vivo."}
+        return {"status": "demo", "aviso": "A ligação do time usa um roteiro pré-gerado. Escolha e-mail, WhatsApp ou push para gerar ao vivo."}
     if not chave_disponivel():
-        return {"status": "demo", "aviso": "Modo demo: sem OPENROUTER_API_KEY neste ambiente. Nada foi chamado e nada foi cobrado."}
+        return {"status": "demo", "aviso": "Modo demonstração: este ambiente está sem a chave da API. Nada foi chamado e nada foi cobrado."}
     if n_sessao >= LIMITE_SESSAO:
-        return {"status": "limite", "aviso": f"Limite de {LIMITE_SESSAO} gerações ao vivo por sessão atingido."}
+        return {"status": "limite", "aviso": f"Limite de {LIMITE_SESSAO} gerações ao vivo por sessão atingido. Recarregue a página para começar outra sessão."}
     if gasto_hoje() >= TETO_DIA_USD:
         return {"status": "teto", "aviso": f"Teto diário de {usd_brl(TETO_DIA_USD, cambio())} de geração ao vivo atingido."}
-    r = llm.chamar(MODELO, pr["mensagens"], "app_ao_vivo", json_schema=M._schema(pr["canal"], pr["oferta"]), max_tokens=M.MAX_TOKENS,
-                   temperature=0.7, teto_usd=TETO_DIA_USD, extra_body=M.SEM_RACIOCINIO)
-    js = r["json"]
-    if not isinstance(js, dict) or "texto" not in js:
-        return {"status": "erro", "aviso": "A resposta não veio no JSON pedido; nada foi mostrado."}
-    guard, motivos = M.checar_deterministico(js, pr["oferta"], pr["canal"], pr["fatos"], pr["plano"])
-    guard["json_valido"] = True
-    msg = {**js, "canal": pr["canal"], "oferta": pr["oferta"], "guardrails": guard, "tom": pr["tom"], "custo_usd": r["custo_usd"] or 0.0,
-           "modelo": r["modelo_usado"], "origem_app": "gerada agora", "revisar_humano": not all(guard.values())}
-    if not all(guard.values()):
-        return {"status": "reprovada", "aviso": "Reprovada pelos guardrails: " + "; ".join(motivos), "mensagem": msg}
-    return {"status": "ok", "aviso": f'Gerada agora por {msg["modelo"]} · custo {usd_brl(msg["custo_usd"], cambio(), 4, 5)}', "mensagem": msg}
+    try:
+        r = RD.gerar(pr["persona"], pr["tom"], pr["oferta"], pr["canal"], pr["plano"], pr["fatos"], TAREFA, pr.get("publico"), pr["ctx"],
+                     pr.get("segmento_id"), pr.get("gancho"), teto_usd=TETO_DIA_USD, msgs=pr["mensagens"])
+    except Exception as e:  # noqa: BLE001 — a tela nunca quebra por causa da API
+        return {"status": "erro", "aviso": "A API não respondeu agora (" + str(e)[:120] + "). A mensagem abaixo é a pré-gerada."}
+    m = r["mensagem"]
+    msg = {**m, "canal": pr["canal"], "oferta": pr["oferta"], "custo_usd": r["custo_usd"], "origem_app": "gerada agora",
+           "revisar_humano": r["revisar_humano"], "latencia_s": r["latencia_s"], "revisor_modelo": r.get("revisor_modelo")}
+    base = {"mensagem": msg, "etapas": r["etapas"], "candidatas": r["candidatas"], "escolhida": r["escolhida"], "custo_usd": r["custo_usd"],
+            "latencia_s": r["latencia_s"]}
+    custo = usd_brl(r["custo_usd"], cambio(), 4, 5)
+    if r["status"] == "erro":
+        return {"status": "erro", "aviso": "A API não respondeu no formato pedido. A mensagem abaixo é o texto-padrão seguro.", **base}
+    if r["status"] == "template":
+        return {"status": "template", "aviso": f"Os rascunhos foram reprovados duas vezes na conferência: vai o texto-padrão seguro · custo {custo}", **base}
+    extra = " · marcada para revisão humana" if r["revisar_humano"] else ""
+    return {"status": r["status"], "aviso": f'Escrita agora por {r["modelo"]} em {str(r["latencia_s"]).replace(".", ",")} s · custo {custo}{extra}', **base}

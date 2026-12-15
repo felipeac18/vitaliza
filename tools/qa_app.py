@@ -1,7 +1,14 @@
-"""QA visual e funcional do app v2 com Playwright: percorre as 5 abas, mexe nos controles-chave, mede tempos e acusa erro de console/célula.
+"""QA visual e funcional do app de duas abas (Capa e Cliente) com Playwright.
 
-Uso: python tools/qa_app.py [--url http://localhost:2718] [--saida pasta_das_capturas]
-Pré-requisito: o app no ar (`cd app && marimo run app.py --headless --no-token --port 2718`).
+Percorre o caminho de um avaliador: capa (girar o 3D) -> "Abrir a ficha de um cliente" -> cliente 1 -> resumo -> canal WhatsApp ->
+"Gerar mensagem ao vivo" -> rastro das etapas -> cliente "Fica em silêncio". Mede tempos, confere o que cada passo deve mostrar e acusa
+erro de console ou de célula. Sai com código 1 se algo falhar.
+
+Uso: python tools/qa_app.py [--url http://localhost:2719] [--saida pasta] [--sem-gerar] [--deck]
+  --sem-gerar  não aperta o botão de geração (com chave de API, cada geração custa cerca de US$ 0,001)
+  --deck       grava também as cinco telas da Apresentação de Tecnologia (palco/estilo/deck/tec/app/aba1..5.jpg, 840 × 473)
+Pré-requisito: o app no ar (`cd app && marimo run app.py --headless --no-token --port 2719`). Sem OPENROUTER_API_KEY no
+ambiente do app, o botão roda em modo demonstração e o QA confere o aviso em vez do rastro.
 """
 import argparse
 import sys
@@ -10,97 +17,182 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
-ABAS = ["1 · Carteira", "2 · Ficha do cliente", "3 · O corte", "4 · O modelo", "5 · ROI"]
+REPO = Path(__file__).resolve().parents[1]
+DECK_APP = REPO / "palco" / "estilo" / "deck" / "tec" / "app"
+ROLA = "() => document.querySelector('.overflow-y-auto') || document.scrollingElement"
+SEM_MENUS = "[data-testid=notebook-actions-dropdown],div.fixed.right-8{display:none!important}"  # menu e sumário flutuante do marimo fora das telas do deck
+ANIMA_MS = 3000  # as entradas dos painéis (3D, farol, barras) terminam em cerca de 3 s
 
 
-LARG = {"w": 1440}
+def topo_em(pg, seletor: str, folga: int = 24) -> None:
+    """Rola o contêiner do marimo até o elemento ficar no alto da janela (o locator enxerga dentro dos painéis anywidget)."""
+    bx = pg.locator(seletor).first.bounding_box()
+    if bx:
+        pg.evaluate(f"d => {{ ({ROLA})().scrollTop += d; }}", bx["y"] - folga)
+    pg.wait_for_timeout(400)
 
 
-def inteira(pg, caminho, alt=4600):
-    """O marimo rola dentro de um contêiner: para capturar a aba inteira, aumenta a janela por um instante."""
-    pg.set_viewport_size({"width": LARG["w"], "height": alt})
-    pg.wait_for_timeout(500)
+def girar_3d(pg, seletor: str = ".vz3-c") -> None:
+    """Arrasta o painel 3D da esquerda para a direita (o painel gira com o arraste)."""
+    c = pg.locator(seletor).first
+    c.scroll_into_view_if_needed()
+    bx = c.bounding_box()
+    if not bx:
+        return
+    y = bx["y"] + bx["height"] * 0.55
+    pg.mouse.move(bx["x"] + bx["width"] * 0.35, y)
+    pg.mouse.down()
+    pg.mouse.move(bx["x"] + bx["width"] * 0.62, y - 30, steps=30)
+    pg.mouse.up()
+    pg.wait_for_timeout(1200)
+
+
+def inteira(pg, caminho: Path, largura: int, alt: int = 4200) -> None:
+    """O marimo rola dentro de um contêiner: para capturar a página inteira, aumenta a janela por um instante."""
+    pg.set_viewport_size({"width": largura, "height": alt})
+    pg.wait_for_timeout(600)
     pg.screenshot(path=str(caminho))
-    pg.set_viewport_size({"width": LARG["w"], "height": 900})
+    pg.set_viewport_size({"width": largura, "height": 900})
     pg.wait_for_timeout(300)
 
 
-def main():
+def tela_deck(pg, nome: str, seletor: str, folga: int = 24) -> None:
+    """Uma tela do app para o slide 7 da Apresentação de Tecnologia: janela 1280 × 720 (16:9), reduzida para 840 × 473."""
+    from PIL import Image
+    pg.add_style_tag(content=SEM_MENUS)
+    pg.set_viewport_size({"width": 1280, "height": 720})
+    pg.wait_for_timeout(500)
+    topo_em(pg, seletor, folga)
+    pg.mouse.move(1270, 700)
+    pg.wait_for_timeout(ANIMA_MS)
+    bruto = DECK_APP / f"_{nome}.png"
+    pg.screenshot(path=str(bruto))
+    Image.open(bruto).convert("RGB").resize((840, 473), Image.LANCZOS).save(DECK_APP / f"{nome}.jpg", quality=86, optimize=True)
+    bruto.unlink()
+
+
+def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
-    ap.add_argument("--url", default="http://localhost:2718")
+    ap.add_argument("--url", default="http://localhost:2719")
     ap.add_argument("--largura", type=int, default=1440)
-    ap.add_argument("--saida", default=str(Path(__file__).resolve().parents[1] / "outputs" / "qa_app"))
+    ap.add_argument("--saida", default=str(REPO / "outputs" / "qa_app"))
+    ap.add_argument("--sem-gerar", action="store_true")
+    ap.add_argument("--deck", action="store_true")
     a = ap.parse_args()
     out = Path(a.saida)
     out.mkdir(parents=True, exist_ok=True)
-    erros, tempos = [], {}
+    erros, falhas, tempos = [], [], {}
+
+    def confere(cond, msg):
+        if not cond:
+            falhas.append(msg)
+
     with sync_playwright() as p:
-        b = p.chromium.launch()
-        LARG["w"] = a.largura
+        b = p.chromium.launch(args=["--use-angle=d3d11", "--ignore-gpu-blocklist"])
         pg = b.new_page(viewport={"width": a.largura, "height": 900})
         pg.on("console", lambda m: erros.append(f"console.{m.type}: {m.text}") if m.type == "error" else None)
         pg.on("pageerror", lambda e: erros.append(f"pageerror: {e}"))
+
+        # ---- capa
         t0 = time.perf_counter()
         pg.goto(a.url)
-        pg.wait_for_selector(".vzp canvas", timeout=30000)
-        tempos["carga (aba 1 pronta)"] = time.perf_counter() - t0
-        pg.wait_for_timeout(5500)  # deixa a abertura do pelotão tocar
-        pg.screenshot(path=str(out / "01_carteira_topo.png"))
-        inteira(pg, out / "01_carteira_inteira.png")
-        for passo in ("Um score", "Cobertura", "Cupom", "Testes de canal", "Quem fica quieto"):
-            pg.get_by_role("button", name=passo).first.click()
-            pg.wait_for_timeout(2200)
-            pg.locator(".vzp").screenshot(path=str(out / f"01_pelotao_{passo.replace(' ', '_')}.png"))
-        # aba 2
-        for i, (nome, marca) in enumerate([(ABAS[1], ".vz-fgrid"), (ABAS[2], ".vzc canvas, .vzc-t"), (ABAS[3], ".vz-roc"), (ABAS[4], ".vz-conta")], start=2):
+        pg.wait_for_selector(".vz-capa", timeout=60000)
+        pg.wait_for_selector(".vz3-c", timeout=30000)
+        tempos["carga (capa pronta)"] = time.perf_counter() - t0
+        abas = pg.get_by_role("tab").all_inner_texts()
+        confere([x.strip() for x in abas] == ["Capa", "Cliente"], f"abas esperadas: Capa e Cliente; vistas: {abas}")
+        pg.wait_for_timeout(ANIMA_MS)
+        pg.screenshot(path=str(out / "01_capa_topo.png"))
+        girar_3d(pg)
+        pg.locator(".vz3").first.screenshot(path=str(out / "01_capa_3d_girado.png"))
+        inteira(pg, out / "01_capa_inteira.png", a.largura)
+        if a.deck:
+            tela_deck(pg, "aba1", ".vz3", 40)
+            pg.set_viewport_size({"width": a.largura, "height": 900})
+
+        # ---- cliente: seletor
+        t1 = time.perf_counter()
+        pg.get_by_role("button", name="Abrir a ficha de um cliente").click()
+        pg.wait_for_selector(".vzl-f", timeout=30000)
+        tempos["capa → cliente"] = time.perf_counter() - t1
+        destaques = pg.locator(".vzl-f").all_inner_texts()
+        confere(len(destaques) == 3, f"esperados 3 clientes em destaque; vistos {len(destaques)}")
+        pg.wait_for_timeout(1500)
+        pg.screenshot(path=str(out / "02_seletor.png"))
+        if a.deck:
+            tela_deck(pg, "aba2", ".vzl", 170)
+            pg.set_viewport_size({"width": a.largura, "height": 900})
+
+        # ---- cliente 1: resumo
+        t1 = time.perf_counter()
+        pg.locator(".vzl-f").first.click()
+        pg.wait_for_selector(".vz-pass", timeout=30000)
+        pg.wait_for_selector(".vz-duo", timeout=30000)
+        tempos["escolher cliente → resumo"] = time.perf_counter() - t1
+        for sel, nome in ((".vz-c-risco", "risco"), (".vz-tres", "três cartões"), (".vz-c-prompt", "prompt"), (".vz-c-msg", "mensagem")):
+            confere(pg.locator(sel).count() > 0, f"cliente 1 sem {nome} ({sel})")
+        prompt = pg.locator(".vz-c-prompt").inner_text().lower()
+        for bloco in ("segmento", "score", "variáveis"):
+            confere(bloco in prompt, f"o prompt do cliente 1 não mostra o bloco '{bloco}'")
+        pg.wait_for_timeout(ANIMA_MS)
+        inteira(pg, out / "03_cliente1_inteira.png", a.largura)
+        if a.deck:
+            tela_deck(pg, "aba3", ".vz-tres", 60)
+            pg.set_viewport_size({"width": a.largura, "height": 900})
+
+        # ---- canal WhatsApp
+        t1 = time.perf_counter()
+        pg.locator(".vzk button", has_text="WhatsApp").first.click()
+        pg.wait_for_function("() => [...document.querySelectorAll('.vz-c-msg .vz-lbl')].some(e => /WhatsApp/.test(e.textContent))", timeout=20000)
+        tempos["troca de canal → WhatsApp"] = time.perf_counter() - t1
+        pg.wait_for_timeout(1200)
+        topo_em(pg, ".vz-duo")
+        pg.screenshot(path=str(out / "04_whatsapp_antes.png"))
+
+        # ---- gerar ao vivo
+        if not a.sem_gerar:
             t1 = time.perf_counter()
-            pg.get_by_role("tab", name=nome).click()
-            pg.wait_for_selector(marca, timeout=15000)
-            tempos[f"troca → {nome}"] = time.perf_counter() - t1
-            pg.wait_for_timeout(1800)
-            pg.screenshot(path=str(out / f"0{i}_{nome.split('·')[1].strip().replace(' ', '_')}_topo.png"))
-            inteira(pg, out / f"0{i}_{nome.split('·')[1].strip().replace(' ', '_')}_inteira.png")
-            if nome == ABAS[1]:
-                for rot in ("C2", "C3"):  # troca de cliente-fio
-                    pg.get_by_role("button", name=rot).first.click()
-                    pg.wait_for_timeout(1800)
-                    inteira(pg, out / f"02_ficha_{rot}.png")
-                pg.get_by_role("button", name="Outro cliente").first.click()  # "Outro" sem escolha: não mostra ninguém
-                pg.wait_for_timeout(1200)
-                assert pg.locator(".vz-fgrid").count() == 0, "Outro cliente sem escolha não pode mostrar a ficha de outro cliente"
-                pg.get_by_placeholder("Buscar por id").fill("rotina")
-                pg.wait_for_timeout(600)
-                inteira(pg, out / "02_ficha_Outro_busca.png", 1700)
-                pg.get_by_role("button", name="Próxima").first.click()
-                pg.locator(".vzl tbody tr").first.click()  # escolhe um da lista
-                pg.wait_for_selector(".vz-fgrid", timeout=10000)
-                pg.wait_for_timeout(1200)
-                inteira(pg, out / "02_ficha_Outro_escolhido.png")
-                pg.get_by_role("button", name="C1").first.click()
-                pg.wait_for_selector(".vz-fgrid", timeout=10000)
-                pg.wait_for_timeout(1200)
-                t1 = time.perf_counter()
-                pg.get_by_role("button", name="Gerar ao vivo com este prompt").click()
-                pg.wait_for_selector("text=Modo demo", timeout=10000)
-                tempos["gerar (modo demo)"] = time.perf_counter() - t1
-                inteira(pg, out / "02_ficha_gerar_demo.png")
-            if nome in (ABAS[2], ABAS[3], ABAS[4]):  # tabelas largas: a última coluna tem de aparecer sem rolagem horizontal
-                larg = pg.evaluate("() => [...document.querySelectorAll('.vz-scroll')].map(e => [e.scrollWidth, e.clientWidth])")
-                tempos[f"rolagem horizontal em {nome}"] = float(any(sw > cw + 1 for sw, cw in larg))
-            if nome == ABAS[2]:
-                sl = pg.locator(".vzc-range")
-                for v, nm in ((0.15, "0_15"), (0.45, "0_45")):
-                    sl.evaluate("(e, v) => { e.value = v; e.dispatchEvent(new Event('input', {bubbles: true})); }", v)
-                    pg.wait_for_timeout(800)
-                    inteira(pg, out / f"03_corte_{nm}.png")
-                pg.get_by_role("button", name="R$").click()
-                pg.wait_for_timeout(800)
-                pg.screenshot(path=str(out / "03_corte_brl.png"))
+            pg.get_by_role("button", name="Gerar mensagem ao vivo").click()
+            pg.wait_for_function("() => document.querySelector('.vz-rastro') || [...document.querySelectorAll('.vz-aviso')].some(e => /demonstração|Limite|Teto|não respondeu/.test(e.textContent))",
+                                 timeout=90000)
+            tempos["gerar ao vivo"] = time.perf_counter() - t1
+            pg.wait_for_timeout(1500)
+            ao_vivo = pg.locator(".vz-rastro").count() > 0
+            tempos["geração foi ao vivo (1) ou demo (0)"] = float(ao_vivo)
+            if ao_vivo:
+                etapas = pg.locator(".vz-rastro li").all_inner_texts()
+                confere(len(etapas) >= 4, f"rastro com {len(etapas)} etapas (esperadas ao menos 4)")
+                txt = pg.locator(".vz-c-msg").inner_text()
+                confere("[NOME CLIENTE]" in txt or "{nome}" not in txt, "a mensagem mostra {nome} cru")
+            topo_em(pg, ".vz-duo")
+            pg.screenshot(path=str(out / "05_whatsapp_gerada.png"))
+            inteira(pg, out / "05_cliente1_gerada_inteira.png", a.largura)
+            if a.deck and ao_vivo:
+                tela_deck(pg, "aba4", ".vz-duo", 24)
+                tela_deck(pg, "aba5", ".vz-rastro", 300)
+                pg.set_viewport_size({"width": a.largura, "height": 900})
+
+        # ---- cliente "Fica em silêncio"
+        topo_em(pg, ".vzl")
+        t1 = time.perf_counter()
+        pg.locator(".vzl-f", has_text="Fica em silêncio").first.click()
+        pg.wait_for_selector(".vz-silencio", timeout=30000)
+        tempos["cliente em silêncio"] = time.perf_counter() - t1
+        confere(pg.locator(".vz-c-prompt").count() == 0, "o cliente em silêncio não pode ter prompt nem botão de gerar")
+        pg.wait_for_timeout(ANIMA_MS)
+        inteira(pg, out / "06_silencio_inteira.png", a.largura)
+
+        # ---- busca inexistente
+        pg.locator(".vzl-busca input, input.vzl-busca").first.fill("u_inexistente")
+        pg.wait_for_timeout(1200)
+        pg.screenshot(path=str(out / "07_busca_vazia.png"))
         b.close()
     print("tempos:", {k: round(v, 2) for k, v in tempos.items()})
-    print("erros:", erros or "nenhum")
-    return 1 if erros else 0
+    print("falhas:", falhas or "nenhuma")
+    print("erros de console:", erros or "nenhum")
+    print("capturas em:", out)
+    return 1 if (erros or falhas) else 0
 
 
 if __name__ == "__main__":

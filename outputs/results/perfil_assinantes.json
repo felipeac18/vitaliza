@@ -1,0 +1,104 @@
+{
+  "coorte": {
+    "corte": "2026-10-01",
+    "n": 14753,
+    "plano": {
+      "anual": 8478,
+      "mensal": 6275
+    }
+  },
+  "qualidade": {
+    "nascimento_padrao": {
+      "base toda (64.948 contas)": {
+        "1900-01-01": 412,
+        "2031-05-12": 194,
+        "total": 606
+      },
+      "assinantes ativos em 30/09": {
+        "1900-01-01": 86,
+        "2031-05-12": 47,
+        "total": 133
+      }
+    },
+    "nascimento_vazio_ativos": 764,
+    "contas_teste": {
+      "dominio_vitaliza": 60,
+      "canal_interno": 60,
+      "nos_dois": 60,
+      "so_dominio": 0,
+      "so_canal": 0,
+      "dominios": {
+        "vitaliza.com.br": 60
+      }
+    },
+    "cobrancas_duplicadas": {
+      "cobrancas": 165548,
+      "linhas_identicas_repetidas": 1941,
+      "aprovadas_mesmo_dia_mesmo_valor_repetidas": 1941,
+      "pessoas_com_aprovada_repetida_no_dia": 1807,
+      "valor_repetido_brl": 118295.9
+    }
+  },
+  "idade": {
+    "n_validas": 13856,
+    "mediana": 46.98562628336755,
+    "q1": 39.800136892539356,
+    "q3": 55.24366872005476,
+    "faixas": {
+      "< 18": 0,
+      "18–24": 67,
+      "25–34": 1547,
+      "35–44": 4349,
+      "45–54": 4349,
+      "55–64": 2375,
+      "65+": 1169
+    }
+  },
+  "sexo": {
+    "F": 7348,
+    "M": 6705,
+    "(vazio)": 700
+  },
+  "uf": {
+    "SP": 7248,
+    "RJ": 1717,
+    "MG": 1017,
+    "PR": 893,
+    "DF": 743,
+    "RS": 729,
+    "SC": 645,
+    "GO": 464,
+    "PE": 435,
+    "BA": 434,
+    "CE": 428
+  },
+  "canal_aquisicao": {
+    "organico": 4634,
+    "influenciador": 2495,
+    "meta_ads": 2425,
+    "indicacao": 2228,
+    "google_ads": 1532,
+    "parceria_corporativa": 1439
+  },
+  "relogio": {
+    "nenhum": 9118,
+    "garmin": 2878,
+    "apple_watch": 2757
+  },
+  "nivel": {
+    "intermediario": 5948,
+    "iniciante": 5336,
+    "avancado": 2440,
+    "(vazio)": 1029
+  },
+  "objetivo_regex": {
+    "vazio": 4441,
+    "saude": 2155,
+    "bem_estar": 1892,
+    "estetica": 1883,
+    "desempenho": 1765,
+    "social": 1653,
+    "evento": 672,
+    "(vazio)": 292
+  }
+}

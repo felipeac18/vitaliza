@@ -1,7 +1,7 @@
 # Model card · risco de churn da Vitaliza (S10, versão final)
 
 **Grupo 12** (Felipe Cordeiro · Luca Gatti · João Henrique Leão · Allan Serapião) · MBA em IA e Dados · Inteli · Módulo 2.
-**Versão:** S10 final, 25/11/2026 (substitui a v1, arquivada em `docs/arquivo/model_card_v1.md`). Estrutura de Mitchell et al. (2019): resumo e modelo (4), uso (1), dados (2 e 3), métricas e análises quantitativas (5 a 11), ética (13), ressalvas (14 e 15).
+**Versão:** S10 final, 25/11/2026, revista em 15/12/2026 (redação v4 do app e limitações apontadas na revisão) (substitui a v1, arquivada em `docs/arquivo/model_card_v1.md`). Estrutura de Mitchell et al. (2019): resumo e modelo (4), uso (1), dados (2 e 3), métricas e análises quantitativas (5 a 11), ética (13), ressalvas (14 e 15).
 **Escopo:** este documento é a evidência técnica do modelo. A política de contato, o ROI e o plano de experimentos estão no Plano de Intervenção e no Excel; aqui só entra o que sustenta o score. Todo número vem de `outputs/results.json` e o arquivo é gerado por `tools/gerar_model_card.py` (nada digitado à mão; chaves no fim).
 
 ## Resumo em 5 linhas
@@ -189,12 +189,16 @@ No agregado, o lucro de dobras de tamanhos diferentes não se soma: a comparaç�
 
 ## 12. GenAI: prompt dinâmico, guardrails, verificação e custo
 
+A integração preditivo-generativa acontece no prompt: o **segmento** do cliente, o **score** do LightGBM (com percentil e faixa) e as **variáveis** reais do treino entram em blocos, junto com a oferta e o canal que a regra escolheu. O app ([Hugging Face Space](https://huggingface.co/spaces/FelipeCordeiro/vitaliza-mod2-mba), duas abas: Capa e Cliente) mostra esse prompt ao lado da mensagem gerada ao vivo.
+
 - **Prompt dinâmico** (`mensagens.montar_prompt`, versão v3): parte fixa com voz da marca e regras; parte variável em JSON por cliente com **persona** (tom), **plano**, **canal**, **oferta única**, **fatos reais do treino** (os únicos números citáveis) e `contexto_do_modelo` (**segmento**, gancho do segmento, fase de tempo de casa, faixa de risco, até 3 fatores de comportamento). O contexto só orienta foco e tom e **nunca pode ser citado**.
 - **Gerador:** openai/gpt-6-luna. **Travas:** 19 checagens por mensagem (17 determinísticas e 2 do verificador), todas em 100% na saída final. As determinísticas cobrem: tamanho, assunto, emojis, oferta única, canal, jargão de dados, culpa, urgência falsa, promessa de resultado, **saúde e lesão**, dados pessoais, números que conferem, CTA, JSON válido.
 - **Verificador de culpa e voz:** google/gemini-3.1-flash-lite (o Jev não entrou nesta rodada). O tom vem de rodízio determinístico entre variantes compatíveis.
 - **Lote de 30/09 (`genai_v2`):** 2.580 mensagens para 1.818 clientes. Aprovação na 1ª tentativa 77,0%; após nova tentativa 82,7%; 447 (17,3%) caíram em template; guardrails em 100% na saída final.
 - **Regeração do gancho (decisão 112):** 1.527 mensagens refeitas por falha no gancho do segmento ou oferta alterada; 723 removidas (fora de escopo ou canal mudou); gancho correto em 100% das saídas do LLM no lote final.
 - **Custo** (tabela do provedor, câmbio de R$ 5,50 por dólar): **R$ 2,42 por mil mensagens** (US$ 0,44); lote de R$ 6,24 (US$ 1,13), dentro do teto de R$ 11,00 (US$ 2,00); a regeração do gancho custou mais R$ 3,88 (US$ 0,71).
+- **Redação v4, a do app ao vivo (`genai_v4`, `src/vitaliza/redacao.py`):** o redator (openai/gpt-6-luna) escreve dois rascunhos por chamada, em JSON estrito, seguindo um guia de redação; uma conferência determinística (marca, oferta, números, canal, estilo e gancho do segmento) reprova o que foge da regra; um revisor de outra família (google/gemini-3.1-flash-lite) dá nota de 1 a 5 e veta culpa ou dado sensível; vai o rascunho com a melhor nota. Se nada passa, há nova tentativa com a correção; se ainda falhar, entra o texto-padrão seguro. Medida em 22 clientes contatados (amostra estratificada por segmento, rodízio de e-mail, WhatsApp e push): aprovação na 1ª tentativa 50,0% (lote v3: 77,0%); final 100,0% (v3: 82,7%); texto-padrão 0,0% (v3: 17,3%); nota média do revisor 4,15 (mínima 2,25); R$ 4,54 por mil mensagens (v3: R$ 2,42); latência mediana de 9,9 s (v3: 4,6 s). **Os dois lados:** a v4 é mais rígida (menos textos passam de primeira) e custa cerca do dobro, em troca de nenhum texto-padrão e de uma segunda leitura independente. Limite registrado na própria medição: amostra pequena, medida pelo próprio pipeline (o revisor é uma IA): compara o processo, não substitui leitura humana nem teste A/B. As 2.580 mensagens pré-geradas em lote continuam sendo da v3.
+- **Nome do cliente:** o data room não traz nomes; o texto usa um marcador que o app e os entregáveis mostram como **[NOME CLIENTE]**.
 - **Limite do verificador:** a confiança média é 1,00, quase 1,0 em tudo. Isso mostra que ele quase nunca discorda, **não** que a revisão humana seja desnecessária: um verificador que não discrimina não prova ausência de culpa ou de tom errado. Amostragem humana antes do envio continua recomendada.
 - **E5, o teste da personalização:** o texto da IA com o gancho do segmento aumenta a adesão ao desafio (e não piora a saída) contra o template. Sorteio 50/50 por hash (sal 'texto'); desfecho primário: adesão ao desafio em 14 dias (clique/inscrição); base = clique do desafio em agosto; guarda: saída em 60 dias. Com 5.254 contra 5.349 por ciclo, o efeito mínimo detectável é de 1,9 p.p. de adesão. A referência de [H] +15% relativos na adesão é hipótese.
 
@@ -212,8 +216,10 @@ No agregado, o lucro de dobras de tamanhos diferentes não se soma: a comparaç�
 2. **Precisão na carteira de 30/09.** O score calibrado prevê 43,7% para o topo do cupom, abaixo da manchete histórica; a meta para escalar o cupom é 45,4% (1,5 × break-even) e só o E1 diz se ela é atingida.
 3. **Uplift por pessoa não existe.** "Risco em nível" e a persistência φ = 0,5 são [H]; cupom, WhatsApp e CS não foram testados no P1/P2, e o custo desses canais é aprendizado.
 4. **Janelas e dobras.** Rótulo de 60 dias contra uplift de 51 (φ cobre a diferença [H]); a dobra B é levemente otimista.
-5. **Extração do onboarding por regex:** 98% da linha inteira [89,5%; 99,7%] em 50 casos, contra uma **referência gerada por IA, com conferência humana pendente**.
-6. **GenAI sem juiz independente:** o verificador é um LLM leve e não discrimina; a qualidade vem de guardrails e amostra.
+5. **Extração do onboarding por regex:** 98% da linha inteira [89,5%; 99,7%] em 50 casos, medida contra **rótulos feitos por IA**. A rotulagem humana está em andamento (PR #10 do repositório); até ela entrar, o acerto mede concordância com a IA, não com a verdade.
+6. **GenAI sem juiz independente:** no lote v3, o verificador é um LLM leve e não discrimina; na v4, o revisor dá notas que variam, mas também é uma IA e foi medido em só 22 clientes. A qualidade vem de regras automáticas, leitura humana por amostra e, para o efeito, do E5.
+7. **Segmento "Treina em companhia" depende essencialmente de uma variável.** O uso que o separa do resto é o treino em grupo (mediana de 4 treinos em companhia em 3 meses, contra 0 na base); se essa variável mudar de definição, o segmento muda junto. Por isso o grupo decidiu descrevê-lo como regra declarada (quem treina acompanhado), não como descoberta estatística; a composição do segmento não mudou (decisão 126).
+8. **Robustez do k-means: duas personas são firmes, duas são leitura.** Na análise de robustez (sementes, k e variáveis; PR #9 do repositório), "Em pausa" aparece em todas as versões; "Perdendo o ritmo" só se separa com k a partir de 5. O grupo manteve as 4 personas e passou a descrever "Perdendo o ritmo" como alerta e "Treina em companhia" como regra declarada (decisão 126). O score não usa a persona; ela orienta o tom da mensagem e a leitura dos segmentos.
 
 O domínio do calendário (seção 9) e a deriva de calibração (seção 8) são limitações do modelo e já estão tratadas nessas seções.
 
@@ -241,4 +247,4 @@ Também: AUC no holdout a cada 2 meses (abaixo de 0,653, retreinar [H]); calibra
 
 ## Rastreabilidade
 
-Gerado em 25/11/2026 por `tools/gerar_model_card.py` a partir de 208 chaves de `outputs/results.json` (`validacao` 84; `threshold` 27; `genai_v2` 18; `roi_v2` 14; `desafiante` 11; `canonicos` 8; `experimentos_v2` 8; `politica_v2` 7; `backtest` 6; `base` 5; `drivers` 4; `torneio_risco` 4; `campanha` 3; `extracao_torneio` 3; `treino_final` 3; `genai` 2; `texto` 1). Lista completa em `docs/MODEL_CARD_chaves.json`.
+Gerado em 15/12/2026 por `tools/gerar_model_card.py` a partir de 222 chaves de `outputs/results.json` (`validacao` 84; `threshold` 27; `genai_v2` 19; `roi_v2` 14; `desafiante` 11; `genai_v4` 11; `canonicos` 8; `experimentos_v2` 8; `politica_v2` 7; `backtest` 6; `base` 5; `drivers` 4; `torneio_risco` 4; `campanha` 3; `extracao_torneio` 3; `treino_final` 3; `genai` 2; `perfil_segmentos` 2; `texto` 1). Lista completa em `docs/MODEL_CARD_chaves.json`.

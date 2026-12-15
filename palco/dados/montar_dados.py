@@ -23,7 +23,7 @@ ext = json.loads((AQUI / "externos.json").read_text(encoding="utf-8"))
 
 SECOES = ["clusters", "texto", "treino_final", "base", "churn", "mercado", "campanha", "threshold", "politica_v2", "payoff", "roi_v2", "validacao",
           "clientes", "genai", "genai_v2", "drivers", "canonicos", "qualidade", "extracao_torneio", "torneio_risco", "plano_s10", "experimentos_v2", "desafiante",
-          "backtest", "segmentos"]
+          "backtest", "segmentos", "perfil_segmentos", "genai_v4"]
 PULAR = {"churn.serie_mensal", "churn.serie_por_plano", "churn.serie_por_canal", "validacao.roc", "validacao.trade_off",
          "roi_v2.carteira_agregada", "roi_v2.fluxo_caixa", "churn.did", "backtest.curva_calibracao", "backtest.arena"}
 

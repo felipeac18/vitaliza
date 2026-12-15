@@ -1,5 +1,6 @@
 # Contrato de números da S10 · núcleo de decisão v2 (tarefa 1.1a)
 
+> Versão 6 · 15/12/2026 (v6: `genai_v4`, a redação ao vivo do app de duas abas; `perfil_segmentos`, notebook 22)
 > Versão 5 · 25/11/2026 (v5: números canônicos da revisão final, notebook 21)
 > Versão 4 · 25/11/2026 (v1: 1.1a; v2: 1.1b/1.1c; v3: revisão independente — ciclo de 60 dias, regime mensal, tese, bases de %;
 > v4: bancas de Negócios e Tecnologia — score sem lesão, E5, oferta anual, KPIs, payback do projeto, drivers, precisão canônica) · dono: cientista de dados (1.1a). Gravado por `notebooks/17_politica_v2.py` em
@@ -120,6 +121,12 @@
 | `roi_v2.dimensionamento.*` | saídas/mês e em 60 dias, MRR perdido, saídas evitadas e retidos por ciclo, % do churn devolvido (mesma janela) | n; R$; fração | Deck s1/s5 |
 | `roi_v2.orcamento.*` | uso do R$ 40 mil por mês em regime (reservado, esperado, folga) | R$/mês; fração | Deck s5 |
 | `roi_v2.carteira_agregada` | carteira v2 agregada (bloco × canal extra × acima de t* × plano × canal × mês) | linhas | Excel (fórmulas vivas) |
+| `perfil_segmentos.coorte.*` | pagantes de 30/09 descritos; contas de teste na coorte (0); idade ausente (vazia + datas-padrão 1900-01-01 e 2031-05-12 tratadas como ausentes) | n | Deck s2, Plano p. 1 |
+| `perfil_segmentos.por_segmento.<sid>.*` | perfil por segmento: n, idade mediana, % mulheres, % anual, canal e objetivo mais citados, uso (dias ativos, minutos, treinos), diferenças reais contra o resto (≥ 5 p.p. e p < 0,001; idade ≥ 3 anos; uso ≥ 25%), `quem_curto`, `uso_curto`, `modo` | n; fração; texto | Deck s2, Plano §1 |
+| `perfil_segmentos.por_persona.<persona>.*` | o mesmo, agregado nas 4 personas (Rotina firme, Treina em companhia, Perdendo o ritmo, Em pausa) | n; fração; texto | Plano p. 1 |
+| `perfil_segmentos.faixa_entre_segmentos.*`, `.leitura`, `.nota_lgpd` | faixa de idade mediana e % de mulheres entre os 11 segmentos (iguais à base) e a frase de leitura; idade e gênero só descrevem, nunca são gatilho | anos; fração; texto | Deck s2, Plano p. 1 |
+
+Gerado por `tools/perfil_por_segmento.py` (reprodutível; grava só a chave `perfil_segmentos` em `outputs/results.json` e a cópia em `outputs/results/perfil_segmentos.json`). Não muda segmentação nem k-means; não decide o tratamento das cobranças duplicadas.
 
 ## Convenções fixadas pelas bancas (v4)
 - **Precisão do cupom — uma manchete:** `validacao.precisao_cupom.manchete` = média das três dobras fora do tempo,
@@ -147,6 +154,7 @@
 | `validacao.custo_lgpd_sem_lesao` | ΔAUC de tirar a lesão do score | model card |
 | `drivers.*` | drivers testáveis hoje (Estúdio, Ciclista, Corredor de prova): teste, efeito, IC, veredito, natureza | Plano |
 | `genai_v2.regeracao_gancho` | regeração dirigida pelo guardrail do gancho do segmento | model card, app |
+| `genai_v4.*` | redação v4 do app ao vivo (15/12), medida por `tools/avaliar_redacao_v4.py` numa amostra estratificada de 22 contatados com rodízio de canal: `aprovacao_1a`, `aprovacao_final_llm`, `taxa_template`, `revisar_humano` (frações), `nota_revisor_media`/`_min` (1 a 5), `custo_por_mil_brl`/`_usd`, `custo_total_usd`, `lat_p50_s`/`lat_max_s`, `n_clientes`, `por_canal`, `redator`, `revisor`, `limite`. Compara com `genai_v2` (lote v3 de 30/09, que continua sendo o das 2.580 mensagens pré-geradas); amostra pequena e revisor é IA: compara processos, não substitui leitura humana nem o E5 | Deck tec t1/t6/t7/t8, model card §12 e §14, README |
 | `roi_v2.kpis[*].criterio_meta`, `roi_v2.kpis_regra` | meta = alvo para ESCALAR com critério escrito (em geral ROI do ciclo ≥ 2×), distinta do esperado e do gatilho; inclui o KPI de mensagens que caem no template (pausa o lote) | Deck s5–s6, Plano, app |
 
 ## Números canônicos (v5 · revisão final): `notebooks/21_canonicos.py`
@@ -350,6 +358,13 @@ validacao.custo_lgpd_sem_lesao
 drivers.por_segmento
 drivers.resumo
 genai_v2.regeracao_gancho
+genai_v4.aprovacao_1a
+genai_v4.aprovacao_final_llm
+genai_v4.taxa_template
+genai_v4.nota_revisor_media
+genai_v4.custo_por_mil_brl
+genai_v4.lat_p50_s
+genai_v4.n_clientes
 segmentos.quadrante_canonico
 canonicos.ltv
 canonicos.vies_calibracao

@@ -1,13 +1,14 @@
 """Prompt dinâmico: junta segmento, score e variáveis do cliente com a oferta e os guardrails, e o mostra em blocos coloridos.
 
-O texto enviado à API é o de `mensagens.montar_prompt` (o mesmo do lote), com o `contexto_modelo` ampliado com o score e o
-percentil. As mensagens pré-geradas v2 e a geração ao vivo levam esse mesmo contexto, com o score e o percentil.
+O conteúdo dinâmico é o mesmo do lote (`mensagens.contexto_modelo` + fatos do treino), com o score e o percentil. A geração
+ao vivo usa a redação v4 (`redacao.montar_prompt`: guia de redação e dois rascunhos); a ligação do time segue o roteiro da v3.
 """
 import json
 
 import numpy as np
 
 from vitaliza import mensagens as M
+from vitaliza import redacao as RD
 from vitaliza.componentes import esc
 from vitaliza.formatos import dec, num, pct
 
@@ -40,26 +41,30 @@ def tom_padrao(persona, oferta, versoes):
     return next(iter(M.variantes_compativeis(persona, oferta)))
 
 
-def montar(linha, D, p, fatores, versoes):
-    """Prompt do cliente. `p`: score (o re-score, se a pessoa mexeu nos controles); `fatores`: [(rótulo, direção)] do top-3 vivo.
-    Devolve dict com as mensagens da API, os blocos para a tela e os parâmetros da geração."""
+def montar(linha, D, p, fatores, versoes, canal=None):
+    """Prompt do cliente. `p`: score (o re-score, se a pessoa mexeu nos controles); `fatores`: [(rótulo, direção)] do top-3 vivo;
+    `canal`: o canal escolhido na tela (padrão: o da regra). Devolve as mensagens da API, os blocos para a tela e os parâmetros."""
     plano = M.plano_de(linha)
     oferta = M.normalizar_oferta(linha["oferta"], plano)
-    canal = M.normalizar_canal(linha["canal"])
+    canal_regra = M.normalizar_canal(linha["canal"])
+    canal = M.normalizar_canal(canal) if canal else canal_regra
     persona = linha["persona"]
     tom = tom_padrao(persona, oferta, versoes)
-    fts = M.fatos(linha)
+    v4 = canal != "ligacao_cs"
+    fts = RD.fatos(linha) if v4 else M.fatos(linha)
     ctx = M.contexto_modelo(linha)
     pc, faixa = faixa_de(p, linha["publico"], D)
     ctx["score_60d"] = round(float(p), 3)
     ctx["percentil_no_publico"] = round(pc, 2) if pc is not None else None
     ctx["faixa_risco"] = faixa or ctx.get("faixa_risco")
     ctx["fatores_comportamento_e_momento"] = [{"fator": r, "direcao": d} for r, d in fatores if r] or ctx.get("fatores_comportamento_e_momento", [])
-    msgs = M.montar_prompt(persona, tom, oferta, canal, plano, fts, None, linha["publico"], ctx)
+    msgs = (RD.montar_prompt if v4 else M.montar_prompt)(persona, tom, oferta, canal, plano, fts, None, linha["publico"], ctx)
     u = json.loads(msgs[1]["content"])
     b = M.PERSONAS[persona]
     return {
-        "mensagens": msgs, "tom": tom, "oferta": oferta, "canal": canal, "plano": plano, "persona": persona, "fatos": fts, "ctx": ctx,
+        "mensagens": msgs, "tom": tom, "oferta": oferta, "canal": canal, "canal_regra": canal_regra, "plano": plano, "persona": persona,
+        "fatos": fts, "ctx": ctx, "publico": linha["publico"], "segmento_id": linha.get("segmento"), "gancho": ctx.get("gancho_do_segmento"),
+        "versao": RD.VERSAO if v4 else M.VERSAO_PROMPT,
         "blocos": {
             "segmento": {"persona": persona, "quem_e": b["quem"], "tom_da_persona": b["tom"], "valorizar": b["valorizar"], "evitar": b["evitar"],
                          "variante_de_tom": u["variante_de_tom"], "segmento": ctx.get("segmento_v3"), "gancho_do_segmento": ctx.get("gancho_do_segmento"),
@@ -102,7 +107,7 @@ def html_blocos(pr: dict, taxas_guardrail: dict | None = None) -> str:
                       "placeholder {nome}; sem e-mail, telefone ou link"]
             extra = '<div class="vz-pb-chips">' + "".join(f'<span class="vz-chip">{esc(r)}</span>' for r in regras) + "</div>"
             if taxas_guardrail:
-                extra += f'<div class="vz-pb-nota">{len(taxas_guardrail)} checagens automáticas + verificador de culpa e voz; reprovou duas vezes → template seguro.</div>'
+                extra += f'<div class="vz-pb-nota">Cada rascunho passa pelas checagens automáticas e por um revisor de outra IA; reprovou duas vezes, vai o texto-padrão seguro.</div>'
         partes.append(f'<div class="vz-pb" style="--c:{cor};--i:{i}"><div class="vz-pb-h"><i></i><b>{rot}</b><small>{sub}</small></div>'
                       f'<pre>{conteudo}</pre>{extra}</div>')
     cheio = "\n\n".join(f'[{m["role"].upper()}]\n{m["content"]}' for m in pr["mensagens"])
