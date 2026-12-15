@@ -194,6 +194,26 @@ Sem o data room, os testes que leem dados brutos são pulados e o restante roda 
 | `docs/` | Model card, contrato de números, arquivo da versão anterior |
 | `outputs/` | `results.json` (fonte única de números), figuras e caches |
 
+## Por etapa
+
+O trabalho tem duas entregas. A parcial (semana 5) descreve a base e os segmentos; a final (semana 10) usa essa base para prever, decidir e valorar.
+
+| Etapa | Pergunta | Notebooks | Entregáveis |
+|---|---|---|---|
+| Parcial · preparação | Os dados são confiáveis? | `01_qualidade`, `02_status_por_data` | Relatório de segmentação e mini deck em `reports/s5/` |
+| Parcial · exploração | Quem são os assinantes e por que o churn subiu? | `22_perfil_assinantes`, `03_churn` | idem |
+| Parcial · segmentação | Que grupos de comportamento existem? | `04_clusters`, `23_robustez_kmeans` | idem |
+| Parcial · leitura dos segmentos | Como cada segmento saiu e reagiu à campanha? | `05_campanha`, `06_sinais_texto` | idem |
+| Final · texto e imagem | Texto e imagem melhoram a previsão? | `07` e `09` (extração), `11` (heatmaps) | Model card |
+| Final · previsão | Quem vai sair em 60 dias? | `08`, `10`, `11`, `18`, `19` | Model card, app |
+| Final · decisão e valor | Quem contatar, com o quê, e quanto rende? | `12` a `17`, `20`, `21` | Board Deck, Plano de Intervenção, Excel de ROI, app |
+
+## Como o grupo trabalha
+
+- O plano da entrega final está na issue [#7](https://github.com/felipeac18/vitaliza/issues/7), com uma issue por frente.
+- Cada mudança entra por branch e pull request que referencia a sua issue, com revisão de outro integrante antes do merge.
+- As regras para quem usa assistente de código estão em [`AGENTS.md`](AGENTS.md).
+
 ## Decisões
 
 Cada escolha de método, premissa ou escopo está registrada com motivo em [`decisoes.md`](decisoes.md) ({decs} decisões). As mais recentes tratam da cadência de 60 dias, da tese honesta da v2 (o score soma pouco sobre a regra de estrato), da retirada da lesão do score por LGPD e do desafiante que não entrou.
