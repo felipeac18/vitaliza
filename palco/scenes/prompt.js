@@ -8,7 +8,7 @@
   const VTZ = window.VTZ;
   VTZ.cenasAula.prompt = function (ctx) {
     const passos = VTZ.mkPassos([['dolly', 2400], ['blocos.1', 2400], ['blocos.2', 2400], ['blocos.3', 2600]].concat([...Array(6).keys()].map((k) => ['slots.' + (k + 1), 2400]),
-      [['mensagem.1', 3600], ['mensagem.2', 2200]], [...Array(12).keys()].map((k) => ['guardrails.' + (k + 1), 2400]))), pp = {}; passos.forEach((p) => (pp[p.id] = p));
+      [['mensagem.1', 3600], ['mensagem.2', 2200]], [...Array(12).keys()].map((k) => ['guardrails.' + (k + 1), 2400]), [['regra@5.5', 2400]])), pp = {}; passos.forEach((p) => (pp[p.id] = p));
     const u = VTZ.passos(passos), k = (id, t) => (t < pp[id].ini ? 0 : t >= pp[id].fim ? 1 : u(t, id)), em = (id, t) => t >= pp[id].ini && t < pp[id].fim;
     const N = (c) => VTZ.num(c, '');
     const fx = { seg: N('msg_fio.prompt.segmento'), fase: N('msg_fio.prompt.fase'), risco: N('msg_fio.prompt.faixa_risco'), of: N('msg_fio.prompt.oferta'), canal: N('msg_fio.prompt.canal'), tom: N('msg_fio.prompt.tom'),
@@ -37,10 +37,22 @@
       id: 'prompt', prova: 'A IA só escreve: prompt com travas, mensagem verificada, custo de centavos.', passos, cam: () => ({ alvo: [0, 0, 0], elev: 30, azim: -4, dist: 700, fov: 30 }),
       seek(t) {
         for (const p in ctx.P) ctx.P[p].esconder();
+        // vídeo-resumo 5.5: 'a regra decide oferta e canal, a IA só escreve' = o prompt chega com só oferta e canal já preenchidos (pela regra)
+        const r55 = VTZ.fala && VTZ.fala.cap === '5.5', reg = t >= pp['regra@5.5'].ini, kr = reg ? u(t, 'regra@5.5') : 0;
+        if (reg) {
+          [mail, luzes, mos, tag, selo, lupa, mao, tons].forEach((e) => D.mostra(e, 0, 0)); lig.setAttribute('opacity', 0);
+          D.mostra(pino, VTZ.clamp(kr * 3), 0); pino.style.translate = (1 - VTZ.ease.viagem(VTZ.clamp(kr * 2))) * -300 + 'px 0px';
+          D.mostra(doc, VTZ.clamp(kr * 3 - 0.3), 0); doc.querySelector('.fixo').style.opacity = 0;
+          slots.forEach((e, j) => { const rg = j === 3 || j === 4, ch = rg ? VTZ.clamp(kr * 3 - 1.2 - (j - 3) * 0.4) : 0, v = e.querySelector('.v');
+            e.style.opacity = rg ? Math.max(0.35, ch).toFixed(2) : '0.35'; VTZ.txt(v, ''); v.innerHTML = ch > 0.05 ? VAL[j] + ' <small style="color:#A9B8C4">· regra</small>' : ''; v.style.opacity = ch;
+            e.style.background = ch > 0.5 ? CORES[j] + '22' : 'transparent'; e.querySelector('.cad').style.display = 'none'; e.style.outline = 'none'; });
+          return;
+        }
         const lote = t >= pp['guardrails.6'].ini;
         D.mostra(pino, em('dolly', t) ? u(t, 'dolly') : t < pp['mensagem.1'].ini ? 1 : 0, 0); pino.style.translate = (em('dolly', t) ? (1 - VTZ.ease.viagem(u(t, 'dolly'))) * -300 : 0) + 'px 0px';
         D.mostra(doc, lote ? 0 : k('blocos.1', t) * 2, 0); doc.querySelector('.fixo').style.opacity = k('blocos.2', t);
-        slots.forEach((e, j) => { e.style.opacity = VTZ.clamp(k('blocos.3', t) * 7 - j).toFixed(2); const ch = VTZ.clamp(k('slots.1', t) * 6 - j) * (j < 6 ? 1 : 0) + (j === 6 ? k('slots.2', t) : 0);
+        slots.forEach((e, j) => { const rg = r55 && (j === 3 || j === 4); // no resumo, oferta e canal já vêm da regra desde o 1º trecho
+          e.style.opacity = (rg ? 1 : r55 ? Math.max(0.35, VTZ.clamp(k('blocos.3', t) * 7 - j)) : VTZ.clamp(k('blocos.3', t) * 7 - j)).toFixed(2); const ch = rg ? 1 : VTZ.clamp(k('slots.1', t) * 6 - j) * (j < 6 ? 1 : 0) + (j === 6 ? k('slots.2', t) : 0);
           const v = e.querySelector('.v'); let html = VAL[j]; if (j === 6 && t < pp['slots.3'].ini) html = fx.v0; if (j === 5 && em('slots.5', t) && u(t, 'slots.5') > 0.5) html = 'conquista';
           VTZ.txt(v, ''); v.innerHTML = ch > 0.05 ? html : ''; v.style.opacity = ch; e.style.background = ch > 0.5 ? CORES[j] + '22' : 'transparent';
           e.querySelector('.cad').style.display = (j === 2) && t >= pp['slots.4'].ini ? 'block' : 'none'; if (j === 3) e.style.outline = t >= pp['slots.6'].ini ? '3px solid #FFD25E' : 'none'; });
