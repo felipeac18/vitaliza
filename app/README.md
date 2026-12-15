@@ -17,7 +17,7 @@ para escrever a mensagem de retenção no canal escolhido (e-mail, WhatsApp ou p
 Duas abas:
 | Aba | O que tem |
 |---|---|
-| Capa | o que o app faz, como usar em três passos, a carteira inteira em 3D (um ponto por assinante, cor = decisão, paredes = cortes) e a cadeia dado → modelo → regra → IA → mensagem |
+| Capa | o que o app faz, como usar em três passos, a carteira inteira num gráfico (um quadradinho por assinante, cor = decisão, linhas tracejadas = cortes) e a cadeia dado → modelo → regra → IA → mensagem |
 | Cliente | passo 1: escolher um assinante (três em destaque, busca, filtros, sorteio); passo 2: o resumo (quem é, onde está na carteira, risco, três fatores, decisão); passo 3: canal + **Gerar mensagem ao vivo**, com a mensagem ao lado do prompt montado |
 
 O que saiu do app (validação do modelo, corte do cupom, ROI) está nas apresentações e no model card; a versão anterior, de cinco abas, fica arquivada fora do repositório.
@@ -49,14 +49,14 @@ Sem `app/data/`, os testes do app são pulados. Arquivos: `results_app.json` (re
 ## Arquitetura
 `app.py` só orquestra células marimo (só a aba aberta é calculada; `mo.stop`). Lógica em `vitaliza/`:
 - `dados.py` carga; `formatos.py` pt-BR; `componentes.py` blocos HTML; `custom.css` estilos.
-- `widgets.py` + `js/*.js|css`: painéis **anywidget** (seletor de cliente, seletor de canal, carteira em 3D, botão da capa). O Python manda os dados uma vez e o navegador anima.
-  O 3D é canvas com projeção em perspectiva, sem biblioteca: para de desenhar fora da tela e respeita "reduzir movimento".
+- `widgets.py` + `js/*.js|css`: painéis **anywidget** (seletor de cliente, seletor de canal, gráfico da carteira, botão da capa). O Python manda os dados uma vez e o navegador desenha.
+  O gráfico da carteira é canvas plano, sem biblioteca: desenha uma vez, só redesenha quando algo muda e respeita "reduzir movimento".
 - `prompt.py` monta o prompt dinâmico e o desenha em blocos; `redacao.py` é o pipeline de escrita; `genai.py` aplica os tetos; `risco.py` faz o score ao vivo (LightGBM + Platt).
 - `telas/`: `capa`, `ficha`, `rodape`.
 - `llm.py`, `mensagens.py`, `redacao.py`: cópias geradas de `src/vitaliza/` (não editar aqui; um teste confere que `redacao.py` é igual).
 
 ## Testes
-`PYTHONPATH=src pytest -q tests` (o do app: `tests/test_app_modulos.py`: prompt por segmento, score e canal; geração com API simulada; tetos; telas; painel 3D).
+`PYTHONPATH=src pytest -q tests` (o do app: `tests/test_app_modulos.py`: prompt por segmento, score e canal; geração com API simulada; tetos; telas; gráfico da carteira).
 
 ## Mensagens pré-geradas
 `python tools/pregerar_mensagens_v2.py` gera (com `OPENROUTER_API_KEY`, teto total de R$ 11,00 (US$ 2,00), log em `outputs/custos_genai_v2.jsonl`) as mensagens da política v2 com o

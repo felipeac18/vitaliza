@@ -1,6 +1,6 @@
 """QA visual e funcional do app de duas abas (Capa e Cliente) com Playwright.
 
-Percorre o caminho de um avaliador: capa (girar o 3D) -> "Abrir a ficha de um cliente" -> cliente 1 -> resumo -> canal WhatsApp ->
+Percorre o caminho de um avaliador: capa (gráfico da carteira) -> "Abrir a ficha de um cliente" -> cliente 1 -> resumo -> canal WhatsApp ->
 "Gerar mensagem ao vivo" -> rastro das etapas -> cliente "Fica em silêncio". Mede tempos, confere o que cada passo deve mostrar e acusa
 erro de console ou de célula. Sai com código 1 se algo falhar.
 
@@ -21,7 +21,7 @@ REPO = Path(__file__).resolve().parents[1]
 DECK_APP = REPO / "palco" / "estilo" / "deck" / "tec" / "app"
 ROLA = "() => document.querySelector('.overflow-y-auto') || document.scrollingElement"
 SEM_MENUS = "[data-testid=notebook-actions-dropdown],div.fixed.right-8{display:none!important}"  # menu e sumário flutuante do marimo fora das telas do deck
-ANIMA_MS = 3000  # as entradas dos painéis (3D, farol, barras) terminam em cerca de 3 s
+ANIMA_MS = 3000  # as entradas dos painéis (gráfico, barras) terminam em cerca de 3 s
 
 
 def topo_em(pg, seletor: str, folga: int = 24) -> None:
@@ -32,8 +32,8 @@ def topo_em(pg, seletor: str, folga: int = 24) -> None:
     pg.wait_for_timeout(400)
 
 
-def girar_3d(pg, seletor: str = ".vz3-c") -> None:
-    """Arrasta o painel 3D da esquerda para a direita (o painel gira com o arraste)."""
+def girar_3d(pg, seletor: str = ".vzc-c") -> None:
+    """Passa o mouse pelo gráfico da carteira (a dica mostra a faixa de score e quantos estão nela)."""
     c = pg.locator(seletor).first
     c.scroll_into_view_if_needed()
     bx = c.bounding_box()
@@ -41,9 +41,7 @@ def girar_3d(pg, seletor: str = ".vz3-c") -> None:
         return
     y = bx["y"] + bx["height"] * 0.55
     pg.mouse.move(bx["x"] + bx["width"] * 0.35, y)
-    pg.mouse.down()
     pg.mouse.move(bx["x"] + bx["width"] * 0.62, y - 30, steps=30)
-    pg.mouse.up()
     pg.wait_for_timeout(1200)
 
 
@@ -98,17 +96,17 @@ def main() -> int:
         t0 = time.perf_counter()
         pg.goto(a.url)
         pg.wait_for_selector(".vz-capa", timeout=60000)
-        pg.wait_for_selector(".vz3-c", timeout=30000)
+        pg.wait_for_selector(".vzc-c", timeout=30000)
         tempos["carga (capa pronta)"] = time.perf_counter() - t0
         abas = pg.get_by_role("tab").all_inner_texts()
         confere([x.strip() for x in abas] == ["Capa", "Cliente"], f"abas esperadas: Capa e Cliente; vistas: {abas}")
         pg.wait_for_timeout(ANIMA_MS)
         pg.screenshot(path=str(out / "01_capa_topo.png"))
         girar_3d(pg)
-        pg.locator(".vz3").first.screenshot(path=str(out / "01_capa_3d_girado.png"))
+        pg.locator(".vzc").first.screenshot(path=str(out / "01_capa_carteira.png"))
         inteira(pg, out / "01_capa_inteira.png", a.largura)
         if a.deck:
-            tela_deck(pg, "aba1", ".vz3", 40)
+            tela_deck(pg, "aba1", ".vzc", 40)
             pg.set_viewport_size({"width": a.largura, "height": 900})
 
         # ---- cliente: seletor

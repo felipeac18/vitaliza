@@ -137,7 +137,7 @@ Os arquivos `.html` abrem renderizados nos links abaixo (o GitHub mostraria o c�
 
 | Entregável | Onde | O que é |
 |---|---|---|
-| App preditivo-generativo (Marimo + GenAI) | [Abrir o app]({APP_URL}) (Hugging Face Space `FelipeCordeiro/vitaliza-mod2-mba`; código em [`app/`](app/)) | Duas abas. **Capa:** o que o app faz, como usar, a carteira inteira em 3D e a cadeia dado → modelo → regra → IA → mensagem. **Cliente:** escolher um assinante, ver risco, três fatores e a decisão da regra, escolher o canal e gerar a mensagem ao vivo, ao lado do prompt montado (segmento + score + variáveis) e do rastro das quatro etapas |
+| App preditivo-generativo (Marimo + GenAI) | [Abrir o app]({APP_URL}) (Hugging Face Space `FelipeCordeiro/vitaliza-mod2-mba`; código em [`app/`](app/)) | Duas abas. **Capa:** o que o app faz, como usar, a carteira inteira num gráfico e a cadeia dado → modelo → regra → IA → mensagem. **Cliente:** escolher um assinante, ver risco, três fatores e a decisão da regra, escolher o canal e gerar a mensagem ao vivo, ao lado do prompt montado (segmento + score + variáveis) e do rastro das quatro etapas |
 | Board Deck | [Abrir]({space("Trilha de Negocios/Vitaliza_Board_Deck.html")}) · fonte `palco/saida/Vitaliza_Board_Deck.html` | Apresentação executiva (trilha de Negócios) |
 | Apresentação de Tecnologia | [Abrir]({space("Trilha de Tecnologia/Vitaliza_Apresentacao_Tecnologia.html")}) · fonte `palco/saida/Vitaliza_Apresentacao_Tecnologia.html` | Modelo, validação e GenAI (trilha de Tecnologia) |
 | Plano de Intervenção | [Abrir]({space("Trilha de Negocios/Vitaliza_Plano_de_Intervencao.html")}) · fonte `reports/s10/plano_exec/Plano_de_Intervencao_Vitaliza.html` | Executivo de três páginas: quem recebe o quê, quando e quanto custa |
