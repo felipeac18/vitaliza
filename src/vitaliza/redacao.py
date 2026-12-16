@@ -122,6 +122,8 @@ GANCHO_DIZER = {
     "pausa": ["treino curto", "leve", "no seu ritmo", "nesta semana"],
 }
 MAX_NUMEROS = {"push": 2, "whatsapp": 4, "email": 4}
+# Números que fazem parte do gancho do segmento ("10 km", "4 semanas") não contam no limite: o gancho é obrigatório
+GANCHO_NUMEROS = re.compile(r"\b(?:10\s?km|[46]\s+semanas|3\s+corridas\s+por\s+semana)\b", re.I)
 
 
 def regras_extras(segmento, gancho: str | None, canal: str, oferta: str) -> str:
@@ -134,7 +136,8 @@ def regras_extras(segmento, gancho: str | None, canal: str, oferta: str) -> str:
                       + '". Dizer só "desafio do mês" reprova: o `texto` precisa trazer, de um jeito natural, ao menos uma '
                       + "destas expressões: " + ", ".join(f'"{d}"' for d in dizer) + "."
                       + (" Não use: " + ", ".join(evitar) + "." if evitar else ""))
-    linhas.append(f"- No máximo {MAX_NUMEROS[canal] + (2 if oferta == 'cupom' else 0)} números no `texto`, contando os da oferta.")
+    linhas.append(f"- No máximo {MAX_NUMEROS[canal] + (2 if oferta == 'cupom' else 0)} números no `texto`, contando os da oferta"
+                  " e sem contar os do gancho (\"10 km\", \"4 semanas\").")
     return "\n".join(linhas) + "\n"
 
 
@@ -215,7 +218,7 @@ def checar_estilo(msg: dict, canal: str) -> tuple[dict, list[str]]:
         g["corpo_em_blocos"] = len(texto) >= minimo and texto.count("\n") >= 1
         if not g["corpo_em_blocos"]:
             motivos.append(f"texto curto demais ou num bloco só (mínimo {minimo} caracteres, com quebra de linha)")
-    n_num = len(re.findall(r"\d+(?:[.,]\d+)?", texto))
+    n_num = len(re.findall(r"\d+(?:[.,]\d+)?", GANCHO_NUMEROS.sub(" ", texto)))
     teto = MAX_NUMEROS[canal] + (2 if msg.get("oferta") == "cupom" else 0)
     g["poucos_numeros"] = n_num <= teto
     if not g["poucos_numeros"]:

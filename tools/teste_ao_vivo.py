@@ -70,20 +70,20 @@ def main() -> int:
                     pg.locator(".vzk button", has_text=canal).first.click()
                     pg.wait_for_function("() => { " + DEEP + f" return deep('.vz-c-msg .vz-lbl').some(e => e.textContent.includes({json.dumps(canal)})); }}", timeout=30000)
                     pg.wait_for_timeout(1200)
-                    pg.evaluate("() => { " + DEEP + " deep('.vz-origem, .vz-aviso').forEach(e => e.dataset.velho = '1'); }")
+                    antes = pg.evaluate("() => { " + DEEP + " return deep('.vz-origem, .vz-aviso').map(e => e.textContent).join('|'); }")
                     t0 = time.perf_counter()
                     pg.get_by_role("button", name="Gerar mensagem ao vivo").click()
                     try:
-                        pg.wait_for_function("() => { " + DEEP + " return deep('.vz-origem, .vz-aviso').some(e => !e.dataset.velho && "
-                                             "/Escrita agora|Texto-padrão seguro|Limite de|Teto diário|demonstração|não respondeu/.test(e.textContent)); }",
-                                             timeout=120000)
+                        pg.wait_for_function("antes => { " + DEEP + " const t = deep('.vz-origem, .vz-aviso').map(e => e.textContent).join('|'); "
+                                             "return t !== antes && /Escrita agora|Texto-padrão seguro|Limite de|Teto diário|demonstração|não respondeu/.test(t); }",
+                                             arg=antes, timeout=120000)
                     except Exception as e:  # noqa: BLE001
                         res.append({"cliente": titulo, "canal": canal, "selo": "SEM RESPOSTA: " + str(e)[:80], "ok": False})
                         print(i, canal, rep, "SEM RESPOSTA", flush=True)
                         continue
                     n_sessao[0] += 1
                     pg.wait_for_timeout(800)
-                    origem = pg.locator(".vz-origem:not([data-velho])").first
+                    origem = pg.locator(".vz-origem").first
                     selo = origem.locator("b").inner_text() if origem.count() else pg.locator(".vz-c-msg .vz-aviso").first.inner_text()
                     aviso = origem.locator("span").inner_text() if origem.count() else ""
                     txt = pg.locator(".vz-msgwrap").first.inner_text()[:220].replace("\n", " / ")

@@ -1,0 +1,305 @@
+{
+ "url": "https://felipecordeiro-vitaliza-mod2-mba.hf.space",
+ "quando": "2026-12-15 23:02",
+ "geracoes": 18,
+ "ok": 18,
+ "resultados": [
+  {
+   "cliente": "CLIENTE 1 · TREINA EM COMPANHIA Alto risco, recebe o cupom mensal recém-chegado,",
+   "canal": "E-mail",
+   "rep": 1,
+   "selo": "Escrita agora pela IA",
+   "aviso": "Escrita agora por openai/gpt-6-luna em 10,64 s · custo R$ 0,0211 (US$ 0,00383)",
+   "texto": "Vitaliza <oi@vitaliza.app> · para [NOME CLIENTE] / Seu próximo treino pode ser em dupla / Oi, [NOME CLIENTE]! Você já tem 27 treinos na conta e mantém suas rotas pelos parques. Tem bastante caminho percorrido desde que chego",
+   "rastro": [
+    "1\nRascunhos\n2 rascunhos: A: Conquista ao ar livre e convite em grupo · B: Dar o próximo passo com companhia",
+    "2\nConferência\n2 de 2 passaram em todas as checagens",
+    "3\nRevisor\nA: nota 3,0 · B: nota 3,5",
+    "4\nEntrega\nrascunho B entregue"
+   ],
+   "segundos": 11.8,
+   "ok": true
+  },
+  {
+   "cliente": "CLIENTE 1 · TREINA EM COMPANHIA Alto risco, recebe o cupom mensal recém-chegado,",
+   "canal": "E-mail",
+   "rep": 2,
+   "selo": "Escrita agora pela IA",
+   "aviso": "Escrita agora por openai/gpt-6-luna em 12,22 s · custo R$ 0,0246 (US$ 0,00447)",
+   "texto": "Vitaliza <oi@vitaliza.app> · para [NOME CLIENTE] / Seus treinos semanais podem virar encontro / Oi, [NOME CLIENTE]! Você mantém cerca de 2 treinos por semana e já tem uma conexão no app pra chamar. Treinar em parques, ao ar ",
+   "rastro": [
+    "1\nRascunhos\n2 rascunhos: A: Conquista ao ar livre, com convite à turma · B: Próximo passo construído em companhia",
+    "2\nConferência\n2 de 2 passaram em todas as checagens",
+    "3\nRevisor\nA: nota 3,0 · B: nota 3,25",
+    "4\nEntrega\nrascunho B entregue"
+   ],
+   "segundos": 13.4,
+   "ok": true
+  },
+  {
+   "cliente": "CLIENTE 1 · TREINA EM COMPANHIA Alto risco, recebe o cupom mensal recém-chegado,",
+   "canal": "E-mail",
+   "rep": 3,
+   "selo": "Escrita agora pela IA",
+   "aviso": "Escrita agora por openai/gpt-6-luna em 16,11 s · custo R$ 0,0210 (US$ 0,00382)",
+   "texto": "Vitaliza <oi@vitaliza.app> · para [NOME CLIENTE] / Seus treinos em parques ficam melhores juntos / Oi, [NOME CLIENTE]! Você já completou 27 treinos nos últimos 3 meses e costuma sair pelos parques. Que tal fazer da próxima r",
+   "rastro": [
+    "1\nRascunhos\n2 rascunhos: A: Conquista ao ar livre, com convite para a turma · B: Próximo treino como ponto de encontro da turma",
+    "2\nConferência\n0 de 2 passaram em todas as checagens · a mensagem deve citar só a oferta 'cupom' (citou: ['cupom', 'desafio'])",
+    "3\nRascunhos · 2ª tentativa\n2 rascunhos: A: Conquista ao ar livre, com convite coletivo · B: Transformar treinos em companhia de turma",
+    "4\nConferência · 2ª tentativa\n2 de 2 passaram em todas as checagens",
+    "5\nRevisor · 2ª tentativa\nA2: nota 3,0 · B2: nota 4,0",
+    "6\nEntrega\nrascunho B entregue na 2ª tentativa"
+   ],
+   "segundos": 17.2,
+   "ok": true
+  },
+  {
+   "cliente": "CLIENTE 1 · TREINA EM COMPANHIA Alto risco, recebe o cupom mensal recém-chegado,",
+   "canal": "WhatsApp",
+   "rep": 1,
+   "selo": "Escrita agora pela IA",
+   "aviso": "Escrita agora por openai/gpt-6-luna em 9,05 s · custo R$ 0,0208 (US$ 0,00378)",
+   "texto": "Vitaliza / conta comercial / Oi, [NOME CLIENTE]! Foram 27 treinos nos últimos 3 meses, com parques e ar livre pelo caminho. Que tal chamar a turma para o próximo e fazer dessa rota um encontro? 🌳 /  / Pra seguir treinando junto,",
+   "rastro": [
+    "1\nRascunhos\n2 rascunhos: A: Conquista ao ar livre e convite em grupo · B: Companhia como próximo passo",
+    "2\nConferência\n2 de 2 passaram em todas as checagens",
+    "3\nRevisor\nA: nota 3,25 · B: nota 3,0",
+    "4\nEntrega\nrascunho A entregue"
+   ],
+   "segundos": 10.2,
+   "ok": true
+  },
+  {
+   "cliente": "CLIENTE 1 · TREINA EM COMPANHIA Alto risco, recebe o cupom mensal recém-chegado,",
+   "canal": "WhatsApp",
+   "rep": 2,
+   "selo": "Escrita agora pela IA",
+   "aviso": "Escrita agora por openai/gpt-6-luna em 11,31 s · custo R$ 0,0192 (US$ 0,00350)",
+   "texto": "Vitaliza / conta comercial / Oi, [NOME CLIENTE]! Já são 27 treinos nos últimos 3 meses, muitos deles nos parques. Cada rota conta, e treinar ao ar livre fica ainda mais gostoso quando a turma vai junto. 🌳 /  / Pra seguir nesse r",
+   "rastro": [
+    "1\nRascunhos\n2 rascunhos: A: Conquista ao ar livre com convite coletivo · B: Um próximo treino para aproximar a turma",
+    "2\nConferência\n2 de 2 passaram em todas as checagens",
+    "3\nRevisor\nA: nota 3,25 · B: nota 2,75",
+    "4\nEntrega\nrascunho A entregue"
+   ],
+   "segundos": 12.5,
+   "ok": true
+  },
+  {
+   "cliente": "CLIENTE 1 · TREINA EM COMPANHIA Alto risco, recebe o cupom mensal recém-chegado,",
+   "canal": "WhatsApp",
+   "rep": 3,
+   "selo": "Escrita agora pela IA",
+   "aviso": "Escrita agora por openai/gpt-6-luna em 7,46 s · custo R$ 0,0173 (US$ 0,00315)",
+   "texto": "Vitaliza / conta comercial / Oi, [NOME CLIENTE]! Já são 27 treinos nos últimos 3 meses, com suas rotas pelos parques. Que tal chamar a turma pra completar o próximo treino junto? 🌳 /  / Pra seguir somando bons momentos ao ar liv",
+   "rastro": [
+    "1\nRascunhos\n2 rascunhos: A: Conquista ao ar livre, com convite coletivo · B: Começo de uma turma de treino",
+    "2\nConferência\n2 de 2 passaram em todas as checagens",
+    "3\nRevisor\nA: nota 3,5 · B: nota 3,0",
+    "4\nEntrega\nrascunho A entregue"
+   ],
+   "segundos": 8.6,
+   "ok": true
+  },
+  {
+   "cliente": "CLIENTE 1 · TREINA EM COMPANHIA Alto risco, recebe o cupom mensal recém-chegado,",
+   "canal": "Push",
+   "rep": 1,
+   "selo": "Escrita agora pela IA",
+   "aviso": "Escrita agora por openai/gpt-6-luna em 7,06 s · custo R$ 0,0189 (US$ 0,00344)",
+   "texto": "VITALIZA · agora / [NOME CLIENTE], 27 treinos em 3 meses! Cupom de 30% por 3 meses e bora com a turma 🌳",
+   "rastro": [
+    "1\nRascunhos\n2 rascunhos: A: Conquista ao ar livre e próximo encontro · B: Fazer dos parques um ponto de encontro",
+    "2\nConferência\n2 de 2 passaram em todas as checagens",
+    "3\nRevisor\nA: nota 3,25 · B: nota 2,75",
+    "4\nEntrega\nrascunho A entregue"
+   ],
+   "segundos": 8.2,
+   "ok": true
+  },
+  {
+   "cliente": "CLIENTE 1 · TREINA EM COMPANHIA Alto risco, recebe o cupom mensal recém-chegado,",
+   "canal": "Push",
+   "rep": 2,
+   "selo": "Escrita agora pela IA",
+   "aviso": "Escrita agora por openai/gpt-6-luna em 6,32 s · custo R$ 0,0165 (US$ 0,00301)",
+   "texto": "VITALIZA · agora / [NOME CLIENTE], seus treinos ao ar livre pedem companhia. Bora em grupo com cupom de 30% por 3 meses? 👟",
+   "rastro": [
+    "1\nRascunhos\n2 rascunhos: A: Conquista e convite para a turma · B: Próximo treino em companhia",
+    "2\nConferência\n2 de 2 passaram em todas as checagens",
+    "3\nRevisor\nA: nota 3,25 · B: nota 3,75",
+    "4\nEntrega\nrascunho B entregue"
+   ],
+   "segundos": 7.4,
+   "ok": true
+  },
+  {
+   "cliente": "CLIENTE 1 · TREINA EM COMPANHIA Alto risco, recebe o cupom mensal recém-chegado,",
+   "canal": "Push",
+   "rep": 3,
+   "selo": "Escrita agora pela IA",
+   "aviso": "Escrita agora por openai/gpt-6-luna em 6,1 s · custo R$ 0,0155 (US$ 0,00282)",
+   "texto": "VITALIZA · agora / [NOME CLIENTE], seus 27 treinos pedem mais um em grupo. Use o cupom de 30% por 3 meses ✨",
+   "rastro": [
+    "1\nRascunhos\n2 rascunhos: A: Conquista ao ar livre, com companhia · B: Próximo treino em grupo",
+    "2\nConferência\n2 de 2 passaram em todas as checagens",
+    "3\nRevisor\nA: nota 3,25 · B: nota 3,25",
+    "4\nEntrega\nrascunho B entregue"
+   ],
+   "segundos": 7.2,
+   "ok": true
+  },
+  {
+   "cliente": "CLIENTE 2 · ESTÚDIO Risco baixo, só o desafio rotina firme: um cupom aqui seria ",
+   "canal": "E-mail",
+   "rep": 1,
+   "selo": "Escrita agora pela IA",
+   "aviso": "Escrita agora por openai/gpt-6-luna em 9,71 s · custo R$ 0,0197 (US$ 0,00359)",
+   "texto": "Vitaliza <oi@vitaliza.app> · para [NOME CLIENTE] / 26 treinos: bora subir mais um patamar? / Oi, [NOME CLIENTE]! Foram 26 treinos nos últimos 3 meses, com seus treinos em casa fazendo parte dessa sequência. Esse ritmo já abr",
+   "rastro": [
+    "1\nRascunhos\n2 rascunhos: A: Conquista e novo marco · B: Frequência como próximo passo",
+    "2\nConferência\n2 de 2 passaram em todas as checagens",
+    "3\nRevisor\nA: nota 3,25 · B: nota 2,75",
+    "4\nEntrega\nrascunho A entregue"
+   ],
+   "segundos": 10.8,
+   "ok": true
+  },
+  {
+   "cliente": "CLIENTE 2 · ESTÚDIO Risco baixo, só o desafio rotina firme: um cupom aqui seria ",
+   "canal": "E-mail",
+   "rep": 2,
+   "selo": "Escrita agora pela IA",
+   "aviso": "Escrita agora por openai/gpt-6-luna em 9,44 s · custo R$ 0,0186 (US$ 0,00339)",
+   "texto": "Vitaliza <oi@vitaliza.app> · para [NOME CLIENTE] / 26 treinos: bora subir de patamar? / Oi, [NOME CLIENTE]! Foram 26 treinos nos últimos 3 meses, e seus treinos em casa já fazem parte da sua rotina. Essa sequência tem tudo a",
+   "rastro": [
+    "1\nRascunhos\n2 rascunhos: A: Constância que abre um novo marco · B: Mais frequência em casa, novo objetivo",
+    "2\nConferência\n2 de 2 passaram em todas as checagens",
+    "3\nRevisor\nA: nota 3,25 · B: nota 2,25",
+    "4\nEntrega\nrascunho A entregue"
+   ],
+   "segundos": 10.5,
+   "ok": true
+  },
+  {
+   "cliente": "CLIENTE 2 · ESTÚDIO Risco baixo, só o desafio rotina firme: um cupom aqui seria ",
+   "canal": "E-mail",
+   "rep": 3,
+   "selo": "Escrita agora pela IA",
+   "aviso": "Escrita agora por openai/gpt-6-luna em 8,46 s · custo R$ 0,0136 (US$ 0,00247)",
+   "texto": "Vitaliza <oi@vitaliza.app> · para [NOME CLIENTE] / Seus treinos em casa pedem um novo marco / Oi, [NOME CLIENTE]! Você já soma 359 minutos de treino por mês, com seus treinos acontecendo mais em casa. É uma base firme para m",
+   "rastro": [
+    "1\nRascunhos\n2 rascunhos: A: Constância que abre espaço para avançar · B: Um novo objetivo para sua rotina em casa",
+    "2\nConferência\n1 de 2 passaram em todas as checagens · não use termos que não combinam com o segmento: rota",
+    "3\nRevisor\nB: nota 3,0",
+    "4\nEntrega\nrascunho B entregue"
+   ],
+   "segundos": 9.6,
+   "ok": true
+  },
+  {
+   "cliente": "CLIENTE 2 · ESTÚDIO Risco baixo, só o desafio rotina firme: um cupom aqui seria ",
+   "canal": "WhatsApp",
+   "rep": 1,
+   "selo": "Escrita agora pela IA",
+   "aviso": "Escrita agora por openai/gpt-6-luna em 10,21 s · custo R$ 0,0202 (US$ 0,00367)",
+   "texto": "Vitaliza / conta comercial / Oi, [NOME CLIENTE]! Foram 26 treinos nos últimos 3 meses, com seus treinos em casa fazendo parte da semana. Essa constância já dá base para subir um degrau. 👏 /  / Bora encarar o desafio do mês? Ele ",
+   "rastro": [
+    "1\nRascunhos\n2 rascunhos: A: Constância que pede novo marco · B: Treinos em casa, nova frequência",
+    "2\nConferência\n2 de 2 passaram em todas as checagens",
+    "3\nRevisor\nA: nota 3,5 · B: nota 3,0",
+    "4\nEntrega\nrascunho A entregue"
+   ],
+   "segundos": 11.4,
+   "ok": true
+  },
+  {
+   "cliente": "CLIENTE 2 · ESTÚDIO Risco baixo, só o desafio rotina firme: um cupom aqui seria ",
+   "canal": "WhatsApp",
+   "rep": 2,
+   "selo": "Escrita agora pela IA",
+   "aviso": "Escrita agora por openai/gpt-6-luna em 13,95 s · custo R$ 0,0173 (US$ 0,00315)",
+   "texto": "Vitaliza / conta comercial / Oi, [NOME CLIENTE]! Foram 26 treinos nos últimos 3 meses, e seus treinos em casa já fazem parte da semana. 👏 /  / Bora subir um degrau com o desafio do mês? A série nova em casa traz uma meta de freq",
+   "rastro": [
+    "1\nRascunhos\n2 rascunhos: A: Constância que abre novo marco · B: Próximo passo com frequência semanal",
+    "2\nConferência\n2 de 2 passaram em todas as checagens",
+    "3\nRevisor\nA: nota 3,5 · B: nota 3,0",
+    "4\nEntrega\nrascunho A entregue"
+   ],
+   "segundos": 15.0,
+   "ok": true
+  },
+  {
+   "cliente": "CLIENTE 2 · ESTÚDIO Risco baixo, só o desafio rotina firme: um cupom aqui seria ",
+   "canal": "WhatsApp",
+   "rep": 3,
+   "selo": "Escrita agora pela IA",
+   "aviso": "Escrita agora por openai/gpt-6-luna em 8,03 s · custo R$ 0,0178 (US$ 0,00323)",
+   "texto": "Vitaliza / conta comercial / Oi, [NOME CLIENTE]! Foram 26 treinos nos últimos 3 meses, com seus treinos em casa fazendo parte da rotina. Essa constância já merece um próximo marco. 👏 /  / Bora encarar o desafio do mês? Ele traz ",
+   "rastro": [
+    "1\nRascunhos\n2 rascunhos: A: Constância que pede novo marco · B: Dar novo ritmo à semana",
+    "2\nConferência\n2 de 2 passaram em todas as checagens",
+    "3\nRevisor\nA: nota 3,75 · B: nota 2,75",
+    "4\nEntrega\nrascunho A entregue"
+   ],
+   "segundos": 9.1,
+   "ok": true
+  },
+  {
+   "cliente": "CLIENTE 2 · ESTÚDIO Risco baixo, só o desafio rotina firme: um cupom aqui seria ",
+   "canal": "Push",
+   "rep": 1,
+   "selo": "Escrita agora pela IA",
+   "aviso": "Escrita agora por openai/gpt-6-luna em 5,66 s · custo R$ 0,0179 (US$ 0,00326)",
+   "texto": "VITALIZA · agora / [NOME CLIENTE], seus treinos em casa já fazem parte da semana. Bora encarar o desafio do mês e a série nova? ✨",
+   "rastro": [
+    "1\nRascunhos\n2 rascunhos: A: Conquista e novo marco · B: Constância com frequência semanal",
+    "2\nConferência\n2 de 2 passaram em todas as checagens",
+    "3\nRevisor\nA: nota 3,25 · B: nota 3,5",
+    "4\nEntrega\nrascunho B entregue"
+   ],
+   "segundos": 6.7,
+   "ok": true
+  },
+  {
+   "cliente": "CLIENTE 2 · ESTÚDIO Risco baixo, só o desafio rotina firme: um cupom aqui seria ",
+   "canal": "Push",
+   "rep": 2,
+   "selo": "Escrita agora pela IA",
+   "aviso": "Escrita agora por openai/gpt-6-luna em 6,3 s · custo R$ 0,0108 (US$ 0,00197)",
+   "texto": "VITALIZA · agora / [NOME CLIENTE], 26 treinos em 3 meses! Bora subir o nível com o desafio do mês e a série nova em casa 🎯",
+   "rastro": [
+    "1\nRascunhos\n2 rascunhos: A: Constância que pede novo marco · B: Próximo passo na frequência semanal",
+    "2\nConferência\n1 de 2 passaram em todas as checagens · texto com 123 caracteres; o limite do canal push é 120",
+    "3\nRevisor\nA: nota 3,5",
+    "4\nEntrega\nrascunho A entregue"
+   ],
+   "segundos": 7.4,
+   "ok": true
+  },
+  {
+   "cliente": "CLIENTE 2 · ESTÚDIO Risco baixo, só o desafio rotina firme: um cupom aqui seria ",
+   "canal": "Push",
+   "rep": 3,
+   "selo": "Escrita agora pela IA",
+   "aviso": "Escrita agora por openai/gpt-6-luna em 6,87 s · custo R$ 0,0160 (US$ 0,00291)",
+   "texto": "VITALIZA · agora / [NOME CLIENTE], 26 treinos em 3 meses! Bora subir de nível com o desafio do mês e a série nova em casa 🎯",
+   "rastro": [
+    "1\nRascunhos\n2 rascunhos: A: Conquista e novo marco · B: Frequência com novos treinos",
+    "2\nConferência\n2 de 2 passaram em todas as checagens",
+    "3\nRevisor\nA: nota 3,25 · B: nota 2,5",
+    "4\nEntrega\nrascunho A entregue"
+   ],
+   "segundos": 8.0,
+   "ok": true
+  },
+  {
+   "cliente": "CLIENTE 3 · EM PAUSA Fica em silêncio anual parado: em agosto, qualquer mensagem",
+   "canal": "-",
+   "selo": "fica em silêncio (sem botão)",
+   "ok": true
+  }
+ ],
+ "erros_pagina": []
+}

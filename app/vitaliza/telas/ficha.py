@@ -228,7 +228,7 @@ def painel_mensagem(D, pr, versoes, ao_vivo=None):
                 f'{brl(usd * cambio, 4)} · aperte o botão para a IA escrever uma nova agora</span></div>')
     else:
         d = {**M.template(pr["oferta"], pr["canal"]), "canal": pr["canal"], "oferta": pr["oferta"], "tom": "texto-padrão", "guardrails": {}, "custo_usd": 0.0}
-        topo = ('<div class="vz-origem"><b>Texto-padrão do canal</b><span>ainda não há mensagem escrita para este cliente neste canal · '
+        topo = ('<div class="vz-origem"><b>Modelo do canal, antes da IA</b><span>a IA ainda não escreveu para este cliente neste canal · '
                 'aperte o botão para a IA escrever uma agora</span></div>')
     return topo + f'<div class="vz-msgwrap">{_bolha(d)}</div><div class="vz-chips">{_chips(d)}</div>'
 

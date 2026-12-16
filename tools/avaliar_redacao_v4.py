@@ -48,7 +48,7 @@ def main():
         canal = CANAIS[i % 3]
         pr = ficha.calcular(D, uid, resc, *sl, canal)["pr"]
         g = redacao.gerar(pr["persona"], pr["tom"], pr["oferta"], pr["canal"], pr["plano"], pr["fatos"], "avaliacao_v4", pr.get("publico"), pr["ctx"],
-                          pr.get("segmento_id"), pr.get("gancho"), teto_usd=a.teto, msgs=pr["mensagens"])
+                          pr.get("segmento_id"), pr.get("gancho"), teto_usd=None, msgs=pr["mensagens"])  # o teto desta medição é o `gasto` acima
         gasto += g["custo_usd"]
         tent = max((e.get("tentativa") or 1) for e in g["etapas"]) if g["etapas"] else 1
         nota = (g["mensagem"].get("revisor") or {}).get("media")
