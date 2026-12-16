@@ -6,10 +6,10 @@
     "oferta": "desafio",
     "status": "ok",
     "tentativas": 1,
-    "nota": 4.5,
-    "custo_usd": 0.000861115,
-    "latencia_s": 23.24,
-    "texto": "Oi, {nome}! Foram 36 treinos nos últimos 3 meses, com seus treinos acontecendo principalmente em casa. Essa constância tem a sua cara.\n\nPara dar um novo marco a essa rotina, o desafio do mês propõe uma meta de treinos no seu ritmo e um selo de conquista quando você completar. Dá para encaixar cada passo em casa, do seu jeito.\n\nQue tal começar com dois treinos nesta semana, mesmo que sejam curtos? Bora nessa? 🎯"
+    "nota": 4.0,
+    "custo_usd": 0.000861505,
+    "latencia_s": 13.44,
+    "texto": "Oi, {nome}! Seus treinos em casa fazem parte de uma história de 53 meses com a Vitaliza. E, nos últimos 3 meses, você completou 36 treinos. Cada rota conta, até a que começa por aí.\n\nO desafio do mês traz uma meta pequena: dois treinos nesta semana. Ao completar, você ganha um selo de conquista. Dá para encaixar no seu ritmo, sem mudar a rotina toda.\n\nQue tal separar um momento nesta semana para seu próximo treino em casa? Bora dar esse passo, do seu jeito. ✨"
   },
   {
     "user_id": "u_0f0b5e99",
@@ -18,22 +18,22 @@
     "oferta": "desafio",
     "status": "ok",
     "tentativas": 1,
-    "nota": 3.25,
-    "custo_usd": 0.0008133,
-    "latencia_s": 9.69,
-    "texto": "Oi, {nome}! Você já tem suas rotas ao ar livre e 18 minutos de treino por mês como ponto de partida. 🚴\n\nNo desafio do mês, a meta é sua: complete os treinos no seu ritmo e ganhe um selo de conquista. Um pedal, uma corrida ou uma caminhada de 15 minutos pode ser um começo leve nesta semana.\n\nSeus amigos seguem por perto no app. Quando quiser, escolha uma rota e entre no desafio. ✨"
+    "nota": 4.0,
+    "custo_usd": 0.00079342,
+    "latencia_s": 3.93,
+    "texto": "Oi, {nome}! Sua rota ao ar livre combina com um recomeço leve: uma corrida, caminhada ou pedal de 10 a 15 minutos. 👟\n\nO desafio do mês traz uma meta de treinos e um selo de conquista ao completar. É um próximo passo que cabe no seu ritmo, com a Vitaliza por perto.\n\nQue tal escolher uma rota e começar nesta semana?"
   },
   {
     "user_id": "u_15d8e95f",
     "segmento": "Corredor de 10 km",
     "canal": "push",
     "oferta": "desafio",
-    "status": "revisar",
-    "tentativas": 2,
-    "nota": 2.25,
-    "custo_usd": 0.00082784,
-    "latencia_s": 6.14,
-    "texto": "{nome}, 15 dias ativos por mês! Bora ao desafio do mês e buscar seu melhor tempo nos 10 km 🏃"
+    "status": "ok",
+    "tentativas": 1,
+    "nota": 4.75,
+    "custo_usd": 0.00053682,
+    "latencia_s": 3.12,
+    "texto": "{nome}, seus treinos nos parques seguem firmes! Bora encarar 4 semanas pra baixar o tempo nos 10 km? 🏃"
   },
   {
     "user_id": "u_1e0e6e8b",
@@ -41,11 +41,11 @@
     "canal": "email",
     "oferta": "desafio",
     "status": "ok",
-    "tentativas": 2,
+    "tentativas": 1,
     "nota": 4.5,
-    "custo_usd": 0.0010484700000000001,
-    "latencia_s": 15.57,
-    "texto": "Oi, {nome}! Foram 27 treinos nos últimos 3 meses, e seus treinos em casa já fazem parte da rotina. Essa constância merece um próximo marco.\n\nO desafio do mês combina com esse momento: uma meta de treinos para completar no seu ritmo e um selo de conquista no fim. É um novo ciclo de força, pensado para seis semanas de movimento.\n\nQue tal escolher sua primeira meta e começar nesta semana? Bora nessa! 🎯"
+    "custo_usd": 0.000838235,
+    "latencia_s": 4.58,
+    "texto": "Oi, {nome}! Foram 27 treinos nos últimos 3 meses. E seus treinos em casa já fazem parte da rotina. Essa constância é toda sua.\n\nAgora, que tal levar esse ritmo para o desafio do mês? É um novo ciclo de treinos de força de 6 semanas, com uma meta e um selo de conquista ao completar.\n\nBora dar esse próximo passo ainda nesta semana, no seu ritmo? 🎯"
   },
   {
     "user_id": "u_23c9037e",
@@ -54,10 +54,10 @@
     "oferta": "desafio",
     "status": "ok",
     "tentativas": 1,
-    "nota": 4.75,
-    "custo_usd": 0.000844275,
-    "latencia_s": 14.03,
-    "texto": "Oi, {nome}! Foram 23 treinos nos últimos 3 meses, muitos ao ar livre. Cada corrida, caminhada ou pedal conta, e sua rotina já tem um caminho bem seu. 🌳\n\nO desafio do mês combina com esse jeito de treinar: uma meta de treinos no seu ritmo, com selo de conquista ao completar.\n\nQue tal encaixar dois treinos curtos nesta semana? Pode ser até 15 minutos em cada um. Bora começar pela rota que você curte?"
+    "nota": 5.0,
+    "custo_usd": 0.000841415,
+    "latencia_s": 4.08,
+    "texto": "Oi, {nome}! Você já mantém cerca de 7 horas de treino por mês, com corrida, caminhada ou pedal ao ar livre. Tem muita rota sua nessa história. 🌳\n\nNo desafio do mês, a meta é simples: dois treinos nesta semana. É um próximo passo que cabe na sua rotina, e o selo de conquista chega quando você completar.\n\nBora escolher um percurso conhecido para um treino de 20 minutos e deixar o outro para o momento que funcionar melhor?"
   },
   {
     "user_id": "u_2779022a",
@@ -66,10 +66,10 @@
     "oferta": "desafio",
     "status": "ok",
     "tentativas": 1,
-    "nota": 4.0,
-    "custo_usd": 0.000716525,
-    "latencia_s": 4.08,
-    "texto": "{nome}, 15 meses de Vitaliza e amigos por perto. Bora ao desafio do mês juntos? ✨"
+    "nota": 3.75,
+    "custo_usd": 0.0007286749999999999,
+    "latencia_s": 3.19,
+    "texto": "{nome}, 15 meses de Vitaliza! Chama alguém pro desafio do mês em dupla ✨"
   },
   {
     "user_id": "u_283874b2",
@@ -79,9 +79,9 @@
     "status": "ok",
     "tentativas": 1,
     "nota": 4.25,
-    "custo_usd": 0.00084899,
-    "latencia_s": 6.25,
-    "texto": "Oi, {nome}! Seus treinos em casa já fazem parte da rotina, e você tem uma turma conectada no app para dividir os próximos passos. São 42 meses de Vitaliza construídos no seu ritmo. 🌟\n\nO desafio do mês é uma meta nova para completar com alguém da turma, com um selo de conquista no fim. Um jeito de colocar um objetivo em comum no próximo treino.\n\nQue tal convidar alguém para entrar no desafio com você nesta semana?"
+    "custo_usd": 0.0010863000000000001,
+    "latencia_s": 4.78,
+    "texto": "Oi, {nome}! Já são 42 meses de Vitaliza e 4 treinos em companhia nos últimos 3 meses. Tem história de treino compartilhada por aqui, e ela pode ganhar um próximo capítulo.\n\nO desafio do mês traz uma meta de treinos em dupla ou em grupo, com selo de conquista ao completar. É um jeito novo de reunir a turma em torno do que vocês já curtem fazer juntos.\n\nQue tal convidar alguém para entrar no desafio com você nesta semana? ✨"
   },
   {
     "user_id": "u_35618a6c",
@@ -89,11 +89,11 @@
     "canal": "whatsapp",
     "oferta": "desafio",
     "status": "ok",
-    "tentativas": 2,
-    "nota": 4.75,
-    "custo_usd": 0.00055522,
-    "latencia_s": 26.71,
-    "texto": "Oi, {nome}! Foram 18 treinos nos últimos 3 meses, com seus parques como cenário. Essa constância já tem história. 👏\n\nO desafio do mês combina com esse ritmo: uma meta de treinos e um selo de conquista quando completar. Dá pra levar seus treinos ao ar livre para um novo marco, no seu tempo.\n\nQue tal escolher uma rota no parque e começar nesta semana? Bora completar essa meta! 🎯"
+    "tentativas": 1,
+    "nota": 4.25,
+    "custo_usd": 0.0008617049999999999,
+    "latencia_s": 4.06,
+    "texto": "Oi, {nome}! Foram 18 treinos nos últimos 3 meses, muitos nos parques e ao ar livre. Essa sequência tem tudo a ver com o próximo marco: o desafio do mês, com uma meta de constância de 3 corridas por semana durante um mês e selo ao completar. 🌳\n\nBora levar seus treinos para essa nova sequência? O desafio cabe no seu ritmo, e cada corrida conta.\n\nEntre no app e comece nesta semana. 🎯"
   },
   {
     "user_id": "u_3a6899c6",
@@ -101,11 +101,11 @@
     "canal": "push",
     "oferta": "desafio",
     "status": "ok",
-    "tentativas": 2,
-    "nota": 4.75,
-    "custo_usd": 0.00079207,
-    "latencia_s": 18.15,
-    "texto": "{nome}, 9 horas de treino nos parques! Bora pro desafio do mês na sua rota? 🚴"
+    "tentativas": 1,
+    "nota": 4.25,
+    "custo_usd": 0.000689715,
+    "latencia_s": 3.59,
+    "texto": "{nome}, seus treinos ao ar livre pedem uma nova rota: bora ao desafio do mês de km? 🚴"
   },
   {
     "user_id": "u_45aa9098",
@@ -114,10 +114,10 @@
     "oferta": "desafio",
     "status": "ok",
     "tentativas": 1,
-    "nota": 4.0,
-    "custo_usd": 0.00087899,
-    "latencia_s": 5.41,
-    "texto": "Oi, {nome}! Seus treinos já passam pelo ar livre, e você tem 5 meses de Vitaliza nessa história. Até um treino curto pode virar um marco seu, sem pressa e do seu jeito.\n\nO desafio do mês traz uma meta de treinos e um selo de conquista ao completar. Ele combina com um recomeço simples: que tal separar 12 minutos para sua próxima corrida, caminhada ou pedal?\n\nA porta fica aberta para quando você quiser. Bora começar nesta semana? 🎯"
+    "nota": 4.25,
+    "custo_usd": 0.0010708,
+    "latencia_s": 4.47,
+    "texto": "Oi, {nome}! Seu caminho ao ar livre já faz parte da sua história com a Vitaliza. São cinco meses por aqui, e essa rota pode ser o cenário de um novo começo leve.\n\nNo desafio do mês, você escolhe uma meta de treinos e ganha um selo de conquista ao completar. Vale começar com 10 minutos, no seu ritmo, sem precisar planejar além do próximo passo.\n\nQue tal dar esse primeiro passo nesta semana? Bora fazer a sua rota contar. 👟"
   },
   {
     "user_id": "u_77d90eeb",
@@ -127,9 +127,9 @@
     "status": "ok",
     "tentativas": 1,
     "nota": 4.0,
-    "custo_usd": 0.0007479400000000001,
-    "latencia_s": 17.52,
-    "texto": "Oi, {nome}! Seus treinos em casa já somam umas 12 horas por mês. Com 50 treinos nos últimos 3 meses, você construiu uma rotina firme. ✨\n\nAgora, o desafio do mês pode ser o próximo marco: uma meta de treinos para seguir no seu ritmo e um selo de conquista ao completar.\n\nBora encaixar o desafio na sua semana e seguir avançando?"
+    "custo_usd": 0.00080824,
+    "latencia_s": 4.09,
+    "texto": "Oi, {nome}! Seus treinos em casa já fazem parte da semana: são cerca de 4 treinos por semana. É uma rotina que merece um próximo desafio. ⭐\n\nNo desafio do mês, você encontra uma série nova de treinos em casa e uma meta de frequência semanal. Ao completar, ganha um selo de conquista.\n\nQue tal escolher seus primeiros treinos e começar no seu ritmo?"
   },
   {
     "user_id": "u_a26b19ae",
@@ -137,11 +137,11 @@
     "canal": "push",
     "oferta": "desafio",
     "status": "ok",
-    "tentativas": 2,
+    "tentativas": 1,
     "nota": 4.0,
-    "custo_usd": 0.000815385,
-    "latencia_s": 15.71,
-    "texto": "{nome}, seus treinos ao ar livre pedem progressão por semana no desafio do mês 🌳"
+    "custo_usd": 0.000713425,
+    "latencia_s": 3.57,
+    "texto": "{nome}, seus treinos ao ar livre já somam 68 em 3 meses. Partiu desafio do mês com longão guiado? 🏃"
   },
   {
     "user_id": "u_a46641e4",
@@ -149,11 +149,11 @@
     "canal": "email",
     "oferta": "desafio",
     "status": "ok",
-    "tentativas": 2,
-    "nota": 4.25,
-    "custo_usd": 0.0010666450000000002,
-    "latencia_s": 8.63,
-    "texto": "Oi, {nome}! Você manteve seus treinos ao ar livre e chegou a 13 treinos nos últimos 3 meses. Agora, a próxima meta pode marcar um novo ciclo depois da prova.\n\nO desafio do mês propõe uma meta de treinos para completar no seu ritmo, com um selo de conquista ao fechar. É um jeito simples de seguir em movimento enquanto se recupera da prova, sem transformar a rotina em cobrança.\n\nBora dar o primeiro passo nesta semana e escolher sua meta no app? 🏅"
+    "tentativas": 1,
+    "nota": 4.75,
+    "custo_usd": 0.0008975750000000001,
+    "latencia_s": 4.74,
+    "texto": "Oi, {nome}! Foram 13 treinos ao ar livre nos últimos 3 meses. Sua corrida, caminhada ou pedal já tem lugar na rotina, e cada rota conta.\n\nO desafio do mês combina com esse ritmo: uma meta de treinos para completar no seu tempo e ganhar um selo de conquista. É um jeito de seguir para a próxima meta depois da prova, sem perder o prazer de cada percurso.\n\nQue tal escolher uma rota ao ar livre para dar o próximo passo nesta semana? Bora completar o desafio no seu ritmo. 🎯"
   },
   {
     "user_id": "u_a575668c",
@@ -163,9 +163,9 @@
     "status": "ok",
     "tentativas": 1,
     "nota": 4.5,
-    "custo_usd": 0.0008284,
-    "latencia_s": 10.11,
-    "texto": "Oi, {nome}! Foram 43 treinos nos últimos 3 meses, muitos ao ar livre. Sua constância já faz parte da semana. 👏\n\nO desafio do mês combina com esse ritmo: uma meta de treinos para cumprir no seu passo e um selo de conquista quando completar.\n\nQue tal incluir o desafio na sua próxima corrida, caminhada ou pedal? Bora seguir somando rotas e chegar ao próximo marco! 🎯"
+    "custo_usd": 0.0008248299999999999,
+    "latencia_s": 4.07,
+    "texto": "Oi, {nome}! Foram 43 treinos nos últimos 3 meses, com cerca de 3 por semana. Sua constância já tem lugar na rotina. 👏\n\nO desafio do mês combina com esse ritmo: são 3 corridas por semana durante um mês, com um selo de conquista ao completar.\n\nQue tal fazer da sua próxima corrida ao ar livre o começo dessa sequência? Bora no seu ritmo! 🏃"
   },
   {
     "user_id": "u_acda52f3",
@@ -174,10 +174,10 @@
     "oferta": "desafio",
     "status": "ok",
     "tentativas": 1,
-    "nota": 4.25,
-    "custo_usd": 0.00051915,
-    "latencia_s": 4.1,
-    "texto": "{nome}, seus treinos em casa já somam 35 em 3 meses. Bora ao desafio do mês? 🏅"
+    "nota": 4.0,
+    "custo_usd": 0.0009498,
+    "latencia_s": 3.07,
+    "texto": "{nome}, seus treinos em casa já somam 3 por semana. Bora ao desafio do mês e à série nova? 🎯"
   },
   {
     "user_id": "u_b0cab667",
@@ -185,11 +185,11 @@
     "canal": "email",
     "oferta": "desafio",
     "status": "ok",
-    "tentativas": 2,
+    "tentativas": 1,
     "nota": 4.25,
-    "custo_usd": 0.00107912,
-    "latencia_s": 17.28,
-    "texto": "Oi, {nome}! Foram 46 treinos nos últimos 3 meses, com a rotina seguindo firme. Seus treinos ao ar livre já fazem parte desse caminho, e a próxima meta pode ser o passo seguinte.\n\nO desafio do mês combina com esse próximo ciclo: uma meta de treinos para cumprir no seu ritmo e um selo de conquista ao completar. É um jeito de levar a constância que você construiu para além da prova.\n\nQue tal começar o desafio nesta semana e escolher sua próxima meta? 🎯"
+    "custo_usd": 0.00089095,
+    "latencia_s": 4.48,
+    "texto": "Oi, {nome}! Foram 46 treinos nos últimos 3 meses, muitos deles nos parques. Sua rotina já tem um ritmo próprio, e cada rota conta.\n\nO desafio do mês combina com esse passo firme: uma meta de treinos para completar no seu ritmo e ganhar um selo de conquista. É um jeito de levar essa constância para o próximo ciclo e mirar a próxima meta depois da prova.\n\nQue tal escolher uma rota no parque nesta semana e dar o primeiro passo? 🎯"
   },
   {
     "user_id": "u_b21ee609",
@@ -197,11 +197,11 @@
     "canal": "whatsapp",
     "oferta": "desafio",
     "status": "ok",
-    "tentativas": 2,
-    "nota": 4.75,
-    "custo_usd": 0.0007861350000000001,
-    "latencia_s": 15.85,
-    "texto": "Oi, {nome}! Você já soma 40 meses de Vitaliza e cerca de 3 treinos por semana. Essa rotina firme combina com um desafio novo, sem deixar de lado seus pedais, corridas e caminhadas ao ar livre. 🚴\n\nO desafio do mês propõe uma meta de treinos por 4 semanas e um selo de conquista ao completar. Pode ser seu próximo passo para baixar seu tempo nos 10 km, treinando no seu ritmo.\n\nBora escolher uma rota para começar nesta semana? ✨"
+    "tentativas": 1,
+    "nota": 4.0,
+    "custo_usd": 0.000846695,
+    "latencia_s": 9.51,
+    "texto": "Oi, {nome}! Já são 40 meses de Vitaliza e 8 amigos conectados por aqui. Sua rotina de treinos tem história e pode ganhar um novo marco. ✨\n\nNo desafio do mês, a proposta é encarar 4 semanas para baixar o tempo dos 10 km. Você cumpre uma meta de treinos no seu ritmo e ganha um selo de conquista ao completar.\n\nQue tal chamar a turma para acompanhar seu próximo passo nesta semana?"
   },
   {
     "user_id": "u_b9e211a1",
@@ -209,11 +209,11 @@
     "canal": "push",
     "oferta": "desafio",
     "status": "ok",
-    "tentativas": 2,
-    "nota": 4.25,
-    "custo_usd": 0.000781295,
-    "latencia_s": 5.27,
-    "texto": "{nome}, seus treinos nos parques pedem o desafio do mês: dias seguidos 🌳"
+    "tentativas": 1,
+    "nota": 4.0,
+    "custo_usd": 0.000688435,
+    "latencia_s": 3.5,
+    "texto": "{nome}, seus treinos nos parques combinam com o desafio do mês: bora somar passos? 👟"
   },
   {
     "user_id": "u_d6d6d32e",
@@ -222,10 +222,10 @@
     "oferta": "desafio",
     "status": "ok",
     "tentativas": 1,
-    "nota": 4.0,
-    "custo_usd": 0.000882865,
-    "latencia_s": 9.71,
-    "texto": "Oi, {nome}! Você mantém seus treinos ao ar livre com regularidade: foram 34 treinos nos últimos 3 meses. Dá para levar essa rotina conhecida a um próximo marco.\n\nO desafio do mês propõe uma meta de treinos e um selo de conquista ao completar. Um jeito de dar um novo destino às suas rotas de corrida, caminhada e pedal.\n\nBora escolher uma rota para começar o desafio nesta semana? 🚴"
+    "nota": 4.5,
+    "custo_usd": 0.0008705550000000001,
+    "latencia_s": 4.51,
+    "texto": "Oi, {nome}! Seus treinos ao ar livre já fazem parte da semana: são cerca de 3 treinos por semana. Tem muita constância nessa rotina, e ela merece um próximo marco à altura.\n\nNo desafio do mês, a meta de treinos vem com foco em km e rotas do fim de semana. Ao completar, você conquista um selo no app.\n\nBora escolher um pedal ou uma rota para entrar no desafio nesta semana? Cada caminho conta, e a Vitaliza vai junto. 🚴"
   },
   {
     "user_id": "u_d751b5b1",
@@ -234,10 +234,10 @@
     "oferta": "desafio",
     "status": "ok",
     "tentativas": 1,
-    "nota": 4.5,
-    "custo_usd": 0.0006018999999999999,
-    "latencia_s": 7.1,
-    "texto": "Oi, {nome}! Seus treinos já fazem parte da semana: são cerca de 3 por semana e umas 10 horas de movimento por mês. 👟\n\nQue tal transformar essa rotina em um novo marco? O desafio do mês traz uma meta de treinos pra completar no seu ritmo e um selo de conquista no final.\n\nEscolha sua próxima rota ao ar livre nesta semana e bora começar. ✨"
+    "nota": 4.25,
+    "custo_usd": 0.001043925,
+    "latencia_s": 4.47,
+    "texto": "Oi, {nome}! Seus treinos ao ar livre já somam cerca de 10 horas por mês. É uma rotina que abre espaço para mirar um passo além. 🌳\n\nNo desafio do mês, você encontra uma meta de volume, progressão por semana e longão guiado. Ao completar, tem selo de conquista para marcar esse próximo capítulo.\n\nBora dar o primeiro passo nesta semana, no seu ritmo? 🏃"
   },
   {
     "user_id": "u_ea30b1e8",
@@ -245,11 +245,11 @@
     "canal": "push",
     "oferta": "desafio",
     "status": "ok",
-    "tentativas": 2,
-    "nota": 3.25,
-    "custo_usd": 0.0008260349999999999,
-    "latencia_s": 9.46,
-    "texto": "{nome}, 27 treinos em 3 meses! Dê o próximo passo no desafio do mês 🏃"
+    "tentativas": 1,
+    "nota": 3.5,
+    "custo_usd": 0.000701435,
+    "latencia_s": 3.36,
+    "texto": "{nome}, 8 dias ativos por mês! Leve suas caminhadas ao desafio do mês 🏃"
   },
   {
     "user_id": "u_f58be1f6",
@@ -257,10 +257,10 @@
     "canal": "email",
     "oferta": "desafio",
     "status": "ok",
-    "tentativas": 2,
+    "tentativas": 1,
     "nota": 4.25,
-    "custo_usd": 0.00103724,
-    "latencia_s": 15.18,
-    "texto": "Oi, {nome}! Foram 14 treinos nos últimos 3 meses, e seus treinos em casa já fazem parte da rotina. Essa constância é um ótimo ponto de partida.\n\nO desafio do mês combina com esse momento: uma meta de treinos para completar no seu ritmo e ganhar um selo de conquista. É um novo ciclo de força de 6 semanas, com espaço para subir um degrau.\n\nQue tal escolher sua primeira meta ainda nesta semana? Bora seguir somando cada rota, em casa ou por aí. 🎯"
+    "custo_usd": 0.000849985,
+    "latencia_s": 5.27,
+    "texto": "Oi, {nome}! Seus treinos em casa já fazem parte da semana: foram 14 nos últimos 3 meses. É uma sequência construída no seu ritmo, treino a treino.\n\nO desafio do mês propõe uma meta de treinos e traz um selo de conquista ao completar. O novo ciclo de força de 6 semanas combina com essa rotina e abre espaço para um próximo marco.\n\nBora dar o primeiro passo nesta semana? A gente acompanha você em cada treino. 💪"
   }
 ]

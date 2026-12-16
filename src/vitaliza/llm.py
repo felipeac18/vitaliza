@@ -25,6 +25,7 @@ MODELOS = {
     "gpt": "openai/gpt-6-luna",
     "gemini": "google/gemini-3.1-flash-lite",
     "haiku": "anthropic/claude-haiku-5.5",
+    "terra": "openai/gpt-6.1-terra",
 }
 CHAVE_POR_MODELO = {"jev": "TYPESAFE_API_KEY"}
 # Privacidade (obrigatório em toda chamada): zero retenção, sem treino com os dados, sem fallback para provedor sem ZDR

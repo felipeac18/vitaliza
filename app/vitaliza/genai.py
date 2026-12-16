@@ -70,6 +70,6 @@ def gerar(pr: dict, linha, n_sessao: int) -> dict:
     if r["status"] == "erro":
         return {"status": "erro", "aviso": "A API não respondeu no formato pedido. A mensagem abaixo é o texto-padrão seguro.", **base}
     if r["status"] == "template":
-        return {"status": "template", "aviso": f"Os rascunhos foram reprovados duas vezes na conferência: vai o texto-padrão seguro · custo {custo}", **base}
+        return {"status": "template", "aviso": f"Os rascunhos foram reprovados três vezes na conferência: vai o texto-padrão seguro · custo {custo}", **base}
     extra = " · marcada para revisão humana" if r["revisar_humano"] else ""
     return {"status": r["status"], "aviso": f'Escrita agora por {r["modelo"]} em {str(r["latencia_s"]).replace(".", ",")} s · custo {custo}{extra}', **base}

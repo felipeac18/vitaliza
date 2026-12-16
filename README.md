@@ -63,8 +63,8 @@ Todos de `outputs/results.json`, a fonte única de cada número dos entregáveis
 | Payback do projeto | **mês 8**, já com a implantação (R$ 26,4 mil) e a equipe. Pessimista: não se paga em 12 meses (−R$ 56,6 mil) nem em 36 | `roi_v2.payback_projeto` |
 | Custo por cliente retido (caixa) | **R$ 25**, contra CAC de R$ 118 | `roi_v2.ciclo` |
 | Chance de lucro positivo | **91%** com a incerteza das hipóteses [H] integrada. Só a incerteza do uplift (segunda leitura): 99,99% | `roi_v2.bootstrap` |
-| Custo de IA | **R$ 4,54 por mil mensagens** ao vivo, na redação v4 do app; R$ 2,42 no lote pré-gerado (v3) | `genai_v4.custo_por_mil_brl`, `genai_v2.custo_por_mil_brl` |
-| Redação v4 (app ao vivo) contra o lote v3 | aprovação de 1ª 50% (v3: 77%); final 100% (v3: 83%); texto-padrão 0% (v3: 17%); nota do revisor 4,15 de 5; em 22 clientes, com revisor que também é IA | `genai_v4`, `genai_v2` |
+| Custo de IA | **R$ 4,60 por mil mensagens** ao vivo, na redação v4 do app; R$ 2,42 no lote pré-gerado (v3) | `genai_v4.custo_por_mil_brl`, `genai_v2.custo_por_mil_brl` |
+| Redação v4 (app ao vivo) contra o lote v3 | aprovação de 1ª 100% (v3: 77%); final 100% (v3: 83%); texto-padrão 0% (v3: 17%); nota do revisor 4,23 de 5; em 22 clientes, com revisor que também é IA | `genai_v4`, `genai_v2` |
 
 ## Como reproduzir
 
@@ -122,18 +122,18 @@ O trabalho tem duas entregas. A parcial (semana 5) descreve a base e os segmento
 
 ## Decisões
 
-Cada escolha de método, premissa ou escopo está registrada com motivo em [`decisoes.md`](decisoes.md) (133 decisões). As mais recentes tratam da cadência de 60 dias, da tese honesta da v2 (o score soma pouco sobre a regra de estrato), da retirada da lesão do score por LGPD e do desafiante que não entrou.
+Cada escolha de método, premissa ou escopo está registrada com motivo em [`decisoes.md`](decisoes.md) (135 decisões). As mais recentes tratam da cadência de 60 dias, da tese honesta da v2 (o score soma pouco sobre a regra de estrato), da retirada da lesão do score por LGPD e do desafiante que não entrou.
 
 ## Privacidade, LGPD e uso de IA
 
 - **Saúde fora do score e do texto.** O dado de lesão foi retirado do modelo (LGPD, art. 11) e os guardrails impedem qualquer menção a saúde, score ou risco na mensagem. Sexo e idade não decidem nada.
 - **Sem decisão adversa.** O score nunca define preço, crédito ou elegibilidade; cupom só por opt-in.
 - **Dados.** O repositório não tem dados brutos. As fichas enviadas a LLMs são tipadas e sem identificadores; as chamadas exigem retenção zero e nenhum treino com os dados (`PROVEDOR_ZDR` em `src/vitaliza/llm.py`).
-- **Uso de IA.** LightGBM prevê o risco; um LLM (openai/gpt-6-luna) escreve as mensagens. No app (redação v4, `src/vitaliza/redacao.py`), ele escreve dois rascunhos, regras automáticas conferem marca, oferta, números, canal, estilo e gancho do segmento, e um revisor de outra família (google/gemini-3.1-flash-lite) dá nota e veta culpa ou dado sensível; se nada passa, vai o texto-padrão seguro. O lote pré-gerado (v3) passou por 19 checagens (17 determinísticas e 2 do verificador). Revisão humana por amostra continua recomendada. O data room não traz nomes: as mensagens mostram [NOME CLIENTE] no lugar do primeiro nome. A extração do onboarding por regex é medida contra rótulos feitos por IA; o protocolo de rotulagem por pessoas está no repositório e roda antes do piloto. Assistentes de código ajudaram a escrever e revisar este repositório; as decisões e a conferência dos números são do grupo.
+- **Uso de IA.** LightGBM prevê o risco; um LLM (openai/gpt-6-luna) escreve as mensagens. No app (redação v4, `src/vitaliza/redacao.py`), ele escreve dois rascunhos, regras automáticas conferem marca, oferta, números, canal, estilo e gancho do segmento, e um revisor de outra família (google/gemini-3.1-flash-lite) dá nota e veta culpa ou dado sensível; se nada passa, vai o texto-padrão seguro. O lote pré-gerado (v3) passou por 19 checagens (17 determinísticas e 2 do verificador). Revisão humana por amostra continua recomendada. O data room não traz nomes: as mensagens mostram [NOME CLIENTE] no lugar do primeiro nome. A extração do onboarding por regex é medida contra um gabarito gerado com apoio de IA, conduzido, revisado e aprovado por Felipe Cordeiro em nome do grupo (decisão 134); o protocolo para uma rotulagem independente por várias pessoas está no repositório e fica como reforço para o piloto. Assistentes de código ajudaram a escrever e revisar este repositório; as decisões e a conferência dos números são do grupo.
 
 ## Revisão e aprovação
 
-A entrega final foi revisada e aprovada por Felipe Cordeiro, em nome do Grupo 12, em 15/12/2026: [`APROVACAO.md`](APROVACAO.md). As decisões do grupo fechadas na revisão são as de número 126 a 133 do [`decisoes.md`](decisoes.md).
+A entrega final foi revisada e aprovada por Felipe Cordeiro, em nome do Grupo 12, em 15/12/2026: [`APROVACAO.md`](APROVACAO.md). As decisões do grupo fechadas na revisão são as de número 126 a 135 do [`decisoes.md`](decisoes.md).
 
 ## Autoria
 

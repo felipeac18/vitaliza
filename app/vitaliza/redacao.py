@@ -23,6 +23,7 @@ from . import mensagens as M
 VERSAO = "v4"
 REDATOR = "gpt"        # GPT-6 Luna (vencedor do torneio de texto, notebook 13)
 REVISOR = "gemini"     # Gemini Flash Lite: outra família, só dá nota e veta
+REVISOR_RESERVA = "terra"  # GPT-6.1 Terra: entra se o revisor principal falhar (ex.: provedor sem servidor de retenção zero no momento)
 MAX_TOKENS = 1600      # dois rascunhos de e-mail cabem com folga
 CRITERIOS = ("naturalidade", "especificidade", "convite", "voz")
 NOTA_MINIMA = 3.0      # média dos 4 critérios (1 a 5) abaixo disso não é entregue
@@ -102,8 +103,40 @@ def schema(canal: str, oferta: str) -> dict:
                            "candidata_a": cand, "candidata_b": cand}}
 
 
+# Como dizer o gancho de cada segmento com palavras que a conferência reconhece (`mensagens.GANCHO_LEXICO`)
+GANCHO_DIZER = {
+    "corrida_prova": ["a próxima meta", "o próximo ciclo", "depois da prova"],
+    "corrida_longa": ["volume", "longão", "progressão por semana"],
+    "corrida_10k": ["10 km", "baixar o tempo", "4 semanas"],
+    "corrida_5k": ["constância", "3 corridas por semana", "sequência"],
+    "pedal": ["km", "rota", "pedal"],
+    "caminhada": ["passos", "dias seguidos", "caminhada"],
+    "forca": ["força", "6 semanas", "novo ciclo"],
+    "estudio": ["série nova", "frequência", "por semana", "em casa"],
+    "companhia": ["em dupla", "em grupo", "junto", "amigos", "turma"],
+    "perdendo": ["dois treinos", "nesta semana", "meta pequena"],
+    "pausa": ["treino curto", "leve", "no seu ritmo", "nesta semana"],
+}
+MAX_NUMEROS = {"push": 2, "whatsapp": 4, "email": 4}
+
+
+def regras_extras(segmento, gancho: str | None, canal: str, oferta: str) -> str:
+    """Linhas do prompt que antecipam o que mais reprova na conferência: gancho do segmento, palavras e números."""
+    linhas = ['- Também proibido: "recuperação", "pressão" (nem "sem pressão": diga "no seu ritmo").']
+    dizer, lex = GANCHO_DIZER.get(str(segmento)), M.GANCHO_LEXICO.get(str(segmento))
+    if dizer and lex:
+        evitar = [w.strip() for w in lex["evitar"]]
+        linhas.append('- Gancho do segmento (obrigatório): o convite desta pessoa é "' + (gancho or "o do contexto").rstrip(".")
+                      + '". Dizer só "desafio do mês" reprova: o `texto` precisa trazer, de um jeito natural, ao menos uma '
+                      + "destas expressões: " + ", ".join(f'"{d}"' for d in dizer) + "."
+                      + (" Não use: " + ", ".join(evitar) + "." if evitar else ""))
+    linhas.append(f"- No máximo {MAX_NUMEROS[canal] + (2 if oferta == 'cupom' else 0)} números no `texto`, contando os da oferta.")
+    return "\n".join(linhas) + "\n"
+
+
 def montar_prompt(persona: str, tom: str, oferta: str, canal: str, plano: str, fts: dict,
-                  correcao: list[str] | None = None, publico: str | None = None, ctx_modelo: dict | None = None) -> list[dict]:
+                  correcao: list[str] | None = None, publico: str | None = None, ctx_modelo: dict | None = None,
+                  segmento=None) -> list[dict]:
     """Mensagens da API (sistema + usuário). Mesmo conteúdo dinâmico da v3; muda a condução (guia, 2 rascunhos)."""
     if canal == "ligacao_cs":
         raise ValueError("a ligação do time usa o roteiro da v3 (mensagens.montar_prompt)")
@@ -127,6 +160,7 @@ def montar_prompt(persona: str, tom: str, oferta: str, canal: str, plano: str, f
         "ou de fase no texto. Quem recebe não pode perceber que foi classificado.\n"
         "- Proibido: culpa, urgência falsa, promessa de resultado, saúde, dor, lesão, peso, corpo, \"recuperar\", "
         "\"cancelar\", \"inativo\".\n"
+        + regras_extras(segmento, (ctx_modelo or {}).get("gancho_do_segmento"), canal, oferta) +
         f"- {M.EMOJI_REGRA}\n"
         f"- {M.REGRAS_CANAL[canal]}\n\n"
         "Entrega\n"
@@ -178,7 +212,7 @@ def checar_estilo(msg: dict, canal: str) -> tuple[dict, list[str]]:
         if not g["corpo_em_blocos"]:
             motivos.append(f"texto curto demais ou num bloco só (mínimo {minimo} caracteres, com quebra de linha)")
     n_num = len(re.findall(r"\d+(?:[.,]\d+)?", texto))
-    teto = {"push": 2, "whatsapp": 4, "email": 4}[canal] + (2 if msg.get("oferta") == "cupom" else 0)
+    teto = MAX_NUMEROS[canal] + (2 if msg.get("oferta") == "cupom" else 0)
     g["poucos_numeros"] = n_num <= teto
     if not g["poucos_numeros"]:
         motivos.append(f"{n_num} números no texto; escolha os mais marcantes (até {teto})")
@@ -247,17 +281,24 @@ def revisar(candidatas: dict[str, dict], persona: str, canal: str, oferta_descri
     usuario = {"canal": canal, "persona_do_destinatario": persona, "oferta_definida": oferta_descricao,
                "fatos_reais_da_pessoa": fts,
                "candidatas": {r: {k: c.get(k) for k in ("assunto", "texto", "cta")} for r, c in candidatas.items()}}
-    try:
-        r = llm.chamar(apelido, [{"role": "system", "content": sistema},
-                                 {"role": "user", "content": json.dumps(usuario, ensure_ascii=False, indent=1)}],
-                       tarefa, json_schema=_schema_revisor(rotulos), max_tokens=600, temperature=0.0, teto_usd=teto_usd,
-                       extra_body=M.SEM_RACIOCINIO)
-    except Exception as e:  # noqa: BLE001
-        return {"erro": str(e)[:200], "custo_usd": 0.0, "latencia_s": 0.0, "avaliacoes": {}, "melhor": None, "modelo": None}
-    js = r["json"]
-    if not isinstance(js, dict) or not all(isinstance(js.get(k), dict) for k in rotulos):
-        return {"erro": "resposta do revisor fora do formato", "custo_usd": r["custo_usd"] or 0.0, "latencia_s": r["latencia_s"],
-                "avaliacoes": {}, "melhor": None, "modelo": r["modelo_usado"]}
+    msgs = [{"role": "system", "content": sistema}, {"role": "user", "content": json.dumps(usuario, ensure_ascii=False, indent=1)}]
+    falha, custo, lat = None, 0.0, 0.0
+    for tentativa in dict.fromkeys([apelido, apelido, REVISOR_RESERVA] if apelido == REVISOR else [apelido]):  # principal e, se falhar, o reserva
+        try:
+            r = llm.chamar(tentativa, msgs, tarefa, json_schema=_schema_revisor(rotulos), max_tokens=600, temperature=0.0,
+                           teto_usd=teto_usd, extra_body=M.SEM_RACIOCINIO if tentativa == REVISOR else {})
+        except Exception as e:  # noqa: BLE001
+            falha = {"erro": str(e)[:200], "modelo": None}
+            continue
+        custo += r["custo_usd"] or 0.0
+        lat += r["latencia_s"]
+        js = r["json"]
+        if isinstance(js, dict) and all(isinstance(js.get(k), dict) for k in rotulos):
+            break
+        falha = {"erro": "resposta do revisor fora do formato", "modelo": r["modelo_usado"]}
+    else:
+        return {**falha, "custo_usd": custo, "latencia_s": lat, "avaliacoes": {}, "melhor": None}
+    r = {**r, "custo_usd": custo, "latencia_s": lat}
     aval = {}
     for k in rotulos:
         a = js[k]
@@ -319,10 +360,10 @@ def gerar(persona: str, tom: str, oferta: str, canal: str, plano: str, fts: dict
           redator: str = REDATOR, revisor: str | None = REVISOR, msgs: list[dict] | None = None) -> dict:
     """Pipeline v4 para um cliente. Devolve {status, mensagem, etapas, candidatas, custo_usd, latencia_s}.
     status: ok | revisar | template | erro. `msgs`: prompt já montado (o app mostra o mesmo texto que envia)."""
-    base = msgs or montar_prompt(persona, tom, oferta, canal, plano, fts, None, publico, ctx_modelo)
+    base = msgs or montar_prompt(persona, tom, oferta, canal, plano, fts, None, publico, ctx_modelo, segmento)
     etapas, custo, lat, todas = [], 0.0, 0.0, {}
     aprovadas, modelo, motivos_todos = [], None, []
-    for tentativa in (1, 2):
+    for tentativa in (1, 2, 3):
         prompt = base if tentativa == 1 else base + [{"role": "user", "content":
                  "As candidatas anteriores foram reprovadas na conferência automática: " + "; ".join(dict.fromkeys(motivos_todos))
                  + ". Escreva duas novas candidatas que corrijam isso, sem perder a naturalidade."}]
@@ -337,7 +378,7 @@ def gerar(persona: str, tom: str, oferta: str, canal: str, plano: str, fts: dict
         etapas.append({"etapa": "rascunhos", "tentativa": tentativa, "ok": True,
                        "detalhe": f"{len(cands)} rascunhos: " + " · ".join(f'{k}: {c["angulo"]}' for k, c in cands.items())})
         for k, c in cands.items():
-            rot = k if tentativa == 1 else k + "2"
+            rot = k if tentativa == 1 else k + str(tentativa)
             g, mot = conferir(c, oferta, canal, fts, plano, segmento, gancho)
             todas[rot] = {**c, "guardrails": g, "motivos": mot, "tentativa": tentativa}
             if all(g.values()):

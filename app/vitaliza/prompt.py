@@ -58,7 +58,8 @@ def montar(linha, D, p, fatores, versoes, canal=None):
     ctx["percentil_no_publico"] = round(pc, 2) if pc is not None else None
     ctx["faixa_risco"] = faixa or ctx.get("faixa_risco")
     ctx["fatores_comportamento_e_momento"] = [{"fator": r, "direcao": d} for r, d in fatores if r] or ctx.get("fatores_comportamento_e_momento", [])
-    msgs = (RD.montar_prompt if v4 else M.montar_prompt)(persona, tom, oferta, canal, plano, fts, None, linha["publico"], ctx)
+    msgs = (RD.montar_prompt(persona, tom, oferta, canal, plano, fts, None, linha["publico"], ctx, linha.get("segmento")) if v4
+            else M.montar_prompt(persona, tom, oferta, canal, plano, fts, None, linha["publico"], ctx))
     u = json.loads(msgs[1]["content"])
     b = M.PERSONAS[persona]
     return {
@@ -107,7 +108,7 @@ def html_blocos(pr: dict, taxas_guardrail: dict | None = None) -> str:
                       "placeholder {nome}; sem e-mail, telefone ou link"]
             extra = '<div class="vz-pb-chips">' + "".join(f'<span class="vz-chip">{esc(r)}</span>' for r in regras) + "</div>"
             if taxas_guardrail:
-                extra += f'<div class="vz-pb-nota">Cada rascunho passa pelas checagens automáticas e por um revisor de outra IA; reprovou duas vezes, vai o texto-padrão seguro.</div>'
+                extra += f'<div class="vz-pb-nota">Cada rascunho passa pelas checagens automáticas e por um revisor de outra IA; reprovou três vezes, vai o texto-padrão seguro.</div>'
         partes.append(f'<div class="vz-pb" style="--c:{cor};--i:{i}"><div class="vz-pb-h"><i></i><b>{rot}</b><small>{sub}</small></div>'
                       f'<pre>{conteudo}</pre>{extra}</div>')
     cheio = "\n\n".join(f'[{m["role"].upper()}]\n{m["content"]}' for m in pr["mensagens"])
