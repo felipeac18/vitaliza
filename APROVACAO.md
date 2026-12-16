@@ -26,8 +26,8 @@ A entrega final do case foi revisada e está **aprovada** por Felipe Cordeiro, e
 
 ## Decisões do grupo fechadas nesta revisão
 
-Registradas em `decisoes.md`, números 126 a 133: leitura das personas, datas de nascimento-padrão, cobranças duplicadas, relatório da parcial, troca de "Ana" por "[NOME CLIENTE]", contas de teste e ratificação do registro de decisões.
+Registradas em `decisoes.md`, números 126 a 135: leitura das personas, datas de nascimento-padrão, cobranças duplicadas, relatório da parcial, troca de "Ana" por "[NOME CLIENTE]", contas de teste e ratificação do registro de decisões.
 
 ## O que fica declarado como limite
 
-Os limites conhecidos estão no model card (seção de limites) e no slide "Nove limites" da apresentação de Tecnologia. O principal: o acerto da extração do onboarding é medido contra rótulos feitos por IA; o protocolo de rotulagem por pessoas está pronto no repositório e roda antes do piloto; os rótulos humanos não entram nos números desta entrega.
+Os limites conhecidos estão no model card (seção de limites) e no slide "Nove limites" da apresentação de Tecnologia. Sobre a extração do onboarding: o gabarito foi gerado com apoio de IA em trabalho conduzido por Felipe Cordeiro junto com o assistente; Felipe acompanhou, revisou e aprovou o conjunto em nome do grupo (decisão 134). Uma rotulagem independente por várias pessoas, com o protocolo que está no repositório, fica como reforço para o piloto.

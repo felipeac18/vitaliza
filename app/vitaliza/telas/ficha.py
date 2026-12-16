@@ -182,7 +182,7 @@ def _rastro(ao_vivo):
     if not et:
         return ""
     itens = "".join(f'<li class="{"ok" if e["ok"] else "bad"}"><i>{i + 1}</i><div><b>{_ETAPA.get(e["etapa"], (e["etapa"], ""))[0]}'
-                    + (" · 2ª tentativa" if e.get("tentativa") == 2 else "") + f'</b><span>{esc(e["detalhe"])}</span></div></li>' for i, e in enumerate(et))
+                    + (f" · {e.get('tentativa')}ª tentativa" if (e.get("tentativa") or 1) > 1 else "") + f'</b><span>{esc(e["detalhe"])}</span></div></li>' for i, e in enumerate(et))
     return f'<ol class="vz-rastro">{itens}</ol>'
 
 
