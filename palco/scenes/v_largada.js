@@ -18,7 +18,7 @@
     for (let i = 0; i < n; i++) { const h = VTZ.hash(i, 3); qL.pos[i * 3] = q0.pos[i * 3] * 1.8 + (h - 0.5) * 200; qL.pos[i * 3 + 1] = 60 + h * 160; qL.pos[i * 3 + 2] = q0.pos[i * 3 + 2] - 700 - h * 300; ordemZ[i] = VTZ.clamp(1 - (q0.pos[i * 3 + 2] + 130) / 260); }
     // um ponto acende: o mais à frente e ao centro
     let i0 = 0, best = 1e9; for (let i = 0; i < n; i++) { const s = Math.abs(q0.pos[i * 3]) + Math.abs(q0.pos[i * 3 + 2] - 110); if (s < best) { best = s; i0 = i; } }
-    const qUm = q0.copia(); qUm.c(i0, E.desafio.c).t(i0, 5, 0);
+    const qUm = q0.copia(); qUm.c(i0, E.desafio.c).t(i0, 14, 0);
     // três respostas
     const q1 = q0.copia(), q2 = q0.copia(), q3 = q0.copia();
     for (let i = 0; i < n; i++) {
@@ -49,8 +49,7 @@
     pp['pinos.1'].bx = BX.nuvem; pp['pinos.1'].cam = cN; [2, 3, 4].forEach((j) => { pp['pinos.' + j].bx = perto(j - 2); pp['pinos.' + j].cam = { alvo: [0, 0, 0], elev: 28, azim: -6, dist: 300, fov: 30 }; });
     pp['pinos.5'].bx = BX.nuvem; pp['pinos.5'].cam = cN;
     const C51 = 0.62, k51 = (t) => VTZ.clamp((t - pp['chegada@5.1'].ini) / pp['chegada@5.1'].dur), z51 = (t) => VTZ.ease.viagem(VTZ.clamp((k51(t) - C51 - 0.05) / 0.3)); // até C51: a nuvem pousa; depois: câmera desce e um ponto acende
-    pp['chegada@5.1'].cam = cN; pp['chegada@5.1'].bx = (t) => { const p = q0.pos, o = ctx.origem, x = p[i0 * 3] - o.x, z = p[i0 * 3 + 2] - o.z;
-      const k = z51(t); return BX.nuvem.map((v, q) => VTZ.lerp(v, [x - 60, 0, z - 60, x + 60, 14, z + 15][q], k)); };
+    pp['chegada@5.1'].cam = cN; pp['chegada@5.1'].bx = BX.nuvem; void z51; // resumo (rodada 3): mancha plana e parada, vista de cima; só o ponto acende
     for (const id of ['rota', 'rota@1.7', 'rota@2.7', 'rota@3.6']) { pp[id].bx = BX.rota; pp[id].cam = { alvo: [0, 0, 0], elev: 48, azim: 0, dist: 700, fov: 32 }; }
     for (const id of ['tres', 'tres@4.5.1', 'tres@4.5.2', 'relevo.1']) { pp[id].bx = BX.nuvem; pp[id].cam = cN; }
     pp['tres@4.5.2'].bx = BX.rota; pp['relevo.1'].bx = [-200, 0, -140, 200, 150, 140]; pp['relevo.1'].cam = { alvo: [0, 0, 0], elev: 16, azim: -10, dist: 600, fov: 32 };
@@ -58,12 +57,12 @@
     const em = (t, id) => t >= pp[id].ini && t < pp[id].fim;
     return {
       id: 'largada', prova: 'Uma base, três clientes-fio, uma rota de quatro aulas.', passos,
-      cam: (t) => { const c = AV.cam(t, passos, cN); return em(t, 'chegada@5.1') ? { ...c, elev: VTZ.lerp(c.elev, 8, z51(t)) } : c; }, caixa: (t) => AV.caixa(t, passos),
+      cam: (t) => AV.cam(t, passos, cN), caixa: (t) => (em(t, 'chegada@5.1') ? new T.Box3(new T.Vector3(BX.nuvem[0], BX.nuvem[1], BX.nuvem[2]), new T.Vector3(BX.nuvem[3], BX.nuvem[4], BX.nuvem[5])) : AV.caixa(t, passos)),
       entrada: () => ({ carteira: q0 }), saida: (t) => ({ carteira: t >= pp.tres.ini && t < pp.relevo.ini ? q3 : q0 }),
       seek(t) {
         P.alfa(1); P.u.uSpread.value = 0.5; P.u.uAditivo.value = 0; P.ordem(P.ordemPadrao);
         const fasePin = t >= pp['pinos.1'].ini && t < pp.rota.ini, faseRota = t >= pp.rota.ini && t < pp.tres.ini;
-        if (em(t, 'chegada@5.1')) { const k = k51(t); if (k < C51) { P.ordem(ordemZ); P.par(qL, q0, VTZ.ease.chegada(VTZ.clamp(k / C51)), 1, 0); } else { const k2 = (k - C51) / (1 - C51); P.par(q0, qUm, VTZ.clamp(k2 * 1.6 - 0.2), VTZ.clamp(k2 * 1.6 - 0.2), 0); } }
+        if (em(t, 'chegada@5.1')) { const k = k51(t); if (k < C51) P.parado(q0); else { const k2 = (k - C51) / (1 - C51); P.par(q0, qUm, VTZ.clamp(k2 * 1.6 - 0.2), VTZ.clamp(k2 * 1.6 - 0.2), 0); } }
         else if (em(t, 'chegada.1')) { P.ordem(ordemZ); const k = u(t, 'chegada.1', 'linear'); P.par(qL, q0, VTZ.ease.chegada(k), 1, 0); }
         else if (em(t, 'chegada.2')) { const k = u(t, 'chegada.2'); P.par(q0, qUm, VTZ.clamp(k * 1.6 - 0.4), VTZ.clamp(k * 1.6 - 0.4), 0); }
         else if (t >= pp.tres.ini && t < pp['tres@4.5.1'].ini) { const k = VTZ.clamp((t - pp.tres.ini) / pp.tres.dur) * 4; // 4 falas: base → verde → sol → silêncio

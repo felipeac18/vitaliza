@@ -45,6 +45,13 @@
     const cams = { geral: { alvo: [-80, 10, -8], elev: 34, azim: -22, dist: 340, fov: 32, jx: 0.32, jy: 0.64 },
       pilares: { alvo: [-70, 24, -8], elev: 26, azim: -20, dist: 380, fov: 32, jx: 0.31, jy: 0.64 } };
     passos[2].cam = cams.pilares;
+    // resumo 5.1 (rodada 4): cada raia e cada grupo com nome, lidos de cima; entram quando o movimento termina
+    const AVe = VTZ.av && VTZ.av.etiqueta, xR = XF + NC * ESP + 6;
+    const ET = AVe ? [[AVe(['reagir no cancelamento'], { alt: 9 }), -128, ZA - 14, 'A0'], [AVe(['tela do site'], { alt: 7.5, cor: '#EEF3F1' }), XA, ZA + 56, 'A0'],
+      [AVe([nSite + ' alcançados (site)'], { alt: 8.5, cor: '#1FD69B', esq: true }), xR + 62, ZA + 6, 'A1'], [AVe([(100 - nSite) + ' saem sem contato (loja)'], { alt: 8.5, cor: '#FF7563', esq: true }), xR + 84, ZA + 30, 'A1'],
+      [AVe(['agir antes'], { alt: 9 }), -150, ZB - 12, 'B0'], [AVe(['contato antes de decidir'], { alt: 7.5, cor: '#1FD69B' }), XB, ZB + 60, 'B0'],
+      [AVe(['alcançados antes de sair'], { alt: 8.5, cor: '#1FD69B', esq: true }), xR + 80, ZB + 22, 'B1']] : [];
+    ET.forEach(([m, x, z]) => { m.position.set(x, 2, z); m.visible = false; g.add(m); });
     const cena = {
       id: 'alcance', prova: 'A só enxerga quem passa pela porta do site; B alcança todos antes das portas.', passos, ordem: { icones: ordem },
       cam: (t) => VTZ.camMix([cams.geral], t, passos),
@@ -61,6 +68,8 @@
         const p = u(t, 'pilares', 'chegada');
         S.altura(pA, (aHi - aLo) * k * p); S.altura(pB, (bO - bP) * k * p); S.altura(pBb, 1.6 * (p > 0.6 ? 1 : 0));
         S.alfa(pA, 0); S.alfa(pB, p > 0 ? 1 : 0); S.alfa(pBb, p > 0.6 ? 1 : 0);
+        const r51 = VTZ.fala && VTZ.fala.cap === '5.1', vz = { A0: VTZ.clamp(a * 4), A1: VTZ.clamp((a - 0.85) / 0.15), B0: VTZ.clamp(b * 4), B1: VTZ.clamp((b - 0.85) / 0.15) };
+        ET.forEach(([m, , , k]) => { const v = r51 ? (k[0] === 'A' ? Math.max(vz[k], b > 0 ? 1 : 0) : vz[k]) : 0; m.visible = v > 0.01; m.material.opacity = v; m.pinta(1); });
       },
       ancoras() {
         const o = ctx.origem, w = (x, y, z) => new T.Vector3(o.x + x, o.y + y, o.z + z);

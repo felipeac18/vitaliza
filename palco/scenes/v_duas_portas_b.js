@@ -32,14 +32,15 @@
       qR2.p(200 + k, RC[0] + Math.sin(ang(m) + s) * r, 0, RC[2] - Math.cos(ang(m) + s) * r).c(200 + k, rgb(C.pulso)).t(200 + k, 5, 2); }
     const qR3 = qR2.copia(), nVol = Math.round(20 * N.vol); for (let k = 0; k < 20; k++) qR3.p(200 + k, k < nVol ? 140 + (k % 5) * 6 : 140 + (k % 5) * 6, 0, k < nVol ? -30 + Math.floor(k / 5) * 7 : 30).c(200 + k, k < nVol ? rgb(C.pulso) : rgb(C.apagado));
     // portas: fila de 100 (1% das saídas), 33 pelo site (z −28), 67 pela loja (z +28)
-    const nSite = Math.round(100 * N.site), qF0 = Q(), qF1 = Q(), qF2 = Q(), qF3 = Q();
+    const nSite = Math.round(100 * N.site), qF0b = Q(), qF0 = qF0b, qF1 = Q(), qF2 = Q(), qF3 = Q();
     for (let k = 0; k < 100; k++) { const site = k < nSite, j = site ? k : k - nSite, lane = site ? -28 : 28;
       qF0.p(k, -160 + (k % 25) * 5, 0, -8 + Math.floor(k / 25) * 5).c(k, rgb(C.neutro)).t(k, 4.5, 2);
       qF1.p(k, 60 + (j % 8) * 5.5, 0, lane - 10 + Math.floor(j / 8) * 5.5).c(k, site ? rgb(C.sol) : rgb(C.apagado)).t(k, 4.5, 2);
       qF2.p(k, 60 + (j % 8) * 5.5, 0, lane - 10 + Math.floor(j / 8) * 5.5).c(k, site ? rgb(C.sol) : rgb(C.pulso)).t(k, 4.5, 2);
       qF3.p(k, 150 + (k % 10) * 5.5, 0, -30 + Math.floor(k / 10) * 5.5).c(k, site ? rgb(C.sol) : rgb(C.pulso)).t(k, 4.5, 2); }
+    const qF0r = Q(); for (let k = 0; k < 100; k++) qF0r.p(k, 62 + (k % 10) * 5.5, 0, -27 + Math.floor(k / 10) * 5.5).c(k, rgb(C.neutro)).t(k, 4.5, 2); // resumo: a fila já começa perto das portas (enquadramento cheio)
     const ordemF = Float32Array.from({ length: I.n }, (_, k) => (k < 100 ? (k < nSite ? k / nSite : (k - nSite) / (100 - nSite)) * 0.85 : 0));
-    VTZ.noMundo(ctx, qA, qNum, qMeio, qP, qR1, qR2, qR3, qF0, qF1, qF2, qF3);
+    VTZ.noMundo(ctx, qA, qNum, qMeio, qP, qR1, qR2, qR3, qF0, qF0r, qF1, qF2, qF3);
     // carteira ao fundo (portas.6) e os 3 fios (ponte)
     const qC = VTZ.Q(d.n), qC3 = VTZ.Q(d.n); VTZ.formas.nuvem(qC, [...Array(d.n).keys()], [-330, 14, 0], 120, 18, 90, 2);
     for (let i = 0; i < d.n; i++) { VTZ.pintar(qC, i, VTZ.EST.neutro); const f = d.fila[i] === 0 ? 0 : d.fila[i] === 2 ? 2 : 1, h = VTZ.hash(i, 9); qC3.p(i, -300 + h * 600, 2, (f - 1) * 40 + (VTZ.hash(i, 4) - 0.5) * 14); VTZ.pintar(qC3, i, VTZ.EST.neutro); }
@@ -66,6 +67,13 @@
     [1, 2, 3, 4, 5].forEach((k) => set('portas.' + k, k === 5 ? BX.po2 : BX.po, cP)); set('portas.6', BX.pc, cP); set('portas.7', BX.po2, cP); set('portas.8', BX.po2, cP); set('portas.9', BX.po2, cP); set('portas.10', BX.pc, cP); set('portas@4.5', BX.po, cP);
     const em = (id, t) => t >= pp[id].ini && t < pp[id].fim, ate = (a, z, t) => t >= pp[a].ini && t < pp[z].fim;
     const pl = AV.placa(ctx, 'p2', '');
+    // resumo (rodada 4): portas = placas claras com nome; cada grupo com rótulo; lidos de cima
+    const ER = [[AV.etiqueta(['SITE', 'tela de cancelar'], { caixa: true, alt: 7, borda: '#FFD25E' }), 20, -24, 'porta'],
+      [AV.etiqueta(['LOJA', 'sem tela'], { caixa: true, alt: 7, borda: '#FF7563', fundo: '#C9D3DB' }), 20, 40, 'porta'],
+      [AV.etiqueta(['100 saídas · 1 pessoinha = 1%'], { alt: 6 }), 86, -38, 'fila'],
+      [AV.etiqueta([nSite + ' pelo site'], { alt: 7, cor: '#FFD25E' }), 136, -24, 'grupo'],
+      [AV.etiqueta([(100 - nSite) + ' pela loja'], { alt: 7, cor: '#FF7563' }), 136, 40, 'grupo']];
+    ER.forEach(([m, x, z]) => { m.position.set(x, 2, z); m.visible = false; g.add(m); });
     return function (t) {
       const vis = (o, a) => { o.visible = a > 0.01; S.alfa(o, a); };
       [linha, relog, marca, marcaA, pesoM, pesoA, portaS, portaL, ...fita, ...baloes, ...dec.map((x) => x.m)].forEach((o) => vis(o, 0)); P.esconder();
@@ -88,7 +96,7 @@
       // portas
       if (ate('portas.1', 'portas.10', t) || em('portas@4.5', t)) {
         vis(portaS, VTZ.clamp(u(t, 'portas.1') * 2) || (em('portas@4.5', t) ? 1 : 0)); vis(portaL, portaS.visible ? 1 : 0);
-        const k3 = u(t, 'portas.3', 'linear'), k4 = u(t, 'portas.4', 'linear'), k5 = u(t, 'portas.5');
+        const k3 = u(t, 'portas.3', 'linear'), k4 = u(t, 'portas.4', 'linear'), k5 = u(t, 'portas.5'), qF0 = VTZ.fala && VTZ.fala.cap === '5.1' ? qF0r : qF0b;
         if (t < pp['portas.3'].ini) { I.par(qF0, qF0, 1, 1, 0); I.alfa(t < pp['portas.2'].ini ? 0 : u(t, 'portas.2')); }
         else if (t < pp['portas.4'].ini) { I.ordem(ordemF); I.u.uSpread.value = 0.12; const m = Float32Array.from({ length: I.n }, (_, k) => k); void m; I.par(qF0, qF1, k3 * 0.5, k3 * 0.5, 0); }
         else if (t < pp['portas.5'].ini) { I.ordem(ordemF); I.u.uSpread.value = 0.12; I.par(qF1, qF2, k4, VTZ.clamp(k4 * 1.4 - 0.4), 0); }
@@ -101,6 +109,10 @@
         baloes.forEach((m, k) => { const a = VTZ.clamp(kb * 10 - k * 0.6); m.position.set(150 + (k % 5) * 9 + (k === 9 ? 40 * lado : 0), 8 + a * 34 + 2 * Math.sin(ctx.mundo.tempo.value / 600 + k), -24 + Math.floor(k / 5) * 8 + (k === 9 ? 40 : 0)); vis(m, a); });
         if (em('portas.5', t) || em('portas.9', t)) pl.vis(VTZ.clamp(u(t, 'portas.5') * 2), '1/3 visto · 2/3 no escuro'); else pl.vis(0);
       } else pl.vis(0);
+      const r51 = VTZ.fala && VTZ.fala.cap === '5.1' && ate('portas.3', 'portas.4', t);
+      if (r51) { vis(portaS, 0); vis(portaL, 0); }
+      ER.forEach(([m, , , tipo]) => { const a = !r51 ? 0 : tipo === 'fila' ? 1 - VTZ.clamp((t - pp['portas.3'].ini) / 1500) : tipo === 'porta' ? VTZ.clamp((t - pp['portas.3'].ini) / 900) : VTZ.clamp((t - pp['portas.3'].ini - 1800) / 900);
+        m.visible = a > 0.01; m.material.opacity = a; m.pinta(1); });
       VTZ.dp2._pl = [150 + 25, 40, 0];
     };
   }

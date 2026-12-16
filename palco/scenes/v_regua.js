@@ -72,7 +72,27 @@
     const baseT = (t) => (t < ex[0].ini ? t : t >= pp['cupom@3.3.1'].ini && t < pp['cupom@3.3.1'].fim ? B.cupom.ini + u(t, 'cupom@3.3.1', 'linear') * (B.cupom.dur - 1) : t >= pp['cupom@3.3.2'].ini ? B.cupom.fim - 1 : null);
     const em = (id, t) => t >= pp[id].ini && t < pp[id].fim, ate = (a, z, t) => t >= pp[a].ini && t < pp[z].fim;
     const cli = ctx.dados.series.carteira.clientes_idx || [];
-    return {
+    // resumo (rodada 4): toda marca com nome; no cronograma só as duas semanas faladas, sem a régua por trás
+    const rs = (txt, cor, alt) => { const m = AV.sprite(txt, cor, alt); m.visible = false; g.add(m); return m; };
+    const sSem = rs('sem score', '#A9B8C4', 11), sCorte = rs('corte do cupom', '#FFD25E', 11), sEixo = rs('score →', '#A9B8C4', 10),
+      s10 = rs('semana ' + Math.round(9.71) + ': segurança', '#FFD25E', 13), s14 = rs('semana ' + Math.round(14.06) + ': três caminhos', '#1FD69B', 13);
+    const pinMarco = cron.map((c) => Math.abs(c.semana - 9.7) < 0.5 || Math.abs(c.semana - 14.06) < 0.5);
+    function resumo(t) {
+      [sSem, sCorte, sEixo, s10, s14].forEach((m) => { m.visible = false; });
+      if (!(VTZ.fala && /^5\./.test(VTZ.fala.cap || ''))) return;
+      const o = ctx.origem, loc = (v) => new T.Vector3(v.x - o.x, v.y - o.y, v.z - o.z), op = (m, a) => { m.visible = a > 0.01; m.material.opacity = a; };
+      if (em('marcos@4.4', t)) { P.alfa(0); pl3.vis(0); const keep = new Set([linhaT, s10, s14, ...pinC]); g.children.forEach((o) => { if (!keep.has(o)) o.visible = false; }); const k = u(t, 'marcos@4.4', 'linear');
+        pinC.forEach((p, j) => { if (!pinMarco[j]) { p.visible = false; } });
+        const j10 = cron.findIndex((c) => Math.abs(c.semana - 9.7) < 0.5), j14 = cron.findIndex((c) => Math.abs(c.semana - 14.06) < 0.5);
+        if (j10 >= 0) { s10.position.set(XS(cron[j10].semana) - 68, 40, 110); op(s10, VTZ.clamp(k * 3 - 0.6)); }
+        if (j14 >= 0) { s14.position.set(XS(cron[j14].semana) + 82, 40, 110); op(s14, VTZ.clamp(k * 3 - 1.6)); }
+        return; }
+      const tb = baseT(t) != null ? baseT(t) : B.fora.fim - 1, an = base.ancoras ? base.ancoras(tb) : null; if (!an || !(P.u.uAlfa.value > 0.05)) return;
+      const r = loc(an.r); sSem.position.set(r.x - 6, -15, 6); op(sSem, P.u.uAlfa.value);
+      const ehCob = t >= B.cobertura.ini && t < B.cobertura.fim; if (!ehCob && an.cup) { const c = loc(an.cup); sCorte.position.set(c.x + 4, 48, 0); op(sCorte, P.u.uAlfa.value); }
+      sEixo.position.set(VTZ.xScore(0.6) - 10, -9, 0); op(sEixo, P.u.uAlfa.value);
+    }
+    const OBJ = {
       id: 'regua', prova: base.prova, passos, entrada: base.entrada, saida: base.saida,
       cam: (t) => (baseT(t) != null ? base.cam(baseT(t)) : AV.cam(t, passos, c0)),
       caixa: (t) => (baseT(t) != null ? base.caixa(baseT(t)) : AV.caixa(t, passos)),
@@ -126,5 +146,6 @@
       ancoras(t) { const a = base.ancoras ? base.ancoras(t) : {}, o = ctx.origem;
         const j = (t >= pp['marcos@4.4'].ini && t - pp['marcos@4.4'].ini > pp['marcos@4.4'].dur * 0.66) ? 14.06 : 9.71; a.cr = new T.Vector3(o.x + XS(j), o.y + 30, o.z + 110); return a; },
     };
+    const s0 = OBJ.seek; OBJ.seek = (t) => { s0(t); resumo(t); }; return OBJ;
   };
 })();

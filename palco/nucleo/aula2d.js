@@ -120,9 +120,20 @@
     if (document.fonts) ['400', '600', '700', '800'].forEach((p) => document.fonts.load(p + ' 40px Archivo').then(() => { k0 = null; }));
     return m;
   };
+  // (rodada 4 do resumo) etiqueta deitada no chão, legível de cima: texto (1–2 linhas) e, se 'caixa', placa clara com borda
+  AV.etiqueta = function (linhas, o) {
+    o = o || {}; const L = [].concat(linhas), alt = o.alt || 9, larg = o.larg || Math.max(...L.map((x) => x.length)) * alt * 0.56 + (o.caixa ? alt * 1.6 : 0), h = alt * (L.length * 1.25 + (o.caixa ? 0.9 : 0.2));
+    const m = AV.tela(larg, h, 22, (x, W, H) => { const k = H / h;
+      if (o.caixa) { x.fillStyle = o.fundo || '#EEF3F1'; x.strokeStyle = o.borda || '#1FD69B'; x.lineWidth = 0.5 * alt * k * 0.3; x.beginPath(); x.roundRect(4, 4, W - 8, H - 8, alt * k * 0.35); x.fill(); x.stroke(); }
+      x.textAlign = o.esq ? 'left' : 'center'; x.textBaseline = 'middle';
+      L.forEach((t, i) => { x.fillStyle = i ? (o.cor2 || (o.caixa ? '#3A4C5E' : '#A9B8C4')) : (o.cor || (o.caixa ? '#07111C' : '#EEF3F1')); x.font = `${i ? 600 : 800} ${Math.round(alt * k * (i ? 0.78 : 1))}px Archivo, sans-serif`;
+        x.fillText(t, o.esq ? alt * k * 0.4 : W / 2, H / 2 + (i - (L.length - 1) / 2) * alt * k * 1.2); }); });
+    m.rotation.x = -Math.PI / 2; m.position.y = 1; m.pinta(1); m.desenha = () => m.pinta(Math.random()); return m;
+  };
   // população própria da cena (ex.: contas que não pagam): pelotão preso ao grupo da cena (coordenadas LOCAIS; some com a cena)
   AV.pelotao = function (ctx, n) {
     const P = VTZ.Pelotao(ctx.mundo, n, { ordem: 1 }); ctx.mundo.cena.remove(P.pts); ctx.grupo.add(P.pts); P.ordem(new Float32Array(n));
+    P.pts.userData.P = P; // medir (aula.js) acha os pontos próprios da cena
     P.sync = (ref) => { if (ref) { P.u.uPx.value = ref.u.uPx.value; P.u.uFogD.value = ref.u.uFogD.value; } }; return P;
   };
 })();
