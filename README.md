@@ -63,8 +63,8 @@ Todos de `outputs/results.json`, a fonte única de cada número dos entregáveis
 | Payback do projeto | **mês 8**, já com a implantação (R$ 26,4 mil) e a equipe. Pessimista: não se paga em 12 meses (−R$ 56,6 mil) nem em 36 | `roi_v2.payback_projeto` |
 | Custo por cliente retido (caixa) | **R$ 25**, contra CAC de R$ 118 | `roi_v2.ciclo` |
 | Chance de lucro positivo | **91%** com a incerteza das hipóteses [H] integrada. Só a incerteza do uplift (segunda leitura): 99,99% | `roi_v2.bootstrap` |
-| Custo de IA | **R$ 4,60 por mil mensagens** ao vivo, na redação v4 do app; R$ 2,42 no lote pré-gerado (v3) | `genai_v4.custo_por_mil_brl`, `genai_v2.custo_por_mil_brl` |
-| Redação v4 (app ao vivo) contra o lote v3 | aprovação de 1ª 100% (v3: 77%); final 100% (v3: 83%); texto-padrão 0% (v3: 17%); nota do revisor 4,23 de 5; em 22 clientes, com revisor que também é IA | `genai_v4`, `genai_v2` |
+| Custo de IA | **R$ 4,52 por mil mensagens** ao vivo, na redação v4 do app; R$ 2,42 no lote pré-gerado (v3) | `genai_v4.custo_por_mil_brl`, `genai_v2.custo_por_mil_brl` |
+| Redação v4 (app ao vivo) contra o lote v3 | aprovação de 1ª 100% (v3: 77%); final 100% (v3: 83%); texto-padrão 0% (v3: 17%); nota do revisor 4,39 de 5; em 22 clientes, com revisor que também é IA | `genai_v4`, `genai_v2` |
 
 ## Como reproduzir
 
@@ -80,7 +80,7 @@ python tools/gerar_model_card.py           # docs/MODEL_CARD.md
 python tools/exportar_notebooks_html.py    # reports/s10/notebooks_html/ (notebooks 01 a 23)
 python tools/gerar_readme.py               # este arquivo
 marimo run app/app.py                      # app local (sem chave de API, entra em modo demo)
-PYTHONPATH=src python -m pytest -q tests   # 352 testes
+PYTHONPATH=src python -m pytest -q tests   # 353 testes
 ```
 
 Sem o data room, os testes que leem dados brutos são pulados e o restante roda (a CI do GitHub faz exatamente isso). As chamadas de LLM usam a chave do OpenRouter lida por `src/vitaliza/llm.py`; sem chave, os notebooks leem as respostas em cache e não gastam.
@@ -91,7 +91,7 @@ Sem o data room, os testes que leem dados brutos são pulados e o restante roda 
 |---|---|
 | `src/vitaliza/` | Pacote: leitura e limpeza, status as-of, features, modelo, validação, política v2, ROI, mensagens e guardrails |
 | `notebooks/` | Notebooks de análise (`.py` com células `# %%` e `.ipynb` executado); 17 a 19 são o núcleo de decisão da entrega final; 20 e 21 trazem os drivers testados e os números canônicos; 22 descreve quem são os assinantes |
-| `tests/` | 352 testes: vazamento, política, ROI, validação, guardrails, app e model card |
+| `tests/` | 353 testes: vazamento, política, ROI, validação, guardrails, app e model card |
 | `tools/` | Geradores (model card, README, Excel, premissas, export do app) e utilitários |
 | `app/` | App Marimo (Docker, Hugging Face Space) com `app/data/` só de agregados |
 | `palco/` | Board Deck e apresentação de Tecnologia (HTML autocontido, números lidos do `results.json`) |
@@ -122,7 +122,7 @@ O trabalho tem duas entregas. A parcial (semana 5) descreve a base e os segmento
 
 ## Decisões
 
-Cada escolha de método, premissa ou escopo está registrada com motivo em [`decisoes.md`](decisoes.md) (135 decisões). As mais recentes tratam da cadência de 60 dias, da tese honesta da v2 (o score soma pouco sobre a regra de estrato), da retirada da lesão do score por LGPD e do desafiante que não entrou.
+Cada escolha de método, premissa ou escopo está registrada com motivo em [`decisoes.md`](decisoes.md) (136 decisões). As mais recentes tratam da cadência de 60 dias, da tese honesta da v2 (o score soma pouco sobre a regra de estrato), da retirada da lesão do score por LGPD e do desafiante que não entrou.
 
 ## Privacidade, LGPD e uso de IA
 

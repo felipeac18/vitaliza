@@ -127,7 +127,7 @@ def _api_falsa(app, texto_a, texto_b, chamadas):
             c = lambda t, ang: {"angulo": ang, "assunto": "Seu cupom chegou", "texto": t, "cta": "Ativar meu cupom"}
             js = {"candidata_a": c(texto_a, "treinos"), "candidata_b": c(texto_b, "turma")}
         else:
-            nota = {"naturalidade": 4, "especificidade": 4, "convite": 4, "voz": 4, "culpa_ou_pressao": False, "dado_sensivel": False, "comentario": "ok"}
+            nota = {"naturalidade": 4, "especificidade": 4, "convite": 4, "voz": 4, "culpa_ou_sensivel": False, "comentario": "ok"}
             js = {k2: nota for k2 in props if k2 != "melhor"} | {"melhor": [k2 for k2 in props if k2 != "melhor"][0]}
         return {"json": js, "custo_usd": 0.0003, "latencia_s": 0.1, "modelo_usado": "simulado"}
     return falso
@@ -240,3 +240,36 @@ def test_ficha_nao_quebra_para_cliente_com_texto_padrao_pre_gerado(app):
 def test_redacao_do_app_e_copia_da_de_src():
     raiz = APP.parent
     assert (APP / "vitaliza" / "redacao.py").read_text(encoding="utf-8") == (raiz / "src" / "vitaliza" / "redacao.py").read_text(encoding="utf-8")
+
+
+def test_veto_do_revisor_reescreve_e_revisor_reserva_entra(app, monkeypatch):
+    """Veto ou nota baixa do revisor não vira texto-padrão: o redator reescreve com o comentário. Se o revisor
+    principal falha (ex.: 404 de provedor), o reserva avalia e a mensagem sai sem revisão humana."""
+    RD = app.redacao
+    ctx = _ctx(app, app.D.FIO[0]["user_id"], "email")
+    pr = ctx["pr"]
+    n = pr["fatos"]["treinos nos últimos 3 meses"]
+    boa = (f"Oi, {{nome}}! Foram {n} treinos nos últimos 3 meses, e isso merece um próximo passo.\n\n"
+           "Seu cupom de 30% por 3 meses na assinatura mensal está pronto, para seguir no seu ritmo com a turma de sempre.\n\n"
+           "Que tal chamar alguém da turma e marcar o treino da semana? É só ativar no app e escolher o dia que fica melhor para vocês. 🏃")
+    chamadas, revisoes = [], []
+    falso = _api_falsa(app, boa, boa, chamadas)
+
+    def api(apelido, msgs, tarefa, **k):
+        props = k["json_schema"]["properties"]
+        if "candidata_a" in props:
+            return falso(apelido, msgs, tarefa, **k)
+        revisoes.append(apelido)
+        if apelido == RD.REVISOR:
+            raise RuntimeError("Error code: 404 - No endpoints found matching your data policy")
+        r = falso(apelido, msgs, tarefa, **k)
+        if len(revisoes) <= 2:  # primeira avaliação do reserva: veta tudo
+            r["json"] = {k2: (v | {"culpa_ou_sensivel": True, "comentario": "cita dinheiro"} if isinstance(v, dict) else v) for k2, v in r["json"].items()}
+        return r
+    monkeypatch.setattr(RD.llm, "chamar", api)
+    r = RD.gerar(pr["persona"], pr["tom"], pr["oferta"], pr["canal"], pr["plano"], pr["fatos"], "teste", pr.get("publico"), pr["ctx"],
+                 pr.get("segmento_id"), pr.get("gancho"), msgs=pr["mensagens"])
+    assert r["status"] == "ok" and not r["revisar_humano"], [(k, c["motivos"], len(c["texto"])) for k, c in r["candidatas"].items()]
+    assert r["candidatas"][r["escolhida"]]["tentativa"] == 2
+    assert any("o revisor vetou" in (c.get("motivo_revisor") or "") for c in r["candidatas"].values())
+    assert revisoes[:2] == [RD.REVISOR, RD.REVISOR_RESERVA]  # 404 no principal: não repete, vai direto ao reserva

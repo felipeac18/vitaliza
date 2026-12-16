@@ -25,8 +25,8 @@ O que saiu do app (validação do modelo, corte do cupom, ROI) está nas apresen
 ## Como a mensagem é escrita (redação v4, `vitaliza/redacao.py`)
 1. **Rascunhos**: o redator (GPT-6 Luna) recebe o guia de redação e o prompt do cliente e devolve duas versões, com ângulos diferentes, em JSON estrito.
 2. **Conferência**: regras automáticas de marca, oferta, números, canal, estilo e gancho do segmento (determinísticas, sem IA).
-3. **Revisor**: outra família de modelo (Gemini Flash Lite) dá nota de 1 a 5 e veta culpa, pressão ou dado sensível. Se ele falhar, entra o revisor reserva (GPT-6.1 Terra), também com retenção zero de dados.
-4. **Entrega**: vai a melhor nota. Se nada passa, há até duas novas tentativas com a correção; se ainda falhar, entra o texto-padrão seguro.
+3. **Revisor**: outra família de modelo (Gemini Flash Lite) dá nota de 1 a 5 e veta culpa, pressão ou dado sensível (a oferta definida pela regra, como o cupom de 30%, não conta como dado sensível). Se ele falhar, entram os revisores reserva (GPT-6.1 Terra e Claude Haiku 5.5), também com retenção zero de dados.
+4. **Entrega**: vai a melhor nota. Se a conferência reprova os dois rascunhos, ou se o revisor veta ou dá nota abaixo de 3, o redator reescreve com esses motivos (até 4 tentativas); só depois disso entra o texto-padrão seguro.
 
 A regra decide quem recebe, o canal e a oferta. A IA só escreve. `[NOME CLIENTE]` marca o lugar do primeiro nome (o data room não traz nomes).
 

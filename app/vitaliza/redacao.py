@@ -8,7 +8,8 @@ A regra π já decidiu SE contatar, a OFERTA e o CANAL. O prompt v3 (`mensagens.
 3. Guardrails determinísticos de `mensagens.checar_deterministico` + lint de estilo (`checar_estilo`) + gancho do segmento.
 4. Revisor de outra família de modelo (`revisar`) dá nota a cada rascunho aprovado (naturalidade, especificidade,
    convite, voz) e veta culpa ou dado sensível. A melhor nota é entregue.
-5. Nenhum rascunho passou → uma nova tentativa com os motivos; falhou de novo → texto-padrão seguro.
+5. Conferência reprovou, ou o revisor vetou ou deu nota baixa → nova tentativa com os motivos (até `TENTATIVAS`);
+   só depois disso, texto-padrão seguro.
 
 `gerar` devolve a mensagem e o rastro de cada etapa (o app mostra o rastro). Nada aqui decide oferta ou canal.
 """
@@ -22,11 +23,14 @@ from . import mensagens as M
 
 VERSAO = "v4"
 REDATOR = "gpt"        # GPT-6 Luna (vencedor do torneio de texto, notebook 13)
+REDATOR_RESERVA = "terra"  # GPT-6.1 Terra: escreve só se a API do redator principal falhar
 REVISOR = "gemini"     # Gemini Flash Lite: outra família, só dá nota e veta
 REVISOR_RESERVA = "terra"  # GPT-6.1 Terra: entra se o revisor principal falhar (ex.: provedor sem servidor de retenção zero no momento)
+REVISORES_RESERVA = (REVISOR_RESERVA, "haiku")  # Claude Haiku 5.5: segunda reserva, outra família de novo
 MAX_TOKENS = 1600      # dois rascunhos de e-mail cabem com folga
 CRITERIOS = ("naturalidade", "especificidade", "convite", "voz")
 NOTA_MINIMA = 3.0      # média dos 4 critérios (1 a 5) abaixo disso não é entregue
+TENTATIVAS = 4         # rodadas de rascunhos (conferência e revisor reprovam → reescreve com os motivos)
 
 GUIA = """Como escrever (guia de redação da Vitaliza)
 
@@ -118,6 +122,8 @@ GANCHO_DIZER = {
     "pausa": ["treino curto", "leve", "no seu ritmo", "nesta semana"],
 }
 MAX_NUMEROS = {"push": 2, "whatsapp": 4, "email": 4}
+# Números que fazem parte do gancho do segmento ("10 km", "4 semanas") não contam no limite: o gancho é obrigatório
+GANCHO_NUMEROS = re.compile(r"\b(?:10\s?km|[46]\s+semanas|3\s+corridas\s+por\s+semana)\b", re.I)
 
 
 def regras_extras(segmento, gancho: str | None, canal: str, oferta: str) -> str:
@@ -130,7 +136,8 @@ def regras_extras(segmento, gancho: str | None, canal: str, oferta: str) -> str:
                       + '". Dizer só "desafio do mês" reprova: o `texto` precisa trazer, de um jeito natural, ao menos uma '
                       + "destas expressões: " + ", ".join(f'"{d}"' for d in dizer) + "."
                       + (" Não use: " + ", ".join(evitar) + "." if evitar else ""))
-    linhas.append(f"- No máximo {MAX_NUMEROS[canal] + (2 if oferta == 'cupom' else 0)} números no `texto`, contando os da oferta.")
+    linhas.append(f"- No máximo {MAX_NUMEROS[canal] + (2 if oferta == 'cupom' else 0)} números no `texto`, contando os da oferta"
+                  " e sem contar os do gancho (\"10 km\", \"4 semanas\").")
     return "\n".join(linhas) + "\n"
 
 
@@ -211,7 +218,7 @@ def checar_estilo(msg: dict, canal: str) -> tuple[dict, list[str]]:
         g["corpo_em_blocos"] = len(texto) >= minimo and texto.count("\n") >= 1
         if not g["corpo_em_blocos"]:
             motivos.append(f"texto curto demais ou num bloco só (mínimo {minimo} caracteres, com quebra de linha)")
-    n_num = len(re.findall(r"\d+(?:[.,]\d+)?", texto))
+    n_num = len(re.findall(r"\d+(?:[.,]\d+)?", GANCHO_NUMEROS.sub(" ", texto)))
     teto = MAX_NUMEROS[canal] + (2 if msg.get("oferta") == "cupom" else 0)
     g["poucos_numeros"] = n_num <= teto
     if not g["poucos_numeros"]:
@@ -275,17 +282,24 @@ def revisar(candidatas: dict[str, dict], persona: str, canal: str, oferta_descri
         "- especificidade: usa um fato real desta pessoa de um jeito que não serviria para outro cliente.\n"
         "- convite: a oferta está clara e o próximo passo é simples e concreto.\n"
         "- voz: direta, animada sem gritar, do lado de quem treina; frases curtas.\n"
-        "`culpa_ou_sensivel`: true se a mensagem cobra, aponta ausência ou queda, pressiona, ou cita saúde, corpo, "
-        "peso, dinheiro ou dado pessoal além do primeiro nome.\n"
-        "`comentario`: uma frase curta com o principal ponto forte ou fraco. `melhor`: a que você enviaria.")
+        "`culpa_ou_sensivel`: true só se a mensagem cobra, culpa, aponta ausência ou queda, cria urgência ou pressão, "
+        "cita saúde, dor, lesão, corpo ou peso, fala de pagamento atrasado, fatura, dívida ou preço cobrado, ou expõe "
+        "dado pessoal além do primeiro nome. A oferta definida pela empresa é esperada e NÃO conta como dinheiro "
+        "sensível: citar o desafio, o cupom, o desconto ou o percentual dela (ex.: \"cupom de 30% por 3 meses\") é "
+        "correto. Convidar amigos ou a turma também é correto. Na dúvida, false, e diga o ponto no comentário.\n"
+        "`comentario`: uma frase curta com o principal ponto forte ou fraco (se vetar, diga exatamente por quê). "
+        "`melhor`: a que você enviaria.")
     usuario = {"canal": canal, "persona_do_destinatario": persona, "oferta_definida": oferta_descricao,
                "fatos_reais_da_pessoa": fts,
                "candidatas": {r: {k: c.get(k) for k in ("assunto", "texto", "cta")} for r, c in candidatas.items()}}
     msgs = [{"role": "system", "content": sistema}, {"role": "user", "content": json.dumps(usuario, ensure_ascii=False, indent=1)}]
     falha, custo, lat = None, 0.0, 0.0
-    for tentativa in dict.fromkeys([apelido, apelido, REVISOR_RESERVA] if apelido == REVISOR else [apelido]):  # principal e, se falhar, o reserva
+    ordem = [apelido, apelido, *REVISORES_RESERVA] if apelido == REVISOR else [apelido]  # principal (2 vezes) e, se falhar, os reservas
+    for i, tentativa in enumerate(ordem):
+        if i == 1 and falha and falha.get("modelo") is None and "404" in falha["erro"]:
+            continue  # provedor indisponível para o principal: repetir não adianta
         try:
-            r = llm.chamar(tentativa, msgs, tarefa, json_schema=_schema_revisor(rotulos), max_tokens=600, temperature=0.0,
+            r = llm.chamar(tentativa, msgs, tarefa, json_schema=_schema_revisor(rotulos), max_tokens=1500, temperature=0.0,
                            teto_usd=teto_usd, extra_body=M.SEM_RACIOCINIO if tentativa == REVISOR else {})
         except Exception as e:  # noqa: BLE001
             falha = {"erro": str(e)[:200], "modelo": None}
@@ -302,8 +316,9 @@ def revisar(candidatas: dict[str, dict], persona: str, canal: str, oferta_descri
     aval = {}
     for k in rotulos:
         a = js[k]
-        aval[k] = {**{c: int(a[c]) for c in CRITERIOS}, "media": round(sum(int(a[c]) for c in CRITERIOS) / len(CRITERIOS), 2),
-                   "culpa_ou_sensivel": bool(a["culpa_ou_sensivel"]), "comentario": str(a.get("comentario") or "")[:220]}
+        notas = {c: max(1, min(5, int(a.get(c) or 3))) for c in CRITERIOS}
+        aval[k] = {**notas, "media": round(sum(notas.values()) / len(CRITERIOS), 2),
+                   "culpa_ou_sensivel": bool(a.get("culpa_ou_sensivel")), "comentario": str(a.get("comentario") or "")[:220]}
     return {"erro": None, "avaliacoes": aval, "melhor": js.get("melhor"), "custo_usd": r["custo_usd"] or 0.0,
             "latencia_s": r["latencia_s"], "modelo": r["modelo_usado"]}
 
@@ -359,24 +374,35 @@ def gerar(persona: str, tom: str, oferta: str, canal: str, plano: str, fts: dict
           ctx_modelo: dict | None = None, segmento=None, gancho: str | None = None, teto_usd: float | None = None,
           redator: str = REDATOR, revisor: str | None = REVISOR, msgs: list[dict] | None = None) -> dict:
     """Pipeline v4 para um cliente. Devolve {status, mensagem, etapas, candidatas, custo_usd, latencia_s}.
-    status: ok | revisar | template | erro. `msgs`: prompt já montado (o app mostra o mesmo texto que envia)."""
+    status: ok | revisar | template | erro. `msgs`: prompt já montado (o app mostra o mesmo texto que envia).
+
+    Cada tentativa: dois rascunhos → conferência automática → revisor. Se a conferência reprova os dois, ou se o
+    revisor veta ou dá nota abaixo do mínimo, a próxima tentativa recebe os motivos (inclusive o comentário do
+    revisor) e reescreve. Até `TENTATIVAS`; só então vai o texto-padrão seguro."""
     base = msgs or montar_prompt(persona, tom, oferta, canal, plano, fts, None, publico, ctx_modelo, segmento)
+    of_desc = M.OFERTAS[M._chave_oferta(oferta, plano)]["descricao"]
     etapas, custo, lat, todas = [], 0.0, 0.0, {}
-    aprovadas, modelo, motivos_todos = [], None, []
-    for tentativa in (1, 2, 3):
+    modelo, motivos_todos, rev_modelo = None, [], None
+    escolhida, revisar_humano, reserva = None, True, None  # reserva: melhor rascunho não vetado com nota baixa
+    redator_atual = redator
+    for tentativa in range(1, TENTATIVAS + 1):
         prompt = base if tentativa == 1 else base + [{"role": "user", "content":
-                 "As candidatas anteriores foram reprovadas na conferência automática: " + "; ".join(dict.fromkeys(motivos_todos))
+                 "As candidatas anteriores não foram aprovadas: " + "; ".join(dict.fromkeys(motivos_todos))
                  + ". Escreva duas novas candidatas que corrijam isso, sem perder a naturalidade."}]
-        cands, meta = _escrever(prompt, canal, oferta, tarefa, teto_usd, redator)
+        cands, meta = _escrever(prompt, canal, oferta, tarefa, teto_usd, redator_atual)
         custo, lat, modelo = custo + meta["custo_usd"], lat + meta["latencia_s"], meta["modelo"] or modelo
         if meta["erro"] and not cands:
             etapas.append({"etapa": "rascunhos", "tentativa": tentativa, "ok": False, "detalhe": meta["erro"]})
             if meta["erro"].startswith("api"):
-                break
+                if "teto" in meta["erro"]:
+                    break
+                redator_atual = REDATOR_RESERVA if redator == REDATOR else redator  # API do principal falhou: o reserva escreve
+                continue
             motivos_todos.append("a resposta não veio no JSON pedido")
             continue
         etapas.append({"etapa": "rascunhos", "tentativa": tentativa, "ok": True,
                        "detalhe": f"{len(cands)} rascunhos: " + " · ".join(f'{k}: {c["angulo"]}' for k, c in cands.items())})
+        aprovadas, motivos_t = [], []
         for k, c in cands.items():
             rot = k if tentativa == 1 else k + str(tentativa)
             g, mot = conferir(c, oferta, canal, fts, plano, segmento, gancho)
@@ -384,35 +410,52 @@ def gerar(persona: str, tom: str, oferta: str, canal: str, plano: str, fts: dict
             if all(g.values()):
                 aprovadas.append(rot)
             else:
-                motivos_todos += mot
-        n_ok = sum(1 for k in todas if todas[k]["tentativa"] == tentativa and not todas[k]["motivos"])
-        etapas.append({"etapa": "guardrails", "tentativa": tentativa, "ok": n_ok > 0,
-                       "detalhe": f"{n_ok} de {len(cands)} passaram em todas as checagens"
-                                  + ("" if n_ok == len(cands) else " · " + "; ".join(dict.fromkeys(motivos_todos))[:260])})
-        if aprovadas:
+                motivos_t += mot
+        motivos_todos += motivos_t
+        etapas.append({"etapa": "guardrails", "tentativa": tentativa, "ok": bool(aprovadas),
+                       "detalhe": f"{len(aprovadas)} de {len(cands)} passaram em todas as checagens"
+                                  + ("" if len(aprovadas) == len(cands) else " · " + "; ".join(dict.fromkeys(motivos_t))[:260])})
+        if not aprovadas:
+            continue
+        if not revisor:
+            escolhida, revisar_humano = aprovadas[0], True
             break
-    rev = {"avaliacoes": {}, "melhor": None, "erro": "sem revisor"}
-    if aprovadas and revisor:
-        rev = revisar({k: todas[k] for k in aprovadas}, persona, canal, M.OFERTAS[M._chave_oferta(oferta, plano)]["descricao"], fts,
-                      tarefa, teto_usd, revisor)
-        custo, lat = custo + rev["custo_usd"], lat + rev["latencia_s"]
+        rev = revisar({k: todas[k] for k in aprovadas}, persona, canal, of_desc, fts, tarefa, teto_usd, revisor)
+        custo, lat, rev_modelo = custo + rev["custo_usd"], lat + rev["latencia_s"], rev.get("modelo") or rev_modelo
         for k, a in rev["avaliacoes"].items():
             todas[k]["revisor"] = a
-        etapas.append({"etapa": "revisor", "ok": not rev["erro"],
+        etapas.append({"etapa": "revisor", "tentativa": tentativa, "ok": not rev["erro"] and any(
+                           not a["culpa_ou_sensivel"] and a["media"] >= NOTA_MINIMA for a in rev["avaliacoes"].values()),
                        "detalhe": rev["erro"] or " · ".join(f'{k}: nota {str(a["media"]).replace(".", ",")}' + (" (vetada)" if a["culpa_ou_sensivel"] else "")
                                                              for k, a in rev["avaliacoes"].items())})
-    escolhida, revisar_humano = escolher(aprovadas, rev)
+        if rev["erro"]:  # nenhum dos revisores respondeu: entrega o que passou na conferência, com revisão humana
+            escolhida, revisar_humano = aprovadas[0], True
+            break
+        esc_t, baixa = escolher(aprovadas, rev)
+        if esc_t is not None and not baixa:
+            escolhida, revisar_humano = esc_t, False
+            break
+        if esc_t is not None and (reserva is None or todas[esc_t]["revisor"]["media"] > todas[reserva]["revisor"]["media"]):
+            reserva = esc_t
+        for k in aprovadas:
+            a = rev["avaliacoes"].get(k) or {}
+            motivo = ("o revisor vetou: " if a.get("culpa_ou_sensivel") else "o revisor achou fraco: ") + (a.get("comentario") or "sem comentário")
+            todas[k]["motivo_revisor"] = motivo
+            motivos_todos.append(motivo)
+    if escolhida is None and reserva is not None:
+        escolhida, revisar_humano = reserva, True
     if escolhida is None:
         t = M.template(oferta, canal)
         g, _ = M.checar_deterministico(t, oferta, canal, None, plano)
-        etapas.append({"etapa": "entrega", "ok": False, "detalhe": "nenhum rascunho passou: vai o texto-padrão seguro"})
+        etapas.append({"etapa": "entrega", "ok": False, "detalhe": "nenhum rascunho aprovado: vai o texto-padrão seguro"})
         return {"status": "erro" if not todas else "template", "mensagem": {**t, "guardrails": g, "tom": "texto-padrão seguro", "modelo": None},
                 "etapas": etapas, "candidatas": todas, "escolhida": None, "revisar_humano": False, "custo_usd": custo,
-                "latencia_s": round(lat, 2), "modelo": modelo, "revisor_modelo": rev.get("modelo"), "versao": VERSAO}
+                "latencia_s": round(lat, 2), "modelo": modelo, "revisor_modelo": rev_modelo, "versao": VERSAO}
     m = todas[escolhida]
     etapas.append({"etapa": "entrega", "ok": True, "detalhe": f"rascunho {escolhida[0]} entregue"
+                   + (f" na {m['tentativa']}ª tentativa" if m["tentativa"] > 1 else "")
                    + (" · marcado para revisão humana" if revisar_humano else "")})
     return {"status": "revisar" if revisar_humano else "ok",
             "mensagem": {k: m[k] for k in ("canal", "oferta", "assunto", "texto", "cta", "angulo", "guardrails")} | {"tom": tom, "modelo": modelo, "revisor": m.get("revisor")},
             "etapas": etapas, "candidatas": todas, "escolhida": escolhida, "revisar_humano": revisar_humano, "custo_usd": custo,
-            "latencia_s": round(lat, 2), "modelo": modelo, "revisor_modelo": rev.get("modelo"), "versao": VERSAO}
+            "latencia_s": round(lat, 2), "modelo": modelo, "revisor_modelo": rev_modelo, "versao": VERSAO}

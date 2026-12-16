@@ -203,6 +203,7 @@ def _outros(ao_vivo):
     blocos = ""
     for k, c in resto:
         porque = ("reprovado na conferência: " + "; ".join(c["motivos"])) if c.get("motivos") else (
+            c["motivo_revisor"] + f' (nota {dec(c["revisor"]["media"], 1)})' if c.get("motivo_revisor") and c.get("revisor") else
             f'nota {dec(c["revisor"]["media"], 1)} do revisor' if c.get("revisor") else "não avaliado")
         blocos += (f'<div class="vz-outro"><div class="vz-lbl">Rascunho {esc(k)} · {esc(c.get("angulo") or "")} · {esc(porque)}</div>'
                    + (f'<b>{_nome(esc(c["assunto"]))}</b><br>' if c.get("assunto") else "") + _nome(esc(c["texto"])).replace("\n", "<br>") + "</div>")
@@ -227,7 +228,7 @@ def painel_mensagem(D, pr, versoes, ao_vivo=None):
                 f'{brl(usd * cambio, 4)} · aperte o botão para a IA escrever uma nova agora</span></div>')
     else:
         d = {**M.template(pr["oferta"], pr["canal"]), "canal": pr["canal"], "oferta": pr["oferta"], "tom": "texto-padrão", "guardrails": {}, "custo_usd": 0.0}
-        topo = ('<div class="vz-origem"><b>Texto-padrão do canal</b><span>ainda não há mensagem escrita para este cliente neste canal · '
+        topo = ('<div class="vz-origem"><b>Modelo do canal, antes da IA</b><span>a IA ainda não escreveu para este cliente neste canal · '
                 'aperte o botão para a IA escrever uma agora</span></div>')
     return topo + f'<div class="vz-msgwrap">{_bolha(d)}</div><div class="vz-chips">{_chips(d)}</div>'
 
