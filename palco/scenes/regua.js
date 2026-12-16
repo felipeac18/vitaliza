@@ -91,7 +91,7 @@
         pinos.forEach((p, j) => {
           const v = posPino[j]; if (!v) { p.visible = false; return; }
           const up = u(t, 'fora', 'chegada'), a = VTZ.clamp((u(t, 'fora', 'linear') - j * 0.18) / 0.5);
-          p.position.set(v.x, v.y + (1 - VTZ.ease.chegada(a)) * 70, v.z); S.alfa(p, a > 0 ? Math.min(1, a * 3) : 0);
+          p.position.set(v.x, v.y + (1 - VTZ.ease.chegada(a)) * 70, v.z); S.alfa(p, a > 0 && !(VTZ.fala && /^5\./.test(VTZ.fala.cap || '')) ? Math.min(1, a * 3) : 0); // resumo: pinos sem nome saem
           void up;
         });
       },

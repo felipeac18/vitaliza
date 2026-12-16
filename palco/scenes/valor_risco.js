@@ -68,7 +68,7 @@
       cam: (t) => VTZ.camMix([cams.inicio], t, passos),
       entrada: () => ({ carteira: q0 }), saida: () => ({ carteira: q2, icones: qi2 }),
       seek(t) {
-        P.ordem(P.ordemPadrao); P.alfa(1 - 0.8 * VTZ.clamp(u(t, 'onda', 'linear') * 2)); P.u.uSpread.value = 0.4; P.u.uAditivo.value = 0;
+        P.ordem(P.ordemPadrao); P.alfa(VTZ.fala && VTZ.fala.cap === '5.4' ? (u(t, 'onda', 'linear') > 0 ? 0 : 1) : 1 - 0.8 * VTZ.clamp(u(t, 'onda', 'linear') * 2)); P.u.uSpread.value = 0.4; P.u.uAditivo.value = 0; // resumo plano: a matriz sai de vez
         const um = u(t, 'matriz'), uo = u(t, 'onda', 'linear');
         if (uo > 0) P.par(q1, q2, 1, VTZ.clamp(uo * 3)); else P.par(q0, q1, um, um, 20);
         const ul0 = VTZ.clamp(um * 2 - 1) * (1 - VTZ.clamp(uo * 3)); S.alfa(lx, ul0); S.alfa(lz, ul0);

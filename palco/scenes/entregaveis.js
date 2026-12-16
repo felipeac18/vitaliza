@@ -34,17 +34,17 @@
       else { x.font = F(800, s * 0.8); x.textAlign = 'center'; x.fillText('</>', cx, cy + s * 0.27); }
     }
     function pintaCard(i) {
-      const [nome, papel, ic, tr] = K[i]; return (x, W, H) => {
+      const [nome, papel, ic, tr] = K[i]; return (x, W, H, kk) => {
         rr(x, 0, 0, W, H, 26, '#13212F'); rr(x, 0, 0, 22, H, 10, '#' + COR[tr].toString(16).padStart(6, '0'));
-        icone(x, ic, 112, H / 2, 112, '#EEF3F1'); x.textAlign = 'left'; x.fillStyle = '#EEF3F1';
-        const k = nome.lastIndexOf(' '), duas = nome.length > 11 && k > 0, X = 200, fit = (tx, y) => { let px = 78; x.font = F(800, px); while (x.measureText(tx).width > W - X - 24) x.font = F(800, --px); x.fillText(tx, X, y); };
+        if (kk !== 1) icone(x, ic, 112, H / 2, 112, '#EEF3F1'); x.textAlign = 'left'; x.fillStyle = '#EEF3F1'; // resumo 5.8: sem ícone, letra maior
+        const k = nome.lastIndexOf(' '), duas = nome.length > 11 && k > 0, X = kk === 1 ? 56 : 200, fit = (tx, y) => { let px = kk === 1 ? 104 : 78; x.font = F(800, px); while (x.measureText(tx).width > W - X - 24) x.font = F(800, --px); x.fillText(tx, X, y); };
         if (duas) { fit(nome.slice(0, k), 142); fit(nome.slice(k + 1), 226); } else fit(nome, 176);
-        x.fillStyle = '#A9B8C4'; x.font = F(600, 56); x.fillText(papel, X, duas ? 304 : 252);
+        x.fillStyle = '#A9B8C4'; x.font = F(600, kk === 1 ? 64 : 56); x.fillText(papel, X, duas ? 312 : 252);
       };
     }
     const cards = K.map((k, i) => { const m = new T.Group(); g.add(m);
       const slab = new T.Mesh(new T.BoxGeometry(150, 3, 70), std(C.painel)); slab.position.y = 1.5; m.add(slab);
-      const top = cartaz(150, 70, 5, pintaCard(i)); top.position.y = 3.2; top.pinta(0); m.add(top);
+      const top = cartaz(150, 70, 5, pintaCard(i)); top.position.y = 3.2; top.pinta(0); m.add(top); m.top = top;
       const sb = S.sombra(80); sb.scale.set(1.0, 0.5, 1); m.add(sb); return m; });
     const faixa = (z0, z1, cor) => { const f = S.faixa(540, z1 - z0, cor, 0.13); f.position.set(0, 0.1, (z0 + z1) / 2); g.add(f); return f; };
     const rails = [faixa(-142, -58, C.dinheiro), faixa(18, 182, C.vital)];
@@ -70,12 +70,17 @@
         const tr1 = u(t, 'trilhas.1', 'linear'), tr2 = u(t, 'trilhas.2', 'linear'), tr3 = u(t, 'trilhas.3', 'linear'), d1 = u(t, 'dono.1', 'linear'), d2 = u(t, 'dono.2', 'linear'), ct = u(t, 'cartoes.1', 'linear');
         const emD = t >= passos[3].ini && t < X0, emB = t >= passos[4].ini && t < X0, tp = ctx.mundo.tempo.value / 1000;
         const sai = 1 - cl((ct - 0.12) / 0.1) * (t >= X0 ? 1 : 0), r58 = VTZ.fala && VTZ.fala.cap === '5.8', t1 = r58 ? 1 : tr1; // resumo 5.8: as duas trilhas (= duas pastas) inteiras já no 1º segundo da fala, mais visíveis
-        rails.forEach((r, i) => { const k = V(cl(t1 * 2 - i * 0.7)); r.scale.x = Math.max(0.001, k); r.visible = k * sai > 0.01; r.material.opacity = r58 ? 0.32 : 0.13; }); nomes.forEach((n, i) => S.alfa(n, V(cl(t1 * 2 - i * 0.7)) * sai));
+        // rodada 4 do resumo: duas fileiras alinhadas de cartões iguais (Negócios 3, Tecnologia 5); results.json entre elas; cada faixa acende com o 1º cartão
+        if (r58 && !POS.r58) { [[-160, -78], [0, -78], [160, -78], [-320, 78], [-160, 78], [0, 78], [160, 78], [320, 78]].forEach((q, i) => { POS[i] = q; }); POS.r58 = 1; cards.forEach((c) => c.top.pinta(1)); BLOCO[1] = 0; bloco.position.z = 0;
+          rails.forEach((r, i) => { r.geometry.dispose(); r.geometry = new T.PlaneGeometry(i ? 820 : 500, 96); r.position.z = i ? 78 : -78; });
+          nomes.forEach((n, i) => { n.position.set(i ? -315 : -155, 0.3, i ? 18 : -138); }); halo.position.set(POS[1][0], 0.15, POS[1][1]); }
+        const kRow = (i) => (i ? cl(tr3 / 0.5) : cl(tr2 / 0.6));
+        rails.forEach((r, i) => { const k = V(cl(t1 * 2 - i * 0.7)); r.scale.x = Math.max(0.001, k); r.visible = k * sai > 0.01; r.material.opacity = r58 ? 0.2 + 0.12 * e(kRow(i)) : 0.13; }); nomes.forEach((n, i) => S.alfa(n, V(cl(t1 * 2 - i * 0.7)) * sai));
         cards.forEach((c, i) => {
           const k = i < 3 ? cl((tr2 - 0.12 * i) / 0.6) : cl((tr3 - 0.1 * (i - 3)) / 0.5), q = e(k), [x, z] = POS[i];
           let px = x, pz = z, a = q > 0 ? 1 : 0, esc = 1;
           if (ct > 0 || t >= X0) { if (i === 4) { const m = V(cl(ct / 0.16)); px = lerp(x, 0, m); pz = lerp(z, 0, m); esc = lerp(1, 1.25, m); a = 1 - cl((ct - 0.2) / 0.08); } else a = (1 - 0.78 * V(cl(ct / 0.14))) * (1 - cl((ct - 0.16) / 0.1)); }
-          c.position.set(lerp(0, px, q), 62 * (1 - q) + 70 * Math.sin(Math.PI * k) * (1 - q) * 0.4 + 0.1 * Math.sin(tp * 1.7 + i), lerp(-20, pz, q)); c.scale.setScalar(esc); S.alfa(c, a);
+          if (r58) { c.position.set(px, 0, pz); a *= q; } else c.position.set(lerp(0, px, q), 62 * (1 - q) + 70 * Math.sin(Math.PI * k) * (1 - q) * 0.4 + 0.1 * Math.sin(tp * 1.7 + i), lerp(-20, pz, q)); c.scale.setScalar(esc); S.alfa(c, a);
         });
         S.alfa(halo, emD ? cl(d1 * 3) * (0.55 + 0.45 * Math.sin(tp * 4)) * (1 - cl(d2 * 4)) : 0);
         dono.forEach((f, i) => { if (!f) return; const [a, b] = lado(i); poeFio(f, a, b, emD ? V(cl((d1 - 0.25 - 0.06 * i) / 0.4)) : 0); S.alfa(f, emD ? 1 - cl(d2 * 4) : 0); });

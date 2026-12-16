@@ -40,7 +40,7 @@
     VTZ.noMundo(ctx, q0, q1, q2, q3, q4, qc.pess, qc.base, qc.otim);
     for (const c in qc) { const q = qc[c]; for (let k = 0; k < sorteio.length; k++) { const i = sorteio[k]; if (k < Math.round(ret[c]) && k < Math.round(ev[c])) q.t(i, 0, 0); } }
     // pilares: 4 tijolos por camada, 1 tijolo = 1 retido = R$ porRet
-    const TB = 5, TH = 2, XR = 30, XC = 58, XL = 86, ZP = 24;
+    const TB = 5, TH = 2, XR = 30, XC = 58, XL = 86, ZP = 24; let RT = null;
     const tij = S.tijolos(Math.ceil(ret.otim) + 8, TB, TH, TB, VTZ.COR.dinheiro); tij.position.set(XR, 0, ZP); g.add(tij);
     const m4 = new T.Matrix4();
     for (let k = 0; k < tij.instanceMatrix.count; k++) { m4.makeTranslation((k % 3) * TB - TB, Math.floor(k / 9) * TH + TH / 2, (Math.floor(k / 3) % 3) * TB - TB); tij.setMatrixAt(k, m4); }
@@ -70,6 +70,9 @@
         tij.visible = nr > 0;
         const hC = (custo / porRet) * hPorRet, uc = c > 0 ? 1 : VTZ.clamp((a - 0.9) / 0.1);
         S.altura(pC, hC * uc); S.altura(pL, Math.max(0, nRet - custo / porRet) * hPorRet * uc);
+        // resumo 5.7 (rodada 4), fala do lucro vista de frente: os pontos saem (viram uma linha) e cada pilar tem nome
+        const r57 = VTZ.fala && VTZ.fala.cap === '5.7' && VTZ.fala.k === 1 && VTZ.av; if (r57 && !RT) RT = [['receita', '#7F9CFF', XR, ret.base * hPorRet + 9], ['custo', '#FF7563', XC, hC + 9], ['sobra', '#AFC0FF', XL, (ret.base - custo / porRet) * hPorRet + 9]].map(([tx, cor, x, y]) => { const m = VTZ.av.sprite(tx, cor, 8); m.position.set(x, y, ZP); g.add(m); return m; });
+        if (RT) RT.forEach((m) => { m.visible = !!r57; }); if (r57) P.alfa(0);
       },
       ancoras() {
         const o = ctx.origem, w = (x, y, z) => new T.Vector3(o.x + x, o.y + y, o.z + z);
