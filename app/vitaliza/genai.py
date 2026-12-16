@@ -58,7 +58,7 @@ def gerar(pr: dict, linha, n_sessao: int) -> dict:
         return {"status": "teto", "aviso": f"Teto diário de {usd_brl(TETO_DIA_USD, cambio())} de geração ao vivo atingido."}
     try:
         r = RD.gerar(pr["persona"], pr["tom"], pr["oferta"], pr["canal"], pr["plano"], pr["fatos"], TAREFA, pr.get("publico"), pr["ctx"],
-                     pr.get("segmento_id"), pr.get("gancho"), teto_usd=TETO_DIA_USD, msgs=pr["mensagens"])
+                     pr.get("segmento_id"), pr.get("gancho"), teto_usd=None, msgs=pr["mensagens"])  # o teto do dia já foi conferido acima
     except Exception as e:  # noqa: BLE001 — a tela nunca quebra por causa da API
         return {"status": "erro", "aviso": "A API não respondeu agora (" + str(e)[:120] + "). A mensagem abaixo é a pré-gerada."}
     m = r["mensagem"]
@@ -70,6 +70,6 @@ def gerar(pr: dict, linha, n_sessao: int) -> dict:
     if r["status"] == "erro":
         return {"status": "erro", "aviso": "A API não respondeu no formato pedido. A mensagem abaixo é o texto-padrão seguro.", **base}
     if r["status"] == "template":
-        return {"status": "template", "aviso": f"Os rascunhos foram reprovados três vezes na conferência: vai o texto-padrão seguro · custo {custo}", **base}
+        return {"status": "template", "aviso": f"Nenhum rascunho foi aprovado em {RD.TENTATIVAS} tentativas (conferência e revisor): vai o texto-padrão seguro · custo {custo}", **base}
     extra = " · marcada para revisão humana" if r["revisar_humano"] else ""
     return {"status": r["status"], "aviso": f'Escrita agora por {r["modelo"]} em {str(r["latencia_s"]).replace(".", ",")} s · custo {custo}{extra}', **base}
