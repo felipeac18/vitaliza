@@ -2,7 +2,7 @@
 
 **Grupo 12 · MBA Inteli · Case Vitaliza · 15/12/2026**
 
-A entrega final do case foi revisada e está **aprovada** por Felipe Cordeiro, em nome do Grupo 12.
+A entrega final do case foi revisada e está **aprovada pelo Grupo 12**: Felipe Cordeiro, Luca Gatti, João Henrique Leão e Allan Serapião. Cada integrante confirmou a aprovação no grupo de mensagens do time em 18/12/2026. A revisão inicial foi feita por Felipe Cordeiro em 15/12; a revisão detalhada de Luca Gatti está na seção "Revisão de cada integrante".
 
 ## O que foi revisado
 
@@ -27,6 +27,24 @@ A entrega final do case foi revisada e está **aprovada** por Felipe Cordeiro, e
 ## Decisões do grupo fechadas nesta revisão
 
 Registradas em `decisoes.md`, números 126 a 135: leitura das personas, datas de nascimento-padrão, cobranças duplicadas, relatório da parcial, troca de "Ana" por "[NOME CLIENTE]", contas de teste e ratificação do registro de decisões.
+
+## Revisão de cada integrante
+
+### Luca Gatti · 18/12/2026
+
+Revisei, com apoio do assistente de código (ver `AGENTS.md`), os PRs 12 a 19, com um comentário em cada um dizendo o que conferi:
+
+- CI verde em todos; testes rodados localmente na `main` (347 passaram, 6 pulados por cache ausente).
+- Board Deck: segmentos abrem pelos assinantes (slide 2) e a cadeia dado → previsão → ação → mensagem → resultado está no slide 5.
+- App: toda chamada de LLM, inclusive as dos revisores reserva, usa retenção zero (`PROVEDOR_ZDR`); nenhuma chave de API no repositório.
+- Não assisti ao vídeo-resumo nem abri o app publicado.
+
+Também sou autor das frentes 1, 2, 5 e 6 do plano da entrega final (PRs 8 a 11) e dos rótulos manuais da parte 1 do onboarding (PR 20).
+
+**Aprovo a entrega com três ressalvas:**
+1. A decisão 126 diz "ar livre e indoor separados" e a seção 6 do notebook 23 diz que "continuam fundidos na Rotina firme": um dos dois precisa ser corrigido.
+2. O `outputs/results.json` não tinha as seções `perfil_assinantes` e `robustez_kmeans`: resolvido no PR 20.
+3. Rótulos de referência da extração: as 50 respostas foram rotuladas por mim, à mão, e a entrega passa a citar essa referência (PR 20, decisão 137; regex 0,88 [0,76; 0,94], empatado com o GPT). Falta só regerar os HTML dos decks, que dependem da pasta de logos fora do repositório.
 
 ## O que fica declarado como limite
 
