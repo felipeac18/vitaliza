@@ -2,7 +2,7 @@
 
 **Grupo 12 · MBA Inteli · Case Vitaliza · 15/12/2026**
 
-A entrega final do case foi revisada e está **aprovada** por Felipe Cordeiro, em nome do Grupo 12.
+A entrega final do case foi revisada e está **aprovada pelo Grupo 12**: Felipe Cordeiro, Luca Gatti, João Henrique Leão e Allan Serapião. Cada integrante confirmou a aprovação no grupo de mensagens do time em 18/12/2026. A revisão inicial foi feita por Felipe Cordeiro em 15/12; a revisão detalhada de Luca Gatti está na seção "Revisão de cada integrante".
 
 ## O que foi revisado
 
