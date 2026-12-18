@@ -28,6 +28,24 @@ A entrega final do case foi revisada e está **aprovada** por Felipe Cordeiro, e
 
 Registradas em `decisoes.md`, números 126 a 135: leitura das personas, datas de nascimento-padrão, cobranças duplicadas, relatório da parcial, troca de "Ana" por "[NOME CLIENTE]", contas de teste e ratificação do registro de decisões.
 
+## Revisão de cada integrante
+
+### Luca Gatti · 18/12/2026
+
+Revisei, com apoio do assistente de código (ver `AGENTS.md`), os PRs 12 a 19, com um comentário em cada um dizendo o que conferi:
+
+- CI verde em todos; testes rodados localmente na `main` (347 passaram, 6 pulados por cache ausente).
+- Board Deck: segmentos abrem pelos assinantes (slide 2) e a cadeia dado → previsão → ação → mensagem → resultado está no slide 5.
+- App: toda chamada de LLM, inclusive as dos revisores reserva, usa retenção zero (`PROVEDOR_ZDR`); nenhuma chave de API no repositório.
+- Não assisti ao vídeo-resumo nem abri o app publicado.
+
+Também sou autor das frentes 1, 2, 5 e 6 do plano da entrega final (PRs 8 a 11) e dos rótulos manuais da parte 1 do onboarding (PR 20).
+
+**Aprovo a entrega com três ressalvas:**
+1. A decisão 126 diz "ar livre e indoor separados" e a seção 6 do notebook 23 diz que "continuam fundidos na Rotina firme": um dos dois precisa ser corrigido.
+2. O `outputs/results.json` não tem as seções `perfil_assinantes` e `robustez_kmeans` (estão em `outputs/results/`, mas o merge não foi refeito).
+3. Os rótulos de referência da extração ainda são de IA revisados por uma pessoa (decisão 134); a rotulagem pelo grupo está em andamento (parte 1 de 4 no PR 20).
+
 ## O que fica declarado como limite
 
 Os limites conhecidos estão no model card (seção de limites) e no slide "Nove limites" da apresentação de Tecnologia. Sobre a extração do onboarding: o gabarito foi gerado com apoio de IA em trabalho conduzido por Felipe Cordeiro junto com o assistente; Felipe acompanhou, revisou e aprovou o conjunto em nome do grupo (decisão 134). Uma rotulagem independente por várias pessoas, com o protocolo que está no repositório, fica como reforço para o piloto.
