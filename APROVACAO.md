@@ -43,8 +43,8 @@ Também sou autor das frentes 1, 2, 5 e 6 do plano da entrega final (PRs 8 a 11)
 
 **Aprovo a entrega com três ressalvas:**
 1. A decisão 126 diz "ar livre e indoor separados" e a seção 6 do notebook 23 diz que "continuam fundidos na Rotina firme": um dos dois precisa ser corrigido.
-2. O `outputs/results.json` não tem as seções `perfil_assinantes` e `robustez_kmeans` (estão em `outputs/results/`, mas o merge não foi refeito).
-3. Rótulos de referência da extração: as 50 respostas foram rotuladas por mim, à mão (PR 20). Com essa referência, o regex segue vencendo (linha inteira 0,88 [0,76; 0,94], empatado com o GPT), mas o model card, a apresentação de Tecnologia e a decisão 134 ainda citam o acerto medido contra rótulos de IA (0,98) e precisam ser atualizados.
+2. O `outputs/results.json` não tinha as seções `perfil_assinantes` e `robustez_kmeans`: resolvido no PR 20.
+3. Rótulos de referência da extração: as 50 respostas foram rotuladas por mim, à mão, e a entrega passa a citar essa referência (PR 20, decisão 137; regex 0,88 [0,76; 0,94], empatado com o GPT). Falta só regerar os HTML dos decks, que dependem da pasta de logos fora do repositório.
 
 ## O que fica declarado como limite
 
