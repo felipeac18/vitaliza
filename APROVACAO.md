@@ -44,7 +44,7 @@ Também sou autor das frentes 1, 2, 5 e 6 do plano da entrega final (PRs 8 a 11)
 **Aprovo a entrega com três ressalvas:**
 1. A decisão 126 diz "ar livre e indoor separados" e a seção 6 do notebook 23 diz que "continuam fundidos na Rotina firme": um dos dois precisa ser corrigido.
 2. O `outputs/results.json` não tem as seções `perfil_assinantes` e `robustez_kmeans` (estão em `outputs/results/`, mas o merge não foi refeito).
-3. Os rótulos de referência da extração ainda são de IA revisados por uma pessoa (decisão 134); a rotulagem pelo grupo está em andamento (parte 1 de 4 no PR 20).
+3. Rótulos de referência da extração: 13 das 50 respostas já foram rotuladas por pessoa (parte 1, PR 20); as outras 37 seguem com rótulo de IA revisado por uma pessoa (decisão 134) até o grupo completar as partes 2 a 4.
 
 ## O que fica declarado como limite
 
