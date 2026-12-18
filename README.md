@@ -122,14 +122,14 @@ O trabalho tem duas entregas. A parcial (semana 5) descreve a base e os segmento
 
 ## Decisões
 
-Cada escolha de método, premissa ou escopo está registrada com motivo em [`decisoes.md`](decisoes.md) (136 decisões). As mais recentes tratam da cadência de 60 dias, da tese honesta da v2 (o score soma pouco sobre a regra de estrato), da retirada da lesão do score por LGPD e do desafiante que não entrou.
+Cada escolha de método, premissa ou escopo está registrada com motivo em [`decisoes.md`](decisoes.md) (137 decisões). As mais recentes tratam da cadência de 60 dias, da tese honesta da v2 (o score soma pouco sobre a regra de estrato), da retirada da lesão do score por LGPD e do desafiante que não entrou.
 
 ## Privacidade, LGPD e uso de IA
 
 - **Saúde fora do score e do texto.** O dado de lesão foi retirado do modelo (LGPD, art. 11) e os guardrails impedem qualquer menção a saúde, score ou risco na mensagem. Sexo e idade não decidem nada.
 - **Sem decisão adversa.** O score nunca define preço, crédito ou elegibilidade; cupom só por opt-in.
 - **Dados.** O repositório não tem dados brutos. As fichas enviadas a LLMs são tipadas e sem identificadores; as chamadas exigem retenção zero e nenhum treino com os dados (`PROVEDOR_ZDR` em `src/vitaliza/llm.py`).
-- **Uso de IA.** LightGBM prevê o risco; um LLM (openai/gpt-6-luna) escreve as mensagens. No app (redação v4, `src/vitaliza/redacao.py`), ele escreve dois rascunhos, regras automáticas conferem marca, oferta, números, canal, estilo e gancho do segmento, e um revisor de outra família (google/gemini-3.1-flash-lite) dá nota e veta culpa ou dado sensível; se nada passa, vai o texto-padrão seguro. O lote pré-gerado (v3) passou por 19 checagens (17 determinísticas e 2 do verificador). Revisão humana por amostra continua recomendada. O data room não traz nomes: as mensagens mostram [NOME CLIENTE] no lugar do primeiro nome. A extração do onboarding por regex é medida contra um gabarito gerado com apoio de IA, conduzido, revisado e aprovado por Felipe Cordeiro em nome do grupo (decisão 134); o protocolo para uma rotulagem independente por várias pessoas está no repositório e fica como reforço para o piloto. Assistentes de código ajudaram a escrever e revisar este repositório; as decisões e a conferência dos números são do grupo.
+- **Uso de IA.** LightGBM prevê o risco; um LLM (openai/gpt-6-luna) escreve as mensagens. No app (redação v4, `src/vitaliza/redacao.py`), ele escreve dois rascunhos, regras automáticas conferem marca, oferta, números, canal, estilo e gancho do segmento, e um revisor de outra família (google/gemini-3.1-flash-lite) dá nota e veta culpa ou dado sensível; se nada passa, vai o texto-padrão seguro. O lote pré-gerado (v3) passou por 19 checagens (17 determinísticas e 2 do verificador). Revisão humana por amostra continua recomendada. O data room não traz nomes: as mensagens mostram [NOME CLIENTE] no lugar do primeiro nome. A extração do onboarding por regex é medida contra rótulos feitos à mão por um integrante nas 50 respostas do piloto, sem ver os rótulos da IA (decisão 137). Assistentes de código ajudaram a escrever e revisar este repositório; as decisões e a conferência dos números são do grupo.
 
 ## Revisão e aprovação
 
