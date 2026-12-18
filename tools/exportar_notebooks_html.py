@@ -57,7 +57,7 @@ NOTEBOOKS = [
     ("13_avaliacao_genai", "GenAI: mensagens e guardrails",
      "Gerador escolhido, guardrails determinísticos, contrafactuais, juiz cego e custo por mensagem.", VIGENTE, "GenAI e texto"),
     ("09_torneio_extracao", "Torneio de extração do onboarding",
-     "Regex ou LLM? Acerto nos 50 casos (referência gerada por IA, conferência humana pendente), McNemar e custo.", VIGENTE, "GenAI e texto"),
+     "Regex ou LLM? Acerto nos 50 casos (referência: rótulos feitos à mão por um integrante), McNemar e custo.", VIGENTE, "GenAI e texto"),
     ("07_piloto_extracao", "Piloto de extração",
      "Primeiro desenho da extração do onboarding: regex, prompt e custo.", VIGENTE, "GenAI e texto"),
     ("06_sinais_texto", "Sinais de texto por regex",

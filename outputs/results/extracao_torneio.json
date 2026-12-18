@@ -1,6 +1,6 @@
 {
   "n": 50,
-  "rotulo": "cego, IA (decisão 33); Felipe confere 10 no fim",
+  "rotulo": "humano: um integrante, só pelo texto, sem ver IA nem regex (decisão 137)",
   "motores": {
     "regex": "regras (notebook 07)",
     "jev": "~typesafe/jev-latest",

@@ -11043,7 +11043,7 @@
   },
   "extracao_torneio": {
     "n": 50,
-    "rotulo": "cego, IA (decisão 33); Felipe confere 10 no fim",
+    "rotulo": "humano: um integrante, só pelo texto, sem ver IA nem regex (decisão 137)",
     "motores": {
       "regex": "regras (notebook 07)",
       "jev": "~typesafe/jev-latest",
@@ -11055,38 +11055,38 @@
       "regex": {
         "objetivo_categoria": 1.0,
         "tem_evento_com_prazo": 0.98,
-        "data_evento": 0.98,
+        "data_evento": 0.96,
         "tipo_evento": 1.0,
         "dias_por_semana_num": 1.0,
-        "canal_conheceu": 1.0,
-        "linha_inteira": 0.98
+        "canal_conheceu": 0.92,
+        "linha_inteira": 0.88
       },
       "jev": {
         "objetivo_categoria": 0.98,
         "tem_evento_com_prazo": 0.98,
-        "data_evento": 0.98,
+        "data_evento": 0.96,
         "tipo_evento": 1.0,
         "dias_por_semana_num": 1.0,
-        "canal_conheceu": 0.9,
-        "linha_inteira": 0.86
+        "canal_conheceu": 0.82,
+        "linha_inteira": 0.76
       },
       "gpt": {
         "objetivo_categoria": 1.0,
         "tem_evento_com_prazo": 1.0,
-        "data_evento": 1.0,
+        "data_evento": 0.98,
         "tipo_evento": 1.0,
         "dias_por_semana_num": 1.0,
-        "canal_conheceu": 1.0,
-        "linha_inteira": 1.0
+        "canal_conheceu": 0.92,
+        "linha_inteira": 0.9
       },
       "gemini": {
         "objetivo_categoria": 0.98,
         "tem_evento_com_prazo": 1.0,
-        "data_evento": 0.98,
+        "data_evento": 0.96,
         "tipo_evento": 1.0,
         "dias_por_semana_num": 1.0,
-        "canal_conheceu": 0.94,
-        "linha_inteira": 0.9
+        "canal_conheceu": 0.86,
+        "linha_inteira": 0.8
       },
       "haiku": {
         "objetivo_categoria": 0.92,
@@ -11094,8 +11094,8 @@
         "data_evento": 0.92,
         "tipo_evento": 0.92,
         "dias_por_semana_num": 0.94,
-        "canal_conheceu": 0.82,
-        "linha_inteira": 0.82
+        "canal_conheceu": 0.76,
+        "linha_inteira": 0.76
       }
     },
     "evento_com_prazo": {
@@ -11169,24 +11169,24 @@
     "regra_vencedor": "McNemar exato pareado contra o melhor (p > 0,05) = empate; vence o mais barato",
     "linha_inteira_ic_wilson": {
       "gpt": [
-        0.9287,
-        1.0
-      ],
-      "regex": [
-        0.895,
-        0.9965
-      ],
-      "gemini": [
         0.7864,
         0.9565
       ],
+      "regex": [
+        0.762,
+        0.9438
+      ],
+      "gemini": [
+        0.6696,
+        0.8876
+      ],
       "jev": [
-        0.7381,
-        0.9305
+        0.6259,
+        0.857
       ],
       "haiku": [
-        0.692,
-        0.9023
+        0.6259,
+        0.857
       ]
     },
     "falha_formato": {
@@ -11199,10 +11199,10 @@
     "concordancia_rotulo_v2_v3": {
       "objetivo_categoria": 1.0,
       "tem_evento_com_prazo": 1.0,
-      "data_evento": 1.0,
+      "data_evento": 0.98,
       "tipo_evento": 1.0,
       "dias_por_semana_num": 1.0,
-      "canal_conheceu": 1.0
+      "canal_conheceu": 0.92
     },
     "rotulador_viu": "outputs/piloto/onboarding_50_visto_pelo_rotulador.csv (só texto; sem regex, sem estrato)",
     "amostra": "estratificada pelo regex (20 com evento, 30 sem) no notebook 07: desenho amostral, não visível ao rotulador",
@@ -11211,7 +11211,7 @@
       "regex": 1.0,
       "gemini": 0.0625,
       "jev": 0.015625,
-      "haiku": 0.00390625
+      "haiku": 0.015625
     }
   },
   "genai": {
@@ -31932,5 +31932,432 @@
       }
     },
     "limite": "amostra pequena, medida pelo próprio pipeline (o revisor é uma IA): compara o processo, não substitui leitura humana nem teste A/B"
+  },
+  "perfil_assinantes": {
+    "coorte": {
+      "corte": "2026-10-01",
+      "n": 14753,
+      "plano": {
+        "anual": 8478,
+        "mensal": 6275
+      }
+    },
+    "qualidade": {
+      "nascimento_padrao": {
+        "base toda (64.948 contas)": {
+          "1900-01-01": 412,
+          "2031-05-12": 194,
+          "total": 606
+        },
+        "assinantes ativos em 30/09": {
+          "1900-01-01": 86,
+          "2031-05-12": 47,
+          "total": 133
+        }
+      },
+      "nascimento_vazio_ativos": 764,
+      "contas_teste": {
+        "dominio_vitaliza": 60,
+        "canal_interno": 60,
+        "nos_dois": 60,
+        "so_dominio": 0,
+        "so_canal": 0,
+        "dominios": {
+          "vitaliza.com.br": 60
+        }
+      },
+      "cobrancas_duplicadas": {
+        "cobrancas": 165548,
+        "linhas_identicas_repetidas": 1941,
+        "aprovadas_mesmo_dia_mesmo_valor_repetidas": 1941,
+        "pessoas_com_aprovada_repetida_no_dia": 1807,
+        "valor_repetido_brl": 118295.9
+      }
+    },
+    "idade": {
+      "n_validas": 13856,
+      "mediana": 46.98562628336755,
+      "q1": 39.800136892539356,
+      "q3": 55.24366872005476,
+      "faixas": {
+        "< 18": 0,
+        "18–24": 67,
+        "25–34": 1547,
+        "35–44": 4349,
+        "45–54": 4349,
+        "55–64": 2375,
+        "65+": 1169
+      }
+    },
+    "sexo": {
+      "F": 7348,
+      "M": 6705,
+      "(vazio)": 700
+    },
+    "uf": {
+      "SP": 7248,
+      "RJ": 1717,
+      "MG": 1017,
+      "PR": 893,
+      "DF": 743,
+      "RS": 729,
+      "SC": 645,
+      "GO": 464,
+      "PE": 435,
+      "BA": 434,
+      "CE": 428
+    },
+    "canal_aquisicao": {
+      "organico": 4634,
+      "influenciador": 2495,
+      "meta_ads": 2425,
+      "indicacao": 2228,
+      "google_ads": 1532,
+      "parceria_corporativa": 1439
+    },
+    "relogio": {
+      "nenhum": 9118,
+      "garmin": 2878,
+      "apple_watch": 2757
+    },
+    "nivel": {
+      "intermediario": 5948,
+      "iniciante": 5336,
+      "avancado": 2440,
+      "(vazio)": 1029
+    },
+    "objetivo_regex": {
+      "vazio": 4441,
+      "saude": 2155,
+      "bem_estar": 1892,
+      "estetica": 1883,
+      "desempenho": 1765,
+      "social": 1653,
+      "evento": 672,
+      "(vazio)": 292
+    }
+  },
+  "robustez_kmeans": {
+    "coorte": {
+      "corte": "2026-08-01",
+      "n": 14032
+    },
+    "distribuicao": {
+      "dias_ativos_mes": {
+        "mín": 0.0,
+        "Q1": 4.0,
+        "mediana": 7.3333,
+        "Q3": 10.3333,
+        "p95": 15.3333,
+        "p99": 19.0,
+        "máx": 25.6667,
+        "% zero": 0.0594,
+        "% vazio": 0.0,
+        "máx ÷ p99": 1.3509
+      },
+      "tendencia": {
+        "mín": -2.6626,
+        "Q1": -0.2877,
+        "mediana": 0.0,
+        "Q3": 0.0895,
+        "p95": 0.3479,
+        "p99": 0.548,
+        "máx": 0.9316,
+        "% zero": 0.1639,
+        "% vazio": 0.0,
+        "máx ÷ p99": 1.6999
+      },
+      "minutos_mes": {
+        "mín": 0.0,
+        "Q1": 196.9375,
+        "mediana": 370.1295,
+        "Q3": 571.0732,
+        "p95": 988.3992,
+        "p99": 1466.8417,
+        "máx": 3311.2333,
+        "% zero": 0.0594,
+        "% vazio": 0.0,
+        "máx ÷ p99": 2.2574
+      },
+      "pct_ar_livre": {
+        "mín": 0.0,
+        "Q1": 0.1667,
+        "mediana": 0.7222,
+        "Q3": 0.8333,
+        "p95": 1.0,
+        "p99": 1.0,
+        "máx": 1.0,
+        "% zero": 0.047,
+        "% vazio": 0.0594,
+        "máx ÷ p99": 1.0
+      },
+      "sessoes_app_mes": {
+        "mín": 0.0,
+        "Q1": 3.0,
+        "mediana": 7.0,
+        "Q3": 13.6667,
+        "p95": 25.2417,
+        "p99": 37.82,
+        "máx": 77.5,
+        "% zero": 0.0023,
+        "% vazio": 0.0,
+        "máx ÷ p99": 2.0492
+      },
+      "conexoes": {
+        "mín": 0.0,
+        "Q1": 1.0,
+        "mediana": 3.0,
+        "Q3": 5.0,
+        "p95": 9.0,
+        "p99": 12.0,
+        "máx": 23.0,
+        "% zero": 0.173,
+        "% vazio": 0.0,
+        "máx ÷ p99": 1.9167
+      },
+      "posts_3m": {
+        "mín": 0.0,
+        "Q1": 0.0,
+        "mediana": 1.0,
+        "Q3": 2.0,
+        "p95": 4.0,
+        "p99": 6.0,
+        "máx": 9.0,
+        "% zero": 0.2581,
+        "% vazio": 0.0,
+        "máx ÷ p99": 1.5
+      },
+      "treinos_companhia_3m": {
+        "mín": 0.0,
+        "Q1": 0.0,
+        "mediana": 0.0,
+        "Q3": 0.0,
+        "p95": 2.0,
+        "p99": 7.0,
+        "máx": 23.0,
+        "% zero": 0.9284,
+        "% vazio": 0.0,
+        "máx ÷ p99": 3.2857
+      }
+    },
+    "correlacao_intensidade": {
+      "dias_ativos_mes|minutos_mes": 0.9316628442155048,
+      "dias_ativos_mes|sessoes_app_mes": 0.7235938227851282,
+      "minutos_mes|sessoes_app_mes": 0.6425222157061156
+    },
+    "grade_k": [
+      {
+        "versao": "A · atual",
+        "k": 2,
+        "inercia": 85375.6391,
+        "silhueta": 0.3145,
+        "queda_inercia_pct": null
+      },
+      {
+        "versao": "A · atual",
+        "k": 3,
+        "inercia": 73125.3785,
+        "silhueta": 0.3371,
+        "queda_inercia_pct": 0.1435
+      },
+      {
+        "versao": "A · atual",
+        "k": 4,
+        "inercia": 62809.8194,
+        "silhueta": 0.2264,
+        "queda_inercia_pct": 0.1411
+      },
+      {
+        "versao": "A · atual",
+        "k": 5,
+        "inercia": 54728.0474,
+        "silhueta": 0.2431,
+        "queda_inercia_pct": 0.1287
+      },
+      {
+        "versao": "A · atual",
+        "k": 6,
+        "inercia": 49463.7707,
+        "silhueta": 0.2363,
+        "queda_inercia_pct": 0.0962
+      },
+      {
+        "versao": "A · atual",
+        "k": 7,
+        "inercia": 46022.4608,
+        "silhueta": 0.2262,
+        "queda_inercia_pct": 0.0696
+      },
+      {
+        "versao": "A · atual",
+        "k": 8,
+        "inercia": 43182.2975,
+        "silhueta": 0.225,
+        "queda_inercia_pct": 0.0617
+      },
+      {
+        "versao": "B · uma medida de intensidade",
+        "k": 2,
+        "inercia": 70320.9466,
+        "silhueta": 0.1864,
+        "queda_inercia_pct": null
+      },
+      {
+        "versao": "B · uma medida de intensidade",
+        "k": 3,
+        "inercia": 58407.392,
+        "silhueta": 0.2225,
+        "queda_inercia_pct": 0.1694
+      },
+      {
+        "versao": "B · uma medida de intensidade",
+        "k": 4,
+        "inercia": 49283.8879,
+        "silhueta": 0.2436,
+        "queda_inercia_pct": 0.1562
+      },
+      {
+        "versao": "B · uma medida de intensidade",
+        "k": 5,
+        "inercia": 41928.5249,
+        "silhueta": 0.269,
+        "queda_inercia_pct": 0.1492
+      },
+      {
+        "versao": "B · uma medida de intensidade",
+        "k": 6,
+        "inercia": 36662.57,
+        "silhueta": 0.2678,
+        "queda_inercia_pct": 0.1256
+      },
+      {
+        "versao": "B · uma medida de intensidade",
+        "k": 7,
+        "inercia": 33522.9625,
+        "silhueta": 0.2673,
+        "queda_inercia_pct": 0.0856
+      },
+      {
+        "versao": "B · uma medida de intensidade",
+        "k": 8,
+        "inercia": 31107.5317,
+        "silhueta": 0.27,
+        "queda_inercia_pct": 0.0721
+      },
+      {
+        "versao": "C · sem companhia",
+        "k": 2,
+        "inercia": 71505.6607,
+        "silhueta": 0.3481,
+        "queda_inercia_pct": null
+      },
+      {
+        "versao": "C · sem companhia",
+        "k": 3,
+        "inercia": 60533.6759,
+        "silhueta": 0.222,
+        "queda_inercia_pct": 0.1534
+      },
+      {
+        "versao": "C · sem companhia",
+        "k": 4,
+        "inercia": 52143.2761,
+        "silhueta": 0.2399,
+        "queda_inercia_pct": 0.1386
+      },
+      {
+        "versao": "C · sem companhia",
+        "k": 5,
+        "inercia": 46500.5641,
+        "silhueta": 0.2352,
+        "queda_inercia_pct": 0.1082
+      },
+      {
+        "versao": "C · sem companhia",
+        "k": 6,
+        "inercia": 42792.8805,
+        "silhueta": 0.2254,
+        "queda_inercia_pct": 0.0797
+      },
+      {
+        "versao": "C · sem companhia",
+        "k": 7,
+        "inercia": 39768.8818,
+        "silhueta": 0.2279,
+        "queda_inercia_pct": 0.0707
+      },
+      {
+        "versao": "C · sem companhia",
+        "k": 8,
+        "inercia": 37167.5181,
+        "silhueta": 0.2049,
+        "queda_inercia_pct": 0.0654
+      },
+      {
+        "versao": "D · B e C",
+        "k": 2,
+        "inercia": 56475.1748,
+        "silhueta": 0.2155,
+        "queda_inercia_pct": null
+      },
+      {
+        "versao": "D · B e C",
+        "k": 3,
+        "inercia": 46968.7922,
+        "silhueta": 0.2401,
+        "queda_inercia_pct": 0.1683
+      },
+      {
+        "versao": "D · B e C",
+        "k": 4,
+        "inercia": 39327.6035,
+        "silhueta": 0.2678,
+        "queda_inercia_pct": 0.1627
+      },
+      {
+        "versao": "D · B e C",
+        "k": 5,
+        "inercia": 33690.2815,
+        "silhueta": 0.2693,
+        "queda_inercia_pct": 0.1433
+      },
+      {
+        "versao": "D · B e C",
+        "k": 6,
+        "inercia": 30295.1848,
+        "silhueta": 0.2701,
+        "queda_inercia_pct": 0.1008
+      },
+      {
+        "versao": "D · B e C",
+        "k": 7,
+        "inercia": 27821.0894,
+        "silhueta": 0.2726,
+        "queda_inercia_pct": 0.0817
+      },
+      {
+        "versao": "D · B e C",
+        "k": 8,
+        "inercia": 25727.7662,
+        "silhueta": 0.2495,
+        "queda_inercia_pct": 0.0752
+      }
+    ],
+    "k_maior_silhueta": {
+      "A · atual": 3,
+      "B · uma medida de intensidade": 8,
+      "C · sem companhia": 2,
+      "D · B e C": 7
+    },
+    "ari_vs_personas": {
+      "A · atual | k=5 + Ward": 1.0,
+      "A · atual | k=3 (maior silhueta)": 0.7369439280271171,
+      "B · uma medida de intensidade | k=5 + Ward": 0.8966817393479193,
+      "B · uma medida de intensidade | k=8 (maior silhueta)": 0.23651217963034699,
+      "C · sem companhia | k=5 + Ward": 0.5066349846561419,
+      "C · sem companhia | k=2 (maior silhueta)": 0.568512487328858,
+      "D · B e C | k=5 + Ward": 0.45019863325580484,
+      "D · B e C | k=7 (maior silhueta)": 0.19497810718557385
+    }
   }
 }

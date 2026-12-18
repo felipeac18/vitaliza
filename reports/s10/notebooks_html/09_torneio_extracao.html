@@ -7801,13 +7801,14 @@ svg text{font-family:Archivo,"Helvetica Neue",Arial,sans-serif!important}.jp-Ren
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light"><div style="position:sticky;top:0;z-index:9;display:flex;gap:16px;align-items:center;padding:10px 20px;background:#0D1B2A;color:#fff;font:600 14px Archivo,Arial,sans-serif">
 <a href="index.html" style="color:#00C389;text-decoration:none">&larr; Índice dos notebooks</a><span style="opacity:.8">09_torneio_extracao · Torneio de extração do onboarding</span></div>
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=90c3621d">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9f86d193">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="09-%C2%B7-Torneio-de-extra%C3%A7%C3%A3o-do-onboarding-(objetivo-5,-decis%C3%A3o-31)">09 · Torneio de extração do onboarding (objetivo 5, decisão 31)<a class="anchor-link" href="#09-%C2%B7-Torneio-de-extra%C3%A7%C3%A3o-do-onboarding-(objetivo-5,-decis%C3%A3o-31)">¶</a></h1><p>Mesmas 50 respostas do piloto (notebook 07), rotuladas às cegas (decisão 33). Concorrentes:
+<h1 id="09-%C2%B7-Torneio-de-extra%C3%A7%C3%A3o-do-onboarding-(objetivo-5,-decis%C3%A3o-31)">09 · Torneio de extração do onboarding (objetivo 5, decisão 31)<a class="anchor-link" href="#09-%C2%B7-Torneio-de-extra%C3%A7%C3%A3o-do-onboarding-(objetivo-5,-decis%C3%A3o-31)">¶</a></h1><p>Mesmas 50 respostas do piloto (notebook 07). Referência: rótulos feitos à mão por um integrante, só pelo texto
+(decisão 137); antes dela, rótulos de um rotulador por IA às cegas (decisão 33). Concorrentes:
 regex (baseline grátis), Jev (Decisions API: escolhe categorias com probabilidade; a data vem do resolvedor
 determinístico sobre o tipo que o Jev escolheu) e três LLMs gerais baratos com o prompt do piloto (system + 3
 few-shot, JSON estruturado). Vence quem tiver o maior acerto com o menor custo; custo projetado na base inteira.</p>
@@ -7815,7 +7816,7 @@ few-shot, JSON estruturado). Vence quem tiver o maior acerto com o menor custo; 
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3db3f326">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=91596a18">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7836,7 +7837,11 @@ few-shot, JSON estruturado). Vence quem tiver o maior acerto com o menor custo; 
 <span class="n">CAMBIO</span> <span class="o">=</span> <span class="mf">5.50</span>  <span class="c1"># R$/US$, mesma premissa ilustrativa do notebook 07</span>
 
 <span class="n">base</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">PILOTO</span> <span class="o">/</span> <span class="s2">"onboarding_50_para_rotular.csv"</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">str</span><span class="p">)</span>
-<span class="n">rot</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">PILOTO</span> <span class="o">/</span> <span class="s2">"onboarding_50_rotulos_ia.csv"</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">str</span><span class="p">)</span>
+<span class="c1"># Referência: os rótulos feitos à mão pelo grupo (issue #6) quando existirem; senão, os do rotulador por IA.</span>
+<span class="n">ROT_GRUPO</span> <span class="o">=</span> <span class="n">PILOTO</span> <span class="o">/</span> <span class="s2">"onboarding_50_rotulos_grupo.csv"</span>
+<span class="n">ROT_REF</span> <span class="o">=</span> <span class="n">ROT_GRUPO</span> <span class="k">if</span> <span class="n">ROT_GRUPO</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span> <span class="k">else</span> <span class="n">PILOTO</span> <span class="o">/</span> <span class="s2">"onboarding_50_rotulos_ia.csv"</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Rótulos de referência:"</span><span class="p">,</span> <span class="n">ROT_REF</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+<span class="n">rot</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">ROT_REF</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">str</span><span class="p">)</span>
 <span class="n">df</span> <span class="o">=</span> <span class="n">base</span><span class="p">[[</span><span class="s2">"onboarding_id"</span><span class="p">,</span> <span class="s2">"respondido_em"</span><span class="p">,</span> <span class="s2">"objetivo_texto"</span><span class="p">,</span> <span class="s2">"como_conheceu"</span><span class="p">,</span> <span class="s2">"dias_por_semana"</span><span class="p">]</span>
           <span class="o">+</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"regex_</span><span class="si">{</span><span class="n">c</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">ex</span><span class="o">.</span><span class="n">CAMPOS</span><span class="p">]]</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">rot</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="s2">"onboarding_id"</span><span class="p">)</span>
 <span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
@@ -7849,6 +7854,13 @@ few-shot, JSON estruturado). Vence quem tiver o maior acerto com o menor custo; 
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Rótulos de referência: onboarding_50_rotulos_grupo.csv
+</pre>
+</div>
+</div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
 <div class="jp-OutputPrompt jp-OutputArea-prompt">Out[1]:</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
@@ -7858,7 +7870,7 @@ few-shot, JSON estruturado). Vence quem tiver o maior acerto com o menor custo; 
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7495d248">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e667c3c0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7868,7 +7880,7 @@ few-shot, JSON estruturado). Vence quem tiver o maior acerto com o menor custo; 
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5837bb06">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=26ca4c1a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7976,7 +7988,7 @@ few-shot, JSON estruturado). Vence quem tiver o maior acerto com o menor custo; 
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=17e3ee78">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bc286ba3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7986,7 +7998,7 @@ few-shot, JSON estruturado). Vence quem tiver o maior acerto com o menor custo; 
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=bcaa46b8">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5e6802a2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8050,7 +8062,7 @@ few-shot, JSON estruturado). Vence quem tiver o maior acerto com o menor custo; 
 <th>objetivo_categoria</th>
 <td>1.00</td>
 <td>0.98</td>
-<td>1.0</td>
+<td>1.00</td>
 <td>0.98</td>
 <td>0.92</td>
 </tr>
@@ -8058,23 +8070,23 @@ few-shot, JSON estruturado). Vence quem tiver o maior acerto com o menor custo; 
 <th>tem_evento_com_prazo</th>
 <td>0.98</td>
 <td>0.98</td>
-<td>1.0</td>
+<td>1.00</td>
 <td>1.00</td>
 <td>0.92</td>
 </tr>
 <tr>
 <th>data_evento</th>
+<td>0.96</td>
+<td>0.96</td>
 <td>0.98</td>
-<td>0.98</td>
-<td>1.0</td>
-<td>0.98</td>
+<td>0.96</td>
 <td>0.92</td>
 </tr>
 <tr>
 <th>tipo_evento</th>
 <td>1.00</td>
 <td>1.00</td>
-<td>1.0</td>
+<td>1.00</td>
 <td>1.00</td>
 <td>0.92</td>
 </tr>
@@ -8082,25 +8094,25 @@ few-shot, JSON estruturado). Vence quem tiver o maior acerto com o menor custo; 
 <th>dias_por_semana_num</th>
 <td>1.00</td>
 <td>1.00</td>
-<td>1.0</td>
+<td>1.00</td>
 <td>1.00</td>
 <td>0.94</td>
 </tr>
 <tr>
 <th>canal_conheceu</th>
-<td>1.00</td>
-<td>0.90</td>
-<td>1.0</td>
-<td>0.94</td>
+<td>0.92</td>
 <td>0.82</td>
+<td>0.92</td>
+<td>0.86</td>
+<td>0.76</td>
 </tr>
 <tr>
 <th>linha_inteira</th>
-<td>0.98</td>
-<td>0.86</td>
-<td>1.0</td>
+<td>0.88</td>
+<td>0.76</td>
 <td>0.90</td>
-<td>0.82</td>
+<td>0.80</td>
+<td>0.76</td>
 </tr>
 </tbody>
 </table>
@@ -8109,7 +8121,7 @@ few-shot, JSON estruturado). Vence quem tiver o maior acerto com o menor custo; 
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a9914746">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=85e5e9da">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8184,73 +8196,73 @@ few-shot, JSON estruturado). Vence quem tiver o maior acerto com o menor custo; 
 <th>gpt</th>
 <td>1.00</td>
 <td>1.00</td>
+<td>0.98</td>
 <td>1.00</td>
 <td>1.00</td>
-<td>1.00</td>
-<td>1.00</td>
-<td>1.00</td>
+<td>0.92</td>
+<td>0.90</td>
 <td>0.1171</td>
 <td>2.3650</td>
 <td>3.9042</td>
 <td>7.4878</td>
 <td>41.1828</td>
 <td>0.00</td>
-<td>0.9287</td>
-<td>1.0000</td>
+<td>0.7864</td>
+<td>0.9565</td>
 </tr>
 <tr>
 <th>regex</th>
 <td>1.00</td>
 <td>0.98</td>
-<td>0.98</td>
+<td>0.96</td>
 <td>1.00</td>
 <td>1.00</td>
-<td>1.00</td>
-<td>0.98</td>
+<td>0.92</td>
+<td>0.88</td>
 <td>0.0000</td>
 <td>0.0000</td>
 <td>0.0000</td>
 <td>0.0000</td>
 <td>0.0000</td>
 <td>0.00</td>
-<td>0.8950</td>
-<td>0.9965</td>
+<td>0.7620</td>
+<td>0.9438</td>
 </tr>
 <tr>
 <th>gemini</th>
 <td>0.98</td>
 <td>1.00</td>
-<td>0.98</td>
+<td>0.96</td>
 <td>1.00</td>
 <td>1.00</td>
-<td>0.94</td>
-<td>0.90</td>
+<td>0.86</td>
+<td>0.80</td>
 <td>0.6284</td>
 <td>1.2870</td>
 <td>1.9125</td>
 <td>40.1733</td>
 <td>220.9532</td>
 <td>0.00</td>
-<td>0.7864</td>
-<td>0.9565</td>
+<td>0.6696</td>
+<td>0.8876</td>
 </tr>
 <tr>
 <th>jev</th>
 <td>0.98</td>
 <td>0.98</td>
-<td>0.98</td>
+<td>0.96</td>
 <td>1.00</td>
 <td>1.00</td>
-<td>0.90</td>
-<td>0.86</td>
+<td>0.82</td>
+<td>0.76</td>
 <td>0.0486</td>
 <td>1.1695</td>
 <td>1.4611</td>
 <td>3.1101</td>
 <td>17.1056</td>
 <td>0.00</td>
-<td>0.7381</td>
-<td>0.9305</td>
+<td>0.6259</td>
+<td>0.8570</td>
 </tr>
 <tr>
 <th>haiku</th>
@@ -8259,16 +8271,16 @@ few-shot, JSON estruturado). Vence quem tiver o maior acerto com o menor custo; 
 <td>0.92</td>
 <td>0.92</td>
 <td>0.94</td>
-<td>0.82</td>
-<td>0.82</td>
+<td>0.76</td>
+<td>0.76</td>
 <td>0.3465</td>
 <td>1.3940</td>
 <td>2.0926</td>
 <td>22.1486</td>
 <td>121.8172</td>
 <td>0.08</td>
-<td>0.6920</td>
-<td>0.9023</td>
+<td>0.6259</td>
+<td>0.8570</td>
 </tr>
 </tbody>
 </table>
@@ -8278,7 +8290,7 @@ few-shot, JSON estruturado). Vence quem tiver o maior acerto com o menor custo; 
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=db4e1535">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=30a1eb2d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8289,7 +8301,7 @@ nos mesmos 50 casos); entre os empatados, vence o mais barato. Com 50 rótulos, 
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8ed4daef">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a45e0931">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8334,13 +8346,13 @@ nos mesmos 50 casos); entre os empatados, vence o mais barato. Com 50 rótulos, 
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
 <pre>('regex',
  ['gpt', 'regex', 'gemini'],
- {'gpt': 1.0, 'regex': 1.0, 'gemini': 0.0625, 'jev': 0.0156, 'haiku': 0.0039})</pre>
+ {'gpt': 1.0, 'regex': 1.0, 'gemini': 0.0625, 'jev': 0.0156, 'haiku': 0.0156})</pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=83b5bdc2">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f716e656">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8351,7 +8363,7 @@ por campo entre v2 e v3 mostra quanto o rótulo depende da ancoragem.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2fac816f">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=66d65ecd">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8381,16 +8393,16 @@ por campo entre v2 e v3 mostra quanto o rótulo depende da ancoragem.</p>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
 <pre>{'objetivo_categoria': 1.0,
  'tem_evento_com_prazo': 1.0,
- 'data_evento': 1.0,
+ 'data_evento': 0.98,
  'tipo_evento': 1.0,
  'dias_por_semana_num': 1.0,
- 'canal_conheceu': 1.0}</pre>
+ 'canal_conheceu': 0.92}</pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d1e676d2">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f89b027f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8401,7 +8413,7 @@ contra o rótulo cego, por motor.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=278f0203">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a350ed8e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8494,7 +8506,7 @@ contra o rótulo cego, por motor.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f8461a92">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e605cbff">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8503,7 +8515,8 @@ contra o rótulo cego, por motor.</p>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">viz</span><span class="o">.</span><span class="n">record</span><span class="p">(</span><span class="s2">"extracao_torneio"</span><span class="p">,</span> <span class="p">{</span>
-    <span class="s2">"n"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">)),</span> <span class="s2">"rotulo"</span><span class="p">:</span> <span class="s2">"cego, IA (decisão 33); Felipe confere 10 no fim"</span><span class="p">,</span>
+    <span class="s2">"n"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">)),</span> <span class="s2">"rotulo"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"humano: um integrante, só pelo texto, sem ver IA nem regex (decisão 137)"</span> <span class="k">if</span> <span class="n">ROT_REF</span> <span class="o">==</span> <span class="n">ROT_GRUPO</span>
+           <span class="k">else</span> <span class="s2">"cego, IA (decisão 33)"</span><span class="p">),</span>
     <span class="s2">"motores"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"regex"</span><span class="p">:</span> <span class="s2">"regras (notebook 07)"</span><span class="p">,</span> <span class="o">**</span><span class="p">{</span><span class="n">m</span><span class="p">:</span> <span class="n">llm</span><span class="o">.</span><span class="n">MODELOS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">llm</span><span class="o">.</span><span class="n">JEV</span><span class="p">)</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">MOTORES</span><span class="p">}},</span>
     <span class="s2">"acerto"</span><span class="p">:</span> <span class="p">{</span><span class="n">m</span><span class="p">:</span> <span class="p">{</span><span class="n">c</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">),</span> <span class="mi">4</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">acerto</span><span class="p">[</span><span class="n">m</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">acerto</span><span class="o">.</span><span class="n">columns</span><span class="p">},</span>
     <span class="s2">"evento_com_prazo"</span><span class="p">:</span> <span class="p">{</span><span class="n">m</span><span class="p">:</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">),</span> <span class="mi">4</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">r</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span> <span class="k">for</span> <span class="n">m</span><span class="p">,</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">evento</span><span class="o">.</span><span class="n">iterrows</span><span class="p">()},</span>
@@ -8574,73 +8587,73 @@ contra o rótulo cego, por motor.</p>
 <th>gpt</th>
 <td>1.00</td>
 <td>1.00</td>
+<td>0.98</td>
 <td>1.00</td>
 <td>1.00</td>
-<td>1.00</td>
-<td>1.00</td>
-<td>1.00</td>
+<td>0.92</td>
+<td>0.90</td>
 <td>0.117</td>
 <td>2.365</td>
 <td>3.904</td>
 <td>7.488</td>
 <td>41.183</td>
 <td>0.00</td>
-<td>0.929</td>
-<td>1.000</td>
+<td>0.786</td>
+<td>0.957</td>
 </tr>
 <tr>
 <th>regex</th>
 <td>1.00</td>
 <td>0.98</td>
-<td>0.98</td>
+<td>0.96</td>
 <td>1.00</td>
 <td>1.00</td>
-<td>1.00</td>
-<td>0.98</td>
+<td>0.92</td>
+<td>0.88</td>
 <td>0.000</td>
 <td>0.000</td>
 <td>0.000</td>
 <td>0.000</td>
 <td>0.000</td>
 <td>0.00</td>
-<td>0.895</td>
-<td>0.996</td>
+<td>0.762</td>
+<td>0.944</td>
 </tr>
 <tr>
 <th>gemini</th>
 <td>0.98</td>
 <td>1.00</td>
-<td>0.98</td>
+<td>0.96</td>
 <td>1.00</td>
 <td>1.00</td>
-<td>0.94</td>
-<td>0.90</td>
+<td>0.86</td>
+<td>0.80</td>
 <td>0.628</td>
 <td>1.287</td>
 <td>1.913</td>
 <td>40.173</td>
 <td>220.953</td>
 <td>0.00</td>
-<td>0.786</td>
-<td>0.957</td>
+<td>0.670</td>
+<td>0.888</td>
 </tr>
 <tr>
 <th>jev</th>
 <td>0.98</td>
 <td>0.98</td>
-<td>0.98</td>
+<td>0.96</td>
 <td>1.00</td>
 <td>1.00</td>
-<td>0.90</td>
-<td>0.86</td>
+<td>0.82</td>
+<td>0.76</td>
 <td>0.049</td>
 <td>1.170</td>
 <td>1.461</td>
 <td>3.110</td>
 <td>17.106</td>
 <td>0.00</td>
-<td>0.738</td>
-<td>0.930</td>
+<td>0.626</td>
+<td>0.857</td>
 </tr>
 <tr>
 <th>haiku</th>
@@ -8649,16 +8662,16 @@ contra o rótulo cego, por motor.</p>
 <td>0.92</td>
 <td>0.92</td>
 <td>0.94</td>
-<td>0.82</td>
-<td>0.82</td>
+<td>0.76</td>
+<td>0.76</td>
 <td>0.346</td>
 <td>1.394</td>
 <td>2.093</td>
 <td>22.149</td>
 <td>121.817</td>
 <td>0.08</td>
-<td>0.692</td>
-<td>0.902</td>
+<td>0.626</td>
+<td>0.857</td>
 </tr>
 </tbody>
 </table>

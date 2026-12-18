@@ -30,4 +30,4 @@ Registradas em `decisoes.md`, números 126 a 135: leitura das personas, datas de
 
 ## O que fica declarado como limite
 
-Os limites conhecidos estão no model card (seção de limites) e no slide "Nove limites" da apresentação de Tecnologia. Sobre a extração do onboarding: o gabarito foi gerado com apoio de IA em trabalho conduzido por Felipe Cordeiro junto com o assistente; Felipe acompanhou, revisou e aprovou o conjunto em nome do grupo (decisão 134). Uma rotulagem independente por várias pessoas, com o protocolo que está no repositório, fica como reforço para o piloto.
+Os limites conhecidos estão no model card (seção de limites) e no slide "Nove limites" da apresentação de Tecnologia. Sobre a extração do onboarding: a referência são rótulos feitos à mão por um integrante (Luca Gatti) nas 50 respostas, sem ver os rótulos da IA (decisão 137). Falta uma segunda pessoa para medir a concordância entre rotuladores.
