@@ -1,6 +1,7 @@
 # %% [markdown]
 # # 09 · Torneio de extração do onboarding (objetivo 5, decisão 31)
-# Mesmas 50 respostas do piloto (notebook 07), rotuladas às cegas (decisão 33). Concorrentes:
+# Mesmas 50 respostas do piloto (notebook 07). Referência: rótulos feitos à mão por um integrante, só pelo texto
+# (decisão 137); antes dela, rótulos de um rotulador por IA às cegas (decisão 33). Concorrentes:
 # regex (baseline grátis), Jev (Decisions API: escolhe categorias com probabilidade; a data vem do resolvedor
 # determinístico sobre o tipo que o Jev escolheu) e três LLMs gerais baratos com o prompt do piloto (system + 3
 # few-shot, JSON estruturado). Vence quem tiver o maior acerto com o menor custo; custo projetado na base inteira.
@@ -149,7 +150,8 @@ evento.round(3)
 
 # %%
 viz.record("extracao_torneio", {
-    "n": int(len(df)), "rotulo": "cego, IA (decisão 33); Felipe confere 10 no fim",
+    "n": int(len(df)), "rotulo": ("humano: um integrante, só pelo texto, sem ver IA nem regex (decisão 137)" if ROT_REF == ROT_GRUPO
+           else "cego, IA (decisão 33)"),
     "motores": {"regex": "regras (notebook 07)", **{m: llm.MODELOS.get(m, llm.JEV) for m in MOTORES}},
     "acerto": {m: {c: round(float(v), 4) for c, v in acerto[m].items()} for m in acerto.columns},
     "evento_com_prazo": {m: {k: round(float(v), 4) for k, v in r.items()} for m, r in evento.iterrows()},
