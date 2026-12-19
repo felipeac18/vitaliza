@@ -1,16 +1,16 @@
 {
  "board": {
   "arquivo": "Vitaliza_Board_Deck.html",
-  "sha1": "04ef034c1fb4",
-  "bytes": 1144571,
+  "sha1": "8d48a7f37b48",
+  "bytes": 1144570,
   "motor": "estilo/deck/montar_deck.py (Papel e Palco)",
-  "em": "2026-12-15T13:24:35"
+  "em": "2026-12-19T16:13:58"
  },
  "tec": {
   "arquivo": "Vitaliza_Apresentacao_Tecnologia.html",
-  "sha1": "7aa4d7c0b9a5",
-  "bytes": 1543898,
+  "sha1": "562f98bf1dce",
+  "bytes": 1543847,
   "motor": "estilo/deck/montar_deck.py (Papel e Palco)",
-  "em": "2026-12-15T23:05:46"
+  "em": "2026-12-19T16:13:59"
  }
 }
