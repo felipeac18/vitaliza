@@ -247,4 +247,4 @@ Também: AUC no holdout a cada 2 meses (abaixo de 0,653, retreinar [H]); calibra
 
 ## Rastreabilidade
 
-Gerado em 18/12/2026 por `tools/gerar_model_card.py` a partir de 222 chaves de `outputs/results.json` (`validacao` 84; `threshold` 27; `genai_v2` 19; `roi_v2` 14; `desafiante` 11; `genai_v4` 11; `canonicos` 8; `experimentos_v2` 8; `politica_v2` 7; `backtest` 6; `base` 5; `drivers` 4; `torneio_risco` 4; `campanha` 3; `extracao_torneio` 3; `treino_final` 3; `genai` 2; `perfil_segmentos` 2; `texto` 1). Lista completa em `docs/MODEL_CARD_chaves.json`.
+Gerado em 19/12/2026 por `tools/gerar_model_card.py` a partir de 222 chaves de `outputs/results.json` (`validacao` 84; `threshold` 27; `genai_v2` 19; `roi_v2` 14; `desafiante` 11; `genai_v4` 11; `canonicos` 8; `experimentos_v2` 8; `politica_v2` 7; `backtest` 6; `base` 5; `drivers` 4; `torneio_risco` 4; `campanha` 3; `extracao_torneio` 3; `treino_final` 3; `genai` 2; `perfil_segmentos` 2; `texto` 1). Lista completa em `docs/MODEL_CARD_chaves.json`.
